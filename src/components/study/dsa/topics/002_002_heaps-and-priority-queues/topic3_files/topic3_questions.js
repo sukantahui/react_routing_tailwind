@@ -1,303 +1,328 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    level: "basic",
+    question: "How does a Priority Queue differ from a standard FIFO Queue in data structure behavior?",
+    options: [
+      "It always dequeues the element with the highest (or lowest) priority rather than the oldest element",
+      "It only permits insertion and deletion from the same end like a stack",
+      "It requires all elements to be sorted in RAM at all times",
+      "It restricts stored elements to 8-bit unsigned integers"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "It always dequeues the element with the highest (or lowest) priority rather than the oldest element",
+    explanation: "Unlike a FIFO queue where arrival order strictly dictates service order, a Priority Queue always serves the item with the most urgent priority key first, just like an Emergency Room triage desk."
   },
   {
-    "id": 2,
-    "question": "In \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    level: "basic",
+    question: "Why is a binary heap backed by a dynamic array preferred over an unsorted array or sorted array for a Priority Queue?",
+    options: [
+      "It achieves O(log N) amortized enqueue, O(log N) dequeue, and O(1) peek instead of O(N) on one of the operations",
+      "It guarantees O(1) worst-case time for both enqueue and dequeue",
+      "It removes the need for any comparison function",
+      "It eliminates the need to track the current number of elements"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "It achieves O(log N) amortized enqueue, O(log N) dequeue, and O(1) peek instead of O(N) on one of the operations",
+    explanation: "An unsorted array suffers O(N) dequeue scans, while a sorted array suffers O(N) element shifts on enqueue. A binary heap balances both operations at O(log N) while keeping peek at O(1)."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Heaps, Priority Queues & Huffman Coding\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    level: "basic",
+    question: "In the generic C struct `PriorityQueue`, what is the purpose of the `void **data` member?",
+    options: [
+      "It points to a dynamically allocated array of generic `void *` pointers, each pointing to a caller-supplied item",
+      "It stores a doubly linked list of heap nodes in reverse order",
+      "It holds a 2D matrix of integer priorities with fixed rows",
+      "It points to the read-only code segment of the comparator function"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "It points to a dynamically allocated array of generic `void *` pointers, each pointing to a caller-supplied item",
+    explanation: "Because `data` has type `void **`, `data[i]` is a `void *` that can reference any struct (ER patient, graph edge, OS task, or Huffman node) without rewriting the heap logic."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    level: "basic",
+    question: "What role does the comparator function pointer `int (*cmp)(const void *a, const void *b)` play inside a generic Priority Queue?",
+    options: [
+      "It decouples ordering policy from heap mechanics so the same code supports Max-PQ, Min-PQ, and custom structs",
+      "It allocates extra heap memory whenever the array becomes full",
+      "It converts floating-point priorities into strings before printing",
+      "It automatically frees deallocated nodes after `dequeue`"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "It decouples ordering policy from heap mechanics so the same code supports Max-PQ, Min-PQ, and custom structs",
+    explanation: "By delegating priority comparison to `cmp`, flipping `cmp(a, b) > 0` switches between Max-Priority and Min-Priority or compares multi-field structs without touching sift-up or sift-down."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    level: "basic",
+    question: "In a 0-indexed array heap, where is the highest-priority item always located after heap invariants are restored?",
+    options: [
+      "At index 0 (`pq->data[0]`)",
+      "At index `pq->size - 1`",
+      "At index `pq->capacity / 2`",
+      "At index `(pq->size - 1) / 2`"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "At index 0 (`pq->data[0]`)",
+    explanation: "Both Max-Heaps and Min-Heaps keep the extreme-priority element at the tree root, which maps to `data[0]` in 0-based array representation, making `pq_peek()` an O(1) lookup."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    level: "basic",
+    question: "What is the time complexity of `pq_peek(const PriorityQueue *pq)` on a non-empty binary heap priority queue?",
+    options: [
+      "O(1)",
+      "O(log N)",
+      "O(N)",
+      "O(N log N)"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "O(1)",
+    explanation: "Peeking only checks `pq->size == 0` and reads `pq->data[0]` directly without modifying the heap or calling sift-down, so it executes in constant O(1) time."
   },
   {
-    "id": 7,
-    "question": "In \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    level: "moderate",
+    question: "In `pq_create(size_t initial_cap, PQComparator cmp)`, what should happen if `cmp` is `NULL`?",
+    options: [
+      "Return `NULL` immediately because the heap cannot compare items without a comparator",
+      "Proceed normally and sort items by raw memory address",
+      "Allocate `data` first and wait until the first `dequeue` to fail",
+      "Cast `initial_cap` to a function pointer as a fallback"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "Return `NULL` immediately because the heap cannot compare items without a comparator",
+    explanation: "Calling a `NULL` function pointer during sift-up or sift-down causes undefined behavior / segmentation fault. Validating `cmp != NULL` in `pq_create` prevents invalid queue creation."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    level: "moderate",
+    question: "When `pq->size == pq->capacity` during `pq_enqueue`, why do we double `capacity` (`new_cap = pq->capacity * 2`) instead of increasing it by 1 slot?",
+    options: [
+      "Doubling yields O(1) amortized resize cost per enqueue, whereas +1 growth causes O(N^2) total pointer copies over N insertions",
+      "C's `realloc()` function refuses to grow buffers by odd numbers",
+      "Doubling guarantees that `pq_dequeue` runs in O(1) time",
+      "Increasing by 1 corrupts the parent index formula `(i - 1) / 2`"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "Doubling yields O(1) amortized resize cost per enqueue, whereas +1 growth causes O(N^2) total pointer copies over N insertions",
+    explanation: "Geometric growth (2x) copies at most 1 + 2 + 4 + ... + N <= 2N pointers across N insertions, averaging O(1) copy work per insertion. Linear (+1) growth copies 1 + 2 + ... + N = O(N^2)."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    level: "moderate",
+    question: "Why is writing `pq->data = realloc(pq->data, new_size);` directly considered a dangerous C bug?",
+    options: [
+      "If `realloc` fails and returns `NULL`, overwriting `pq->data` loses the only pointer to the existing array, causing a memory leak",
+      "`realloc` always frees `pq->data` even when allocation fails",
+      "`realloc` cannot resize arrays of `void *` pointers",
+      "It automatically zeroes out `pq->size` on success"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "If `realloc` fails and returns `NULL`, overwriting `pq->data` loses the only pointer to the existing array, causing a memory leak",
+    explanation: "On failure, `realloc` returns `NULL` while leaving the original memory block intact. Capturing the result in a temporary `void **resized` preserves `pq->data` so the caller can recover or clean up safely."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    level: "moderate",
+    question: "Which sequence of steps accurately describes `pq_enqueue` in a dynamic array binary heap?",
+    options: [
+      "Ensure capacity (doubling if full), place item at `data[size]`, increment `size`, and sift up toward index 0 while better than parent",
+      "Place item at `data[0]`, shift all existing elements right by 1, and increment `size`",
+      "Insert item at `data[size]` and run sift-down from index `size - 1`",
+      "Append item at `data[size]` and run `qsort` over the whole array"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "Ensure capacity (doubling if full), place item at `data[size]`, increment `size`, and sift up toward index 0 while better than parent",
+    explanation: "Appending at the end preserves the complete binary tree shape, and sifting up restores the heap-order property along a single root-to-leaf path of length at most floor(log2 N)."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    level: "moderate",
+    question: "In a 0-indexed binary heap, if a node is at index `i > 0`, what is the index of its parent?",
+    options: [
+      "`(i - 1) / 2`",
+      "`i / 2`",
+      "`(i + 1) / 2`",
+      "`2 * i - 1`"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "`(i - 1) / 2`",
+    explanation: "In 0-based indexing, root 0 has children 1 and 2 (`(1-1)/2 = 0`, `(2-1)/2 = 0`), node 1 has children 3 and 4 (`(3-1)/2 = 1`, `(4-1)/2 = 1`), and generally `(i - 1) / 2` gives the parent."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    level: "moderate",
+    question: "Which step happens immediately after saving `top = pq->data[0]` inside `pq_dequeue`?",
+    options: [
+      "Copy `pq->data[--pq->size]` into `pq->data[0]` and sift down from index 0",
+      "Shift `pq->data[1 .. size-1]` left by one position",
+      "Set `pq->data[0] = NULL` and increment `pq->size`",
+      "Swap `pq->data[0]` with `pq->data[1]` only"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "Copy `pq->data[--pq->size]` into `pq->data[0]` and sift down from index 0",
+    explanation: "Replacing the removed root with the last leaf (`data[--size]`) preserves the complete binary tree structure in O(1), and sifting down restores heap order in O(log N)."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    level: "moderate",
+    question: "During sift-down at index `i`, why must we check `right < pq->size` before calling `pq->cmp(pq->data[right], pq->data[left])`?",
+    options: [
+      "A node with a valid left child (`2*i + 1 < size`) might have no right child (`2*i + 2 == size`), so reading `data[right]` without bounds checking reads out-of-bounds memory",
+      "Because `left` is always greater than `right` in C integer arithmetic",
+      "Because the right child is stored at index `2*i` instead of `2*i + 2`",
+      "To ensure `pq->capacity` is doubled before comparison"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "A node with a valid left child (`2*i + 1 < size`) might have no right child (`2*i + 2 == size`), so reading `data[right]` without bounds checking reads out-of-bounds memory",
+    explanation: "In a complete binary tree, the last internal node often has only a left child. Short-circuiting `right < pq->size` prevents dereferencing an uninitialized or out-of-bounds slot."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    level: "moderate",
+    question: "What should `pq_dequeue` return when `pq == NULL` or `pq->size == 0`?",
+    options: [
+      "`NULL` safely without modifying `pq->size` or accessing `pq->data[0]`",
+      "An uninitialized `void *` pointer from `pq->data[-1]`",
+      "The stale pointer previously stored at `pq->data[0]`",
+      "It should decrement `pq->size` to `-1` and return `pq->data[0]`"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "`NULL` safely without modifying `pq->size` or accessing `pq->data[0]`",
+    explanation: "Since `size` is an unsigned `size_t`, decrementing `0` wraps around to `SIZE_MAX`! Checking `pq == NULL || pq->size == 0` first is critical to prevent unsigned underflow and segfaults."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    level: "moderate",
+    question: "Suppose `size_t` is used for `pq->size`. What catastrophic bug occurs if you forget `if (pq->size == 0) return NULL;` before executing `pq->data[--pq->size]`?",
+    options: [
+      "Unsigned integer underflow wraps `pq->size` from `0` to `SIZE_MAX` (e.g., `18446744073709551615`), causing out-of-bounds memory access",
+      "The compiler automatically converts `size_t` to `float`",
+      "`pq->size` stops at `0` because `size_t` saturates at zero",
+      "`pq->capacity` resets to `0` automatically"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "Unsigned integer underflow wraps `pq->size` from `0` to `SIZE_MAX` (e.g., `18446744073709551615`), causing out-of-bounds memory access",
+    explanation: "Unlike signed integers, `size_t` is unsigned; decrementing `0` wraps modulo 2^64 (or 2^32), making `2*i + 1 < pq->size` true across huge garbage indices and triggering a crash."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    level: "basic",
+    question: "In an ER Triage Priority Queue, two patients arrive with the exact same priority `8`: `#104` arrives before `#109`. How can the comparator guarantee FIFO tie-breaking?",
+    options: [
+      "When priorities are equal, compare monotonic arrival `id`s and return `> 0` for the smaller `id`",
+      "Always return `0` from the comparator whenever priorities are equal",
+      "Double the queue capacity whenever two priorities match",
+      "Store both patients inside `pq->data[0]`"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "When priorities are equal, compare monotonic arrival `id`s and return `> 0` for the smaller `id`",
+    explanation: "A binary heap is not naturally stable on ties because swaps can reorder equal keys. Including a strictly increasing `id` (or timestamp) as a tie-breaker in `cmp` restores deterministic FIFO fairness."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    level: "advanced",
+    question: "If an ER Priority Queue starts with `capacity = 2`, after how many total `enqueue` operations (with zero `dequeue`s) will `capacity` become `8`?",
+    options: [
+      "On the 5th enqueue (size becomes 5, forcing capacity to double from 4 to 8)",
+      "On the 3rd enqueue",
+      "On the 4th enqueue",
+      "On the 8th enqueue"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "On the 5th enqueue (size becomes 5, forcing capacity to double from 4 to 8)",
+    explanation: "Enqueue 1 & 2 fit in cap=2. Enqueue 3 triggers 2->4. Enqueue 4 fits in cap=4 (size=4). Enqueue 5 sees size==capacity (4==4) and triggers 4->8."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    level: "moderate",
+    question: "When `pq_destroy(PriorityQueue *pq, void (*free_item)(void *))` runs while 3 items remain in the queue, why does it accept a `free_item` callback?",
+    options: [
+      "Because `PriorityQueue` only holds opaque `void *` pointers and cannot know whether items were heap-allocated individually or need custom destructor cleanup",
+      "Because `free(pq->data)` automatically frees every struct pointed to by `data[i]`",
+      "Because `free_item` is required by C99 to free `size_t` variables",
+      "To re-sort the remaining items before program exit"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "Because `PriorityQueue` only holds opaque `void *` pointers and cannot know whether items were heap-allocated individually or need custom destructor cleanup",
+    explanation: "Calling `free(pq->data)` only releases the array of pointers, not the `TriageTask` structs those pointers point to. Passing `free` (or a custom destructor) lets `pq_destroy` clean up un-dequeued payloads without leaks."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    level: "moderate",
+    question: "What happens if the caller stores pointers to stack-allocated local structs (or static constants) inside `PriorityQueue`?",
+    options: [
+      "Pass `NULL` as `free_item` to `pq_destroy`, and ensure those stack structs outlive the `PriorityQueue`",
+      "Pass `free` as `free_item` to `pq_destroy` anyway",
+      "The `PriorityQueue` automatically copies stack structs onto the heap",
+      "`pq_peek()` will return `NULL` for stack structs"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Pass `NULL` as `free_item` to `pq_destroy`, and ensure those stack structs outlive the `PriorityQueue`",
+    explanation: "Calling `free()` on stack or static addresses is undefined behavior. Passing `free_item = NULL` skips item freeing while still freeing `pq->data` and `pq` itself."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    level: "advanced",
+    question: "What is the key architectural trade-off between storing `void **data` (array of pointers) versus a contiguous `char *buffer` with `size_t elem_size` in a generic C Priority Queue?",
+    options: [
+      "`void **data` avoids copying large structs during heap swaps (swapping only 8-byte pointers), whereas a flat `char *` buffer gives better cache locality for tiny payloads",
+      "`void **data` has O(1) dequeue while flat `char *` has O(N) dequeue",
+      "Flat `char *` buffers cannot use `realloc()` to grow capacity",
+      "`void **data` does not require a comparator function pointer"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "`void **data` avoids copying large structs during heap swaps (swapping only 8-byte pointers), whereas a flat `char *` buffer gives better cache locality for tiny payloads",
+    explanation: "Swapping two pointers takes 3 register moves regardless of struct size, whereas `memcpy` of a 256-byte struct on every sift step is costly. Conversely, small structs in a flat buffer avoid extra pointer indirection."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    level: "moderate",
+    question: "In `pq_create`, why is `malloc(initial_cap * sizeof(*(pq->data)))` preferred over `malloc(initial_cap * sizeof(int))`?",
+    options: [
+      "`sizeof(*(pq->data))` evaluates to `sizeof(void *)` (8 bytes on 64-bit, 4 bytes on 32-bit), preventing buffer under-allocation on 64-bit systems",
+      "`sizeof(int)` is always larger than `sizeof(void *)`",
+      "`sizeof(*(pq->data))` allocates space for the full `TriageTask` struct directly",
+      "`sizeof(int)` causes a syntax error inside `malloc`"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "`sizeof(*(pq->data))` evaluates to `sizeof(void *)` (8 bytes on 64-bit, 4 bytes on 32-bit), preventing buffer under-allocation on 64-bit systems",
+    explanation: "On LP64 platforms (64-bit Linux/Windows), `int` is 4 bytes while `void *` is 8 bytes. Using `sizeof(*(pq->data))` binds the allocation size directly to the pointer element type and prevents heap corruption."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    level: "moderate",
+    question: "In `pq_destroy`, why is it good defensive practice to set `pq->data = NULL; pq->size = 0; pq->capacity = 0;` right before `free(pq)`?",
+    options: [
+      "It neutralizes internal metadata in case any stale reference inspects the struct, helping catch use-after-free bugs early",
+      "It forces the OS to wipe all physical RAM pages immediately",
+      "It is mandatory in C11 for `free(pq)` to compile",
+      "It shrinks the executable binary size"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "It neutralizes internal metadata in case any stale reference inspects the struct, helping catch use-after-free bugs early",
+    explanation: "Clearing internal pointers and counters before freeing prevents accidental reuse of dangling `data` pointers and makes debugging use-after-free errors immediate and deterministic."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    level: "advanced",
+    question: "Suppose we have a Max-PQ holding priorities `[9, 7, 5, 3, 2]` (0-indexed). After calling `pq_dequeue()`, which element is temporarily moved to index `0` BEFORE sift-down begins?",
+    options: [
+      "`2` (from the last occupied slot, index 4)",
+      "`7` (the left child of root)",
+      "`5` (the right child of root)",
+      "`3` (index 3)"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "`2` (from the last occupied slot, index 4)",
+    explanation: "`pq_dequeue` saves root `9`, decrements `size` from 5 to 4, and moves `data[4]` (`2`) to `data[0]`. Sift-down then swaps `2` with `7` (larger child) and then `3`, producing `[7, 3, 5, 2]`."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    level: "advanced",
+    question: "In Question 23, starting from `[9, 7, 5, 3, 2]`, what is the exact array state after `pq_dequeue()` finishes sift-down?",
+    options: [
+      "`[7, 3, 5, 2]`",
+      "`[7, 5, 3, 2]`",
+      "`[7, 2, 5, 3]`",
+      "`[5, 7, 3, 2]`"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "`[7, 3, 5, 2]`",
+    explanation: "At `i = 0` (`2`), children are `7` (idx 1) and `5` (idx 2). `7` wins, so swap `2` and `7` -> `[7, 2, 5, 3]`. At `i = 1` (`2`), only child is `3` (idx 3). `3 > 2`, so swap `2` and `3` -> `[7, 3, 5, 2]`."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    level: "basic",
+    question: "Which classic algorithms and systems directly rely on a Priority Queue backed by a binary heap?",
+    options: [
+      "Dijkstra's shortest path, Prim's MST, Huffman coding tree construction, and OS/ER task schedulers",
+      "Binary search on a static sorted array and linear stack reversal",
+      "Bubble sort and hash table chaining exclusively",
+      "Singly linked list midpoint detection using fast and slow pointers"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Dijkstra's shortest path, Prim's MST, Huffman coding tree construction, and OS/ER task schedulers",
+    explanation: "Whenever a system or algorithm repeatedly extracts the minimum-cost or maximum-priority item while dynamically inserting new candidates (Dijkstra, Prim, Huffman, schedulers), a heap-backed Priority Queue is the standard engine."
   }
 ];
 

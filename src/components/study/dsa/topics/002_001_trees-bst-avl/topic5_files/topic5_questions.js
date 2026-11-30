@@ -1,303 +1,303 @@
 const questions = [
   {
     "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "In a rooted binary tree, what is the formal definition of the Lowest Common Ancestor (LCA) of two nodes p and q?",
     "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+      "The deepest node v in the tree that has both p and q as descendants (where a node can be a descendant of itself)",
+      "The node closest to the root with the smallest numerical key",
+      "The midpoint node along an inorder traversal between p and q",
+      "The direct parent of whichever node has smaller depth"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    "answer": "The deepest node v in the tree that has both p and q as descendants (where a node can be a descendant of itself)",
+    "explanation": "LCA is the lowest (deepest / farthest from root) node that sits on the paths from the root to both p and q, allowing a node to count as its own ancestor."
   },
   {
     "id": 2,
-    "question": "In \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
+    "question": "What key property of a Binary Search Tree (BST) allows LCA to be computed in O(h) time instead of O(N)?",
     "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+      "Global key ordering: left subtree keys are smaller than root and right subtree keys are larger, so we know which branch holds p and q without exploring both",
+      "Every BST is guaranteed to be a complete binary tree",
+      "BST nodes store direct pointers to their ancestors by default",
+      "BSTs forbid nodes from having more than one child"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    "answer": "Global key ordering: left subtree keys are smaller than root and right subtree keys are larger, so we know which branch holds p and q without exploring both",
+    "explanation": "Because all left descendants are < root->data and all right descendants are > root->data, comparing p and q against root->data immediately eliminates an entire subtree."
   },
   {
     "id": 3,
-    "question": "Why must dynamic memory allocations in \"Binary Trees, BST & AVL Self-Balancing Trees\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
+    "question": "During BST LCA traversal at node curr, when do we know curr is the split point (LCA)?",
     "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+      "When p and q do not both lie strictly to the left or strictly to the right of curr (assuming both exist in the BST)",
+      "Only when curr->left == p and curr->right == q directly",
+      "Whenever curr is a leaf node",
+      "Only when curr->data equals the arithmetic mean of p and q"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    "answer": "When p and q do not both lie strictly to the left or strictly to the right of curr (assuming both exist in the BST)",
+    "explanation": "If one target is <= curr->data and the other is >= curr->data, their search paths diverge at curr (or one equals curr), making curr the deepest common ancestor."
   },
   {
     "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "Why can the iterative BST LCA algorithm run in O(1) auxiliary space while the recursive General Binary Tree LCA needs O(h) space?",
     "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+      "BST LCA only follows one branch per step (tail-like single path), whereas General Binary Tree LCA must explore both left and right subtrees and remember pending branches on the call stack",
+      "C compilers automatically convert all general binary trees into arrays",
+      "Iterative BST LCA modifies node values in place to erase visited paths",
+      "General Binary Tree LCA requires sorting all nodes in a hash table first"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    "answer": "BST LCA only follows one branch per step (tail-like single path), whereas General Binary Tree LCA must explore both left and right subtrees and remember pending branches on the call stack",
+    "explanation": "In a BST, a single `curr` pointer walks down one root-to-LCA path in a `while` loop. In an unordered binary tree, recursion must backtrack after searching the left subtree to inspect the right subtree."
   },
   {
     "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "In a BST containing root 50, left child 30 (with children 20 and 40), and right child 70, what is LCA(20, 40) and how many nodes does iterative BST LCA inspect?",
     "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+      "LCA is 30; it inspects 2 nodes (50 -> 30)",
+      "LCA is 50; it inspects 1 node (50)",
+      "LCA is 30; it inspects all 5 nodes",
+      "LCA is 20; it inspects 3 nodes (50 -> 30 -> 20)"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    "answer": "LCA is 30; it inspects 2 nodes (50 -> 30)",
+    "explanation": "At 50, both 20 and 40 are < 50 so we move left to 30. At 30, 20 < 30 < 40 (split!), so we immediately return 30."
   },
   {
     "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "Suppose node 30 is the direct parent of node 45 in a BST (with root 50). What is LCA(30, 45)?",
     "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+      "30, because a node is considered a descendant/ancestor of itself",
+      "50, because the common ancestor must be strictly above both nodes",
+      "45, because 45 is deeper than 30",
+      "NULL, because an ancestor cannot be one of the query nodes"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    "answer": "30, because a node is considered a descendant/ancestor of itself",
+    "explanation": "By definition, every node is an ancestor of itself. At 30, p=30 matches curr->data while q=45 > 30, so the split condition triggers and returns 30."
   },
   {
     "id": 7,
-    "question": "In \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\", what is the primary state transition or recursion step?",
+    "question": "What happens if you run the BST split comparison algorithm on a General Binary Tree whose keys are NOT ordered as a BST?",
     "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+      "It can step into the wrong subtree based on value comparison and return a completely wrong node or NULL",
+      "It still returns the exact LCA, just in O(N) time",
+      "It automatically rebalances the tree into a BST",
+      "It causes a compile-time error in C"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    "answer": "It can step into the wrong subtree based on value comparison and return a completely wrong node or NULL",
+    "explanation": "Without the BST invariant, `p < root->data` does NOT mean `p` is in `root->left`. Stepping left blindly misses nodes placed in the right subtree."
   },
   {
     "id": 8,
-    "question": "When executing pointer updates in \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\", why is update ordering critical?",
+    "question": "In the classic General Binary Tree recursive LCA, if the left recursive call returns non-NULL and the right recursive call ALSO returns non-NULL for a node `root`, what does that prove?",
     "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+      "One target lives in root->left and the other lives in root->right, so `root` is their Lowest Common Ancestor",
+      "Both p and q were found inside root->left",
+      "Neither p nor q exists in the tree",
+      "The tree contains duplicate keys"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    "answer": "One target lives in root->left and the other lives in root->right, so `root` is their Lowest Common Ancestor",
+    "explanation": "Because bottom-up recursion returns non-NULL only when at least one target exists in that subtree, both sides returning non-NULL proves `root` is the exact point where their paths split."
   },
   {
     "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "What bug occurs in the naive 6-line General Binary Tree LCA (`if (!root || root->data == p || root->data == q) return root;`) when `p` is in the tree but `q` is NOT in the tree?",
     "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+      "It falsely returns the node for `p` as the LCA even though `q` does not exist anywhere in the tree",
+      "It enters an infinite loop and crashes with stack overflow",
+      "It always returns NULL",
+      "It deletes `p` from the tree"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    "answer": "It falsely returns the node for `p` as the LCA even though `q` does not exist anywhere in the tree",
+    "explanation": "The short-circuit `if (root->data == p) return root` stops exploring `root`'s subtrees and assumes `q` exists elsewhere; if `q` is absent, `p` bubbles all the way up as a false positive."
   },
   {
     "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "How do you safely handle the missing-key corner case in General Binary Tree LCA?",
     "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+      "Use full post-order traversal (recurse both children BEFORE returning on match) and maintain `foundP` and `foundQ` boolean flags, returning NULL unless both are true",
+      "Assume `root` is the LCA whenever `leftRes == NULL && rightRes == NULL`",
+      "Replace `NULL` returns with `-1` integer literals",
+      "Skip checking `root->right` whenever `root->left` is non-empty"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    "answer": "Use full post-order traversal (recurse both children BEFORE returning on match) and maintain `foundP` and `foundQ` boolean flags, returning NULL unless both are true",
+    "explanation": "Visiting both subtrees even after hitting `p` guarantees we still discover `q` if `q` is a descendant of `p`, and checking `foundP && foundQ` at the top rejects missing keys."
   },
   {
     "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "How do you handle the missing-key corner case in the iterative BST LCA algorithm?",
     "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+      "Verify `containsBST(root, p) && containsBST(root, q)` in O(h) time before (or alongside) returning the split node",
+      "No extra check is needed; BST split always returns NULL if a key is missing",
+      "Sort the tree into an array first",
+      "Only check whether `p < q`"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    "answer": "Verify `containsBST(root, p) && containsBST(root, q)` in O(h) time before (or alongside) returning the split node",
+    "explanation": "If `p = 20` exists on the left of `50` and `q = 999` is absent, `50` sees `20 < 50 < 999` and would falsely claim `50` is the LCA unless existence is verified!"
   },
   {
     "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "What is the worst-case time complexity of BST LCA when nodes are inserted in strictly ascending order (creating a right-skewed tree of N nodes)?",
     "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+      "O(N), because the tree height h degrades to N - 1",
+      "O(log N), because BSTs are always balanced",
+      "O(1), because the root is always the LCA",
+      "O(N log N)"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    "answer": "O(N), because the tree height h degrades to N - 1",
+    "explanation": "BST LCA runs in O(h) time. In an unbalanced skewed BST, h = N - 1, so finding the split point can traverse up to N nodes. In an AVL tree, h = O(log N)."
   },
   {
     "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
+    "question": "Why is an iterative BST LCA preferred over a recursive BST LCA in production C systems when handling very deep unbalanced trees?",
     "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+      "Iterative LCA uses O(1) stack memory and cannot trigger a call-stack overflow even if height h approaches hundreds of thousands",
+      "Iterative LCA has asymptotically faster O(1) time complexity",
+      "Recursive BST LCA cannot handle negative integers",
+      "C99 forbids tail recursion on struct pointers"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    "answer": "Iterative LCA uses O(1) stack memory and cannot trigger a call-stack overflow even if height h approaches hundreds of thousands",
+    "explanation": "Each recursive call pushes a stack frame (~32-64 bytes). On a skewed tree of 500,000 nodes, recursion can overflow the OS thread stack, whereas an iterative loop uses zero stack growth."
   },
   {
     "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
+    "question": "In the Path Comparison method for General Binary Tree LCA, if path(p) = [10, 30, 20, 50] and path(q) = [10, 30, 40], what is LCA(p, q)?",
     "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+      "30, because it is the last common node before the paths diverge at index 2 (20 vs 40)",
+      "10, because it is the first node in both paths",
+      "20, because path(p) is longer",
+      "40, because it is the last element of path(q)"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    "answer": "30, because it is the last common node before the paths diverge at index 2 (20 vs 40)",
+    "explanation": "Comparing prefixes: index 0 matches (10), index 1 matches (30), index 2 differs (20 != 40). The last matching element (30) is the deepest common ancestor."
   },
   {
     "id": 15,
-    "question": "What happens if a recursive function in \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\" lacks a proper base termination condition?",
+    "question": "Given the depths of nodes p, q, and their LCA v, what is the exact formula for the shortest path distance (in edges) between p and q in a binary tree?",
     "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+      "depth(p) + depth(q) - 2 * depth(v)",
+      "depth(p) + depth(q) - depth(v)",
+      "|depth(p) - depth(q)|",
+      "depth(p) * depth(q) - depth(v)"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    "answer": "depth(p) + depth(q) - 2 * depth(v)",
+    "explanation": "Walking from p up to LCA(p, q) takes depth(p) - depth(v) edges, and walking from LCA down to q takes depth(q) - depth(v) edges; summing gives depth(p) + depth(q) - 2 * depth(v)."
   },
   {
     "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "If every node in a binary tree stores a `parent` pointer, how can you find LCA(p, q) in O(h) time and O(1) auxiliary space without knowing node keys?",
     "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+      "Use the two-pointer intersection trick (walk `a` and `b` upward; when one reaches NULL, redirect it to the other's start node) until `a == b`",
+      "Perform a level-order BFS using a dynamic queue",
+      "Convert the tree into an adjacency matrix",
+      "Use preorder traversal from the root"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    "answer": "Use the two-pointer intersection trick (walk `a` and `b` upward; when one reaches NULL, redirect it to the other's start node) until `a == b`",
+    "explanation": "Just like finding the intersection of two linked lists, redirecting each pointer upon hitting NULL equalizes their remaining path lengths so both meet at the LCA in at most 2h steps."
   },
   {
     "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\"?",
+    "question": "In an AVL self-balancing BST with N = 1,048,575 nodes, approximately how many comparisons does BST LCA perform in the worst case vs General Binary Tree LCA?",
     "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+      "BST LCA inspects ~20 nodes (O(log N)), whereas General Binary Tree LCA may inspect all ~1,048,575 nodes (O(N))",
+      "Both inspect ~20 nodes",
+      "Both inspect all ~1,048,575 nodes",
+      "BST LCA inspects ~1,048,575 nodes while General Binary Tree LCA inspects ~20"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    "answer": "BST LCA inspects ~20 nodes (O(log N)), whereas General Binary Tree LCA may inspect all ~1,048,575 nodes (O(N))",
+    "explanation": "log2(1,048,576) = 20. An AVL tree caps height at O(log N), making BST LCA roughly 50,000x fewer node visits than an O(N) unordered tree scan."
   },
   {
     "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
+    "question": "In the General Binary Tree post-order LCA, why must we check `root->data == p` AFTER recursing into `root->left` and `root->right` when tracking `foundP` and `foundQ`?",
     "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+      "So that if `p` is an ancestor of `q`, the recursion still visits `q` inside `p`'s subtree and sets `foundQ = true` before returning `p`",
+      "Because C forbids reading `root->data` before recursive calls",
+      "To reverse the order of nodes in the output",
+      "To convert post-order into level-order traversal"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    "answer": "So that if `p` is an ancestor of `q`, the recursion still visits `q` inside `p`'s subtree and sets `foundQ = true` before returning `p`",
+    "explanation": "If you return immediately on `root->data == p`, any descendant `q` hiding below `p` is never visited, leaving `foundQ == false` and causing a false NULL result!"
   },
   {
     "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
+    "question": "Which real-world developer tool directly relies on the Lowest Common Ancestor concept when merging two branches?",
     "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+      "Git (`git merge-base`), which finds the most recent common ancestor commit of two branch tips for a 3-way merge",
+      "The `chmod` file permission utility",
+      "A TCP checksum generator",
+      "A single-pass lexical scanner"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    "answer": "Git (`git merge-base`), which finds the most recent common ancestor commit of two branch tips for a 3-way merge",
+    "explanation": "Git finds the merge base (LCA in the commit history graph) between two branches so it can compare both branches against their shared starting snapshot."
   },
   {
     "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
+    "question": "Suppose `p == q` and `p` exists in the tree. What should `LCA(root, p, p)` return?",
     "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+      "The node containing `p` itself",
+      "The parent of `p`",
+      "The root of the entire tree",
+      "NULL"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    "answer": "The node containing `p` itself",
+    "explanation": "Since a node is an ancestor of itself, the deepest node that is an ancestor of both `p` and `p` is `p` itself."
   },
   {
     "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
+    "question": "In the C implementation of `lcaBSTIterative(const TreeNode *root, int p, int q)`, why is `const TreeNode *` used for the parameter and return type?",
     "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+      "It communicates read-only intent to the compiler and callers, guaranteeing LCA lookup never mutates tree pointers or node data",
+      "It moves the tree from heap RAM to CPU ROM",
+      "It doubles the size of each pointer on 64-bit systems",
+      "It prevents `curr = curr->left` from compiling"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    "answer": "It communicates read-only intent to the compiler and callers, guaranteeing LCA lookup never mutates tree pointers or node data",
+    "explanation": "`const TreeNode *` declares a mutable pointer to a constant `TreeNode`, allowing `curr` to traverse down the tree while preventing accidental writes to `curr->data` or child links."
   },
   {
     "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\" to detect memory leaks and boundary violations at runtime?",
+    "question": "What happens if a BST allows duplicate keys and `p` and `q` both equal a duplicated key located at different depths?",
     "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+      "Standard BST split logic stops at the upper copy and may miss a valid pair deeper down; general-tree or tie-breaking rules are needed",
+      "Standard BST split logic automatically returns the deeper copy",
+      "Duplicate keys cannot exist in C structs",
+      "The time complexity improves to O(1)"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    "answer": "Standard BST split logic stops at the upper copy and may miss a valid pair deeper down; general-tree or tie-breaking rules are needed",
+    "explanation": "Unique-key BST split assumes at most one node matches `p` or `q`. With duplicates, the upper matching node breaks early, so node-pointer identity (not just value) matters."
   },
   {
     "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees\" actively applied?",
+    "question": "When comparing General Binary Tree LCA approaches, what is the advantage of Bottom-Up Post-Order Recursion over the Two-Path Array Comparison approach?",
     "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+      "Bottom-Up recursion makes a single traversal pass and avoids allocating extra path arrays (`pathP[]`, `pathQ[]`)",
+      "Bottom-Up recursion runs in O(log N) time on arbitrary unordered trees",
+      "Bottom-Up recursion uses O(1) space even on skewed trees",
+      "Path Comparison cannot find the LCA when one node is an ancestor of the other"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    "answer": "Bottom-Up recursion makes a single traversal pass and avoids allocating extra path arrays (`pathP[]`, `pathQ[]`)",
+    "explanation": "Path Comparison traverses the tree up to twice and needs two auxiliary O(h) buffers, whereas post-order recursion resolves the LCA in one pass using only the call stack."
   },
   {
     "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
+    "question": "When freeing both the BST and General Binary Tree at the end of a C program, which traversal order must `freeTree(TreeNode *root)` use?",
     "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+      "Post-order (free left subtree, free right subtree, then free root) so child pointers are not dereferenced after the parent is freed",
+      "Pre-order (free root first, then read root->left and root->right)",
+      "Level-order without a queue",
+      "Only free the root node; the OS frees children immediately on `free(root)`"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    "answer": "Post-order (free left subtree, free right subtree, then free root) so child pointers are not dereferenced after the parent is freed",
+    "explanation": "Freeing a parent before reading `root->left` and `root->right` causes a Use-After-Free bug. Post-order guarantees every child is deallocated before its parent."
   },
   {
     "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
+    "question": "What is the key architectural lesson Sukanta Sir emphasizes when comparing BST LCA vs General Binary Tree LCA?",
     "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+      "Data structure invariants (like BST ordering) directly determine algorithm efficiency: exploiting structural guarantees drops complexity from O(N) full-tree search to O(h) guided descent",
+      "General binary tree algorithms should always be preferred because they are shorter",
+      "BST LCA is always O(1) regardless of tree height",
+      "Recursion is always faster than iteration in C"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    "answer": "Data structure invariants (like BST ordering) directly determine algorithm efficiency: exploiting structural guarantees drops complexity from O(N) full-tree search to O(h) guided descent",
+    "explanation": "Understanding *why* BST allows pruning half the tree at every step while an unordered tree forces visiting both subtrees is the core lesson connecting structure invariants to asymptotic speed."
   }
 ];
 

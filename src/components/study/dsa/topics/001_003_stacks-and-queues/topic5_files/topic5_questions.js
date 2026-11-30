@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "Why does a simple integer counter fail to validate mixed bracket strings like '([)]'?",
+    options: [
+      "A counter tracks only bracket quantity, not the Last-In First-Out nesting order of different bracket types",
+      "Integer counters overflow after 10 characters in C",
+      "Counters cannot count square brackets in ASCII",
+      "The C compiler forbids using counters inside while loops"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "A counter tracks only bracket quantity, not the Last-In First-Out nesting order of different bracket types",
+    explanation: "In '([)]', both '(' / ')' and '[' / ']' have matching counts of 1 each, yet '[' was opened most recently and must be closed before '('. Only a LIFO stack preserves this nesting order."
   },
   {
-    "id": 2,
-    "question": "In \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "In the stack-based Valid Parentheses algorithm, what action do we take whenever we read an opening bracket ('(', '[', or '{')?",
+    options: [
+      "Push the opening bracket onto the stack as an unfinished scope",
+      "Pop the top element from the stack immediately",
+      "Ignore it and jump to the next closing bracket",
+      "Clear the entire stack and reset top to -1"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "Push the opening bracket onto the stack as an unfinished scope",
+    explanation: "Every opening bracket starts a new scope that must be closed later in reverse order, so we push it onto the stack."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Stacks, Queues & Priority Buffers\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "When tracing '{[()]}' character by character, what is the maximum number of elements stored on the stack at any single moment?",
+    options: [
+      "3",
+      "6",
+      "1",
+      "0"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "3",
+    explanation: "After reading '{', '[', and '(', the stack holds 3 openers: ['{', '[', '(']. Then ')', ']', and '}' pop them one by one down to 0."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "During verification of '([)]', at which index and character does the algorithm detect an invalid mismatch?",
+    options: [
+      "Index 2 (')'), because the stack top is '[' instead of '('",
+      "Index 0 ('('), because '(' cannot start an expression",
+      "Index 3 (']'), because the stack is already empty",
+      "It never detects an error and returns VALID"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "Index 2 (')'), because the stack top is '[' instead of '('",
+    explanation: "At index 0 '(' is pushed, at index 1 '[' is pushed, and at index 2 ')' tries to match the top '[' — which fails immediately."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "What happens if we read a closing bracket like ')' while the stack is completely empty (for example, the string ')(')?",
+    options: [
+      "The string is immediately INVALID because there is no matching opener on the stack",
+      "We push ')' onto the stack and wait for a '(' later",
+      "We skip ')' and continue scanning the rest of the string",
+      "We allocate a larger stack with realloc()"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "The string is immediately INVALID because there is no matching opener on the stack",
+    explanation: "A closer cannot appear before its corresponding opener. Checking isEmpty() before popping prevents stack underflow and immediately reports INVALID."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "If the input string is '(((' and the loop reaches the null terminator '\\0' without a mismatch inside the loop, why is the string still INVALID?",
+    options: [
+      "Because the stack is NOT empty at the end — three unclosed '(' remain on the stack",
+      "Because '(' cannot appear three times in a row",
+      "Because strlen() returns 0 for '((('",
+      "Because odd indices are always ignored in C strings"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "Because the stack is NOT empty at the end — three unclosed '(' remain on the stack",
+    explanation: "Finishing the loop only guarantees no wrong closers were seen. We must also check isStackEmpty(st) at the end to verify no openers were left unclosed."
   },
   {
-    "id": 7,
-    "question": "In \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "What should verifyParentheses(\"\") return for an empty string in standard bracket verification?",
+    options: [
+      "true (VALID), because there are zero unmatched or unclosed brackets",
+      "false (INVALID), because the stack was never used",
+      "NULL pointer error",
+      "Undefined behavior in C"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "true (VALID), because there are zero unmatched or unclosed brackets",
+    explanation: "The loop runs 0 times, no mismatches occur, and isStackEmpty(st) is true — an empty expression is vacuously balanced."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "In C, why must destroyCharStack(st) be called BEFORE every 'return false' inside the verification loop?",
+    options: [
+      "To prevent heap memory leaks when returning early on a bracket mismatch",
+      "Because C forbids returning false without calling free() by syntax rule",
+      "To erase the input string from read-only memory",
+      "Because printf() will not flush unless free() is called first"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "To prevent heap memory leaks when returning early on a bracket mismatch",
+    explanation: "If the function allocates st and st->data with malloc() and returns early on a mismatch without freeing them, those heap blocks remain leaked."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "What is the worst-case time complexity of Valid Parentheses verification for an expression of length N?",
+    options: [
+      "O(N), because each character is pushed and popped at most once",
+      "O(N^2), because every closer searches the whole stack linearly",
+      "O(log N), because brackets are checked by binary search",
+      "O(1), regardless of string length"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "O(N), because each character is pushed and popped at most once",
+    explanation: "Each of the N characters triggers at most one O(1) push or one O(1) pop and comparison, giving O(N) total time."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "Which input string triggers the worst-case O(N) auxiliary space usage in Valid Parentheses verification?",
+    options: [
+      "A string of N consecutive openers like '((((((('",
+      "A string of alternating pairs like '()()()()'",
+      "A string starting with a closer like ')(()'",
+      "An empty string ''"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "A string of N consecutive openers like '((((((('",
+    explanation: "Alternating pairs '()()()' keep stack depth at most 1 (O(1) space), whereas '(((((((' pushes every character onto the stack, requiring O(N) space."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "If a string contains ONLY bracket characters and its length N is odd (e.g., 5 or 7), what can we conclude immediately?",
+    options: [
+      "It must be INVALID, because balanced pairs always come in multiples of 2",
+      "It is always VALID if the middle character is '('",
+      "It requires O(N^2) stack space to verify",
+      "Only '{' brackets can have odd length"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "It must be INVALID, because balanced pairs always come in multiples of 2",
+    explanation: "Every opener needs exactly one matching closer, so a pure-bracket balanced string must have an even length."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "What does a Stack Frame (activation record) on the C Call Stack typically store for each active function call?",
+    options: [
+      "Return address, saved frame/base pointer, function parameters, and local variables",
+      "Only the function's source code text in ASCII",
+      "Every global variable declared in the entire program",
+      "All heap blocks allocated by malloc() across the OS"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "Return address, saved frame/base pointer, function parameters, and local variables",
+    explanation: "Each function invocation pushes its own activation record containing where to return when done, its local variables, and its arguments."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "In what order are function call frames pushed onto and popped from the C Call Stack?",
+    options: [
+      "LIFO (Last-In, First-Out): the most recently called function must finish and return first",
+      "FIFO (First-In, First-Out): main() always finishes before its helper functions",
+      "Alphabetical order of function names",
+      "Random order chosen by the CPU scheduler"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "LIFO (Last-In, First-Out): the most recently called function must finish and return first",
+    explanation: "If main() calls foo() and foo() calls bar(), bar() must complete and pop its frame before control resumes inside foo()."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "What is the most common programming mistake that triggers a recursive Stack Overflow in C?",
+    options: [
+      "Missing or unreachable base case, causing the function to keep pushing frames endlessly",
+      "Using printf() inside main()",
+      "Freeing a pointer with free(ptr)",
+      "Declaring an int variable inside a for loop"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "Missing or unreachable base case, causing the function to keep pushing frames endlessly",
+    explanation: "Without a reachable stopping condition (base case), recursion never begins unwinding and keeps consuming stack frames until the stack limit is breached."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "What happens at the Operating System level when a C program's Call Stack overflows past its allocated region?",
+    options: [
+      "The stack pointer touches the unmapped Guard Page, causing the OS to kill the process with SIGSEGV (Segmentation Fault) or Stack Overflow",
+      "The OS silently moves the function frames onto the hard drive and continues normally",
+      "The C compiler automatically converts recursion into a while loop at runtime",
+      "All local variables become global variables"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "The stack pointer touches the unmapped Guard Page, causing the OS to kill the process with SIGSEGV (Segmentation Fault) or Stack Overflow",
+    explanation: "Operating systems place a protected guard page right after the thread's stack boundary. Writing into it raises a hardware memory fault."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "Why does declaring `int arr[10000000];` as a local variable inside a C function often crash immediately before any recursion occurs?",
+    options: [
+      "A 40 MB local array on the Call Stack exceeds the typical 1 MB to 8 MB default thread stack size",
+      "C arrays cannot have more than 100 elements",
+      "Local variables are stored inside the CPU instruction cache",
+      "The int type is always 64 bytes in C"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "A 40 MB local array on the Call Stack exceeds the typical 1 MB to 8 MB default thread stack size",
+    explanation: "Large buffers belong on the heap via malloc()/calloc(), because the OS thread stack has a relatively small fixed limit (often ~1-2 MB on Windows, ~8 MB on Linux)."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "In our C Call Stack simulator, why do we model frames inside a bounded `CallStackSim` struct with `maxFrames` instead of calling an infinite recursive function directly?",
+    options: [
+      "So we can inspect each frame push, byte count, and exact overflow boundary safely without crashing the process with SIGSEGV",
+      "Because C does not allow a function to call itself",
+      "Because structs cannot be allocated on the heap",
+      "Because recursion only works in Python, not in C"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "So we can inspect each frame push, byte count, and exact overflow boundary safely without crashing the process with SIGSEGV",
+    explanation: "Simulating the call stack in a bounded struct lets students watch frames build up, measure total bytes, and see the overflow guard catch the breach gracefully."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "When `recurse(3)` runs with a valid base case `if (n <= 0) return;` and pushes `recurse(3)`, `recurse(2)`, `recurse(1)`, `recurse(0)`, in what order are the frames popped?",
+    options: [
+      "recurse(0), then recurse(1), then recurse(2), then recurse(3)",
+      "recurse(3), then recurse(2), then recurse(1), then recurse(0)",
+      "recurse(0) and recurse(3) are popped simultaneously",
+      "Frames are never popped once pushed"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "recurse(0), then recurse(1), then recurse(2), then recurse(3)",
+    explanation: "Unwinding strictly reverses the call order (LIFO): the deepest base-case frame returns first, unwinding back to the original caller."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "In `CharStack`, why do we initialize `st->top = -1` when creating an empty stack?",
+    options: [
+      "So the first push increments top to 0 (`st->data[++(st->top)] = ch`), matching 0-based array indexing",
+      "Because C arrays start at index -1",
+      "Because -1 means the stack is completely full",
+      "To force realloc() on the first push"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "So the first push increments top to 0 (`st->data[++(st->top)] = ch`), matching 0-based array indexing",
+    explanation: "With top = -1 meaning empty, pre-incrementing top lands directly at index 0 for the first item, and `top + 1` always equals the current item count."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "How should non-bracket characters (like spaces, letters, or '+' in `{a + [b * (c - d)]}`) be handled during Valid Parentheses checking?",
+    options: [
+      "Skip non-bracket characters and only push/pop when encountering openers or closers",
+      "Push every letter and digit onto the stack too",
+      "Immediately return false if any space or letter appears",
+      "Replace all letters with '(' before scanning"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "Skip non-bracket characters and only push/pop when encountering openers or closers",
+    explanation: "In compilers and expression checkers, operands and operators do not affect bracket pairing, so ignoring non-delimiter characters validates real math/code expressions."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "If `pushChar` doubles `capacity` with `realloc()` when `top + 1 >= capacity`, what happens if `realloc()` returns `NULL`?",
+    options: [
+      "Assigning to a temporary pointer `grown` preserves the original `st->data` pointer so it can still be freed safely without leaking",
+      "The original `st->data` pointer is automatically freed by C",
+      "Assigning `st->data = realloc(st->data, ...)` directly never causes leaks",
+      "The stack continues writing past the end of capacity safely"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Assigning to a temporary pointer `grown` preserves the original `st->data` pointer so it can still be freed safely without leaking",
+    explanation: "If realloc() fails, it returns NULL WITHOUT freeing the old block. Saving to `grown` first prevents overwriting and losing the only pointer to `st->data`."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "Which of the following bracket strings is VALID?",
+    options: [
+      "'{[()()]}'",
+      "'[(])'",
+      "'{{}[}'",
+      "'][()'"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "'{[()()]}'",
+    explanation: "In '{[()()]}', each '(' closes with ')' inside '[...]', which closes with ']' inside '{...}', leaving the stack empty at the end."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "If each stack frame takes 48 bytes and a simulated stack has a 240-byte limit (5 frames), what happens on the 6th recursive call?",
+    options: [
+      "Stack Overflow occurs because pushing a 6th frame would require 288 bytes, exceeding the 240-byte limit",
+      "The 6th frame overwrites main() and succeeds",
+      "The frame size shrinks to 8 bytes automatically",
+      "The 5th frame is silently deleted to make room"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Stack Overflow occurs because pushing a 6th frame would require 288 bytes, exceeding the 240-byte limit",
+    explanation: "5 frames x 48 bytes = 240 bytes (100% full). Attempting a 6th push hits the boundary (`sp + 1 >= maxFrames`) and triggers Stack Overflow."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "How can a developer eliminate Call Stack Overflow risk when converting a deep linear recursion (like DFS on a 1,000,000-node linked list) in C?",
+    options: [
+      "Rewrite the recursion as an iterative loop using an explicit heap-allocated stack (`malloc`)",
+      "Pass more parameters to the recursive function",
+      "Declare a larger array inside the recursive function",
+      "Remove the base case so the function runs faster"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "Rewrite the recursion as an iterative loop using an explicit heap-allocated stack (`malloc`)",
+    explanation: "The heap can grow to gigabytes of available RAM, whereas the OS call stack is typically capped at a few megabytes. Explicit heap stacks prevent stack overflow on deep inputs."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "Why does `matchesPair('(', ']')` return false even though both are brackets?",
+    options: [
+      "Parentheses '(' must close with ')', whereas ']' only closes square brackets '['",
+      "ASCII value of '(' is smaller than ']'",
+      "Square brackets have higher precedence than parentheses in C",
+      "The stack only allows one bracket type per program"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Parentheses '(' must close with ')', whereas ']' only closes square brackets '['",
+    explanation: "Bracket verification enforces both LIFO order and exact delimiter type matching: `()` , `[]` , and `{}`."
   }
 ];
 

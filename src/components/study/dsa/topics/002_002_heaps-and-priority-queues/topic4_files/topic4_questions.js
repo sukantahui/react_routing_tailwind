@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "What fundamental property guarantees that Huffman codes can be decoded unambiguously without delimiter characters between symbols?",
+    options: [
+      "The Prefix-Free Property: no symbol's codeword is a prefix of any other symbol's codeword",
+      "Every symbol is encoded using an identical fixed bit width",
+      "All codewords always begin with a 1-bit parity flag",
+      "Symbols are sorted alphabetically inside the compressed bitstream"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "The Prefix-Free Property: no symbol's codeword is a prefix of any other symbol's codeword",
+    explanation: "Because real symbols are placed exclusively at the leaves of the Huffman binary tree, no leaf can be an ancestor of another leaf, ensuring no codeword is a prefix of another."
   },
   {
-    "id": 2,
-    "question": "In \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "Why does Huffman Coding place all input characters strictly at leaf nodes rather than internal nodes?",
+    options: [
+      "An internal node represents an ancestor path prefix; placing a symbol there would make its code a prefix of its descendants' codes",
+      "Internal nodes cannot store char fields in C structs",
+      "Min-Heaps only allow leaf nodes to be extracted",
+      "It reduces the number of tree nodes from 2k to k"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "An internal node represents an ancestor path prefix; placing a symbol there would make its code a prefix of its descendants' codes",
+    explanation: "If an internal node held a character with code '10' and a descendant leaf had code '101', the decoder reading '101' would not know whether to stop at '10' or continue to '101'."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Heaps, Priority Queues & Huffman Coding\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "Given k >= 1 distinct characters with non-zero frequency, how many total nodes exist in the completed Huffman tree?",
+    options: [
+      "2k - 1 nodes (k leaves and k - 1 internal nodes)",
+      "2k + 1 nodes",
+      "k * log2(k) nodes",
+      "k nodes total"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "2k - 1 nodes (k leaves and k - 1 internal nodes)",
+    explanation: "Every greedy merge combines 2 existing nodes under 1 new internal parent. To reduce k trees down to 1 root takes k - 1 merges, creating k - 1 internal nodes plus the k original leaves."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "During Huffman tree construction using a Min-Heap of k initial symbols, how many times is `extractMin` called in total across the merge loop?",
+    options: [
+      "2(k - 1) times",
+      "k times",
+      "k - 1 times",
+      "k * (k - 1) times"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "2(k - 1) times",
+    explanation: "Each of the k - 1 merge iterations extracts the two smallest nodes from the Min-Heap (2 extractMin calls) and inserts 1 combined parent node, giving 2(k - 1) extractions in the merge loop."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "For the classic frequency set {a:5, b:9, c:12, d:13, e:16, f:45}, which two nodes are merged in the very first step?",
+    options: [
+      "'a' (5) and 'b' (9) to form an internal node of weight 14",
+      "'e' (16) and 'f' (45) to form an internal node of weight 61",
+      "'c' (12) and 'd' (13) to form an internal node of weight 25",
+      "'a' (5) and 'f' (45) to form an internal node of weight 50"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "'a' (5) and 'b' (9) to form an internal node of weight 14",
+    explanation: "Huffman's greedy rule always extracts the two smallest-frequency nodes first. Among {5, 9, 12, 13, 16, 45}, the two minimums are 5 ('a') and 9 ('b')."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "Using the frequency set {a:5, b:9, c:12, d:13, e:16, f:45} (100 total characters), what is the minimum total number of bits produced by Huffman coding?",
+    options: [
+      "224 bits",
+      "300 bits",
+      "256 bits",
+      "180 bits"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "224 bits",
+    explanation: "Lengths are f:1 (45*1=45), c:3 (12*3=36), d:3 (13*3=39), e:3 (16*3=48), a:4 (5*4=20), b:4 (9*4=36). Sum = 45 + 36 + 39 + 48 + 20 + 36 = 224 bits, compared to 300 bits for 3-bit fixed encoding."
   },
   {
-    "id": 7,
-    "question": "In \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "In the second merge step for {a:5, b:9, c:12, d:13, e:16, f:45} (after a:5 and b:9 merge into 14), which two nodes are extracted next?",
+    options: [
+      "'c' (12) and 'd' (13) to form an internal node of weight 25",
+      "Internal node (14) and 'c' (12) to form weight 26",
+      "Internal node (14) and 'e' (16) to form weight 30",
+      "'d' (13) and 'e' (16) to form weight 29"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "'c' (12) and 'd' (13) to form an internal node of weight 25",
+    explanation: "After step 1, the Min-Heap holds {12, 13, 14, 16, 45}. The two smallest weights are 12 ('c') and 13 ('d'), which merge into weight 25."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "Why is a binary Min-Heap preferred over re-sorting an array at every merge step?",
+    options: [
+      "Min-Heap reduces the tree construction time from O(k^2 log k) to O(k log k)",
+      "Min-Heap guarantees the output string is always shorter than the header",
+      "Arrays cannot store pointers to tree structs in C",
+      "Min-Heap eliminates the need for DFS during code generation"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "Min-Heap reduces the tree construction time from O(k^2 log k) to O(k log k)",
+    explanation: "Extracting two minimums and inserting one merged node takes O(log k) per step in a Min-Heap across k - 1 steps -> O(k log k), whereas re-sorting at each step takes O(k^2 log k)."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "What is the maximum capacity ever needed for the Min-Heap array when compressing an arbitrary ASCII/byte stream?",
+    options: [
+      "k (at most 256 for 8-bit bytes), because every merge removes 2 nodes and adds 1, shrinking heap size by 1",
+      "2k - 1, because internal nodes are also inserted into the heap",
+      "N (the total length of the input string)",
+      "2^k, because tree height can grow exponentially"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "k (at most 256 for 8-bit bytes), because every merge removes 2 nodes and adds 1, shrinking heap size by 1",
+    explanation: "The heap starts with k leaves. Each iteration extracts 2 nodes and inserts 1 merged node, so heap size strictly decreases (k, k-1, ..., 1) and never exceeds k."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "What critical bug occurs if a C program counts frequencies using `freq[str[i]]++` on a string containing bytes >= 128 without casting?",
+    options: [
+      "On platforms with signed char, str[i] is negative (-128..-1), causing out-of-bounds negative array indexing",
+      "The compiler refuses to compile any array indexed by char",
+      "Frequency counts wrap around at 127",
+      "malloc automatically frees the array"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "On platforms with signed char, str[i] is negative (-128..-1), causing out-of-bounds negative array indexing",
+    explanation: "Always cast to `(unsigned char)str[i]` before indexing `freq[256]`, guaranteeing an index in the safe range [0, 255]."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "What happens in a naive Huffman DFS `generateCodes` function if the input consists of only 1 unique character (e.g., \"AAAAA\")?",
+    options: [
+      "The merge loop runs 0 times and the root is a leaf at depth 0, producing an empty 0-bit code unless explicitly handled as '0'",
+      "The Min-Heap crashes with a divide-by-zero error",
+      "The single character automatically receives the 8-bit code '00000000'",
+      "The while loop runs infinitely"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "The merge loop runs 0 times and the root is a leaf at depth 0, producing an empty 0-bit code unless explicitly handled as '0'",
+    explanation: "When k = 1, `while (heap->size > 1)` is immediately false. Depth at the root leaf is 0, so a guard `if (depth == 0)` must assign at least a 1-bit code like '0' so the decoder knows how many characters to emit."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "When decoding a Huffman-compressed bitstream using the Huffman tree, what happens each time you follow a bit '0' or '1' and land on a leaf node?",
+    options: [
+      "Emit the leaf's character and immediately reset the traversal cursor back to the root",
+      "Delete the leaf node from the tree and continue from its sibling",
+      "Skip the next bit as a stop delimiter",
+      "Push the character onto a Min-Heap"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "Emit the leaf's character and immediately reset the traversal cursor back to the root",
+    explanation: "Because Huffman codes are prefix-free, hitting a leaf unambiguously terminates the current symbol's code; the next bit in the stream immediately begins the next symbol from the root."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "What is the worst-case maximum height (longest codeword length) of a Huffman tree with k distinct symbols?",
+    options: [
+      "k - 1 bits, which occurs when frequencies grow like Fibonacci numbers (1, 1, 2, 3, 5, 8, ...)",
+      "Always ceil(log2(k)) bits",
+      "Always 8 bits",
+      "2k bits"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "k - 1 bits, which occurs when frequencies grow like Fibonacci numbers (1, 1, 2, 3, 5, 8, ...)",
+    explanation: "If symbol frequencies follow the Fibonacci sequence, every newly merged subtree is still smaller than or equal to the next symbol, creating a completely skewed tree of height k - 1."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "If all k symbols in an input file appear with the exact same frequency (uniform distribution), what does the Huffman tree look like?",
+    options: [
+      "A balanced (complete/nearly complete) tree where code lengths are either floor(log2 k) or ceil(log2 k), giving little or no savings over fixed-length encoding",
+      "A maximally skewed linear chain of height k - 1",
+      "Every symbol receives a 1-bit code",
+      "Huffman coding fails to terminate"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "A balanced (complete/nearly complete) tree where code lengths are either floor(log2 k) or ceil(log2 k), giving little or no savings over fixed-length encoding",
+    explanation: "Huffman coding exploits skewed frequency distributions. When all characters are equally likely, entropy is maximized and variable-length coding degenerates to balanced fixed-width lengths."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "In the C `HuffmanNode` struct, why do we include an explicit `int isLeaf` flag instead of checking `ch != '*'`?",
+    options: [
+      "Because the actual input text itself might contain the literal '*' character as a valid symbol",
+      "Because C forbids comparing char fields inside structs",
+      "Because checking `isLeaf` makes `malloc` allocate half as much memory",
+      "Because internal nodes do not have left and right pointers"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "Because the actual input text itself might contain the literal '*' character as a valid symbol",
+    explanation: "Using a sentinel character like '$' or '*' fails if the user compresses text containing '$' or '*'. Checking `isLeaf` (or `!node->left && !node->right`) works cleanly for all 256 byte values."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "What is the time complexity of decoding a compressed bitstream of total length B bits using the Huffman tree?",
+    options: [
+      "O(B), because each bit advances the tree cursor by exactly one edge",
+      "O(B log k), because each bit requires a heap extraction",
+      "O(B^2), because the tree must be rebuilt for every character",
+      "O(k^2), independent of bitstream length"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "O(B), because each bit advances the tree cursor by exactly one edge",
+    explanation: "Each bit in the encoded stream moves the pointer one step down (`left` or `right`) in O(1) time, so decoding the entire B-bit stream takes O(B) time."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "What is the total time complexity of the entire Huffman compression pipeline on an input of length N with k distinct symbols?",
+    options: [
+      "O(N + k log k), where O(N) scans/encodes the text and O(k log k) builds the tree",
+      "O(N^2 log N)",
+      "O(k^3)",
+      "O(N log N * k)"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "O(N + k log k), where O(N) scans/encodes the text and O(k log k) builds the tree",
+    explanation: "Frequency counting and encoding each scan N characters in O(N) time (using a direct codeTable lookup), while the Min-Heap merges k symbols in O(k log k)."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "What is the time complexity of building the initial Min-Heap of k leaf nodes using bottom-up `minHeapify` (Floyd's algorithm) vs k repeated insertions?",
+    options: [
+      "O(k) for bottom-up buildMinHeap vs O(k log k) for k repeated insertions",
+      "O(k log k) for bottom-up buildMinHeap vs O(k^2) for k insertions",
+      "O(1) for both",
+      "O(k^2) for bottom-up buildMinHeap"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "O(k) for bottom-up buildMinHeap vs O(k log k) for k repeated insertions",
+    explanation: "Bottom-up `buildMinHeap` starts at index `(k / 2) - 1` and sifts down, summing heights across levels to O(k). Subsequent k - 1 merges still take O(k log k)."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "Which traversal order MUST be used in C to free all dynamically allocated nodes of a Huffman tree without Use-After-Free bugs?",
+    options: [
+      "Post-order traversal: free left subtree, free right subtree, then free the current node",
+      "Pre-order traversal: free the current node first, then traverse left and right",
+      "Level-order traversal without storing child pointers",
+      "Free only the root node; the OS immediately reclaims children during execution"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Post-order traversal: free left subtree, free right subtree, then free the current node",
+    explanation: "Freeing a parent before reading `node->left` and `node->right` is a Use-After-Free error. Post-order ensures both subtrees are freed before releasing the parent."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "Can Huffman Coding produce multiple different valid codebooks for the exact same frequency table?",
+    options: [
+      "Yes: ties in Min-Heap frequencies or swapping left/right (0/1) branches yield different codes with the exact same optimal total bit length",
+      "No: the Huffman tree is always mathematically unique down to every 0 and 1 bit",
+      "Only if the input length N is a prime number",
+      "Only when fixed-length codes are shorter than Huffman codes"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "Yes: ties in Min-Heap frequencies or swapping left/right (0/1) branches yield different codes with the exact same optimal total bit length",
+    explanation: "Swapping left/right children flips 0s and 1s without changing codeword lengths, and breaking frequency ties differently changes subtree shapes while preserving minimum weighted path length."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "In the Kraft-McMillan inequality for a binary prefix-free code with codeword lengths l_1, l_2, ..., l_k, what condition holds for any completed Huffman tree (k >= 2)?",
+    options: [
+      "Sum of 2^(-l_i) over all k symbols equals exactly 1",
+      "Sum of 2^(-l_i) is strictly greater than k",
+      "Sum of l_i equals 2^k",
+      "Product of l_i equals 1"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Sum of 2^(-l_i) over all k symbols equals exactly 1",
+    explanation: "Because a Huffman tree for k >= 2 is a full binary tree (every internal node has 2 children), its leaves partition the entire probability space so sum(2^-l_i) = 1."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "Why might Huffman compression make a very tiny 10-byte file LARGER instead of smaller on disk?",
+    options: [
+      "The compressed file must also store the codebook or frequency header so the decoder can reconstruct the tree",
+      "Huffman trees always pad every character to 16 bits",
+      "Min-Heap nodes take 64 bytes inside the output bitstream",
+      "Huffman coding is lossy on files under 1 KB"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "The compressed file must also store the codebook or frequency header so the decoder can reconstruct the tree",
+    explanation: "Without storing the frequency table or canonical code lengths in the file header, a decoder cannot rebuild the Huffman tree; on tiny inputs, header overhead outweighs payload savings."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "If symbol frequencies are already given in sorted non-decreasing order, can a Huffman tree be constructed faster than O(k log k)?",
+    options: [
+      "Yes, in O(k) time using two FIFO queues (one for sorted leaves, one for newly merged internal nodes)",
+      "No, Omega(k log k) is an unbreakable lower bound even for sorted frequencies",
+      "Yes, in O(1) time without visiting all k symbols",
+      "Only by using a Max-Heap instead of a Min-Heap"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Yes, in O(k) time using two FIFO queues (one for sorted leaves, one for newly merged internal nodes)",
+    explanation: "Since newly merged parent sums are monotonically non-decreasing, the two smallest nodes at every step always sit at the fronts of the two queues, allowing O(1) extraction per merge."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "In `minHeapify(heap, idx)` for a 0-indexed array storing `HuffmanNode *`, what are the left and right child indices?",
+    options: [
+      "left = 2 * idx + 1 and right = 2 * idx + 2",
+      "left = 2 * idx and right = 2 * idx + 1",
+      "left = idx / 2 and right = idx / 2 + 1",
+      "left = idx + 1 and right = idx + 2"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "left = 2 * idx + 1 and right = 2 * idx + 2",
+    explanation: "In a 0-indexed binary heap stored in a contiguous C array, node `idx` has children at `2*idx + 1` and `2*idx + 2`, and parent at `(idx - 1) / 2`."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "Which statement accurately describes the optimality of Huffman Coding?",
+    options: [
+      "Among all instantaneous (prefix-free) symbol-by-symbol codes, Huffman coding produces the minimum expected codeword length",
+      "Huffman coding always achieves a 90% compression ratio regardless of input entropy",
+      "Huffman coding is a lossy compression algorithm like JPEG",
+      "Huffman coding always outperforms LZ77 + Huffman (DEFLATE) on repeated substrings"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Among all instantaneous (prefix-free) symbol-by-symbol codes, Huffman coding produces the minimum expected codeword length",
+    explanation: "Huffman's greedy algorithm is mathematically proven optimal for symbol-by-symbol prefix-free lossless coding, though multi-symbol dictionary methods like LZ77 (used alongside Huffman in ZIP/PNG) capture repeated phrases too."
   }
 ];
 

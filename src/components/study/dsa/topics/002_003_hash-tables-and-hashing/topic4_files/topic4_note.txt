@@ -1,33 +1,148 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Segment 2 · Module: Hash Tables, Collision Resolution & Hash Functions
-Topic: Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots
+Topic 4: Tombstone Deletion Pattern
+         Preserving Linear Probe Lookup Chains While Marking Deleted Slots
 Educator: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. CONCEPT OVERVIEW & THEORETICAL FOUNDATIONS
+1. WHY NAIVE DELETION BREAKS OPEN ADDRESSING
 --------------------------------------------------------------------------------
-Topic Title: Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots
-Course Module: Hash Tables, Collision Resolution & Hash Functions
+In Open Addressing (Linear Probing, Quadratic Probing, Double Hashing), all keys
+live directly inside one flat array of size M. When two keys collide at home
+index h(k), the later key is placed in the next available probe slot:
 
-Core Principles:
-  • Memory Integrity: Strict bounds checking on all array indices and pointers.
-  • Time Invariants: Asymptotically optimal step execution.
-  • Space Optimization: Minimal auxiliary allocation to leverage CPU cache lines.
+  Example (M = 8, h(k) = k % 8):
+    1. Insert 10 -> h(10) = 2 -> placed at Slot [2]
+    2. Insert 18 -> h(18) = 2 (collision!) -> probes to Slot [3]
+    3. Insert 26 -> h(26) = 2 (collision!) -> probes past [2],[3] to Slot [4]
 
-2. ASYMPTOTIC COMPLEXITY ANALYSIS
---------------------------------------------------------------------------------
-Operation / Phase         Time Complexity       Auxiliary Space
---------------------------------------------------------------------------------
-Primary Execution         O(N) or O(log N)      O(1) / O(N)
-Memory Allocation         O(1)                  O(N) total block
-Teardown / Cleanup        O(1) or O(N)          O(1)
+  Table:
+    [0] EMPTY | [1] EMPTY | [2] OCC:10 | [3] OCC:18 | [4] OCC:26 | [5..7] EMPTY
 
-3. MEMORY SAFETY & POINTER INVARIANTS
+  NOW DELETE KEY 10 (NAIVE BUG):
+    If delete(10) simply sets Slot [2] back to EMPTY:
+      [2] EMPTY | [3] OCC:18 | [4] OCC:26
+
+    Then search(18) computes h(18) = 2, checks Slot [2], sees EMPTY, and
+    STOPS IMMEDIATELY -> returns "NOT FOUND" even though 18 is at Slot [3]!
+    Every key pushed past Slot [2] becomes an invisible "ghost" (false negative).
+
+
+2. THE THREE-STATE SLOT MACHINE (TOMBSTONE PATTERN)
 --------------------------------------------------------------------------------
-[✓] Check pointer return after malloc(): `if (!ptr) { exit(EXIT_FAILURE); }`
-[✓] Neutralize pointers post-deallocation: `free(ptr); ptr = NULL;`
-[✓] Never access memory outside allocated boundaries: `0 <= index < capacity`
+To preserve probe chains without shifting elements, every slot must carry one
+of THREE distinct states instead of a boolean occupied/free flag:
+
+  State Enum (C):
+    typedef enum {
+        SLOT_EMPTY    = 0,  /* Never occupied since last rehash */
+        SLOT_OCCUPIED = 1,  /* Holds an active (key, value) pair */
+        SLOT_DELETED  = 2   /* TOMBSTONE: occupied earlier, now deleted */
+    } SlotState;
+
+  Behavior Table Across Operations:
+  +---------------+------------------------+------------------------+------------------------+
+  | Slot State    | SEARCH(k)              | DELETE(k)              | INSERT(k, v)           |
+  +---------------+------------------------+------------------------+------------------------+
+  | SLOT_EMPTY    | STOP -> Not Found      | STOP -> Not Found      | Insert at first_tomb   |
+  |               |                        |                        | (or here if none seen) |
+  +---------------+------------------------+------------------------+------------------------+
+  | SLOT_OCCUPIED | If key==k: FOUND!      | If key==k: set         | If key==k: update val! |
+  |               | Else: keep probing     | SLOT_DELETED; size--   | Else: keep probing     |
+  +---------------+------------------------+------------------------+------------------------+
+  | SLOT_DELETED  | KEEP PROBING!          | KEEP PROBING!          | Record first_tombstone |
+  | (TOMBSTONE)   | (Bridge over the gap)  | (Do NOT stop here)     | AND keep probing!      |
+  +---------------+------------------------+------------------------+------------------------+
+
+
+3. THE DUPLICATE-KEY TRAP ON TOMBSTONE REUSE
+--------------------------------------------------------------------------------
+Beginner Mistake:
+  "When inserting key k, if I hit a SLOT_DELETED tombstone, stop and write k
+   into the tombstone immediately!"
+
+Why That Fails:
+  Suppose Slot [2] = TOMBSTONE (was 10), Slot [3] = OCCUPIED (18).
+  Now we call insert(18, new_val):
+    - If you overwrite Slot [2] immediately, 18 now exists TWICE in the table
+      (at Slot [2] AND Slot [3]), corrupting uniqueness and size counts!
+
+Correct Rule:
+  1. Remember `first_tombstone = idx` the FIRST time you pass a SLOT_DELETED.
+  2. KEEP PROBING until you either:
+     a) Find `slot->key == key` at a later OCCUPIED slot -> update in-place!
+     b) Hit `SLOT_EMPTY` (or finish all M slots) -> now you know `key` is NOT
+        already in the table. Place `(key, value)` into `first_tombstone`
+        (decrementing `tombstones++` -> `tombstones--`, `size++`), or into the
+        `SLOT_EMPTY` slot if no tombstone was passed.
+
+
+4. TOMBSTONE POLLUTION & EFFECTIVE LOAD FACTOR
+--------------------------------------------------------------------------------
+Tombstones fix correctness, but they do NOT shrink probe chains:
+  - Search still walks across every SLOT_DELETED along the chain.
+  - Worse, after many insertions and deletions, a table with only 10% live
+    keys can have 70% TOMBSTONES -> almost every lookup scans huge clusters!
+  - If a table reaches 100% (OCCUPIED + DELETED) with ZERO SLOT_EMPTY left,
+    an unsuccessful search must probe all M slots (O(M) worst case!).
+
+Solution: Track BOTH counts (`size` = n, `tombstones` = t):
+  - True Load Factor:       alpha_live      = n / M
+  - Effective Load Factor:  alpha_effective = (n + t) / M
+
+Rehash Trigger Rule:
+  Rehash whenever `(n + t) / M >= 0.70` (even if `n / M` is small!).
+  - If `n` is large (say `n >= M / 2`), double capacity (`2 * M`).
+  - If `n` is small and tombstones caused the trigger, rehash at the SAME
+    capacity `M` (or next prime) simply to purge all `SLOT_DELETED` markers!
+  During rehashing, only `SLOT_OCCUPIED` entries are re-inserted into a fresh
+  table of `SLOT_EMPTY` slots, resetting `tombstones = 0`.
+
+
+5. SENTINEL VALUES VS EXPLICIT STATE ENUM IN C
+--------------------------------------------------------------------------------
+Why avoid magic integer sentinels like `key == -1` (EMPTY) and `key == -2` (DELETED)?
+  - Magic sentinels forbid storing legitimate negative keys (-1 or -2).
+  - An explicit `SlotState` enum (`SLOT_EMPTY`, `SLOT_OCCUPIED`, `SLOT_DELETED`)
+    allows the full 32-bit `int` range (including 0, -1, INT_MIN) as valid keys.
+  - Ordering struct fields `{ int key; int value; SlotState state; }` keeps the
+    slot compact (12 bytes on typical 32/64-bit targets, zero heap pointer chasing).
+
+
+6. ALTERNATIVE: BACKWARD-SHIFT DELETION (NO TOMBSTONES)
+--------------------------------------------------------------------------------
+For Linear Probing specifically (not Double Hashing), Robin Hood / Backward-Shift
+deletion shifts downstream displaced keys backward to close the hole instead of
+leaving a tombstone.
+  - Pros: Zero tombstone accumulation; lookup chains stay minimal without rehash.
+  - Cons: Trickier modular wrap-around arithmetic; does NOT generalize cleanly
+    to Quadratic Probing or Double Hashing.
+  - Tombstones work uniformly across Linear Probing, Quadratic Probing, and
+    Double Hashing!
+
+
+7. COMPLEXITY SUMMARY (OPEN ADDRESSING WITH TOMBSTONES)
+--------------------------------------------------------------------------------
+Let alpha_eff = (n + t) / M < 1:
+
+  Operation              Average Case (bounded alpha_eff)    Worst Case
+  ------------------------------------------------------------------------
+  Search (Hit / Miss)    O(1 / (1 - alpha_eff)) = O(1)       O(M)
+  Insert (w/ Reuse)      O(1) amortized (w/ rehash)          O(M)
+  Delete (Tombstone)     O(1 / (1 - alpha_eff)) = O(1)       O(M)
+  Rehash (Purge)         O(M) when triggered                 O(M)
+  Auxiliary Space        O(M) contiguous slot array          O(M)
+
+
+8. MEMORY SAFETY CHECKLIST IN C
+--------------------------------------------------------------------------------
+[x] Check malloc() return for NULL before initializing slots.
+[x] Check loop step count `step < ht->capacity` so a full-tombstone table
+    never enters an infinite `while` loop when searching for `SLOT_EMPTY`!
+[x] Use `((key % M) + M) % M` for negative keys (C `%` preserves negative sign).
+[x] Free `old_slots` after copying live entries during `ht_rehash()`.
+[x] Neutralize pointers on teardown: `free(ht->slots); free(ht); *ht_ref = NULL;`
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "Which ordering principle defines the Stack Abstract Data Type (ADT)?",
+    options: [
+      "LIFO — Last-In, First-Out",
+      "FIFO — First-In, First-Out",
+      "Random Access by arbitrary index",
+      "Sorted priority order by key value"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "LIFO — Last-In, First-Out",
+    explanation: "A Stack allows insertion (Push) and removal (Pop) at only one end called the top, so the most recently pushed item is always the first one popped."
   },
   {
-    "id": 2,
-    "question": "In \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "In a standard C fixed-array stack implementation, what initial value is assigned to `top` to represent an empty stack?",
+    options: [
+      "-1",
+      "0",
+      "1",
+      "MAX_CAP"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "-1",
+    explanation: "Because C arrays are 0-indexed, `top = 0` means one element exists at `data[0]`. Setting `top = -1` unambiguously indicates zero elements."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Stacks, Queues & Priority Buffers\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "For a fixed-capacity array stack of size `MAX_CAP` where `top` starts at `-1`, what condition detects Stack Overflow before a Push?",
+    options: [
+      "top == MAX_CAP - 1",
+      "top == MAX_CAP",
+      "top == -1",
+      "top == 0"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "top == MAX_CAP - 1",
+    explanation: "Valid array indices run from `0` to `MAX_CAP - 1`. Once `top` reaches `MAX_CAP - 1`, every slot is occupied and pushing again would write out of bounds."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "When `top` starts at `-1`, why must Push use pre-increment `data[++top] = x;` instead of post-increment `data[top++] = x;`?",
+    options: [
+      "Post-increment writes to `data[-1]` on the first push, causing out-of-bounds memory corruption",
+      "Pre-increment is faster in assembly than post-increment",
+      "Post-increment skips index 0 and starts at index 1",
+      "Pre-increment automatically doubles the array capacity"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "Post-increment writes to `data[-1]` on the first push, causing out-of-bounds memory corruption",
+    explanation: "When `top` is `-1`, `data[top++]` evaluates `data[-1]` before incrementing `top` to `0`. `data[++top]` increments `top` to `0` first, then writes `data[0]`."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "Which statement correctly pops and returns the top element of an array stack (after verifying `!isEmpty`)?",
+    options: [
+      "return data[top--];",
+      "return data[--top];",
+      "return data[++top];",
+      "return data[top + 1];"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "return data[top--];",
+    explanation: "`top` holds the index of the current topmost element, so `data[top--]` reads `data[top]` first and then decrements `top` to point one slot lower."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "What happens in memory inside `int data[MAX_CAP]` right after `popArray` executes `top--`?",
+    options: [
+      "The integer remains in the array slot physically, but `top` moves down so the slot is logically inactive",
+      "C automatically zeros out `data[top + 1]`",
+      "The array shrinks by 4 bytes on the heap",
+      "The operating system immediately frees that array index"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "The integer remains in the array slot physically, but `top` moves down so the slot is logically inactive",
+    explanation: "Decrementing `top` is a logical deletion in O(1) time. The old value stays in the array slot until a future Push overwrites it."
   },
   {
-    "id": 7,
-    "question": "In \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "If a fixed array stack currently has `top == 3` (using the `top = -1` convention), how many elements are inside the stack?",
+    options: [
+      "4 elements (at indices 0, 1, 2, 3)",
+      "3 elements (at indices 1, 2, 3)",
+      "5 elements (at indices 0, 1, 2, 3, 4)",
+      "2 elements"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "4 elements (at indices 0, 1, 2, 3)",
+    explanation: "With `top` initialized at `-1`, the current number of stored items is always `top + 1`. So `3 + 1 = 4` elements."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "What error condition occurs if you call `Pop()` or `Peek()` when `top == -1` (or `head == NULL`)?",
+    options: [
+      "Stack Underflow",
+      "Stack Overflow",
+      "Segmentation alignment fault by design",
+      "Heap fragmentation"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "Stack Underflow",
+    explanation: "Attempting to inspect or remove an item from an empty stack is called Stack Underflow and must be guarded before accessing `data[top]` or `head->data`."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "What does the `Peek()` (or `Top()`) operation do to the stack state?",
+    options: [
+      "Returns the topmost element without modifying `top` or removing any node",
+      "Removes the topmost element and decrements `top`",
+      "Returns the bottommost element of the stack",
+      "Clears the entire stack after reading the top value"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "Returns the topmost element without modifying `top` or removing any node",
+    explanation: "`Peek()` is a read-only inspection of the top element: `data[top]` for arrays or `head->data` for linked lists, leaving the stack unchanged."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "When implementing a Stack using a Singly Linked List, which end MUST serve as the Stack's TOP to guarantee O(1) Push and O(1) Pop?",
+    options: [
+      "The `head` (front) of the linked list",
+      "The `tail` (end) of the linked list",
+      "The middle node of the linked list",
+      "Either end gives O(1) Pop without extra pointers"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "The `head` (front) of the linked list",
+    explanation: "Inserting and deleting at `head` only updates `head` and `newNode->next` in O(1). Deleting at the tail of a singly linked list requires an O(N) walk to find the predecessor."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "In a Linked List Stack, what are the exact two pointer steps to Push `newNode` onto `head`?",
+    options: [
+      "`newNode->next = head;` followed by `head = newNode;`",
+      "`head = newNode;` followed by `newNode->next = head;`",
+      "`head->next = newNode;` followed by `head = NULL;`",
+      "`newNode->next = NULL;` followed by `head->next = newNode;`"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "`newNode->next = head;` followed by `head = newNode;`",
+    explanation: "You must link `newNode->next` to the existing top (`head`) BEFORE moving `head` to `newNode`; otherwise the rest of the stack is lost and `newNode` points to itself."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "What happens if `popLinked()` updates `head = head->next;` without saving `temp = head` and calling `free(temp)`?",
+    options: [
+      "Every popped node becomes an unreachable memory leak on the heap",
+      "The compiler automatically frees the old head node",
+      "The stack converts into an array stack",
+      "The next `pushLinked()` reuses the exact same `StackNode` address"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "Every popped node becomes an unreachable memory leak on the heap",
+    explanation: "Once `head` moves forward, no pointer references the old top node, so failing to call `free(temp)` permanently leaks that heap allocation."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "Can a Linked List Stack ever experience an Overflow condition in C?",
+    options: [
+      "Yes, theoretically, when `malloc()` returns `NULL` because system heap memory is exhausted",
+      "No, `malloc()` always succeeds infinitely",
+      "Yes, whenever the stack reaches 100 nodes",
+      "Yes, whenever `head == NULL`"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "Yes, theoretically, when `malloc()` returns `NULL` because system heap memory is exhausted",
+    explanation: "Unlike a fixed array, a linked list stack has no predetermined `MAX_CAP`, but checking `if (newNode == NULL)` after `malloc()` guards against real heap exhaustion."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "What is the worst-case time complexity of Push, Pop, and Peek in BOTH a fixed array stack and a head-based linked list stack?",
+    options: [
+      "O(1) for all three operations in both implementations",
+      "O(N) for Push in linked list, O(1) in array",
+      "O(1) for Push, O(N) for Pop in linked list",
+      "O(log N) for Peek in both implementations"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "O(1) for all three operations in both implementations",
+    explanation: "Every stack operation touches only the single top index (`data[top]`) or the `head` pointer, taking constant O(1) time."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "Suppose we push 10, 20, 30, then pop once, then push 40, then pop twice. What sequence of values is popped?",
+    options: [
+      "30, 40, 20",
+      "10, 20, 40",
+      "30, 20, 40",
+      "40, 30, 20"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "30, 40, 20",
+    explanation: "Trace: Push 10,20,30 -> [10,20,30]. Pop -> 30 ([10,20]). Push 40 -> [10,20,40]. Pop -> 40 ([10,20]). Pop -> 20 ([10]). Popped order: 30, 40, 20."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "Why does a Fixed Array Stack typically exhibit better CPU cache performance than a Linked List Stack?",
+    options: [
+      "Array elements sit in contiguous memory addresses, maximizing spatial locality in CPU cache lines",
+      "Arrays use pointer chasing which pre-fetches random heap pages",
+      "Linked lists are stored on disk rather than RAM",
+      "Array indices bypass CPU registers completely"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "Array elements sit in contiguous memory addresses, maximizing spatial locality in CPU cache lines",
+    explanation: "Sequential elements in `data[]` lie side by side in memory, whereas `malloc()` nodes may be scattered across the heap with extra pointer overhead."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "What is the main per-element memory overhead difference between an `int` Array Stack and an `int` Linked List Stack on a 64-bit system?",
+    options: [
+      "Linked List Stack stores an extra 8-byte `next` pointer (plus allocator metadata) per element; Array Stack stores 0 pointer overhead per element",
+      "Array Stack stores two pointers per element",
+      "Both use the exact same bytes per pushed integer",
+      "Linked List Stack uses fewer bytes per element than `int data[]`"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "Linked List Stack stores an extra 8-byte `next` pointer (plus allocator metadata) per element; Array Stack stores 0 pointer overhead per element",
+    explanation: "Each `StackNode` requires `sizeof(int) + sizeof(StackNode*)` (typically 16 bytes with alignment on 64-bit) plus `malloc` header overhead, whereas an array stores raw 4-byte `int`s."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "In our `ArrayStack` with `MAX_CAP = 4`, if we push 5, 15, 25, 35 and then attempt to push 45, what happens?",
+    options: [
+      "Overflow guard triggers because `top == 3 == MAX_CAP - 1`, so 45 is rejected and the stack still holds [5, 15, 25, 35]",
+      "5 is silently overwritten by 45",
+      "45 overwrites 35 at `data[3]`",
+      "The fixed array automatically allocates a 5th slot"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "Overflow guard triggers because `top == 3 == MAX_CAP - 1`, so 45 is rejected and the stack still holds [5, 15, 25, 35]",
+    explanation: "Before incrementing `top`, `isArrayFull()` checks `top == MAX_CAP - 1` (`3 == 3`), blocks the push, and preserves the existing 4 items."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "If you push characters 'A', 'B', 'C', 'D' onto a stack and then pop all four into a string, what string do you get?",
+    options: [
+      "DCBA (exact reverse order)",
+      "ABCD (same order)",
+      "BCDA (shifted left)",
+      "ADBC (interleaved)"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "DCBA (exact reverse order)",
+    explanation: "Because a Stack is LIFO, pushing a sequence and popping it out reverses the sequence—one of the classic applications of a stack."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "What happens in `popLinked()` right after the single remaining node (`head->next == NULL`) is popped?",
+    options: [
+      "`head` becomes `NULL`, `size` becomes `0`, and the popped node is passed to `free()`",
+      "`head` becomes `-1`",
+      "`head` still points to the freed node forever",
+      "The stack triggers Overflow on the next push"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "`head` becomes `NULL`, `size` becomes `0`, and the popped node is passed to `free()`",
+    explanation: "Setting `head = temp->next` assigns `NULL` to `head`, cleanly returning the linked stack to its empty state after `free(temp)`."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "Why should `isArrayEmpty` check `s->top == -1` instead of `s->top <= 0`?",
+    options: [
+      "When `s->top == 0`, there is still 1 valid element sitting at `s->data[0]`!",
+      "`s->top` can never equal `0` in C",
+      "`<= 0` causes a compilation warning under `-Werror`",
+      "`s->top == 0` means the stack is full"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "When `s->top == 0`, there is still 1 valid element sitting at `s->data[0]`!",
+    explanation: "Using `top <= 0` would falsely treat a 1-element stack (`data[0]`) as empty and refuse to pop or peek the last item."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "Which real-world runtime mechanism directly relies on the LIFO Stack architecture?",
+    options: [
+      "Function Call Stack (storing activation frames and return addresses) and Undo history",
+      "CPU Round-Robin process scheduling queue",
+      "Network router packet FIFO buffering",
+      "Breadth-First Search (BFS) level-order traversal"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "Function Call Stack (storing activation frames and return addresses) and Undo history",
+    explanation: "Whenever a function calls another function, its stack frame is pushed; when it returns, the topmost frame is popped (LIFO). Queues handle FIFO scheduling and BFS."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Stack ADT Architecture: Array implementation with top index vs dynamic linked list implementation\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "In an Array Stack, how much memory is reserved immediately upon `ArrayStack arr;` declaration, even when `top == -1`?",
+    options: [
+      "All `MAX_CAP * sizeof(int) + sizeof(int)` bytes are allocated upfront, whether empty or full",
+      "Zero bytes until the first `pushArray()` call",
+      "Only 4 bytes for `top`, growing by 4 bytes per push",
+      "Memory is allocated lazily on `peekArray()`"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "All `MAX_CAP * sizeof(int) + sizeof(int)` bytes are allocated upfront, whether empty or full",
+    explanation: "A fixed array reserves its full `MAX_CAP` capacity upfront. If `MAX_CAP` is 10,000 and only 5 items are pushed, 9,995 slots sit unused."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "Why do `initArrayStack(ArrayStack *s)` and `pushArray(ArrayStack *s, int value)` take a pointer `ArrayStack *s` rather than `ArrayStack s` by value?",
+    options: [
+      "C passes structs by value by default; passing by pointer lets the function modify the caller's `top` and `data[]`",
+      "C forbids passing structs to functions",
+      "Passing a pointer automatically turns the array into a linked list",
+      "Pointers skip the `top == -1` check"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "C passes structs by value by default; passing by pointer lets the function modify the caller's `top` and `data[]`",
+    explanation: "If passed by value, `pushArray` would only modify a temporary local copy of the struct, leaving the caller's stack untouched."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "When should an engineer prefer a Linked List Stack over a Fixed Array Stack?",
+    options: [
+      "When the maximum stack depth is unpredictable at compile time and wasting unused pre-allocated array slots is unacceptable",
+      "When maximum depth is tightly bounded and raw cache speed with zero heap allocations is critical",
+      "When random access to the middle of the stack in O(1) is required",
+      "When `free()` cannot be called in the target environment"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "When the maximum stack depth is unpredictable at compile time and wasting unused pre-allocated array slots is unacceptable",
+    explanation: "A Linked List Stack allocates nodes on demand (`malloc`/`free`) with no fixed `MAX_CAP` ceiling, whereas a Fixed Array Stack shines when depth is bounded and speed/cache locality matter."
   }
 ];
 

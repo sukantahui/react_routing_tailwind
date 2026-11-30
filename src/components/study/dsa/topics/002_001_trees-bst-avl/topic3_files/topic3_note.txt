@@ -1,33 +1,135 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE STUDY NOTE
+CODER & ACCOTAX - ADVANCED TECHNICAL STUDY NOTE
 Segment 2 · Module: Binary Trees, BST & AVL Self-Balancing Trees
-Topic: AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)
-Educator: Sukanta Hui · Barrackpore, West Bengal, India
+Topic 3: AVL Self-Balancing Trees: Balance Factor & Rotations (LL, RR, LR, RL)
+Mentor: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. CONCEPT OVERVIEW & THEORETICAL FOUNDATIONS
+1. WHY AVL TREES EXIST (THE SKEWED BST PROBLEM)
 --------------------------------------------------------------------------------
-Topic Title: AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)
-Course Module: Binary Trees, BST & AVL Self-Balancing Trees
+A plain Binary Search Tree (BST) preserves sorted order (Left < Root < Right),
+but it does NOT guarantee balanced shape. If you insert keys in sorted order
+(e.g., 10, 20, 30, 40, 50), a plain BST degenerates into a right-skewed chain
+of height N. Search, insertion, and deletion collapse from O(log N) to O(N).
 
-Core Principles:
-  • Memory Integrity: Strict bounds checking on all array indices and pointers.
-  • Time Invariants: Asymptotically optimal step execution.
-  • Space Optimization: Minimal auxiliary allocation to leverage CPU cache lines.
+Invented in 1962 by Adelson-Velsky and Landis, an AVL Tree is the first
+self-balancing Binary Search Tree. After every insertion or deletion, it checks
+whether any ancestor became lopsided and repairs the shape locally in O(1)
+pointer rotations while preserving the BST inorder sequence.
 
-2. ASYMPTOTIC COMPLEXITY ANALYSIS
+2. HEIGHT & BALANCE FACTOR (BF) FORMULA
 --------------------------------------------------------------------------------
-Operation / Phase         Time Complexity       Auxiliary Space
---------------------------------------------------------------------------------
-Primary Execution         O(N) or O(log N)      O(1) / O(N)
-Memory Allocation         O(1)                  O(N) total block
-Teardown / Cleanup        O(1) or O(N)          O(1)
+Convention used in our C implementation (1-based node height):
+  • height(NULL) = 0
+  • height(leaf) = 1
+  • height(node) = 1 + max(height(node->left), height(node->right))
 
-3. MEMORY SAFETY & POINTER INVARIANTS
+Balance Factor (BF) of any node N:
+  BF(N) = height(N->left) - height(N->right)
+
+(Note: Even if a textbook uses edge-based height where height(NULL) = -1 and
+height(leaf) = 0, BF(N) = height(L) - height(R) evaluates to the EXACT SAME
+integer at every single node!)
+
+AVL Balance Invariant:
+  For EVERY node N in a valid AVL tree:
+      BF(N) ∈ { -1, 0, +1 }   (equivalently, |BF(N)| <= 1)
+
+Interpreting the Sign of BF(N):
+  • BF(N) =  0  -> Perfectly balanced left and right heights
+  • BF(N) = +1  -> Left-heavy by 1 level (still valid)
+  • BF(N) = -1  -> Right-heavy by 1 level (still valid)
+  • BF(N) >= +2 -> CRITICAL LEFT IMBALANCE (needs LL or LR rotation)
+  • BF(N) <= -2 -> CRITICAL RIGHT IMBALANCE (needs RR or RL rotation)
+
+3. THE 4 IMBALANCE CASES & ROTATION MECHANICS
 --------------------------------------------------------------------------------
-[✓] Check pointer return after malloc(): `if (!ptr) { exit(EXIT_FAILURE); }`
-[✓] Neutralize pointers post-deallocation: `free(ptr); ptr = NULL;`
-[✓] Never access memory outside allocated boundaries: `0 <= index < capacity`
+Always identify the LOWEST (deepest) ancestor `z` whose |BF(z)| becomes 2.
+Look at the path of two edges going toward the taller side (`z -> y -> x`):
+
+[CASE 1: LL (Left-Left)] -> Single Right Rotation: rotateRight(z)
+  Condition: BF(z) > +1 AND BF(z->left) >= 0  (insertion in left of left)
+  ASCII Diagram:
+           z (BF=+2)                   y (BF=0)
+          / \                         / \
+     y (+1)  T4    rotateRight(z)    x   z
+      / \          =============>   / \ / \
+     x   T3                        T1 T2 T3 T4
+    / \
+   T1  T2
+  Pointer Steps:
+    y = z->left;  T3 = y->right;
+    y->right = z; z->left = T3;
+    updateHeight(z); updateHeight(y);  /* ALWAYS update z before y! */
+
+[CASE 2: RR (Right-Right)] -> Single Left Rotation: rotateLeft(z)
+  Condition: BF(z) < -1 AND BF(z->right) <= 0 (insertion in right of right)
+  ASCII Diagram:
+     z (BF=-2)                         y (BF=0)
+    / \                               / \
+   T1  y (-1)      rotateLeft(z)     z   x
+      / \          ============>    / \ / \
+     T2  x                         T1 T2 T3 T4
+        / \
+       T3  T4
+  Pointer Steps:
+    y = z->right; T2 = y->left;
+    y->left = z;  z->right = T2;
+    updateHeight(z); updateHeight(y);
+
+[CASE 3: LR (Left-Right)] -> Double Rotation: rotateLeft(y) then rotateRight(z)
+  Condition: BF(z) > +1 AND BF(z->left) < 0   (zig-zag: left child, right grandchild)
+  Why Single Rotation Fails: A single rotateRight(z) leaves x dangling and flips
+  the imbalance to -2 instead of fixing it.
+  ASCII Diagram:
+       z (+2)                  z (+2)                   x (0)
+      / \       Step 1:       / \       Step 2:        /   \
+    y(-1) T4  rotateLeft(y)  x   T4   rotateRight(z)  y     z
+    / \       ===========>  / \       =============> / \   / \
+   T1  x                   y   T3                   T1 T2 T3 T4
+      / \                 / \
+     T2  T3              T1  T2
+
+[CASE 4: RL (Right-Left)] -> Double Rotation: rotateRight(y) then rotateLeft(z)
+  Condition: BF(z) < -1 AND BF(z->right) > 0  (zig-zag: right child, left grandchild)
+  ASCII Diagram:
+     z (-2)                  z (-2)                    x (0)
+    / \       Step 1:       / \        Step 2:        /   \
+   T1  y(+1) rotateRight(y) T1 x     rotateLeft(z)   z     y
+      / \    ============>    / \    =============> / \   / \
+     x   T4                  T2  y                 T1 T2 T3 T4
+    / \                         / \
+   T2  T3                      T3  T4
+
+4. CRITICAL INVARIANTS & CORNER CASES
+--------------------------------------------------------------------------------
+[✓] BST Inorder Preservation:
+    Notice in all 4 diagrams above, the inorder sequence of subtrees and nodes
+    BEFORE rotation is: T1, y, T2, x, T3, z, T4 (or symmetric order).
+    AFTER rotation, the inorder sequence is IDENTICAL!
+[✓] Height Update Order Inside Rotation:
+    After rotating, `z` becomes a child of `y` (or `x`). Therefore you MUST call
+    `updateHeight(z)` BEFORE `updateHeight(y)`. Updating `y` first reads `z`'s
+    stale height and corrupts Balance Factors above `y`!
+[✓] Insertion vs Deletion Rotations:
+    - Insertion triggers AT MOST ONE single or double rotation (fixing the lowest
+      imbalanced ancestor restores the original subtree height).
+    - Deletion may require O(log N) rotations walking all the way up to root.
+    - During deletion, BF(z->left) == 0 can occur in LL (and BF(z->right) == 0
+      in RR), which is why deletion checks `>= 0` and `<= 0` rather than `key`
+      comparisons!
+
+5. COMPLEXITY & MEMORY SUMMARY
+--------------------------------------------------------------------------------
+Height Bound: h <= 1.44 * log2(N + 2) - 0.328 (Strictly O(log N))
+Operation         Time Complexity    Pointer Reassignments
+--------------------------------------------------------------------------------
+Search            O(log N)           0
+Insertion         O(log N)           At most 1 single (2 ptrs) or double (4 ptrs)
+Deletion          O(log N)           Up to O(log N) rotations up to root
+Single Rotation   O(1)               2 child pointers + 2 height updates
+Double Rotation   O(1)               4 child pointers + 3 height updates
+Node Memory       24 Bytes (64-bit)  key(4) + height(4) + left(8) + right(8)
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

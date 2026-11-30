@@ -1,17 +1,119 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Subject: Data Structures & Algorithms in C
-Module: Stacks, Queues & Priority Buffers
-Topic 2: Queue ADT FIFO Mechanics & Linear Queue Limitations
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+DSA MODULE 001_003 - TOPIC 2: QUEUE ADT & THE SHIFTING DILEMMA
+Why Linear Array Queues Waste Space & How Circular Queue Modulo Math Solves It
+Course: DSA-C-101 | Mentor: Sukanta Hui | Coder & AccoTax (Barrackpore Lab)
 ================================================================================
 
-1. LINEAR QUEUE INVARIANT
+1. MENTAL MODEL: THE 5-CHAIR BENCH VS. THE 5-SEAT ROUND TABLE
 --------------------------------------------------------------------------------
-First-In, First-Out (FIFO).
-Enqueue at `rear`, Dequeue at `front`.
-Limitation: `rear == MAX - 1` triggers false overflow!
+A Queue follows FIFO (First-In, First-Out):
+  - enqueue(x) : Insert at the BACK (rear)
+  - dequeue()  : Remove from the FRONT (front)
+  - peek()     : Inspect the item at front without removing it
 
-================================================================================
-Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
+Imagine a ticket counter with 5 chairs numbered [0][1][2][3][4]:
+  * Naive Linear Bench:
+    1) People sit in chairs 0, 1, 2 -> front = 0, rear = 2.
+    2) Two people get served and leave -> front = 2, rear = 2.
+       Chairs [0] and [1] are NOW EMPTY!
+    3) Two more people arrive -> rear moves to 3, then 4.
+       Array state: [ _ ][ _ ][30][40][50]   (front = 2, rear = 4)
+    4) One more person arrives!
+       Linear Queue checks: (rear == MAX - 1) -> (4 == 4) -> "QUEUE FULL!"
+       Even though chairs [0] and [1] are sitting completely empty!
+       This bug is called RIGHTWARD DRIFT or FALSE FULL.
+
+2. THE SHIFTING DILEMMA: WHY "JUST SHIFT EVERYTHING LEFT" FAILS
+--------------------------------------------------------------------------------
+If we try to fix Linear Drift by shifting every element left by 1 slot on each
+dequeue() so front always stays at index 0:
+  - After removing arr[0]:
+      for (i = 0; i < rear; i++) arr[i] = arr[i + 1];
+      rear--;
+  - Space is recovered, BUT every single dequeue() now takes O(N) time!
+  - If MAX = 1,000,000, removing 1 customer forces 999,999 array copies.
+  - That breaks the Queue ADT promise of O(1) enqueue AND O(1) dequeue.
+
+3. THE CIRCULAR QUEUE SOLUTION: MODULO WRAP-AROUND MATH
+--------------------------------------------------------------------------------
+Instead of moving the DATA left (O(N)), bend the indices into a RING using
+modulo arithmetic (%) so rear and front wrap from index (MAX - 1) back to 0!
+
+  Index progression for MAX = 5:
+    0 -> 1 -> 2 -> 3 -> 4 -> (4 + 1) % 5 = 0 -> 1 -> ...
+
+  Core Formulas (Sentinel Convention: front = -1, rear = -1 when empty):
+    * isEmpty() : front == -1
+    * isFull()  : front != -1 && (rear + 1) % MAX == front
+    * Enqueue(x):
+        if (isFull()) -> Overflow (TRUE FULL: all MAX slots occupied)
+        if (isEmpty()) { front = 0; rear = 0; }
+        else { rear = (rear + 1) % MAX; }
+        arr[rear] = x;
+    * Dequeue():
+        if (isEmpty()) -> Underflow
+        val = arr[front];
+        if (front == rear) { front = -1; rear = -1; } // Last item removed!
+        else { front = (front + 1) % MAX; }
+        return val;
+
+  Number of elements currently in Circular Queue (when non-empty):
+    count = (rear - front + MAX) % MAX + 1
+
+4. ALTERNATIVE CONVENTIONS YOU WILL SEE IN TEXTBOOKS & EXAMS
+--------------------------------------------------------------------------------
+  Convention A (Used Above - Sentinel -1):
+    - Empty: front == -1
+    - Full : (rear + 1) % MAX == front
+    - Usable capacity: MAX items (e.g., 5 items in 5 slots)
+
+  Convention B (Sacrifice 1 Slot):
+    - Starts at front = 0, rear = 0
+    - Empty: front == rear
+    - Full : (rear + 1) % MAX == front
+    - Usable capacity: MAX - 1 items (1 slot stays empty to tell full vs empty)
+
+  Convention C (Explicit `count` / `size` Variable):
+    - Maintain int size = 0 alongside front = 0, rear = -1 (or rear = 0)
+    - Empty: size == 0
+    - Full : size == MAX
+    - Usable capacity: MAX items, very clean when extra int is allowed.
+
+5. CORNER CASES & BEGINNER TRAPS
+--------------------------------------------------------------------------------
+  [TRAP 1] Checking `rear == MAX - 1` inside a Circular Queue:
+           WRONG! That prevents wrap-around and recreates False Full.
+           Always check `(rear + 1) % MAX == front`.
+
+  [TRAP 2] Forgetting `if (front == rear) { front = -1; rear = -1; }` on dequeue:
+           If you just do `front = (front + 1) % MAX` on the last item, front
+           passes rear and `isEmpty()` (`front == -1`) never becomes true again!
+
+  [TRAP 3] Computing length as `rear - front + 1`:
+           When rear has wrapped (e.g., front = 3, rear = 1, MAX = 5),
+           `1 - 3 + 1 = -1` (NEGATIVE!). Always add MAX before modulo:
+           `(rear - front + MAX) % MAX + 1 = (1 - 3 + 5) % 5 + 1 = 4 items`.
+
+  [TRAP 4] Traversing from `0` to `rear`:
+           After wrapping, front might be at index 3 and rear at index 1.
+           Always start at `i = front` and advance with `i = (i + 1) % MAX`
+           until `i == rear`.
+
+6. COMPLEXITY COMPARISON TABLE
+--------------------------------------------------------------------------------
++------------------------------+-----------+-----------+-------+---------------+
+| Queue Implementation         | enqueue() | dequeue() | peek()| Space Waste?  |
++------------------------------+-----------+-----------+-------+---------------+
+| Linear Array (No Shifting)   | O(1)      | O(1)      | O(1)  | YES (Drift!)  |
+| Linear Array (Shift on Deq)  | O(1)      | O(N)      | O(1)  | No            |
+| Circular Array (Modulo)      | O(1)      | O(1)      | O(1)  | NO (0 waste!) |
+| Singly Linked List (head+tail| O(1)      | O(1)      | O(1)  | Extra pointer |
++------------------------------+-----------+-----------+-------+---------------+
+
+7. REAL-WORLD APPLICATIONS OF CIRCULAR BUFFERS
+--------------------------------------------------------------------------------
+  - OS CPU Round-Robin Scheduling queues
+  - Keyboard / UART / Network packet ring buffers
+  - Audio & video streaming jitter buffers
+  - Producer-Consumer bounded buffers in multithreaded systems
 ================================================================================

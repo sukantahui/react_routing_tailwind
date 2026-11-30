@@ -1,33 +1,133 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Segment 2 · Module: Hash Tables, Collision Resolution & Hash Functions
-Topic: Example & Discussion: Building a High-Speed String Dictionary / Symbol Table in C
+Segment 2 · Module 002_003: Hash Tables, Collision Resolution & Hash Functions
+Topic 5: Example & Discussion: Building a High-Speed String Dictionary / Symbol Table in C
 Educator: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. CONCEPT OVERVIEW & THEORETICAL FOUNDATIONS
+1. WHY COMPILERS & INTERPRETERS NEED A STRING HASH TABLE
 --------------------------------------------------------------------------------
-Topic Title: Example & Discussion: Building a High-Speed String Dictionary / Symbol Table in C
-Course Module: Hash Tables, Collision Resolution & Hash Functions
+During lexical analysis and semantic checking, a C compiler encounters thousands
+of identifier tokens (e.g., `count`, `total`, `idx`, `maxVal`, `ptr`). For every
+reference, the compiler must verify:
+  * Was this identifier declared?
+  * What is its data type (`int`, `double`, `char *`, `size_t`)?
+  * Which lexical scope (`global`, `main()`, `for_loop`, `helper()`) owns it?
+  * On which source line was it declared?
 
-Core Principles:
-  • Memory Integrity: Strict bounds checking on all array indices and pointers.
-  • Time Invariants: Asymptotically optimal step execution.
-  • Space Optimization: Minimal auxiliary allocation to leverage CPU cache lines.
+If identifiers were stored in an unsorted array or singly linked list, every
+lookup would require O(N) string comparisons (`strcmp`), turning a 10,000-line
+compile into millions of wasted character checks. A hash-backed Symbol Table
+resolves lookups in O(L) average time, where L is the identifier string length.
 
-2. ASYMPTOTIC COMPLEXITY ANALYSIS
+2. THE DJB2 STRING HASH FUNCTION (DAN BERNSTEIN)
 --------------------------------------------------------------------------------
-Operation / Phase         Time Complexity       Auxiliary Space
---------------------------------------------------------------------------------
-Primary Execution         O(N) or O(log N)      O(1) / O(N)
-Memory Allocation         O(1)                  O(N) total block
-Teardown / Cleanup        O(1) or O(N)          O(1)
+Standard C implementation:
 
-3. MEMORY SAFETY & POINTER INVARIANTS
+    uint32_t djb2_hash(const char *str) {
+        uint32_t hash = 5381u;
+        unsigned char c;
+        while ((c = (unsigned char)(*str++)) != '\0') {
+            hash = ((hash << 5) + hash) + (uint32_t)c; /* hash * 33 + c */
+        }
+        return hash;
+    }
+
+Key Design Reasons:
+  1. Seed 5381: Empirical prime-like initial state that avoids trivial zero-
+     multiplication traps on leading null/low bytes.
+  2. Multiplier 33: Computed as `(hash << 5) + hash` (one left shift by 5 plus
+     one addition). Modern CPUs execute shift + add faster than hardware
+     integer multiply on older/embedded pipelines, while delivering strong
+     avalanche dispersion across short ASCII identifier names.
+  3. Unsigned `uint32_t` arithmetic: Unsigned overflow in C is strictly well-
+     defined modulo 2^32. Signed integer overflow (`int`) is Undefined Behavior!
+  4. `(unsigned char)` cast: On platforms where plain `char` is signed (-128 to
+     127), bytes >= 128 sign-extend to negative values and subtract from `hash`
+     unless cast to `unsigned char` first.
+
+3. SEPARATE CHAINING ARCHITECTURE & STRING OWNERSHIP IN C
 --------------------------------------------------------------------------------
-[✓] Check pointer return after malloc(): `if (!ptr) { exit(EXIT_FAILURE); }`
-[✓] Neutralize pointers post-deallocation: `free(ptr); ptr = NULL;`
-[✓] Never access memory outside allocated boundaries: `0 <= index < capacity`
+Data Structures:
+
+    typedef struct SymbolNode {
+        char *name;              /* Deep-copied heap key (never raw alias!) */
+        char *type;              /* Deep-copied metadata: "int", "double"   */
+        char *scope;             /* Deep-copied metadata: "global", "main()"*/
+        int line_no;             /* Source declaration line number          */
+        uint32_t raw_hash;       /* Cached DJB2 hash for O(1) bucket rehash */
+        struct SymbolNode *next; /* Next colliding node in bucket chain     */
+    } SymbolNode;
+
+    typedef struct SymbolTable {
+        SymbolNode **buckets;    /* calloc'd array of M head pointers       */
+        size_t capacity;         /* Current bucket count M (ideally prime)  */
+        size_t count;            /* Active symbol count N                   */
+    } SymbolTable;
+
+CRITICAL OWNERSHIP RULE (Deep Copy vs Pointer Aliasing):
+  Never assign `node->name = input_buffer;` directly!
+  If the caller reuses or pops `input_buffer` from the stack, `node->name`
+  becomes a dangling pointer or silently mutates! Always allocate a dedicated
+  heap copy (`malloc(strlen(s) + 1)` + `memcpy`) inside `dup_string()`.
+
+4. CORE OPERATIONS WALKTHROUGH
+--------------------------------------------------------------------------------
+  [A] INSERT OR UPDATE (`sym_put`)
+      1. Compute `raw_hash = djb2_hash(name)` and `idx = raw_hash % capacity`.
+      2. Walk `buckets[idx]` comparing `strcmp(curr->name, name) == 0`.
+      3. If matched: allocate new `type` and `scope` strings FIRST; only after
+         allocation succeeds, free old strings and overwrite metadata in-place.
+         (No duplicate node created!)
+      4. If not matched: check load factor `(count + 1) / capacity > 0.75`.
+         If exceeded, trigger `sym_rehash()` and recompute `idx`.
+      5. Allocate `SymbolNode`, deep-copy strings, cache `raw_hash`, and link
+         at the head of `buckets[idx]` in O(1) pointer steps.
+
+  [B] LOOKUP (`sym_get`)
+      1. Compute `idx = djb2_hash(name) % capacity`.
+      2. Walk only the short chain at `buckets[idx]`, checking `strcmp`.
+      3. Return `const SymbolNode *` on hit, or `NULL` on miss.
+
+  [C] DELETE (`sym_delete`)
+      1. Track `prev` and `curr` while walking `buckets[idx]`.
+      2. Unlink `curr`:
+         - If `prev == NULL` (head node): `buckets[idx] = curr->next;`
+         - Else (middle/tail): `prev->next = curr->next;`
+      3. Free `curr->name`, `curr->type`, `curr->scope` BEFORE calling `free(curr)`.
+      4. Unlike Open Addressing, Separate Chaining needs NO tombstone markers!
+
+  [D] REHASHING (`sym_rehash`)
+      * Trigger when load factor alpha = N / M exceeds 0.75.
+      * Allocate `new_buckets` with `calloc(new_cap, sizeof(SymbolNode *))`.
+      * Move existing `SymbolNode *` pointers directly using cached
+        `curr->raw_hash % new_cap` — zero string copies, zero re-hashing!
+
+5. ASYMPTOTIC COMPLEXITY SUMMARY (L = key string length, N = entries, M = buckets)
+--------------------------------------------------------------------------------
+Operation        Average Time     Worst-Case Time   Auxiliary Space
+--------------------------------------------------------------------------------
+djb2_hash(key)   O(L)             O(L)              O(1)
+sym_put()        O(L) amortized   O(N * L)          O(L) per new entry
+sym_get()        O(L)             O(N * L)          O(1)
+sym_delete()     O(L)             O(N * L)          O(1)
+sym_rehash()     O(N + M_new)     O(N + M_new)      O(M_new) pointer array
+sym_destroy()    O(N + M)         O(N + M)          O(1)
+--------------------------------------------------------------------------------
+
+6. COMMON BUGS & CORNER CASES TO WATCH OUT FOR
+--------------------------------------------------------------------------------
+[!] Bug 1: Freeing `node` before `node->name` -> Use-After-Free crash or leak.
+[!] Bug 2: Using `malloc` instead of `calloc` for `buckets` -> garbage pointers
+           in empty slots cause instant SIGSEGV on first lookup.
+[!] Bug 3: Checking `if (curr->name == name)` (pointer equality) instead of
+           `strcmp(curr->name, name) == 0` (string content equality).
+[!] Bug 4: Replacing old `curr->type` via `free(curr->type)` before confirming
+           the new `dup_string()` succeeded (leaves dangling pointer on OOM).
+[!] Bug 5: Passing `NULL` into `djb2_hash` or `strcmp` without null guards.
+[!] Corner Case: Empty string `""` is valid in C; `djb2_hash("")` returns `5381`.
+[!] Corner Case: Lexical shadowing across scopes requires either a compound key
+    `(name, scope)` or a stack of per-scope symbol tables (`inner -> outer`).
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

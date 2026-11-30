@@ -1,19 +1,138 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Subject: Data Structures & Algorithms in C
-Module: Heaps, Priority Queues & Huffman Coding
-Topic 4: Huffman Coding Tree Construction for Data Compression
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+CODER & ACCOTAX - PRINTABLE STUDY NOTE: HUFFMAN CODING & PREFIX CODE TREES
+Course: Data Structures & Algorithms in C (Module 002_002 · Topic 4)
+Mentor: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. HUFFMAN COMPRESSION PROCEDURE
+1. THE CORE IDEA: WHY VARIABLE-LENGTH PREFIX CODES WIN
 --------------------------------------------------------------------------------
-1. Count character frequencies in input source string.
-2. Insert all character leaf nodes into Min Heap.
-3. Extract two minimum frequency nodes, join under new parent node ($), re-insert to Min Heap.
-4. Repeat until size == 1 → Tree Root achieved!
-5. Left branch = 0, Right branch = 1.
+Suppose we want to compress a 100-character message containing 6 distinct symbols:
+  a: 5,  b: 9,  c: 12,  d: 13,  e: 16,  f: 45   (Total = 100 characters)
 
+* 8-bit ASCII fixed-length encoding:
+    100 * 8 = 800 bits.
+* 3-bit fixed-length encoding (since ceil(log2(6)) = 3):
+    100 * 3 = 300 bits.
+* Huffman Variable-Length Prefix-Free Encoding:
+    Give 'f' (freq 45) a tiny 1-bit code, and give rare 'a' (5) and 'b' (9)
+    longer 4-bit codes!
+    Total = 45*1 + 12*3 + 13*3 + 16*3 + 5*4 + 9*4
+          = 45 + 36 + 39 + 48 + 20 + 36 = 224 bits!
+    -> Saves 25.3% over 3-bit fixed-length and 72.0% over 8-bit ASCII!
+
+WHY "PREFIX-FREE" MATTERS:
+If 'a' = "0", 'b' = "1", and 'c' = "01", then the bitstream "01" is ambiguous
+(is it "ab" or "c"?). To decode WITHOUT delimiter spaces, NO codeword may be
+a prefix of any other codeword.
+By placing ALL real characters exclusively at the LEAVES of a binary tree
+(and storing only frequency sums at internal nodes), no leaf is ever an
+ancestor of another leaf -> Prefix-Free Property is guaranteed!
+
+
+2. THE 3-STAGE HUFFMAN CONSTRUCTION PIPELINE
+--------------------------------------------------------------------------------
+STAGE 1: Frequency Counting (O(N) time, O(256) space)
+  Scan the input buffer once using an array `int freq[256] = {0}`.
+  Always cast to `(unsigned char)text[i]` before indexing `freq[...]`, because
+  signed `char` can be negative for extended bytes (>= 128), causing UB!
+
+STAGE 2: Greedy Bottom-Up Tree Construction via Min-Heap (O(k log k) time)
+  Let k = number of distinct characters with freq > 0.
+  1. Create k leaf nodes (ch, freq, isLeaf = 1) and build a Min-Heap keyed by
+     frequency (O(k) using Floyd's bottom-up heapify).
+  2. Repeat (k - 1) times while heap.size > 1:
+       a. left  = extractMin(heap)   // smallest frequency
+       b. right = extractMin(heap)   // second-smallest frequency
+       c. parent = createNode('*', left->freq + right->freq, isLeaf=0, left, right)
+       d. insertMinHeap(heap, parent)
+  3. The single remaining node in the heap is the Huffman Tree Root!
+
+STAGE 3: Prefix Code Generation via DFS (O(k) time)
+  Walk from root to every leaf:
+    - Stepping to `left` appends '0'
+    - Stepping to `right` appends '1'
+    - Reaching a leaf records the accumulated bit string in `codeTable[root->ch]`.
+
+
+3. STEP-BY-STEP WORKED TRACE: {a:5, b:9, c:12, d:13, e:16, f:45}
+--------------------------------------------------------------------------------
+Initial Min-Heap (size 6): [ a:5, b:9, c:12, d:13, e:16, f:45 ]
+
+Merge 1: Extract (a:5) & (b:9)   -> Internal (*:14) -> Heap: [ c:12, d:13, *:14, e:16, f:45 ]
+Merge 2: Extract (c:12) & (d:13) -> Internal (*:25) -> Heap: [ *:14, e:16, *:25, f:45 ]
+Merge 3: Extract (*:14) & (e:16) -> Internal (*:30) -> Heap: [ *:25, *:30, f:45 ]
+Merge 4: Extract (*:25) & (*:30) -> Internal (*:55) -> Heap: [ f:45, *:55 ]
+Merge 5: Extract (f:45) & (*:55) -> Root (*:100)    -> Heap: [ *:100 ] (DONE!)
+
+Resulting Huffman Tree (0 = Left, 1 = Right):
+
+                     (*:100)
+                    0/     \1
+                 [f:45]   (*:55)
+                         0/     \1
+                      (*:25)    (*:30)
+                     0/   \1   0/    \1
+                  [c:12][d:13](*:14) [e:16]
+                              0/  \1
+                           [a:5]  [b:9]
+
+Generated Prefix Codes:
+  f (45) -> 0      (1 bit)   -> 45 * 1 = 45 bits
+  c (12) -> 100    (3 bits)  -> 12 * 3 = 36 bits
+  d (13) -> 101    (3 bits)  -> 13 * 3 = 39 bits
+  a ( 5) -> 1100   (4 bits)  ->  5 * 4 = 20 bits
+  b ( 9) -> 1101   (4 bits)  ->  9 * 4 = 36 bits
+  e (16) -> 111    (3 bits)  -> 16 * 3 = 48 bits
+  Total Bits = 224 bits (Avg = 2.24 bits/char).
+
+
+4. DECODING & INVARIANTS
+--------------------------------------------------------------------------------
+* Decoding is a stateless tree walk from `root`:
+    Read next bit: '0' -> curr = curr->left; '1' -> curr = curr->right.
+    When `curr->isLeaf == 1`, emit `curr->ch` and reset `curr = root`!
+* Total nodes in a Huffman tree with k >= 1 unique symbols:
+    Always exact Full Binary Tree with k leaves and (k - 1) internal nodes
+    = (2k - 1) total nodes!
+* Min-Heap Capacity Bound:
+    Each merge pops 2 nodes and pushes 1 node (net change = -1).
+    Therefore, heap size NEVER exceeds initial k (at most 256 for 8-bit bytes).
+
+
+5. CORNER CASES & C IMPLEMENTATION TRAPS
+--------------------------------------------------------------------------------
+1. Single Unique Symbol (k = 1, e.g., "AAAA"):
+   The `while (heap->size > 1)` loop runs 0 times! The root itself is a leaf at
+   DFS depth 0. If not handled, the generated code would be "" (0 bits), making
+   decoding impossible! Fix: if (root->isLeaf && depth == 0) assign code "0".
+2. Signed `char` Array Index Trap:
+   On platforms where `char` is signed (-128..127), `freq[str[i]]` accesses
+   negative indices for extended ASCII/UTF-8 bytes! Always cast `(unsigned char)`.
+3. Memory Leaks on Tree & Codebook:
+   Every `HuffmanNode` is `malloc`ed; free the tree via post-order traversal
+   (`freeTree(left); freeTree(right); free(root);`) and free every non-NULL
+   entry in `codeTable[256]`.
+4. Small-File Header Overhead:
+   In real file formats, the codebook or frequency table must be stored in the
+   compressed file header so the decoder can rebuild the exact same tree. For
+   very short strings, header size can exceed bit savings.
+
+
+6. COMPLEXITY SUMMARY (N = input length, k = unique symbols <= 256)
+--------------------------------------------------------------------------------
+Phase                     | Time Complexity | Auxiliary Space
+--------------------------+-----------------+---------------------------------
+Frequency Count           | O(N)            | O(Sigma) = O(256) = O(1)
+Build Initial Min-Heap    | O(k)            | O(k) heap pointer array
+(k - 1) Greedy Merges     | O(k log k)      | O(k) tree nodes (2k - 1 total)
+DFS Prefix Code Gen       | O(k)            | O(h) recursion stack (h <= k-1)
+Encoding (Table Lookup)   | O(N)            | O(Total Encoded Bits)
+Decoding (Tree Walk)      | O(B)            | O(1) cursor + output buffer
+
+Note: If symbols are ALREADY sorted by frequency, Huffman tree construction
+can even be done in O(k) time using two FIFO queues (one for sorted leaves,
+one for merged internal nodes)! With a Min-Heap, it is O(k log k), which for
+k <= 256 takes microseconds.
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
 ================================================================================

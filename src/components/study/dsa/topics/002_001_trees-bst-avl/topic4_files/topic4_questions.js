@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "Why can you NOT simply dump raw C TreeNode structs containing `left` and `right` pointers directly to disk with `fwrite` and reload them with `fread` later?",
+    options: [
+      "Raw pointer addresses are valid only within a single process execution; across runs or machines, those heap addresses become meaningless dangling pointers",
+      "The `fwrite` function refuses to write structs that contain pointer fields in C",
+      "Pointers automatically convert to integer zero whenever written to binary files",
+      "TreeNode structs cannot be allocated on the heap in standard C"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Raw pointer addresses are valid only within a single process execution; across runs or machines, those heap addresses become meaningless dangling pointers",
+    explanation: "Because of Address Space Layout Randomization (ASLR) and dynamic heap allocation, memory addresses from one run will not point to valid TreeNodes in another run or on another computer."
   },
   {
-    "id": 2,
-    "question": "In \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "Why is a standard Preorder traversal without null markers (e.g., `10, 20, 30`) insufficient to reconstruct an arbitrary binary tree?",
+    options: [
+      "Multiple structurally distinct binary trees can produce the exact same Preorder sequence",
+      "Preorder traversal skips leaf nodes during recursion",
+      "Preorder traversal takes O(N^2) time on balanced trees",
+      "Preorder traversal only works on Binary Search Trees"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "Multiple structurally distinct binary trees can produce the exact same Preorder sequence",
+    explanation: "Without null markers (`#`), you cannot tell whether `30` is the left child of `20`, the right child of `20`, or the right child of `10`."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Binary Trees, BST & AVL Self-Balancing Trees\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "In any binary tree containing N non-null nodes, how many `#` null sentinel markers are emitted by Preorder + `#` serialization?",
+    options: [
+      "Exactly N + 1 null markers",
+      "Exactly N - 1 null markers",
+      "Exactly 2N null markers",
+      "It depends on whether the tree is left-skewed or balanced"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "Exactly N + 1 null markers",
+    explanation: "N nodes possess 2N total child pointer slots. Exactly N - 1 slots hold edges to non-null children (all nodes except root), leaving 2N - (N - 1) = N + 1 NULL pointers."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "For a binary tree with N = 6 nodes, what is the exact total number of tokens (node values + `#` markers) in its Preorder + `#` serialized stream?",
+    options: [
+      "13 tokens (6 values and 7 `#` markers)",
+      "12 tokens (6 values and 6 `#` markers)",
+      "11 tokens (6 values and 5 `#` markers)",
+      "15 tokens (6 values and 9 `#` markers)"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "13 tokens (6 values and 7 `#` markers)",
+    explanation: "Total tokens = N + (N + 1) = 2N + 1. For N = 6, there are 6 node values and 7 `#` sentinels, giving 13 tokens."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "What is the exact Preorder + `#` serialized stream for a binary tree where Root = 10, Left = 5, Right = 20, and node 5 has a single Right child = 8?",
+    options: [
+      "10,5,#,8,#,#,20,#,#",
+      "10,5,8,#,#,#,20,#,#",
+      "10,5,20,#,8,#,#,#,#",
+      "#,5,#,8,#,10,#,20,#"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "10,5,#,8,#,#,20,#,#",
+    explanation: "Visiting Root -> Left -> Right: emit 10, go left to 5, go left (`#`), go right to 8 (leaves `#,#`), then return to 10's right child 20 (leaves `#,#`)."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "Why can Inorder + `#` serialization STILL NOT uniquely reconstruct an arbitrary binary tree?",
+    options: [
+      "Two different trees can share the exact same Inorder + `#` sequence because the root position is unknown upfront",
+      "Inorder traversal never visits NULL pointers",
+      "Inorder traversal requires O(N^2) space to store `#` markers",
+      "Inorder + `#` loses all leaf node values"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "Two different trees can share the exact same Inorder + `#` sequence because the root position is unknown upfront",
+    explanation: "For example, `1` with right child `2` and `2` with left child `1` both produce the identical Inorder + `#` stream `#,1,#,2,#`."
   },
   {
-    "id": 7,
-    "question": "In \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "Why does Preorder + `#` allow clean top-down recursive deserialization in a single pass?",
+    options: [
+      "The first unread token is always the root of the current subtree, followed immediately by its complete left subtree and then its complete right subtree",
+      "The `#` markers always appear grouped together at the end of the stream",
+      "It sorts all node values in ascending order before creating pointers",
+      "It requires only one recursive call per level instead of two"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "The first unread token is always the root of the current subtree, followed immediately by its complete left subtree and then its complete right subtree",
+    explanation: "Because Root precedes Left which precedes Right, `deserialize` allocates the current root immediately, lets the left recursive call consume all left tokens until its matching `#` boundaries finish, and then builds the right child from the next token."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "In C, why must `deserializePreorder` pass the stream cursor as `const char **cursor` (or `int *index`) rather than `int index` by value?",
+    options: [
+      "Recursive left-subtree calls must permanently advance the shared stream position so the right-subtree call reads the next unconsumed token",
+      "Passing an `int` by value causes a segmentation fault in C99",
+      "C functions cannot return pointers if any parameter is passed by value",
+      "Passing a double pointer halves the number of heap allocations"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "Recursive left-subtree calls must permanently advance the shared stream position so the right-subtree call reads the next unconsumed token",
+    explanation: "If `index` were passed by value, advancing `index` inside `node->left = deserialize(...)` would be lost when returning to build `node->right`, causing `node->right` to re-read the left subtree's tokens."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "What does an empty binary tree (`root == NULL`) serialize to in Preorder + `#` format?",
+    options: [
+      "A single sentinel token `#`",
+      "Two sentinel tokens `#,#`",
+      "An empty zero-length array with no tokens",
+      "The string `0,#,#`"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "A single sentinel token `#`",
+    explanation: "By the N + 1 formula with N = 0, there are 0 + 1 = 1 `#` markers. When `deserialize` reads `#`, it immediately returns `NULL`."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "What is the Preorder + `#` serialized output for a single-node binary tree whose root has value 42?",
+    options: [
+      "42,#,#",
+      "42,#",
+      "#,42,#",
+      "42"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "42,#,#",
+    explanation: "Root 42 is emitted first, followed by its NULL left child (`#`) and its NULL right child (`#`), matching 2N + 1 = 3 tokens."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "Why is choosing `-1` as the null sentinel dangerous for general integer binary trees?",
+    options: [
+      "If `-1` is a valid node value stored in the tree, the deserializer will falsely treat that real node as a NULL subtree",
+      "The `strtol` function in C cannot parse negative numbers",
+      "Using `-1` doubles the height of the reconstructed tree",
+      "Negative numbers cannot be stored in a 32-bit `int` field"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "If `-1` is a valid node value stored in the tree, the deserializer will falsely treat that real node as a NULL subtree",
+    explanation: "Sentinels must lie completely outside the domain of valid node values. A non-numeric symbol like `#` or `N` never collides with negative or zero integer keys."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "Why is a delimiter (such as `,` or space) mandatory between tokens in a text serialization stream?",
+    options: [
+      "Without a delimiter, adjacent multi-digit numbers like `12` and `3` merge into `123`, making token boundaries ambiguous",
+      "Delimiters are required so that `malloc` knows how many bytes each `TreeNode` needs",
+      "Without commas, C strings are not null-terminated",
+      "Delimiters reduce the asymptotic time complexity from O(N log N) to O(N)"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "Without a delimiter, adjacent multi-digit numbers like `12` and `3` merge into `123`, making token boundaries ambiguous",
+    explanation: "Both `(1, 23)` and `(12, 3)` would concatenate to `123` without a separator. A delimiter cleanly isolates each number and `#` marker."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "What is the time complexity of Preorder + `#` serialization and deserialization for a binary tree with N nodes?",
+    options: [
+      "O(N) for serialization and O(N) for deserialization",
+      "O(N log N) for serialization and O(N) for deserialization",
+      "O(N) for serialization and O(N^2) for deserialization",
+      "O(log N) for both operations on all binary trees"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "O(N) for serialization and O(N) for deserialization",
+    explanation: "Every one of the 2N + 1 tokens (N nodes and N + 1 null sentinels) is visited and processed in O(1) amortized work exactly once, yielding O(N) time."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "What is the auxiliary call-stack space complexity of recursive Preorder + `#` serialization/deserialization on a tree of height H and N nodes?",
+    options: [
+      "O(H), which is O(log N) for balanced trees and O(N) in the worst case for skewed trees",
+      "Strictly O(1) regardless of tree height",
+      "Always O(N^2) due to string concatenation",
+      "Always O(2^H) even for skewed trees"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "O(H), which is O(log N) for balanced trees and O(N) in the worst case for skewed trees",
+    explanation: "Recursion depth follows the longest root-to-leaf path (H + 1 frames). Balanced trees keep H = O(log N), while a skewed chain reaches O(N) stack frames."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "What advantage does Preorder + `#` encoding have over saving a pair of `(Preorder + Inorder)` traversals?",
+    options: [
+      "Preorder + `#` works accurately even when the tree contains duplicate node values, whereas Preorder + Inorder fails on duplicates",
+      "Preorder + `#` runs in O(1) time instead of O(N)",
+      "Preorder + Inorder cannot reconstruct balanced trees",
+      "Preorder + `#` uses zero `#` or null markers"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "Preorder + `#` works accurately even when the tree contains duplicate node values, whereas Preorder + Inorder fails on duplicates",
+    explanation: "Reconstructing from Preorder + Inorder relies on locating the root's unique value inside the Inorder array to split left and right subtrees—which becomes ambiguous when duplicate values exist."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "Why is heap-index array encoding (`left = 2i + 1`, `right = 2i + 2`) poorly suited for serializing a right-skewed binary tree of N = 30 nodes?",
+    options: [
+      "It requires O(2^N) array slots (over a billion empty cells) for only 30 nodes, whereas Preorder + `#` needs only 2N + 1 = 61 tokens",
+      "Heap-index encoding cannot represent right children",
+      "Heap-index encoding only works for trees with negative values",
+      "Heap-index encoding takes O(N^3) time to serialize"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "It requires O(2^N) array slots (over a billion empty cells) for only 30 nodes, whereas Preorder + `#` needs only 2N + 1 = 61 tokens",
+    explanation: "A right-skewed chain of 30 nodes reaches index 2^30 - 2 in an implicit complete-tree array, wasting exponential space. Preorder + `#` stays strictly linear at 2N + 1 tokens."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "In Level-Order (BFS) serialization with `#` markers, which auxiliary data structure is used during BOTH serialization and deserialization?",
+    options: [
+      "A FIFO Queue holding TreeNode pointers",
+      "A Min-Heap priority queue sorted by node depth",
+      "A Hash Table mapping values to parent pointers",
+      "A Doubly Linked List sorted in descending order"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "A FIFO Queue holding TreeNode pointers",
+    explanation: "During BFS serialization, dequeued non-null nodes enqueue their `left` and `right` pointers (including NULLs). During BFS deserialization, each dequeued parent reads the next two tokens to attach its `left` and `right` children."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "When serializing a Binary Search Tree (BST) with strictly DISTINCT keys, how can you omit `#` null markers and still reconstruct the exact same BST?",
+    options: [
+      "Use Preorder traversal alone during serialization, and reconstruct using recursive `(min, max)` value range bounds",
+      "Use Inorder traversal alone during serialization and rebuild from the middle element",
+      "Use Postorder traversal without bounds by placing every key on the left",
+      "A BST can never be reconstructed without `#` markers"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "Use Preorder traversal alone during serialization, and reconstruct using recursive `(min, max)` value range bounds",
+    explanation: "Because every key in a BST's left subtree is `< root` and right subtree is `> root`, the deserializer simply stops a subtree whenever the next token falls outside `(min, max)`."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "How would you reconstruct a binary tree if you were given a Postorder + `#` stream (e.g. `#,#,10,#,#,30,20`) instead of Preorder + `#`?",
+    options: [
+      "Read tokens from RIGHT to LEFT, building the root first, then its RIGHT subtree before its LEFT subtree",
+      "Read tokens from left to right and attach every node as a left child",
+      "Postorder + `#` cannot reconstruct a binary tree",
+      "Sort the tokens before reading them"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Read tokens from RIGHT to LEFT, building the root first, then its RIGHT subtree before its LEFT subtree",
+    explanation: "Postorder visits `Left -> Right -> Root`. Reversing the stream yields `Root -> Right -> Left`, so consuming from the back builds `node`, then `node->right`, then `node->left`."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "In C, if `deserializePreorder` detects a truncated/malformed stream (such as `10,20,#`) after already allocating nodes `10` and `20`, what must it do before returning `NULL`?",
+    options: [
+      "Recursively free all partially allocated nodes (`freeTree`) so zero heap memory is leaked",
+      "Return the partially constructed tree silently without freeing anything",
+      "Call `free` only on the root node `10` and leave `20` on the heap",
+      "Overwrite the remaining buffer with zeros and continue"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "Recursively free all partially allocated nodes (`freeTree`) so zero heap memory is leaked",
+    explanation: "Error-path leaks are common in C recursive parsers. Checking an `ok` flag after each subtree call and calling `freeTree(&node)` guarantees zero leaks on malformed input."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "What happens if a serialized Preorder + `#` stream has extra leftover tokens at the end (e.g., `10,#,#,99`) and the deserializer does not check `*cursor == '\\0'`?",
+    options: [
+      "The parser would silently ignore the trailing corrupted data instead of flagging an invalid stream",
+      "The compiler refuses to compile `strtol`",
+      "Node 99 is automatically attached as the parent of node 10",
+      "All `#` markers are deleted from the string"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "The parser would silently ignore the trailing corrupted data instead of flagging an invalid stream",
+    explanation: "A valid Preorder + `#` stream is consumed completely when the root call returns. Checking `*cursor == '\\0'` catches trailing garbage or concatenated streams."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "Reconstruct the tree from the Preorder + `#` stream `1,#,2,#,3,#,#`. What is the shape of the resulting tree?",
+    options: [
+      "A right-skewed chain: 1 -> right(2) -> right(3)",
+      "A left-skewed chain: 1 -> left(2) -> left(3)",
+      "A balanced tree with root 1, left 2, and right 3",
+      "A tree with root 2, left 1, and right 3"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "A right-skewed chain: 1 -> right(2) -> right(3)",
+    explanation: "Root 1 reads `#` for its left child (`NULL`), then reads `2` for its right child; node 2 reads `#` for left (`NULL`), then `3` for right; node 3 reads `#,#` for both leaves."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "Why does `sbEnsure` in our dynamic C string buffer double capacity (`newCap *= 2`) instead of calling `realloc` by 1 byte on every token?",
+    options: [
+      "Exponential growth keeps total string append cost amortized O(N), whereas 1-byte `realloc` per token degrades serialization to O(N^2)",
+      "Doubling capacity prevents the C compiler from inserting struct padding",
+      "The `realloc` function fails if asked to grow by fewer than 64 bytes",
+      "Doubling capacity eliminates the need for a null terminator `'\\0'`"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Exponential growth keeps total string append cost amortized O(N), whereas 1-byte `realloc` per token degrades serialization to O(N^2)",
+    explanation: "Growing by a constant amount copies the whole string on nearly every token (1 + 2 + ... + N = O(N^2)). Geometric doubling ensures O(N) total byte copies."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "What is the safest order to free a deserialized binary tree in C when cleaning up heap memory?",
+    options: [
+      "Post-order (`freeTree(left)`, `freeTree(right)`, `free(node)`, `*nodeRef = NULL`) so child pointers are never read after freeing their parent",
+      "Pre-order (`free(node)` first, then `freeTree(node->left)`) to save stack frames",
+      "Free only the root pointer, which automatically frees all child allocations in C",
+      "Inorder (`freeTree(left)`, `free(node)`, `freeTree(right)`)"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "Post-order (`freeTree(left)`, `freeTree(right)`, `free(node)`, `*nodeRef = NULL`) so child pointers are never read after freeing their parent",
+    explanation: "Freeing a parent before reading `node->right` (as in naive Preorder or Inorder) causes a Use-After-Free undefined behavior bug. Post-order frees children first and sets the pointer to `NULL`."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "Which real-world engineering task directly relies on tree serialization and deserialization?",
+    options: [
+      "Saving compiled Abstract Syntax Trees (ASTs) or DOM/JSON hierarchies to disk and transmitting them across network APIs",
+      "Sorting a primitive integer array in place with QuickSort",
+      "Swapping two CPU registers using XOR instructions",
+      "Computing the bitwise AND of two 32-bit integers"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Saving compiled Abstract Syntax Trees (ASTs) or DOM/JSON hierarchies to disk and transmitting them across network APIs",
+    explanation: "Compilers, RPC frameworks, distributed databases, and UI snapshot tools serialize pointer-based trees into linear byte/text streams for storage or network transport and deserialize them back into memory."
   }
 ];
 

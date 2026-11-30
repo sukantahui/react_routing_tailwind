@@ -1,33 +1,113 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Segment 2 · Module: Hash Tables, Collision Resolution & Hash Functions
-Topic: Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C
+Topic 3: Load Factor Management: Monitoring alpha = n/m, dynamic array doubling,
+         and full table rehashing in C
 Educator: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. CONCEPT OVERVIEW & THEORETICAL FOUNDATIONS
+1. WHAT IS THE LOAD FACTOR (alpha)?
 --------------------------------------------------------------------------------
-Topic Title: Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C
-Course Module: Hash Tables, Collision Resolution & Hash Functions
+The load factor alpha measures how crowded a hash table is:
 
-Core Principles:
-  • Memory Integrity: Strict bounds checking on all array indices and pointers.
-  • Time Invariants: Asymptotically optimal step execution.
-  • Space Optimization: Minimal auxiliary allocation to leverage CPU cache lines.
+    alpha = n / m
 
-2. ASYMPTOTIC COMPLEXITY ANALYSIS
---------------------------------------------------------------------------------
-Operation / Phase         Time Complexity       Auxiliary Space
---------------------------------------------------------------------------------
-Primary Execution         O(N) or O(log N)      O(1) / O(N)
-Memory Allocation         O(1)                  O(N) total block
-Teardown / Cleanup        O(1) or O(N)          O(1)
+where:
+  n = number of stored key-value pairs (ht->size)
+  m = total number of buckets or slots (ht->capacity)
 
-3. MEMORY SAFETY & POINTER INVARIANTS
+Intuition (The Cubby Shelf Analogy):
+  Suppose a coat-check room has m = 4 numbered cubbies (0, 1, 2, 3).
+  - With n = 1 bag, alpha = 1/4 = 0.25 (mostly empty, fast lookup).
+  - With n = 2 bags, alpha = 2/4 = 0.50 (half full).
+  - With n = 3 bags, alpha = 3/4 = 0.75 (crowding threshold reached).
+  If we keep stuffing 20 bags into 4 cubbies, each cubby holds ~5 bags on
+  average (alpha = 5.0), turning O(1) lookup into a slow O(alpha) scan!
+
+Expected Cost vs. Load Factor:
+  - Separate Chaining:
+      Average chain length = alpha.
+      Successful / unsuccessful search = O(1 + alpha).
+      Typical resize threshold: 0.75 (Java HashMap) or 1.0 (C++ unordered_map).
+  - Open Addressing (Linear / Quadratic Probing, Double Hashing):
+      Strictly requires alpha < 1.0 (table cannot hold more keys than slots!).
+      As alpha -> 1.0, expected probes ~ 1 / (1 - alpha) skyrocket!
+      Typical resize threshold: 0.50 to 0.75 (never let it reach 1.0).
+
+
+2. WHY realloc() ALONE BREAKS A HASH TABLE
 --------------------------------------------------------------------------------
-[✓] Check pointer return after malloc(): `if (!ptr) { exit(EXIT_FAILURE); }`
-[✓] Neutralize pointers post-deallocation: `free(ptr); ptr = NULL;`
-[✓] Never access memory outside allocated boundaries: `0 <= index < capacity`
+A classic beginner mistake in C is calling:
+    ht->buckets = realloc(ht->buckets, 2 * m * sizeof(Node *));
+and zeroing the upper half [m .. 2m-1].
+
+WHY THIS FAILS SILENTLY:
+  Suppose m = 4 and key = 5 was inserted at:
+      5 % 4 = 1  --> stored in bucket[1].
+  Now we double capacity to newM = 8 WITHOUT rehashing:
+      Search(5) computes 5 % 8 = 5  --> looks in bucket[5]!
+  Bucket[5] is EMPTY, while key 5 is stranded forever in bucket[1]!
+
+Rule: Whenever m changes (m -> newM), EVERY existing key k MUST be recomputed
+against hash(k, newM) and relocated to its new bucket.
+
+
+3. STEP-BY-STEP REHASH TRACE (m = 4 -> m = 8, threshold = 0.75)
+--------------------------------------------------------------------------------
+Hash function: h(k, m) = ((k % m) + m) % m
+
+Step 1: Insert 5   -> 5 % 4 = 1   | n=1, m=4, alpha=0.25 (< 0.75)
+Step 2: Insert 9   -> 9 % 4 = 1   | n=2, m=4, alpha=0.50 (< 0.75)  [chain at 1]
+Step 3: Insert 13  -> 13 % 4 = 1  | n=3, m=4, alpha=0.75 (>= 0.75 -> REHASH!)
+
+Full Rehash m = 4 -> newM = 8:
+  Allocate newBuckets[8] initialized to NULL via calloc(8, sizeof(Node *)).
+  Traverse old buckets 0..3 and relink each existing Node:
+    key  5: 5 % 4 = 1  -->  5 % 8 = 5   [MOVED: 1 -> 5]
+    key  9: 9 % 4 = 1  -->  9 % 8 = 1   [STAYED: 1 -> 1]
+    key 13: 13 % 4 = 1 --> 13 % 8 = 5   [MOVED: 1 -> 5]
+
+Notice how doubling m splits the old modulo-4 equivalence class into two
+modulo-8 classes (1 and 5 = 1 + 4)! Now alpha drops from 0.75 to 3/8 = 0.375.
+
+
+4. WHY DOUBLE CAPACITY (m -> 2m)? AMORTIZED O(1) ANALYSIS
+--------------------------------------------------------------------------------
+If we instead grew by a fixed constant (+4 buckets each time), inserting N keys
+would trigger O(N) rehashes of sizes 4, 8, 12, ..., N, costing:
+    4 + 8 + 12 + ... + N = Theta(N^2) total work -> O(N) amortized per insert!
+
+By DOUBLING (m -> 2m):
+  Inserting N keys starting from m = 4 triggers rehashes at sizes 4, 8, 16, ..., N.
+  Total node relocations across all rehashes < 4 + 8 + 16 + ... + N < 2N.
+  Dividing total O(N) rehash work across N insertions gives:
+      O(1) AMORTIZED time per insertion!
+  (Individual worst-case insert that triggers a rehash is still O(n + m).)
+
+
+5. C MEMORY SAFETY & ZERO-LEAK REHASH CHECKLIST
+--------------------------------------------------------------------------------
+[1] Reuse existing heap Nodes during rehash:
+    Save nextNode = curr->next BEFORE changing curr->next = newBuckets[newIdx].
+    Do NOT malloc() new nodes and free() old nodes; pointer relinking is faster
+    and cannot fail midway from node-level OOM.
+[2] Guard calloc() for newBuckets:
+    If newBuckets == NULL, leave ht->buckets and ht->capacity untouched!
+    Never overwrite ht->buckets before verifying the new allocation succeeded.
+[3] Guard 2 * capacity integer overflow:
+    Check `if (ht->capacity > INT_MAX / 2)` before doubling.
+[4] Normalize negative keys in C:
+    In C, `-3 % 4` evaluates to `-3` (negative index -> out-of-bounds crash!).
+    Always use: `int r = key % m; return (r < 0) ? r + m : r;`
+[5] Duplicate key updates must NOT increment ht->size:
+    Updating an existing key keeps n unchanged and must not trigger a rehash.
+[6] Tombstones in Open Addressing:
+    If using Open Addressing with DELETED tombstones, monitor BOTH active keys
+    AND tombstones (effective load = (n + tombstones) / m), because tombstones
+    lengthen probe chains even when n shrinks! A rehash clears all tombstones.
+[7] Cleanup:
+    Free every Node in every bucket, free(ht->buckets), set ht->buckets = NULL,
+    then free(ht).
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

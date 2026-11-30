@@ -1,118 +1,281 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+#include <stdbool.h>
 
-#define MAX_HEAP 20
-
-// Task structure for Priority Queue
-typedef struct {
-    int taskId;
-    int priority; // Higher value = Higher Priority
-    char description[64];
-} Task;
+typedef enum {
+    HEAP_MIN = 0,
+    HEAP_MAX = 1
+} HeapType;
 
 typedef struct {
-    Task tasks[MAX_HEAP];
+    int *data;
     int size;
-} PriorityQueue;
+    int capacity;
+    HeapType type;
+} BinaryHeap;
 
-void swapTask(Task *a, Task *b) {
-    Task tmp = *a;
+/* ============================================================================
+ * Zero-Based Indexing Math Helpers
+ * ============================================================================ */
+static int parentIndex(int i) {
+    /*
+     * WARNING: Only valid when i > 0!
+     * For i == 0 (root), (0 - 1) / 2 in C truncates toward zero to 0,
+     * NOT -1. Always check hasParent(i) before calling parentIndex(i).
+     */
+    return (i - 1) / 2;
+}
+
+static int leftChildIndex(int i) {
+    return 2 * i + 1;
+}
+
+static int rightChildIndex(int i) {
+    return 2 * i + 2;
+}
+
+static bool hasParent(int i) {
+    return i > 0;
+}
+
+static bool hasLeftChild(int i, int size) {
+    /* Overflow-safe check equivalent to (2 * i + 1 < size) for i >= 0 */
+    return i >= 0 && i < (size - 1) / 2 + ((size - 1) % 2);
+}
+
+static bool hasRightChild(int i, int size) {
+    return i >= 0 && rightChildIndex(i) < size;
+}
+
+static bool isLeafNode(int i, int size) {
+    /* Every index in [size / 2 .. size - 1] has no children */
+    return i >= size / 2 && i < size;
+}
+
+/* ============================================================================
+ * Dynamic Heap Allocation & Cleanup (Zero Leaks)
+ * ============================================================================ */
+static BinaryHeap *createHeap(int initialCapacity, HeapType type) {
+    if (initialCapacity < 1) {
+        initialCapacity = 4;
+    }
+
+    BinaryHeap *heap = (BinaryHeap *)malloc(sizeof(*heap));
+    if (!heap) {
+        fprintf(stderr, "Error: Failed to allocate BinaryHeap struct.\n");
+        return NULL;
+    }
+
+    heap->data = (int *)malloc((size_t)initialCapacity * sizeof(*heap->data));
+    if (!heap->data) {
+        fprintf(stderr, "Error: Failed to allocate heap array buffer.\n");
+        free(heap);
+        return NULL;
+    }
+
+    heap->size = 0;
+    heap->capacity = initialCapacity;
+    heap->type = type;
+    return heap;
+}
+
+static void destroyHeap(BinaryHeap **heapPtr) {
+    if (!heapPtr || !*heapPtr) {
+        return;
+    }
+    free((*heapPtr)->data);
+    (*heapPtr)->data = NULL;
+    free(*heapPtr);
+    *heapPtr = NULL;
+}
+
+static bool ensureCapacity(BinaryHeap *heap) {
+    if (heap->size < heap->capacity) {
+        return true;
+    }
+    int newCapacity = heap->capacity * 2;
+    int *resized = (int *)realloc(heap->data, (size_t)newCapacity * sizeof(*heap->data));
+    if (!resized) {
+        fprintf(stderr, "Error: realloc failed while expanding heap.\n");
+        return false;
+    }
+    heap->data = resized;
+    heap->capacity = newCapacity;
+    return true;
+}
+
+static void swapInt(int *a, int *b) {
+    int tmp = *a;
     *a = *b;
     *b = tmp;
 }
 
-void initPriorityQueue(PriorityQueue *pq) {
-    pq->size = 0;
-}
-
-int parent(int i) { return (i - 1) / 2; }
-int leftChild(int i) { return 2 * i + 1; }
-int rightChild(int i) { return 2 * i + 2; }
-
-// Heapify-Up (Bubble Up) - O(log n)
-void heapifyUp(PriorityQueue *pq, int index) {
-    while (index > 0 && pq->tasks[parent(index)].priority < pq->tasks[index].priority) {
-        swapTask(&pq->tasks[parent(index)], &pq->tasks[index]);
-        index = parent(index);
+static bool violatesHeapOrder(HeapType type, int parentVal, int childVal) {
+    if (type == HEAP_MIN) {
+        return childVal < parentVal;
     }
+    return childVal > parentVal;
 }
 
-// Heapify-Down (Sift Down) - O(log n)
-void heapifyDown(PriorityQueue *pq, int index) {
-    int maxIndex = index;
-    int left = leftChild(index);
-    int right = rightChild(index);
-
-    if (left < pq->size && pq->tasks[left].priority > pq->tasks[maxIndex].priority)
-        maxIndex = left;
-
-    if (right < pq->size && pq->tasks[right].priority > pq->tasks[maxIndex].priority)
-        maxIndex = right;
-
-    if (index != maxIndex) {
-        swapTask(&pq->tasks[index], &pq->tasks[maxIndex]);
-        heapifyDown(pq, maxIndex);
+static bool insertHeap(BinaryHeap *heap, int value) {
+    if (!heap || !ensureCapacity(heap)) {
+        return false;
     }
-}
 
-// Push task to Priority Queue - O(log n)
-void pushTask(PriorityQueue *pq, int taskId, int priority, const char *desc) {
-    if (pq->size == MAX_HEAP) {
-        printf("[PQ FULL] Cannot add task %d\n", taskId);
-        return;
+    int idx = heap->size;
+    heap->data[idx] = value;
+    heap->size++;
+
+    /* Sift-Up using parentIndex(idx) = (idx - 1) / 2 */
+    while (hasParent(idx)) {
+        int p = parentIndex(idx);
+        if (violatesHeapOrder(heap->type, heap->data[p], heap->data[idx])) {
+            swapInt(&heap->data[p], &heap->data[idx]);
+            idx = p;
+        } else {
+            break;
+        }
     }
-    Task t;
-    t.taskId = taskId;
-    t.priority = priority;
-    strncpy(t.description, desc, 63);
-
-    pq->tasks[pq->size] = t;
-    pq->size++;
-    heapifyUp(pq, pq->size - 1);
-    printf("[PQ PUSH] Task #%d '%s' (Priority %d) added\n", taskId, desc, priority);
+    return true;
 }
 
-// Pop highest priority task - O(log n)
-Task popTask(PriorityQueue *pq) {
-    Task empty = {-1, -1, "EMPTY"};
-    if (pq->size <= 0) {
-        printf("[PQ EMPTY] No tasks available\n");
-        return empty;
+/* ============================================================================
+ * Inspection & Verification Utilities
+ * ============================================================================ */
+static bool verifyHeapProperty(const BinaryHeap *heap) {
+    /* Only internal nodes [0 .. size/2 - 1] have children to verify */
+    for (int i = 0; i < heap->size / 2; i++) {
+        int l = leftChildIndex(i);
+        int r = rightChildIndex(i);
+
+        if (l < heap->size && violatesHeapOrder(heap->type, heap->data[i], heap->data[l])) {
+            return false;
+        }
+        if (r < heap->size && violatesHeapOrder(heap->type, heap->data[i], heap->data[r])) {
+            return false;
+        }
     }
-    Task root = pq->tasks[0];
-    pq->tasks[0] = pq->tasks[pq->size - 1];
-    pq->size--;
-    heapifyDown(pq, 0);
-    printf("[PQ POP] Dispatched Task #%d '%s' (Priority %d)\n", root.taskId, root.description, root.priority);
-    return root;
+    return true;
 }
 
-void printPriorityQueue(PriorityQueue *pq) {
-    printf("\n--- Current Priority Queue Binary Heap Array ---\n");
-    for (int i = 0; i < pq->size; i++) {
-        printf("[%d] Task #%d: '%s' (Pri: %d)\n", i, pq->tasks[i].taskId, pq->tasks[i].description, pq->tasks[i].priority);
+static void printArrayAndLevels(const BinaryHeap *heap) {
+    printf("1D Contiguous Array [0..%d]:\n  Index: ", heap->size - 1);
+    for (int i = 0; i < heap->size; i++) {
+        printf("%4d ", i);
     }
-    printf("------------------------------------------------\n\n");
+    printf("\n  Value: ");
+    for (int i = 0; i < heap->size; i++) {
+        printf("%4d ", heap->data[i]);
+    }
+    printf("\n\nLevel-by-Level Tree View:\n");
+
+    int level = 0;
+    int levelStart = 0;
+    while (levelStart < heap->size) {
+        int levelCount = 1 << level;
+        int levelEnd = levelStart + levelCount;
+        if (levelEnd > heap->size) {
+            levelEnd = heap->size;
+        }
+        printf("  Level %d: ", level);
+        for (int i = levelStart; i < levelEnd; i++) {
+            printf("[%d]=%d  ", i, heap->data[i]);
+        }
+        printf("\n");
+        levelStart = levelEnd;
+        level++;
+    }
+    printf("\n");
 }
 
-int main() {
-    printf("=== Enterprise Priority Queue & Max Heap Scheduler in C ===\n\n");
-    PriorityQueue pq;
-    initPriorityQueue(&pq);
+static void printIndexMappingTable(const BinaryHeap *heap) {
+    printf("Zero-Based Index Mapping Table (N = %d, Internal: 0..%d, Leaves: %d..%d)\n",
+           heap->size, (heap->size / 2) - 1, heap->size / 2, heap->size - 1);
+    printf("--------------------------------------------------------------------------\n");
+    printf("%-6s %-7s %-10s %-14s %-14s %-14s\n",
+           "Idx i", "Value", "Role", "Parent(i-1)/2", "Left(2i+1)", "Right(2i+2)");
+    printf("--------------------------------------------------------------------------\n");
 
-    pushTask(&pq, 101, 3, "Background Data Sync");
-    pushTask(&pq, 102, 9, "Emergency System Alert");
-    pushTask(&pq, 103, 5, "User Payment Request");
-    pushTask(&pq, 104, 1, "Log Cleanup Worker");
-    pushTask(&pq, 105, 8, "High Priority API Request");
+    for (int i = 0; i < heap->size; i++) {
+        const char *role = (i == 0) ? "ROOT" : (isLeafNode(i, heap->size) ? "LEAF" : "INTERNAL");
 
-    printPriorityQueue(&pq);
+        printf("%-6d %-7d %-10s ", i, heap->data[i], role);
 
-    popTask(&pq); // Dispatches Emergency Alert (Pri 9)
-    popTask(&pq); // Dispatches High Priority API (Pri 8)
+        if (hasParent(i)) {
+            int p = parentIndex(i);
+            printf("[%d]=%-10d ", p, heap->data[p]);
+        } else {
+            printf("%-14s ", "NONE (Root)");
+        }
 
-    printPriorityQueue(&pq);
+        if (hasLeftChild(i, heap->size)) {
+            int l = leftChildIndex(i);
+            printf("[%d]=%-10d ", l, heap->data[l]);
+        } else {
+            printf("%-14s ", "OUT_OF_BOUNDS");
+        }
 
-    return 0;
+        if (hasRightChild(i, heap->size)) {
+            int r = rightChildIndex(i);
+            printf("[%d]=%-10d\n", r, heap->data[r]);
+        } else {
+            printf("%-14s\n", "OUT_OF_BOUNDS");
+        }
+    }
+    printf("--------------------------------------------------------------------------\n\n");
+}
+
+int main(void) {
+    printf("=== Binary Heap Representation in 1D Arrays (0-Based Indexing) ===\n\n");
+
+    int sampleKeys[] = {42, 18, 35, 7, 29, 55, 12, 64, 21, 9};
+    int count = (int)(sizeof(sampleKeys) / sizeof(sampleKeys[0]));
+
+    BinaryHeap *minHeap = createHeap(4, HEAP_MIN);
+    if (!minHeap) {
+        return EXIT_FAILURE;
+    }
+
+    for (int i = 0; i < count; i++) {
+        if (!insertHeap(minHeap, sampleKeys[i])) {
+            destroyHeap(&minHeap);
+            return EXIT_FAILURE;
+        }
+    }
+
+    printf("[Min-Heap] Valid Heap Invariant: %s\n",
+           verifyHeapProperty(minHeap) ? "PASS" : "FAIL");
+    printArrayAndLevels(minHeap);
+    printIndexMappingTable(minHeap);
+
+    /* Demonstrate the (-1) / 2 trap safely */
+    printf("[Corner Case Check] Raw C expression (0 - 1) / 2 = %d (truncates toward 0!)\n",
+           (0 - 1) / 2);
+    printf("Always guard root checks with hasParent(i) -> (i > 0).\n\n");
+
+    BinaryHeap *maxHeap = createHeap(4, HEAP_MAX);
+    if (!maxHeap) {
+        destroyHeap(&minHeap);
+        return EXIT_FAILURE;
+    }
+
+    for (int i = 0; i < count; i++) {
+        if (!insertHeap(maxHeap, sampleKeys[i])) {
+            destroyHeap(&minHeap);
+            destroyHeap(&maxHeap);
+            return EXIT_FAILURE;
+        }
+    }
+
+    printf("[Max-Heap] Valid Heap Invariant: %s\n",
+           verifyHeapProperty(maxHeap) ? "PASS" : "FAIL");
+    printArrayAndLevels(maxHeap);
+
+    /* Deterministic cleanup */
+    destroyHeap(&minHeap);
+    destroyHeap(&maxHeap);
+    printf("All heap buffers freed cleanly (minHeap=%p, maxHeap=%p).\n",
+           (void *)minHeap, (void *)maxHeap);
+
+    return EXIT_SUCCESS;
 }

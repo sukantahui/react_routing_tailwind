@@ -1,303 +1,303 @@
 const questions = [
   {
     "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "In hash table analysis, what does the load factor alpha = n / m represent?",
     "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+      "The ratio of stored elements (n) to total buckets or slots (m), measuring how crowded the table is",
+      "The maximum integer key value allowed in the table divided by sizeof(int)",
+      "The total heap bytes consumed by a single linked-list node",
+      "The number of CPU cache misses per collision"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    "answer": "The ratio of stored elements (n) to total buckets or slots (m), measuring how crowded the table is",
+    "explanation": "Load factor alpha = n / m tells us the average number of elements per bucket (in separate chaining) or the fraction of occupied slots (in open addressing)."
   },
   {
     "id": 2,
-    "question": "In \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
+    "question": "A hash table starts with capacity m = 4 and a resize threshold of alpha >= 0.75. After inserting 3 distinct keys, what is alpha and what happens next?",
     "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+      "alpha = 0.75, which meets the threshold and triggers a resize to m = 8 followed by a full rehash",
+      "alpha = 1.33, so the 3rd key is rejected and dropped",
+      "alpha = 0.25, so no resize is needed until 10 keys are inserted",
+      "alpha = 0.75, so the table shrinks to m = 2 to save RAM"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    "answer": "alpha = 0.75, which meets the threshold and triggers a resize to m = 8 followed by a full rehash",
+    "explanation": "With n = 3 and m = 4, alpha = 3 / 4 = 0.75. Reaching the 0.75 threshold doubles capacity from 4 to 8 and rehashes the 3 keys so alpha drops to 3 / 8 = 0.375."
   },
   {
     "id": 3,
-    "question": "Why must dynamic memory allocations in \"Hash Tables, Collision Resolution & Hash Functions\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
+    "question": "Why does calling realloc(ht->buckets, 2 * m * sizeof(Node *)) WITHOUT rehashing corrupt a hash table?",
     "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+      "Because lookups now compute hash(key) % (2 * m), which points to new indices while old keys remain stranded at their old (key % m) indices",
+      "Because realloc always zeroes out the first half of the array",
+      "Because realloc cannot allocate more than 64 bytes on a 64-bit OS",
+      "Because the C compiler forbids using realloc on arrays of pointers"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    "answer": "Because lookups now compute hash(key) % (2 * m), which points to new indices while old keys remain stranded at their old (key % m) indices",
+    "explanation": "For example, key 5 maps to 5 % 4 = 1 before resize, but 5 % 8 = 5 after doubling. Without rehashing, searching for 5 checks bucket 5 and wrongly reports Not Found."
   },
   {
     "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "Suppose key = 5 and key = 9 are in a table of size m = 4 using h(k) = k % m. When the table doubles to newM = 8 and rehashes, where do 5 and 9 land?",
     "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+      "Key 5 moves from bucket 1 to bucket 5, while key 9 stays in bucket 1",
+      "Both key 5 and key 9 move to bucket 5",
+      "Both key 5 and key 9 stay in bucket 1",
+      "Key 5 stays in bucket 1, while key 9 moves to bucket 5"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    "answer": "Key 5 moves from bucket 1 to bucket 5, while key 9 stays in bucket 1",
+    "explanation": "Under mod 8, 5 % 8 = 5 (moved from 1 to 5) and 9 % 8 = 1 (stayed at 1). Doubling m splits each mod-4 bucket into two mod-8 buckets: idx and idx + 4."
   },
   {
     "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "When doubling capacity from m to 2m with h(k) = k % m, which two indices in the new table can keys from old bucket i possibly move to?",
     "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+      "Only index i or index i + m",
+      "Only index 0 or index 2m - 1",
+      "Any random index between 0 and 2m - 1",
+      "Only index 2i or index 2i + 1"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    "answer": "Only index i or index i + m",
+    "explanation": "If k % m == i, then k = q*m + i. If q is even, k % (2m) = i; if q is odd, k % (2m) = i + m. Every old bucket splits cleanly into at most two buckets."
   },
   {
     "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "In C, why is `int idx = key % ht->capacity;` dangerous if `key` can be negative (e.g., key = -3, capacity = 4)?",
     "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+      "In C, -3 % 4 evaluates to -3, causing an out-of-bounds negative array read ht->buckets[-3]",
+      "In C, the % operator converts negative integers to floating-point NaN",
+      "Negative keys automatically trigger an infinite rehash loop",
+      "The compiler refuses to compile % with a signed int operand"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    "answer": "In C, -3 % 4 evaluates to -3, causing an out-of-bounds negative array read ht->buckets[-3]",
+    "explanation": "C truncates division toward zero, so -3 % 4 == -3. Normalizing with `int r = key % m; return (r < 0) ? r + m : r;` guarantees an index in [0, m - 1]."
   },
   {
     "id": 7,
-    "question": "In \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\", what is the primary state transition or recursion step?",
+    "question": "What is the time complexity of a single full table rehash on a separate-chaining hash table with n keys and old capacity m?",
     "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+      "O(n + m), because all m buckets are scanned and all n nodes are relocated into the new 2m-sized array",
+      "O(1), because doubling a pointer takes constant time",
+      "O(n^2), because every node must be compared against every other node",
+      "O(log n), because buckets are binary-searched during relocation"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    "answer": "O(n + m), because all m buckets are scanned and all n nodes are relocated into the new 2m-sized array",
+    "explanation": "Allocating and zeroing 2m buckets takes O(m) time, and visiting every bucket and relinking all n nodes takes O(m + n) total time."
   },
   {
     "id": 8,
-    "question": "When executing pointer updates in \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\", why is update ordering critical?",
+    "question": "Even though one rehash takes O(n + m) time, why is inserting N keys into a dynamically doubling hash table O(1) amortized per insertion?",
     "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+      "Because doubling capacity spreads O(N) total rehash work across N insertions (1 + 1/2 + 1/4 + ... < 2N), averaging O(1) work per insert",
+      "Because C compilers optimize away all rehash loops at -O2",
+      "Because once m reaches 16, rehashing stops permanently",
+      "Because linked-list nodes are stored on the stack instead of the heap"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    "answer": "Because doubling capacity spreads O(N) total rehash work across N insertions (1 + 1/2 + 1/4 + ... < 2N), averaging O(1) work per insert",
+    "explanation": "Geometric growth by 2x ensures the distance between consecutive rehashes doubles each time, forming a geometric series bounded by 2N total moves for N insertions."
   },
   {
     "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "What happens to the amortized insertion cost if a developer grows capacity by a fixed constant (+4 buckets) instead of doubling (2x) on every rehash?",
     "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+      "Total work across N insertions becomes Theta(N^2), degrading amortized insertion time to O(N)",
+      "Amortized insertion becomes O(log log N)",
+      "Memory usage drops to O(1) while time remains O(1)",
+      "Collisions drop to zero regardless of the hash function"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    "answer": "Total work across N insertions becomes Theta(N^2), degrading amortized insertion time to O(N)",
+    "explanation": "Growing linearly by +4 triggers rehashes every ~3 insertions, summing 4 + 8 + 12 + ... + N = Theta(N^2) work across N insertions, or O(N) per insert."
   },
   {
     "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "In a separate-chaining C hash table, what is the cleanest way to move nodes during ht_rehash()?",
     "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+      "Save curr->next, recompute newIdx = hashIndex(curr->key, newCap), and relink the existing Node* directly into newBuckets[newIdx]",
+      "Call malloc() for every node in the new table without freeing the old nodes",
+      "Convert all linked lists into a single sorted array before hashing",
+      "Use memcpy() on the old Node* array into the new Node* array"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    "answer": "Save curr->next, recompute newIdx = hashIndex(curr->key, newCap), and relink the existing Node* directly into newBuckets[newIdx]",
+    "explanation": "Reusing existing heap Node structs avoids redundant malloc/free overhead and prevents partial out-of-memory failures mid-rehash."
   },
   {
     "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "Why MUST `Node *nextNode = curr->next;` be saved BEFORE executing `curr->next = newBuckets[newIdx];` during rehashing?",
     "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+      "Because reassigning curr->next overwrites the link to the remaining nodes in the old bucket chain, losing and leaking them",
+      "Because C requires two pointers to every struct at all times",
+      "Because calloc() clears curr->next automatically",
+      "Because newBuckets[newIdx] is always equal to curr"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    "answer": "Because reassigning curr->next overwrites the link to the remaining nodes in the old bucket chain, losing and leaking them",
+    "explanation": "If you overwrite curr->next before saving the old successor, you sever the old bucket list and orphan all subsequent nodes in memory."
   },
   {
     "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "If `ht_insert(ht, key, newVal)` is called with a key that ALREADY exists in the table, what should happen to ht->size and rehashing?",
     "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+      "Update the existing node's value in-place, leave ht->size unchanged, and do NOT trigger a rehash",
+      "Increment ht->size and insert a duplicate node into the chain",
+      "Immediately halve the table capacity",
+      "Delete the old table and return NULL"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    "answer": "Update the existing node's value in-place, leave ht->size unchanged, and do NOT trigger a rehash",
+    "explanation": "Updating an existing key does not add a new entry (n remains unchanged), so alpha = n / m does not increase."
   },
   {
     "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
+    "question": "What is the key difference in load factor limits between Open Addressing and Separate Chaining?",
     "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+      "Open Addressing strictly requires alpha < 1.0 (and typically resizes around 0.50-0.75), whereas Separate Chaining can operate even at alpha >= 1.0",
+      "Separate Chaining crashes whenever alpha exceeds 0.50",
+      "Open Addressing supports alpha = 5.0 without collisions",
+      "Neither technique depends on alpha for lookup speed"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    "answer": "Open Addressing strictly requires alpha < 1.0 (and typically resizes around 0.50-0.75), whereas Separate Chaining can operate even at alpha >= 1.0",
+    "explanation": "Open addressing stores every item directly inside the m array slots, so n can never exceed m. Separate chaining stores linked lists per bucket, so n can exceed m (though longer chains slow down search)."
   },
   {
     "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
+    "question": "In an Open Addressing hash table that uses DELETED tombstones, why can lookup performance degrade even when active keys n are low?",
     "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+      "Because tombstones still occupy probe slots, making the effective load (n + tombstones) / m high until a rehash clears them",
+      "Because tombstones double the integer values of nearby keys",
+      "Because tombstones force the CPU to disable L1 cache",
+      "Because deleting a key reduces m by 1"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    "answer": "Because tombstones still occupy probe slots, making the effective load (n + tombstones) / m high until a rehash clears them",
+    "explanation": "Search probes must skip over DELETED tombstones rather than stopping. Tracking (active + tombstones) / m and rehashing clears out accumulated tombstones."
   },
   {
     "id": 15,
-    "question": "What happens if a recursive function in \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\" lacks a proper base termination condition?",
+    "question": "Why should ht_rehash() use `calloc((size_t)newCapacity, sizeof(Node *))` instead of uninitialized `malloc()`?",
     "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+      "calloc() zero-initializes every new bucket pointer to NULL, preventing garbage pointers from being dereferenced as linked-list heads",
+      "calloc() automatically hashes all keys for you",
+      "malloc() cannot allocate arrays of pointers in standard C",
+      "calloc() frees the old bucket array automatically"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    "answer": "calloc() zero-initializes every new bucket pointer to NULL, preventing garbage pointers from being dereferenced as linked-list heads",
+    "explanation": "Uninitialized malloc memory contains indeterminate garbage bits. Dereferencing an uninitialized bucket pointer as a Node* causes undefined behavior or SIGSEGV."
   },
   {
     "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "In `ht_rehash(ht, newCapacity)`, what should the function do if `calloc` for `newBuckets` returns NULL?",
     "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+      "Report failure, keep ht->buckets and ht->capacity intact without freeing the old table, and return false",
+      "Free ht->buckets immediately and set ht->capacity to newCapacity",
+      "Ignore the NULL pointer and write nodes into newBuckets[0]",
+      "Decrement ht->size to zero"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    "answer": "Report failure, keep ht->buckets and ht->capacity intact without freeing the old table, and return false",
+    "explanation": "Preserving the existing buckets pointer on allocation failure prevents data loss and avoids dereferencing NULL."
   },
   {
     "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\"?",
+    "question": "Before computing `ht->capacity * 2` in C, why do we check `if (ht->capacity > INT_MAX / 2)`?",
     "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+      "To prevent signed integer overflow (Undefined Behavior in C), which could wrap newCapacity negative and corrupt calloc()",
+      "Because hash tables cannot hold more than 256 buckets",
+      "Because INT_MAX / 2 is always a prime number",
+      "To make sure alpha stays above 1.0"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    "answer": "To prevent signed integer overflow (Undefined Behavior in C), which could wrap newCapacity negative and corrupt calloc()",
+    "explanation": "Signed integer overflow is undefined behavior in C and can turn capacity negative, causing negative array sizes or huge unsigned wraps in `(size_t)newCapacity`."
   },
   {
     "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
+    "question": "Why does standard C use `(double)ht->size / (double)ht->capacity` instead of `ht->size / ht->capacity` when computing alpha?",
     "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+      "Because integer division `3 / 4` truncates to `0` in C, which would never trigger a 0.75 threshold check",
+      "Because C forbids dividing two int variables",
+      "Because casting to double halves the memory usage of the struct",
+      "Because integer division rounds 3 / 4 up to 1"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    "answer": "Because integer division `3 / 4` truncates to `0` in C, which would never trigger a 0.75 threshold check",
+    "explanation": "In C, `3 / 4` evaluates to integer `0`. Casting at least one operand to `double` produces `0.75` accurately."
   },
   {
     "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
+    "question": "An alternative to floating-point division for checking `n / m >= 0.75` in C is integer cross-multiplication. Which condition is mathematically equivalent for positive m?",
     "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+      "ht->size * 4 >= ht->capacity * 3",
+      "ht->size * 3 >= ht->capacity * 4",
+      "ht->size + 3 >= ht->capacity + 4",
+      "ht->capacity / 4 >= ht->size / 3"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    "answer": "ht->size * 4 >= ht->capacity * 3",
+    "explanation": "Since m > 0, n / m >= 3 / 4 is equivalent to 4 * n >= 3 * m (provided multiplication does not overflow), avoiding floating-point arithmetic altogether."
   },
   {
     "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
+    "question": "In a Separate Chaining table with uniform hashing and load factor alpha = 0.75, what is the expected average number of node comparisons for a search?",
     "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+      "O(1), specifically around 1 + alpha (fewer than 2 comparisons on average)",
+      "O(n), because every bucket must be scanned",
+      "O(m), because capacity grows linearly",
+      "O(n log n), due to bucket sorting"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    "answer": "O(1), specifically around 1 + alpha (fewer than 2 comparisons on average)",
+    "explanation": "When alpha is bounded by a constant like 0.75, expected chain length is constant (0.75 nodes), so search runs in O(1) expected time."
   },
   {
     "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
+    "question": "What subtle disadvantage can arise when a hash table always doubles capacity through powers of two (4 -> 8 -> 16 -> 32) using simple `key % m`?",
     "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+      "k % (2^p) depends only on the lowest p bits of k, so keys sharing common low bits (like multiples of 8) cluster into the same buckets",
+      "Powers of two make calloc() twice as slow",
+      "Doubling guarantees alpha will exceed 1.0",
+      "Keys become read-only after the third resize"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    "answer": "k % (2^p) depends only on the lowest p bits of k, so keys sharing common low bits (like multiples of 8) cluster into the same buckets",
+    "explanation": "Modulo by a power of two discards upper bits. Production tables either use prime capacities on rehash or apply a bit-mixing hash function before masking with (m - 1)."
   },
   {
     "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\" to detect memory leaks and boundary violations at runtime?",
+    "question": "When is shrinking (halving m -> m / 2) typically triggered in a dynamically shrinking hash table, and why is 0.25 chosen instead of 0.50?",
     "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+      "When alpha drops below ~0.25, avoiding thrashing (repeated double-then-halve oscillations) right at a single boundary",
+      "When alpha reaches 0.90, to free buckets immediately",
+      "After every single ht_delete() call regardless of n",
+      "Only when n equals m"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    "answer": "When alpha drops below ~0.25, avoiding thrashing (repeated double-then-halve oscillations) right at a single boundary",
+    "explanation": "If you double at 0.75 and immediately halve at 0.375 or 0.50, alternating insert/delete around the threshold triggers O(n) resizes on every operation. Leaving hysteresis down to 0.25 (or 0.125) prevents thrashing."
   },
   {
     "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C\" actively applied?",
+    "question": "In `ht_destroy(HashTable *ht)`, what is the mandatory cleanup order to ensure zero Valgrind memory leaks?",
     "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+      "Traverse every bucket 0..m-1 to free every linked Node, then free(ht->buckets) and set to NULL, and finally free(ht)",
+      "Call free(ht) first, then loop through ht->buckets",
+      "Call free(ht->buckets) first; the OS automatically frees every linked Node",
+      "Only set ht->size = 0 without calling free()"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    "answer": "Traverse every bucket 0..m-1 to free every linked Node, then free(ht->buckets) and set to NULL, and finally free(ht)",
+    "explanation": "Freeing ht->buckets before freeing the chained Nodes orphans every Node on the heap, causing a definite memory leak. Always free inner nodes bottom-up."
   },
   {
     "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
+    "question": "Why does `ht_rehash()` free the old `ht->buckets` array only AFTER the bucket migration loop finishes?",
     "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+      "Because the loop needs to read the head pointer of every old chain from ht->buckets[i] until all n nodes are moved",
+      "Because C forbids calling free() before a for-loop",
+      "Because freeing ht->buckets also frees all Node structs",
+      "Because newBuckets points inside ht->buckets"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    "answer": "Because the loop needs to read the head pointer of every old chain from ht->buckets[i] until all n nodes are moved",
+    "explanation": "ht->buckets holds the head pointers to all existing chains. Once every chain is traversed and relinked into newBuckets, ht->buckets is safely freed and replaced."
   },
   {
     "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
+    "question": "In Sukanta Sir's Barrackpore Lab summary, what is the golden rule of dynamic hash table sizing?",
     "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+      "Monitor alpha = n / m on every structural insertion, double geometrically (m -> 2m) at the threshold, and rehash every key under the new modulus",
+      "Pick a huge fixed array size like 10,000,000 once and never monitor alpha",
+      "Use realloc() on the bucket array without touching existing keys",
+      "Store all keys in bucket 0 until the program exits"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    "answer": "Monitor alpha = n / m on every structural insertion, double geometrically (m -> 2m) at the threshold, and rehash every key under the new modulus",
+    "explanation": "Monitoring alpha keeps chains/probes short (O(1) expected lookup), geometric doubling guarantees O(1) amortized insertion, and full rehashing preserves lookup correctness."
   }
 ];
 

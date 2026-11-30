@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "In Open Addressing, where are colliding keys stored when their primary home slot h1(k) is already occupied?",
+    options: [
+      "Inside another empty slot within the same fixed-size hash table array using a deterministic probe sequence",
+      "Inside a dynamically allocated linked list attached to the colliding bucket",
+      "In an external binary search tree stored outside the hash table",
+      "They are discarded if the home slot is occupied"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Inside another empty slot within the same fixed-size hash table array using a deterministic probe sequence",
+    explanation: "Open Addressing stores every element directly in the table array itself (no external chains or next pointers). On a collision, a probe sequence h(k, 0), h(k, 1), ..., h(k, M-1) searches for an available slot."
   },
   {
-    "id": 2,
-    "question": "In \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "What is the theoretical maximum load factor (alpha = n / M) possible in an Open Addressing hash table?",
+    options: [
+      "1.0 (100% full), because at most M keys can fit in M array slots",
+      "2.0, because each slot can hold two colliding keys",
+      "Unbounded (can exceed 5.0 like Separate Chaining)",
+      "0.25, because three-quarters of the array must remain reserved for pointers"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "1.0 (100% full), because at most M keys can fit in M array slots",
+    explanation: "Since all keys reside inside the M slots of the array, the number of stored keys n can never exceed M, meaning alpha <= 1.0."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Hash Tables, Collision Resolution & Hash Functions\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "Which probe formula defines Linear Probing for a table of size M?",
+    options: [
+      "h(k, i) = (h1(k) + i) mod M",
+      "h(k, i) = (h1(k) + i^2) mod M",
+      "h(k, i) = (h1(k) + i * h2(k)) mod M",
+      "h(k, i) = (h1(k) * i) mod M"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "h(k, i) = (h1(k) + i) mod M",
+    explanation: "Linear Probing steps forward sequentially by 1 slot at each collision (wrapping around modulo M): h1(k), h1(k)+1, h1(k)+2, and so on."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "What phenomenon causes Linear Probing performance to degrade sharply as contiguous blocks of occupied slots grow and merge?",
+    options: [
+      "Primary Clustering",
+      "Secondary Clustering",
+      "Pointer Chasing Overhead",
+      "Stack Overflow"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "Primary Clustering",
+    explanation: "In Linear Probing, any key that hashes anywhere inside a contiguous run of occupied slots must walk to the end of that run and extend it by 1, making long runs grow even faster."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "Given M = 11 and h1(k) = k mod 11, suppose 22, 33, and 44 are inserted in order using Linear Probing. At which slot is 44 placed?",
+    options: [
+      "Slot 2",
+      "Slot 0",
+      "Slot 4",
+      "Slot 9"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "Slot 2",
+    explanation: "All three keys have h1(k) = 0. Key 22 takes slot 0. Key 33 probes 0 (full) -> 1 (empty), placed at 1. Key 44 probes 0 -> 1 -> 2, placed at slot 2."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "Why does Linear Probing often outperform Double Hashing on modern CPUs at low load factors (alpha < 0.5)?",
+    options: [
+      "Adjacent slot probes hit the same 64-byte L1 CPU cache line (high spatial locality)",
+      "Linear Probing never encounters collisions when alpha < 0.5",
+      "Linear Probing avoids computing any modulo operations",
+      "Linear Probing uses O(1) extra heap pointers per slot"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "Adjacent slot probes hit the same 64-byte L1 CPU cache line (high spatial locality)",
+    explanation: "Because Linear Probing checks slots [idx], [idx+1], [idx+2] sequentially in contiguous memory, multiple probes frequently reside within a single 64-byte L1 cache line (~1ns access) rather than causing cache misses."
   },
   {
-    "id": 7,
-    "question": "In \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "Which probe formula represents standard Quadratic Probing with c1 = 0 and c2 = 1?",
+    options: [
+      "h(k, i) = (h1(k) + i^2) mod M",
+      "h(k, i) = (h1(k) + 2*i) mod M",
+      "h(k, i) = (h1(k) + i * h2(k)) mod M",
+      "h(k, i) = (h1(k)^2 + i) mod M"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "h(k, i) = (h1(k) + i^2) mod M",
+    explanation: "With c1 = 0 and c2 = 1, Quadratic Probing checks h1(k) + 0, + 1, + 4, + 9, + 16, ... (mod M), jumping over adjacent runs to avoid Primary Clustering."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "Using M = 11 and Quadratic Probing h(k, i) = (k mod 11 + i^2) mod 11, where is 55 placed after 22, 33, and 44 have already been inserted?",
+    options: [
+      "Slot 9",
+      "Slot 3",
+      "Slot 5",
+      "Slot 4"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "Slot 9",
+    explanation: "22 takes 0 (i=0). 33 takes 1 (0 + 1^2 = 1). 44 takes 4 (0 + 2^2 = 4). Then 55 probes 0, 1, 4, and for i=3 lands at (0 + 3^2) mod 11 = 9."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "What clustering issue still affects Quadratic Probing even though it eliminates Primary Clustering?",
+    options: [
+      "Secondary Clustering: keys sharing the same initial home slot h1(k) follow the exact same probe sequence",
+      "Tertiary Clustering: keys with different hash values always collide at slot 0",
+      "Heap Fragmentation: every probe allocates a separate heap block",
+      "Chain Skew: linked lists grow unequally across buckets"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "Secondary Clustering: keys sharing the same initial home slot h1(k) follow the exact same probe sequence",
+    explanation: "Because the quadratic offset (c1*i + c2*i^2) depends only on step i and not on key k, any two keys with h1(k1) == h1(k2) walk along the exact same sequence of slots."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "For Quadratic Probing h(k, i) = (h1(k) + i^2) mod M with prime M, what condition guarantees finding an empty slot during insertion?",
+    options: [
+      "The table must be at most half full (alpha < 0.5, i.e., n <= M / 2)",
+      "The table can be up to 99% full (alpha < 0.99)",
+      "M must be an even composite number",
+      "Keys must be inserted in strictly sorted order"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "The table must be at most half full (alpha < 0.5, i.e., n <= M / 2)",
+    explanation: "The squares i^2 mod M for prime M only produce (M + 1)/2 distinct residues (quadratic residues plus 0). Once more than half the table is occupied, an empty slot might never be reached by (h1(k) + i^2) mod M."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "Which special variant of Quadratic Probing is guaranteed to visit every single slot of a table whose size M is a power of 2 (M = 2^p)?",
+    options: [
+      "Triangular number probing: h(k, i) = (h1(k) + i*(i + 1)/2) mod M",
+      "Pure square probing: h(k, i) = (h1(k) + i^2) mod M",
+      "Even-step probing: h(k, i) = (h1(k) + 2*i^2) mod M",
+      "Constant probing: h(k, i) = (h1(k) + 4) mod M"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "Triangular number probing: h(k, i) = (h1(k) + i*(i + 1)/2) mod M",
+    explanation: "Choosing c1 = 1/2 and c2 = 1/2 yields triangular offsets 0, 1, 3, 6, 10, ..., which form a permutation of {0, 1, ..., 2^p - 1} modulo any power of 2."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "What is the probe sequence formula for Double Hashing?",
+    options: [
+      "h(k, i) = (h1(k) + i * h2(k)) mod M",
+      "h(k, i) = (h1(k) + h2(k)^i) mod M",
+      "h(k, i) = (h1(k) * h2(k) + i) mod M",
+      "h(k, i) = (h1(k) + i^2 * h2(k)) mod M"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "h(k, i) = (h1(k) + i * h2(k)) mod M",
+    explanation: "Double Hashing uses a second hash function h2(k) as the key-dependent step size, so each step advances by h2(k) modulo M."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "What catastrophic bug occurs if the secondary hash function h2(k) ever returns 0 in Double Hashing?",
+    options: [
+      "The probe index stays stuck at h1(k) for every step i, causing an infinite loop or premature insertion failure",
+      "The hash table automatically resizes to zero bytes",
+      "It turns Double Hashing into Quadratic Probing",
+      "It forces all keys to be placed at slot M - 1"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "The probe index stays stuck at h1(k) for every step i, causing an infinite loop or premature insertion failure",
+    explanation: "If h2(k) = 0, then (h1(k) + i * 0) mod M equals h1(k) for all i = 0, 1, 2, ..., so no other slot is ever examined."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "What mathematical relationship between h2(k) and table size M guarantees that Double Hashing probes all M slots before repeating?",
+    options: [
+      "gcd(h2(k), M) = 1 (h2(k) and M are coprime)",
+      "h2(k) must be a multiple of M",
+      "h2(k) must always equal 2",
+      "M must be divisible by h2(k)"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "gcd(h2(k), M) = 1 (h2(k) and M are coprime)",
+    explanation: "By modular arithmetic, adding step s = h2(k) repeatedly modulo M visits all M residues if and only if gcd(s, M) = 1. Choosing M prime and 1 <= h2(k) < M automatically satisfies this."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "Why is h2(k) = R - (k mod R) with a prime R < M (such as M = 11, R = 7) a classic choice for Double Hashing?",
+    options: [
+      "It always produces a value in [1, R], so h2(k) is never 0 and is guaranteed coprime to prime M",
+      "It guarantees h2(k) is always an even number",
+      "It makes Double Hashing identical to Linear Probing",
+      "It eliminates the need to compute h1(k)"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "It always produces a value in [1, R], so h2(k) is never 0 and is guaranteed coprime to prime M",
+    explanation: "Since 0 <= (k mod R) <= R - 1, subtracting from R gives a step size in {1, 2, ..., R}. Because R < M and M is prime, every output is non-zero and coprime to M."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "Using M = 11, h1(k) = k mod 11, and h2(k) = 7 - (k mod 7), suppose slot 0 is occupied by 22. Which slot does key 33 probe immediately after colliding at slot 0?",
+    options: [
+      "Slot 2",
+      "Slot 1",
+      "Slot 5",
+      "Slot 7"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "Slot 2",
+    explanation: "For k = 33: h1(33) = 33 mod 11 = 0 (occupied). Then h2(33) = 7 - (33 mod 7) = 7 - 5 = 2. For i = 1, h(33, 1) = (0 + 1 * 2) mod 11 = 2."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "Why does Double Hashing eliminate both Primary Clustering and Secondary Clustering?",
+    options: [
+      "Different keys with the same home slot h1(k) almost always receive different step sizes h2(k), giving M^2 distinct probe sequences instead of M",
+      "It stores keys in separate linked lists when a collision occurs",
+      "It sorts the hash table array after every insertion",
+      "It probes only even indices in the array"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "Different keys with the same home slot h1(k) almost always receive different step sizes h2(k), giving M^2 distinct probe sequences instead of M",
+    explanation: "Linear and Quadratic Probing provide only M possible probe sequences (determined solely by h1(k)). Double Hashing selects both starting slot h1(k) and stride h2(k), closely approximating uniform hashing."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "Why is simply setting a slot back to SLOT_EMPTY dangerous when deleting a key from an Open Addressing table?",
+    options: [
+      "It creates a false empty gap that prematurely terminates searchKey() for keys placed further along the same probe chain",
+      "It causes the C free() function to fail on program exit",
+      "It changes the value of M at runtime",
+      "It doubles the load factor immediately"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "It creates a false empty gap that prematurely terminates searchKey() for keys placed further along the same probe chain",
+    explanation: "Search stops when it encounters SLOT_EMPTY. Removing an intermediate key by marking it EMPTY breaks reachability for any key inserted past that slot."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "When using Tombstones (SLOT_DELETED) during insertion in Open Addressing, why must insertKey() keep probing past the first tombstone until it reaches SLOT_EMPTY (or finds the key)?",
+    options: [
+      "To verify that the key being inserted does not already exist further down the probe sequence before reusing the tombstone",
+      "Because tombstones cannot store integer keys in C",
+      "To count the total number of elements in the heap",
+      "Because Quadratic Probing cannot stop at SLOT_EMPTY"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "To verify that the key being inserted does not already exist further down the probe sequence before reusing the tombstone",
+    explanation: "If you stopped immediately at the first tombstone and inserted k, a duplicate copy of k sitting further down the probe sequence would violate set uniqueness. Recording firstDeletedIdx and continuing until SLOT_EMPTY prevents duplicates."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "In C, if a signed integer key can be negative (e.g., -15) and M = 11, why is `int h1 = key % M;` unsafe without adjustment?",
+    options: [
+      "In C, the % operator preserves the sign of the dividend, producing -4 instead of +7 and causing an out-of-bounds negative array index",
+      "In C, % automatically converts negative integers to floating-point numbers",
+      "The compiler rejects % on negative integers with a syntax error",
+      "Negative keys always cause division by zero"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "In C, the % operator preserves the sign of the dividend, producing -4 instead of +7 and causing an out-of-bounds negative array index",
+    explanation: "In C99/C11, -15 % 11 evaluates to -4. Indexing slots[-4] causes undefined behavior / memory corruption. Using `int rem = key % M; return (rem < 0) ? (rem + M) : rem;` guarantees a valid index in [0, M-1]."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "In C, why is `(h1 + (long long)i * i) % M` safer than `(h1 + i * i) % M` for large table capacities M?",
+    options: [
+      "Casting to long long prevents signed 32-bit integer overflow when computing i * i before the modulo reduction",
+      "long long forces the array to live on the stack instead of the heap",
+      "It automatically enables Double Hashing",
+      "It cuts memory usage in half"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Casting to long long prevents signed 32-bit integer overflow when computing i * i before the modulo reduction",
+    explanation: "If i exceeds 46,340 (sqrt of 2^31 - 1), 32-bit signed `i * i` triggers signed integer overflow (undefined behavior in C). Using 64-bit `long long` avoids overflow before taking `% M`."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "Under uniform hashing assumptions (approximated by Double Hashing), what is the expected number of probes for an unsuccessful search at load factor alpha < 1?",
+    options: [
+      "1 / (1 - alpha)",
+      "alpha / 2",
+      "log2(M)",
+      "1 / alpha"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "1 / (1 - alpha)",
+    explanation: "Each probe hits an occupied slot with probability ~alpha, so the expected probes follow a geometric distribution with mean 1 / (1 - alpha). At alpha = 0.5, expected unsuccessful probes ~2; at alpha = 0.9, ~10."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "How does Linear Probing expected probe count behave compared to Double Hashing as load factor alpha approaches 0.9?",
+    options: [
+      "Linear Probing degrades much worse (~1 / (1 - alpha)^2, ~50 probes for unsuccessful search) due to Primary Clustering, whereas Double Hashing stays near 1 / (1 - alpha) (~10 probes)",
+      "Linear Probing becomes O(1) while Double Hashing becomes O(N)",
+      "Both require exactly 1 probe regardless of load factor",
+      "Double Hashing fails completely whenever alpha > 0.5"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Linear Probing degrades much worse (~1 / (1 - alpha)^2, ~50 probes for unsuccessful search) due to Primary Clustering, whereas Double Hashing stays near 1 / (1 - alpha) (~10 probes)",
+    explanation: "Knuth proved that Linear Probing unsuccessful search takes ~(1 + 1/(1 - alpha)^2)/2 probes. At alpha = 0.9, that is ~50.5 probes vs ~10 probes for Double Hashing."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "When initializing a dynamically allocated Open Addressing slot array in C where SLOT_EMPTY = 0, what is a key advantage of `calloc(capacity, sizeof(*slots))` over `malloc`?",
+    options: [
+      "calloc zero-initializes all bytes, automatically setting every slot state to SLOT_EMPTY (0) in one OS-optimized operation",
+      "calloc automatically frees the memory when main() returns",
+      "calloc doubles the array capacity whenever alpha > 0.7",
+      "calloc stores elements in CPU registers rather than RAM"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "calloc zero-initializes all bytes, automatically setting every slot state to SLOT_EMPTY (0) in one OS-optimized operation",
+    explanation: "If SLOT_EMPTY is enum value 0, calloc guarantees every slot starts cleanly as SLOT_EMPTY without risking uninitialized garbage states."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "What happens to Open Addressing search performance if many keys are inserted and deleted repeatedly without ever rehashing, even though the active element count stays small?",
+    options: [
+      "Accumulated Tombstones (SLOT_DELETED) keep probe chains long because search cannot stop at tombstones, requiring periodic rehashing to purge them",
+      "The table shrinks automatically after each deletion",
+      "Linear Probing automatically converts into Separate Chaining",
+      "Tombstones speed up search by acting like SLOT_EMPTY"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Accumulated Tombstones (SLOT_DELETED) keep probe chains long because search cannot stop at tombstones, requiring periodic rehashing to purge them",
+    explanation: "Tombstones occupy slots that search must traverse past. When `(occupied + deleted) / M` exceeds the load threshold, rehashing into a fresh table clears all tombstones and restores O(1) expected probes."
   }
 ];
 

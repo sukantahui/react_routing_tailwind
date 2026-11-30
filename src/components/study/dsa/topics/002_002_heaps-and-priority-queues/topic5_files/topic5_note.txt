@@ -1,33 +1,98 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Segment 2 · Module: Heaps, Priority Queues & Huffman Coding
-Topic: Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K
+Topic 5: Finding Top-K Largest Elements in a Stream using a Min-Heap of Size K
 Educator: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. CONCEPT OVERVIEW & THEORETICAL FOUNDATIONS
+1. THE CORE PROBLEM: WHY STREAMING CHANGES EVERYTHING
 --------------------------------------------------------------------------------
-Topic Title: Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K
-Course Module: Heaps, Priority Queues & Huffman Coding
+Given an unbounded or massive stream of numbers arriving one by one and an
+integer K (e.g., K = 3), maintain the K largest numbers seen so far at any point.
 
-Core Principles:
-  • Memory Integrity: Strict bounds checking on all array indices and pointers.
-  • Time Invariants: Asymptotically optimal step execution.
-  • Space Optimization: Minimal auxiliary allocation to leverage CPU cache lines.
+Why NOT sort the whole input?
+  - Sorting requires storing ALL N elements in RAM: O(N) space and O(N log N) time.
+  - A live stream (sensor telemetry, server latencies, trending clicks) may never
+    end, or N may be 100 million while K = 10. We cannot wait for "the end".
 
-2. ASYMPTOTIC COMPLEXITY ANALYSIS
---------------------------------------------------------------------------------
-Operation / Phase         Time Complexity       Auxiliary Space
---------------------------------------------------------------------------------
-Primary Execution         O(N) or O(log N)      O(1) / O(N)
-Memory Allocation         O(1)                  O(N) total block
-Teardown / Cleanup        O(1) or O(N)          O(1)
+Why a MIN-Heap (and NOT a Max-Heap) for Top-K LARGEST?
+  - Counter-intuitive rule: To track the K LARGEST elements, use a MIN-HEAP of size K!
+  - Analogy (The 3-Seat VIP Lounge & The Door Gatekeeper):
+      Imagine a VIP lounge with only K = 3 seats. To decide whether a newly
+      arriving guest deserves a seat, you do NOT need to ask the richest guest
+      inside. You only check the WEAKEST guest currently seated (the gatekeeper
+      at the door = heap[0], the minimum of the 3 VIPs).
+      * If newcomer <= heap[0]: Turn them away at the door in O(1) time!
+      * If newcomer >  heap[0]: Evict heap[0], seat the newcomer, and sift down
+        in O(log K) time so the new weakest VIP takes the door seat.
+  - What goes wrong with a Max-Heap of size K?
+      A Max-Heap puts the 1st largest element at root[0]. You have NO O(1) access
+      to the smallest of the K candidates (which hides in a leaf), so you cannot
+      tell whether an incoming number beats the K-th largest without scanning!
 
-3. MEMORY SAFETY & POINTER INVARIANTS
+2. TWO-PHASE ALGORITHM & REPLACE-ROOT OPTIMIZATION
 --------------------------------------------------------------------------------
-[✓] Check pointer return after malloc(): `if (!ptr) { exit(EXIT_FAILURE); }`
-[✓] Neutralize pointers post-deallocation: `free(ptr); ptr = NULL;`
-[✓] Never access memory outside allocated boundaries: `0 <= index < capacity`
+Let H be a 0-based Min-Heap array of capacity K:
+  parent(i) = (i - 1) / 2,  left(i) = 2*i + 1,  right(i) = 2*i + 2
+
+For each incoming stream value x:
+  Phase 1 (Warm-up: H.size < K):
+    - Place x at H[H.size], increment H.size, and call heapifyUp(H.size - 1).
+    - Cost: O(log K).
+
+  Phase 2 (Steady State: H.size == K):
+    - If x <= H[0]:
+        Reject x immediately! No heap modification needed. Cost: O(1).
+    - If x > H[0]:
+        Replace-Root trick: set H[0] = x directly (evicting old H[0]),
+        then call heapifyDown(0).
+        Why replace-root instead of popMin() + push(x)?
+          popMin() + push(x) performs TWO O(log K) passes.
+          Overwrite H[0] + heapifyDown(0) performs ONE O(log K) pass!
+
+  Querying the K-th Largest Element at any moment:
+    - Simply read H[0] in O(1) time!
+
+  Extracting All Top-K Elements in Sorted Order at the end:
+    - Pop min K times -> yields K elements in Ascending order in O(K log K).
+    - Reverse (or fill output array from index K-1 down to 0) -> Descending order.
+
+3. STEP-BY-STEP TRACE: STREAM = [12, 5, 40, 8, 99, 23, 60], K = 3
+--------------------------------------------------------------------------------
+Step | Incoming | Action                          | Min-Heap Array | Gatekeeper H[0]
+--------------------------------------------------------------------------------
+  1  |    12    | FILL (size 1/3)                 | [12]           |  12
+  2  |     5    | FILL (size 2/3), swap(12,5)     | [5, 12]        |   5
+  3  |    40    | FILL (size 3/3)                 | [5, 12, 40]    |   5
+  4  |     8    | 8 > 5 -> EVICT 5, heapifyDown   | [8, 12, 40]    |   8
+  5  |    99    | 99 > 8 -> EVICT 8, swap(99,12)  | [12, 99, 40]   |  12
+  6  |    23    | 23 > 12 -> EVICT 12, no swap    | [23, 99, 40]   |  23
+  7  |    60    | 60 > 23 -> EVICT 23, swap(60,40)| [40, 99, 60]   |  40
+--------------------------------------------------------------------------------
+Final Min-Heap: [40, 99, 60]  |  Top-3 Largest (Descending): [99, 60, 40]
+Notice: 40 is at H[0], confirming 40 is the 3rd largest element in the stream!
+
+4. COMPLEXITY COMPARISON TABLE
+--------------------------------------------------------------------------------
+Approach                    Time (N items)    Space     Supports Infinite Stream?
+--------------------------------------------------------------------------------
+Sort Entire Array           O(N log N)        O(N)      No (must store all N)
+Max-Heap of Size N          O(N + K log N)    O(N)      No (must store all N)
+Min-Heap of Size K (Ours)   O(N log K)        O(K)      YES! Constant RAM in N
+--------------------------------------------------------------------------------
+Note: When K << N (e.g., N = 10,000,000, K = 10), log2(10) ~ 3.3 steps per
+eviction, while memory stays at just 40 bytes for 32-bit integers!
+
+5. CORNER CASES & PRODUCTION C CHECKLIST
+--------------------------------------------------------------------------------
+[!] Stream shorter than K (N < K): Heap holds all N elements; extract N items.
+[!] Invalid K (K <= 0): Guard createMinHeap(k) and return NULL safely.
+[!] Duplicate equal to gatekeeper (x == H[0]): Do NOT evict; skip in O(1).
+    Proof: If H = [40, 99, 60] and 40 arrives, Top-3 remains {99, 60, 40}.
+[!] Negative values & INT_MIN: Never use -1 or 0 as empty sentinel; track size.
+[!] C Memory Safety:
+    - Always check malloc() return values before dereferencing.
+    - Free heap->data first, set it to NULL, then free(heap) and set *ref = NULL.
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

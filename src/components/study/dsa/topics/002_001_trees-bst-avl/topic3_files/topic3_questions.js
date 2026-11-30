@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "What is the exact mathematical formula for the Balance Factor (BF) of a node N in an AVL tree?",
+    options: [
+      "BF(N) = height(N->left) - height(N->right)",
+      "BF(N) = height(N->left) + height(N->right)",
+      "BF(N) = count(N->left) - count(N->right)",
+      "BF(N) = N->key - N->left->key"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "BF(N) = height(N->left) - height(N->right)",
+    explanation: "The Balance Factor of a node is defined as the height of its left subtree minus the height of its right subtree. It measures whether the node is left-heavy (positive), right-heavy (negative), or equal in height (zero)."
   },
   {
-    "id": 2,
-    "question": "In \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "Which set of Balance Factor values is permitted at every node in a valid AVL tree?",
+    options: [
+      "{ -1, 0, +1 }",
+      "{ -2, -1, 0, +1, +2 }",
+      "{ 0, +1 }",
+      "Any integer as long as the inorder traversal is sorted"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "{ -1, 0, +1 }",
+    explanation: "An AVL tree enforces the strict height-balance invariant |BF(N)| <= 1 at every node. As soon as any node reaches BF = +2 or BF = -2, a rotation is required to restore balance."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Binary Trees, BST & AVL Self-Balancing Trees\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "If we use 1-based node height (where height(NULL) = 0 and height(leaf) = 1), what is the Balance Factor of a single-node leaf?",
+    options: [
+      "0",
+      "1",
+      "-1",
+      "2"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "0",
+    explanation: "A leaf node has left = NULL (height 0) and right = NULL (height 0). Therefore BF = 0 - 0 = 0. Note that even under 0-based edge height (NULL = -1), BF = (-1) - (-1) = 0."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "A node z has left subtree height 3 and right subtree height 1. What is BF(z) and what does it indicate?",
+    options: [
+      "BF(z) = +2, indicating a critical left-heavy imbalance requiring LL or LR rotation",
+      "BF(z) = -2, indicating a critical right-heavy imbalance requiring RR or RL rotation",
+      "BF(z) = +1, indicating the node is still AVL balanced",
+      "BF(z) = +4, indicating the tree must be rebuilt from scratch"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "BF(z) = +2, indicating a critical left-heavy imbalance requiring LL or LR rotation",
+    explanation: "BF(z) = height(left) - height(right) = 3 - 1 = +2. Because |BF(z)| > 1 and the sign is positive, the left side is too tall by 2 levels, triggering either an LL or LR rotation."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "Which imbalance case occurs when keys 30, 20, 10 are inserted in that order into an initially empty AVL tree?",
+    options: [
+      "LL (Left-Left) imbalance at node 30, fixed by a Single Right Rotation",
+      "RR (Right-Right) imbalance at node 10, fixed by a Single Left Rotation",
+      "LR (Left-Right) imbalance at node 30, fixed by a Double Rotation",
+      "RL (Right-Left) imbalance at node 30, fixed by a Double Rotation"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "LL (Left-Left) imbalance at node 30, fixed by a Single Right Rotation",
+    explanation: "20 becomes left child of 30, and 10 becomes left child of 20. Node 30 gets BF = 2 - 0 = +2 with 10 inserted in the Left subtree of its Left child (LL). A single rotateRight(30) lifts 20 to the root."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "Which imbalance case occurs when keys 10, 20, 30 are inserted sequentially into an empty AVL tree?",
+    options: [
+      "RR (Right-Right) imbalance at node 10, fixed by a Single Left Rotation",
+      "LL (Left-Left) imbalance at node 30, fixed by a Single Right Rotation",
+      "RL (Right-Left) imbalance at node 10, fixed by a Double Rotation",
+      "No imbalance occurs because 3 nodes always form a valid AVL tree"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "RR (Right-Right) imbalance at node 10, fixed by a Single Left Rotation",
+    explanation: "20 goes to the right of 10, and 30 goes to the right of 20. Node 10 gets BF = 0 - 2 = -2 (Right-Right chain). Calling rotateLeft(10) promotes 20 as root with 10 on its left and 30 on its right."
   },
   {
-    "id": 7,
-    "question": "In \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "In a Single Right Rotation rotateRight(z) where y = z->left, what happens to y->right (subtree T3)?",
+    options: [
+      "T3 is reattached as z->left before y->right becomes z",
+      "T3 is deleted and freed from heap memory",
+      "T3 becomes the new root of the entire tree",
+      "T3 is moved to z->right"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "T3 is reattached as z->left before y->right becomes z",
+    explanation: "All keys in T3 are strictly greater than y and strictly less than z (y < T3 < z). When z moves down to become y->right, z->left becomes available and safely adopts T3, preserving the BST ordering invariant."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "In a Single Left Rotation rotateLeft(z) where y = z->right, where is y->left (subtree T2) placed?",
+    options: [
+      "z->right = T2, and then y->left = z",
+      "z->left = T2, and then y->right = z",
+      "T2 is attached as y->right",
+      "T2 is discarded during height recalculation"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "z->right = T2, and then y->left = z",
+    explanation: "Because T2 sits between z and y in sorted order (z < T2 < y), moving z down to y->left leaves z->right open to adopt T2 cleanly."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "Why must updateHeight(z) be called BEFORE updateHeight(y) at the end of rotateRight(z)?",
+    options: [
+      "Because z is now a child of y, so y's new height depends on z's updated height",
+      "Because C compilers forbid updating parent structs after child structs",
+      "Because z is freed immediately after updateHeight(z)",
+      "The order does not matter because heights never change during rotation"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "Because z is now a child of y, so y's new height depends on z's updated height",
+    explanation: "After rotation, y is the new subtree root and z is y's child. If you computed y's height first, it would read z's old pre-rotation height and store an incorrect height in y."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "Which pair of single rotations correctly fixes an LR (Left-Right) imbalance at node z?",
+    options: [
+      "First rotateLeft(z->left), then rotateRight(z)",
+      "First rotateRight(z->left), then rotateLeft(z)",
+      "First rotateRight(z), then rotateLeft(z->right)",
+      "A single rotateRight(z) alone fixes LR imbalance"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "First rotateLeft(z->left), then rotateRight(z)",
+    explanation: "In an LR zig-zag (z -> left y -> right x), rotating left on child y straightens the zig-zag into an LL shape at z. Then rotating right on z promotes x to the subtree root and balances both sides."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "Which pair of single rotations correctly fixes an RL (Right-Left) imbalance at node z?",
+    options: [
+      "First rotateRight(z->right), then rotateLeft(z)",
+      "First rotateLeft(z->right), then rotateRight(z)",
+      "First rotateLeft(z), then rotateRight(z->left)",
+      "Two consecutive rotateLeft(z) calls"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "First rotateRight(z->right), then rotateLeft(z)",
+    explanation: "In an RL zig-zag (z -> right y -> left x), rotating right on y transforms the shape into an RR chain at z. Rotating left on z then promotes x to become the balanced root."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "Suppose keys 30, 10, 20 are inserted in order into an empty AVL tree. Which node becomes the final root after rebalancing?",
+    options: [
+      "20",
+      "30",
+      "10",
+      "NULL"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "20",
+    explanation: "Inserting 30, 10, 20 creates an LR zig-zag at 30 (BF = +2, left child 10 has BF = -1). Step 1: rotateLeft(10) makes 20 the left child of 30. Step 2: rotateRight(30) promotes 20 as root with 10 on left and 30 on right."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "Suppose keys 10, 30, 20 are inserted in order into an empty AVL tree. What imbalance case is triggered at node 10?",
+    options: [
+      "RL (Right-Left) imbalance",
+      "LR (Left-Right) imbalance",
+      "RR (Right-Right) imbalance",
+      "LL (Left-Left) imbalance"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "RL (Right-Left) imbalance",
+    explanation: "30 is right of 10, and 20 is left of 30. Node 10 has BF = -2 and its right child 30 has BF = +1. That is an RL zig-zag fixed by rotateRight(30) followed by rotateLeft(10)."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "Why does a single Right Rotation on z fail to balance an LR zig-zag (30 -> left 10 -> right 20)?",
+    options: [
+      "It swings the heavy middle node 20 onto z's left, flipping z's imbalance to 10 (BF = -2) instead of balancing",
+      "It violates the BST property by putting 30 on the left of 10",
+      "It causes an infinite recursion loop in C",
+      "It deletes the middle node 20"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "It swings the heavy middle node 20 onto z's left, flipping z's imbalance to 10 (BF = -2) instead of balancing",
+    explanation: "If you directly rotateRight(30), 10 becomes root with 30 on its right and 20 hanging as 30->left. Now node 10 has left height 0 and right height 2 (BF = -2), merely trading an LR problem for an RL problem!"
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "Which statement is ALWAYS true about the Inorder Traversal before and after any AVL rotation (LL, RR, LR, or RL)?",
+    options: [
+      "The Inorder Traversal sequence remains 100% identical before and after rotation",
+      "The Inorder Traversal reverses from ascending to descending",
+      "The root always becomes the first element of the Inorder Traversal",
+      "Subtrees T2 and T3 swap their sorted positions"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "The Inorder Traversal sequence remains 100% identical before and after rotation",
+    explanation: "AVL rotations only restructure vertical parent-child links while strictly preserving horizontal left-to-right order. Therefore, an AVL tree remains a valid BST at all times."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "What is the time complexity of performing a single rotation (LL or RR) or a double rotation (LR or RL) once the imbalanced node z is identified?",
+    options: [
+      "O(1) constant time",
+      "O(log N) logarithmic time",
+      "O(N) linear time",
+      "O(N log N) time"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "O(1) constant time",
+    explanation: "Each rotation only reassigns 2 to 4 local child pointers and updates 2 to 3 stored node heights. It never traverses subtrees, so the rotation itself is strictly O(1)."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "During AVL insertion, if an ancestor becomes imbalanced (|BF| = 2), how many rotation operations (counting a double rotation as one logical fix) are needed at most to rebalance the ENTIRE tree?",
+    options: [
+      "At most 1 rotation fix (either one single rotation or one double rotation) at the lowest imbalanced ancestor",
+      "Up to N rotations across every leaf node",
+      "Always log2(N) rotations walking up to the root",
+      "Exactly 4 rotations per insertion"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "At most 1 rotation fix (either one single rotation or one double rotation) at the lowest imbalanced ancestor",
+    explanation: "Rotating the lowest imbalanced ancestor restores its subtree height to what it was BEFORE the insertion occurred. Therefore, all higher ancestors automatically return to their original valid Balance Factors!"
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "How does AVL deletion differ from AVL insertion regarding the number of rotations required?",
+    options: [
+      "Deletion may reduce a subtree's height, potentially triggering up to O(log N) rotations along the path back to the root",
+      "Deletion never causes imbalances in an AVL tree",
+      "Deletion always requires exactly 0 rotations",
+      "Deletion only ever uses RR rotations"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "Deletion may reduce a subtree's height, potentially triggering up to O(log N) rotations along the path back to the root",
+    explanation: "Unlike insertion, fixing an imbalance after deletion can reduce the rotated subtree's height by 1, which can cascade a new |BF| = 2 imbalance to its parent all the way up to the root."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "When checking Balance Factors during AVL deletion (where you don't have an inserted key to compare), how do you distinguish LL from LR when BF(z) > 1?",
+    options: [
+      "Check BF(z->left): if BF(z->left) >= 0 it is LL; if BF(z->left) < 0 it is LR",
+      "Check BF(z->right): if BF(z->right) > 0 it is LL",
+      "Always apply LR regardless of child balance factor",
+      "Compare z->key with 0"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Check BF(z->left): if BF(z->left) >= 0 it is LL; if BF(z->left) < 0 it is LR",
+    explanation: "Using child Balance Factors works for BOTH insertion and deletion! Notice the >= 0 check: if z->left has BF == 0 (which can happen after deletion), a single Right Rotation (LL) cleanly balances z."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "What is the asymptotic worst-case height h of an AVL tree containing N nodes?",
+    options: [
+      "O(log N), strictly bounded above by approximately 1.44 * log2(N + 2)",
+      "O(N), same as a skewed plain BST",
+      "O(sqrt(N))",
+      "O(N log N)"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "O(log N), strictly bounded above by approximately 1.44 * log2(N + 2)",
+    explanation: "Using Fibonacci tree bounds (minimum nodes for height h is N(h) = F(h+3) - 1), the height of an AVL tree grows logarithmically with N, never exceeding ~1.44 * log2(N + 2)."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "What happens if an AVL implementation forgets to check `if (node == NULL) return 0;` inside `getHeight(node)`?",
+    options: [
+      "Dereferencing NULL->height triggers a Segmentation Fault (SIGSEGV) whenever inspecting a leaf's empty child pointers",
+      "The compiler automatically substitutes 0 for NULL->height",
+      "The tree converts itself into a Red-Black tree",
+      "Balance factors simply shift by +1 without crashing"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Dereferencing NULL->height triggers a Segmentation Fault (SIGSEGV) whenever inspecting a leaf's empty child pointers",
+    explanation: "In C, every leaf node has left == NULL and right == NULL. Accessing node->height without checking for NULL dereferences address 0x0 and crashes immediately."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "Why does `struct AVLNode` store an `int height` field instead of computing height recursively inside `getBalanceFactor` every time?",
+    options: [
+      "Caching height in each node lets getBalanceFactor run in O(1) instead of O(N) per ancestor check",
+      "Because recursive height functions cannot return integers in C",
+      "Because C structs require at least two int fields to compile",
+      "Storing height eliminates the need for left and right pointers"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "Caching height in each node lets getBalanceFactor run in O(1) instead of O(N) per ancestor check",
+    explanation: "If height were recomputed recursively from scratch at each node during insertion, each insertion would degrade to O(N) instead of O(log N). Caching height keeps each BF check strictly O(1)."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "Which of the four AVL rotation cases does NOT exist when inserting strictly ascending keys 1, 2, 3, 4, 5, 6, 7 into an empty AVL tree?",
+    options: [
+      "LL, LR, and RL never occur — every imbalance triggered by strictly ascending inserts is an RR case",
+      "RR never occurs",
+      "LR and RL occur on every single insert",
+      "Every insert triggers an LL imbalance"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "LL, LR, and RL never occur — every imbalance triggered by strictly ascending inserts is an RR case",
+    explanation: "Each newly inserted key is larger than all existing keys, so it always lands at the rightmost leaf. Thus every resulting imbalance is strictly Right-Right (RR), resolved by Single Left Rotations."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "When freeing an entire AVL tree in C, which traversal order must `freeAVLTree` use to avoid use-after-free bugs?",
+    options: [
+      "Postorder traversal (free left, free right, then free(root))",
+      "Preorder traversal (free(root), then free left, then free right)",
+      "Level-order without storing child pointers",
+      "Only free(root) is needed because C automatically frees child structs"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "Postorder traversal (free left, free right, then free(root))",
+    explanation: "If you call free(root) before freeing root->left and root->right, reading root->left afterward accesses freed memory (undefined behavior). Postorder safely deallocates children before the parent."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "In a double rotation (LR or RL), which node from the original `z -> y -> x` triple ends up as the new local root of that 3-node group?",
+    options: [
+      "x (the grandchild node)",
+      "z (the original imbalanced ancestor)",
+      "y (the middle child node)",
+      "T1 (the leftmost leaf subtree)"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "x (the grandchild node)",
+    explanation: "In both LR and RL double rotations, the grandchild x sits strictly between y and z in sorted order (either y < x < z or z < x < y). Lifting x to the top puts y and z symmetrically as its left and right children."
   }
 ];
 

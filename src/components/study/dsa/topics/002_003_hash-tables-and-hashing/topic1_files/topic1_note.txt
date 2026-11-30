@@ -1,17 +1,157 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Subject: Data Structures & Algorithms in C
-Module: Hash Tables, Collision Resolution & Hash Functions
-Topic 1: Open Addressing (Linear Probing, Quadratic Probing, Double Hashing)
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+Subject : Data Structures & Algorithms in C (Course Code: DSA-C-201)
+Module  : 002_003 - Hash Tables, Collision Resolution & Hash Functions
+Topic 1 : Separate Chaining Mechanics: Dynamic Bucket Array, Linked List
+          Collision Chaining, and Memory Cleanup
+Mentor  : Sukanta Hui (Barrackpore Lab, West Bengal, India)
 ================================================================================
 
-1. PROBING FORMULAS
+1. INTUITION & MENTAL MODEL
 --------------------------------------------------------------------------------
-Linear Probing:    index = (h(k) + i) % TableSize
-Quadratic Probing: index = (h(k) + c1*i + c2*i^2) % TableSize
-Double Hashing:    index = (h1(k) + i * h2(k)) % TableSize
+Imagine a library with M = 7 numbered shelves (Buckets 0 through 6).
+Instead of forcing every book onto one crowded shelf slot, each shelf holds
+a hanging ring (a `Node *` head pointer). When two books map to the same shelf
+number (a Hash Collision), we simply clip the new book onto the chain hanging
+from that shelf's ring!
 
+Key Insight:
+  * The bucket array `buckets[0..M-1]` is a single contiguous block in RAM.
+  * Each colliding key gets its own heap-allocated `Node`, chained together
+    as a singly linked list starting at `buckets[idx]`.
+  * Unlike Open Addressing, a bucket NEVER "fills up" when n > M.
+
+
+2. C DATA STRUCTURES & 64-BIT MEMORY LAYOUT
+--------------------------------------------------------------------------------
+  typedef struct Node {
+      int key;            // Offset 0..3   (4 bytes)
+      int value;          // Offset 4..7   (4 bytes)
+      struct Node *next;  // Offset 8..15  (8 bytes on 64-bit)
+  } Node;                 // Total = 16 bytes (0 padding bytes!)
+
+  typedef struct HashTable {
+      int capacity;       // M = number of buckets
+      int count;          // n = total stored key-value pairs
+      Node **buckets;     // Heap array of M pointers: M * sizeof(Node *)
+  } HashTable;
+
+WARNING ON STRUCT PADDING:
+  Never place `struct Node *next` between `int key` and `int value`!
+  { int key; Node *next; int value; } wastes 8 bytes of alignment padding
+  per node (24 bytes instead of 16 bytes on 64-bit systems).
+
+VISUAL RAM ARCHITECTURE (M = 7):
+  HashTable (Stack ptr -> Heap header)
+    +-------------------+
+    | capacity = 7      |
+    | count    = 4      |
+    | buckets  = 0x6010 +---> [0] NULL
+    +-------------------+     [1] NULL
+                              [2] NULL
+                              [3] 0x7100 ---> [24:300 | next:0x7080]
+                                                   |
+                                                   v
+                                              [17:200 | next:0x7020]
+                                                   |
+                                                   v
+                                              [10:100 | next:NULL]
+                              [4] NULL
+                              [5] 0x7140 ---> [5:50 | next:NULL]
+                              [6] NULL
+
+
+3. NEGATIVE-SAFE HASHING & DYNAMIC BUCKET ALLOCATION
+--------------------------------------------------------------------------------
+  1) Bucket Array Allocation:
+     Always use `calloc((size_t)capacity, sizeof(*ht->buckets))`.
+     `calloc` guarantees every slot starts as NULL (0x0). Using `malloc` leaves
+     garbage addresses in empty buckets, causing instant SIGSEGV on traversal.
+
+  2) Negative-Safe Modulo:
+     In C, `(-4) % 7` evaluates to `-4` (negative index -> out-of-bounds!).
+     Safe formula:
+       int idx = key % capacity;
+       if (idx < 0) idx += capacity;   // Maps -4 cleanly to Bucket[3]
+
+
+4. CORE OPERATIONS & POINTER INVARIANTS
+--------------------------------------------------------------------------------
+A. INSERT (or Update Duplicate Key) - Expected O(1 + alpha)
+   Step 1: Compute `idx = hash_key(key, ht->capacity)`.
+   Step 2: Scan `ht->buckets[idx]` to check if `key` already exists.
+           If found, overwrite `curr->value = value` and return (no duplicate).
+   Step 3: Allocate `Node *new_node = malloc(sizeof(*new_node))` (check NULL!).
+   Step 4: Prepend at head in O(1) — ORDER MATTERS:
+           new_node->next = ht->buckets[idx];   // MUST come first!
+           ht->buckets[idx] = new_node;         // Update bucket head second!
+           ht->count++;
+
+   TRAP: Swapping Step 4's two lines creates a self-loop (`new_node->next =
+   new_node`) and leaks the entire existing chain!
+
+B. SEARCH - Expected O(1 + alpha), Worst O(n)
+   Step 1: Compute `idx = hash_key(key, ht->capacity)`.
+   Step 2: Walk `curr = ht->buckets[idx]` while `curr != NULL`.
+   Step 3: If `curr->key == key`, return match; else `curr = curr->next`.
+
+C. DELETE - Expected O(1 + alpha), Worst O(n)
+   No Tombstones Required! Simply unlink and `free(curr)`:
+   Case 1 (Head Node, `prev == NULL`):
+     ht->buckets[idx] = curr->next;
+     free(curr);
+   Case 2 (Middle or Tail Node, `prev != NULL`):
+     prev->next = curr->next;
+     free(curr);
+   Case 3 (Empty Bucket or Key Missing):
+     Loop ends cleanly; return 0 (no-op).
+
+
+5. DETERMINISTIC BOTTOM-UP MEMORY CLEANUP (`ht_destroy`)
+--------------------------------------------------------------------------------
+To achieve zero leaks under Valgrind / AddressSanitizer:
+  1. For each bucket `i = 0 .. capacity - 1`:
+       Node *curr = ht->buckets[i];
+       while (curr != NULL) {
+           Node *next_node = curr->next;  // Save BEFORE free(curr)!
+           free(curr);
+           curr = next_node;
+       }
+       ht->buckets[i] = NULL;
+  2. `free(ht->buckets); ht->buckets = NULL;`
+  3. `free(ht); *ht_ref = NULL;`  // Neutralize caller's pointer via HashTable**
+
+CRITICAL TRAP (Use-After-Free):
+  Writing `free(curr); curr = curr->next;` reads freed heap memory (UB/crash).
+  Always cache `curr->next` before calling `free(curr)`.
+
+
+6. LOAD FACTOR & ASYMPTOTIC COMPLEXITY SUMMARY
+--------------------------------------------------------------------------------
+  Load Factor:  alpha = n / M
+  Note: In Separate Chaining, alpha CAN exceed 1.0 (unlike Open Addressing).
+        For best performance, rehash (double M to next prime) when alpha > 0.75.
+
+  +------------------+--------------------+------------------+-----------------+
+  | Operation        | Average (SUHA)     | Worst Case       | Auxiliary Space |
+  +------------------+--------------------+------------------+-----------------+
+  | ht_create(M)     | O(M)               | O(M)             | O(M)            |
+  | ht_insert(k, v)  | O(1 + alpha) ~O(1) | O(n) [1 bucket]  | O(1) per node   |
+  | ht_search(k)     | O(1 + alpha) ~O(1) | O(n) [1 bucket]  | O(1)            |
+  | ht_delete(k)     | O(1 + alpha) ~O(1) | O(n) [1 bucket]  | O(1)            |
+  | ht_destroy()     | O(M + n)           | O(M + n)         | O(1)            |
+  +------------------+--------------------+------------------+-----------------+
+  Total Space Complexity: O(M + n) = M * sizeof(Node*) + n * sizeof(Node).
+
+
+7. DEFENSIVE C ENGINEERING CHECKLIST
+--------------------------------------------------------------------------------
+  [x] Use `calloc` for `buckets` so every head pointer starts as `NULL`.
+  [x] Use `malloc(sizeof(*new_node))` instead of `sizeof(new_node)`.
+  [x] Check `malloc`/`calloc` return for `NULL` and unwind partial allocations.
+  [x] Normalize negative keys in modulo hashing (`if (idx < 0) idx += M;`).
+  [x] Choose prime M (e.g., 7, 13, 101) to prevent stride clustering.
+  [x] Save `curr->next` before `free(curr)` and accept `HashTable **` in destroy.
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
 ================================================================================

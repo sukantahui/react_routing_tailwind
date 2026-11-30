@@ -1,27 +1,114 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Subject: Data Structures & Algorithms in C
-Module: Hash Tables, Collision Resolution & Hash Functions
-Topic 0: Hash Functions, Separate Chaining & Open Addressing
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+Subject : Data Structures & Algorithms in C
+Module  : 002_003 - Hash Tables, Collision Resolution & Hash Functions
+Topic 0 : Hash Function Design (Division, Multiplication & DJB2)
+Mentor  : Sukanta Hui (Barrackpore Lab, West Bengal, India)
 ================================================================================
 
-1. HASH TABLE CONVERGENCE
+1. WHAT MAKES A GOOD HASH FUNCTION?
 --------------------------------------------------------------------------------
-Key space → [ Hash Function h(k) ] → Index [ 0 ... N-1 ]
+A hash function maps a large (or infinite) key space U to a fixed bucket
+range {0, 1, 2, ..., M - 1}:
 
-Load Factor Formula:
-  alpha = n / m  (n = total elements stored, m = table capacity)
-  Optimal alpha for Separate Chaining: < 1.0
-  Optimal alpha for Open Addressing: < 0.7
+   Key (int or string) ---> [ h(key) ] ---> Bucket Index in [0 .. M-1]
 
-2. COLLISION RESOLUTION COMPARISON
+Four Pillars of Hash Function Design:
+  1) DETERMINISM : Same key MUST always produce the exact same bucket index.
+  2) UNIFORMITY  : Keys should spread evenly across all M buckets.
+  3) SPEED       : O(1) for fixed-width integers; O(L) for L-byte strings.
+  4) AVALANCHE   : A 1-character or 1-bit change should scramble ~50% of bits.
+
+================================================================================
+2. METHOD 1: DIVISION METHOD  |  h(k) = k mod M
+================================================================================
+Formula:
+  h(k) = k mod M
+
+Table Size M Rule:
+  * BEST  : Choose M as a PRIME number far from powers of 2 (2^p) or 10 (10^p).
+  * AVOID : M = 2^p (e.g. 16, 64) -> only inspects the lowest p bits of k!
+            M = 10^p (e.g. 100)   -> only inspects the last p decimal digits!
+
+C Negative Modulo Trap (CRITICAL!):
+  In C99/C11, `%` truncates toward zero:
+    -17 % 11 == -6   <-- INVALID negative index! Causes OOB read / SIGSEGV!
+
+  Safe C Normalization:
+    long long rem = key % (long long)M;
+    if (rem < 0) rem += (long long)M;
+    return (size_t)rem;
+
+================================================================================
+3. METHOD 2: KNUTH MULTIPLICATION METHOD
+================================================================================
+Floating-Point Formula:
+  h(k) = floor( M * ( (k * A) mod 1 ) )
+  where:
+    * A = (sqrt(5) - 1) / 2  ~= 0.6180339887498949  (Golden Ratio conjugate)
+    * (x mod 1) = x - floor(x)  (the fractional part in [0, 1))
+
+Step-by-Step Example (k = 100, M = 10, A = 0.6180339887):
+  1) k * A       = 100 * 0.6180339887 = 61.80339887
+  2) frac        = 61.80339887 - 61   = 0.80339887
+  3) M * frac    = 10 * 0.80339887    = 8.0339887
+  4) floor(...)  = 8
+
+Why Engineers Love Knuth Multiplication:
+  * Works cleanly even when M = 2^p (Power of 2)!
+  * Pure 32-bit Integer Bit-Shift Variant (when M = 2^p, zero float math):
+      const uint32_t KNUTH_32 = 2654435769u; // floor(2^32 * 0.6180339887)
+      size_t bucket = (size_t)((key * KNUTH_32) >> (32 - p));
+
+================================================================================
+4. METHOD 3: DJB2 STRING HASHING ALGORITHM (Daniel J. Bernstein)
+================================================================================
+Algorithm (32-bit unsigned safe C version):
+  uint32_t hash_djb2(const char *str) {
+      if (str == NULL) return 0;
+      uint32_t hash = 5381u;
+      const unsigned char *p = (const unsigned char *)str;
+      while (*p != '\0') {
+          hash = ((hash << 5) + hash) + *p;  // hash * 33 + c
+          p++;
+      }
+      return hash;
+  }
+
+Why 5381 and 33?
+  * Seed 5381 : Non-zero odd prime starting state (empty string -> 5381).
+  * Factor 33 : (hash << 5) + hash = 32*hash + hash = 33*hash.
+                Fast shift+add on hardware and strong order sensitivity!
+                Anagrams ("cat" vs "act") get completely different hashes:
+                  DJB2("cat") = 193488125  -> mod 13 = 12
+                  DJB2("act") = 193486013  -> mod 13 = 6
+
+Step-by-Step Trace for "CAT" ('C'=67, 'A'=65, 'T'=84):
+  Init     : hash = 5381
+  Step 'C' : (5381 * 33) + 67   = 177573 + 67     = 177640
+  Step 'A' : (177640 * 33) + 65 = 5862120 + 65    = 5862185
+  Step 'T' : (5862185 * 33) + 84= 193452105 + 84  = 193452189
+
+================================================================================
+5. COMPLEXITY & COMPARISON SUMMARY
+================================================================================
+Method                Time      Space   Ideal M        Key Pitfall
 --------------------------------------------------------------------------------
-Technique           Advantage                   Disadvantage
+Division (k % M)      O(1)      O(1)    Prime != 2^p   Negative % in C; M = 2^p
+Knuth Mult (float)    O(1)      O(1)    Any M (2^p OK) Float rounding on huge k
+Knuth Mult (uint32)   O(1)      O(1)    M = 2^p        Requires M power of 2
+DJB2 String Hash      O(L)      O(1)    Prime M        Signed char; unkeyed (DoS)
+
+================================================================================
+6. C MEMORY SAFETY & CORNER CASE CHECKLIST
 --------------------------------------------------------------------------------
-Separate Chaining   Simple, table never fills   Pointer memory overhead
-Linear Probing      Great cache locality        Primary clustering problem
-Double Hashing      No clustering               Requires second hash function
+[x] Guard table_size == 0 before every `%` operation (prevents SIGFPE).
+[x] Normalize negative keys: ((k % M) + M) % M before indexing buckets[].
+[x] Guard str == NULL in string hash functions (prevents SIGSEGV).
+[x] Cast char to (unsigned char) before arithmetic (prevents sign extension).
+[x] Use uint32_t / uint64_t for wrap-around math (never signed int overflow).
+[x] Hash string CONTENTS, never pointer addresses `(uintptr_t)str`.
+[x] Pair every calloc()/malloc() bucket array with free(ptr); ptr = NULL;.
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

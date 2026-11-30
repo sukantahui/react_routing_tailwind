@@ -1,33 +1,106 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Subject: Data Structures & Algorithms in C
-Module: Stacks, Queues & Priority Buffers
-Topic 0: LIFO vs FIFO Mechanics, Infix Conversion & Circular Queue Math
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+Module: Stacks, Queues & Priority Buffers (001_003)
+Topic 0: Stack ADT Architecture — Array (top = -1) vs Dynamic Linked List
+Mentor: Sukanta Hui (Barrackpore Lab, West Bengal)
 ================================================================================
 
-1. STACK ADT (LAST IN FIRST OUT - LIFO)
+1. MENTAL MODEL: THE CAFETERIA PLATE DISPENSER (LIFO)
 --------------------------------------------------------------------------------
-- Array-backed Top Index: `top = -1` (Empty)
-- Push: `top++; items[top] = val;` (Overflow check when `top == MAX-1`)
-- Pop: `val = items[top]; top--;` (Underflow check when `top == -1`)
+A Stack is an Abstract Data Type (ADT) governed by one strict rule:
+  LIFO = Last-In, First-Out.
 
-2. CIRCULAR QUEUE ADT (FIRST IN FIRST OUT - FIFO)
---------------------------------------------------------------------------------
-- Front & Rear indices wrap around using Modulo Arithmetic `% MAX_SIZE`.
-- Full Condition: `(rear + 1) % MAX_SIZE == front`
-- Empty Condition: `front == -1`
-- Enqueue: `rear = (rear + 1) % MAX_SIZE; items[rear] = val;`
-- Dequeue: `val = items[front]; front = (front + 1) % MAX_SIZE;`
+Think of a spring-loaded plate dispenser in the Barrackpore canteen:
+  • You can only place a clean plate on the TOP (Push).
+  • You can only take the TOPMOST plate off (Pop).
+  • You can only look at the TOPMOST plate without lifting it (Peek / Top).
+  • You NEVER pull a plate out from the middle or bottom directly.
 
-3. INFIX TO POSTFIX CONVERSION PRECEDENCE RULES
+2. ARCHITECTURE A: FIXED ARRAY STACK (top = -1 CONVENTION)
 --------------------------------------------------------------------------------
-Operator    Precedence    Associativity
---------------------------------------------------------------------------------
-^ (Power)   3             Right-to-Left
-*, /        2             Left-to-Right
-+, -        1             Left-to-Right
+Memory layout: Contiguous block `int data[MAX_CAP]` + integer index `top`.
 
-================================================================================
-Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
+Initial State:
+  top = -1   (Empty! No valid index exists yet.)
+
+Guard Conditions:
+  • Empty (Underflow guard): top == -1
+  • Full  (Overflow guard):  top == MAX_CAP - 1
+
+Core Operations — All O(1) Time, O(1) Extra Space per call:
+  1. Push(x):
+     if (top == MAX_CAP - 1) -> OVERFLOW! Reject push.
+     data[++top] = x;        // Pre-increment top FIRST, then write!
+
+  2. Pop():
+     if (top == -1)          -> UNDERFLOW! Reject pop.
+     return data[top--];     // Read data[top] FIRST, then decrement top!
+
+  3. Peek():
+     if (top == -1)          -> Empty! Cannot peek.
+     return data[top];       // Read without modifying top.
+
+Why `top = -1` instead of `top = 0`?
+  With `top = -1`, `top` always holds the EXACT array index of the current
+  topmost element (`data[top]`), and `top + 1` equals the current item count.
+
+3. ARCHITECTURE B: DYNAMIC LINKED LIST STACK (head POINTER)
+--------------------------------------------------------------------------------
+Memory layout: Non-contiguous heap nodes, each holding `data` + `next` pointer.
+CRITICAL DESIGN INSIGHT:
+  Which end of a Singly Linked List should be the Stack's TOP?
+  ALWAYS the HEAD (`head`), NEVER the tail!
+  Why? Because inserting & deleting at `head` are both O(1), whereas deleting
+  at the tail of a singly linked list requires walking O(N) to find the
+  second-to-last node!
+
+Initial State:
+  head = NULL   (Empty stack)
+
+Core Operations — All O(1) Time:
+  1. Push(x):
+     Node *newNode = malloc(sizeof(Node));
+     if (newNode == NULL)    -> Heap Exhausted (Theoretical Overflow).
+     newNode->data = x;
+     newNode->next = head;   // Step 1: Hook new node to old top
+     head = newNode;         // Step 2: Move head to new top
+
+  2. Pop():
+     if (head == NULL)       -> UNDERFLOW! Reject pop.
+     Node *temp = head;      // Step 1: Save current top node
+     int val = temp->data;
+     head = head->next;      // Step 2: Advance head to the node below
+     free(temp);             // Step 3: Free popped heap memory!
+     return val;
+
+  3. Peek():
+     if (head == NULL)       -> Empty!
+     return head->data;
+
+4. COMMON BEGINNER TRAPS & CORNER CASES
+--------------------------------------------------------------------------------
+  • Trap 1 (Post-increment on Push): Writing `data[top++] = x` when `top = -1`
+    tries to write at `data[-1]` -> out-of-bounds memory corruption!
+  • Trap 2 (Forgetting Underflow/Overflow checks): Popping when `top == -1`
+    reads garbage; pushing when `top == MAX_CAP - 1` causes buffer overflow.
+  • Trap 3 (Using Tail as Top in Linked List): Making `tail` the top forces
+    Pop() to traverse O(N) nodes to update `tail` to the previous node.
+  • Trap 4 (Memory Leak on Pop): Moving `head = head->next` without `free(temp)`
+    leaks every popped node on the heap.
+  • Trap 5 (Dangling Pop Value in Array): Note that `top--` does NOT erase
+    the old integer from `data[]`; it simply marks that slot logically inactive.
+
+5. ARRAY vs LINKED LIST STACK: COMPARISON & COMPLEXITY TABLE
+--------------------------------------------------------------------------------
+  Operation / Metric | Fixed Array Stack         | Linked List Stack (head)
+  -------------------+---------------------------+---------------------------
+  Push               | O(1) worst-case           | O(1) worst-case
+  Pop                | O(1) worst-case           | O(1) worst-case
+  Peek / Top         | O(1)                      | O(1)
+  isEmpty            | O(1) (top == -1)          | O(1) (head == NULL)
+  Capacity Limit     | Fixed MAX_CAP (Overflow!) | Grows dynamically (heap)
+  Per-Element Space  | 0 pointer overhead        | +1 pointer (`next`) / node
+  Cache Locality     | High (contiguous RAM)     | Lower (scattered heap)
+  Free on Pop needed?| No                        | Yes (`free(temp)`)
 ================================================================================

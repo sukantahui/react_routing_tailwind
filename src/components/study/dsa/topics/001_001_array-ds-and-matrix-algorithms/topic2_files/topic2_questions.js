@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the Row-Major address calculation formula for mapping a 2D matrix cell `matrix[i][j]` with M rows and N columns to 1D contiguous RAM?",
-    "options": [
-      "Address(matrix[i][j]) = Base + ((i * N + j) * sizeof(T))",
-      "Address(matrix[i][j]) = Base + ((j * M + i) * sizeof(T))",
-      "Address(matrix[i][j]) = Base + (i + j) * sizeof(T)",
-      "Address(matrix[i][j]) = Base + (i * M + j) * sizeof(T)"
+    id: 1,
+    question: "How is a 2D array stored inside physical computer RAM?",
+    options: [
+      "As a flat, linear 1D sequence of contiguous bytes mapped by an offset formula",
+      "As a physical 2D grid of silicon rows and columns dedicated to each matrix",
+      "As a binary search tree of row pointers",
+      "Inside the CPU registers exclusively"
     ],
-    "answer": "Address(matrix[i][j]) = Base + ((i * N + j) * sizeof(T))",
-    "explanation": "In Row-Major order (used by C/C++), all elements of row 0 come first, then row 1, etc. To reach row `i`, skip `i` full rows of size `N` (`i * N`), then add column offset `j`."
+    answer: "As a flat, linear 1D sequence of contiguous bytes mapped by an offset formula",
+    explanation: "Main memory (RAM) is strictly one-dimensional, addressed linearly from 0 upwards. Compilers flatten 2D coordinates (row, col) into a 1D offset."
   },
   {
-    "id": 2,
-    "question": "What is the Column-Major address calculation formula for mapping `matrix[i][j]` with M rows and N columns (used in Fortran and MATLAB)?",
-    "options": [
-      "Address(matrix[i][j]) = Base + ((j * M + i) * sizeof(T))",
-      "Address(matrix[i][j]) = Base + ((i * N + j) * sizeof(T))",
-      "Address(matrix[i][j]) = Base + (j * N + i) * sizeof(T)",
-      "Address(matrix[i][j]) = Base + (i * j)"
+    id: 2,
+    question: "Which memory layout order do C, C++, Java, and Python (NumPy default) use for 2D arrays?",
+    options: [
+      "Row-Major order",
+      "Column-Major order",
+      "Diagonal-Major order",
+      "Hilbert-Curve order"
     ],
-    "answer": "Address(matrix[i][j]) = Base + ((j * M + i) * sizeof(T))",
-    "explanation": "In Column-Major order, columns are stored contiguously. Skipping `j` columns of height `M` takes `j * M` elements, plus row offset `i`."
+    answer: "Row-Major order",
+    explanation: "C, C++, Java, and NumPy (by default) store elements row by row (Row-Major), placing mat[0][0], mat[0][1], mat[0][2]... adjacently in RAM."
   },
   {
-    "id": 3,
-    "question": "Why is iterating over a 2D array row-by-row (`for i; for j; sum += arr[i][j]`) dramatically faster in C than column-by-column (`for j; for i; sum += arr[i][j]`)?",
-    "options": [
-      "Row-by-row traversal reads memory with a stride of 1 (sequential access), maximizing 64-byte CPU L1 Cache Line hits (Spatial Locality), while column jumps cause constant Cache Misses",
-      "Because rows have higher OS priority",
-      "Because columns are stored on disk",
-      "Because C compilers reject column loops"
+    id: 3,
+    question: "Which languages or environments famously store 2D matrices in Column-Major order by default?",
+    options: [
+      "Fortran, MATLAB, R, and Julia",
+      "C, C++, and Rust",
+      "JavaScript and Python lists",
+      "SQL tables and JSON"
     ],
-    "answer": "Row-by-row traversal reads memory with a stride of 1 (sequential access), maximizing 64-byte CPU L1 Cache Line hits (Spatial Locality), while column jumps cause constant Cache Misses",
-    "explanation": "C stores matrices row-by-row. Sequential row access fetches 16 contiguous 4-byte integers in a single 64-byte cache line read from RAM. Column jumps skip N integers every step, thrashing cache lines."
+    answer: "Fortran, MATLAB, R, and Julia",
+    explanation: "Scientific computing languages like Fortran, MATLAB, R, and Julia pack Column 0 consecutively before Column 1 (Column-Major order)."
   },
   {
-    "id": 4,
-    "question": "What is the physical memory difference between a true 2D array `int mat[3][4]` and a pointer-to-pointer matrix `int** mat` allocated via multiple malloc calls?",
-    "options": [
-      "`int mat[3][4]` is a single contiguous 48-byte memory block, whereas `int**` is a pointer array pointing to 3 separate, non-contiguous heap memory rows",
-      "`int**` is faster and completely contiguous",
-      "`int mat[3][4]` allocates memory on the GPU",
-      "There is no physical difference"
+    id: 4,
+    question: "Given a 0-indexed matrix with R rows and C columns in Row-Major order, what is the 1D flat index for element (r, c)?",
+    options: [
+      "(r * C) + c",
+      "(c * R) + r",
+      "(r * R) + c",
+      "(c * C) + r"
     ],
-    "answer": "`int mat[3][4]` is a single contiguous 48-byte memory block, whereas `int**` is a pointer array pointing to 3 separate, non-contiguous heap memory rows",
-    "explanation": "Static `int mat[3][4]` is 100% contiguous in physical RAM. `int**` introduces pointer indirection overhead and scatters rows across different heap pages, destroying cache locality."
+    answer: "(r * C) + c",
+    explanation: "To reach row r, you must skip r complete rows, each containing C elements, and then move c steps across the current row: r * C + c."
   },
   {
-    "id": 5,
-    "question": "How can a 2D matrix of dimensions `rows x cols` be dynamically allocated on the heap as a single contiguous block in C?",
-    "options": [
-      "`int* matrix = (int*)malloc(rows * cols * sizeof(int));` with 1D index mapping `matrix[i * cols + j]`",
-      "`int** matrix = malloc(rows * cols);`",
-      "`int matrix[rows][cols];`",
-      "`malloc(rows); malloc(cols);`"
+    id: 5,
+    question: "Given a 0-indexed matrix with R rows and C columns in Column-Major order, what is the 1D flat index for element (r, c)?",
+    options: [
+      "(c * R) + r",
+      "(r * C) + c",
+      "(r * R) + c",
+      "(c * C) + r"
     ],
-    "answer": "`int* matrix = (int*)malloc(rows * cols * sizeof(int));` with 1D index mapping `matrix[i * cols + j]`",
-    "explanation": "Flat 1D allocation guarantees 100% physical contiguity in RAM, optimal L1 cache line prefetching, and requires only a single `free(matrix)` call."
+    answer: "(c * R) + r",
+    explanation: "In Column-Major order, each complete column holds R elements. To reach column c, you skip c * R elements, then step r down the column: c * R + r."
   },
   {
-    "id": 6,
-    "question": "What is the time complexity of multiplying two square matrices of size `N x N` using the standard triple nested loop algorithm?",
-    "options": [
-      "O(N^3) time and O(N^2) total space",
-      "O(N^2)",
-      "O(N log N)",
-      "O(2^N)"
+    id: 6,
+    question: "An int matrix `mat[3][4]` starts at Base address 1000, with `sizeof(int) = 4` bytes. What is the byte address of `mat[2][1]` in Row-Major order?",
+    options: [
+      "1036",
+      "1020",
+      "1028",
+      "1040"
     ],
-    "answer": "O(N^3) time and O(N^2) total space",
-    "explanation": "Three nested loops from 0 to N-1 (rows `i`, cols `j`, dot product `k`) perform `N * N * N = N^3` multiplications and additions."
+    answer: "1036",
+    explanation: "Flat index = (2 * 4) + 1 = 9. Byte address = 1000 + 9 * 4 = 1036."
   },
   {
-    "id": 7,
-    "question": "How does loop interchange (`for i; for k; for j; C[i][j] += A[i][k] * B[k][j]`) optimize standard matrix multiplication?",
-    "options": [
-      "By placing the `j` loop in the innermost position, both matrix `B` and matrix `C` are traversed with sequential stride 1, eliminating cache misses on matrix `B`",
-      "By reducing total operations from N^3 to N^2",
-      "By running loops in parallel on multiple threads",
-      "By zeroing out matrix A"
+    id: 7,
+    question: "Using the same 3 x 4 int matrix (`Base = 1000`, `sizeof(int) = 4`), what is the byte address of `mat[2][1]` if stored in Column-Major order?",
+    options: [
+      "1020",
+      "1036",
+      "1024",
+      "1012"
     ],
-    "answer": "By placing the `j` loop in the innermost position, both matrix `B` and matrix `C` are traversed with sequential stride 1, eliminating cache misses on matrix `B`",
-    "explanation": "In the `i-k-j` loop order, the inner loop advances index `j` across row `k` of matrix B and row `i` of matrix C sequentially, running up to 5x-10x faster than `i-j-k` on modern hardware!"
+    answer: "1020",
+    explanation: "In Column-Major, R = 3. Flat index = (1 * 3) + 2 = 5. Byte address = 1000 + 5 * 4 = 1020."
   },
   {
-    "id": 8,
-    "question": "What is the time complexity of transposing an `N x N` matrix in-place?",
-    "options": [
-      "O(N^2) time and O(1) auxiliary space",
-      "O(N^3)",
-      "O(N)",
-      "O(N log N)"
+    id: 8,
+    question: "Why does C require you to specify the column size when passing a 2D array to a function, such as `void print(int m[][4], int rows)`?",
+    options: [
+      "Because Row-Major offset `r * C + c` needs C (number of columns) at compile time to step from one row to the next",
+      "Because C only allows 4 columns in any 2D array",
+      "Because the number of rows R is used in the Row-Major formula",
+      "Because C converts 2D arrays into linked lists without C"
     ],
-    "answer": "O(N^2) time and O(1) auxiliary space",
-    "explanation": "Iterating strictly above the main diagonal (`for i=0..N-1; for j=i+1..N-1`) and swapping `matrix[i][j]` with `matrix[j][i]` performs `N*(N-1)/2` swaps in O(N^2) time and O(1) auxiliary space."
+    answer: "Because Row-Major offset `r * C + c` needs C (number of columns) at compile time to step from one row to the next",
+    explanation: "Notice R does not appear in `(r * C) + c`! The compiler needs C to know how many elements constitute one row stride."
   },
   {
-    "id": 9,
-    "question": "Why must the loop in in-place matrix transposition only iterate above the main diagonal (`for j = i + 1; j < N; j++`)?",
-    "options": [
-      "Iterating over the full matrix (`j = 0..N-1`) would swap elements twice, reverting the matrix back to its original untransposed state",
-      "To avoid dividing by zero",
-      "Because diagonal elements cannot be swapped",
-      "To prevent stack overflow"
+    id: 9,
+    question: "For a 1-indexed array `A[1..10][1..20]` stored in Row-Major order with `Base = 2000` and element size `2` bytes, what is the address of `A[3][5]`?",
+    options: [
+      "2088",
+      "2130",
+      "2068",
+      "2090"
     ],
-    "answer": "Iterating over the full matrix (`j = 0..N-1`) would swap elements twice, reverting the matrix back to its original untransposed state",
-    "explanation": "Swapping `(i, j)` and then later visiting `(j, i)` swaps the elements back, canceling out the transposition."
+    answer: "2088",
+    explanation: "With lower bounds Lr=1, Lc=1 and C=20: offset = ((3 - 1) * 20 + (5 - 1)) = 40 + 4 = 44 elements. Address = 2000 + 44 * 2 = 2088."
   },
   {
-    "id": 10,
-    "question": "How do you rotate an `N x N` matrix 90 degrees clockwise in-place in O(N^2) time and O(1) auxiliary space?",
-    "options": [
-      "First transpose the matrix (swap `matrix[i][j]` with `matrix[j][i]`), then reverse each row horizontally",
-      "Reverse the rows first, then reverse the columns",
-      "Shift all elements right by N",
-      "Multiply by identity matrix"
+    id: 10,
+    question: "What is the typical size of a single L1/L2 CPU cache line on modern x86-64 and ARM64 processors?",
+    options: [
+      "64 bytes",
+      "4 bytes",
+      "1 kilobyte",
+      "1 megabyte"
     ],
-    "answer": "First transpose the matrix (swap `matrix[i][j]` with `matrix[j][i]`), then reverse each row horizontally",
-    "explanation": "Transposing converts rows to columns; reversing each row mirrors horizontally, achieving an exact 90-degree clockwise rotation in-place in O(1) auxiliary space."
+    answer: "64 bytes",
+    explanation: "Modern CPUs fetch memory from RAM into L1/L2 caches in fixed chunks called cache lines, almost universally 64 bytes wide (16 standard 4-byte ints)."
   },
   {
-    "id": 11,
-    "question": "How do you rotate an `N x N` matrix 90 degrees counter-clockwise in-place?",
-    "options": [
-      "First transpose the matrix, then reverse each column vertically (or reverse each row, then transpose)",
-      "Rotate clockwise 3 times",
-      "Invert the signs of elements",
-      "Sort each row"
+    id: 11,
+    question: "When your C program reads `mat[0][0]` (a 4-byte int) from RAM for the first time, what does the memory controller actually load into the L1 cache?",
+    options: [
+      "An entire 64-byte cache line containing `mat[0][0]` and up to 15 neighboring elements",
+      "Only the exact 4 bytes of `mat[0][0]`",
+      "The entire 2D matrix regardless of size",
+      "Only the diagonal elements of the matrix"
     ],
-    "answer": "First transpose the matrix, then reverse each column vertically (or reverse each row, then transpose)",
-    "explanation": "Transposing and reversing columns vertically (or reversing rows then transposing) produces a 90-degree counter-clockwise rotation."
+    answer: "An entire 64-byte cache line containing `mat[0][0]` and up to 15 neighboring elements",
+    explanation: "Hardware fetches an entire 64-byte aligned block (cache line) on a cache miss, betting on spatial locality so the next 15 adjacent ints are already in L1."
   },
   {
-    "id": 12,
-    "question": "What is Strassen's Matrix Multiplication algorithm complexity?",
-    "options": [
-      "O(N^log2(7)) ≈ O(N^2.807)",
-      "O(N^3)",
-      "O(N^2)",
-      "O(N log N)"
+    id: 12,
+    question: "Which nested loop order is dramatically faster for summing a large `int mat[2048][2048]` in C?",
+    options: [
+      "Outer loop `r` (rows), inner loop `c` (cols): `sum += mat[r][c]`",
+      "Outer loop `c` (cols), inner loop `r` (rows): `sum += mat[r][c]`",
+      "Both execute at the exact same speed because both are O(N^2)",
+      "Accessing random (r, c) coordinates in a while loop"
     ],
-    "answer": "O(N^log2(7)) ≈ O(N^2.807)",
-    "explanation": "Strassen's divide-and-conquer algorithm computes 7 block multiplications instead of 8, achieving $O(N^{\\log_2 7}) \\approx O(N^{2.807})$ time complexity."
+    answer: "Outer loop `r` (rows), inner loop `c` (cols): `sum += mat[r][c]`",
+    explanation: "In C, `mat[r][c]` with `c` in the inner loop walks with stride 1 (4 bytes), hitting L1 cache 15 out of 16 times and letting the hardware prefetcher stream ahead."
   },
   {
-    "id": 13,
-    "question": "In C function declarations, why MUST the column dimension be specified when passing a 2D array (e.g. `void func(int arr[][4], int rows)`)?",
-    "options": [
-      "Because the compiler needs the column dimension `N = 4` to calculate row offsets in the formula `Address = Base + (i * 4 + j) * sizeof(int)`",
-      "Because C cannot pass pointers",
-      "To limit the row count",
-      "Because the stack frame size is fixed"
+    id: 13,
+    question: "In C, if `mat` is `2048 x 2048` ints, what is the byte stride between `mat[0][0]` and `mat[1][0]` when traversing column-first?",
+    options: [
+      "8192 bytes (2048 * 4)",
+      "4 bytes",
+      "64 bytes",
+      "2048 bytes"
     ],
-    "answer": "Because the compiler needs the column dimension `N = 4` to calculate row offsets in the formula `Address = Base + (i * 4 + j) * sizeof(int)`",
-    "explanation": "Without the number of columns, the compiler cannot determine how many bytes to skip when stepping from row `i` to row `i + 1`."
+    answer: "8192 bytes (2048 * 4)",
+    explanation: "Moving from row 0 to row 1 in the same column skips an entire row of 2048 integers = 2048 * 4 = 8192 bytes, jumping far past the 64-byte cache line."
   },
   {
-    "id": 14,
-    "question": "What is the formula for calculating the physical address of cell `A[i][j][k]` in a 3D array of dimensions `D1 x D2 x D3` in Row-Major order?",
-    "options": [
-      "Address = Base + ((i * D2 * D3 + j * D3 + k) * sizeof(T))",
-      "Address = Base + (i * j * k) * sizeof(T)",
-      "Address = Base + (i + j + k) * sizeof(T)",
-      "Address = Base + (k * D1 * D2 + j * D1 + i)"
+    id: 14,
+    question: "What type of locality does sequential row-wise traversal exploit in a Row-Major array?",
+    options: [
+      "Spatial locality",
+      "Network locality",
+      "Random entropy",
+      "Stack overflow locality"
     ],
-    "answer": "Address = Base + ((i * D2 * D3 + j * D3 + k) * sizeof(T))",
-    "explanation": "Skipping `i` 2D planes takes `i * D2 * D3`, skipping `j` rows in that plane takes `j * D3`, plus column offset `k`."
+    answer: "Spatial locality",
+    explanation: "Spatial locality means accessing memory addresses physically close to recently accessed addresses—matching how 64-byte cache lines bundle neighbors together."
   },
   {
-    "id": 15,
-    "question": "What is the memory size of a 2D array declared as `double matrix[10][20]` on a standard 64-bit architecture?",
-    "options": [
-      "1,600 bytes (`10 * 20 * 8 bytes`)",
-      "200 bytes",
-      "800 bytes",
-      "3,200 bytes"
+    id: 15,
+    question: "What happens if you traverse a large 2D array with a Column-Major loop in C (`c` outer, `r` inner)?",
+    options: [
+      "Nearly every inner-loop read causes an L1 cache miss because each step jumps past the loaded 64-byte cache line",
+      "The compiler automatically converts RAM into column-major hardware",
+      "It uses half as much RAM",
+      "It produces incorrect arithmetic sums"
     ],
-    "answer": "1,600 bytes (`10 * 20 * 8 bytes`)",
-    "explanation": "Total elements = `10 * 20 = 200`. `sizeof(double) = 8` bytes. Total footprint = `200 * 8 = 1600` bytes."
+    answer: "Nearly every inner-loop read causes an L1 cache miss because each step jumps past the loaded 64-byte cache line",
+    explanation: "Each read loads 64 bytes (16 ints along the row), uses only 1 int, and discards/evicts the rest before jumping thousands of bytes to the next row."
   },
   {
-    "id": 16,
-    "question": "What is a Toeplitz Matrix?",
-    "options": [
-      "A matrix in which every descending diagonal from left to right contains identical elements (`matrix[i][j] == matrix[i-1][j-1]`)",
-      "A matrix with all zeros",
-      "A matrix where rows sum to 1",
-      "A symmetric matrix"
+    id: 16,
+    question: "How does a 3D array `A[P][R][C]` map to a flat index `(p, r, c)` in Row-Major order?",
+    options: [
+      "(p * R * C) + (r * C) + c",
+      "(c * P * R) + (r * P) + p",
+      "(p * R) + (r * C) + c",
+      "p + r + c"
     ],
-    "answer": "A matrix in which every descending diagonal from left to right contains identical elements (`matrix[i][j] == matrix[i-1][j-1]`)",
-    "explanation": "In a Toeplitz matrix, elements along each diagonal parallel to the main diagonal are constant."
+    answer: "(p * R * C) + (r * C) + c",
+    explanation: "Each 2D plane has `R * C` elements, and each row within a plane has `C` elements. So plane `p` skips `p * R * C`, row `r` skips `r * C`, plus `c`."
   },
   {
-    "id": 17,
-    "question": "What is a Symmetric Matrix in C array terms?",
-    "options": [
-      "A square matrix where `matrix[i][j] == matrix[j][i]` for all `i, j` (the matrix equals its transpose)",
-      "A matrix with equal number of positive and negative numbers",
-      "A matrix with equal rows and columns but different values",
-      "An identity matrix"
+    id: 17,
+    question: "In standard `i-j-k` matrix multiplication (`C[i][j] += A[i][k] * B[k][j]`), why is `B[k][j]` a cache bottleneck in C?",
+    options: [
+      "Because `k` is the innermost loop variable, `B[k][j]` steps down a column with huge row strides on every iteration",
+      "Because `A[i][k]` is never stored in memory",
+      "Because multiplication cannot use L1 cache",
+      "Because `C[i][j]` moves diagonally"
     ],
-    "answer": "A square matrix where `matrix[i][j] == matrix[j][i]` for all `i, j` (the matrix equals its transpose)",
-    "explanation": "Symmetry implies that mirroring elements across the main diagonal produces the identical value."
+    answer: "Because `k` is the innermost loop variable, `B[k][j]` steps down a column with huge row strides on every iteration",
+    explanation: "In `i-j-k` order, `k` increments fastest, so `B[k][j]` jumps row by row (`C * 4` bytes per step). Reordering to `i-k-j` makes `B[k][j]` and `C[i][j]` both sweep sequentially by `j`!"
   },
   {
-    "id": 18,
-    "question": "How can memory be saved when storing an `N x N` Symmetric Matrix in C?",
-    "options": [
-      "Store only the Lower Triangular Matrix in a 1D array of size `N * (N + 1) / 2`, mapping `(i, j)` to index `i * (i + 1) / 2 + j` (for `i >= j`)",
-      "Compress values with zip",
-      "Delete the diagonal",
-      "Store only negative numbers"
+    id: 18,
+    question: "What is 'Cache Blocking' (Loop Tiling) in matrix algorithms like transpose or matrix multiplication?",
+    options: [
+      "Splitting matrices into small sub-blocks (e.g., 32 x 32) that fit entirely inside L1 cache so reused elements stay hot",
+      "Disabling L1 and L2 caches in BIOS to save power",
+      "Padding every integer to 64 bytes",
+      "Storing matrices on disk instead of RAM"
     ],
-    "answer": "Store only the Lower Triangular Matrix in a 1D array of size `N * (N + 1) / 2`, mapping `(i, j)` to index `i * (i + 1) / 2 + j` (for `i >= j`)",
-    "explanation": "Because `matrix[i][j] == matrix[j][i]`, storing only the lower triangle cuts memory usage by nearly 50% from `N^2` down to `N*(N+1)/2`."
+    answer: "Splitting matrices into small sub-blocks (e.g., 32 x 32) that fit entirely inside L1 cache so reused elements stay hot",
+    explanation: "By working on small tiles whose footprint fits in L1 cache, both row-wise and column-wise accesses inside a tile hit L1 instead of evicting lines back to RAM."
   },
   {
-    "id": 19,
-    "question": "What is the time complexity of Spiral Traversal of an `M x N` matrix?",
-    "options": [
-      "O(M * N) visiting every element exactly once",
-      "O(M + N)",
-      "O((M * N)^2)",
-      "O(M log N)"
+    id: 19,
+    question: "Why is allocating a dynamic 2D matrix as one flat block `int *m = malloc(R * C * sizeof(int))` often better than `int **rows` (array of row pointers)?",
+    options: [
+      "One contiguous block gives a single pointer dereference, guaranteed cross-row spatial locality, and only one `free()` call",
+      "Because `int **rows` cannot store negative numbers",
+      "Because `malloc(R * C * sizeof(int))` runs on the GPU automatically",
+      "Because `int **rows` is forbidden by the C standard"
     ],
-    "answer": "O(M * N) visiting every element exactly once",
-    "explanation": "Tracking 4 boundary pointers (`top`, `bottom`, `left`, `right`) and moving along the perimeter inward visits all `M * N` elements in linear O(M * N) time."
+    answer: "One contiguous block gives a single pointer dereference, guaranteed cross-row spatial locality, and only one `free()` call",
+    explanation: "An array of `R` separate `malloc` calls scatters rows across the heap and forces two memory lookups per access (`rows[r]` then `[c]`), whereas a flat 1D buffer is contiguous."
   },
   {
-    "id": 20,
-    "question": "What is a Diagonal Matrix?",
-    "options": [
-      "A matrix where all elements outside the main diagonal are zero (`matrix[i][j] == 0` for `i != j`)",
-      "A matrix with no diagonal",
-      "A matrix with 1s everywhere",
-      "A matrix with negative diagonal"
+    id: 20,
+    question: "In a `5 x 6` matrix stored in Row-Major order, which elements sit immediately before and after `mat[1][5]` in physical RAM?",
+    options: [
+      "Before: `mat[1][4]`; After: `mat[2][0]`",
+      "Before: `mat[0][5]`; After: `mat[2][5]`",
+      "Before: `mat[1][4]`; After: `mat[1][0]`",
+      "Before: `mat[0][0]`; After: `mat[2][1]`"
     ],
-    "answer": "A matrix where all elements outside the main diagonal are zero (`matrix[i][j] == 0` for `i != j`)",
-    "explanation": "A diagonal matrix only has non-zero entries on the main diagonal, requiring only a 1D array of size N to store."
+    answer: "Before: `mat[1][4]`; After: `mat[2][0]`",
+    explanation: "`mat[1][5]` is the last element of row 1 (index 1*6+5 = 11). Index 10 is `mat[1][4]` and index 12 is the start of row 2, `mat[2][0]`."
   },
   {
-    "id": 21,
-    "question": "What is a Tridiagonal Matrix and how many elements does it require to store in 1D array form for size N x N?",
-    "options": [
-      "`3N - 2` elements (Main diagonal, super-diagonal, and sub-diagonal)",
-      "`N^2` elements",
-      "`3N` elements",
-      "`N / 3` elements"
+    id: 21,
+    question: "In a `5 x 6` matrix stored in Column-Major order, which element immediately follows `mat[4][0]` in physical RAM?",
+    options: [
+      "`mat[0][1]`",
+      "`mat[4][1]`",
+      "`mat[0][0]`",
+      "`mat[3][0]`"
     ],
-    "answer": "`3N - 2` elements (Main diagonal, super-diagonal, and sub-diagonal)",
-    "explanation": "Main diagonal has N elements; upper super-diagonal has N-1; lower sub-diagonal has N-1. Total = `N + (N-1) + (N-1) = 3N - 2`."
+    answer: "`mat[0][1]`",
+    explanation: "With R=5 rows, `mat[4][0]` is the bottom of Column 0 (flat index 4). Immediately after Column 0 ends, Column 1 begins at `mat[0][1]` (flat index 5)."
   },
   {
-    "id": 22,
-    "question": "How do you search for a target element in an `M x N` matrix where every row and every column is sorted in ascending order?",
-    "options": [
-      "Start at top-right corner `(0, N-1)`: if target is smaller move left (`col--`), if larger move down (`row++`) in O(M + N) time",
-      "Perform brute force search in O(M * N)",
-      "Sort the matrix in O(MN log(MN))",
-      "Binary search every column in O(N log M)"
+    id: 22,
+    question: "How many 8-byte `double` elements fit inside a single 64-byte CPU cache line?",
+    options: [
+      "8 doubles",
+      "16 doubles",
+      "4 doubles",
+      "64 doubles"
     ],
-    "answer": "Start at top-right corner `(0, N-1)`: if target is smaller move left (`col--`), if larger move down (`row++`) in O(M + N) time",
-    "explanation": "Top-right staircase search eliminates either an entire row or an entire column in each step, guaranteeing O(M + N) worst-case time without extra space."
+    answer: "8 doubles",
+    explanation: "64 bytes / 8 bytes per double = 8 doubles per cache line. Thus sequential traversal hits 7 out of 8 reads after 1 miss."
   },
   {
-    "id": 23,
-    "question": "What is Cache Blocking (Tiling) in high-performance matrix multiplication?",
-    "options": [
-      "Dividing large matrices into smaller sub-matrix blocks (tiles) that fit entirely within CPU L1/L2 cache, maximizing data reuse and minimizing RAM bus traffic",
-      "Locking memory pages in the OS",
-      "Zeroing unused blocks",
-      "Preventing matrix writes"
+    id: 23,
+    question: "For which indices in a square `N x N` matrix (where N > 1) are the Row-Major flat index and Column-Major flat index guaranteed to be identical?",
+    options: [
+      "Main diagonal elements where `r == c`",
+      "Anti-diagonal elements where `r + c == N - 1`",
+      "All elements in Row 0",
+      "No elements ever match"
     ],
-    "answer": "Dividing large matrices into smaller sub-matrix blocks (tiles) that fit entirely within CPU L1/L2 cache, maximizing data reuse and minimizing RAM bus traffic",
-    "explanation": "Cache blocking processes `B x B` sub-matrices so tiles remain in fast CPU cache during multiple multiply-accumulate iterations."
+    answer: "Main diagonal elements where `r == c`",
+    explanation: "When `R == C == N` and `r == c`, Row-Major gives `r * N + r` and Column-Major gives `r * N + r`—exact same flat index!"
   },
   {
-    "id": 24,
-    "question": "What is the purpose of `calloc` when allocating an array of row pointers `int** mat = calloc(rows, sizeof(int*))`?",
-    "options": [
-      "Ensures all row pointers are initialized to NULL, simplifying error cleanup if subsequent row allocations fail",
-      "Makes memory read-only",
-      "Allocates contiguous matrix rows",
-      "Deallocates memory"
+    id: 24,
+    question: "What is the time complexity of reading `mat[r][c]` using the mapping formula `Base + ((r * C) + c) * sizeof(type)`?",
+    options: [
+      "O(1) constant time",
+      "O(r + c) linear time",
+      "O(R * C) quadratic time",
+      "O(log(R * C)) logarithmic time"
     ],
-    "answer": "Ensures all row pointers are initialized to NULL, simplifying error cleanup if subsequent row allocations fail",
-    "explanation": "If `calloc` initializes row pointers to NULL, error handling can safely loop `for (int i=0; i<rows; i++) free(mat[i]);` without dereferencing garbage pointers."
+    answer: "O(1) constant time",
+    explanation: "Calculating `Base + ((r * C) + c) * w` requires only one multiply-add and one scale—always O(1) regardless of matrix size."
   },
   {
-    "id": 25,
-    "question": "How do you properly free a dynamically allocated pointer-to-pointer matrix `int** mat` with R rows?",
-    "options": [
-      "Loop through each row and `free(mat[i])`, then call `free(mat)` and set `mat = NULL`",
-      "Call `free(mat)` directly",
-      "Call `free(mat[0])` only",
-      "Matrices are automatically freed"
+    id: 25,
+    question: "Why can power-of-2 row widths (like `mat[2048][2048]`) make column-wise traversal even slower than `mat[2049][2049]`?",
+    options: [
+      "Power-of-2 strides map every row's column element to the exact same L1/L2 cache set, causing severe conflict misses (cache thrashing)",
+      "Because odd numbers are stored in ROM instead of RAM",
+      "Because C forbids arrays whose dimension is a power of 2",
+      "Because 2049 elements fit inside 64 bytes"
     ],
-    "answer": "Loop through each row and `free(mat[i])`, then call `free(mat)` and set `mat = NULL`",
-    "explanation": "Freeing `mat` first orphans all R individual row allocations on the heap. You must free each row `mat[i]` before freeing the spine array `mat`."
+    answer: "Power-of-2 strides map every row's column element to the exact same L1/L2 cache set, causing severe conflict misses (cache thrashing)",
+    explanation: "Set-associative caches use lower/middle address bits as the set index. A stride of 8192 bytes (2^13) repeatedly lands in the same few cache sets, evicting useful lines prematurely."
   }
 ];
 

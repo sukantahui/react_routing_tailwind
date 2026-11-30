@@ -1,303 +1,303 @@
 const questions = [
   {
     "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "To find the Top-K LARGEST elements in a continuous data stream, which heap type and size should you maintain?",
     "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+      "A Min-Heap of maximum size K",
+      "A Max-Heap of maximum size K",
+      "A Min-Heap of size N (total stream length)",
+      "A sorted linked list of size N"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    "answer": "A Min-Heap of maximum size K",
+    "explanation": "A Min-Heap of size K keeps the smallest of the top K candidates at index 0, acting as an O(1) gatekeeper threshold against every incoming element."
   },
   {
     "id": 2,
-    "question": "In \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
+    "question": "What does the root element heap[0] represent once the size-K Min-Heap has received at least K elements from the stream?",
     "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+      "The K-th largest element seen in the stream so far",
+      "The 1st largest (overall maximum) element seen so far",
+      "The median of the entire stream",
+      "The most recently inserted element"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    "answer": "The K-th largest element seen in the stream so far",
+    "explanation": "Because the heap holds the K largest elements seen so far and is a Min-Heap, its minimum element at root[0] is strictly the K-th largest overall."
   },
   {
     "id": 3,
-    "question": "Why must dynamic memory allocations in \"Heaps, Priority Queues & Huffman Coding\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
+    "question": "Why does using a Max-Heap of size K fail as an efficient online filter for finding the Top-K largest elements?",
     "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+      "Its root holds the largest element, so you cannot locate or evict the weakest of the K candidates in O(1) time",
+      "A Max-Heap cannot store integer values",
+      "A Max-Heap requires O(K^2) memory per insertion",
+      "Max-Heaps cannot be represented inside a 1D C array"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    "answer": "Its root holds the largest element, so you cannot locate or evict the weakest of the K candidates in O(1) time",
+    "explanation": "In a Max-Heap of size K, the smallest of the K elements sits somewhere in the leaf layer, forcing linear scanning or storing all N elements."
   },
   {
     "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "Suppose K = 3 and the stream [12, 5, 40, 8, 99, 23, 60] is processed one element at a time. What is the Min-Heap right after processing the first 3 elements (12, 5, 40)?",
     "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+      "[5, 12, 40]",
+      "[40, 12, 5]",
+      "[12, 5, 40]",
+      "[5, 40, 12]"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    "answer": "[5, 12, 40]",
+    "explanation": "Inserting 12 gives [12]. Inserting 5 bubbles up above 12 to give [5, 12]. Inserting 40 at index 2 satisfies 40 >= 5, leaving [5, 12, 40]."
   },
   {
     "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "Continuing with K = 3 and Min-Heap [5, 12, 40], when 8 arrives next from the stream, what happens?",
     "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+      "5 is evicted because 8 > 5, 8 becomes root, and heap becomes [8, 12, 40]",
+      "8 is rejected because 8 < 40",
+      "40 is evicted to make room for 8",
+      "8 is appended at index 3, increasing heap size to 4"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    "answer": "5 is evicted because 8 > 5, 8 becomes root, and heap becomes [8, 12, 40]",
+    "explanation": "Since 8 > gatekeeper 5, 5 is replaced at root[0] by 8. Checking children 12 and 40 shows 8 <= min(12, 40), so no downward swap is needed."
   },
   {
     "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "Continuing the trace for stream [12, 5, 40, 8, 99, 23, 60] with K = 3, what is the final Min-Heap array after 60 is processed?",
     "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+      "[40, 99, 60]",
+      "[99, 60, 40]",
+      "[23, 99, 60]",
+      "[40, 60, 99]"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    "answer": "[40, 99, 60]",
+    "explanation": "After 99 -> [12, 99, 40], after 23 -> [23, 99, 40]. When 60 arrives, 23 is evicted and 60 swaps with its smaller child 40 (at index 2), yielding [40, 99, 60]."
   },
   {
     "id": 7,
-    "question": "In \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\", what is the primary state transition or recursion step?",
+    "question": "What is the worst-case time complexity to process a stream of N elements using a Min-Heap of fixed size K?",
     "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+      "O(N log K)",
+      "O(N log N)",
+      "O(N * K)",
+      "O(K log N)"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    "answer": "O(N log K)",
+    "explanation": "Each of the N elements triggers at most one O(log K) heapify-up or heapify-down operation on a heap of height log2(K)."
   },
   {
     "id": 8,
-    "question": "When executing pointer updates in \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\", why is update ordering critical?",
+    "question": "What is the auxiliary space complexity of the size-K Min-Heap streaming algorithm (excluding the final output if read in-place)?",
     "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+      "O(K)",
+      "O(N)",
+      "O(N log K)",
+      "O(1) regardless of K"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    "answer": "O(K)",
+    "explanation": "Only K elements are ever stored in memory at once, regardless of whether the incoming stream has 1,000 or 1,000,000,000 items."
   },
   {
     "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "When the Min-Heap is full (size == K) and an incoming number x satisfies x <= heap[0], how long does it take to process x?",
     "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+      "O(1) time with zero swaps",
+      "O(log K) time because x must bubble down",
+      "O(K) time to verify all elements",
+      "O(log N) time"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    "answer": "O(1) time with zero swaps",
+    "explanation": "Since all K elements in the heap are already >= heap[0] >= x, x cannot belong to the Top-K largest and is discarded after a single comparison."
   },
   {
     "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "When x > heap[0] on a full Min-Heap of size K, why is setting heap[0] = x followed by heapifyDown(0) preferred over calling popMin() then push(x)?",
     "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+      "Replace-root performs a single O(log K) sift-down pass instead of two separate O(log K) passes",
+      "popMin() + push(x) breaks the Min-Heap property",
+      "Replace-root reduces space complexity from O(K) to O(1)",
+      "heapifyDown(0) runs in O(1) worst-case time"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    "answer": "Replace-root performs a single O(log K) sift-down pass instead of two separate O(log K) passes",
+    "explanation": "Popping moves the last leaf to root and sifts down, then pushing appends at the end and sifts up. Overwriting root[0] directly cuts the heap work in half."
   },
   {
     "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "Suppose the full Min-Heap (K = 3) currently contains [40, 99, 60] and the next stream element is 40 (a duplicate of the gatekeeper). What should the algorithm do?",
     "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+      "Ignore 40 in O(1) because 40 is not strictly greater than heap[0]",
+      "Evict 40 and re-insert 40 using heapifyDown",
+      "Reject 40 only if 99 is also duplicated",
+      "Expand the heap capacity to K + 1"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    "answer": "Ignore 40 in O(1) because 40 is not strictly greater than heap[0]",
+    "explanation": "Replacing 40 with an identical 40 leaves the multiset {40, 60, 99} unchanged. Checking x > heap[0] avoids redundant sift-down work on ties."
   },
   {
     "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "Wait: what if the stream is [40, 99, 60, 99] with K = 3? How is the second 99 handled?",
     "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+      "Since 99 > heap[0] (40), 40 is evicted and the Top-3 becomes [60, 99, 99]",
+      "Duplicates are automatically deduplicated so 99 is skipped",
+      "Both 99s are rejected because 99 is already in the heap",
+      "The heap shrinks to size 2"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    "answer": "Since 99 > heap[0] (40), 40 is evicted and the Top-3 becomes [60, 99, 99]",
+    "explanation": "Standard Top-K largest keeps multiplicity (the 3 largest values overall, including ties), so 99 > 40 rightly evicts 40."
   },
   {
     "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
+    "question": "In a 0-based C array implementation of a Min-Heap, if a parent is at index i = 0, what are the indices of its left and right children?",
     "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+      "Left = 1, Right = 2",
+      "Left = 0, Right = 1",
+      "Left = 2, Right = 3",
+      "Left = 1, Right = 3"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    "answer": "Left = 1, Right = 2",
+    "explanation": "Zero-based binary heap formulas are left = 2*i + 1 and right = 2*i + 2. For i = 0, left = 1 and right = 2."
   },
   {
     "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
+    "question": "In a 0-based Min-Heap, what is the parent index of an element inserted at index i = 6?",
     "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+      "2",
+      "3",
+      "1",
+      "5"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    "answer": "2",
+    "explanation": "Using integer division, parent(i) = (i - 1) / 2 = (6 - 1) / 2 = 5 / 2 = 2."
   },
   {
     "id": 15,
-    "question": "What happens if a recursive function in \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\" lacks a proper base termination condition?",
+    "question": "What happens if a finite stream contains only N = 2 elements [-12, -3] when K = 4?",
     "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+      "Both elements stay in the heap (size = 2 < K), and the Top-K output contains those 2 elements",
+      "The algorithm crashes with an array out-of-bounds error",
+      "The algorithm pads the remaining 2 slots with 0",
+      "Only -3 is kept because -12 is negative"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    "answer": "Both elements stay in the heap (size = 2 < K), and the Top-K output contains those 2 elements",
+    "explanation": "During Phase 1 (size < K), every element enters the heap. When the stream ends early, extracting heap->size elements handles N < K cleanly without sentinel padding."
   },
   {
     "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "Why should a C implementation NEVER initialize an empty Min-Heap array with -1 or 0 as a sentinel value?",
     "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+      "Real stream inputs can contain negative numbers or zero, which would corrupt comparisons; tracking an explicit size integer avoids this",
+      "C arrays cannot store the number -1",
+      "Setting elements to 0 causes a segmentation fault",
+      "Sentinels double the asymptotic time complexity"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    "answer": "Real stream inputs can contain negative numbers or zero, which would corrupt comparisons; tracking an explicit size integer avoids this",
+    "explanation": "If the stream consists of negative integers like [-50, -10, -3], a 0 or -1 sentinel would falsely block valid stream numbers."
   },
   {
     "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\"?",
+    "question": "If you extract the minimum element repeatedly from the final size-K Min-Heap until it is empty, in what order do the Top-K elements emerge?",
     "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+      "Ascending order (from K-th largest up to 1st largest)",
+      "Descending order (from 1st largest down to K-th largest)",
+      "Original stream arrival order",
+      "Random order depending on compiler optimization"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    "answer": "Ascending order (from K-th largest up to 1st largest)",
+    "explanation": "Popping the root of a Min-Heap repeatedly always yields the smallest remaining element first, producing ascending order in O(K log K) time."
   },
   {
     "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
+    "question": "How can you print the final Top-K elements in DESCENDING order (largest first) after extracting from the Min-Heap?",
     "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+      "Store each popped minimum from index K - 1 down to 0 in a temporary K-element array, or reverse the popped sequence",
+      "Simply read the raw Min-Heap array backwards from index K - 1 to 0",
+      "Multiply every heap element by -1 during output",
+      "Call heapifyUp(0) once"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    "answer": "Store each popped minimum from index K - 1 down to 0 in a temporary K-element array, or reverse the popped sequence",
+    "explanation": "A raw heap array is only partially ordered (parent <= children), not fully sorted. Extracting K times and filling backwards produces descending order in O(K log K)."
   },
   {
     "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
+    "question": "When K = 1, how does the size-1 Min-Heap algorithm behave on a stream of N elements?",
     "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+      "It tracks the single running maximum in O(N) total time and O(1) space",
+      "It fails because a heap cannot have size 1",
+      "It takes O(N log N) time",
+      "It returns the minimum element instead of the maximum"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    "answer": "It tracks the single running maximum in O(N) total time and O(1) space",
+    "explanation": "With K = 1, log2(1) = 0 swaps are ever needed! heap[0] simply updates whenever val > heap[0], matching a standard running-max loop."
   },
   {
     "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
+    "question": "When K equals N (you want all N elements in Top-N), what is the time complexity of the size-K Min-Heap approach?",
     "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+      "O(N log N)",
+      "O(N)",
+      "O(log N)",
+      "O(N^2)"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    "answer": "O(N log N)",
+    "explanation": "Substituting K = N into O(N log K) gives O(N log N), matching comparison-based sorting."
   },
   {
     "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
+    "question": "Which C deallocation sequence correctly frees a dynamically allocated MinHeap struct that owns a heap->data integer array?",
     "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+      "free(heap->data); heap->data = NULL; free(heap); heap = NULL;",
+      "free(heap); free(heap->data);",
+      "heap = NULL; free(heap);",
+      "Only free(heap); because C automatically frees nested pointers"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    "answer": "free(heap->data); heap->data = NULL; free(heap); heap = NULL;",
+    "explanation": "Freeing the parent struct first creates a use-after-free when accessing heap->data, and skipping free(heap->data) leaks the array. Always free inner buffers before the outer struct."
   },
   {
     "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\" to detect memory leaks and boundary violations at runtime?",
+    "question": "In createMinHeap(int k), if malloc succeeds for the MinHeap struct but fails (returns NULL) for heap->data, what must you do before returning or exiting?",
     "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+      "Call free(heap) so the struct allocation is not leaked",
+      "Leave heap allocated and try accessing heap->data[0]",
+      "Return heap with capacity = k and size = 0",
+      "Call free(heap->data) anyway"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    "answer": "Call free(heap) so the struct allocation is not leaked",
+    "explanation": "Partial allocation cleanup prevents memory leaks on allocation failure: always release already-acquired resources when a subsequent malloc fails."
   },
   {
     "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K\" actively applied?",
+    "question": "Compare finding Top-10 largest values across 10,000,000 incoming network latency logs using full sorting vs a size-10 Min-Heap. Which statement is true?",
     "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+      "The size-10 Min-Heap uses ~40 bytes of heap array RAM and ~3.3 comparisons per eviction, avoiding storing 40 MB of logs",
+      "Full sorting is faster because quicksort has no constants",
+      "The size-10 Min-Heap requires storing all 10,000,000 logs first",
+      "Both approaches require O(N) auxiliary memory"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    "answer": "The size-10 Min-Heap uses ~40 bytes of heap array RAM and ~3.3 comparisons per eviction, avoiding storing 40 MB of logs",
+    "explanation": "With N = 10^7 and K = 10, O(K) space is tiny (~40 bytes for 4-byte ints) and O(N log K) performs vastly less work than O(N log N)."
   },
   {
     "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
+    "question": "In heapifyDown(heap, index), why must you compare heap->data[index] against the SMALLER of its two existing children rather than arbitrarily picking the left child?",
     "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+      "Swapping with the larger child would violate the Min-Heap property between the new parent and the smaller sibling",
+      "The right child is always smaller than the left child in a Min-Heap",
+      "Left children cannot be swapped in C",
+      "Picking the smaller child doubles the heap height"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    "answer": "Swapping with the larger child would violate the Min-Heap property between the new parent and the smaller sibling",
+    "explanation": "For the Min-Heap invariant (parent <= both children) to hold at the current node, the smaller child must rise to become the parent."
   },
   {
     "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
+    "question": "If a problem flips and asks for the Top-K SMALLEST elements in a live stream instead of the Top-K largest, how should your size-K heap change?",
     "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+      "Switch to a Max-Heap of size K and evict root[0] whenever incoming value < heap[0]",
+      "Keep using a Min-Heap of size K and evict whenever incoming value < heap[0]",
+      "Use a Min-Heap of size 2*K",
+      "It is impossible to find Top-K smallest in a stream with O(K) space"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    "answer": "Switch to a Max-Heap of size K and evict root[0] whenever incoming value < heap[0]",
+    "explanation": "By symmetry, to guard the K smallest items, the largest of those K items must sit at root[0] as the gatekeeper—which is a Max-Heap of size K!"
   }
 ];
 

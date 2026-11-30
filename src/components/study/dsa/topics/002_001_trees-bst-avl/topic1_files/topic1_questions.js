@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "In what order are nodes visited during a Preorder traversal of a binary tree?",
+    options: [
+      "Root -> Left Subtree -> Right Subtree",
+      "Left Subtree -> Root -> Right Subtree",
+      "Left Subtree -> Right Subtree -> Root",
+      "Level by level from top to bottom"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Root -> Left Subtree -> Right Subtree",
+    explanation: "Preorder processes the current Root node first, then recursively traverses the entire Left subtree, and finally the Right subtree."
   },
   {
-    "id": 2,
-    "question": "In \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "Which traversal produces keys in strictly non-decreasing (sorted) order when run on a valid Binary Search Tree (BST)?",
+    options: [
+      "Inorder (Left -> Root -> Right)",
+      "Preorder (Root -> Left -> Right)",
+      "Postorder (Left -> Right -> Root)",
+      "Level-Order (Breadth-First Search)"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "Inorder (Left -> Root -> Right)",
+    explanation: "Because every key in the left subtree is smaller than the root and every key in the right subtree is larger, visiting Left, then Root, then Right emits BST values in sorted ascending order."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Binary Trees, BST & AVL Self-Balancing Trees\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "Given the 7-node perfect binary tree with root 50, left child 30 (children 20, 40), and right child 70 (children 60, 80), what is its Postorder traversal?",
+    options: [
+      "20, 40, 30, 60, 80, 70, 50",
+      "50, 30, 20, 40, 70, 60, 80",
+      "20, 30, 40, 50, 60, 70, 80",
+      "50, 30, 70, 20, 40, 60, 80"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "20, 40, 30, 60, 80, 70, 50",
+    explanation: "Postorder visits Left, then Right, then Root: left subtree gives 20, 40, 30; right subtree gives 60, 80, 70; and root 50 is emitted last."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "What is the Level-Order traversal of the tree with root 50, left child 30 (children 20, 40), and right child 70 (children 60, 80)?",
+    options: [
+      "50, 30, 70, 20, 40, 60, 80",
+      "50, 30, 20, 40, 70, 60, 80",
+      "20, 30, 40, 50, 60, 70, 80",
+      "20, 40, 60, 80, 30, 70, 50"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "50, 30, 70, 20, 40, 60, 80",
+    explanation: "Level-Order (BFS) visits level 0 (50), then level 1 left-to-right (30, 70), then level 2 left-to-right (20, 40, 60, 80)."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "Which auxiliary data structure is naturally required to implement a Breadth-First Level-Order traversal?",
+    options: [
+      "A FIFO Queue",
+      "A LIFO Stack",
+      "A Min-Heap",
+      "A Hash Table"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "A FIFO Queue",
+    explanation: "A First-In First-Out (FIFO) queue ensures shallower nodes enqueued earlier are dequeued and expanded before deeper child nodes."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "When implementing iterative Preorder traversal using an explicit stack, why must `curr->right` be pushed BEFORE `curr->left`?",
+    options: [
+      "Because a stack is LIFO, pushing right first guarantees left sits on top and is popped first",
+      "Because C structs always store right pointers before left pointers",
+      "Because pushing left first causes an infinite loop",
+      "Because preorder visits the right subtree before the left subtree"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "Because a stack is LIFO, pushing right first guarantees left sits on top and is popped first",
+    explanation: "Since a stack pops the most recently pushed item (LIFO), pushing right then left ensures the left child is popped and processed immediately next."
   },
   {
-    "id": 7,
-    "question": "In \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "Which tree traversal order is the ONLY safe recursive order for calling `free(node)` when deallocating an entire binary tree in C?",
+    options: [
+      "Postorder (Left -> Right -> Root)",
+      "Preorder (Root -> Left -> Right)",
+      "Inorder (Left -> Root -> Right)",
+      "Level-Order without tracking children"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "Postorder (Left -> Right -> Root)",
+    explanation: "Freeing a parent before visiting its children creates a Use-After-Free bug when reading `root->left` or `root->right`. Postorder frees both subtrees first, then frees the parent safely."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "In iterative Inorder traversal (`while (curr != NULL || !isEmpty(st))`), what happens immediately after popping a node `curr` from the stack and printing it?",
+    options: [
+      "Set `curr = curr->right` to explore its right subtree",
+      "Set `curr = curr->left` to re-scan its left subtree",
+      "Push `curr` back onto the stack",
+      "Reset the stack and terminate the loop"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "Set `curr = curr->right` to explore its right subtree",
+    explanation: "When a node is popped in iterative Inorder, its entire left subtree has already been processed; printing it completes Left and Root, so control moves to `curr->right`."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "In single-stack iterative Postorder traversal, what is the purpose of the `lastVisited` pointer?",
+    options: [
+      "To distinguish whether a peeked parent's right subtree has already been traversed or still needs to be visited",
+      "To count how many leaf nodes exist in the tree",
+      "To link sibling nodes together into a circular list",
+      "To replace the stack completely with O(1) memory"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "To distinguish whether a peeked parent's right subtree has already been traversed or still needs to be visited",
+    explanation: "Without `lastVisited`, returning from a right child to a peeked parent would infinitely re-enter the right subtree instead of popping and printing the parent."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "What is the time complexity of Preorder, Inorder, Postorder, and Level-Order traversals on a binary tree with N nodes?",
+    options: [
+      "O(N) for all four traversals",
+      "O(N log N) for DFS and O(N) for BFS",
+      "O(log N) for balanced trees and O(N) for skewed trees",
+      "O(N^2) for recursive traversals and O(N) for iterative traversals"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "O(N) for all four traversals",
+    explanation: "Every traversal visits each of the N nodes a constant number of times and performs O(1) work per node (push/pop or enqueue/dequeue), yielding Theta(N) time."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "What is the worst-case auxiliary space complexity of recursive DFS (Preorder/Inorder/Postorder) on a right-skewed binary tree of N nodes?",
+    options: [
+      "O(N) due to N active stack frames on the call stack",
+      "O(log N) regardless of tree shape",
+      "O(1) because tail recursion eliminates all frames",
+      "O(N^2) due to storing pointers at each level"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "O(N) due to N active stack frames on the call stack",
+    explanation: "A skewed tree of N nodes has height N - 1, so recursion reaches depth N simultaneously on the call stack before unwinding."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "What is the maximum number of nodes that can reside in the Level-Order BFS queue at the same time in a Perfect Binary Tree of N nodes?",
+    options: [
+      "Approximately N/2 (specifically (N + 1) / 2 leaf nodes on the last level)",
+      "At most log2(N) nodes",
+      "At most 2 nodes",
+      "Always exactly 1 node"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "Approximately N/2 (specifically (N + 1) / 2 leaf nodes on the last level)",
+    explanation: "In a perfect binary tree, the bottom level contains (N + 1) / 2 leaves, and all of them occupy the BFS queue simultaneously before being dequeued."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "What is the auxiliary space complexity of Level-Order BFS on a skewed (chain) binary tree of N nodes?",
+    options: [
+      "O(1), because each level contains at most 1 node",
+      "O(N), because all ancestors remain in the queue",
+      "O(log N), matching the tree height",
+      "O(N log N), due to dynamic queue resizing"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "O(1), because each level contains at most 1 node",
+    explanation: "In a skewed tree, each node has at most one child, so dequeueing a node enqueues at most one child; the queue size never exceeds 1."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "Why is a dynamic linked-list queue (or dynamically resizable circular queue) preferred over a fixed-size array queue for general Level-Order traversal in C?",
+    options: [
+      "A fixed array queue can overflow on wide trees whose level width exceeds the hard-coded capacity",
+      "A fixed array queue cannot store pointers to TreeNode",
+      "A linked-list queue runs in O(1) total time for the entire tree instead of O(N)",
+      "A linked-list queue never requires calling free() in C"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "A fixed array queue can overflow on wide trees whose level width exceeds the hard-coded capacity",
+    explanation: "Because a tree's maximum level width can reach up to ~N/2 nodes, a fixed static buffer risks buffer overflow or truncation, whereas a dynamic queue adapts to any width."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "In a dynamic linked-list queue in C, what subtle bug occurs in `dequeue()` if the final node is removed and `q->rear` is NOT reset to `NULL`?",
+    options: [
+      "`q->rear` becomes a dangling pointer to freed memory, corrupting subsequent `enqueue()` calls",
+      "The tree nodes themselves are freed prematurely",
+      "The queue immediately switches from FIFO to LIFO order",
+      "`q->front` automatically points back to the root node"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "`q->rear` becomes a dangling pointer to freed memory, corrupting subsequent `enqueue()` calls",
+    explanation: "When `q->front` becomes NULL after freeing the last QueueNode, failing to set `q->rear = NULL` leaves `rear` pointing to freed heap memory, causing Undefined Behavior on the next `enqueue`."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "How do you modify standard Level-Order BFS in C to print nodes grouped strictly level by level (each level on a new line)?",
+    options: [
+      "Snapshot `int levelCount = q->size` at the start of each outer loop and dequeue exactly `levelCount` nodes in an inner loop",
+      "Sort the queue after every dequeue operation",
+      "Use two stacks instead of a queue",
+      "Restart traversal from the root for each level"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "Snapshot `int levelCount = q->size` at the start of each outer loop and dequeue exactly `levelCount` nodes in an inner loop",
+    explanation: "Taking `levelCount = q->size` before expanding the level freezes the exact count of nodes belonging to the current depth while children added inside the inner loop belong to the next depth."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "Which pair of traversals is sufficient to uniquely reconstruct ANY binary tree with distinct node values?",
+    options: [
+      "Inorder combined with either Preorder or Postorder",
+      "Preorder combined with Postorder only",
+      "Level-Order combined with Preorder only (without Inorder)",
+      "Any single traversal alone"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "Inorder combined with either Preorder or Postorder",
+    explanation: "Preorder or Postorder identifies the root, while Inorder partitions the remaining nodes into exact Left and Right subtrees. Preorder + Postorder alone is ambiguous when a node has a single child."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "Why might an engineer replace recursive DFS with an explicit heap-allocated stack in production C systems?",
+    options: [
+      "To prevent OS thread call-stack overflow (SIGSEGV) when processing deeply skewed trees with hundreds of thousands of nodes",
+      "Because C does not support recursive function calls on pointers",
+      "To reduce the asymptotic time complexity from O(N) to O(log N)",
+      "Because recursive functions cannot return void"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "To prevent OS thread call-stack overflow (SIGSEGV) when processing deeply skewed trees with hundreds of thousands of nodes",
+    explanation: "The OS call stack is fixed and small (often 1-8 MB). A deeply skewed tree can exhaust stack space, whereas an explicit heap stack grows up to available RAM."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "Which traversal naturally corresponds to evaluating a postfix (Reverse Polish) mathematical expression tree?",
+    options: [
+      "Postorder (Left -> Right -> Root)",
+      "Preorder (Root -> Left -> Right)",
+      "Inorder (Left -> Root -> Right)",
+      "Level-Order (BFS)"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Postorder (Left -> Right -> Root)",
+    explanation: "To evaluate an operator at the Root, both Left and Right operand subtrees must be evaluated first—which is precisely Postorder."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "If a binary tree has 1 node (only the root with value 99), how do Preorder, Inorder, Postorder, and Level-Order outputs compare?",
+    options: [
+      "All four traversals emit the exact same single value: 99",
+      "Preorder emits 99 first, while Postorder emits nothing",
+      "Level-Order fails because there are no children to enqueue",
+      "Inorder emits NULL before 99"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "All four traversals emit the exact same single value: 99",
+    explanation: "With empty left and right subtrees, visiting Root before, between, or after NULL subtrees—or level 0 only—all produce the single element 99."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "What happens if `enqueue(q, NULL)` is accidentally called for missing child pointers in Level-Order traversal without a NULL check?",
+    options: [
+      "Dereferencing `curr->data` or `curr->left` after dequeuing NULL causes a segmentation fault unless explicitly guarded",
+      "The queue automatically ignores NULL pointers in C",
+      "The tree automatically balances itself",
+      "It converts BFS into Inorder traversal"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Dereferencing `curr->data` or `curr->left` after dequeuing NULL causes a segmentation fault unless explicitly guarded",
+    explanation: "Pushing NULL pointers into the queue is unnecessary for standard traversal and crashes on `curr->data` unless `if (curr == NULL) continue;` is checked (a trick used only in completeness checks or serialization)."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "When resizing an explicit dynamic array stack via `realloc(st->items, newCap * sizeof(TreeNode*))`, what is the safe C coding practice?",
+    options: [
+      "Assign `realloc` result to a temporary pointer first and check for NULL before overwriting `st->items`",
+      "Pass `NULL` as the size argument to shrink the stack automatically",
+      "Call `free(st->items)` immediately before calling `realloc(st->items, ...)`",
+      "Never check the return value because `realloc` cannot fail"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "Assign `realloc` result to a temporary pointer first and check for NULL before overwriting `st->items`",
+    explanation: "If `realloc` fails and returns NULL, assigning directly to `st->items` loses the only pointer to the original buffer, causing a memory leak."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "Which traversal order can serialize a general binary tree (when NULL markers are recorded) or clone a tree top-down in a single pass?",
+    options: [
+      "Preorder (Root -> Left -> Right)",
+      "Inorder (Left -> Root -> Right)",
+      "Postorder only without recursion",
+      "Reverse Inorder only"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Preorder (Root -> Left -> Right)",
+    explanation: "Preorder processes the Root before creating its Left and Right subtrees, making top-down cloning and serialization with NULL sentinels straightforward."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "In the 7-node tree (root 50, left 30 [20, 40], right 70 [60, 80]), how many nodes are pushed onto the stack before the VERY FIRST node is printed in iterative Inorder traversal?",
+    options: [
+      "3 nodes (50, 30, 20)",
+      "1 node (50)",
+      "2 nodes (50, 30)",
+      "7 nodes (the entire tree)"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "3 nodes (50, 30, 20)",
+    explanation: "Iterative Inorder drills down the left spine from 50 -> 30 -> 20, pushing all 3 nodes onto the stack before popping and printing 20 first."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "For the same 7-node tree (root 50, left 30 [20, 40], right 70 [60, 80]), which node is printed FIRST in Preorder, Inorder, Postorder, and Level-Order respectively?",
+    options: [
+      "Preorder: 50, Inorder: 20, Postorder: 20, Level-Order: 50",
+      "Preorder: 20, Inorder: 20, Postorder: 50, Level-Order: 50",
+      "Preorder: 50, Inorder: 30, Postorder: 20, Level-Order: 20",
+      "Preorder: 50, Inorder: 50, Postorder: 50, Level-Order: 50"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Preorder: 50, Inorder: 20, Postorder: 20, Level-Order: 50",
+    explanation: "Preorder and Level-Order begin at root 50. Inorder and Postorder descend to the leftmost leaf 20 before printing any node."
   }
 ];
 

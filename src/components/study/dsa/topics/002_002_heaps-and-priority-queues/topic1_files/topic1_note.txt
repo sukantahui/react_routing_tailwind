@@ -1,16 +1,136 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Subject: Data Structures & Algorithms in C
-Module: Heaps, Priority Queues & Huffman Coding
-Topic 1: Huffman Coding Variable-Length Prefix Compression
+Module: Heaps, Priority Queues & Huffman Coding (002_002)
+Topic 1: Heapify-Up and Heapify-Down Mechanics: Invariant restoration during push and pop operations
 Mentor: Sukanta Hui (Barrackpore, West Bengal)
 ================================================================================
 
-1. HUFFMAN CODING PRINCIPLE
+1. WHAT IS THE BINARY MIN-HEAP INVARIANT?
 --------------------------------------------------------------------------------
-Frequent characters get shorter binary codes (e.g., 'f' → 0).
-Rare characters get longer binary codes (e.g., 'a' → 1100).
-Prefix-free property: No code is a prefix of another code!
+Every valid Binary Min-Heap must obey TWO strict invariants at all times:
+
+  A. Structural (Shape) Invariant:
+     The tree is a Complete Binary Tree stored contiguously in a 1D array
+     (indices 0 .. size - 1). Every level is full except possibly the last,
+     which fills strictly from LEFT to RIGHT with zero gaps.
+
+  B. Heap-Order Invariant (Min-Heap):
+     For every node at index i > 0:
+       heap[parent(i)] <= heap[i]
+     where:
+       parent(i)      = (i - 1) / 2
+       left_child(i)  = 2 * i + 1
+       right_child(i) = 2 * i + 2
+
+Because of these two rules, the global minimum is ALWAYS at root index 0.
+Notice that siblings have NO ordering requirement between them (left child
+can be larger or smaller than right child).
+
+--------------------------------------------------------------------------------
+2. PUSH OPERATION & HEAPIFY-UP (SIFT-UP / BUBBLE-UP)
+--------------------------------------------------------------------------------
+Goal: Insert key `val` without breaking either invariant.
+
+Why NOT insert at the root?
+  Inserting at index 0 would either overwrite the minimum or require shifting
+  all N elements in O(N) time.
+
+Two-Phase Push Protocol:
+  Phase 1 (Protect Shape):
+    Place `val` at index `i = heap->size` (the very next open leaf slot) and
+    increment `heap->size`. Shape invariant is preserved immediately!
+  Phase 2 (Restore Order via Heapify-Up):
+    While i > 0:
+      parent = (i - 1) / 2
+      if heap[i] < heap[parent]:
+          swap(heap[i], heap[parent])
+          i = parent
+      else:
+          break   // Parent is already <= child; ancestor path is valid!
+
+Example Trace: Push 8 into Min-Heap [15, 20, 30, 35, 42]
+  Step 1: Append 8 at index 5 -> [15, 20, 30, 35, 42, 8]
+  Step 2: Compare idx 5 (8) with parent (5-1)/2 = idx 2 (30): 8 < 30 -> SWAP
+          Array: [15, 20, 8, 35, 42, 30], idx becomes 2
+  Step 3: Compare idx 2 (8) with parent (2-1)/2 = idx 0 (15): 8 < 15 -> SWAP
+          Array: [8, 20, 15, 35, 42, 30], idx becomes 0
+  Step 4: idx == 0 -> STOP. Root is now 8!
+
+--------------------------------------------------------------------------------
+3. POP-MIN OPERATION & HEAPIFY-DOWN (SIFT-DOWN / SINK-DOWN)
+--------------------------------------------------------------------------------
+Goal: Remove and return the minimum element at index 0 in O(log N) time.
+
+Why NOT delete index 0 and shift elements left?
+  Shifting elements left breaks parent-child index math AND costs O(N) time!
+
+Three-Phase Pop-Min Protocol:
+  Phase 1 (Extract & Protect Shape):
+    Save `min_val = heap[0]`.
+    Decrement `heap->size`.
+    If heap->size > 0, copy the LAST leaf `heap[heap->size]` into `heap[0]`.
+    (Removing the last leaf keeps the Complete Binary Tree intact!)
+  Phase 2 (Restore Order via Heapify-Down):
+    Start at idx = 0:
+      left  = 2 * idx + 1
+      right = 2 * idx + 2
+      smallest = idx
+      if (left < size  && heap[left]  < heap[smallest]) smallest = left;
+      if (right < size && heap[right] < heap[smallest]) smallest = right;
+      if (smallest == idx) break;   // Node <= both valid children -> DONE!
+      swap(heap[idx], heap[smallest]);
+      idx = smallest;
+
+CRITICAL RULE:
+  Always swap with the SMALLER of the two valid children (in a Min-Heap).
+  Swapping with the larger child would place a larger key above the smaller
+  sibling, immediately breaking the heap-order invariant!
+
+Example Trace: Pop-Min from [8, 20, 15, 35, 42, 30]
+  Step 1: Save 8. Move last leaf (30) to root[0], shrink size to 5.
+          Array: [30, 20, 15, 35, 42]
+  Step 2: At idx 0 (30): left[1]=20, right[2]=15.
+          Smaller child is right[2]=15 (15 < 20 and 15 < 30).
+          Swap idx 0 (30) <-> idx 2 (15) -> [15, 20, 30, 35, 42], idx becomes 2.
+  Step 3: At idx 2 (30): left[5] (5 >= size 5), right[6] (6 >= size 5).
+          No children exist -> smallest == 2 -> STOP!
+
+--------------------------------------------------------------------------------
+4. CORNER CASES & DEFENSIVE C CHECKS
+--------------------------------------------------------------------------------
+1. Empty Heap Pop (size == 0):
+   Must return false / error flag before reading heap[0]. Never decrement size
+   below 0!
+2. Full Heap Push (size == capacity):
+   Reject or realloc() safely before writing heap[size].
+3. Single-Element Pop (size == 1):
+   Save heap[0], decrement size to 0, and SKIP Heapify-Down (no nodes remain).
+4. Half-Full Internal Node (left < size, right == size):
+   A complete tree node can have ONLY a left child and NO right child. Always
+   guard BOTH `left < size` and `right < size` separately!
+5. Duplicate Values (e.g. parent == child):
+   Use strict `<` (`heap[child] < heap[parent]`), NOT `<=`, to stop early and
+   avoid redundant swaps when equal keys meet.
+
+--------------------------------------------------------------------------------
+5. COMPLEXITY & COMPARISON BUDGET SUMMARY
+--------------------------------------------------------------------------------
+Height of an N-node Complete Binary Tree: h = floor(log2 N)
+
+  Operation   | Worst Time | Average Time | Aux Space        | Max Swaps
+  ------------+------------+--------------+------------------+-----------
+  peek_min()  | O(1)       | O(1)         | O(1)             | 0
+  push(x)     | O(log N)   | O(1)*        | O(1) iterative   | <= h
+  pop_min()   | O(log N)   | O(log N)     | O(1) iterative   | <= h
+
+  * Note: Random insertions into a Min-Heap take O(1) time on average because
+    most nodes live near the bottom (over half the nodes are leaves!), whereas
+    pop_min() moves a large leaf to the root so it usually sinks near the bottom
+    in Theta(log N) steps.
+  * Comparisons per level:
+    - Heapify-Up does 1 comparison per level   -> at most floor(log2 N)
+    - Heapify-Down does 2 comparisons per level -> at most 2 * floor(log2 N)
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

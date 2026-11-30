@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "What makes a Double-Ended Queue (Deque) different from a standard FIFO Queue?",
+    options: [
+      "Elements can only be removed from the middle",
+      "Insertions and deletions are supported at both the front and the rear ends",
+      "Elements are automatically sorted by priority on insertion",
+      "It requires two separate stacks to store integers"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Insertions and deletions are supported at both the front and the rear ends",
+    explanation: "A deque (double-ended queue) generalizes both stacks and queues by allowing O(1) push and pop operations at both ends (front and rear)."
   },
   {
-    "id": 2,
-    "question": "In \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "Why is a circular array preferred over a plain linear array starting at index 0 for implementing a deque?",
+    options: [
+      "A circular array eliminates the need for integer variables",
+      "A plain array requires O(N) shifting on push_front or pop_front, whereas a circular array does both in O(1)",
+      "A circular array automatically sorts negative numbers",
+      "A plain array cannot store more than 4 integers in C"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "A plain array requires O(N) shifting on push_front or pop_front, whereas a circular array does both in O(1)",
+    explanation: "In a plain array anchored at index 0, inserting or deleting at the front shifts every element. A circular array moves the front index modulo capacity in O(1) time."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Stacks, Queues & Priority Buffers\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "In C, given a non-empty circular array deque of capacity N, what is the correct index update for push_front?",
+    options: [
+      "front = (front + 1) % N",
+      "front = (front - 1) % N",
+      "front = (front - 1 + N) % N",
+      "front = (rear + 1) % N"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "front = (front - 1 + N) % N",
+    explanation: "Stepping backward from front = 0 gives -1. In C, -1 % N evaluates to -1, so adding N guarantees a non-negative wrap-around index N - 1."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "If capacity N = 8 and currently front = 0, rear = 3, what does front become after one push_front operation?",
+    options: [
+      "1",
+      "-1",
+      "7",
+      "4"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "7",
+    explanation: "Using front = (0 - 1 + 8) % 8 = 7 % 8 = 7. The front pointer wraps seamlessly from slot 0 to slot 7."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "Why is writing front = (front - 1) % N dangerous in C when front == 0?",
+    options: [
+      "The compiler automatically converts % into division",
+      "In C, (-1) % N evaluates to -1, causing an out-of-bounds negative array access",
+      "Modulo only works on floating-point numbers in C",
+      "It resets rear to 0 at the same time"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "In C, (-1) % N evaluates to -1, causing an out-of-bounds negative array access",
+    explanation: "C uses truncated division for %, so negative dividends produce negative remainders. Accessing data[-1] causes undefined behavior."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "Given a non-empty circular deque of capacity N, what is the correct index update for push_rear?",
+    options: [
+      "rear = (rear + 1) % N",
+      "rear = (rear - 1 + N) % N",
+      "rear = (front + 1) % N",
+      "rear = rear + N"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "rear = (rear + 1) % N",
+    explanation: "push_rear advances the rear pointer forward by one slot and wraps from N - 1 back to 0 using % N."
   },
   {
-    "id": 7,
-    "question": "In \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "If capacity N = 6 and currently front = 2, rear = 5, what does rear become after push_rear?",
+    options: [
+      "6",
+      "0",
+      "1",
+      "4"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "0",
+    explanation: "rear = (5 + 1) % 6 = 6 % 6 = 0. Rear wraps around to index 0 while front stays at index 2."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "When popping from the rear of a circular deque with more than 1 element, how should rear be updated?",
+    options: [
+      "rear = (rear + 1) % N",
+      "rear = (rear - 1 + N) % N",
+      "rear = front",
+      "rear = (rear + N) % 2"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "rear = (rear - 1 + N) % N",
+    explanation: "pop_rear steps rear one position backward. Adding N before % N ensures wrap-around from index 0 to index N - 1."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "When popping from the front of a circular deque with more than 1 element, how should front be updated?",
+    options: [
+      "front = (front - 1 + N) % N",
+      "front = (front + 1) % N",
+      "front = rear",
+      "front = 0"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "front = (front + 1) % N",
+    explanation: "pop_front discards the element at front and advances front clockwise (toward rear) using (front + 1) % N."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "What must happen when pushing the very first element into an empty deque (where front == -1 and rear == -1)?",
+    options: [
+      "Run front = (front - 1 + N) % N directly",
+      "Set both front = 0 and rear = 0 before storing the value",
+      "Set front = -1 and rear = 1",
+      "Trigger a resize immediately"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "Set both front = 0 and rear = 0 before storing the value",
+    explanation: "With sentinel -1, applying modulo directly would yield (-1 - 1 + N) % N = N - 2. Empty insertion must initialize front = 0 and rear = 0."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "What should happen when popping the last remaining element (size == 1, or front == rear) from a circular deque?",
+    options: [
+      "Increment rear by 1",
+      "Reset front = -1 and rear = -1 (and size = 0)",
+      "Leave front and rear unchanged so size becomes -1",
+      "Free the entire underlying array"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "Reset front = -1 and rear = -1 (and size = 0)",
+    explanation: "Resetting front and rear to -1 restores the canonical empty state so subsequent insertions work cleanly."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "If you do NOT keep a size variable and use all N slots with sentinel -1 for empty, what condition detects a FULL circular deque?",
+    options: [
+      "front == rear",
+      "(rear + 1) % N == front",
+      "rear == N - 1",
+      "front == 0"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "(rear + 1) % N == front",
+    explanation: "When advancing rear clockwise by one slot collides with front, every slot in the N-element ring is occupied."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "Which advantage does tracking an explicit integer `size` field provide in a circular deque?",
+    options: [
+      "It turns O(N) operations into O(N^2)",
+      "Empty (size == 0) and full (size == capacity) are unambiguous without wasting a sentinel slot",
+      "It removes the need to store a front index",
+      "It prevents integer overflow in the stored elements"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "Empty (size == 0) and full (size == capacity) are unambiguous without wasting a sentinel slot",
+    explanation: "With size tracked, full vs empty never collide at front == rear, all capacity slots are usable, and logical traversal is a simple loop i = 0 .. size - 1."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "In a circular deque of capacity N with explicit `size`, how do you access the i-th logical element from the front (0 <= i < size)?",
+    options: [
+      "data[i]",
+      "data[(front + i) % N]",
+      "data[(rear + i) % N]",
+      "data[(front - i) % N]"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "data[(front + i) % N]",
+    explanation: "Starting at front and stepping forward i positions modulo N visits every logical element from front (i=0) to rear (i=size-1) in O(1) random access."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "Why is simply calling realloc(data, 2 * N * sizeof(int)) WITHOUT unwrapping wrong when a circular deque is wrapped (rear < front)?",
+    options: [
+      "realloc() cannot double an integer array",
+      "Modulo 2*N arithmetic will see uninitialized gaps between rear and front, corrupting logical order",
+      "realloc() always zeroes out indices 0 to N-1",
+      "front automatically becomes negative after realloc()"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "Modulo 2*N arithmetic will see uninitialized gaps between rear and front, corrupting logical order",
+    explanation: "If front=2, rear=1 in N=4, doubling to N=8 leaves indices 4..7 uninitialized while (rear+1)%8 = 2 collides with front! You must unwrap elements into 0..size-1."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "After correctly resizing and unwrapping a full circular deque of `size` elements into a new buffer of capacity `2 * N`, what are the new front and rear indices?",
+    options: [
+      "front = 0, rear = size - 1",
+      "front = N, rear = 2 * N - 1",
+      "front = rear = 0",
+      "front = size - 1, rear = 0"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "front = 0, rear = size - 1",
+    explanation: "Unwrapping copies logical element i from (front + i) % N into new_data[i], placing the deque cleanly at [0 .. size - 1] with front = 0 and rear = size - 1."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "Suppose capacity N = 4, front = 2, rear = 1, and data = [30, 40, 10, 20]. What is the logical order after unwrapping into a new array of capacity 8?",
+    options: [
+      "[30, 40, 10, 20, _, _, _, _]",
+      "[10, 20, 30, 40, _, _, _, _]",
+      "[20, 10, 40, 30, _, _, _, _]",
+      "[_, _, _, _, 10, 20, 30, 40]"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "[10, 20, 30, 40, _, _, _, _]",
+    explanation: "Reading from front=2 modulo 4 gives indices 2 (10), 3 (20), 0 (30), 1 (40). Unwrapping places [10, 20, 30, 40] at indices 0..3."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "What is the amortized time complexity of push_front and push_rear in a dynamic circular array deque that doubles capacity when full?",
+    options: [
+      "O(N) amortized",
+      "O(log N) amortized",
+      "O(1) amortized",
+      "O(N^2) amortized"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "O(1) amortized",
+    explanation: "Resizing takes O(N) work, but because capacity doubles each time, N insertions happen between resizes, averaging out to O(1) per push."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "How can a single Deque behave identically to a LIFO Stack?",
+    options: [
+      "Use push_rear and pop_front",
+      "Use push_rear and pop_rear (or push_front and pop_front)",
+      "Use push_front and pop_rear",
+      "Only call peek_front"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Use push_rear and pop_rear (or push_front and pop_front)",
+    explanation: "Inserting and removing from the same end produces Last-In, First-Out (LIFO) Stack behavior."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "How can a single Deque behave identically to a standard FIFO Queue?",
+    options: [
+      "Use push_rear and pop_rear",
+      "Use push_front and pop_front",
+      "Use push_rear and pop_front (or push_front and pop_rear)",
+      "Resize on every push"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "Use push_rear and pop_front (or push_front and pop_rear)",
+    explanation: "Inserting at one end and removing from the opposite end produces First-In, First-Out (FIFO) Queue behavior."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "In an input-restricted deque, which operations are permitted?",
+    options: [
+      "Insertion at both ends, deletion at only one end",
+      "Insertion at only one end, deletion at both ends",
+      "Insertion and deletion only at the front",
+      "Random insertion at the middle index"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Insertion at only one end, deletion at both ends",
+    explanation: "An input-restricted deque allows push at only one end while supporting pop at both front and rear."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "In an output-restricted deque, which operations are permitted?",
+    options: [
+      "Deletion at only one end, insertion at both ends",
+      "Deletion at both ends, insertion at only one end",
+      "Neither front nor rear deletion is allowed",
+      "Only pop_rear is allowed and no push"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "Deletion at only one end, insertion at both ends",
+    explanation: "An output-restricted deque permits push at both ends while restricting pop to a single end."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "Which classic algorithm relies on a monotonic deque to compute the maximum of every contiguous subarray of size K in O(N) total time?",
+    options: [
+      "Binary Search",
+      "Sliding Window Maximum",
+      "Bubble Sort",
+      "Depth-First Search"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Sliding Window Maximum",
+    explanation: "Sliding Window Maximum pops out-of-window indices from the front and smaller/dominated elements from the rear, keeping candidates monotonic in O(N) total time."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "If capacity N = 5, front = 1, rear = 1, and size = 1, what happens if we call pop_rear()?",
+    options: [
+      "rear becomes 0 and front stays 1",
+      "Both front and rear become -1 and size becomes 0",
+      "front becomes 2 and rear stays 1",
+      "Underflow occurs because size is 1"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "Both front and rear become -1 and size becomes 0",
+    explanation: "When size == 1, the single element is removed and both front and rear reset to -1 so the deque is properly marked empty."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "In a work-stealing parallel scheduler, each worker thread maintains a deque of tasks. Which end does the owner thread use vs. a stealing thread?",
+    options: [
+      "Both threads push and pop from the front simultaneously",
+      "The owner pushes/pops its local end (e.g., rear) like a stack, while idle thieves steal from the opposite end (front)",
+      "The owner only reads and never pushes tasks",
+      "Thieves always resize the deque before stealing"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "The owner pushes/pops its local end (e.g., rear) like a stack, while idle thieves steal from the opposite end (front)",
+    explanation: "Operating on opposite ends minimizes contention and improves cache locality for the owner while letting idle threads steal older tasks from the other end."
   }
 ];
 
