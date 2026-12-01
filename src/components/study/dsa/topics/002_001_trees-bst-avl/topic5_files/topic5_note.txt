@@ -1,162 +1,149 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE TECHNICAL STUDY NOTE
+CODER & ACCOTAX - PEN-AND-PAPER & COMBINATIONS STUDY NOTE
 Segment 2 · Module: Binary Trees, BST & AVL Self-Balancing Trees
-Topic 5: Example & Discussion: Lowest Common Ancestor (LCA)
-         in BST vs General Binary Trees
+Topic 7: BST Node Deletion Masterclass (All 8 Combinations + Pen-and-Paper Guide)
 Mentor: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. WHAT IS THE LOWEST COMMON ANCESTOR (LCA)?
+1. THE GOLDEN RULE OF BST DELETION
 --------------------------------------------------------------------------------
-Given a rooted tree T and two nodes p and q, the Lowest Common Ancestor (LCA)
-of p and q is the DEEPEST node v in T that has BOTH p and q as descendants
-(where we allow a node to be a descendant of itself!).
+Deleting a node X from a Binary Search Tree MUST preserve the fundamental BST
+invariant:
+  For every node N:
+    All keys in N->left  <  N->data  <  All keys in N->right
+  Equivalently: The Inorder Traversal (Left -> Root -> Right) after deletion MUST
+  equal the original sorted list with ONLY key X removed!
 
-Visual Intuition:
-  Imagine a family tree or corporate org-chart. If Swadeep and Tuhina both
-  report up through various managers until their reporting chains meet at one
-  manager, the FIRST (lowest / closest-to-them) manager where their paths
-  converge is their LCA.
-
-  Example Tree:
-              50  <-- Common ancestor of (10, 45) and (10, 60)
-            /    \
-          30      70
-         /  \    /  \
-       20   40  60  80
-      /    /  \
-    10   35   45
-
-  • LCA(10, 45) = 30  (30 is deeper than 50, and covers both 10 and 45)
-  • LCA(10, 60) = 50  (paths diverge at the root 50)
-  • LCA(30, 45) = 30  (a node can be its OWN ancestor! 30 is an ancestor of 45)
-  • LCA(20, 20) = 20  (identical targets return the node itself)
-
-2. WHY BST AND GENERAL BINARY TREE USE TOTALLY DIFFERENT STRATEGIES
+2. ALL 8 POSSIBLE STRUCTURAL COMBINATIONS AT A GLANCE
 --------------------------------------------------------------------------------
-In a BINARY SEARCH TREE (BST), every node enforces a global ordering invariant:
-    All keys in left subtree  <  node->data  <  All keys in right subtree
+Most textbooks say "3 cases", which hides critical pointer edge cases.
+Master ALL 8 combinations for 100% exam & coding accuracy:
 
-This ordering acts like a GPS compass! At any node `curr`, we know WITHOUT
-searching the subtrees which direction `p` and `q` live:
-  1. Both p < curr->data AND q < curr->data  ==>  Both live in LEFT subtree.
-                                                  Step left: curr = curr->left.
-  2. Both p > curr->data AND q > curr->data  ==>  Both live in RIGHT subtree.
-                                                  Step right: curr = curr->right.
-  3. Otherwise (Split or Direct Hit):
-       (p <= curr->data <= q) OR (q <= curr->data <= p)
-       This means one target is on the left (or IS curr), and the other is on
-       the right (or IS curr). Their paths DIVERGE right here!
-       Therefore, `curr` is GUARANTEED to be the LCA!
+  COMBO 1: Empty Tree or Key Not Found (root == NULL)
+    • Search hits NULL without finding key.
+    • Action: Return NULL unchanged. Tree stays identical.
 
-In a GENERAL BINARY TREE, there is NO value ordering!
-A small value like `5` might sit in the right subtree of `90`, and `100` might
-sit in the left subtree of `20`. We CANNOT discard either subtree without
-inspecting it. Instead, we use BOTTOM-UP POST-ORDER RECURSION:
-  1. Base case: if root == NULL, return NULL.
-  2. Recurse left  -> leftRes  = lca(root->left, p, q)
-     Recurse right -> rightRes = lca(root->right, p, q)
-  3. If root matches p or q:
-       report `root` upward (and record foundP / foundQ flags).
-  4. If BOTH leftRes != NULL AND rightRes != NULL:
-       p was found in one side and q in the other -> `root` is the split/LCA!
-  5. Otherwise:
-       bubble up whichever side is non-NULL (leftRes ? leftRes : rightRes).
+  COMBO 2: Deleting the ONLY Node (Root-Leaf Singleton, N = 1)
+    • Target is root AND has 0 children.
+    • Action: free(root) and set root = NULL (tree becomes empty).
 
-3. STEP-BY-STEP C LOGIC COMPARISON
+  COMBO 3: Leaf Node (0 Children, Non-Root)
+    • Target has left == NULL && right == NULL.
+    • Action: Unlink from parent (parent->left = NULL or parent->right = NULL)
+      and free(target).
+
+  COMBO 4: Only Left Child (Degree 1A) [Non-Root OR Root!]
+    • Target has right == NULL and left != NULL.
+    • Action: Parent adopts target->left directly (bypass target).
+      If target is the root itself, root becomes target->left!
+
+  COMBO 5: Only Right Child (Degree 1B) [Non-Root OR Root!]
+    • Target has left == NULL and right != NULL.
+    • Action: Parent adopts target->right directly (bypass target).
+      If target is the root itself, root becomes target->right!
+
+  COMBO 6: Two Children - Immediate Right Child IS the Successor
+    • Target has 2 children, AND target->right->left == NULL.
+    • Action: Copy target->right->data into target->data, then point
+      target->right = target->right->right (skip old successor).
+
+  COMBO 7: Two Children - Deep Successor WITH a Right Child! [EXAM TRAP]
+    • Target has 2 children. Walking right once, then left all the way stops at
+      S where S->left == NULL, BUT S->right != NULL!
+    • Crucial trap: When deleting S from its old spot, S's parent MUST adopt
+      S->right on its LEFT pointer (succParent->left = succ->right), NOT NULL!
+
+  COMBO 8: Two Children - Inorder Predecessor (Mirror Method)
+    • Walk LEFT once, then RIGHT all the way to P (max of left subtree).
+    • P->right is ALWAYS NULL, but P->left MAY exist!
+    • Copy P->data into target, then promote P->left into P's old spot.
+
+3. HOW A STUDENT DOES BST DELETION WITH PEN AND PAPER (4-STEP METHOD)
 --------------------------------------------------------------------------------
-[A] Iterative BST LCA (O(h) time, O(1) auxiliary space):
-```c
-const TreeNode *lcaBSTIterative(const TreeNode *root, int p, int q) {
-    const TreeNode *curr = root;
-    while (curr != NULL) {
-        if (p < curr->data && q < curr->data) {
-            curr = curr->left;
-        } else if (p > curr->data && q > curr->data) {
-            curr = curr->right;
-        } else {
-            return curr; /* Split point or exact match (assuming p, q exist) */
+Follow this exact 4-step notebook routine in any exam (University / GATE / Lab):
+
+  STEP 1: TRACE & CIRCLE
+    Start at the Root. At each node:
+      - If target < node -> go LEFT.
+      - If target > node -> go RIGHT.
+    Circle (or put a small 'X' on) the target node once found.
+
+  STEP 2: COUNT OUTGOING BRANCHES (0, 1, or 2)
+    Look ONLY below the circled node:
+      - 0 branches (leaf):   Easiest! Just erase node and its top connector line.
+      - 1 branch (single):   Erase node, and pull the child subtree straight up
+                             to connect directly to the erased node's parent.
+      - 2 branches (double): Go to STEP 3!
+
+  STEP 3: THE TWO-CHILD PENCIL REPLACEMENT RULE
+    Pick ONE method consistently (unless the exam specifies which one):
+      • Method A — Inorder Successor ("1 Step RIGHT, then ALL THE WAY LEFT"):
+          From target, step RIGHT once, then slide LEFT until you cannot go left
+          anymore. Circle that node S.
+      • Method B — Inorder Predecessor ("1 Step LEFT, then ALL THE WAY RIGHT"):
+          From target, step LEFT once, then slide RIGHT until you cannot go right
+          anymore. Circle that node P.
+    Then:
+      (i)  Cross out the target's number and write S (or P)'s number inside it.
+      (ii) Now erase the ORIGINAL copy of S (or P) using the 0-branch or 1-branch
+           rule! (Check carefully: does S have a right child? Does P have a left?)
+
+  STEP 4: THE 10-SECOND INORDER SANITY CHECK (GUARANTEES FULL MARKS!)
+    Write the sorted Inorder sequence of the BEFORE tree.
+    Strike off the deleted number.
+    Read the Inorder sequence of your AFTER drawing.
+    If BOTH lists match identically -> Your answer is 100% mathematically right!
+
+4. PEN-AND-PAPER WORKED EXAMPLE (THE CLASSIC EXAM TRAP - COMBO 7)
+--------------------------------------------------------------------------------
+Delete 50 from this BST using Inorder Successor:
+
+      BEFORE:                                AFTER:
+         (50) <-- Delete 50                     55   <-- Replaced by 55
+        /    \                                 /  \
+      30      70                             30    70
+        \    /  \                              \   / \
+        40  60   80                            40 60  80
+           /                                      /
+         [55] <-- Successor (1 Right, all Left)  58  <-- 58 promoted!
+            \
+             58  <-- Has right child 58!
+
+Step-by-step on paper:
+  1. Target 50 has 2 children (30 and 70).
+  2. Go right once (70), then left all the way: 70 -> 60 -> 55 (no left child).
+     So Successor S = 55.
+  3. Overwrite 50 with 55.
+  4. Now delete the original node 55. It has ONE child (right child 58)!
+     Pull 58 straight up to become 60's new LEFT child!
+  5. Inorder Check:
+     Before: 30, 40, [50], 55, 58, 60, 70, 80
+     After:  30, 40,       55, 58, 60, 70, 80  (Sorted! 100% Correct!)
+
+5. C CODE BLUEPRINT (ALL CASES IN ONE RECURSIVE FUNCTION)
+--------------------------------------------------------------------------------
+BSTNode* deleteNode(BSTNode* root, int key) {
+    if (root == NULL) return NULL;                    // Combo 1: Not found
+
+    if (key < root->data)
+        root->left = deleteNode(root->left, key);
+    else if (key > root->data)
+        root->right = deleteNode(root->right, key);
+    else {
+        if (root->left == NULL) {                     // Combos 2, 3, 5
+            BSTNode* temp = root->right;
+            free(root);
+            return temp;
         }
+        if (root->right == NULL) {                    // Combo 4
+            BSTNode* temp = root->left;
+            free(root);
+            return temp;
+        }
+        BSTNode* succ = findMin(root->right);         // Combos 6 & 7
+        root->data = succ->data;
+        root->right = deleteNode(root->right, succ->data);
     }
-    return NULL;
+    return root;
 }
-```
-Why O(1) space? Because BST navigation is tail-recursive (only one branch is
-taken at every step), so a `while` loop replaces the call stack completely!
-
-[B] Bottom-Up General Binary Tree LCA (O(N) time, O(h) stack space):
-```c
-const TreeNode *lcaBinaryTree(const TreeNode *root, int p, int q) {
-    if (root == NULL || root->data == p || root->data == q) {
-        return root;
-    }
-    const TreeNode *leftRes  = lcaBinaryTree(root->left, p, q);
-    const TreeNode *rightRes = lcaBinaryTree(root->right, p, q);
-
-    if (leftRes != NULL && rightRes != NULL) {
-        return root; /* p and q live in opposite subtrees -> split here! */
-    }
-    return (leftRes != NULL) ? leftRes : rightRes;
-}
-```
-CRITICAL CORNER CASE WARNING ON VERSION [B]:
-Look closely at the short 6-line version above!
-Suppose `p = 30` is in the tree, but `q = 999` is NOT in the tree at all.
-When the short version hits `30`, it immediately returns `30` without checking
-whether `999` exists in its subtrees or anywhere else! So it falsely returns `30`
-as the LCA of `(30, 999)`.
-FIX: Always track `bool foundP` and `bool foundQ` via full post-order traversal
-(or run a `contains()` check) before accepting the returned node!
-
-4. ALTERNATIVE APPROACH: PATH STORAGE & COMPARISON
---------------------------------------------------------------------------------
-Store the root-to-node path for `p` in `pathP[]` and for `q` in `pathQ[]`:
-  Example: pathP = [50, 30, 20, 10], pathQ = [50, 30, 40, 45]
-  Walk both arrays from index 0 while `pathP[i] == pathQ[i]`:
-    i = 0: 50 == 50 (match)
-    i = 1: 30 == 30 (match)
-    i = 2: 20 != 40 (diverge!) -> last match is `30`.
-  • Time : O(N) for general tree, O(h) for BST.
-  • Space: O(h) extra array memory for the two paths.
-  • Useful when you need to print the distance/path between p and q!
-
-5. CORNER CASES CHECKLIST
---------------------------------------------------------------------------------
-[1] Empty tree (root == NULL): Must return NULL immediately without crashing.
-[2] One node is an ancestor of the other (e.g., p=30, q=45):
-    LCA is the ancestor itself (`30`). Both BST split and post-order handle this.
-[3] Same node passed twice (p == q):
-    If `p` exists in the tree, LCA(p, p) = p.
-[4] Missing node(s) (p or q not present in tree):
-    Naive BST split and naive 6-line BT recursion BOTH return a wrong node!
-    Always verify existence (`containsBST` or `foundP && foundQ`) when existence
-    is not guaranteed by the problem contract.
-[5] Skewed / Degenerate BST (height h = N - 1):
-    BST LCA degrades from O(log N) to O(N) time; recursive versions risk stack
-    overflow for very deep trees (N > 10^5), making iterative BST LCA essential.
-[6] Duplicate keys in a modified BST:
-    Standard unique-key BST split logic assumes distinct values; duplicates
-    require consistent tie-breaking or falling back to general-tree recursion.
-
-6. COMPLEXITY SUMMARY TABLE
---------------------------------------------------------------------------------
-Algorithm                     Tree Type    Time Complexity      Auxiliary Space
---------------------------------------------------------------------------------
-BST Iterative LCA             BST          O(h) [O(log N) AVL]  O(1)
-BST Recursive LCA             BST          O(h) [O(N) skewed]   O(h) call stack
-Bottom-Up Post-Order LCA      General BT   O(N)                 O(h) call stack
-Path Array Comparison         General BT   O(N)                 O(h) path arrays
-Parent Pointer (2-Pointer)    Any (w/ ptr) O(h)                 O(1)
-
-7. REAL-WORLD ENGINEERING APPLICATIONS
---------------------------------------------------------------------------------
-• Git Merge Base: `git merge-base A B` computes the LCA of two commit DAG nodes
-  to perform a 3-way merge.
-• DOM & UI Event Bubbling: Finding the common container element of two DOM nodes.
-• Network Routing / Phylogenetics: Computing the nearest common router or
-  evolutionary ancestor between two species.
-• Tree Distance Queries: Distance(p, q) = Depth(p) + Depth(q) - 2 * Depth(LCA).
-
-================================================================================
-Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
 ================================================================================

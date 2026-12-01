@@ -1,363 +1,244 @@
 const questions = [
   {
     id: 1,
-    question: "What is the primary condition that defines a valid Binary Search Tree (BST)?",
-    options: [
-      "For every node N, all keys in its left subtree are strictly less than N.data, and all keys in its right subtree are strictly greater than N.data",
-      "Every node must have exactly two children except leaves",
-      "The height of the left and right subtrees must differ by at most 1 at all times",
-      "All leaf nodes must be located on the same horizontal level"
-    ],
-    answer: "For every node N, all keys in its left subtree are strictly less than N.data, and all keys in its right subtree are strictly greater than N.data",
-    explanation: "This invariant must hold recursively for every single node in the tree. Because of this property, an Inorder Traversal (Left → Root → Right) always produces keys in strictly ascending sorted order."
+    level: "basic",
+    question: "What is the exact global ordering invariant that defines a Binary Search Tree (BST)?",
+    shortAnswer: "For EVERY node N, every key in N's entire left subtree is strictly smaller than N.key, and every key in N's entire right subtree is strictly larger than N.key.",
+    explanation: "Notice the word 'entire'. Comparing N only against its direct left and right children is a common mistake that fails when a grandchild crosses an ancestor's boundary.",
+    hint: "Think about descendants 2 or 3 levels deep inside the left subtree — must they all stay smaller than the root?"
   },
   {
     id: 2,
-    question: "What does an Inorder Traversal (Left → Root → Right) of a valid Binary Search Tree produce?",
-    options: [
-      "Keys sorted in strictly ascending non-decreasing order",
-      "Keys sorted in strictly descending order",
-      "Keys arranged by tree level from root to leaf",
-      "A pseudo-random distribution of keys depending on insertion order"
-    ],
-    answer: "Keys sorted in strictly ascending non-decreasing order",
-    explanation: "Because the BST invariant guarantees that left subtree < root < right subtree, recursively processing left subtree, then current root, then right subtree guarantees mathematical non-decreasing sorted order in O(N) time."
+    level: "moderate",
+    question: "Why is checking ONLY `node->left->data < node->data && node->right->data > node->data` at every node WRONG for validating a BST?",
+    shortAnswer: "It misses multi-level boundary violations — for example, a right child of the left child (like 60 under 30 under Root 50) can be > 30 locally while violating < 50 globally!",
+    explanation: "In tree [Root=50, Left=30, Right=70, 30->right=60], node 30 satisfies 20 < 30 < 60 locally. However, 60 sits in Root 50's LEFT subtree even though 60 > 50! Searching for 60 starting at 50 goes right to 70 and FAILS to find 60.",
+    hint: "Trace Search(60) from Root 50: 60 > 50 goes RIGHT, missing 60 hidden on the left!",
+    codeExample: "bool isValid(BSTNode* r, long minB, long maxB) {\n  if (!r) return true;\n  if (r->data <= minB || r->data >= maxB) return false;\n  return isValid(r->left, minB, r->data) && isValid(r->right, r->data, maxB);\n}"
   },
   {
     id: 3,
-    question: "What is the worst-case time complexity of searching for a key in an unbalanced (skewed) BST with N nodes?",
-    options: [
-      "O(N)",
-      "O(log N)",
-      "O(1)",
-      "O(N log N)"
-    ],
-    answer: "O(N)",
-    explanation: "If keys are inserted in sequential order (e.g. 10, 20, 30, 40, 50), the BST degrades into a linear chain/linked list of height N. Searching for the deepest element requires visiting every node, yielding O(N) worst-case time."
+    level: "basic",
+    question: "Which tree traversal ALWAYS yields the elements of a valid BST in strictly sorted ascending order?",
+    shortAnswer: "Inorder Traversal (Left -> Root -> Right).",
+    explanation: "Because every left key is less than Root and every right key is greater than Root recursively, visiting Left, printing Root, and visiting Right emits keys from smallest to largest in O(N) time.",
+    hint: "In BSTs: Left < Root < Right matches Left -> Root -> Right!"
   },
   {
     id: 4,
-    question: "In BST deletion Case 1 (Leaf Node with 0 children), what are the exact memory and pointer operations performed?",
-    options: [
-      "Call free(root) and return NULL so the parent pointer is reset to NULL",
-      "Replace node's value with 0 and leave memory allocated",
-      "Find the inorder successor and copy its value to the parent",
-      "Shift all downstream nodes up by one level in memory"
-    ],
-    answer: "Call free(root) and return NULL so the parent pointer is reset to NULL",
-    explanation: "Because a leaf has no children, removing it has zero downstream impact on the tree structure. The node memory is deallocated with free(root), and returning NULL allows the calling parent link (e.g. parent->left or parent->right) to cleanly unhook the node."
+    level: "basic",
+    question: "What is the height and time complexity of a Worst-Case Skewed BST with N nodes?",
+    shortAnswer: "Height = N (using node count) or N - 1 (edges), causing Search/Insert/Delete to degrade to O(N) linear time.",
+    explanation: "When sorted values like [10, 20, 30, 40, 50] are inserted in sequence into an unbalanced BST, every new node attaches to the right pointer, forming a singly linked list of length N.",
+    hint: "What shape does inserting 1, 2, 3, 4, 5 in order create?"
   },
   {
     id: 5,
-    question: "Why does Case 1 (Leaf deletion) have zero cascading structural side effects on the rest of the tree?",
-    options: [
-      "Because the leaf has degree 0 (both left and right child pointers are NULL), so no subtrees exist below it to reattach",
-      "Because leaf nodes do not occupy memory on the heap",
-      "Because the parent node is automatically deleted along with the leaf",
-      "Because the operating system handles subtree rebalancing in hardware"
-    ],
-    answer: "Because the leaf has degree 0 (both left and right child pointers are NULL), so no subtrees exist below it to reattach",
-    explanation: "A leaf node is a terminal vertex in the tree hierarchy. Severing the link from its parent isolates only the leaf node itself without orphaning any descendant subtrees."
+    level: "moderate",
+    question: "If you trace Inorder Traversal of a Binary Tree and get [10, 20, 45, 40, 50], is that tree a valid BST?",
+    shortAnswer: "NO! Because 40 appears AFTER 45, violating strictly ascending order.",
+    explanation: "A tree is a valid BST with unique keys if and only if its Inorder sequence is strictly increasing. Notice 45 > 40 proves a node is misplaced.",
+    hint: "Check whether 10 < 20 < 45 < 40 < 50 holds."
   },
   {
     id: 6,
-    question: "In BST deletion Case 2 (Node with 1 child), how is the deleted node bypassed without losing its descendant subtree?",
-    options: [
-      "The parent pointer is linked directly to the deleted node's single child (left or right), and the deleted node is freed",
-      "The entire subtree rooted at that node is recursively deallocated",
-      "The child node is copied into root and the entire tree is rebalanced",
-      "A dummy node is inserted in place of the deleted node"
-    ],
-    answer: "The parent pointer is linked directly to the deleted node's single child (left or right), and the deleted node is freed",
-    explanation: "By capturing `temp = root->left ? root->left : root->right`, freeing `root`, and returning `temp`, the grandparent adopts the single grandchild directly. The BST invariant is preserved because all values in that child's subtree already satisfied the ancestor's comparison bound."
+    level: "basic",
+    question: "What is the minimum and maximum height possible for a valid BST containing 15 nodes (using 1-based level count)?",
+    shortAnswer: "Minimum height = 4 levels (perfectly balanced: 2^4 - 1 = 15 nodes); Maximum height = 15 levels (skewed chain).",
+    explanation: "A binary tree of height h holds at most 2^h - 1 nodes. For N = 15, floor(log2(15)) + 1 = 4 levels minimum, and a skewed chain stretches to 15 levels.",
+    hint: "1 + 2 + 4 + 8 = 15."
   },
   {
     id: 7,
-    question: "In C, what is the exact code pattern for Subcase 2A when the target node has ONLY a left child (`root->right == NULL`)?",
-    options: [
-      "BSTNode* temp = root->left; free(root); return temp;",
-      "BSTNode* temp = root->right; free(root); return temp;",
-      "free(root->left); root->left = NULL; return root;",
-      "root->data = root->left->data; free(root->left); return root;"
-    ],
-    answer: "BSTNode* temp = root->left; free(root); return temp;",
-    explanation: "We save the pointer to the non-null left child into `temp`, deallocate `root` memory via `free(root)`, and return `temp` so the caller's pointer (`parent->left` or `parent->right`) directly references the promoted child."
+    level: "moderate",
+    question: "Using the [Min, Max] pen-and-paper window method, if node 40 has window (20, 50), what are the exact windows passed to 40->left and 40->right?",
+    shortAnswer: "40->left gets (20, 40), and 40->right gets (40, 50).",
+    explanation: "Moving left keeps the inherited lower bound (20) and tightens the upper bound to 40. Moving right keeps the inherited upper bound (50) and tightens the lower bound to 40.",
+    hint: "Left step tightens the ceiling (max); Right step tightens the floor (min)."
   },
   {
     id: 8,
-    question: "Why does directly removing a node with TWO children (Case 3) fail without a replacement strategy?",
-    options: [
-      "A parent pointer in a binary tree can only hold ONE address, so it cannot link directly to both left and right child subtrees simultaneously",
-      "Because nodes with two children cannot be freed in C",
-      "Because CPU cache registers overflow when two pointers are severed",
-      "Because the operating system MMU blocks deallocating internal tree nodes"
-    ],
-    answer: "A parent pointer in a binary tree can only hold ONE address, so it cannot link directly to both left and right child subtrees simultaneously",
-    explanation: "A binary tree node has a single link from its parent. If an internal node with two children is removed, two disconnected subtrees are left behind. Therefore, we must replace the node's key with an adjacent sorted key (Inorder Successor or Predecessor) instead of breaking the topology."
+    level: "basic",
+    question: "How many bytes does a standard `struct BSTNode { int data; struct BSTNode *left, *right; };` occupy on a 64-bit system?",
+    shortAnswer: "24 bytes (4 bytes for int data + 4 bytes alignment padding + 8 bytes left + 8 bytes right).",
+    explanation: "Because pointers require 8-byte alignment on 64-bit architectures, the compiler inserts 4 padding bytes after the 4-byte int before placing the 8-byte `left` pointer.",
+    hint: "Add pointer sizes (8 + 8) plus aligned int block (8)."
   },
   {
     id: 9,
-    question: "How do you find the Inorder Successor of a node N in a BST when N has a non-empty right subtree?",
-    options: [
-      "Traverse to N->right, and then repeatedly follow left pointers until reaching the leftmost node (findMin(N->right))",
-      "Traverse to N->left, and then repeatedly follow right pointers (findMax(N->left))",
-      "Traverse up to the root node and find the maximum element",
-      "Select N->right directly without further traversal"
-    ],
-    answer: "Traverse to N->right, and then repeatedly follow left pointers until reaching the leftmost node (findMin(N->right))",
-    explanation: "The Inorder Successor is the smallest key in the right subtree. Starting at `N->right` and moving `curr = curr->left` until `curr->left == NULL` locates the minimum element in that right subtree."
+    level: "moderate",
+    question: "Why do standard textbooks state BSTs store DISTINCT keys by default?",
+    shortAnswer: "Strict inequalities (`Left < Root < Right`) keep Inorder strictly increasing and prevent ambiguity on where duplicates belong.",
+    explanation: "When duplicates are needed in real applications, engineers either add an `int count;` field inside `BSTNode`, store a linked list of records per key, or adopt a consistent tie-breaking rule (`<=` goes left or right) while documenting that Search must check duplicates carefully.",
+    hint: "What happens to `[Min, Max]` strict inequality if two identical keys appear?"
   },
   {
     id: 10,
-    question: "How many children can an Inorder Successor (found via `findMin(root->right)`) have at most?",
-    options: [
-      "At most 1 child (which must be a right child, never a left child)",
-      "Exactly 2 children",
-      "Up to 3 children depending on tree depth",
-      "It must always have 0 children (strictly a leaf)"
-    ],
-    answer: "At most 1 child (which must be a right child, never a left child)",
-    explanation: "By definition, the minimum node in a right subtree cannot have a left child (if it had a left child, that left child would be smaller!). Therefore, it can only have at most 1 right child, reducing its recursive deletion to Case 1 or Case 2."
+    level: "advanced",
+    question: "Can two DIFFERENT BST tree structures produce the EXACT SAME Inorder traversal?",
+    shortAnswer: "YES! Inserting [20, 10, 30] vs [10, 20, 30] produce totally different BST shapes, yet both have Inorder [10, 20, 30].",
+    explanation: "Inorder alone does NOT uniquely determine a BST's shape (though Preorder + Inorder DOES, and in a BST Preorder alone ALSO uniquely determines the BST!).",
+    hint: "Think about inserting keys in sorted order vs median-first order."
   },
   {
     id: 11,
-    question: "How do you find the Inorder Predecessor of a node N in a BST when N has a non-empty left subtree?",
-    options: [
-      "Traverse to N->left, and then repeatedly follow right pointers until reaching the rightmost node (findMax(N->left))",
-      "Traverse to N->right, and then repeatedly follow left pointers (findMin(N->right))",
-      "Traverse up to the tree root and select the left child",
-      "Select N->left directly without further traversal"
-    ],
-    answer: "Traverse to N->left, and then repeatedly follow right pointers until reaching the rightmost node (findMax(N->left))",
-    explanation: "The Inorder Predecessor is the largest key in the left subtree. Starting at `N->left` and moving `curr = curr->right` until `curr->right == NULL` locates the maximum element in that left subtree."
+    level: "moderate",
+    question: "Given ONLY the Preorder traversal of a valid BST [50, 30, 20, 40, 70, 60, 80], why can you uniquely reconstruct the BST without needing Inorder?",
+    shortAnswer: "Because sorting the Preorder array gives the Inorder array automatically — or you can simply insert the Preorder elements left-to-right into an empty BST!",
+    explanation: "Unlike general binary trees where Preorder alone is ambiguous, BST ordering pins down which values belong to the left (< root) and right (> root) subtrees.",
+    hint: "First element of Preorder is always the Root!"
   },
   {
     id: 12,
-    question: "How many children can an Inorder Predecessor (found via `findMax(root->left)`) have at most?",
-    options: [
-      "At most 1 child (which must be a left child, never a right child)",
-      "Exactly 2 children",
-      "Up to 4 children depending on memory allocation",
-      "It must always have 0 children (strictly a leaf)"
-    ],
-    answer: "At most 1 child (which must be a left child, never a right child)",
-    explanation: "By definition, the maximum node in a left subtree cannot have a right child (if it had a right child, that right child would be larger!). Therefore, it can only have at most 1 left child, reducing its recursive deletion to Case 1 or Case 2."
+    level: "basic",
+    question: "In a Binary Search Tree, can you retrieve keys in DESCENDING (largest-to-smallest) order in O(N) time without sorting?",
+    shortAnswer: "YES — run Reverse Inorder Traversal (Right -> Root -> Left)!",
+    explanation: "Just as Left -> Root -> Right walks from smallest to largest, visiting Right subtree first, then Root, then Left subtree outputs keys in descending order.",
+    hint: "Swap the left and right calls inside `inorder()`."
   },
   {
     id: 13,
-    question: "What are the exact execution steps for Case 3 deletion using Inorder Successor?",
-    options: [
-      "1) Find succ = findMin(root->right), 2) Copy succ->data to root->data, 3) Recursively delete succ->data from root->right",
-      "1) Free root directly, 2) Move left subtree into right subtree, 3) Return NULL",
-      "1) Swap root with root->right, 2) Delete root->left, 3) Rebalance tree",
-      "1) Find succ = findMax(root->right), 2) Set root->right = NULL, 3) Free succ"
-    ],
-    answer: "1) Find succ = findMin(root->right), 2) Copy succ->data to root->data, 3) Recursively delete succ->data from root->right",
-    explanation: "Replacing root's key with its successor key preserves the sorted order invariant across all subtrees. Then deleting the successor from `root->right` is guaranteed to be a simple Case 1 or Case 2 deletion."
+    level: "moderate",
+    question: "How is BST structural balance restored in production databases/kernels when insertion order causes skewness?",
+    shortAnswer: "Using Self-Balancing BSTs like AVL Trees (strict height difference <= 1) or Red-Black Trees (color-balanced, faster inserts).",
+    explanation: "Standard BSTs have no automatic rebalancing mechanism, so sorted inserts turn them into O(N) chains. Self-balancing variants guarantee O(log N) height regardless of input order.",
+    hint: "Look ahead to AVL Self-Balancing Trees in Topic 3!"
   },
   {
     id: 14,
-    question: "How is the Inorder Successor of a node N determined if N does NOT have a right subtree (`N->right == NULL`)?",
-    options: [
-      "It is the lowest ancestor of N whose left child is also an ancestor of N (the closest ancestor where we took a left turn)",
-      "The node has no successor under any circumstances",
-      "It is the leftmost leaf of the entire tree",
-      "It is N's immediate left child"
-    ],
-    answer: "It is the lowest ancestor of N whose left child is also an ancestor of N (the closest ancestor where we took a left turn)",
-    explanation: "When stepping up the ancestor chain from N, the first ancestor reached by moving up from its left branch is strictly greater than N and represents the next sequential key in Inorder traversal."
+    level: "basic",
+    question: "Compare BST vs Sorted Array for dynamic workloads with frequent insertions and deletions:",
+    shortAnswer: "Sorted Array needs O(N) element shifting on insert/delete; a balanced BST supports O(log N) search, insert, and delete without shifting memory.",
+    explanation: "Both give O(log N) search, and Sorted Array uses less memory (no 16 bytes of pointers per item), but arrays pay O(N) contiguous memmove() cost whenever elements are added/removed in the middle.",
+    hint: "What happens when you insert a number at index 0 of a sorted array of 1,000,000 items?"
   },
   {
     id: 15,
-    question: "How is the Inorder Predecessor of a node N determined if N does NOT have a left subtree (`N->left == NULL`)?",
-    options: [
-      "It is the lowest ancestor of N whose right child is also an ancestor of N (the closest ancestor where we took a right turn)",
-      "The node has no predecessor under any circumstances",
-      "It is the rightmost leaf of the entire tree",
-      "It is N's immediate right child"
-    ],
-    answer: "It is the lowest ancestor of N whose right child is also an ancestor of N (the closest ancestor where we took a right turn)",
-    explanation: "When stepping up the ancestor chain from N, the first ancestor reached by moving up from its right branch is strictly smaller than N and represents the previous sequential key in Inorder traversal."
+    level: "moderate",
+    question: "Which single line inside `isValidBSTHelper` causes a bug if you pass `INT_MIN` and `INT_MAX` and the tree legitimately contains `INT_MAX`?",
+    shortAnswer: "Strict inequality `r->data >= INT_MAX` rejects valid nodes holding `INT_MAX`! Using `LONG_MIN`/`LONG_MAX` (or `BSTNode*` min/max pointers) fixes the boundary bug.",
+    explanation: "In 32-bit C `int`, `INT_MAX` is valid node data. Widening the guard bounds to `long` (`LONG_MIN`, `LONG_MAX`) or tracking `prev` pointer during Inorder avoids overflowing integer limits.",
+    hint: "Use 64-bit `long` sentinels when keys are 32-bit `int`."
   },
   {
     id: 16,
-    question: "What is 'Hibbard Deletion Bias' and why does always using Inorder Successor degrade BST performance over time?",
-    options: [
-      "Repeatedly replacing deleted nodes with right-subtree successors systematically shrinks right subtrees and makes left subtrees deeper, skewing tree height towards O(N)",
-      "It causes memory fragmentation by repeatedly allocating odd-sized chunks",
-      "It forces the CPU instruction pipeline to stall",
-      "It invalidates the binary search property on leaf nodes"
-    ],
-    answer: "Repeatedly replacing deleted nodes with right-subtree successors systematically shrinks right subtrees and makes left subtrees deeper, skewing tree height towards O(N)",
-    explanation: "Thomas Hibbard proved in 1962 that asymmetric deletions using only successors cause random BSTs to lose balance, increasing average depth to O(sqrt(N)) instead of O(log N). Alternating randomly between successor and predecessor mitigates this asymmetry."
+    level: "basic",
+    question: "If a Binary Search Tree contains N = 1,023 nodes and is perfectly balanced (complete), what is the exact number of comparisons in the worst case to search for a key?",
+    shortAnswer: "At most 10 comparisons (since height levels = log2(1023 + 1) = 10).",
+    explanation: "Each level eliminates roughly half of the remaining keys. A 10-level full binary tree holds 2^10 - 1 = 1,023 nodes, so root-to-leaf descent inspects at most 10 nodes.",
+    hint: "Use 2^h - 1 = 1023 to find the number of levels h."
   },
   {
     id: 17,
-    question: "When deleting the Root Node in C, why is writing `root = deleteNode(root, key)` or passing a double pointer `BSTNode** root` mandatory?",
-    options: [
-      "In C, pointers are passed by value; if the root address is freed, the caller's pointer becomes dangling unless updated by returning the new root or modifying *root",
-      "C functions cannot deallocate heap memory without double pointers",
-      "The operating system requires double pointers for all recursive data structures",
-      "To prevent compiler warnings about unused return values"
-    ],
-    answer: "In C, pointers are passed by value; if the root address is freed, the caller's pointer becomes dangling unless updated by returning the new root or modifying *root",
-    explanation: "If `root` is deleted, its heap address is invalid. Assigning `root = deleteNode(root, key)` updates the caller's root pointer to the newly promoted root node (or NULL if the tree becomes empty)."
+    level: "moderate",
+    question: "How many structurally distinct Binary Search Trees can be formed using 3 distinct keys {10, 20, 30}?",
+    shortAnswer: "5 distinct BSTs (the 3rd Catalan number C_3 = (1 / 4) * C(6, 3) = 5).",
+    explanation: "In general, the number of structurally different BSTs with N distinct keys is the N-th Catalan number: C_N = (2N)! / ((N + 1)! * N!). For N = 3: two trees rooted at 10, one balanced tree rooted at 20, and two trees rooted at 30.",
+    hint: "Apply the Catalan formula C_n for n = 3."
   },
   {
     id: 18,
-    question: "What is a 'Dangling Pointer' in the context of BST deletion, and how is it prevented in C?",
-    options: [
-      "A pointer that still points to a deallocated memory address after free(); prevented by setting the pointer to NULL immediately after freeing",
-      "A pointer that points to two children simultaneously",
-      "A pointer that has not been initialized with malloc()",
-      "A pointer pointing to read-only program code segment"
-    ],
-    answer: "A pointer that still points to a deallocated memory address after free(); prevented by setting the pointer to NULL immediately after freeing",
-    explanation: "Calling `free(ptr)` marks memory as available to the OS allocator but does not erase the address in `ptr`. Setting `ptr = NULL` ensures that subsequent accidental dereferences trigger a fast, safe crash rather than corrupting memory."
+    level: "moderate",
+    question: "In an N-node Binary Search Tree, what is the MAXIMUM number of leaves possible, and what is the MINIMUM number of leaves possible?",
+    shortAnswer: "Minimum leaves = 1 (in a completely skewed chain); Maximum leaves = ceil(N / 2) = floor((N + 1) / 2) (in a full/complete tree).",
+    explanation: "A single root-to-tail skewed chain has just 1 leaf at the bottom. Conversely, in a full binary tree with L leaves and L - 1 internal nodes (N = 2L - 1), slightly over half the nodes are leaves.",
+    hint: "Compare a straight chain vs a complete binary tree."
   },
   {
     id: 19,
-    question: "Why must a whole-tree deallocation function `freeTree(root)` use Post-Order Traversal (Left → Right → Root)?",
-    options: [
-      "It ensures both child subtrees are completely freed before the parent node memory holding their pointers is deallocated",
-      "Pre-order traversal is not supported by standard C recursion",
-      "Post-order traversal is the only traversal that runs in O(log N) time",
-      "Because Inorder traversal reverses pointer directions during deallocation"
-    ],
-    answer: "It ensures both child subtrees are completely freed before the parent node memory holding their pointers is deallocated",
-    explanation: "If a parent is freed first (as in Pre-order), its `left` and `right` child pointers become dangling pointers. Accessing them to free children causes Undefined Behavior and memory leaks. Post-order frees children first, then root."
+    level: "moderate",
+    question: "Given ANY valid BST, if you traverse it in Postorder [15, 35, 25, 65, 85, 75, 50], how can you reconstruct the BST uniquely without Inorder?",
+    shortAnswer: "The last element (50) is the root; all preceding keys < 50 ([15, 35, 25]) form the left subtree and keys > 50 ([65, 85, 75]) form the right subtree, solved recursively.",
+    explanation: "Just like Preorder reconstructs top-down from index 0, Postorder reconstructs from right-to-left (Root -> Right -> Left) using `(min, max)` bounds in O(N) time.",
+    hint: "In Postorder (Left, Right, Root), the root is always the LAST value!"
   },
   {
     id: 20,
-    question: "Where does insertion of a new key always take place in a standard Binary Search Tree?",
-    options: [
-      "As a new leaf node at an empty (NULL) position at the bottom of the tree",
-      "Always at the root, pushing old nodes downward",
-      "At the first available position on level 1",
-      "Randomly replacing an existing leaf"
-    ],
-    answer: "As a new leaf node at an empty (NULL) position at the bottom of the tree",
-    explanation: "In standard BST insertion, we follow comparison branches down the tree until reaching a NULL pointer, where we allocate a new `BSTNode` and attach it as a leaf."
+    level: "advanced",
+    question: "How can you validate whether a binary tree is a valid BST using ONLY Inorder Traversal and O(h) stack space (NO `(min, max)` bounds)?",
+    shortAnswer: "Maintain a `static` or reference `prev` pointer (`BSTNode **prev`) and verify that at every visited node `(*prev)->data < curr->data`, failing immediately otherwise.",
+    explanation: "Since Inorder traversal of a valid BST produces a strictly increasing sequence, checking each adjacent pair during the traversal catches any global ordering violation in O(N) time.",
+    hint: "Check strictly ascending order pair-by-pair against the previously visited Inorder node."
   },
   {
     id: 21,
-    question: "How do industrial applications handle duplicate keys in a Binary Search Tree?",
-    options: [
-      "By storing a 'count' or 'frequency' integer field within the node struct rather than creating duplicate node vertices",
-      "By inserting duplicate keys only on alternate Fridays",
-      "By ignoring all duplicates silently without recording counts",
-      "By placing duplicates in an external unindexed linked list"
-    ],
-    answer: "By storing a 'count' or 'frequency' integer field within the node struct rather than creating duplicate node vertices",
-    explanation: "Adding a `node->count++` field keeps tree height smaller, eliminates duplicate node pointer overhead, and simplifies deletion (decrement count until 0 before structural removal)."
+    level: "basic",
+    question: "In a Binary Search Tree, where are the smallest and second-smallest elements located? Is the smallest element ALWAYS at a leaf?",
+    shortAnswer: "Keep moving `left` until `curr->left == NULL` to find the smallest key; NO, it need NOT be a leaf because it may still have a `right` child!",
+    explanation: "The minimum node has `left == NULL`, so its right subtree can contain larger keys (the second-smallest key is either `minNode->parent` if `minNode->right == NULL`, or `findMin(minNode->right)`!).",
+    hint: "Consider tree: Root 10 with right child 20 and left == NULL. Node 10 is minimum, yet not a leaf!"
   },
   {
     id: 22,
-    question: "How do you find the Lowest Common Ancestor (LCA) of two values n1 and n2 (where n1 < n2) in a BST?",
-    options: [
-      "Start at root: if root->data > n2, step left; if root->data < n1, step right; otherwise root is the LCA",
-      "Traverse all paths using BFS and calculate string edit distance",
-      "Find the maximum node of the left subtree and return its parent",
-      "LCA in a BST cannot be found without parent pointers"
-    ],
-    answer: "Start at root: if root->data > n2, step left; if root->data < n1, step right; otherwise root is the LCA",
-    explanation: "Because of the BST property, the first node where the two search paths diverge (one value is <= root and the other is >= root) is guaranteed to be their Lowest Common Ancestor in O(h) time."
+    level: "moderate",
+    question: "What is the exact number of NULL pointers inside an N-node Binary Search Tree (using standard `left` and `right` child fields)?",
+    shortAnswer: "Exactly N + 1 NULL pointers.",
+    explanation: "Total child pointer slots = 2N. Exactly N - 1 nodes have an incoming parent link (every node except the root), leaving 2N - (N - 1) = N + 1 pointers equal to NULL.",
+    hint: "Total pointers = 2N; non-NULL edges in any N-node tree = N - 1."
   },
   {
     id: 23,
-    question: "Why is verifying `node->left->data < node->data < node->right->data` for each node INSUFFICIENT to validate a BST?",
-    options: [
-      "Because a node in the right subtree might have a descendant smaller than an ancestor higher up in the tree (violating the global BST invariant)",
-      "Because the C compiler optimizes away comparison operators in recursive functions",
-      "Because leaf nodes do not have left or right children",
-      "Because BST validation requires calculating tree diameter"
-    ],
-    answer: "Because a node in the right subtree might have a descendant smaller than an ancestor higher up in the tree (violating the global BST invariant)",
-    explanation: "A tree like `[20, left: 10, right: 30(left: 5)]` satisfies local checks at every node, but node `5` is in the right subtree of `20` (5 < 20), violating the global BST property. Validation must check that every node falls within `(min_allowed, max_allowed)`."
+    level: "moderate",
+    question: "When converting a sorted array of N keys into a height-balanced BST, what is the optimal time complexity?",
+    shortAnswer: "O(N) time (using divide-and-conquer at `mid = low + (high - low) / 2`).",
+    explanation: "Picking the middle element as root recursively touches every array element once in O(1) per node, building a perfectly balanced BST in O(N) total time — faster than calling `insert()` N times (O(N log N)).",
+    hint: "Middle element is root; left half is left subtree; right half is right subtree."
   },
   {
     id: 24,
-    question: "What is the auxiliary space complexity of recursive BST Search, Insertion, and Deletion?",
-    options: [
-      "O(h) where h is the tree height, due to recursive call stack frames",
-      "Strictly O(1) under all compiler settings",
-      "O(N^2) because each stack frame clones the tree",
-      "O(log h) using hardware register compression"
-    ],
-    answer: "O(h) where h is the tree height, due to recursive call stack frames",
-    explanation: "Each recursive step places a function activation record on the call stack. For a balanced tree, $h = O(\log N)$; for a skewed tree, $h = O(N)$. Iterative implementations can reduce Search/Insert auxiliary space to $O(1)$."
+    level: "advanced",
+    question: "What is a 'Threaded Binary Search Tree' and what real-world problem does it solve?",
+    shortAnswer: "A BST that replaces wasted NULL `right` (or `left`) pointers with pointers ('threads') to the node's Inorder Successor (or Predecessor), enabling stack-free O(1)-space Inorder traversal.",
+    explanation: "Because N + 1 child pointers are normally NULL, threading reuses those pointers with 1-bit flags (`isThreaded`) so sequential iteration does not need recursion or an explicit stack.",
+    hint: "Half of all pointer fields in a BST are NULL — thread them to neighbors in sorted order!"
   },
   {
     id: 25,
-    question: "How do you find the Minimum and Maximum keys in a non-empty Binary Search Tree?",
-    options: [
-      "Minimum is the leftmost node (`while(curr->left) curr=curr->left`); Maximum is the rightmost node (`while(curr->right) curr=curr->right`)",
-      "Minimum is always the root node; Maximum is the deepest right leaf",
-      "Perform a full Level-Order traversal and find the extremes in an array",
-      "Minimum is found via Preorder; Maximum is found via Postorder"
-    ],
-    answer: "Minimum is the leftmost node (`while(curr->left) curr=curr->left`); Maximum is the rightmost node (`while(curr->right) curr=curr->right`)",
-    explanation: "Due to the BST invariant, smaller keys always lie to the left and larger keys always lie to the right. Following left pointers leads directly to the minimum key in O(h) time."
+    level: "basic",
+    question: "Which property differentiates a Binary Search Tree from a Binary Max-Heap?",
+    shortAnswer: "A BST orders keys globally left < parent < right for fast O(log N) arbitrary search and sorted iteration; a Max-Heap only guarantees parent >= both children for O(1) max lookup and O(log N) priority extraction.",
+    explanation: "Finding an arbitrary key or printing all keys sorted takes O(N) / O(N log N) in a Heap, whereas a balanced BST supports search, range queries, successor, and sorted scan natively.",
+    hint: "Compare horizontal sibling ordering in BST vs vertical parent-child ordering in Heap."
   },
   {
     id: 26,
-    question: "Given a sorted array of N elements, how do you construct a height-balanced BST with minimal height O(log N)?",
-    options: [
-      "Pick middle element as root, recursively build left subtree from left half, and right subtree from right half (Divide & Conquer in O(N) time)",
-      "Insert elements sequentially from index 0 to N-1 using standard insert()",
-      "Insert elements in reverse order from index N-1 down to 0",
-      "Sort array with HeapSort and link adjacent array slots with pointers"
-    ],
-    answer: "Pick middle element as root, recursively build left subtree from left half, and right subtree from right half (Divide & Conquer in O(N) time)",
-    explanation: "Selecting `mid = (start + end)/2` ensures an equal number of elements in both left and right subtrees at every step, creating a perfectly balanced BST of height floor(log2(N)) in O(N) total time."
+    level: "moderate",
+    question: "Suppose two nodes in a BST are accidentally swapped, breaking the BST invariant. How do you detect and fix the two swapped nodes in O(N) time?",
+    shortAnswer: "Run Inorder traversal: record the first and second inversions where `prev->data > curr->data` (either two non-adjacent drops or one adjacent pair), then swap those two nodes' `data` values.",
+    explanation: "In a sorted list with two swapped items `[10, 50, 30, 40, 20, 60]`, the first wrong element is `prev` of the first drop (`50`) and the second wrong element is `curr` of the last drop (`20`).",
+    hint: "Think about what happens to a sorted array when two numbers exchange positions."
   },
   {
     id: 27,
-    question: "What is the primary architectural difference between an unbalanced BST and self-balancing trees like AVL or Red-Black trees?",
-    options: [
-      "Self-balancing trees enforce height/color balance invariants and perform rotations (LL, RR, LR, RL) during insert/delete to guarantee O(log N) worst-case bounds",
-      "Unbalanced BSTs store keys in arrays while AVL trees store keys in hash tables",
-      "AVL trees allow duplicate keys while standard BSTs do not",
-      "Red-Black trees do not require pointers in memory"
-    ],
-    answer: "Self-balancing trees enforce height/color balance invariants and perform rotations (LL, RR, LR, RL) during insert/delete to guarantee O(log N) worst-case bounds",
-    explanation: "A standard BST can degenerate into an O(N) linear list if keys arrive in sorted order. AVL and Red-Black trees monitor balance factors and execute tree rotations in O(1) time to keep height bounded by O(log N)."
+    level: "advanced",
+    question: "How does an 'Order-Statistic Tree' augment a standard BST/AVL node to support `k-th smallest` and `rank(x)` in O(log N) time?",
+    shortAnswer: "Each node stores `int size;` equal to `1 + size(left) + size(right)` (total nodes in its subtree), updated along insertion/deletion paths and rotations.",
+    explanation: "Comparing `k` against `size(root->left) + 1` lets you step directly left or right without scanning all `k` elements via Inorder traversal.",
+    hint: "Cache subtree node count inside every node, just like AVL caches `height`."
   },
   {
     id: 28,
-    question: "On a 64-bit architecture, what is the physical memory size of `struct BSTNode { int data; struct BSTNode *left, *right; }`?",
-    options: [
-      "24 bytes (4 bytes int + 4 bytes padding + 8 bytes left pointer + 8 bytes right pointer)",
-      "12 bytes (4 bytes int + 4 bytes left + 4 bytes right)",
-      "16 bytes exactly with zero padding",
-      "32 bytes due to cache line allocation minimums"
-    ],
-    answer: "24 bytes (4 bytes int + 4 bytes padding + 8 bytes left pointer + 8 bytes right pointer)",
-    explanation: "On 64-bit systems, pointers must align to 8-byte boundaries. The compiler inserts 4 invisible padding bytes after the 4-byte `int` so that `left` starts at an 8-byte aligned offset: 4 + 4(pad) + 8 + 8 = 24 bytes."
+    level: "moderate",
+    question: "Why does `struct BSTNode` in C perform worse on CPU L1 cache hit rates than a contiguous sorted array or B-Tree node when scanning large ranges?",
+    shortAnswer: "Each `malloc` allocates nodes at scattered heap addresses (pointer chasing), causing frequent CPU cache misses compared to contiguous memory blocks.",
+    explanation: "Database engines use B+ Trees (packing hundreds of sorted keys into contiguous 4KB/16KB pages) to exploit spatial locality and minimize RAM/disk fetches.",
+    hint: "Think about spatial locality vs scattered `malloc()` heap pointers."
   },
   {
     id: 29,
-    question: "How does Level-Order Traversal (Breadth-First Search) differ from Depth-First Traversals (Inorder, Preorder, Postorder)?",
-    options: [
-      "Level-Order visits nodes horizontally level-by-level using an auxiliary FIFO Queue, while DFS traversals use a LIFO Call Stack / recursion",
-      "Level-Order always sorts the tree keys in descending order",
-      "Level-Order only visits leaf nodes",
-      "Level-Order requires O(1) total memory under all circumstances"
-    ],
-    answer: "Level-Order visits nodes horizontally level-by-level using an auxiliary FIFO Queue, while DFS traversals use a LIFO Call Stack / recursion",
-    explanation: "Level-Order pushes root to a queue, then repeatedly dequeues a node, prints its key, and enqueues its left and right children. It explores the tree layer by layer."
+    level: "basic",
+    question: "What is the expected (average-case) height of a BST constructed by inserting N keys in uniformly RANDOM permutation order?",
+    shortAnswer: "O(log N) — specifically asymptotic average height ≈ 4.311 ln(N) ≈ 2.99 log2(N).",
+    explanation: "Even without rotations, random insertion orders mimic QuickSort's random pivots and avoid degenerate O(N) chains with overwhelming probability.",
+    hint: "Think of Random BST construction as isomorphic to randomized QuickSort recursion depth."
   },
   {
     id: 30,
-    question: "Why are Binary Search Trees preferred over sorted arrays for dynamic datasets requiring frequent insertions and deletions?",
-    options: [
-      "BSTs perform dynamic insert/delete in O(h) time by updating pointers without shifting elements, whereas sorted arrays require O(N) data shifts per mutation",
-      "Sorted arrays cannot be searched in logarithmic time",
-      "BSTs require 90% less memory than arrays",
-      "CPUs execute tree dereferences faster than array indexing"
-    ],
-    answer: "BSTs perform dynamic insert/delete in O(h) time by updating pointers without shifting elements, whereas sorted arrays require O(N) data shifts per mutation",
-    explanation: "While sorted arrays allow O(log N) binary search, inserting or deleting an element in the middle requires shifting up to N elements (O(N) memory moves). A BST achieves O(log N) search AND O(log N) dynamic insert/delete without shifting memory buffers."
+    level: "moderate",
+    question: "When checking if a BST is 'Height-Balanced' (AVL property) vs 'Valid BST' (ordering invariant), are those two independent checks?",
+    shortAnswer: "Yes! A valid BST can be horribly unbalanced (a skewed chain), and a perfectly balanced binary tree can violate BST ordering! Both conditions must be verified separately.",
+    explanation: "Ordering checks key values (`left < node < right`), whereas balance checks topology (`|height(left) - height(right)| <= 1`). Production verification tests both invariants.",
+    hint: "Ordering = keys; Balance = shape."
   }
 ];
 

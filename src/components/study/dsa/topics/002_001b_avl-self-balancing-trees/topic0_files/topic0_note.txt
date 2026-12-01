@@ -1,0 +1,20 @@
+================================================================================
+TOPIC 0: AVL FUNDAMENTALS, BALANCE FACTOR & FIBONACCI MINIMUM NODES PROOF
+================================================================================
+1. WHAT IS AN AVL TREE?
+   Named after Adelson-Velsky and Landis (1962), an AVL Tree is a Self-Balancing
+   Binary Search Tree where for EVERY node N:
+     Balance Factor(N) = Height(N->left) - Height(N->right)  in  {-1, 0, +1}
+
+2. HEIGHT CONVENTIONS (NEVER MIX THESE TWO!):
+   • Convention A (Standard C): height(NULL) = 0, Leaf height = 1
+   • Convention B (Edge Count): height(NULL) = -1, Leaf height = 0
+   Both produce the EXACT SAME Balance Factors!
+
+3. FIBONACCI MINIMUM NODES BOUND:
+   Smallest AVL tree of height h has N(h) nodes:
+     N(0) = 0, N(1) = 1, N(2) = 2, N(3) = 4, N(4) = 7, N(5) = 12, N(6) = 20...
+     Recurrence: N(h) = 1 + N(h-1) + N(h-2)
+   Solving this Fibonacci recurrence proves:
+     h < 1.44 * log2(N + 2) - 0.328  =>  Height is STRICTLY O(log N)!
+================================================================================

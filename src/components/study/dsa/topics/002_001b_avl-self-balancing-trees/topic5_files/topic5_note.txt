@@ -1,0 +1,17 @@
+================================================================================
+TOPIC 5: COMPLEXITY PROOFS, MEMORY LAYOUT & AVL vs BST vs RED-BLACK
+================================================================================
+1. STRUCT PADDING ON 64-BIT SYSTEMS:
+   • Contiguous ints first: { int key; int height; Node* left; Node* right; } -> 24 Bytes
+   • Interleaved ints & ptrs: { int key; Node* left; int height; Node* right; } -> 32 Bytes!
+
+2. ASYMPTOTIC COMPARISON:
+   Metric                Plain BST       AVL Tree         Red-Black Tree
+   -------------------------------------------------------------------------
+   Search (Worst)        O(N)            O(log N) [~1.44] O(log N) [~2.0]
+   Insert (Worst)        O(N)            O(log N)         O(log N)
+   Delete (Worst)        O(N)            O(log N)         O(log N)
+   Rotations / Insert    0               <= 1 event       <= 2 rotations
+   Rotations / Delete    0               O(log N)         <= 3 rotations
+   Best Use Case         Static random   Read-heavy DB    Write-heavy OS maps
+================================================================================

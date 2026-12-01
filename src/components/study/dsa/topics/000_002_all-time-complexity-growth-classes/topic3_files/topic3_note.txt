@@ -1,0 +1,30 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.2 · TOPIC 3
+POLYNOMIAL COMPLEXITIES: O(n^2) QUADRATIC, O(n^3) CUBIC, O(n^k) POLYNOMIAL
+================================================================================
+
+1. O(n^2) — QUADRATIC COMPLEXITY (Doubling N => 4x Slower)
+   - Shape 1: Rectangular N x N grid / Adjacency Matrix scan.
+   - Shape 2: Triangular dependent pairs: SUM_{i=0..n-1} (n - 1 - i) = n(n-1)/2 = Theta(n^2).
+   - Examples: Bubble Sort, Selection Sort, Insertion Sort (avg/worst), Naive String Match,
+               LCS / Edit Distance 2D DP O(N * M), Adjacency Matrix BFS/DFS O(V^2).
+   - 1-Second Safe N: Up to ~10,000.
+
+2. O(n^3) — CUBIC COMPLEXITY (Doubling N => 8x Slower)
+   - Three dependent/independent N-sized nested loops.
+   - Examples:
+     * Schoolbook N x N Matrix Multiplication: C[i][j] += A[i][k] * B[k][j] -> O(N^3)
+     * Floyd-Warshall All-Pairs Shortest Paths (`k` outer, `i`, `j` inner -> O(V^3))
+     * Matrix Chain Multiplication / Burst Balloons Interval DP -> O(N^3)
+     * Brute-force 3-Sum (`for(i) for(j) for(k)`) -> optimizable to O(N^2)!
+   - 1-Second Safe N: Up to ~400-500.
+
+3. O(n^k) — GENERAL POLYNOMIAL COMPLEXITY (Fixed k >= 4)
+   - Examples: k-Sum brute force (`O(n^k)` -> Meet-in-Middle / Two-Pointer drops to `O(n^(k-1))`),
+               Finding a k-Clique by enumerating all k-subsets of V vertices (`C(V, k) = O(V^k)`).
+   - Tractability rule: Fixed constant exponent `k` belongs to class `P` (Polynomial Time),
+     HOWEVER if `k` itself is part of the input (e.g., variable k-Clique), it is NP-Hard!
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

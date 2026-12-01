@@ -1,0 +1,23 @@
+================================================================================
+TOPIC 1: SINGLE ROTATIONS — LL (RIGHT ROTATE) & RR (LEFT ROTATE)
+================================================================================
+1. WHEN TO USE SINGLE ROTATIONS:
+   • LL Case (BF > +1 and Left Child BF >= 0): Call RIGHT ROTATE(y).
+   • RR Case (BF < -1 and Right Child BF <= 0): Call LEFT ROTATE(x).
+
+2. POINTER MECHANICS & SUBTREE RE-HANGING (THE T2 RULE):
+   In RightRotate(y), x = y->left rises to become the new parent, and y drops
+   down to become x->right.
+   What happens to x's old right child T2?
+     Since every key in T2 satisfies (x < T2 < y), T2 moves cleanly to y->left!
+     x->right = y;
+     y->left  = T2;
+
+3. MANDATORY HEIGHT UPDATE ORDER:
+   ALWAYS update the dropped node (y->height) FIRST, then update the risen
+   root (x->height) SECOND!
+
+4. PEN-AND-PAPER SHORTCUT:
+   Picture grabbing the middle node (x) and pulling it UP: y slides down right,
+   and anything hanging on x's right side (T2) swings over to y's empty left!
+================================================================================

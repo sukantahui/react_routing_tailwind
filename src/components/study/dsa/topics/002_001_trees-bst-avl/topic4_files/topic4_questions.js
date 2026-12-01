@@ -1,303 +1,244 @@
 const questions = [
   {
     id: 1,
-    question: "Why can you NOT simply dump raw C TreeNode structs containing `left` and `right` pointers directly to disk with `fwrite` and reload them with `fread` later?",
-    options: [
-      "Raw pointer addresses are valid only within a single process execution; across runs or machines, those heap addresses become meaningless dangling pointers",
-      "The `fwrite` function refuses to write structs that contain pointer fields in C",
-      "Pointers automatically convert to integer zero whenever written to binary files",
-      "TreeNode structs cannot be allocated on the heap in standard C"
-    ],
-    answer: "Raw pointer addresses are valid only within a single process execution; across runs or machines, those heap addresses become meaningless dangling pointers",
-    explanation: "Because of Address Space Layout Randomization (ASLR) and dynamic heap allocation, memory addresses from one run will not point to valid TreeNodes in another run or on another computer."
+    level: "basic",
+    question: "Why does iterative BST Search use O(1) auxiliary space while recursive BST Search uses O(h) space?",
+    shortAnswer: "Iterative search reuses a single `curr` pointer inside a `while` loop, whereas recursion pushes a stack frame for every ancestor visited.",
+    explanation: "Because BST Search only ever follows ONE path downward (never backtracking to both left and right children), it is strictly tail-recursive and compiles cleanly into an O(1)-space loop.",
+    hint: "How many child branches do we follow at each comparison step: 1 or 2?"
   },
   {
     id: 2,
-    question: "Why is a standard Preorder traversal without null markers (e.g., `10, 20, 30`) insufficient to reconstruct an arbitrary binary tree?",
-    options: [
-      "Multiple structurally distinct binary trees can produce the exact same Preorder sequence",
-      "Preorder traversal skips leaf nodes during recursion",
-      "Preorder traversal takes O(N^2) time on balanced trees",
-      "Preorder traversal only works on Binary Search Trees"
-    ],
-    answer: "Multiple structurally distinct binary trees can produce the exact same Preorder sequence",
-    explanation: "Without null markers (`#`), you cannot tell whether `30` is the left child of `20`, the right child of `20`, or the right child of `10`."
+    level: "basic",
+    question: "How do you find the MINIMUM and MAXIMUM keys inside any valid non-empty BST?",
+    shortAnswer: "Minimum: follow `left` pointers until `left == NULL`. Maximum: follow `right` pointers until `right == NULL`.",
+    explanation: "You do NOT need to check every node! Smaller keys always sit left and larger keys always sit right, so both take O(h) time.",
+    hint: "Does the Minimum node EVER have a left child?",
+    codeExample: "while (curr->left != NULL) curr = curr->left; // Min"
   },
   {
     id: 3,
-    question: "In any binary tree containing N non-null nodes, how many `#` null sentinel markers are emitted by Preorder + `#` serialization?",
-    options: [
-      "Exactly N + 1 null markers",
-      "Exactly N - 1 null markers",
-      "Exactly 2N null markers",
-      "It depends on whether the tree is left-skewed or balanced"
-    ],
-    answer: "Exactly N + 1 null markers",
-    explanation: "N nodes possess 2N total child pointer slots. Exactly N - 1 slots hold edges to non-null children (all nodes except root), leaving 2N - (N - 1) = N + 1 NULL pointers."
+    level: "moderate",
+    question: "What is the maximum number of node comparisons needed to search for a key in a perfectly balanced BST of 1,000,000 nodes?",
+    shortAnswer: "At most 20 comparisons! (Because 2^20 = 1,048,576).",
+    explanation: "Each comparison cuts the remaining search space in half. Even with 1 million elements, height is ~20 levels — compared to 1,000,000 checks in an unsorted linked list!",
+    hint: "Calculate ceil(log2(1,000,000))."
   },
   {
     id: 4,
-    question: "For a binary tree with N = 6 nodes, what is the exact total number of tokens (node values + `#` markers) in its Preorder + `#` serialized stream?",
-    options: [
-      "13 tokens (6 values and 7 `#` markers)",
-      "12 tokens (6 values and 6 `#` markers)",
-      "11 tokens (6 values and 5 `#` markers)",
-      "15 tokens (6 values and 9 `#` markers)"
-    ],
-    answer: "13 tokens (6 values and 7 `#` markers)",
-    explanation: "Total tokens = N + (N + 1) = 2N + 1. For N = 6, there are 6 node values and 7 `#` sentinels, giving 13 tokens."
+    level: "moderate",
+    question: "If you search for key 65 in BST [50, 30, 70, 20, 40, 60, 80], trace the exact sequence of nodes visited and state why search stops.",
+    shortAnswer: "50 -> 70 -> 60 -> NULL (3 comparisons, NOT FOUND).",
+    explanation: "65 > 50 (right to 70) -> 65 < 70 (left to 60) -> 65 > 60 (right hits NULL -> Search Miss!).",
+    hint: "Notice we never look at 30, 20, 40, or 80!"
   },
   {
     id: 5,
-    question: "What is the exact Preorder + `#` serialized stream for a binary tree where Root = 10, Left = 5, Right = 20, and node 5 has a single Right child = 8?",
-    options: [
-      "10,5,#,8,#,#,20,#,#",
-      "10,5,8,#,#,#,20,#,#",
-      "10,5,20,#,8,#,#,#,#",
-      "#,5,#,8,#,10,#,20,#"
-    ],
-    answer: "10,5,#,8,#,#,20,#,#",
-    explanation: "Visiting Root -> Left -> Right: emit 10, go left to 5, go left (`#`), go right to 8 (leaves `#,#`), then return to 10's right child 20 (leaves `#,#`)."
+    level: "moderate",
+    question: "In GATE/University MCQs: Which of these node-visit sequences CANNOT be a valid BST search path for key 363?",
+    shortAnswer: "Any sequence where a later node violates a previously established bound (e.g., [925, 202, 911, 240, 912, 245, 363] — wait: 912 > 911 violates going left at 911!).",
+    explanation: "Every left turn (`target < X`) sets an upper ceiling `X` on ALL future visited nodes; every right turn (`target > Y`) sets a lower floor `Y` on ALL future nodes. If any later number leaves `(floor, ceiling)`, that trace is impossible!",
+    hint: "At 911, 363 < 911 so we went LEFT — therefore every node visited after 911 MUST stay < 911!"
   },
   {
     id: 6,
-    question: "Why can Inorder + `#` serialization STILL NOT uniquely reconstruct an arbitrary binary tree?",
-    options: [
-      "Two different trees can share the exact same Inorder + `#` sequence because the root position is unknown upfront",
-      "Inorder traversal never visits NULL pointers",
-      "Inorder traversal requires O(N^2) space to store `#` markers",
-      "Inorder + `#` loses all leaf node values"
-    ],
-    answer: "Two different trees can share the exact same Inorder + `#` sequence because the root position is unknown upfront",
-    explanation: "For example, `1` with right child `2` and `2` with left child `1` both produce the identical Inorder + `#` stream `#,1,#,2,#`."
+    level: "moderate",
+    question: "Define Floor(x) and Ceil(x) in a BST and trace Floor(58) and Ceil(58) on [50, 30, 70, 20, 40, 55, 60, 80].",
+    shortAnswer: "Floor(58) = 55 (largest key <= 58); Ceil(58) = 60 (smallest key >= 58).",
+    explanation: "Searching 58 visits 50 (50<58 -> floor=50, go right), 70 (70>58 -> ceil=70, go left), 60 (60>58 -> ceil=60, go left), 55 (55<58 -> floor=55, go right -> NULL).",
+    hint: "Update Floor whenever going right from a smaller node; update Ceil whenever going left from a larger node!"
   },
   {
     id: 7,
-    question: "Why does Preorder + `#` allow clean top-down recursive deserialization in a single pass?",
-    options: [
-      "The first unread token is always the root of the current subtree, followed immediately by its complete left subtree and then its complete right subtree",
-      "The `#` markers always appear grouped together at the end of the stream",
-      "It sorts all node values in ascending order before creating pointers",
-      "It requires only one recursive call per level instead of two"
-    ],
-    answer: "The first unread token is always the root of the current subtree, followed immediately by its complete left subtree and then its complete right subtree",
-    explanation: "Because Root precedes Left which precedes Right, `deserialize` allocates the current root immediately, lets the left recursive call consume all left tokens until its matching `#` boundaries finish, and then builds the right child from the next token."
+    level: "basic",
+    question: "When `curr->data == key` is checked FIRST inside the `while` loop, how many comparisons does finding the Root take?",
+    shortAnswer: "Exactly 1 comparison!",
+    explanation: "Root is examined on iteration 1 (`curr == root`). If `key == root->data`, we return immediately.",
+    hint: "Best case of BST Search is O(1) at the Root!"
   },
   {
     id: 8,
-    question: "In C, why must `deserializePreorder` pass the stream cursor as `const char **cursor` (or `int *index`) rather than `int index` by value?",
-    options: [
-      "Recursive left-subtree calls must permanently advance the shared stream position so the right-subtree call reads the next unconsumed token",
-      "Passing an `int` by value causes a segmentation fault in C99",
-      "C functions cannot return pointers if any parameter is passed by value",
-      "Passing a double pointer halves the number of heap allocations"
-    ],
-    answer: "Recursive left-subtree calls must permanently advance the shared stream position so the right-subtree call reads the next unconsumed token",
-    explanation: "If `index` were passed by value, advancing `index` inside `node->left = deserialize(...)` would be lost when returning to build `node->right`, causing `node->right` to re-read the left subtree's tokens."
+    level: "basic",
+    question: "What is the WORST-CASE time complexity of searching a BST, and when does it occur?",
+    shortAnswer: "O(N) comparisons — when the BST is completely skewed (like a sorted chain of N nodes) and the target is at the bottom or missing.",
+    explanation: "If height h == N, stepping from node to node checks all N nodes before hitting the bottom leaf or NULL.",
+    hint: "Search time is always proportional to Height h."
   },
   {
     id: 9,
-    question: "What does an empty binary tree (`root == NULL`) serialize to in Preorder + `#` format?",
-    options: [
-      "A single sentinel token `#`",
-      "Two sentinel tokens `#,#`",
-      "An empty zero-length array with no tokens",
-      "The string `0,#,#`"
-    ],
-    answer: "A single sentinel token `#`",
-    explanation: "By the N + 1 formula with N = 0, there are 0 + 1 = 1 `#` markers. When `deserialize` reads `#`, it immediately returns `NULL`."
+    level: "moderate",
+    question: "Does the Minimum node of a BST HAVE to be a leaf node (0 children)?",
+    shortAnswer: "NO! It is guaranteed to have `left == NULL`, NOT `right == NULL` — it can still have a right child!",
+    explanation: "Consider [50, 30, 40, 70]. The minimum key is 30 (`30->left == NULL`), yet 30 has a right child 40! So `findMin` stops at `curr->left == NULL`, NOT at leaf!",
+    hint: "What if the minimum element is the root of a right-skewed chain [10 -> 20 -> 30]?"
   },
   {
     id: 10,
-    question: "What is the Preorder + `#` serialized output for a single-node binary tree whose root has value 42?",
-    options: [
-      "42,#,#",
-      "42,#",
-      "#,42,#",
-      "42"
-    ],
-    answer: "42,#,#",
-    explanation: "Root 42 is emitted first, followed by its NULL left child (`#`) and its NULL right child (`#`), matching 2N + 1 = 3 tokens."
+    level: "advanced",
+    question: "How do you find the Inorder Successor of an arbitrary key X inside a BST in O(h) time WITHOUT parent pointers?",
+    shortAnswer: "If X has a right subtree, take `findMin(X->right)`. Otherwise, search from Root recording `succ = curr` every time you step LEFT (`X < curr->data`)!",
+    explanation: "Even when X has no right child, its Inorder Successor is the deepest ancestor whose LEFT branch contains X! Walking down from Root naturally captures that ancestor.",
+    hint: "It works identically to finding `Ceil` for `X + 1`!"
   },
   {
     id: 11,
-    question: "Why is choosing `-1` as the null sentinel dangerous for general integer binary trees?",
-    options: [
-      "If `-1` is a valid node value stored in the tree, the deserializer will falsely treat that real node as a NULL subtree",
-      "The `strtol` function in C cannot parse negative numbers",
-      "Using `-1` doubles the height of the reconstructed tree",
-      "Negative numbers cannot be stored in a 32-bit `int` field"
-    ],
-    answer: "If `-1` is a valid node value stored in the tree, the deserializer will falsely treat that real node as a NULL subtree",
-    explanation: "Sentinels must lie completely outside the domain of valid node values. A non-numeric symbol like `#` or `N` never collides with negative or zero integer keys."
+    level: "basic",
+    question: "Why does `searchRecursive(root->left, key)` never return to inspect `root->right`?",
+    shortAnswer: "Because all keys in `root->right` are strictly `> root->data`, whereas `key < root->data` guarantees `key` cannot exist on the right side.",
+    explanation: "This pruning of half the tree on each comparison is the core efficiency advantage of BSTs over general Binary Trees (which must search BOTH left and right in O(N) time!).",
+    hint: "Compare O(h) BST Search vs O(N) General Binary Tree Search!"
   },
   {
     id: 12,
-    question: "Why is a delimiter (such as `,` or space) mandatory between tokens in a text serialization stream?",
-    options: [
-      "Without a delimiter, adjacent multi-digit numbers like `12` and `3` merge into `123`, making token boundaries ambiguous",
-      "Delimiters are required so that `malloc` knows how many bytes each `TreeNode` needs",
-      "Without commas, C strings are not null-terminated",
-      "Delimiters reduce the asymptotic time complexity from O(N log N) to O(N)"
-    ],
-    answer: "Without a delimiter, adjacent multi-digit numbers like `12` and `3` merge into `123`, making token boundaries ambiguous",
-    explanation: "Both `(1, 23)` and `(12, 3)` would concatenate to `123` without a separator. A delimiter cleanly isolates each number and `#` marker."
+    level: "moderate",
+    question: "If you store `[10, 20, 30, 40, 50]` in a right-skewed BST and search for 5, how many comparisons happen?",
+    shortAnswer: "Only 1 comparison! (5 < 10 -> steps left -> immediately hits NULL!).",
+    explanation: "A skewed tree is slow ONLY on the skewed direction! Since 10->left is NULL, searching anything smaller than 10 misses in O(1) time!",
+    hint: "Where does `curr` step on 5 < 10?"
   },
   {
     id: 13,
-    question: "What is the time complexity of Preorder + `#` serialization and deserialization for a binary tree with N nodes?",
-    options: [
-      "O(N) for serialization and O(N) for deserialization",
-      "O(N log N) for serialization and O(N) for deserialization",
-      "O(N) for serialization and O(N^2) for deserialization",
-      "O(log N) for both operations on all binary trees"
-    ],
-    answer: "O(N) for serialization and O(N) for deserialization",
-    explanation: "Every one of the 2N + 1 tokens (N nodes and N + 1 null sentinels) is visited and processed in O(1) amortized work exactly once, yielding O(N) time."
+    level: "advanced",
+    question: "In C, why do `findMin(NULL)` and `findMax(NULL)` require a guard `if (root == NULL) return NULL;` before dereferencing `root->left`?",
+    shortAnswer: "Calling `NULL->left` inside `while (root->left != NULL)` immediately triggers a Segmentation Fault (SIGSEGV) on an empty tree!",
+    explanation: "Always check `root != NULL` before reading `root->left` or `root->data`.",
+    hint: "Think about what happens when the tree is empty."
   },
   {
     id: 14,
-    question: "What is the auxiliary call-stack space complexity of recursive Preorder + `#` serialization/deserialization on a tree of height H and N nodes?",
-    options: [
-      "O(H), which is O(log N) for balanced trees and O(N) in the worst case for skewed trees",
-      "Strictly O(1) regardless of tree height",
-      "Always O(N^2) due to string concatenation",
-      "Always O(2^H) even for skewed trees"
-    ],
-    answer: "O(H), which is O(log N) for balanced trees and O(N) in the worst case for skewed trees",
-    explanation: "Recursion depth follows the longest root-to-leaf path (H + 1 frames). Balanced trees keep H = O(log N), while a skewed chain reaches O(N) stack frames."
+    level: "basic",
+    question: "Between Hash Tables (O(1) average lookup) and BSTs (O(log N) lookup), why do databases still rely heavily on search trees?",
+    shortAnswer: "Search trees keep keys in sorted order, enabling O(log N + K) Range Queries (`BETWEEN low AND high`), Min/Max, Floor/Ceil, and sorted scans — which Hash Tables cannot do!",
+    explanation: "A hash table scrambles key order, making `SELECT * WHERE salary BETWEEN 40000 AND 60000` require an O(N) scan, whereas search trees jump straight to 40000 and walk sorted links.",
+    hint: "Can a Hash Table find Floor(x) or Range [L, R] without scanning everything?"
   },
   {
     id: 15,
-    question: "What advantage does Preorder + `#` encoding have over saving a pair of `(Preorder + Inorder)` traversals?",
-    options: [
-      "Preorder + `#` works accurately even when the tree contains duplicate node values, whereas Preorder + Inorder fails on duplicates",
-      "Preorder + `#` runs in O(1) time instead of O(N)",
-      "Preorder + Inorder cannot reconstruct balanced trees",
-      "Preorder + `#` uses zero `#` or null markers"
-    ],
-    answer: "Preorder + `#` works accurately even when the tree contains duplicate node values, whereas Preorder + Inorder fails on duplicates",
-    explanation: "Reconstructing from Preorder + Inorder relies on locating the root's unique value inside the Inorder array to split left and right subtrees—which becomes ambiguous when duplicate values exist."
+    level: "moderate",
+    question: "Suppose we search for key K inside a BST. When `K < curr->data`, what happens to all keys inside `curr->right`?",
+    shortAnswer: "Every key in `curr->right` (including `curr` itself) is strictly eliminated from consideration in O(1) time.",
+    explanation: "Since all right-subtree keys are `> curr->data > K`, none of them can possibly equal K.",
+    hint: "Transitivity of `<`: if K < curr and curr < right_key, then K < right_key."
   },
   {
     id: 16,
-    question: "Why is heap-index array encoding (`left = 2i + 1`, `right = 2i + 2`) poorly suited for serializing a right-skewed binary tree of N = 30 nodes?",
-    options: [
-      "It requires O(2^N) array slots (over a billion empty cells) for only 30 nodes, whereas Preorder + `#` needs only 2N + 1 = 61 tokens",
-      "Heap-index encoding cannot represent right children",
-      "Heap-index encoding only works for trees with negative values",
-      "Heap-index encoding takes O(N^3) time to serialize"
-    ],
-    answer: "It requires O(2^N) array slots (over a billion empty cells) for only 30 nodes, whereas Preorder + `#` needs only 2N + 1 = 61 tokens",
-    explanation: "A right-skewed chain of 30 nodes reaches index 2^30 - 2 in an implicit complete-tree array, wasting exponential space. Preorder + `#` stays strictly linear at 2N + 1 tokens."
+    level: "moderate",
+    question: "How do you compute the Inorder PREDECESSOR of an arbitrary key X inside a BST in O(h) time WITHOUT parent pointers?",
+    shortAnswer: "Mirror of Successor: if X has a `left` child, return `findMax(X->left)`; otherwise walk from root tracking the deepest ancestor where `curr->data < X` (whenever moving right).",
+    explanation: "An ancestor `curr` is smaller than X only at turns where X goes into `curr->right`. Updating `pred = curr` on every right turn guarantees `pred` ends as the largest key `< X`.",
+    hint: "Symmetry: Successor saves last LEFT turn; Predecessor saves last RIGHT turn."
   },
   {
     id: 17,
-    question: "In Level-Order (BFS) serialization with `#` markers, which auxiliary data structure is used during BOTH serialization and deserialization?",
-    options: [
-      "A FIFO Queue holding TreeNode pointers",
-      "A Min-Heap priority queue sorted by node depth",
-      "A Hash Table mapping values to parent pointers",
-      "A Doubly Linked List sorted in descending order"
-    ],
-    answer: "A FIFO Queue holding TreeNode pointers",
-    explanation: "During BFS serialization, dequeued non-null nodes enqueue their `left` and `right` pointers (including NULLs). During BFS deserialization, each dequeued parent reads the next two tokens to attach its `left` and `right` children."
+    level: "moderate",
+    question: "How can you perform a Range Search (`print all keys K such that L <= K <= R`) in a BST efficiently without scanning the entire tree?",
+    shortAnswer: "Pruned Inorder DFS: recurse into `root->left` ONLY if `root->data > L`, print `root->data` if `L <= root->data <= R`, and recurse into `root->right` ONLY if `root->data < R`.",
+    explanation: "Pruning subtrees outside `[L, R]` skips irrelevant branches cleanly, achieving `O(h + k)` time where `k` is the number of matching keys output in sorted order!",
+    hint: "If `root->data <= L`, can any key smaller than `root->data` be >= L?"
   },
   {
     id: 18,
-    question: "When serializing a Binary Search Tree (BST) with strictly DISTINCT keys, how can you omit `#` null markers and still reconstruct the exact same BST?",
-    options: [
-      "Use Preorder traversal alone during serialization, and reconstruct using recursive `(min, max)` value range bounds",
-      "Use Inorder traversal alone during serialization and rebuild from the middle element",
-      "Use Postorder traversal without bounds by placing every key on the left",
-      "A BST can never be reconstructed without `#` markers"
-    ],
-    answer: "Use Preorder traversal alone during serialization, and reconstruct using recursive `(min, max)` value range bounds",
-    explanation: "Because every key in a BST's left subtree is `< root` and right subtree is `> root`, the deserializer simply stops a subtree whenever the next token falls outside `(min, max)`."
+    level: "advanced",
+    question: "Suppose we search for a key `x` that does NOT exist in a BST, and the search path terminates at leaf `p` (actually hitting `NULL` below `p`). What is the relationship between `p` and `x`?",
+    shortAnswer: "The last visited node `p` MUST be either `Floor(x)` (if search stepped right from `p`) or `Ceil(x)` (if search stepped left from `p`)!",
+    explanation: "Every turn left establishes a tighter upper bound (`Ceil`) and every turn right establishes a tighter lower bound (`Floor`). The final node reached before `NULL` is immediately adjacent to `x` in sorted order!",
+    hint: "Think about where `x` would be inserted if you ran `insert(x)` immediately after the failed search."
   },
   {
     id: 19,
-    question: "How would you reconstruct a binary tree if you were given a Postorder + `#` stream (e.g. `#,#,10,#,#,30,20`) instead of Preorder + `#`?",
-    options: [
-      "Read tokens from RIGHT to LEFT, building the root first, then its RIGHT subtree before its LEFT subtree",
-      "Read tokens from left to right and attach every node as a left child",
-      "Postorder + `#` cannot reconstruct a binary tree",
-      "Sort the tokens before reading them"
-    ],
-    answer: "Read tokens from RIGHT to LEFT, building the root first, then its RIGHT subtree before its LEFT subtree",
-    explanation: "Postorder visits `Left -> Right -> Root`. Reversing the stream yields `Root -> Right -> Left`, so consuming from the back builds `node`, then `node->right`, then `node->left`."
+    level: "basic",
+    question: "Why is `findMax(root)` in an arbitrary BST NOT guaranteed to visit the right-most leaf at the deepest level of the tree?",
+    shortAnswer: "Because `findMax` simply follows `right` pointers until `curr->right == NULL`; deeper leaves can exist inside left subtrees if those subtrees grew taller.",
+    explanation: "The maximum key is the node with `right == NULL` along the spine starting at root (`root -> right -> right...`), regardless of depth elsewhere in the tree.",
+    hint: "Compare depth of `100` in `[50, 20, 100, 10, 5, 1]`."
   },
   {
     id: 20,
-    question: "In C, if `deserializePreorder` detects a truncated/malformed stream (such as `10,20,#`) after already allocating nodes `10` and `20`, what must it do before returning `NULL`?",
-    options: [
-      "Recursively free all partially allocated nodes (`freeTree`) so zero heap memory is leaked",
-      "Return the partially constructed tree silently without freeing anything",
-      "Call `free` only on the root node `10` and leave `20` on the heap",
-      "Overwrite the remaining buffer with zeros and continue"
-    ],
-    answer: "Recursively free all partially allocated nodes (`freeTree`) so zero heap memory is leaked",
-    explanation: "Error-path leaks are common in C recursive parsers. Checking an `ok` flag after each subtree call and calling `freeTree(&node)` guarantees zero leaks on malformed input."
+    level: "moderate",
+    question: "In the GATE 'valid BST search sequence' rule, suppose we search for 500 and the candidate sequence is `[200, 900, 300, 250, 500]`. Is this sequence valid or invalid?",
+    shortAnswer: "INVALID! After seeing 200 -> right to 900 -> left to 300, our search window is strictly `(200, 900)`, and after `300` -> right? No: `250 < 300` goes LEFT of 300, updating upper bound to 300 (`(200, 300)`), which makes target 500 impossible and forbids visiting 500!",
+    explanation: "Also: if target is 500 > 300, the search at 300 MUST step right (> 300), NEVER left to 250!",
+    hint: "Check the direction taken at 300 when searching for target 500!"
   },
   {
     id: 21,
-    question: "What happens if a serialized Preorder + `#` stream has extra leftover tokens at the end (e.g., `10,#,#,99`) and the deserializer does not check `*cursor == '\\0'`?",
-    options: [
-      "The parser would silently ignore the trailing corrupted data instead of flagging an invalid stream",
-      "The compiler refuses to compile `strtol`",
-      "Node 99 is automatically attached as the parent of node 10",
-      "All `#` markers are deleted from the string"
-    ],
-    answer: "The parser would silently ignore the trailing corrupted data instead of flagging an invalid stream",
-    explanation: "A valid Preorder + `#` stream is consumed completely when the root call returns. Checking `*cursor == '\\0'` catches trailing garbage or concatenated streams."
+    level: "moderate",
+    question: "How do you find the `k-th` largest element in a BST using O(h + k) time and zero extra array memory?",
+    shortAnswer: "Perform Reverse Inorder traversal (`Right -> Root -> Left`) with a counter initialized to `k`, decrementing on each visit and stopping immediately when `count == k`.",
+    explanation: "Just as standard Inorder yields ascending elements (`k`-th smallest), Reverse Inorder visits descending elements (`k`-th largest) directly.",
+    hint: "Visit Right subtree before Left subtree."
   },
   {
     id: 22,
-    question: "Reconstruct the tree from the Preorder + `#` stream `1,#,2,#,3,#,#`. What is the shape of the resulting tree?",
-    options: [
-      "A right-skewed chain: 1 -> right(2) -> right(3)",
-      "A left-skewed chain: 1 -> left(2) -> left(3)",
-      "A balanced tree with root 1, left 2, and right 3",
-      "A tree with root 2, left 1, and right 3"
-    ],
-    answer: "A right-skewed chain: 1 -> right(2) -> right(3)",
-    explanation: "Root 1 reads `#` for its left child (`NULL`), then reads `2` for its right child; node 2 reads `#` for left (`NULL`), then `3` for right; node 3 reads `#,#` for both leaves."
+    level: "basic",
+    question: "In C, why does `return (root->data == key) ? root : ...;` fail on an empty tree if you don't check `root == NULL` first?",
+    shortAnswer: "Dereferencing `root->data` when `root == NULL` immediately triggers a segmentation fault (undefined behavior).",
+    explanation: "Every recursive or iterative search function must check `if (root == NULL) return NULL;` before inspecting `root->data`.",
+    hint: "Null guard must always precede pointer dereference `->`."
   },
   {
     id: 23,
-    question: "Why does `sbEnsure` in our dynamic C string buffer double capacity (`newCap *= 2`) instead of calling `realloc` by 1 byte on every token?",
-    options: [
-      "Exponential growth keeps total string append cost amortized O(N), whereas 1-byte `realloc` per token degrades serialization to O(N^2)",
-      "Doubling capacity prevents the C compiler from inserting struct padding",
-      "The `realloc` function fails if asked to grow by fewer than 64 bytes",
-      "Doubling capacity eliminates the need for a null terminator `'\\0'`"
-    ],
-    answer: "Exponential growth keeps total string append cost amortized O(N), whereas 1-byte `realloc` per token degrades serialization to O(N^2)",
-    explanation: "Growing by a constant amount copies the whole string on nearly every token (1 + 2 + ... + N = O(N^2)). Geometric doubling ensures O(N) total byte copies."
+    level: "advanced",
+    question: "Can you find two keys `(a, b)` in a BST that sum to a target `S` (Two-Sum in BST) in O(N) time and O(h) space without copying all elements into an array?",
+    shortAnswer: "YES! Use two synchronized iterative stacks: one running Forward Inorder (from minimum up) and one running Reverse Inorder (from maximum down), converging just like sorted-array Two Pointers!",
+    explanation: "Keeping only the active root-to-node paths on two explicit stacks gives O(h) space (instead of O(N) array space) while touching each node at most once in O(N) time.",
+    hint: "Simulate a left pointer (next smallest) and right pointer (next largest) with two stacks."
   },
   {
     id: 24,
-    question: "What is the safest order to free a deserialized binary tree in C when cleaning up heap memory?",
-    options: [
-      "Post-order (`freeTree(left)`, `freeTree(right)`, `free(node)`, `*nodeRef = NULL`) so child pointers are never read after freeing their parent",
-      "Pre-order (`free(node)` first, then `freeTree(node->left)`) to save stack frames",
-      "Free only the root pointer, which automatically frees all child allocations in C",
-      "Inorder (`freeTree(left)`, `free(node)`, `freeTree(right)`)"
-    ],
-    answer: "Post-order (`freeTree(left)`, `freeTree(right)`, `free(node)`, `*nodeRef = NULL`) so child pointers are never read after freeing their parent",
-    explanation: "Freeing a parent before reading `node->right` (as in naive Preorder or Inorder) causes a Use-After-Free undefined behavior bug. Post-order frees children first and sets the pointer to `NULL`."
+    level: "moderate",
+    question: "If a BST stores floating-point keys (`double`) instead of `int`, what danger arises when testing exact equality `curr->data == key` during search?",
+    shortAnswer: "Floating-point rounding error (e.g., `0.1 + 0.2 != 0.3` in IEEE-754) can cause exact `==` comparisons to miss keys; instead use an epsilon tolerance `fabs(curr->data - key) < EPS` carefully.",
+    explanation: "Standard integer/string comparators are exact, whereas IEEE-754 floats often require epsilon tolerance or fixed-point integer representations.",
+    hint: "Recall IEEE-754 representation precision limits for decimals."
   },
   {
     id: 25,
-    question: "Which real-world engineering task directly relies on tree serialization and deserialization?",
-    options: [
-      "Saving compiled Abstract Syntax Trees (ASTs) or DOM/JSON hierarchies to disk and transmitting them across network APIs",
-      "Sorting a primitive integer array in place with QuickSort",
-      "Swapping two CPU registers using XOR instructions",
-      "Computing the bitwise AND of two 32-bit integers"
-    ],
-    answer: "Saving compiled Abstract Syntax Trees (ASTs) or DOM/JSON hierarchies to disk and transmitting them across network APIs",
-    explanation: "Compilers, RPC frameworks, distributed databases, and UI snapshot tools serialize pointer-based trees into linear byte/text streams for storage or network transport and deserialize them back into memory."
+    level: "moderate",
+    question: "Given a BST with N nodes and balanced height `h = ceil(log2(N + 1))`, why is an unsuccessful search often SLIGHTLY slower on average than a successful search?",
+    shortAnswer: "A successful search stops as soon as `curr->data == key` (including shallow internal nodes), whereas EVERY unsuccessful search must travel all the way down to a `NULL` leaf slot!",
+    explanation: "Over half of all nodes sit near the bottom level anyway, yet internal matches finish early while missed lookups always pay full path length.",
+    hint: "Where does a failed search ALWAYS end?"
+  },
+  {
+    id: 26,
+    level: "basic",
+    question: "In the C function `BSTNode* searchBST(BSTNode *root, int key)`, why should the pointer return `const BSTNode*` (or treat the returned pointer read-only) in pure query APIs?",
+    shortAnswer: "To prevent callers from accidentally corrupting the BST invariant by overwriting `foundNode->data = newValue;` directly instead of deleting and re-inserting!",
+    explanation: "Mutating `node->data` in place can silently break `left < node < right`, turning future searches into bugs.",
+    hint: "Changing a key in place without moving the node violates BST ordering."
+  },
+  {
+    id: 27,
+    level: "moderate",
+    question: "If a BST is constructed over C strings (`char *`) instead of integers, what replaces `key < curr->data` inside `search()`?",
+    shortAnswer: "`int cmp = strcmp(key, curr->key);` — go left if `cmp < 0`, return `curr` if `cmp == 0`, go right if `cmp > 0`.",
+    explanation: "Comparing strings with `<` or `==` in C only compares memory addresses (`char *` pointers), NOT characters! `strcmp` compares lexicographical contents and calling it once avoids scanning strings twice.",
+    hint: "Save `strcmp()`'s result in an `int` so you don't scan the string twice."
+  },
+  {
+    id: 28,
+    level: "advanced",
+    question: "Suppose we have a BST where every search key is equally likely, vs a skewed workload where 1 key is searched 95% of the time. Which self-adjusting BST moves frequently searched keys closer to the root automatically?",
+    shortAnswer: "A **Splay Tree** — after every search (or access), it rotates ('splays') the accessed node all the way up to the root!",
+    explanation: "Unlike static BSTs or strict AVL trees, Splay Trees achieve O(log N) amortized time plus temporal locality speedup (O(1) repeat hits for hot keys) without storing balance factors!",
+    hint: "Think of a self-adjusting tree that rotates searched items to the root."
+  },
+  {
+    id: 29,
+    level: "moderate",
+    question: "Given BST `[50, 25, 75, 10, 35, 60, 90]`, what are `Floor(35)`, `Ceil(35)`, `Floor(40)`, and `Ceil(40)`?",
+    shortAnswer: "`Floor(35) = 35`, `Ceil(35) = 35` (exact match); `Floor(40) = 35`, `Ceil(40) = 50`.",
+    explanation: "When `x = 35` exists in the tree, both Floor (`<= 35`) and Ceil (`>= 35`) equal `35`. For missing `40`, largest `<= 40` is `35` and smallest `>= 40` is `50`.",
+    hint: "Exact match equals both Floor and Ceil!"
+  },
+  {
+    id: 30,
+    level: "basic",
+    question: "How many nodes in total exist in a Binary Search Tree if `findMin(root)` and `findMax(root)` return the EXACT SAME node pointer?",
+    shortAnswer: "Exactly 1 node (`root`). Any 1-node tree has `findMin(root) == findMax(root) == root`; conversely, if `root` had any child with a distinct key, `min` and `max` would differ.",
+    explanation: "Because standard BST keys are distinct, any child below `root` would be strictly `< root` or `> root`, forcing `findMin != findMax`. Therefore `findMin(root) == findMax(root)` (non-NULL) guarantees `N == 1`.",
+    hint: "If root has either a left or right child, min and max cannot be the same node."
   }
 ];
 

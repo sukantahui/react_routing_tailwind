@@ -1,303 +1,244 @@
 const questions = [
   {
     id: 1,
-    question: "What is the exact mathematical formula for the Balance Factor (BF) of a node N in an AVL tree?",
-    options: [
-      "BF(N) = height(N->left) - height(N->right)",
-      "BF(N) = height(N->left) + height(N->right)",
-      "BF(N) = count(N->left) - count(N->right)",
-      "BF(N) = N->key - N->left->key"
-    ],
-    answer: "BF(N) = height(N->left) - height(N->right)",
-    explanation: "The Balance Factor of a node is defined as the height of its left subtree minus the height of its right subtree. It measures whether the node is left-heavy (positive), right-heavy (negative), or equal in height (zero)."
+    level: "basic",
+    question: "Where is a newly inserted key ALWAYS placed during standard (unbalanced) BST insertion?",
+    shortAnswer: "As a new LEAF node attached to a previously NULL child pointer (we never shift existing nodes).",
+    explanation: "Insertion searches down the tree exactly like Lookup until hitting a NULL pointer, then allocates and links the new node directly at that NULL slot.",
+    hint: "Does plain BST insertion ever rotate or move old nodes?"
   },
   {
     id: 2,
-    question: "Which set of Balance Factor values is permitted at every node in a valid AVL tree?",
-    options: [
-      "{ -1, 0, +1 }",
-      "{ -2, -1, 0, +1, +2 }",
-      "{ 0, +1 }",
-      "Any integer as long as the inorder traversal is sorted"
-    ],
-    answer: "{ -1, 0, +1 }",
-    explanation: "An AVL tree enforces the strict height-balance invariant |BF(N)| <= 1 at every node. As soon as any node reaches BF = +2 or BF = -2, a rotation is required to restore balance."
+    level: "basic",
+    question: "Given insertion order [50, 30, 70, 20, 40], which node MUST be the Root of the BST?",
+    shortAnswer: "50 — the very first element inserted into an empty BST always becomes the Root.",
+    explanation: "Before inserting 50, root is NULL, so createNode(50) becomes the root. Every later insertion starts comparing at 50.",
+    hint: "When root == NULL, what does `insert(NULL, 50)` return?"
   },
   {
     id: 3,
-    question: "If we use 1-based node height (where height(NULL) = 0 and height(leaf) = 1), what is the Balance Factor of a single-node leaf?",
-    options: [
-      "0",
-      "1",
-      "-1",
-      "2"
-    ],
-    answer: "0",
-    explanation: "A leaf node has left = NULL (height 0) and right = NULL (height 0). Therefore BF = 0 - 0 = 0. Note that even under 0-based edge height (NULL = -1), BF = (-1) - (-1) = 0."
+    level: "moderate",
+    question: "Why does inserting N elements in strictly ascending order [1, 2, 3, ..., N] take O(N^2) total time in an unbalanced BST?",
+    shortAnswer: "The i-th insertion traverses a chain of length (i - 1) right pointers, summing 0 + 1 + 2 + ... + (N - 1) = N(N-1)/2 = O(N^2).",
+    explanation: "Because every new key is larger than all previous keys, the BST degrades into a right-skewed chain of height N instead of O(log N).",
+    hint: "How many comparisons does inserting key `i` take when keys `1..i-1` form a single straight chain?"
   },
   {
     id: 4,
-    question: "A node z has left subtree height 3 and right subtree height 1. What is BF(z) and what does it indicate?",
-    options: [
-      "BF(z) = +2, indicating a critical left-heavy imbalance requiring LL or LR rotation",
-      "BF(z) = -2, indicating a critical right-heavy imbalance requiring RR or RL rotation",
-      "BF(z) = +1, indicating the node is still AVL balanced",
-      "BF(z) = +4, indicating the tree must be rebuilt from scratch"
-    ],
-    answer: "BF(z) = +2, indicating a critical left-heavy imbalance requiring LL or LR rotation",
-    explanation: "BF(z) = height(left) - height(right) = 3 - 1 = +2. Because |BF(z)| > 1 and the sign is positive, the left side is too tall by 2 levels, triggering either an LL or LR rotation."
+    level: "moderate",
+    question: "In `insertRecursive(BSTNode *root, int key)`, why must the caller assign `root = insertRecursive(root, key);`?",
+    shortAnswer: "When the tree is initially empty (`root == NULL`), the function allocates the new root node and returns its address — ignoring the return value leaves `root == NULL`!",
+    explanation: "Because C passes pointers by value, reassigning the local parameter `root` inside `insertRecursive` does not modify the caller's pointer variable unless you return the new pointer (or pass `BSTNode**`).",
+    hint: "Think about inserting the very first node into an empty tree.",
+    codeExample: "root = insertRecursive(root, 50); // Captures initial root!"
   },
   {
     id: 5,
-    question: "Which imbalance case occurs when keys 30, 20, 10 are inserted in that order into an initially empty AVL tree?",
-    options: [
-      "LL (Left-Left) imbalance at node 30, fixed by a Single Right Rotation",
-      "RR (Right-Right) imbalance at node 10, fixed by a Single Left Rotation",
-      "LR (Left-Right) imbalance at node 30, fixed by a Double Rotation",
-      "RL (Right-Left) imbalance at node 30, fixed by a Double Rotation"
-    ],
-    answer: "LL (Left-Left) imbalance at node 30, fixed by a Single Right Rotation",
-    explanation: "20 becomes left child of 30, and 10 becomes left child of 20. Node 30 gets BF = 2 - 0 = +2 with 10 inserted in the Left subtree of its Left child (LL). A single rotateRight(30) lifts 20 to the root."
+    level: "basic",
+    question: "What advantage does Iterative BST Insertion (`while (curr != NULL)`) have over Recursive Insertion?",
+    shortAnswer: "O(1) auxiliary space — it eliminates recursion stack frames, avoiding stack overflow on deeply skewed trees (e.g., N = 100,000).",
+    explanation: "Recursive insertion pushes up to `h` stack frames (which can crash with a stack overflow if `h = 100,000` on a skewed tree). Iterative insertion uses just two pointer variables (`curr` and `parent`) in constant O(1) memory.",
+    hint: "What happens to the C call stack when inserting 200,000 sorted integers recursively?"
   },
   {
     id: 6,
-    question: "Which imbalance case occurs when keys 10, 20, 30 are inserted sequentially into an empty AVL tree?",
-    options: [
-      "RR (Right-Right) imbalance at node 10, fixed by a Single Left Rotation",
-      "LL (Left-Left) imbalance at node 30, fixed by a Single Right Rotation",
-      "RL (Right-Left) imbalance at node 10, fixed by a Double Rotation",
-      "No imbalance occurs because 3 nodes always form a valid AVL tree"
-    ],
-    answer: "RR (Right-Right) imbalance at node 10, fixed by a Single Left Rotation",
-    explanation: "20 goes to the right of 10, and 30 goes to the right of 20. Node 10 gets BF = 0 - 2 = -2 (Right-Right chain). Calling rotateLeft(10) promotes 20 as root with 10 on its left and 30 on its right."
+    level: "moderate",
+    question: "When writing `insertIterative`, why is the `parent` pointer necessary once the `while (curr != NULL)` loop finishes?",
+    shortAnswer: "When the loop ends, `curr` IS `NULL` — you can no longer read `curr->data` or attach to `curr`, so `parent` tells you which node adopts the new child!",
+    explanation: "Before stepping `curr = curr->left` or `curr->right`, we save `parent = curr`. After the loop stops at `curr == NULL`, `key < parent->data` picks `parent->left = newNode` vs `parent->right = newNode`.",
+    hint: "If `curr` becomes NULL, how do you step back one level without a parent pointer?"
   },
   {
     id: 7,
-    question: "In a Single Right Rotation rotateRight(z) where y = z->left, what happens to y->right (subtree T3)?",
-    options: [
-      "T3 is reattached as z->left before y->right becomes z",
-      "T3 is deleted and freed from heap memory",
-      "T3 becomes the new root of the entire tree",
-      "T3 is moved to z->right"
-    ],
-    answer: "T3 is reattached as z->left before y->right becomes z",
-    explanation: "All keys in T3 are strictly greater than y and strictly less than z (y < T3 < z). When z moves down to become y->right, z->left becomes available and safely adopts T3, preserving the BST ordering invariant."
+    level: "basic",
+    question: "Trace on paper: Insert [30, 10, 50, 20, 40] into an empty BST. What is the parent of 40 and on which side does 40 attach?",
+    shortAnswer: "Parent is 50, and 40 attaches as 50->left.",
+    explanation: "30 is root. 10 < 30 -> 30->left. 50 > 30 -> 30->right. 20 < 30 -> 20 > 10 -> 10->right. 40 > 30 -> 40 < 50 -> 50->left.",
+    hint: "Start at 30: 40 > 30 (right to 50), 40 < 50 (left!)."
   },
   {
     id: 8,
-    question: "In a Single Left Rotation rotateLeft(z) where y = z->right, where is y->left (subtree T2) placed?",
-    options: [
-      "z->right = T2, and then y->left = z",
-      "z->left = T2, and then y->right = z",
-      "T2 is attached as y->right",
-      "T2 is discarded during height recalculation"
-    ],
-    answer: "z->right = T2, and then y->left = z",
-    explanation: "Because T2 sits between z and y in sorted order (z < T2 < y), moving z down to y->left leaves z->right open to adopt T2 cleanly."
+    level: "moderate",
+    question: "Suppose you want to insert duplicate key 40 into a BST that already contains 40. What happens in `insertIterative` if you forgot to free `newNode` before returning early on duplicate?",
+    shortAnswer: "A heap memory leak (`malloc`ed `newNode` is orphaned without any pointer referencing it).",
+    explanation: "If you pre-allocate `newNode = createNode(key)` before walking the tree and then encounter `key == curr->data`, you MUST call `free(newNode)` (or only `malloc` after confirming no duplicate exists!).",
+    hint: "Look at `malloc` placement inside iterative insertion!"
   },
   {
     id: 9,
-    question: "Why must updateHeight(z) be called BEFORE updateHeight(y) at the end of rotateRight(z)?",
-    options: [
-      "Because z is now a child of y, so y's new height depends on z's updated height",
-      "Because C compilers forbid updating parent structs after child structs",
-      "Because z is freed immediately after updateHeight(z)",
-      "The order does not matter because heights never change during rotation"
-    ],
-    answer: "Because z is now a child of y, so y's new height depends on z's updated height",
-    explanation: "After rotation, y is the new subtree root and z is y's child. If you computed y's height first, it would read z's old pre-rotation height and store an incorrect height in y."
+    level: "advanced",
+    question: "Given a sorted array of 7 elements [10, 20, 30, 40, 50, 60, 70], in what insertion order should you insert them to build a PERFECTLY BALANCED BST without rotations?",
+    shortAnswer: "Pick the middle first (40), then medians of left & right halves: [40, 20, 60, 10, 30, 50, 70].",
+    explanation: "Inserting the midpoint recursively splits remaining keys evenly at every level, yielding height 3 instead of height 7!",
+    hint: "Binary-search-midpoint insertion order creates balanced BSTs!"
   },
   {
     id: 10,
-    question: "Which pair of single rotations correctly fixes an LR (Left-Right) imbalance at node z?",
-    options: [
-      "First rotateLeft(z->left), then rotateRight(z)",
-      "First rotateRight(z->left), then rotateLeft(z)",
-      "First rotateRight(z), then rotateLeft(z->right)",
-      "A single rotateRight(z) alone fixes LR imbalance"
-    ],
-    answer: "First rotateLeft(z->left), then rotateRight(z)",
-    explanation: "In an LR zig-zag (z -> left y -> right x), rotating left on child y straightens the zig-zag into an LL shape at z. Then rotating right on z promotes x to the subtree root and balances both sides."
+    level: "moderate",
+    question: "True or False: If two sequences contain the same set of keys inserted in different orders, they ALWAYS build the same BST.",
+    shortAnswer: "FALSE — insertion order strictly determines which key becomes the root and the exact tree shape!",
+    explanation: "For instance, [10, 20, 30] puts 10 at root (skewed chain), whereas [20, 10, 30] puts 20 at root (balanced V-shape).",
+    hint: "Compare inserting 10 first vs inserting 20 first."
   },
   {
     id: 11,
-    question: "Which pair of single rotations correctly fixes an RL (Right-Left) imbalance at node z?",
-    options: [
-      "First rotateRight(z->right), then rotateLeft(z)",
-      "First rotateLeft(z->right), then rotateRight(z)",
-      "First rotateLeft(z), then rotateRight(z->left)",
-      "Two consecutive rotateLeft(z) calls"
-    ],
-    answer: "First rotateRight(z->right), then rotateLeft(z)",
-    explanation: "In an RL zig-zag (z -> right y -> left x), rotating right on y transforms the shape into an RR chain at z. Rotating left on z then promotes x to become the balanced root."
+    level: "moderate",
+    question: "In a BST, how many total comparisons does inserting key 25 take in tree [50, 30, 70, 20, 40]?",
+    shortAnswer: "3 comparisons (against 50, 30, and 20) before attaching to 20->right.",
+    explanation: "25 < 50 (left to 30) -> 25 < 30 (left to 20) -> 25 > 20 (right is NULL -> attach!). Total = 3 node comparisons.",
+    hint: "Count every non-NULL node you visit on the root-to-leaf path."
   },
   {
     id: 12,
-    question: "Suppose keys 30, 10, 20 are inserted in order into an empty AVL tree. Which node becomes the final root after rebalancing?",
-    options: [
-      "20",
-      "30",
-      "10",
-      "NULL"
-    ],
-    answer: "20",
-    explanation: "Inserting 30, 10, 20 creates an LR zig-zag at 30 (BF = +2, left child 10 has BF = -1). Step 1: rotateLeft(10) makes 20 the left child of 30. Step 2: rotateRight(30) promotes 20 as root with 10 on left and 30 on right."
+    level: "basic",
+    question: "What is the time complexity of inserting ONE key into a balanced BST of N nodes?",
+    shortAnswer: "O(log N) comparisons (and O(h) in general where h is height).",
+    explanation: "Each comparison discards half of a balanced subtree, reaching a NULL leaf slot in O(log N) steps.",
+    hint: "Equal to the height of the tree."
   },
   {
     id: 13,
-    question: "Suppose keys 10, 30, 20 are inserted in order into an empty AVL tree. What imbalance case is triggered at node 10?",
-    options: [
-      "RL (Right-Left) imbalance",
-      "LR (Left-Right) imbalance",
-      "RR (Right-Right) imbalance",
-      "LL (Left-Left) imbalance"
-    ],
-    answer: "RL (Right-Left) imbalance",
-    explanation: "30 is right of 10, and 20 is left of 30. Node 10 has BF = -2 and its right child 30 has BF = +1. That is an RL zig-zag fixed by rotateRight(30) followed by rotateLeft(10)."
+    level: "moderate",
+    question: "In an exam, if you are asked to build a BST from [25, 15, 50, 10, 22, 35, 70, 18, 24], what should you ALWAYS check after finishing your drawing?",
+    shortAnswer: "Count nodes (9) AND read the Inorder traversal (Left-Root-Right) to verify all 9 keys appear in sorted order [10, 15, 18, 22, 24, 25, 35, 50, 70].",
+    explanation: "Misplacing a single arrow (e.g. putting 18 as right child of 22 instead of left child) breaks the sorted Inorder sequence immediately.",
+    hint: "Count nodes first, then check Inorder!"
   },
   {
     id: 14,
-    question: "Why does a single Right Rotation on z fail to balance an LR zig-zag (30 -> left 10 -> right 20)?",
-    options: [
-      "It swings the heavy middle node 20 onto z's left, flipping z's imbalance to 10 (BF = -2) instead of balancing",
-      "It violates the BST property by putting 30 on the left of 10",
-      "It causes an infinite recursion loop in C",
-      "It deletes the middle node 20"
-    ],
-    answer: "It swings the heavy middle node 20 onto z's left, flipping z's imbalance to 10 (BF = -2) instead of balancing",
-    explanation: "If you directly rotateRight(30), 10 becomes root with 30 on its right and 20 hanging as 30->left. Now node 10 has left height 0 and right height 2 (BF = -2), merely trading an LR problem for an RL problem!"
+    level: "advanced",
+    question: "Can plain BST insertion EVER decrease the height of a tree?",
+    shortAnswer: "No — inserting a key only fills an existing NULL slot, so height either stays the same or increases by 1.",
+    explanation: "Only self-balancing rotations (AVL/Red-Black) or deletion can reduce tree height; standard BST insertion is purely additive at the frontier.",
+    hint: "We never remove or rotate existing nodes during standard insert."
   },
   {
     id: 15,
-    question: "Which statement is ALWAYS true about the Inorder Traversal before and after any AVL rotation (LL, RR, LR, or RL)?",
-    options: [
-      "The Inorder Traversal sequence remains 100% identical before and after rotation",
-      "The Inorder Traversal reverses from ascending to descending",
-      "The root always becomes the first element of the Inorder Traversal",
-      "Subtrees T2 and T3 swap their sorted positions"
-    ],
-    answer: "The Inorder Traversal sequence remains 100% identical before and after rotation",
-    explanation: "AVL rotations only restructure vertical parent-child links while strictly preserving horizontal left-to-right order. Therefore, an AVL tree remains a valid BST at all times."
+    level: "moderate",
+    question: "If duplicate keys are allowed via the rule 'if key >= root->data, go RIGHT', how does searching for ALL occurrences of a duplicate key change?",
+    shortAnswer: "Search cannot stop at the first match! It must continue searching down the right subtree until hitting NULL to find every copy.",
+    explanation: "Putting `int count;` inside one node is much cleaner and keeps Search O(h) single-stop!",
+    hint: "If duplicates go right, another copy might sit below root->right->left!"
   },
   {
     id: 16,
-    question: "What is the time complexity of performing a single rotation (LL or RR) or a double rotation (LR or RL) once the imbalanced node z is identified?",
-    options: [
-      "O(1) constant time",
-      "O(log N) logarithmic time",
-      "O(N) linear time",
-      "O(N log N) time"
-    ],
-    answer: "O(1) constant time",
-    explanation: "Each rotation only reassigns 2 to 4 local child pointers and updates 2 to 3 stored node heights. It never traverses subtrees, so the rotation itself is strictly O(1)."
+    level: "moderate",
+    question: "Given Preorder traversal [40, 20, 10, 30, 60, 50, 70], if you insert these values one by one in that exact order into an empty BST, what Preorder traversal does the resulting BST have?",
+    shortAnswer: "The EXACT SAME Preorder `[40, 20, 10, 30, 60, 50, 70]`!",
+    explanation: "Inserting the Preorder sequence of any valid BST into an empty BST always reconstructs that exact BST topology because every parent arrives strictly before its children.",
+    hint: "Notice each parent precedes its left and right subtrees in Preorder."
   },
   {
     id: 17,
-    question: "During AVL insertion, if an ancestor becomes imbalanced (|BF| = 2), how many rotation operations (counting a double rotation as one logical fix) are needed at most to rebalance the ENTIRE tree?",
-    options: [
-      "At most 1 rotation fix (either one single rotation or one double rotation) at the lowest imbalanced ancestor",
-      "Up to N rotations across every leaf node",
-      "Always log2(N) rotations walking up to the root",
-      "Exactly 4 rotations per insertion"
-    ],
-    answer: "At most 1 rotation fix (either one single rotation or one double rotation) at the lowest imbalanced ancestor",
-    explanation: "Rotating the lowest imbalanced ancestor restores its subtree height to what it was BEFORE the insertion occurred. Therefore, all higher ancestors automatically return to their original valid Balance Factors!"
+    level: "basic",
+    question: "Does inserting the Postorder traversal of a BST in forward order rebuild the original BST?",
+    shortAnswer: "NO! Forward Postorder puts leaves before their parents; instead, inserting Postorder in REVERSE order (which puts Root before Right and Left) rebuilds the original BST!",
+    explanation: "Forward Postorder puts leaves first and root last, completely scrambling the shape; reversing Postorder puts the root first so every ancestor is already inserted before its descendants.",
+    hint: "In which order must an ancestor arrive relative to its descendants during BST insertion?"
   },
   {
     id: 18,
-    question: "How does AVL deletion differ from AVL insertion regarding the number of rotations required?",
-    options: [
-      "Deletion may reduce a subtree's height, potentially triggering up to O(log N) rotations along the path back to the root",
-      "Deletion never causes imbalances in an AVL tree",
-      "Deletion always requires exactly 0 rotations",
-      "Deletion only ever uses RR rotations"
-    ],
-    answer: "Deletion may reduce a subtree's height, potentially triggering up to O(log N) rotations along the path back to the root",
-    explanation: "Unlike insertion, fixing an imbalance after deletion can reduce the rotated subtree's height by 1, which can cascade a new |BF| = 2 imbalance to its parent all the way up to the root."
+    level: "moderate",
+    question: "In C, if you pass `BSTNode **rootRef` (double pointer) to `void insertVoid(BSTNode **rootRef, int key)`, how does that eliminate returning the new root?",
+    shortAnswer: "Walking `BSTNode **curr = rootRef` lets `while (*curr != NULL)` descend directly to the exact `NULL` child pointer slot (`root`, `parent->left`, or `parent->right`) and assign `*curr = createNode(key)` in one loop without a separate `parent` pointer!",
+    explanation: "This Linus-Torvalds-style double-pointer idiom treats the root pointer and child pointers uniformly, eliminating the `if (parent == NULL)` special case.",
+    hint: "Hold the address of the pointer variable that will receive the new node."
   },
   {
     id: 19,
-    question: "When checking Balance Factors during AVL deletion (where you don't have an inserted key to compare), how do you distinguish LL from LR when BF(z) > 1?",
-    options: [
-      "Check BF(z->left): if BF(z->left) >= 0 it is LL; if BF(z->left) < 0 it is LR",
-      "Check BF(z->right): if BF(z->right) > 0 it is LL",
-      "Always apply LR regardless of child balance factor",
-      "Compare z->key with 0"
-    ],
-    answer: "Check BF(z->left): if BF(z->left) >= 0 it is LL; if BF(z->left) < 0 it is LR",
-    explanation: "Using child Balance Factors works for BOTH insertion and deletion! Notice the >= 0 check: if z->left has BF == 0 (which can happen after deletion), a single Right Rotation (LL) cleanly balances z."
+    level: "basic",
+    question: "What happens inside `createNode(int key)` if you forget `node->left = NULL; node->right = NULL;` after calling `malloc(sizeof(BSTNode))`?",
+    shortAnswer: "`left` and `right` hold uninitialized garbage addresses from the heap, causing undefined behavior / segmentation faults during future insertions and traversals!",
+    explanation: "Unlike `calloc`, `malloc` does NOT zero memory. Leaving child pointers uninitialized means `curr != NULL` keeps descending into invalid memory.",
+    hint: "Does `malloc()` zero out allocated heap memory?"
   },
   {
     id: 20,
-    question: "What is the asymptotic worst-case height h of an AVL tree containing N nodes?",
-    options: [
-      "O(log N), strictly bounded above by approximately 1.44 * log2(N + 2)",
-      "O(N), same as a skewed plain BST",
-      "O(sqrt(N))",
-      "O(N log N)"
-    ],
-    answer: "O(log N), strictly bounded above by approximately 1.44 * log2(N + 2)",
-    explanation: "Using Fibonacci tree bounds (minimum nodes for height h is N(h) = F(h+3) - 1), the height of an AVL tree grows logarithmically with N, never exceeding ~1.44 * log2(N + 2)."
+    level: "moderate",
+    question: "Trace on paper: Insert [50, 20, 70, 60, 80, 65] into an empty BST. Which node is the parent of 65 and which pointer holds it?",
+    shortAnswer: "Parent is 60; 65 attaches as `60->right` (`50 -> 70 -> 60 -> right(65)`).",
+    explanation: "Path for 65: `65 > 50` (right to 70) -> `65 < 70` (left to 60) -> `65 > 60` (right is NULL, attach 65).",
+    hint: "Follow comparisons starting at root 50: right, left, right."
   },
   {
     id: 21,
-    question: "What happens if an AVL implementation forgets to check `if (node == NULL) return 0;` inside `getHeight(node)`?",
-    options: [
-      "Dereferencing NULL->height triggers a Segmentation Fault (SIGSEGV) whenever inspecting a leaf's empty child pointers",
-      "The compiler automatically substitutes 0 for NULL->height",
-      "The tree converts itself into a Red-Black tree",
-      "Balance factors simply shift by +1 without crashing"
-    ],
-    answer: "Dereferencing NULL->height triggers a Segmentation Fault (SIGSEGV) whenever inspecting a leaf's empty child pointers",
-    explanation: "In C, every leaf node has left == NULL and right == NULL. Accessing node->height without checking for NULL dereferences address 0x0 and crashes immediately."
+    level: "advanced",
+    question: "How many distinct permutations of {1, 2, 3} produce the EXACT SAME balanced 3-node BST (root = 2, left = 1, right = 3)?",
+    shortAnswer: "2 permutations: `[2, 1, 3]` and `[2, 3, 1]`.",
+    explanation: "The root 2 MUST be inserted first; afterward 1 and 3 are independent subtrees and can be inserted in either relative order (2! / (1! * 1!) = 2 ways).",
+    hint: "First element must be 2; count relative orderings of left and right children."
   },
   {
     id: 22,
-    question: "Why does `struct AVLNode` store an `int height` field instead of computing height recursively inside `getBalanceFactor` every time?",
-    options: [
-      "Caching height in each node lets getBalanceFactor run in O(1) instead of O(N) per ancestor check",
-      "Because recursive height functions cannot return integers in C",
-      "Because C structs require at least two int fields to compile",
-      "Storing height eliminates the need for left and right pointers"
-    ],
-    answer: "Caching height in each node lets getBalanceFactor run in O(1) instead of O(N) per ancestor check",
-    explanation: "If height were recomputed recursively from scratch at each node during insertion, each insertion would degrade to O(N) instead of O(log N). Caching height keeps each BF check strictly O(1)."
+    level: "moderate",
+    question: "Suppose you insert `[10, 50, 20, 40, 30]` sequentially into an empty BST. What shape does the resulting tree take?",
+    shortAnswer: "A zig-zagging degenerate chain of height 5 (every node has degree 1 except leaf 30): `10 -> R:50 -> L:20 -> R:40 -> L:30`.",
+    explanation: "Alternating minimum and maximum keys (`10, 50, 20, 40, 30`) produces worst-case height `N` just like strictly sorted sequences!",
+    hint: "Trace each insertion one by one — every new key enters the remaining sub-interval."
   },
   {
     id: 23,
-    question: "Which of the four AVL rotation cases does NOT exist when inserting strictly ascending keys 1, 2, 3, 4, 5, 6, 7 into an empty AVL tree?",
-    options: [
-      "LL, LR, and RL never occur — every imbalance triggered by strictly ascending inserts is an RR case",
-      "RR never occurs",
-      "LR and RL occur on every single insert",
-      "Every insert triggers an LL imbalance"
-    ],
-    answer: "LL, LR, and RL never occur — every imbalance triggered by strictly ascending inserts is an RR case",
-    explanation: "Each newly inserted key is larger than all existing keys, so it always lands at the rightmost leaf. Thus every resulting imbalance is strictly Right-Right (RR), resolved by Single Left Rotations."
+    level: "basic",
+    question: "Which existing node pointers change during a SINGLE unbalanced BST insertion into a non-empty tree?",
+    shortAnswer: "ONLY ONE pointer in the entire existing tree changes: either `parent->left` or `parent->right` flips from `NULL` to `newNode`.",
+    explanation: "Plain BST insertion never restructures or rotates upper ancestors — it strictly attaches one new leaf at the bottom.",
+    hint: "Compare plain BST insertion (1 pointer edit) vs AVL insertion (may rotate ancestors)."
   },
   {
     id: 24,
-    question: "When freeing an entire AVL tree in C, which traversal order must `freeAVLTree` use to avoid use-after-free bugs?",
-    options: [
-      "Postorder traversal (free left, free right, then free(root))",
-      "Preorder traversal (free(root), then free left, then free right)",
-      "Level-order without storing child pointers",
-      "Only free(root) is needed because C automatically frees child structs"
-    ],
-    answer: "Postorder traversal (free left, free right, then free(root))",
-    explanation: "If you call free(root) before freeing root->left and root->right, reading root->left afterward accesses freed memory (undefined behavior). Postorder safely deallocates children before the parent."
+    level: "moderate",
+    question: "What is the time and auxiliary space complexity of Recursive BST Insertion vs Iterative BST Insertion on a balanced tree of N nodes?",
+    shortAnswer: "Both take O(log N) time, while Recursive uses O(log N) call-stack space (O(N) if skewed) and Iterative uses strict O(1) auxiliary space.",
+    explanation: "Because recursion pushes one stack frame per visited level, iterative insertion avoids stack-overflow risk if N = 1,000,000 sorted keys arrive.",
+    hint: "Iterative loops overwrite one local `curr` variable instead of allocating stack frames."
   },
   {
     id: 25,
-    question: "In a double rotation (LR or RL), which node from the original `z -> y -> x` triple ends up as the new local root of that 3-node group?",
-    options: [
-      "x (the grandchild node)",
-      "z (the original imbalanced ancestor)",
-      "y (the middle child node)",
-      "T1 (the leftmost leaf subtree)"
-    ],
-    answer: "x (the grandchild node)",
-    explanation: "In both LR and RL double rotations, the grandchild x sits strictly between y and z in sorted order (either y < x < z or z < x < y). Lifting x to the top puts y and z symmetrically as its left and right children."
+    level: "moderate",
+    question: "If you represent a BST inside a 1-indexed array (heap layout: `left = 2i`, `right = 2i + 1`) and insert `[1, 2, 3, ..., 20]` in ascending order, how large must the array be?",
+    shortAnswer: "At least `2^20` (~1,048,576) slots just to store 20 nodes!",
+    explanation: "Each right child multiplies index by `2i + 1`, reaching `2^20 - 1` at depth 20 — demonstrating why linked pointer nodes (`malloc`) or self-balancing rotations are essential for BSTs.",
+    hint: "Compute the array index of a 20-level right-skewed chain."
+  },
+  {
+    id: 26,
+    level: "basic",
+    question: "In `insertRecursive`, why must the base case `if (root == NULL) return createNode(key);` precede the `if (key < root->data)` comparison?",
+    shortAnswer: "Because accessing `root->data` when `root == NULL` causes an immediate NULL-pointer dereference crash (Segmentation Fault).",
+    explanation: "Checking `root == NULL` first both terminates descent safely at empty child slots and handles inserting into an initially empty tree.",
+    hint: "Always check for NULL before reading struct members."
+  },
+  {
+    id: 27,
+    level: "advanced",
+    question: "You insert N elements into an initially empty unbalanced BST and count comparisons. For which insertion pattern does a single `insert(key)` call perform ZERO key comparisons?",
+    shortAnswer: "ONLY when inserting the VERY FIRST key into an empty tree (`root == NULL`)!",
+    explanation: "Every subsequent insertion must compare at least once against the root, and any key placed at depth `d` performs `d` key comparisons.",
+    hint: "How many comparisons occur when `root == NULL`?"
+  },
+  {
+    id: 28,
+    level: "moderate",
+    question: "If duplicate handling updates an existing node's `frequency` field instead of inserting a second node, what happens to Tree Height and Search Time as 1,000,000 duplicate copies of `42` arrive?",
+    shortAnswer: "Tree height stays completely unchanged (just +1 per `node->freq`), avoiding tree bloat and keeping search bounded by distinct keys.",
+    explanation: "Aggregating duplicates with a counter preserves strict distinctness of nodes, simplifies deletion (decrement `freq` until `freq == 0`), and prevents skewed chains of equal keys.",
+    hint: "Storing `int freq` keeps one node per unique key."
+  },
+  {
+    id: 29,
+    level: "moderate",
+    question: "Trace on paper: Insert [50, 30, 70, 20, 40, 60, 80, 35] into an empty BST. What is the Inorder traversal and what is the height (node count) of the tree?",
+    shortAnswer: "Inorder is `[20, 30, 35, 40, 50, 60, 70, 80]`; height (1-based) is 4 levels (`50 -> 30 -> 40 -> 35`).",
+    explanation: "Regardless of insertion sequence, Inorder of any valid BST always equals the sorted set of inserted keys; `35` creates a 4th level under `40->left`.",
+    hint: "Sort all numbers for Inorder; trace where 35 lands under 30 and 40."
+  },
+  {
+    id: 30,
+    level: "basic",
+    question: "What common bug happens in `main()` if a student writes `insertIterative(root, 50);` passing `BSTNode *root` by VALUE when `root == NULL`?",
+    shortAnswer: "`insertIterative` allocates node 50 inside its local parameter `root`, returns (or ignores return value), and `main()`'s `root` stays `NULL`, leaking node 50!",
+    explanation: "C passes pointers by value! To update an empty tree's `root` in `main()`, either return the updated root (`root = insertIterative(root, 50);`) or pass `&root` (`BSTNode **`).",
+    hint: "Remember C call-by-value semantics for pointer parameters."
   }
 ];
 

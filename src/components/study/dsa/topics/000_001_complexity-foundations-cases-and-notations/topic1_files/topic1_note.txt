@@ -1,0 +1,33 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.1 · TOPIC 1
+BEST CASE, AVERAGE CASE, WORST CASE & AMORTIZED COMPLEXITY
+================================================================================
+
+1. BEST CASE (Minimum work for ANY valid input of size N)
+   - Example: Linear Search finds target at index 0 -> 1 step -> O(1) / Theta(1).
+   - Insertion Sort on ALREADY SORTED array -> inner while never swaps -> O(N).
+   - Warning: Never judge production systems on Best Case alone!
+
+2. AVERAGE CASE (Mathematical Expectation over input distribution)
+   E[T(N)] = SUM over all inputs i of P(input i) * Cost(input i)
+   - Linear Search (uniform hit among N elements): (1+2+...+N)/N = (N+1)/2 = Theta(N).
+   - Randomized Quick Sort: expected depth log2 N -> O(N log N).
+   - Hash Table lookup (good hash + load factor <= 0.75): O(1) expected.
+
+3. WORST CASE (Guaranteed upper SLA across EVERY adversarial input of size N)
+   - Linear Search target missing or at arr[N-1] -> N steps -> O(N).
+   - Hash Table when all keys collide into 1 bucket -> O(N).
+   - Plain BST search on sorted insertion -> O(N).
+   - AVL / Merge Sort / Heap Sort shine because Worst Case == O(log N) / O(N log N)!
+
+4. AMORTIZED COMPLEXITY (Average cost per operation across a WORST-CASE sequence!)
+   - Crucial distinction: Average Case averages over RANDOM INPUTS;
+     Amortized Complexity averages over ANY WORST-CASE SEQUENCE of M operations!
+   - Example: Dynamic Array (std::vector) doubling capacity 1->2->4->8->...->N:
+     Single push worst case = O(N) during resize.
+     Total writes across N pushes <= N + (1+2+4+...+N/2) < 3N.
+     Amortized cost per push = (3N)/N = O(1)!
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

@@ -1,0 +1,35 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.3 · TOPIC 1
+RECURRENCE COMPLEXITIES (MASTER THEOREM) & AMORTIZED ANALYSIS METHODS
+================================================================================
+
+PART A: MASTER THEOREM FOR T(n) = a * T(n / b) + f(n)   [a >= 1, b > 1]
+Compare f(n) against Watershed Function W(n) = n^(log_b a):
+
+  Case 1 (Leaf-Heavy): f(n) = O(n^(log_b a - eps))  => T(n) = Theta(n^(log_b a))
+         Ex: T(n) = 2T(n/2) + 1  -> W(n) = n^1 > 1 -> Theta(n)
+         Ex: Karatsuba T(n) = 3T(n/2) + n -> Theta(n^1.585)
+
+  Case 2 (Balanced):   f(n) = Theta(n^(log_b a) * (log n)^k) => T(n) = Theta(W(n) * (log n)^(k+1))
+         Ex: Binary Search T(n) = T(n/2) + 1  -> W(n) = n^0 = 1 -> Theta(log n)
+         Ex: Merge Sort    T(n) = 2T(n/2) + n -> W(n) = n^1     -> Theta(n log n)
+
+  Case 3 (Root-Heavy): f(n) = Omega(n^(log_b a + eps)) & regularity => T(n) = Theta(f(n))
+         Ex: T(n) = 2T(n/2) + n^2 -> n^2 dominates -> Theta(n^2)
+
+LINEAR SUBTRACTION RECURRENCES (NOT Master Theorem — Unroll / Characteristic Eq!):
+  T(n) = T(n - 1) + 1     -> Theta(n)
+  T(n) = T(n - 1) + n     -> Theta(n^2)
+  T(n) = 2*T(n - 1) + 1   -> Theta(2^n)
+  T(n) = T(n - 1) + T(n - 2) -> Theta(phi^n) ≈ O(1.618^n)
+
+PART B: THREE STANDARD AMORTIZED ANALYSIS METHODS
+  1. Aggregate Method:  Total cost T(N) across N ops / N.
+  2. Accounting (Banker's): Overcharge cheap O(1) ops (`charge = 3`, actual `= 1`, save `2` credits)
+                        to pay for future expensive O(N) ops cleanly without negative credit!
+  3. Potential (Physicist's): Define state energy Phi(D_i) >= Phi(D_0),
+                        Amortized Cost = actual_i + Phi(D_i) - Phi(D_{i-1}).
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

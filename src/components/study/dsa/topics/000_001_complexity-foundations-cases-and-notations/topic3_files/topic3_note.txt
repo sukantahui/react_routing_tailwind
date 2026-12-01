@@ -1,0 +1,32 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.1 · TOPIC 3
+COMPLEXITY RULES & INTERVIEW TRAPS (MULTI-VARIABLE, STRING LENGTH, AMORTIZED WHILE)
+================================================================================
+
+RULE 1: DROP CONSTANT MULTIPLIERS
+   O(2n) = O(n), O(500) = O(1), O(n/2) = O(n).
+   Exception: Constants CAN matter in practice for cache/small N!
+
+RULE 2: KEEP DOMINANT ADDITIVE TERM ONLY (SAME VARIABLE)
+   O(n^2 + n + 50) = O(n^2).
+   O(n log n + n) = O(n log n).
+
+RULE 3: NEVER DROP SEPARATE INPUT VARIABLES!
+   - Loop 1 over A[N] + Loop 2 over B[M]  ==>  O(N + M), NOT O(N)!
+   - Nested Loop A[N] x B[M]              ==>  O(N * M), NOT O(N^2)!
+   - Graph BFS/DFS with V vertices, E edges ==> O(V + E).
+   - Sorting N strings of max length L    ==>  O(N * L log N) (comparing 2 strings costs O(L)!).
+
+RULE 4: NESTED `while` DOES NOT AUTOMATICALLY MEAN O(N^2)!
+   In Two-Pointer / Sliding Window (`for(r=0..n-1) while(...) l++;`):
+   `l` starts at 0, only moves right, and never exceeds `n`.
+   Total `while` increments across the ENTIRE run <= n -> Total Time = O(N)!
+
+RULE 5: HIDDEN LINEAR WORK INSIDE CONDITIONS OR COPIES
+   - Calling `strlen(s)` inside `for (i=0; i < strlen(s); i++)` -> O(L^2)!
+   - Passing `std::vector` or string by VALUE in recursion -> hidden O(N) per call!
+   - Unbounded loops over numeric value `W` (like `for(i=0..W)`) -> Pseudo-Polynomial O(W) = O(2^bits)!
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

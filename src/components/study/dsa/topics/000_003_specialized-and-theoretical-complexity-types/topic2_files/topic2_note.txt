@@ -1,0 +1,35 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.3 · TOPIC 2
+COMPLEXITY CLASSES: P, NP, co-NP, NP-COMPLETE, NP-HARD, PSPACE & PSEUDO-POLYNOMIAL
+================================================================================
+
+1. P (POLYNOMIAL TIME SOLVABLE)
+   - Problems SOLVABLE deterministically in O(N^k) for constant k.
+   - Ex: Sorting, Shortest Path (Dijkstra/BFS), MST (Kruskal), 2-SAT, Eulerian Tour,
+         Linear Programming (Interior Point), Primality Testing (AKS).
+
+2. NP (NONDETERMINISTIC POLYNOMIAL — "POLYNOMIAL-TIME VERIFIABLE")
+   - NOTE: NP does NOT mean "Not Polynomial"! All of P sits INSIDE NP (P <= NP)!
+   - Given a candidate witness/solution ("certificate"), can we VERIFY YES in O(N^k)?
+   - Ex: Sudoku verification, 3-SAT assignment check, Subset Sum check, TSP Decision <= K.
+
+3. co-NP
+   - Problems whose NO instances have short polynomial-verifiable proofs.
+   - Ex: TAUTOLOGY (proving NO assignment makes a formula false).
+
+4. NP-HARD ("At Least As Hard As Every Problem in NP")
+   - Every problem L in NP can be polynomial-time reduced to H (L <=_p H).
+   - Need NOT even lie in NP (can be undecidable like Halting Problem, or Optimization TSP!).
+
+5. NP-COMPLETE (NPC = NP INTERSECT NP-HARD)
+   - The hardest decision problems INSIDE NP. Solve ONE in P => P = NP!
+   - Famous 6: SAT / 3-SAT (Cook-Levin), Clique, Vertex Cover, Hamiltonian Cycle,
+               0/1 Knapsack (Decision), TSP (Decision <= K), Graph 3-Coloring.
+
+6. PSEUDO-POLYNOMIAL TIME vs PARAMETERIZED FPT
+   - 0/1 Knapsack DP takes O(n * W): polynomial in numeric VALUE W, NOT bit-length log2(W)!
+   - Fixed-Parameter Tractable (FPT): O(f(k) * N^c) (fast when parameter k is tiny even if N huge!).
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

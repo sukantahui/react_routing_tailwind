@@ -1,0 +1,36 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.2 · TOPIC 4
+EXPONENTIAL O(2^n), O(3^n), FACTORIAL O(n!) & SUPER-EXPONENTIAL O(n^n)
+================================================================================
+
+1. O(c^n) / O(2^n) — EXPONENTIAL COMPLEXITY (Adding +1 item DOUBLES runtime!)
+   - Branching factor 2 per item (Include / Exclude):
+     * Subsets / Power Set: 2^N masks.
+     * Naive Recursive Fibonacci: F(n-1) + F(n-2) -> Theta(phi^n) where phi ≈ 1.618.
+     * Tower of Hanoi: T(n) = 2*T(n-1) + 1 -> exact 2^n - 1 moves.
+     * 0/1 Knapsack Brute Force & Meet-in-the-Middle halves exponent to O(2^(n/2))!
+   - Safe 1-Second Max N: N <= 25..26 (2^26 = 6.7 x 10^7 ops). At N = 50 -> > 130 days!
+
+2. O(3^n) — SUBMASK / 3-STATE EXPONENTIAL
+   - Every item chooses from 3 sets (Set A, Set B, Unused), OR submask DP enumeration:
+     SUM_{mask=0..2^n-1} 2^(popcount(mask)) = (1 + 2)^n = 3^n!
+   - Safe 1-Second Max N: N <= 15..16 (3^16 = 4.3 x 10^7 ops).
+
+3. O(n!) — FACTORIAL COMPLEXITY (Adding +1 item MULTIPLIES runtime by (N+1)!)
+   - Generating all orderings / permutations of N items: N * (N-1) * ... * 1.
+   - Examples: Brute-Force TSP (Traveling Salesperson), Generating all N! permutations, unpruned N-Queens.
+   - Safe 1-Second Max N: N <= 11 (11! = 39.9M ops). At N = 20 -> 770+ years!
+
+4. O(n^n) — SUPER-EXPONENTIAL COMPLEXITY
+   - Each of N positions chooses freely from all N values (with repetition): N * N * ... * N.
+   - Safe 1-Second Max N: N <= 8 (8^8 = 16.7M, whereas 9^9 = 387M -> ~4s, 10^10 -> ~100s!).
+
+HOW DO ENGINEERS ESCAPE THIS WALL?
+-> Memoization / DP (O(2^n) -> O(n) for Fib; O(n!) -> O(n^2 * 2^n) Held-Karp TSP)
+-> Pruning & Branch-and-Bound (N-Queens)
+-> Meet-in-the-Middle (O(2^n) -> O(2^(n/2)) for Subset Sum N <= 40)
+-> Approximation / Greedy / Heuristics when problem is NP-Hard!
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

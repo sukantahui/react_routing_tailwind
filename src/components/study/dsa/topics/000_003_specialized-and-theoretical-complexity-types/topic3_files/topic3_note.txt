@@ -1,0 +1,27 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.3 · TOPIC 3
+OPTIMIZATION CASE STUDIES: DROPPING FROM O(2^n)/O(n^2) DOWN TO O(n)/O(log n)/O(1)
+================================================================================
+
+CASE STUDY 1: FIBONACCI F(N) — 4 GENERATIONAL COMPLEXITY LEAPS
+  1. Naive Recursion:     Time O(1.618^N), Aux Space O(N) stack  [TLE at N = 45!]
+  2. Memo / 1D DP Table:  Time O(N),       Aux Space O(N) array
+  3. Rolling 2-Var DP:    Time O(N),       Aux Space O(1) scalar [32 bytes!]
+  4. 2x2 Matrix Power:    Time O(log N),   Aux Space O(1)        [Solves N = 10^18!]
+
+CASE STUDY 2: RANGE SUM QUERIES ON STATIC ARRAY (N = 10^5, Q = 10^5)
+  1. Brute Loop per Query: Time O(Q * N) = 10^10 ops (~100s TLE), Aux Space O(1)
+  2. Prefix Sum Array:     Time O(N + Q) = 2x10^5 ops (~2ms!),  Aux Space O(N)
+
+CASE STUDY 3: TWO-SUM (UNSORTED ARRAY)
+  1. Nested Pairs:         Time O(N^2),     Aux Space O(1)
+  2. Sort + Two Pointers:  Time O(N log N), Aux Space O(1)/O(log N)
+  3. Hash Table Lookup:    Time O(N) avg,   Aux Space O(N)
+
+CASE STUDY 4: ALL-PAIRS MAX XOR / SUBARRAY SUM / FREQUENCY QUERIES
+  - Replace inner O(N) search with Hashing O(1), Sorting+Binary Search O(log N),
+    Prefix Sum O(1), Monotonic Stack/Queue O(N), or Bit Trie O(32)!
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

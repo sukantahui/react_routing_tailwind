@@ -1,0 +1,40 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.1 · TOPIC 2
+ALL 5 ASYMPTOTIC NOTATIONS: O, OMEGA (Ω), THETA (Θ), LITTLE-o, LITTLE-OMEGA (ω)
+================================================================================
+
+Let f(n) and g(n) be positive functions for large n.
+
+1. BIG-O: f(n) = O(g(n))   [Asymptotic Upper Bound: "<= roughly"]
+   There exist c > 0 and n0 >= 1 such that:
+       0 <= f(n) <= c * g(n)   for all n >= n0.
+   Example: 3n + 10 = O(n) AND also 3n + 10 = O(n^2) (upper bound doesn't have to be tight!).
+
+2. BIG-OMEGA: f(n) = Ω(g(n)) [Asymptotic Lower Bound: ">= roughly"]
+   There exist c > 0 and n0 >= 1 such that:
+       0 <= c * g(n) <= f(n)   for all n >= n0.
+   Example: 3n^2 + 5n = Ω(n^2) AND also Ω(n).
+
+3. BIG-THETA: f(n) = Θ(g(n)) [Tight Bound: "== asymptotically"]
+   f(n) = Θ(g(n))  <==>  f(n) = O(g(n)) AND f(n) = Ω(g(n)).
+   There exist c1, c2 > 0 and n0 >= 1 such that:
+       c1 * g(n) <= f(n) <= c2 * g(n) for all n >= n0.
+   Example: 3n^2 + 5n + 10 = Θ(n^2) with c1 = 3, c2 = 4, n0 = 7.
+
+4. LITTLE-o: f(n) = o(g(n)) [Strict Upper Bound: "< strictly"]
+   lim (n -> inf) f(n) / g(n) = 0.
+   Means f(n) grows STRICTLY slower than g(n).
+   Example: n = o(n^2) is TRUE, while 2n^2 = o(n^2) is FALSE (limit is 2 != 0).
+
+5. LITTLE-OMEGA: f(n) = ω(g(n)) [Strict Lower Bound: "> strictly"]
+   lim (n -> inf) f(n) / g(n) = infinity.
+   Example: n^2 = ω(n log n) is TRUE, while 5n = ω(n) is FALSE (limit is 5 != inf).
+
+CALCULUS LIMIT TEST SUMMARY: L = lim(n -> inf) f(n) / g(n)
+- L = 0         ==> f = o(g) and f = O(g)
+- 0 < L < inf   ==> f = Θ(g) (hence O(g) and Ω(g), neither o nor ω)
+- L = infinity  ==> f = ω(g) and f = Ω(g)
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

@@ -298,6 +298,66 @@ const questions = [
     ],
     answer: "Preorder: 50, Inorder: 20, Postorder: 20, Level-Order: 50",
     explanation: "Preorder and Level-Order begin at root 50. Inorder and Postorder descend to the leftmost leaf 20 before printing any node."
+  },
+  {
+    id: 26,
+    question: "How does Reverse Inorder traversal (Right → Root → Left) order keys when executed on a valid Binary Search Tree?",
+    options: [
+      "Strictly descending order (largest to smallest)",
+      "Strictly ascending order (smallest to largest)",
+      "Level-by-level top to bottom",
+      "Leaves before internal nodes"
+    ],
+    answer: "Strictly descending order (largest to smallest)",
+    explanation: "Standard Inorder (Left → Root → Right) yields ascending sorted keys. Reversing the recursive calls to Right → Root → Left visits the maximum key first and descends to the minimum."
+  },
+  {
+    id: 27,
+    question: "Which binary tree traversal technique achieves O(N) time and TRUE O(1) auxiliary space (no recursion stack and no explicit heap stack)?",
+    options: [
+      "Morris Inorder Traversal using temporary threaded right pointers",
+      "Level-Order BFS using a linked-list queue",
+      "Two-stack iterative Postorder traversal",
+      "Standard recursive Preorder traversal"
+    ],
+    answer: "Morris Inorder Traversal using temporary threaded right pointers",
+    explanation: "Morris Traversal temporarily links each node's inorder predecessor's `right` pointer back to the current node, allowing upward return without storing an explicit or call stack, then restores the `NULL` pointer on the second visit."
+  },
+  {
+    id: 28,
+    question: "Given Preorder = [A, B, D, E, C, F] and Inorder = [D, B, E, A, F, C], what is the Postorder traversal of this binary tree?",
+    options: [
+      "[D, E, B, F, C, A]",
+      "[D, B, E, F, C, A]",
+      "[A, B, D, E, C, F]",
+      "[E, D, B, F, C, A]"
+    ],
+    answer: "[D, E, B, F, C, A]",
+    explanation: "Root is `A` (first in Preorder). Splitting Inorder around `A` gives left subtree [D, B, E] (root `B`, left `D`, right `E`) and right subtree [F, C] (root `C`, left `F`). Visiting Left → Right → Root yields D, E, B, F, C, A."
+  },
+  {
+    id: 29,
+    question: "Can Preorder and Postorder traversals ALONE uniquely reconstruct an arbitrary binary tree when every node value is distinct?",
+    options: [
+      "No — not unless every internal node is guaranteed to have either 0 or 2 children (a Full Binary Tree)",
+      "Yes — any two traversals always uniquely determine any binary tree",
+      "Only if the tree is right-skewed",
+      "Yes, provided Level-Order has odd height"
+    ],
+    answer: "No — not unless every internal node is guaranteed to have either 0 or 2 children (a Full Binary Tree)",
+    explanation: "If node `X` has a single child `Y`, both `X -> left(Y)` and `X -> right(Y)` produce identical Preorder `[X, Y]` and Postorder `[Y, X]`. Without Inorder (or the Full Binary Tree constraint), single-child direction is ambiguous."
+  },
+  {
+    id: 30,
+    question: "In a Zig-Zag (Spiral) Level-Order traversal using two stacks `s1` (left-to-right levels) and `s2` (right-to-left levels), in which order should children be pushed onto `s2` when popping from `s1`?",
+    options: [
+      "Push `curr->left` FIRST, then `curr->right`",
+      "Push `curr->right` FIRST, then `curr->left`",
+      "Push `curr->right` only if it is a leaf",
+      "Sorting the array before pushing"
+    ],
+    answer: "Push `curr->left` FIRST, then `curr->right`",
+    explanation: "Stacks reverse order (LIFO). Pushing `left` then `right` onto `s2` makes `s2` pop `right` before `left` on the next level, producing right-to-left spiral order."
   }
 ];
 

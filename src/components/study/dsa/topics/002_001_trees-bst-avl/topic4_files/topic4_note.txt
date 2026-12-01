@@ -1,122 +1,48 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE STUDY NOTE
+CODER & ACCOTAX - BST SEARCHING & QUERY STUDY NOTE
 Segment 2 · Module: Binary Trees, BST & AVL Self-Balancing Trees
-Topic 4: Tree Serialization & Deserialization: Encoding binary trees to text
-         streams and reconstructing pointer hierarchies
+Topic 9: BST Searching: Lookup (Hit/Miss), Min/Max, Floor/Ceil & Trace Tables
 Mentor: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. WHY SERIALIZE A BINARY TREE?
+1. HOW BST SEARCH WORKS (BINARY DECISION RULE)
 --------------------------------------------------------------------------------
-In C, a binary tree lives on the heap as scattered `TreeNode` structs connected
-by 64-bit virtual memory pointers (`left` and `right` addresses like 0x55a8f0).
-Those raw addresses are ONLY valid inside the currently running process:
-  • Writing `fwrite(node, sizeof(TreeNode), 1, fp)` saves dead memory pointers.
-  • Sending a tree over TCP/HTTP, saving a compiler AST, or persisting an index
-    to disk requires converting the 2D pointer hierarchy into a flat 1D stream
-    of text or bytes (Serialization), and later allocating fresh heap nodes and
-    re-linking pointers from that stream (Deserialization).
+Start at `curr = root`. At each node:
+  • If curr == NULL       -> Key NOT FOUND (Search Miss). Return NULL.
+  • If key == curr->data  -> Key FOUND (Search Hit). Return curr!
+  • If key < curr->data   -> Discard entire Right subtree; move `curr = curr->left`.
+  • If key > curr->data   -> Discard entire Left subtree; move `curr = curr->right`.
 
-2. WHY PREORDER ALONE IS AMBIGUOUS (THE MISSING-BRANCH PROBLEM)
+Iterative vs Recursive:
+  • Time Complexity (Both):  O(h) -> O(log N) balanced, O(N) worst-case skewed
+  • Auxiliary Space:
+      - Recursive: O(h) call stack frames
+      - Iterative: O(1) constant space! (Tail-recursive optimization)
+
+2. SPECIAL BST SEARCH QUERIES (ALL RUN IN O(h) TIME, O(1) SPACE!)
 --------------------------------------------------------------------------------
-Consider two completely different trees that produce the EXACT same Preorder:
+  • MINIMUM (`findMin`): Always start at root and slide LEFT until `left == NULL`.
+  • MAXIMUM (`findMax`): Always start at root and slide RIGHT until `right == NULL`.
+  • FLOOR(x)  (largest key <= x):
+      Whenever `curr->data < x`, record `floor = curr` and move RIGHT to find
+      a closer match! When `curr->data > x`, move LEFT (do NOT update floor).
+  • CEIL(x)   (smallest key >= x):
+      Whenever `curr->data > x`, record `ceil = curr` and move LEFT to find
+      a tighter match! When `curr->data < x`, move RIGHT (do NOT update ceil).
 
-    Tree A:      10              Tree B:      10
-                /                            /
-              20                           20
-             /                               \
-           30                                 30
-
-  Preorder(Tree A) = 10, 20, 30
-  Preorder(Tree B) = 10, 20, 30   <-- IDENTICAL! Structure is lost!
-
-Adding explicit NULL sentinel markers (`#`) removes 100% of ambiguity:
-  Preorder+#(Tree A) = 10, 20, 30, #, #, #, #
-  Preorder+#(Tree B) = 10, 20, #, 30, #, #, #
-
-3. WHY INORDER + '#' IS STILL AMBIGUOUS!
+3. PEN-AND-PAPER: HOW TO DRAW A COMPARISON TRACE TABLE IN EXAMS
 --------------------------------------------------------------------------------
-Even with `#` sentinels, Inorder (Left -> Root -> Right) CANNOT uniquely rebuild
-an arbitrary binary tree because you cannot tell which node is the root:
+Example: Search for key = 55 in BST [50, 30, 70, 20, 40, 60, 80, 55]:
 
-    Tree X:    1                 Tree Y:      2
-                \                            /
-                 2                          1
+  Step | Current Node | Comparison | Next Direction
+  -----|--------------|------------|-------------------------
+   1   | 50           | 55 > 50    | Go RIGHT -> 70
+   2   | 70           | 55 < 70    | Go LEFT  -> 60
+   3   | 60           | 55 < 60    | Go LEFT  -> 55
+   4   | 55           | 55 == 55   | FOUND! (4 comparisons)
 
-  Inorder+#(Tree X) = #, 1, #, 2, #
-  Inorder+#(Tree Y) = #, 1, #, 2, #   <-- IDENTICAL!
-
-Preorder + `#` succeeds because the VERY FIRST token is ALWAYS the root of the
-current subtree, followed immediately by the entire left subtree, then the right.
-
-4. THE N + 1 NULL SENTINEL INVARIANT
---------------------------------------------------------------------------------
-In ANY binary tree with N non-null nodes:
-  • Total child pointer slots across all nodes = 2N
-  • Non-null child pointers (tree edges)       = N - 1 (every node except root)
-  • NULL pointers (`#` sentinels emitted)      = 2N - (N - 1) = N + 1
-  • Total tokens in Preorder + `#` stream      = N + (N + 1) = 2N + 1
-
-Example (N = 6 nodes -> 7 `#` markers -> 13 total tokens):
-           40
-         /    \
-       20      60
-      /  \       \
-    10    30      70
-
-  Preorder + `#` Stream:
-  40, 20, 10, #, #, 30, #, #, 60, #, 70, #, #
-
-5. STEP-BY-STEP MECHANICS IN C
---------------------------------------------------------------------------------
-[A] Serialization (Tree -> Text Stream):
-  void serialize(TreeNode *root, StrBuf *sb):
-    1. If root == NULL -> append "#" and return.
-    2. Append root->data (and delimiter `,`).
-    3. Recurse serialize(root->left, sb).
-    4. Recurse serialize(root->right, sb).
-
-[B] Deserialization (Text Stream -> Heap Tree):
-  TreeNode* deserialize(const char **cursor):
-    1. Read next token at *cursor and advance *cursor past the token/comma.
-    2. If token is "#" -> return NULL (base case!).
-    3. Parse integer `val`, allocate `node = createNode(val)`.
-    4. node->left  = deserialize(cursor);
-    5. node->right = deserialize(cursor);
-    6. Return node.
-
-  CRITICAL C RULE:
-  Pass the stream position by POINTER (`const char **cursor` or `int *idx`),
-  NEVER by value (`int idx`). If passed by value, the left subtree's recursive
-  calls will NOT advance `idx` for the right subtree!
-
-6. ALTERNATIVE ENCODINGS & WHEN TO USE EACH
---------------------------------------------------------------------------------
-Method                    Time    Aux Space   Output Tokens   Duplicates?
---------------------------------------------------------------------------------
-Preorder + `#`            O(N)    O(H) stack  2N + 1          Yes
-Level-Order (BFS) + `#`   O(N)    O(W) queue  2N + 1          Yes
-Preorder + Inorder pair   O(N)    O(N) map    2N              NO (ambiguous!)
-BST Preorder (min, max)   O(N)    O(H) stack  N               NO (needs strict <)
-Heap Array (2i+1, 2i+2)   O(2^H)  O(2^H)      Up to 2^N - 1   Yes (wastes RAM!)
-
-  Note: `H` = tree height (log N balanced, N skewed); `W` = max level width.
-
-7. CORNER CASES & DEFENSIVE PROGRAMMING CHECKLIST
---------------------------------------------------------------------------------
-[✓] Empty Tree (`NULL`): Serializes to `"#"`, deserializes back to `NULL`.
-[✓] Single Node (`42`): Serializes to `"42,#,#"` (1 node + 2 `#` markers).
-[✓] Negative & Multi-Digit Keys: NEVER use `-1` as a null marker if node values
-    can be negative! Use `"#"` and separate tokens with `,` so `12,3` != `1,23`.
-[✓] Skewed Tree Stack Depth: A 100,000-node skewed chain can overflow the C
-    call stack in recursive Preorder; convert to an explicit heap stack or BFS
-    for ultra-deep trees.
-[✓] Malformed / Truncated Stream: If the stream ends unexpectedly mid-tree or
-    leaves trailing unconsumed tokens, call `freeTree(&node)` before returning
-    `NULL` so partial allocations never leak!
-[✓] Zero-Leak Teardown: Always free both the heap-allocated stream buffer AND
-    the reconstructed tree via post-order `freeTree(&root)` setting `root = NULL`.
-
-================================================================================
-Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
+And for Search Miss (key = 65):
+   1   | 50           | 65 > 50    | Go RIGHT -> 70
+   2   | 70           | 65 < 70    | Go LEFT  -> 60
+   3   | 60           | 65 > 60    | Go RIGHT -> NULL (STOP! Miss in 3 comparisons)
 ================================================================================

@@ -1,138 +1,141 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Subject: Data Structures & Algorithms in C
-Module: Binary Trees, BST & AVL Self-Balancing Trees (002_001)
-Topic 6: Classroom Lab Dialogue — AVL Height Tracking (node->height) vs
-         Dynamic Recursive Height Recalculation Overhead & 25-Project Lab Guide
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+CODER & ACCOTAX - ADVANCED TECHNICAL STUDY NOTE
+Segment 2 · Module: Binary Trees, BST & AVL Self-Balancing Trees
+Topic 2: Binary Search Tree (BST) Operations: Insertion, Search, and 3-Case Deletion
+Mentor: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. THE CORE LAB QUESTION: WHY CACHE `int height` INSIDE EVERY `AVLNode`?
+1. BST DEFINITION & THE FUNDAMENTAL INVARIANT
 --------------------------------------------------------------------------------
-During AVL insertion or deletion, as recursion unwinds from the leaf back up to
-the root, every ancestor node checks its Balance Factor (BF):
+A Binary Search Tree (BST) is a node-based binary tree data structure with the
+following invariant holding true for EVERY node N:
+  • All nodes in the Left Subtree of N have keys STRICTLY LESS THAN N.key
+  • All nodes in the Right Subtree of N have keys STRICTLY GREATER THAN N.key
+  • Both left and right subtrees must also recursively be Binary Search Trees.
+  • Inorder Traversal (Left → Root → Right) of a BST ALWAYS yields keys in
+    strictly ascending (sorted) order.
 
-    BF(node) = height(node->left) - height(node->right)
+2. ASYMPTOTIC COMPLEXITY ANALYSIS
+--------------------------------------------------------------------------------
+Operation           Average Case (Balanced)     Worst Case (Skewed)     Auxiliary Space
+--------------------------------------------------------------------------------
+Search              O(log N)                   O(N)                    O(h) stack / O(1) iter
+Insertion           O(log N)                   O(N)                    O(h) recursion
+Deletion (All Cases)O(log N)                   O(N)                    O(h) recursion
+Inorder Traversal   O(N)                       O(N)                    O(h) call stack
+Memory per Node     24 Bytes (on 64-bit: 4B int + 4B pad + 8B left + 8B right)
 
-If |BF(node)| > 1, we trigger LL, RR, LR, or RL rotations.
+3. BST DELETION: THE 3 STRUCTURAL CASES & MECHANICS
+--------------------------------------------------------------------------------
 
-Compare the two ways to implement `height(node)`:
-
-  APPROACH A: CACHED `node->height` (Standard Industrial AVL)
-  -----------------------------------------------------------
-    typedef struct AVLNode {
-        int key;
-        int height;          /* Cached subtree height! */
-        struct AVLNode *left;
-        struct AVLNode *right;
-    } AVLNode;
-
-    int height(AVLNode *n) { return n ? n->height : 0; }      /* O(1)! */
-    int get_balance(AVLNode *n) {
-        return n ? height(n->left) - height(n->right) : 0;    /* O(1)! */
+[CASE 1]: Node to be deleted is a LEAF NODE (0 Children / Degree 0)
+--------------------------------------------------------------------------------
+• Structural State: Target node has `left == NULL` and `right == NULL`.
+• Pointer Mechanics:
+    - Simply deallocate target node memory: `free(root);`
+    - Return `NULL` to the caller so parent node's corresponding pointer is reset.
+• Concrete Example:
+       50                     50
+      /  \       Delete 20   /  \
+    [30]  70    ---------> 30   70
+    /  \                   \
+  (20)  40                  40
+• C Code Snippet:
+    if (root->left == NULL && root->right == NULL) {
+        free(root);
+        return NULL;
     }
 
-  APPROACH B: NAIVE DYNAMIC HEIGHT RECALCULATION (No `height` field)
-  ------------------------------------------------------------------
-    int recalc_height(AVLNode *n) {
-        if (!n) return 0;
-        int lh = recalc_height(n->left);
-        int rh = recalc_height(n->right);
-        return 1 + (lh > rh ? lh : rh);   /* Visits EVERY node in subtree! */
+[CASE 2]: Node to be deleted has ONE CHILD (1 Child / Degree 1)
+--------------------------------------------------------------------------------
+• Structural State: Either `root->left == NULL` OR `root->right == NULL`.
+• Pointer Mechanics:
+    - Bypass the target node by pointing the parent directly to the single child.
+    - Grandparent adopts the grandchild.
+    - Save child pointer: `BSTNode* temp = root->left ? root->left : root->right;`
+    - Deallocate target: `free(root);`
+    - Return `temp;` to parent.
+• Concrete Example (Left child only):
+       50                     50
+      /  \       Delete 30   /  \
+    (30)  70    --------->  20   70
+    /
+   20
+• Concrete Example (Right child only):
+       50                     50
+      /  \       Delete 70   /  \
+     30  (70)   --------->  30   80
+           \
+            80
+• C Code Snippet:
+    if (root->left == NULL) {
+        BSTNode* temp = root->right;
+        free(root);
+        return temp;
+    } else if (root->right == NULL) {
+        BSTNode* temp = root->left;
+        free(root);
+        return temp;
     }
 
-    int get_balance(AVLNode *n) {
-        return n ? recalc_height(n->left) - recalc_height(n->right) : 0;
-    }
-
-2. WHY NAIVE `recalc_height()` DESTROYS AVL PERFORMANCE
+[CASE 3]: Node to be deleted has TWO CHILDREN (2 Children / Degree 2)
 --------------------------------------------------------------------------------
-Suppose an AVL tree already holds N = 1,023 nodes (height h = 10):
-  - At the bottom leaf:      recalc_height() visits ~1 node.
-  - At halfway up (h = 5):   recalc_height() visits ~31 nodes.
-  - Near the root (h = 10):  recalc_height() visits ALL 1,023 nodes!
+When a node has two non-empty subtrees, directly removing it would sever two
+subtrees from the parent. We resolve this by replacing the node's value with an
+adjacent value in the sorted order, reducing the problem to deleting a node with
+at most 1 child!
 
-Wait: Summing the geometric series along the root-to-leaf path for ONE insert:
-    1 + 3 + 7 + 15 + ... + N  ~=  2 * N  =  O(N) per single insertion!
+METHOD 3A: Inorder Successor (Smallest Node in Right Subtree) [RECOMMENDED]
+  • How to find: Go to `root->right`, then traverse `left` as far as possible (`findMin(root->right)`).
+  • Invariant Guarantee: The successor has NO left child (at most 1 right child).
+  • Execution:
+      1. Find successor = `findMin(root->right)`
+      2. Copy successor key into target node: `root->data = successor->data;`
+      3. Recursively delete successor key from right subtree:
+         `root->right = deleteNode(root->right, successor->data);`
+  • Concrete Example (Delete Root 50):
+         (50) [Target]                      (60) [Replaced]
+        /    \                             /    \
+      30      70          ------>        30      70
+     /  \    /  \                       /  \       \
+    20  40 (60)  80                    20  40       80
+          [Succ]
 
-And if you insert N keys sequentially into an initially empty tree:
-    Total work (Cached) = Sum_{k=1..N} O(log k) = O(N log N)
-    Total work (Naive)  = Sum_{k=1..N} O(k)     = O(N^2)   <-- QUADRATIC!
+METHOD 3B: Inorder Predecessor (Largest Node in Left Subtree)
+  • How to find: Go to `root->left`, then traverse `right` as far as possible (`findMax(root->left)`).
+  • Invariant Guarantee: The predecessor has NO right child (at most 1 left child).
+  • Execution:
+      1. Find predecessor = `findMax(root->left)`
+      2. Copy predecessor key into target node: `root->data = predecessor->data;`
+      3. Recursively delete predecessor key from left subtree:
+         `root->left = deleteNode(root->left, predecessor->data);`
+  • Concrete Example (Delete Root 50 using Predecessor):
+         (50) [Target]                      (40) [Replaced]
+        /    \                             /    \
+      30      70          ------>        30      70
+     /  \    /  \                       /          \
+    20  (40) 60  80                    20          80
+       [Pred]
 
-Empirical Barrackpore Lab Benchmark (Sequential Sorted Inserts 1..N):
-    N =    15 -> Cached reads:    224 | Naive visits:       454 ( 2.0x slower)
-    N =    63 -> Cached reads:  1,488 | Naive visits:     8,070 ( 5.4x slower)
-    N =   255 -> Cached reads:  8,128 | Naive visits:   131,078 (16.1x slower)
-    N = 1,023 -> Cached reads: 40,880 | Naive visits: 2,099,206 (51.4x slower)
-    N = 2,047 -> Cached reads: 90,024 | Naive visits: 8,394,758 (93.3x slower)
-
-Adding just 4 bytes (`int height`) per node turns an O(N^2) disaster back into
-a guaranteed O(N log N) build and O(log N) per insertion/deletion!
-
-3. THE STRICT ROTATION HEIGHT-UPDATE ORDER (CHILD BEFORE PARENT!)
+4. SUCCESSOR VS. PREDECESSOR COMPARISON MATRIX
 --------------------------------------------------------------------------------
-During `right_rotate(y)` (LL fix):
-
-         y                         x
-        / \                       / \
-       x   T3    ---------->    T1   y
-      / \                           / \
-     T1  T2                        T2  T3
-
-Notice that `y` drops BELOW `x`! Therefore `x->height` depends on the NEW
-`y->height`. You MUST update `y->height` FIRST, then `x->height`:
-
-    x->right = y;
-    y->left  = T2;
-    y->height = 1 + max(height(y->left), height(y->right));  /* 1st: child y */
-    x->height = 1 + max(height(x->left), height(x->right));  /* 2nd: parent x */
-
-Symmetrically, in `left_rotate(x)` (RR fix):
-    x->height = 1 + max(height(x->left), height(x->right));  /* 1st: child x */
-    y->height = 1 + max(height(y->left), height(y->right));  /* 2nd: parent y */
-
-TRAP: Updating `x->height` before `y->height` in `right_rotate(y)` reads the
-STALE height of `y`, silently corrupting every ancestor's Balance Factor!
-
-4. HEIGHT CONVENTIONS & STRUCT PADDING ON 64-BIT SYSTEMS
+Metric                  Inorder Successor             Inorder Predecessor
 --------------------------------------------------------------------------------
-Two valid conventions exist for `height(NULL)`:
-  1. Node-Count Height (used in Projects 3, 21, 22):
-       NULL -> 0,  Leaf -> 1,  BF = height(L) - height(R)
-  2. Edge-Count Height (used in Topic 0/3 theory):
-       NULL -> -1, Leaf -> 0,  BF = height(L) - height(R)
-Both produce the EXACT SAME Balance Factor, as long as you NEVER mix them!
+Subtree Searched        Right Subtree (`root->right`) Left Subtree (`root->left`)
+Direction of Traversal  Leftmost (`current->left`)    Rightmost (`current->right`)
+Max Children of Candidate At most 1 child (Right)     At most 1 child (Left)
+BST Invariant Preserved YES (Next greater element)    YES (Previous smaller element)
+Cache & Height Impact   Biased deletions skew tree    Alternating preserves balance
 
-Struct Alignment (64-bit LP64, 8-byte pointers, 4-byte ints):
-  GOOD (24 bytes, 0 padding):  struct AVLNode { int key; int height; AVLNode *l, *r; };
-  BAD  (32 bytes, 8B wasted):  struct AVLNode { int key; AVLNode *l, *r; int height; };
-Rule: Group `int` fields adjacent to each other so two 4-byte ints pack into
-one 8-byte word without compiler padding holes.
-
-Alternative Compression:
-  Instead of 4-byte `int height`, ultra-compact AVL trees (like Linux/embedded
-  variants) store only a 2-bit Balance Factor `bf in {-1, 0, +1}` inside pointer
-  alignment bits or a `signed char bf` (1 byte), trading slightly trickier BF
-  update rules for zero height storage.
-
-5. ESSENTIAL 25-PROJECT TREE, BST & AVL SAFETY CHECKLIST
+5. HARDWARE & MEMORY SAFETY CHECKLIST (ZERO-LEAK DISCIPLINE)
 --------------------------------------------------------------------------------
-[1] Recursive Base Case: Always check `if (root == NULL)` BEFORE `root->left`.
-[2] Valid BST (Project 10): Enforce global `(min < node->data < max)` range
-    bounds down the tree—checking only immediate `left`/`right` children FAILS!
-[3] BST 3-Case Deletion (Project 11):
-    - 0 children: free node, return NULL.
-    - 1 child   : save non-null child, free node, return child.
-    - 2 children: find inorder successor (`min_value_node(root->right)`), copy
-                  key, recursively delete successor from `root->right`.
-[4] Height-Balanced Check (Project 15): Use bottom-up postorder returning `-1`
-    as an early-abort sentinel (`O(N)`), NEVER naive top-down height calls (`O(N^2)`).
-[5] AVL Insert vs Delete Rotations (Projects 21 & 22):
-    - AVL Insert needs AT MOST 1 single (LL/RR) or 1 double (LR/RL) rotation.
-    - AVL Delete may cascade rotations all the way up to the root (`O(log N)`).
-    - Always update `root->height` AND re-balance before returning in `delete_avl`.
-[6] Heap Teardown: Free every node in postorder (`free_tree(&root)`) and set
-    `*root_ref = NULL` so Valgrind / ASan reports 0 bytes leaked.
+[✓] Check `malloc` return for NULL before initialization.
+[✓] In recursive delete, capture returned pointer into parent link:
+    `root->left = deleteNode(root->left, key);`
+[✓] Free heap allocation before re-linking to avoid orphaned memory leaks.
+[✓] Pass double pointer `BSTNode** root` or assign return value `root = deleteNode(root, key)`
+    when deleting root to avoid stale root references in caller.
+[✓] Post-order traversal for `freeTree(root)` guarantees children are freed before parent.
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

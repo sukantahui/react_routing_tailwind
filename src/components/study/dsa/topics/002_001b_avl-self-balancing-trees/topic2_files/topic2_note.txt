@@ -1,0 +1,24 @@
+================================================================================
+TOPIC 2: DOUBLE ROTATIONS — LR (LEFT-RIGHT) & RL (RIGHT-LEFT)
+================================================================================
+1. WHY DO WE NEED TWO ROTATIONS?
+   When the new key lands inside a ZIG-ZAG path (Left then Right = LR, or Right
+   then Left = RL), a single rotation fails because it merely bends the zig-zag
+   to the opposite side without reducing height!
+
+2. TWO-STEP DECOMPOSITION:
+   • LR Case (BF(z) = +2, BF(z->left) = -1):
+       Step 1: z->left = leftRotate(z->left)   (Converts LR zig-zag -> LL line!)
+       Step 2: return rightRotate(z)            (Fixes the LL line!)
+   • RL Case (BF(z) = -2, BF(z->right) = +1):
+       Step 1: z->right = rightRotate(z->right) (Converts RL zig-zag -> RR line!)
+       Step 2: return leftRotate(z)             (Fixes the RR line!)
+
+3. PEN-AND-PAPER "MIDDLE VALUE RISES" SHORTCUT:
+   In any 3-node zig-zag (e.g. 30 -> 10 -> 20 or 10 -> 30 -> 20):
+   The GRANDCHILD (20) is ALWAYS the middle sorted value!
+   On paper: promote 20 directly to the top, attach 10 on its left, 30 on right,
+   and split 20's original left & right children:
+     • 20->left  goes to 10->right!
+     • 20->right goes to 30->left!
+================================================================================

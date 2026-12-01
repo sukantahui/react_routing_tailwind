@@ -39,6 +39,192 @@
   },
   "segments": [
     {
+      "segmentId": "segment-special-complexity",
+      "title": "Special Segment - Master Complexity Atlas: All Complexity Types with Examples & Explanations",
+      "level": "Complete Reference & Interactive Masterclass",
+      "summary": "A dedicated, exhaustive special segment covering every type of computational complexity in Computer Science: Time vs Space (Total vs Auxiliary & Call Stack), Best/Average/Worst/Amortized cases, all 5 Asymptotic Notations (O, Ω, Θ, o, ω), every growth class from O(1) and O(α(n)) through O(log log n), O(log n), O(√n), O(n), O(n log n), O(n√n), O(n²), O(n³), O(nᵏ), O(2ⁿ), O(n!), and O(nⁿ), plus P, NP, NP-Complete, NP-Hard, Pseudo-Polynomial, and practical optimization patterns.",
+      "modules": [
+        {
+          "moduleId": "dsa-special-complexity-foundations",
+          "slug": "000_001_complexity-foundations-cases-and-notations",
+          "title": "All Complexity Dimensions: Time, Space, Cases (Best/Avg/Worst/Amortized) & Asymptotic Notations",
+          "level": "Foundational to Pro",
+          "estimatedHours": 4,
+          "tags": [
+            "time-complexity",
+            "space-complexity",
+            "auxiliary-space",
+            "best-average-worst",
+            "amortized-analysis",
+            "big-o",
+            "big-omega",
+            "big-theta",
+            "little-o"
+          ],
+          "difficulty": "Foundational",
+          "difficultyIndex": 1,
+          "summary": "Understand every foundational dimension of complexity: how Time Complexity counts abstract RAM operations, how Space Complexity separates Input vs Auxiliary vs Stack Frame memory, why Best/Average/Worst/Amortized cases answer different questions, and how Big-O, Omega, Theta, Little-o, and Little-omega work mathematically with proofs and C benchmarks.",
+          "learningOutcomes": [
+            "Separate Time Complexity from Total Space, Auxiliary Space, Stack Depth, and Heap overhead in C",
+            "Compute Best-Case, Expected Average-Case, Worst-Case, and Amortized complexities on real code",
+            "Prove upper (O), lower (Ω), tight (Θ), and strict (o, ω) asymptotic bounds step by step",
+            "Apply dominant-term, constant-dropping, multi-variable (O(V+E)), and bit-length rules accurately"
+          ],
+          "topics": [
+            "Time vs Space Complexity: Input Space, Auxiliary Space, Stack Frames & Heap Allocation",
+            "Execution Case Complexities: Best Case, Average (Expected) Case, Worst Case & Amortized",
+            "All 5 Asymptotic Notations: Big-O (O), Big-Omega (Ω), Big-Theta (Θ), Little-o (o) & Little-omega (ω)",
+            "Complexity Rules & Traps: Dropping Constants, Multi-Variable Loops & Bit-Length Gotchas"
+          ],
+          "miniProjects": [
+            "C Operation & Memory Inspector: Counting Real Comparisons vs Heap Allocations"
+          ],
+          "exercises": {
+            "mcq": 120,
+            "coding": 8,
+            "proofs": 10
+          },
+          "assessment": {
+            "type": "Complexity Foundations & Notations Quiz",
+            "passScore": 75
+          },
+          "useCases": [
+            "Reading LeetCode/GATE time & memory constraints before writing C/C++ code",
+            "Defending system resource budgets cleanly in technical interviews"
+          ],
+          "careerSkills": [
+            "Rigorous Best/Avg/Worst case modeling",
+            "Zero-ambiguity Space vs Auxiliary Space budgeting"
+          ],
+          "commonMistakes": [
+            "Equating Big-O with Worst Case instead of recognizing O is an upper-bound operator usable on ANY case",
+            "Counting an algorithm's input array as auxiliary space or ignoring recursive call-stack frames",
+            "Dropping distinct variables like O(N + M) down to O(N)"
+          ]
+        },
+        {
+          "moduleId": "dsa-special-complexity-growth-classes",
+          "slug": "000_002_all-time-complexity-growth-classes",
+          "title": "Every Algorithmic Complexity Class Explained: O(1), O(α(n)), O(log log n), O(log n), O(√n), O(n), O(n log n), O(n²), O(n³), O(2ⁿ), O(n!) & O(nⁿ)",
+          "level": "Comprehensive Master Atlas",
+          "estimatedHours": 6,
+          "tags": [
+            "constant-time",
+            "inverse-ackermann",
+            "double-logarithmic",
+            "logarithmic",
+            "sqrt-complexity",
+            "linear",
+            "linearithmic",
+            "quadratic",
+            "cubic",
+            "exponential",
+            "factorial",
+            "super-exponential"
+          ],
+          "difficulty": "Intermediate",
+          "difficultyIndex": 2,
+          "summary": "A complete, interactive reference atlas covering all 13 major algorithmic growth classes side by side—each with exact C implementations, operation-count scaling when N doubles, 1-second feasible input limits, and classic real-world algorithms.",
+          "learningOutcomes": [
+            "Compare all 13 growth tiers visually and compute exact step counts & 1-second N limits",
+            "Trace Constant O(1), Inverse Ackermann O(α(n)), Double-Log O(log log n), Binary O(log n), and Sqrt O(√n) loops",
+            "Master Linear O(n), Linearithmic O(n log n), and N-Root-N O(n√n) algorithms",
+            "Recognize Quadratic O(n²), Cubic O(n³), General Polynomial O(nᵏ), Exponential O(2ⁿ), Factorial O(n!), and O(nⁿ)"
+          ],
+          "topics": [
+            "Complete Complexity Hierarchy & Interactive Growth Curve / 1-Second Budget Lab",
+            "Constant & Sublinear: O(1), O(α(n))/O(log* n), O(log log n), O(log n) & O(√n)",
+            "Linear & Quasilinear: O(n), O(n log log n), O(n log n) & O(n√n)",
+            "Polynomial Classes: O(n²), O(n³) & General O(nᵏ) with Matrix & Graph Examples",
+            "Combinatorial Explosion: O(2ⁿ), O(3ⁿ), O(n!) Factorial & O(nⁿ) Super-Exponential"
+          ],
+          "miniProjects": [
+            "1-Second Execution Limit Benchmark Suite in C"
+          ],
+          "exercises": {
+            "mcq": 150,
+            "coding": 13,
+            "diagnostics": 8
+          },
+          "assessment": {
+            "type": "Growth Taxonomy & Algorithm Classification Test",
+            "passScore": 75
+          },
+          "useCases": [
+            "Instantly predicting TLE (Time Limit Exceeded) from problem constraint N (e.g. N <= 20 vs N <= 10^5)",
+            "Selecting sublinear vs linearithmic data structures in latency-critical software"
+          ],
+          "careerSkills": [
+            "Instant constraint-to-complexity algorithm mapping",
+            "Recognizing hidden O(2^n) and O(n^2) traps in recursive/nested code"
+          ],
+          "commonMistakes": [
+            "Assuming O(log n) depends on base (log2 vs log10 only differ by a constant factor)",
+            "Mistaking Floyd-Warshall or naive matrix multiplication for O(n^2) when both are O(n^3)",
+            "Expecting an O(2^n) or O(n!) algorithm to run on N = 50 in modern CPUs"
+          ]
+        },
+        {
+          "moduleId": "dsa-special-complexity-specialized-theory",
+          "slug": "000_003_specialized-and-theoretical-complexity-types",
+          "title": "Space Complexity Types, Recurrence/Amortized Methods, P vs NP, Pseudo-Polynomial & Optimization Patterns",
+          "level": "Intermediate to Advanced",
+          "estimatedHours": 5,
+          "tags": [
+            "space-complexity-classes",
+            "call-stack",
+            "master-theorem",
+            "amortized-cost",
+            "p-vs-np",
+            "np-complete",
+            "np-hard",
+            "pseudo-polynomial",
+            "optimization"
+          ],
+          "difficulty": "Advanced",
+          "difficultyIndex": 3,
+          "summary": "Deep-dive into every specialized complexity classification beyond simple loops: all Space Complexity tiers from O(1) Morris Traversal to O(n·2ⁿ) Bitmask DP, Master Theorem & Amortized potential proofs, Theoretical Complexity Classes (P, NP, co-NP, NP-Complete, NP-Hard, PSPACE, FPT, Pseudo-Polynomial), and step-by-step optimizations transforming O(n²)/O(2ⁿ) code into O(n)/O(log n).",
+          "learningOutcomes": [
+            "Classify Space Complexity from O(1) in-place & O(log n) tail recursion up to O(n·2ⁿ) DP tables",
+            "Solve recurrence complexities via Master Theorem & Recursion Trees and prove O(1) amortized push",
+            "Differentiate P, NP, co-NP, NP-Complete, NP-Hard, and Pseudo-Polynomial time (e.g., O(n·W) Knapsack)",
+            "Refactor slow quadratic and exponential algorithms down to linear or logarithmic complexity"
+          ],
+          "topics": [
+            "All Space Complexity Types: O(1) In-Place, O(log n) Stack, O(n), O(n²) & O(n·2ⁿ)",
+            "Recurrence & Amortized Complexities: Master Theorem & Aggregate/Banker/Potential",
+            "Complexity Theory Classes: P, NP, co-NP, NP-Complete, NP-Hard, PSPACE & Pseudo-Polynomial",
+            "Optimization Case Studies: Transforming O(n²) & O(2ⁿ) into O(n) & O(log n)"
+          ],
+          "miniProjects": [
+            "4-Way Fibonacci & Two-Sum Complexity Upgrade Benchmark in C"
+          ],
+          "exercises": {
+            "mcq": 120,
+            "coding": 10,
+            "proofs": 8
+          },
+          "assessment": {
+            "type": "Advanced Space, Amortized & P/NP Mastery Exam",
+            "passScore": 75
+          },
+          "useCases": [
+            "Identifying NP-Complete constraints in scheduling/routing so you switch to heuristics or DP",
+            "Eliminating stack overflow and heap thrashing in embedded or systems C code"
+          ],
+          "careerSkills": [
+            "Recognizing pseudo-polynomial algorithms cleanly",
+            "Engineering time-space trade-offs in production systems"
+          ],
+          "commonMistakes": [
+            "Claiming NP stands for 'Non-Polynomial' (it means Nondeterministic Polynomial — verifiable in P)",
+            "Thinking 0/1 Knapsack O(n*W) proves P = NP (it is Pseudo-Polynomial in numeric magnitude W)",
+            "Ignoring O(n) recursion stack space when analyzing recursive DFS or unbalanced QuickSort"
+          ]
+        }
+      ]
+    },
+    {
       "segmentId": "segment-1-linear",
       "title": "Segment 1 - Linear Data Structures & Memory Foundations",
       "level": "Foundational to Intermediate",
@@ -257,7 +443,11 @@
           "topics": [
             "Tree Anatomy & Invariants: Root, leaves, height, depth, subtrees, and binary tree strict properties",
             "Recursive & Iterative Traversals: Inorder, Preorder, Postorder, and Level-Order (using dynamic queue)",
-            "Binary Search Tree (BST) Operations: Insertion, Search, and 3-Case Deletion using Inorder Predecessor/Successor",
+            "Binary Search Tree (General): Ordering Invariants, (Min, Max) Subtree Bounds, Skewness & Validation",
+            "BST Insertion: Recursive & Iterative Build, Input Order Impact & Duplicate Handling",
+            "BST Searching: Hit/Miss Lookup, Min/Max, Floor/Ceil & Comparison Trace Tables",
+            "BST Node Deletion Masterclass: All 8 Combinations, Step-by-Step Visuals & Pen-and-Paper Guide",
+            "BST Unified Operations Lab: Combined Insertion, Search & 3-Case Deletion Interactive Workbench",
             "AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)",
             "Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies",
             "Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees",
@@ -287,6 +477,68 @@
             "Forgetting to update parent pointers or heights during AVL rotation phase",
             "Memory leak when deleting a BST node with 2 children (freeing the wrong node)",
             "Infinite recursion in tree traversals due to missing NULL base condition check"
+          ]
+        },
+        {
+          "moduleId": "dsa-avl-trees",
+          "slug": "002_001b_avl-self-balancing-trees",
+          "title": "AVL Self-Balancing Trees: Balance Factor, Rotations, Deletion & Height Proofs",
+          "level": "Intermediate to Advanced",
+          "estimatedHours": 6,
+          "tags": [
+            "avl-tree",
+            "self-balancing",
+            "balance-factor",
+            "ll-rr-rotations",
+            "lr-rl-rotations",
+            "fibonacci-avl",
+            "cascading-deletion"
+          ],
+          "difficulty": "Advanced",
+          "difficultyIndex": 3,
+          "summary": "Dedicated deep-dive module on AVL Self-Balancing Binary Search Trees in C: Balance Factor math, Fibonacci height proofs, Single (LL/RR) and Double (LR/RL) O(1) rotations, single-rotation AVL insertion, cascading O(log N) AVL deletion, 64-bit struct padding, and 12 C practical projects.",
+          "learningOutcomes": [
+            "Calculate node Balance Factor (BF = H(Left) - H(Right)) and prove the O(log N) Fibonacci height bound",
+            "Implement O(1) Single Rotations (LL RightRotate, RR LeftRotate) with proper T2 transfer and height update order",
+            "Implement Double Rotations (LR and RL) as two single steps and apply the middle-value exam shortcut",
+            "Write complete recursive AVL Insertion and cascading multi-rotation AVL Deletion in C",
+            "Compare AVL Trees vs Plain BSTs vs Red-Black Trees and optimize 64-bit struct byte alignment"
+          ],
+          "topics": [
+            "AVL Fundamentals, Balance Factor & Fibonacci Minimum Nodes Proof (h <= 1.44 log2 N)",
+            "Single Rotations Deep Dive: LL (Right Rotate) & RR (Left Rotate) with Subtree T2 Transfer",
+            "Double Rotations Deep Dive: LR (Left-Right) & RL (Right-Left) & Middle-Node Exam Shortcut",
+            "AVL Insertion Masterclass: Bottom-Up Rebalancing & Step-by-Step Build Lab",
+            "AVL Deletion Masterclass: L0/L+1/L-1/R0/R-1/R+1 Cases & Multi-Rotation Cascades",
+            "Complexity Proofs, 64-Bit Memory Padding & AVL vs Plain BST vs Red-Black Decision Matrix",
+            "Pen & Paper Exam Lab & Classroom Dialogue: 13-Key University Trace & Notebook Rules",
+            "Practical Coding Lab & Projects: 12 Comprehensive AVL C Practical Questions with Solutions"
+          ],
+          "miniProjects": [
+            "Order-Statistic AVL Dictionary with O(log N) K-th Smallest Queries in C"
+          ],
+          "exercises": {
+            "mcq": 16,
+            "coding": 12,
+            "diagnostics": 6
+          },
+          "assessment": {
+            "type": "AVL Rotations & Deletion Rebalancing Exam",
+            "passScore": 75
+          },
+          "useCases": [
+            "Read-heavy in-memory database indexes and symbol lookup dictionaries",
+            "Guaranteed O(log N) latency engines where worst-case skewness is unacceptable"
+          ],
+          "careerSkills": [
+            "Self-balancing invariant maintenance",
+            "O(1) pointer rotation & subtree splicing",
+            "Memory-aligned tree struct design"
+          ],
+          "commonMistakes": [
+            "Updating parent height BEFORE child height inside rightRotate / leftRotate",
+            "Using insertion key comparisons instead of getBF(child) inside AVL deletion",
+            "Mixing height(NULL)=0 with leaf height=0 in the same implementation"
           ]
         },
         {

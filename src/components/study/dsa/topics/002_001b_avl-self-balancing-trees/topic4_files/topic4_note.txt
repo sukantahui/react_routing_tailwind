@@ -1,0 +1,22 @@
+================================================================================
+TOPIC 4: AVL DELETION & MULTI-ROTATION REBALANCING
+================================================================================
+1. WHY AVL DELETION DIFFERS FROM AVL INSERTION:
+   • Insertion needs AT MOST ONE rotation event (single or double).
+   • Deletion CAN shrink the rotated subtree's height by 1 (in L+1, L-1, R-1,
+     R+1 cases), forcing higher ancestors ALL THE WAY TO THE ROOT to rotate!
+   • Total worst-case rotations on a single AVL delete: O(log N).
+
+2. WHY DO WE CHECK `getBF(root->left)` INSTEAD OF `key`?
+   On deletion, `key` is GONE, so we inspect the surviving taller child's BF:
+   • When `bf > +1` (deletion shrunk right subtree):
+       - `getBF(left) >= 0` (L0 or L+1): RightRotate(root)
+       - `getBF(left) < 0`  (L-1):       LeftRotate(left) + RightRotate(root)
+   • When `bf < -1` (deletion shrunk left subtree):
+       - `getBF(right) <= 0` (R0 or R-1): LeftRotate(root)
+       - `getBF(right) > 0`  (R+1):       RightRotate(right) + LeftRotate(root)
+
+3. NOTE ON L0 / R0:
+   If `getBF(child) == 0`, a Single Rotation restores balance AND keeps the
+   subtree height unchanged (stopping propagation upward immediately!).
+================================================================================

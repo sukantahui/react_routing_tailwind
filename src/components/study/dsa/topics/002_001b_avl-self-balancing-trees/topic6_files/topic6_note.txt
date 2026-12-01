@@ -1,0 +1,20 @@
+================================================================================
+TOPIC 6: PEN-AND-PAPER EXAM MASTERCLASS FOR AVL TREES
+================================================================================
+1. THE 4-STEP NOTEBOOK METHOD FOR BUILDING AN AVL TREE IN AN EXAM:
+   Step 1: Draw the BST step cleanly for the next key.
+   Step 2: Walk back UP ONLY along the insertion path to the Root, writing
+           (HL - HR) beside each node you pass.
+   Step 3: The FIRST node hitting +2 or -2 is your pivot P:
+           • Look at the NEXT TWO steps you took from P toward the new leaf!
+           • Left-Left   -> LL (Single Right Rotation at P)
+           • Right-Right -> RR (Single Left Rotation at P)
+           • Left-Right  -> LR (Middle child of those 3 rises above P & child!)
+           • Right-Left  -> RL (Middle child of those 3 rises above P & child!)
+   Step 4: Redraw cleanly with updated BFs before inserting the next key!
+
+2. EXAM GOLDEN SANITY CHECKS:
+   • Every node's BF MUST be in {-1, 0, +1} at the end of EVERY step.
+   • Inorder traversal of your final drawing MUST match sorted input!
+   • For full exam marks, ALWAYS circle the `+2`/`-2` pivot and label "LL / RR / LR / RL Rotation" beside your arrow!
+================================================================================

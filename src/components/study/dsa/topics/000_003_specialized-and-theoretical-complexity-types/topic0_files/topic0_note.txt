@@ -1,0 +1,31 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.3 · TOPIC 0
+ALL SPACE COMPLEXITY TYPES IN DETAIL: O(1) TO O(N * 2^N)
+================================================================================
+
+1. O(1) — CONSTANT AUXILIARY SPACE (Strictly In-Place)
+   - Fixed scalar variables / registers regardless of N.
+   - Examples: Heap Sort, Insertion Sort, Two-Pointer scan, Morris Tree Traversal,
+               Rolling 2-variable Fibonacci DP, Fixed `freq[26]` ASCII histogram.
+
+2. O(log N) — LOGARITHMIC CALL-STACK SPACE
+   - Balanced recursion depth `log2(N)`: Binary Search (rec), Balanced QuickSort,
+     Segment Tree query recursion, AVL Tree traversal/insert.
+   - Tip: In QuickSort, always recurse into the SMALLER partition first & loop on larger
+     so worst-case stack stays strictly O(log N) instead of O(N)!
+
+3. O(N) — LINEAR SPACE
+   - Heap buffers proportional to N: Merge Sort `temp[N]`, Hash Maps, Counting Sort,
+     Adjacency List for sparse graphs O(V + E), DFS/BFS on skewed graphs or wide BFS queues.
+
+4. O(N^2) — QUADRATIC SPACE (Hits RAM Limits Around N ~ 8,000 - 15,000!)
+   - 2D DP tables (LCS, Edit Distance, Matrix Chain), Dense Adjacency Matrix `int adj[V][V]`.
+   - 10,000 x 10,000 `int` = 400 MB! Roll 2D DP rows `dp[2][N]` down to O(N) whenever possible.
+
+5. O(2^N) & O(N * 2^N) — EXPONENTIAL BITMASK / SUBSET MEMORY
+   - Storing ALL subsets (`2^N`) or Held-Karp TSP DP table `dp[1 << N][N]`.
+   - At N = 22: `22 * 2^22 * 4 bytes = 369 MB`! That is why Bitmask DP usually limits N <= 20!
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

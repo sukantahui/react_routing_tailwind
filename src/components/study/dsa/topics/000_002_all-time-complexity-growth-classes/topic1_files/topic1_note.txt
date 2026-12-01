@@ -1,0 +1,31 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.2 · TOPIC 1
+CONSTANT & SUBLINEAR COMPLEXITIES: O(1), O(alpha(n)), O(log log n), O(log n), O(sqrt(n))
+================================================================================
+
+1. O(1) — CONSTANT COMPLEXITY
+   Meaning: Execution steps stay FIXED even if N grows from 10 to 10 billion.
+   Examples: `arr[i]`, stack `push()`/`pop()`, linked list `insertFront()`, hash lookup (avg), `a ^ b`.
+
+2. O(alpha(n)) / O(log* n) — INVERSE ACKERMANN & ITERATED LOGARITHM
+   Meaning: How many times you apply log2() before dropping <= 1 (`log*(65536) = 4`, `log*(2^65536) = 5`).
+   Examples: Disjoint Set Union (Union-Find) using Union by Rank + Path Compression.
+
+3. O(log log n) — DOUBLE LOGARITHMIC
+   Meaning: Problem size takes SQUARE ROOT each step (`n -> sqrt(n) -> n^(1/4)`), or loop SQUARES (`i = i * i`).
+   Even for N = 2^64 (1.8 x 10^19), log2(log2(2^64)) = log2(64) = 6 steps!
+   Examples: Interpolation Search (uniformly distributed sorted array), Van Emde Boas trees.
+
+4. O(log n) — LOGARITHMIC
+   Meaning: Problem size HALVES (or divides by constant k >= 2) each iteration.
+   Doubling N adds ONLY +1 operation! N = 1,000 -> ~10 steps; N = 1,000,000 -> ~20 steps.
+   Examples: Binary Search, AVL / Red-Black Tree lookup, Heap insert/pop, Fast Power `a^b mod m`.
+
+5. O(sqrt(n)) — SQUARE ROOT (SUBLINEAR POLYNOMIAL)
+   Meaning: Loops stop once `d * d > n` (divisors come in pairs `d` and `n/d`), or arrays split into sqrt(n) blocks.
+   N = 1,000,000 -> ~1,000 steps; N = 10^14 -> ~10^7 steps (still under 0.2 sec!).
+   Examples: Primality Trial Division, All-Divisors listing, Jump Search, Sqrt Decomposition.
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

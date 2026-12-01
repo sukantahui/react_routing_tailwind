@@ -1,303 +1,363 @@
 const questions = [
   {
     id: 1,
-    question: "Why do production AVL Tree implementations cache `int height;` inside every `AVLNode` struct instead of computing subtree height dynamically on demand?",
+    question: "What is the primary condition that defines a valid Binary Search Tree (BST)?",
     options: [
-      "Caching `node->height` makes `height(node)` and `get_balance(node)` run in `O(1)` time, keeping AVL insertion and deletion strictly `O(log N)` instead of degrading to `O(N)` per operation",
-      "Because C forbids recursive helper functions inside binary tree programs",
-      "Because `node->height` automatically sorts duplicate keys in `O(1)` time",
-      "Because `malloc()` cannot allocate structs smaller than 16 bytes"
+      "For every node N, all keys in its left subtree are strictly less than N.data, and all keys in its right subtree are strictly greater than N.data",
+      "Every node must have exactly two children except leaves",
+      "The height of the left and right subtrees must differ by at most 1 at all times",
+      "All leaf nodes must be located on the same horizontal level"
     ],
-    answer: "Caching `node->height` makes `height(node)` and `get_balance(node)` run in `O(1)` time, keeping AVL insertion and deletion strictly `O(log N)` instead of degrading to `O(N)` per operation",
-    explanation: "Without caching, checking the balance factor at each ancestor requires traversing every node in its left and right subtrees, turning an `O(log N)` insert into `O(N)`."
+    answer: "For every node N, all keys in its left subtree are strictly less than N.data, and all keys in its right subtree are strictly greater than N.data",
+    explanation: "This invariant must hold recursively for every single node in the tree. Because of this property, an Inorder Traversal (Left → Root → Right) always produces keys in strictly ascending sorted order."
   },
   {
     id: 2,
-    question: "What is the time complexity of calling a naive recursive `recalc_height(node)` function inside `get_balance(node)` during a single AVL insertion on an N-node tree?",
+    question: "What does an Inorder Traversal (Left → Root → Right) of a valid Binary Search Tree produce?",
     options: [
-      "`O(N)` per insertion, because summing subtree traversals along the ancestor path back to the root visits `1 + 3 + ... + N = O(N)` nodes",
-      "`O(1)` amortized time",
-      "`O(log log N)` time",
-      "`O(1)` worst-case time because recursion stops at leaves"
+      "Keys sorted in strictly ascending non-decreasing order",
+      "Keys sorted in strictly descending order",
+      "Keys arranged by tree level from root to leaf",
+      "A pseudo-random distribution of keys depending on insertion order"
     ],
-    answer: "`O(N)` per insertion, because summing subtree traversals along the ancestor path back to the root visits `1 + 3 + ... + N = O(N)` nodes",
-    explanation: "At depth `k` from the root, `recalc_height(node)` visits `N / 2^k` nodes; summing the geometric series from leaf to root yields `O(N)` work per insert."
+    answer: "Keys sorted in strictly ascending non-decreasing order",
+    explanation: "Because the BST invariant guarantees that left subtree < root < right subtree, recursively processing left subtree, then current root, then right subtree guarantees mathematical non-decreasing sorted order in O(N) time."
   },
   {
     id: 3,
-    question: "If you insert `N` keys sequentially into an AVL tree using naive recursive `recalc_height()` instead of a cached `node->height` field, what does the total build time degrade to?",
+    question: "What is the worst-case time complexity of searching for a key in an unbalanced (skewed) BST with N nodes?",
     options: [
-      "`O(N^2)` quadratic time instead of `O(N log N)`",
-      "`O(N)` linear time",
-      "`O(log N)` logarithmic time",
-      "`O(N log N)` with a 2x constant factor"
+      "O(N)",
+      "O(log N)",
+      "O(1)",
+      "O(N log N)"
     ],
-    answer: "`O(N^2)` quadratic time instead of `O(N log N)`",
-    explanation: "When each of the `N` insertions costs `O(k)` work for the current tree size `k`, the total sum `1 + 2 + ... + N` explodes to `O(N^2)`."
+    answer: "O(N)",
+    explanation: "If keys are inserted in sequential order (e.g. 10, 20, 30, 40, 50), the BST degrades into a linear chain/linked list of height N. Searching for the deepest element requires visiting every node, yielding O(N) worst-case time."
   },
   {
     id: 4,
-    question: "In `right_rotate(AVLNode *y)` (where `x = y->left` becomes the new subtree root and `y` becomes `x->right`), in what exact order MUST `height` be updated?",
+    question: "In BST deletion Case 1 (Leaf Node with 0 children), what are the exact memory and pointer operations performed?",
     options: [
-      "Update `y->height` FIRST, then update `x->height` SECOND",
-      "Update `x->height` FIRST, then update `y->height` SECOND",
-      "Only update `x->height` because `y->height` never changes",
-      "Neither needs updating because rotations preserve total node count"
+      "Call free(root) and return NULL so the parent pointer is reset to NULL",
+      "Replace node's value with 0 and leave memory allocated",
+      "Find the inorder successor and copy its value to the parent",
+      "Shift all downstream nodes up by one level in memory"
     ],
-    answer: "Update `y->height` FIRST, then update `x->height` SECOND",
-    explanation: "After `x->right = y`, `y` is a child of `x`. Since `x->height = 1 + max(height(x->left), height(y))`, `y->height` must already reflect its new children (`T2` and `T3`) before `x->height` is computed."
+    answer: "Call free(root) and return NULL so the parent pointer is reset to NULL",
+    explanation: "Because a leaf has no children, removing it has zero downstream impact on the tree structure. The node memory is deallocated with free(root), and returning NULL allows the calling parent link (e.g. parent->left or parent->right) to cleanly unhook the node."
   },
   {
     id: 5,
-    question: "What happens if a programmer accidentally updates `x->height` BEFORE `y->height` inside `right_rotate(AVLNode *y)`?",
+    question: "Why does Case 1 (Leaf deletion) have zero cascading structural side effects on the rest of the tree?",
     options: [
-      "`x->height` reads the stale pre-rotation `y->height`, silently corrupting Balance Factors along the ancestor chain",
-      "The C compiler refuses to compile with a syntax error",
-      "The tree automatically converts into a Min-Heap",
-      "No harm occurs because `x->height` and `y->height` are always equal"
+      "Because the leaf has degree 0 (both left and right child pointers are NULL), so no subtrees exist below it to reattach",
+      "Because leaf nodes do not occupy memory on the heap",
+      "Because the parent node is automatically deleted along with the leaf",
+      "Because the operating system handles subtree rebalancing in hardware"
     ],
-    answer: "`x->height` reads the stale pre-rotation `y->height`, silently corrupting Balance Factors along the ancestor chain",
-    explanation: "Because `y` was previously the parent, its old `y->height` is typically larger than its post-rotation height; reading that stale value poisons `x->height` and all ancestors above `x`."
+    answer: "Because the leaf has degree 0 (both left and right child pointers are NULL), so no subtrees exist below it to reattach",
+    explanation: "A leaf node is a terminal vertex in the tree hierarchy. Severing the link from its parent isolates only the leaf node itself without orphaning any descendant subtrees."
   },
   {
     id: 6,
-    question: "In `left_rotate(AVLNode *x)` (where `y = x->right` rises above `x` so `y->left = x`), which node's height must be recalculated first?",
+    question: "In BST deletion Case 2 (Node with 1 child), how is the deleted node bypassed without losing its descendant subtree?",
     options: [
-      "`x->height` first (the new child), then `y->height` (the new parent)",
-      "`y->height` first, then `x->height`",
-      "Only `T2->height` needs recalculation",
-      "`x->height` stays unchanged while `y->height` decreases by 2"
+      "The parent pointer is linked directly to the deleted node's single child (left or right), and the deleted node is freed",
+      "The entire subtree rooted at that node is recursively deallocated",
+      "The child node is copied into root and the entire tree is rebalanced",
+      "A dummy node is inserted in place of the deleted node"
     ],
-    answer: "`x->height` first (the new child), then `y->height` (the new parent)",
-    explanation: "After `left_rotate`, `x` is the left child of `y`, so `y->height` depends directly on the updated `x->height`."
+    answer: "The parent pointer is linked directly to the deleted node's single child (left or right), and the deleted node is freed",
+    explanation: "By capturing `temp = root->left ? root->left : root->right`, freeing `root`, and returning `temp`, the grandparent adopts the single grandchild directly. The BST invariant is preserved because all values in that child's subtree already satisfied the ancestor's comparison bound."
   },
   {
     id: 7,
-    question: "Which pair of `AVLNode` field orders minimizes struct padding on a standard 64-bit LP64 Linux/macOS system (4-byte `int`, 8-byte pointers)?",
+    question: "In C, what is the exact code pattern for Subcase 2A when the target node has ONLY a left child (`root->right == NULL`)?",
     options: [
-      "`struct AVLNode { int key; int height; struct AVLNode *left; struct AVLNode *right; };` (24 bytes, zero padding)",
-      "`struct AVLNode { int key; struct AVLNode *left; struct AVLNode *right; int height; };` (24 bytes, zero padding)",
-      "`struct AVLNode { struct AVLNode *left; int key; struct AVLNode *right; int height; };` (24 bytes, zero padding)",
-      "All struct field orders occupy exactly 16 bytes on 64-bit systems"
+      "BSTNode* temp = root->left; free(root); return temp;",
+      "BSTNode* temp = root->right; free(root); return temp;",
+      "free(root->left); root->left = NULL; return root;",
+      "root->data = root->left->data; free(root->left); return root;"
     ],
-    answer: "`struct AVLNode { int key; int height; struct AVLNode *left; struct AVLNode *right; };` (24 bytes, zero padding)",
-    explanation: "Keeping the two 4-byte `int` fields (`key` and `height`) contiguous lets them share one 8-byte aligned word (4+4+8+8 = 24 bytes). Splitting them around pointers inserts 4 bytes of padding after each `int`, inflating the struct to 32 bytes!"
+    answer: "BSTNode* temp = root->left; free(root); return temp;",
+    explanation: "We save the pointer to the non-null left child into `temp`, deallocate `root` memory via `free(root)`, and return `temp` so the caller's pointer (`parent->left` or `parent->right`) directly references the promoted child."
   },
   {
     id: 8,
-    question: "In `answer21.c` and `answer22.c`, `create_avl_node()` initializes `node->height = 1` and `height(NULL)` returns `0`. If a teammate instead uses `height(NULL) = -1` and `leaf->height = 0`, what happens to the Balance Factor `height(left) - height(right)`?",
+    question: "Why does directly removing a node with TWO children (Case 3) fail without a replacement strategy?",
     options: [
-      "Both conventions give the exact same Balance Factor `{-1, 0, +1}`, as long as you never mix `0` and `-1` in the same tree",
-      "The `-1` convention reverses the sign of every Balance Factor",
-      "The `-1` convention doubles the number of rotations",
-      "The `0` convention cannot detect RR imbalances"
+      "A parent pointer in a binary tree can only hold ONE address, so it cannot link directly to both left and right child subtrees simultaneously",
+      "Because nodes with two children cannot be freed in C",
+      "Because CPU cache registers overflow when two pointers are severed",
+      "Because the operating system MMU blocks deallocating internal tree nodes"
     ],
-    answer: "Both conventions give the exact same Balance Factor `{-1, 0, +1}`, as long as you never mix `0` and `-1` in the same tree",
-    explanation: "Adding a constant `+1` offset to both `height(left)` and `height(right)` cancels out when subtracting `height(left) - height(right)`, so BF is identical provided the convention is consistent everywhere."
+    answer: "A parent pointer in a binary tree can only hold ONE address, so it cannot link directly to both left and right child subtrees simultaneously",
+    explanation: "A binary tree node has a single link from its parent. If an internal node with two children is removed, two disconnected subtrees are left behind. Therefore, we must replace the node's key with an adjacent sorted key (Inorder Successor or Predecessor) instead of breaking the topology."
   },
   {
     id: 9,
-    question: "What bug occurs if `create_avl_node()` sets `height = 0` for a new leaf while `height(NULL)` ALSO returns `0`?",
+    question: "How do you find the Inorder Successor of a node N in a BST when N has a non-empty right subtree?",
     options: [
-      "A single child and `NULL` both report height `0`, making `1 + max(0, 0) = 1` wrong at the parent and breaking Balance Factor detection for height-2 subtrees",
-      "It saves 4 bytes of heap memory per node",
-      "It automatically enables O(1) Morris traversal",
-      "The tree becomes a valid Red-Black tree"
+      "Traverse to N->right, and then repeatedly follow left pointers until reaching the leftmost node (findMin(N->right))",
+      "Traverse to N->left, and then repeatedly follow right pointers (findMax(N->left))",
+      "Traverse up to the root node and find the maximum element",
+      "Select N->right directly without further traversal"
     ],
-    answer: "A single child and `NULL` both report height `0`, making `1 + max(0, 0) = 1` wrong at the parent and breaking Balance Factor detection for height-2 subtrees",
-    explanation: "If a leaf has height `0`, then `NULL` MUST return `-1` so `1 + max(-1, -1) = 0`. If `NULL` returns `0`, then a leaf MUST start at `1`."
+    answer: "Traverse to N->right, and then repeatedly follow left pointers until reaching the leftmost node (findMin(N->right))",
+    explanation: "The Inorder Successor is the smallest key in the right subtree. Starting at `N->right` and moving `curr = curr->left` until `curr->left == NULL` locates the minimum element in that right subtree."
   },
   {
     id: 10,
-    question: "Why does `insert_avl()` perform AT MOST ONE single rotation (LL/RR) or ONE double rotation (LR/RL) per insertion, whereas `delete_avl()` may perform up to `O(log N)` rotations?",
+    question: "How many children can an Inorder Successor (found via `findMin(root->right)`) have at most?",
     options: [
-      "An insertion increases subtree height by at most 1, so the first rotation restores the subtree's original height; a deletion can shrink a subtree's height even after a rotation, propagating imbalance up to the root",
-      "Deletion never updates `node->height`",
-      "Insertion always puts new keys at the root",
-      "Rotations during insertion are always O(N)"
+      "At most 1 child (which must be a right child, never a left child)",
+      "Exactly 2 children",
+      "Up to 3 children depending on tree depth",
+      "It must always have 0 children (strictly a leaf)"
     ],
-    answer: "An insertion increases subtree height by at most 1, so the first rotation restores the subtree's original height; a deletion can shrink a subtree's height even after a rotation, propagating imbalance up to the root",
-    explanation: "After fixing the lowest unbalanced ancestor on insert, its height returns to its pre-insert value so no higher ancestor's BF changes. On delete, fixing a node can reduce its height by 1, forcing higher ancestors to rebalance too."
+    answer: "At most 1 child (which must be a right child, never a left child)",
+    explanation: "By definition, the minimum node in a right subtree cannot have a left child (if it had a left child, that left child would be smaller!). Therefore, it can only have at most 1 right child, reducing its recursive deletion to Case 1 or Case 2."
   },
   {
     id: 11,
-    question: "In an LR double rotation (`bf > 1 && key > node->left->key`), what two rotations execute and in which order?",
+    question: "How do you find the Inorder Predecessor of a node N in a BST when N has a non-empty left subtree?",
     options: [
-      "`node->left = left_rotate(node->left);` followed by `return right_rotate(node);`",
-      "`node->right = right_rotate(node->right);` followed by `return left_rotate(node);`",
-      "`right_rotate(node)` followed by `left_rotate(node)`",
-      "Two consecutive `left_rotate(node)` calls"
+      "Traverse to N->left, and then repeatedly follow right pointers until reaching the rightmost node (findMax(N->left))",
+      "Traverse to N->right, and then repeatedly follow left pointers (findMin(N->right))",
+      "Traverse up to the tree root and select the left child",
+      "Select N->left directly without further traversal"
     ],
-    answer: "`node->left = left_rotate(node->left);` followed by `return right_rotate(node);`",
-    explanation: "Rotating the left child left straightens the zig-zag into an LL chain, and rotating the imbalanced ancestor right restores balance—updating all three involved nodes' cached heights along the way."
+    answer: "Traverse to N->left, and then repeatedly follow right pointers until reaching the rightmost node (findMax(N->left))",
+    explanation: "The Inorder Predecessor is the largest key in the left subtree. Starting at `N->left` and moving `curr = curr->right` until `curr->right == NULL` locates the maximum element in that left subtree."
   },
   {
     id: 12,
-    question: "If an ultra-compact AVL implementation wants to eliminate the 4-byte `int height` field completely while still avoiding `O(N)` height recalculation, what can each node store instead?",
+    question: "How many children can an Inorder Predecessor (found via `findMax(root->left)`) have at most?",
     options: [
-      "A 2-bit Balance Factor `bf` in `{-1, 0, +1}` (e.g., in a `signed char` or aligned pointer low bits) updated via case analysis during insertion/deletion",
-      "The total number of leaves in the entire program",
-      "A pointer to the `main()` stack frame",
-      "An unsorted linked list of ancestor keys"
+      "At most 1 child (which must be a left child, never a right child)",
+      "Exactly 2 children",
+      "Up to 4 children depending on memory allocation",
+      "It must always have 0 children (strictly a leaf)"
     ],
-    answer: "A 2-bit Balance Factor `bf` in `{-1, 0, +1}` (e.g., in a `signed char` or aligned pointer low bits) updated via case analysis during insertion/deletion",
-    explanation: "Because AVL balance factors only ever take values `-1, 0, +1` (plus temporary `+-2` before rotation), 2 bits suffice—though storing `int height` is far simpler and less bug-prone in C."
+    answer: "At most 1 child (which must be a left child, never a right child)",
+    explanation: "By definition, the maximum node in a left subtree cannot have a right child (if it had a right child, that right child would be larger!). Therefore, it can only have at most 1 left child, reducing its recursive deletion to Case 1 or Case 2."
   },
   {
     id: 13,
-    question: "What is the tight mathematical upper bound on the height `h` of an AVL tree containing `N` nodes?",
+    question: "What are the exact execution steps for Case 3 deletion using Inorder Successor?",
     options: [
-      "`h < 1.44 * log2(N + 2) - 0.328` (strictly `O(log N)`)",
-      "`h <= N` (linear in `N`)",
-      "`h = sqrt(N)`",
-      "`h <= 2^N`"
+      "1) Find succ = findMin(root->right), 2) Copy succ->data to root->data, 3) Recursively delete succ->data from root->right",
+      "1) Free root directly, 2) Move left subtree into right subtree, 3) Return NULL",
+      "1) Swap root with root->right, 2) Delete root->left, 3) Rebalance tree",
+      "1) Find succ = findMax(root->right), 2) Set root->right = NULL, 3) Free succ"
     ],
-    answer: "`h < 1.44 * log2(N + 2) - 0.328` (strictly `O(log N)`)",
-    explanation: "Because the minimum number of nodes in an AVL tree of height `h` grows like Fibonacci numbers `N(h) = N(h-1) + N(h-2) + 1`, height is bounded by `~1.44 log2(N)`."
+    answer: "1) Find succ = findMin(root->right), 2) Copy succ->data to root->data, 3) Recursively delete succ->data from root->right",
+    explanation: "Replacing root's key with its successor key preserves the sorted order invariant across all subtrees. Then deleting the successor from `root->right` is guaranteed to be a simple Case 1 or Case 2 deletion."
   },
   {
     id: 14,
-    question: "In Project 15 (`check_balance` — checking if an arbitrary Binary Tree is height-balanced in `O(N)` time), why does a bottom-up postorder helper return `-1` instead of calling `get_height()` at every node?",
+    question: "How is the Inorder Successor of a node N determined if N does NOT have a right subtree (`N->right == NULL`)?",
     options: [
-      "Returning `-1` bubbles an imbalance signal upward in a single `O(N)` postorder pass, whereas calling `get_height()` top-down at every node takes `O(N^2)` on skewed trees",
-      "Returning `-1` frees all unbalanced nodes automatically",
-      "Because `get_height()` cannot measure right subtrees",
-      "Because `-1` means the tree is a complete binary tree"
+      "It is the lowest ancestor of N whose left child is also an ancestor of N (the closest ancestor where we took a left turn)",
+      "The node has no successor under any circumstances",
+      "It is the leftmost leaf of the entire tree",
+      "It is N's immediate left child"
     ],
-    answer: "Returning `-1` bubbles an imbalance signal upward in a single `O(N)` postorder pass, whereas calling `get_height()` top-down at every node takes `O(N^2)` on skewed trees",
-    explanation: "Bottom-up postorder computes height and checks `|lh - rh| <= 1` in the same recursion frame, visiting each node only once."
+    answer: "It is the lowest ancestor of N whose left child is also an ancestor of N (the closest ancestor where we took a left turn)",
+    explanation: "When stepping up the ancestor chain from N, the first ancestor reached by moving up from its left branch is strictly greater than N and represents the next sequential key in Inorder traversal."
   },
   {
     id: 15,
-    question: "In `insert_avl(node, key)`, what happens if `key == node->key` (a duplicate key) is encountered?",
+    question: "How is the Inorder Predecessor of a node N determined if N does NOT have a left subtree (`N->left == NULL`)?",
     options: [
-      "It returns `node` immediately without allocating a new node or triggering rotations",
-      "It inserts the duplicate into `node->left` and corrupts `node->height`",
-      "It triggers a Double LR rotation",
-      "It frees `node` and returns `NULL`"
+      "It is the lowest ancestor of N whose right child is also an ancestor of N (the closest ancestor where we took a right turn)",
+      "The node has no predecessor under any circumstances",
+      "It is the rightmost leaf of the entire tree",
+      "It is N's immediate right child"
     ],
-    answer: "It returns `node` immediately without allocating a new node or triggering rotations",
-    explanation: "Standard BST/AVL sets disallow duplicate keys; returning `node` directly leaves all subtree heights and balance factors untouched."
+    answer: "It is the lowest ancestor of N whose right child is also an ancestor of N (the closest ancestor where we took a right turn)",
+    explanation: "When stepping up the ancestor chain from N, the first ancestor reached by moving up from its right branch is strictly smaller than N and represents the previous sequential key in Inorder traversal."
   },
   {
     id: 16,
-    question: "In `answer22.c` (AVL Deletion), after deleting a leaf or 1-child node when `root` becomes `NULL`, what guard MUST appear before `root->height = 1 + max(...)`?",
+    question: "What is 'Hibbard Deletion Bias' and why does always using Inorder Successor degrade BST performance over time?",
     options: [
-      "`if (!root) return root;` so we never dereference `NULL` when computing `root->height`",
-      "`free(root);` a second time",
-      "`root->height = -999;`",
-      "`left_rotate(root);`"
+      "Repeatedly replacing deleted nodes with right-subtree successors systematically shrinks right subtrees and makes left subtrees deeper, skewing tree height towards O(N)",
+      "It causes memory fragmentation by repeatedly allocating odd-sized chunks",
+      "It forces the CPU instruction pipeline to stall",
+      "It invalidates the binary search property on leaf nodes"
     ],
-    answer: "`if (!root) return root;` so we never dereference `NULL` when computing `root->height`",
-    explanation: "When a leaf is deleted, `root` becomes `NULL`. Checking `if (!root) return root;` immediately prevents a `SIGSEGV` when updating `root->height`."
+    answer: "Repeatedly replacing deleted nodes with right-subtree successors systematically shrinks right subtrees and makes left subtrees deeper, skewing tree height towards O(N)",
+    explanation: "Thomas Hibbard proved in 1962 that asymmetric deletions using only successors cause random BSTs to lose balance, increasing average depth to O(sqrt(N)) instead of O(log N). Alternating randomly between successor and predecessor mitigates this asymmetry."
   },
   {
     id: 17,
-    question: "In `answer22.c`, why should `delete_avl()` ALSO compute `get_balance(root)` and apply LL/RR/LR/RL rotations right after updating `root->height`?",
+    question: "When deleting the Root Node in C, why is writing `root = deleteNode(root, key)` or passing a double pointer `BSTNode** root` mandatory?",
     options: [
-      "Updating `root->height` alone does not restore `|BF| <= 1`; removing a node can shrink one subtree by 1 and violate the AVL invariant at ancestors",
-      "Because `delete_avl()` only deletes from the left subtree",
-      "Because `height` is ignored during searches",
-      "To convert the tree into a threaded binary tree"
+      "In C, pointers are passed by value; if the root address is freed, the caller's pointer becomes dangling unless updated by returning the new root or modifying *root",
+      "C functions cannot deallocate heap memory without double pointers",
+      "The operating system requires double pointers for all recursive data structures",
+      "To prevent compiler warnings about unused return values"
     ],
-    answer: "Updating `root->height` alone does not restore `|BF| <= 1`; removing a node can shrink one subtree by 1 and violate the AVL invariant at ancestors",
-    explanation: "Deleting from the shorter subtree can raise `|BF|` to `2`. Re-balancing with `left_rotate` / `right_rotate` based on child balance factors (`get_balance(root->left) >= 0`, etc.) restores `O(log N)` height."
+    answer: "In C, pointers are passed by value; if the root address is freed, the caller's pointer becomes dangling unless updated by returning the new root or modifying *root",
+    explanation: "If `root` is deleted, its heap address is invalid. Assigning `root = deleteNode(root, key)` updates the caller's root pointer to the newly promoted root node (or NULL if the tree becomes empty)."
   },
   {
     id: 18,
-    question: "During AVL deletion, when `get_balance(root) > 1` (left-heavy) and `get_balance(root->left) == 0`, which rotation case applies?",
+    question: "What is a 'Dangling Pointer' in the context of BST deletion, and how is it prevented in C?",
     options: [
-      "LL Case (`right_rotate(root)`), because `get_balance(root->left) >= 0` uses a single right rotation",
-      "LR Case (`left_rotate` on left child, then `right_rotate` on root)",
-      "RR Case (`left_rotate(root)`)",
-      "No rotation is needed when the child's BF is `0`"
+      "A pointer that still points to a deallocated memory address after free(); prevented by setting the pointer to NULL immediately after freeing",
+      "A pointer that points to two children simultaneously",
+      "A pointer that has not been initialized with malloc()",
+      "A pointer pointing to read-only program code segment"
     ],
-    answer: "LL Case (`right_rotate(root)`), because `get_balance(root->left) >= 0` uses a single right rotation",
-    explanation: "Notice the critical `>= 0` (not `> 0`) condition in AVL deletion: when the left child has `BF == 0`, a single `right_rotate(root)` reduces height cleanly and leaves the tree balanced."
+    answer: "A pointer that still points to a deallocated memory address after free(); prevented by setting the pointer to NULL immediately after freeing",
+    explanation: "Calling `free(ptr)` marks memory as available to the OS allocator but does not erase the address in `ptr`. Setting `ptr = NULL` ensures that subsequent accidental dereferences trigger a fast, safe crash rather than corrupting memory."
   },
   {
     id: 19,
-    question: "In Project 10 (Validate BST), why is simply checking `node->left->data < node->data && node->data < node->right->data` at every node INCORRECT?",
+    question: "Why must a whole-tree deallocation function `freeTree(root)` use Post-Order Traversal (Left → Right → Root)?",
     options: [
-      "It fails to detect a deeper descendant violating an ancestor's bound (e.g., `25` placed in the right subtree of `15` when both sit inside the left subtree of `20`)",
-      "It runs in `O(N^2)` time",
-      "It fails when the root has two children",
-      "It requires `node->height` to be cached"
+      "It ensures both child subtrees are completely freed before the parent node memory holding their pointers is deallocated",
+      "Pre-order traversal is not supported by standard C recursion",
+      "Post-order traversal is the only traversal that runs in O(log N) time",
+      "Because Inorder traversal reverses pointer directions during deallocation"
     ],
-    answer: "It fails to detect a deeper descendant violating an ancestor's bound (e.g., `25` placed in the right subtree of `15` when both sit inside the left subtree of `20`)",
-    explanation: "Every node must lie strictly within the global `(min_val, max_val)` range inherited from all ancestors above it."
+    answer: "It ensures both child subtrees are completely freed before the parent node memory holding their pointers is deallocated",
+    explanation: "If a parent is freed first (as in Pre-order), its `left` and `right` child pointers become dangling pointers. Accessing them to free children causes Undefined Behavior and memory leaks. Post-order frees children first, then root."
   },
   {
     id: 20,
-    question: "In Project 12 vs Project 13, why is Lowest Common Ancestor (LCA) faster in a balanced BST/AVL tree (`O(log N)`) than in a General Binary Tree (`O(N)`)?",
+    question: "Where does insertion of a new key always take place in a standard Binary Search Tree?",
     options: [
-      "Key ordering lets a BST/AVL tree take a single downward path to the split point (`p < root->key && q > root->key`), whereas a general binary tree must search both left and right subtrees",
-      "A general binary tree has no root pointer",
-      "BST LCA uses a BFS queue of size `N`",
-      "AVL rotations automatically merge `p` and `q` into one node"
+      "As a new leaf node at an empty (NULL) position at the bottom of the tree",
+      "Always at the root, pushing old nodes downward",
+      "At the first available position on level 1",
+      "Randomly replacing an existing leaf"
     ],
-    answer: "Key ordering lets a BST/AVL tree take a single downward path to the split point (`p < root->key && q > root->key`), whereas a general binary tree must search both left and right subtrees",
-    explanation: "In an AVL/BST, you never backtrack or explore the other branch once you know both targets lie on the same side."
+    answer: "As a new leaf node at an empty (NULL) position at the bottom of the tree",
+    explanation: "In standard BST insertion, we follow comparison branches down the tree until reaching a NULL pointer, where we allocate a new `BSTNode` and attach it as a leaf."
   },
   {
     id: 21,
-    question: "In Project 25 (Morris Inorder Traversal), how does it achieve `O(1)` auxiliary space without recursion or an explicit stack?",
+    question: "How do industrial applications handle duplicate keys in a Binary Search Tree?",
     options: [
-      "It temporarily threads the rightmost node of each left subtree (`pred->right = curr`) to return back up after visiting the left subtree, then restores `pred->right = NULL`",
-      "It stores all `N` keys in a global static array",
-      "It overwrites `node->height` with parent addresses",
-      "It deletes each node as soon as it is printed"
+      "By storing a 'count' or 'frequency' integer field within the node struct rather than creating duplicate node vertices",
+      "By inserting duplicate keys only on alternate Fridays",
+      "By ignoring all duplicates silently without recording counts",
+      "By placing duplicates in an external unindexed linked list"
     ],
-    answer: "It temporarily threads the rightmost node of each left subtree (`pred->right = curr`) to return back up after visiting the left subtree, then restores `pred->right = NULL`",
-    explanation: "Every edge is traversed at most 3 times (`O(N)` time), and because threads reuse existing `NULL` right pointers, extra space is strictly `O(1)`."
+    answer: "By storing a 'count' or 'frequency' integer field within the node struct rather than creating duplicate node vertices",
+    explanation: "Adding a `node->count++` field keeps tree height smaller, eliminates duplicate node pointer overhead, and simplifies deletion (decrement count until 0 before structural removal)."
   },
   {
     id: 22,
-    question: "What happens if you pass a binary tree with `100,000` sorted ascending integers (`1, 2, ..., 100000`) into an un-balanced BST vs an AVL Tree with cached `node->height`?",
+    question: "How do you find the Lowest Common Ancestor (LCA) of two values n1 and n2 (where n1 < n2) in a BST?",
     options: [
-      "Unbalanced BST degenerates into a height-100,000 linked chain risking stack overflow and `O(N)` search; AVL keeps height `<= 17` and `O(log N)` search",
-      "Both trees stay at height `17` automatically",
-      "AVL refuses sorted input",
-      "Unbalanced BST uses less time per lookup than AVL"
+      "Start at root: if root->data > n2, step left; if root->data < n1, step right; otherwise root is the LCA",
+      "Traverse all paths using BFS and calculate string edit distance",
+      "Find the maximum node of the left subtree and return its parent",
+      "LCA in a BST cannot be found without parent pointers"
     ],
-    answer: "Unbalanced BST degenerates into a height-100,000 linked chain risking stack overflow and `O(N)` search; AVL keeps height `<= 17` and `O(log N)` search",
-    explanation: "Sorted insertion is the worst case for a plain BST (`h = N`), whereas AVL RR-rotations keep height strictly logarithmic (`1.44 * log2(100002) < 24`, typically ~17)."
+    answer: "Start at root: if root->data > n2, step left; if root->data < n1, step right; otherwise root is the LCA",
+    explanation: "Because of the BST property, the first node where the two search paths diverge (one value is <= root and the other is >= root) is guaranteed to be their Lowest Common Ancestor in O(h) time."
   },
   {
     id: 23,
-    question: "When freeing an entire AVL tree in C via `free_avl_tree(AVLNode **root_ref)`, which traversal order MUST be used?",
+    question: "Why is verifying `node->left->data < node->data < node->right->data` for each node INSUFFICIENT to validate a BST?",
     options: [
-      "Postorder (`left`, then `right`, then `free(*root_ref)` and `*root_ref = NULL`), so children are freed before the parent pointer holding them is destroyed",
-      "Preorder (`free(*root_ref)` first, then recurse on `(*root_ref)->left`)",
-      "Inorder (`left`, then `free(*root_ref)`, then `(*root_ref)->right`)",
-      "Only `free(*root_ref)` is needed because `free()` recursively frees child pointers"
+      "Because a node in the right subtree might have a descendant smaller than an ancestor higher up in the tree (violating the global BST invariant)",
+      "Because the C compiler optimizes away comparison operators in recursive functions",
+      "Because leaf nodes do not have left or right children",
+      "Because BST validation requires calculating tree diameter"
     ],
-    answer: "Postorder (`left`, then `right`, then `free(*root_ref)` and `*root_ref = NULL`), so children are freed before the parent pointer holding them is destroyed",
-    explanation: "Freeing the parent before reading its `left` or `right` pointers is a Use-After-Free bug. Postorder guarantees children are deallocated before the parent."
+    answer: "Because a node in the right subtree might have a descendant smaller than an ancestor higher up in the tree (violating the global BST invariant)",
+    explanation: "A tree like `[20, left: 10, right: 30(left: 5)]` satisfies local checks at every node, but node `5` is in the right subtree of `20` (5 < 20), violating the global BST property. Validation must check that every node falls within `(min_allowed, max_allowed)`."
   },
   {
     id: 24,
-    question: "In the Barrackpore Lab benchmark (`ClassroomLabDialogueSukantaSirDemo.c`), as `N` grows from `15` to `2,047` sorted insertions, what happens to the ratio `(Naive Height Visits) / (Cached Height Reads)`?",
+    question: "What is the auxiliary space complexity of recursive BST Search, Insertion, and Deletion?",
     options: [
-      "It grows rapidly (`2.0x` at `N=15` -> `51.4x` at `N=1023` -> `93.3x` at `N=2047`) because `O(N^2)` outgrows `O(N log N)` linearly with `N / log N`",
-      "It stays constant at `2.0x` for all `N`",
-      "It shrinks toward `1.0x` as `N` grows larger",
-      "Cached reads become slower than naive visits past `N=1000`"
+      "O(h) where h is the tree height, due to recursive call stack frames",
+      "Strictly O(1) under all compiler settings",
+      "O(N^2) because each stack frame clones the tree",
+      "O(log h) using hardware register compression"
     ],
-    answer: "It grows rapidly (`2.0x` at `N=15` -> `51.4x` at `N=1023` -> `93.3x` at `N=2047`) because `O(N^2)` outgrows `O(N log N)` linearly with `N / log N`",
-    explanation: "Dividing `O(N^2)` by `O(N log N)` gives `O(N / log N)` slowdown—every doubling of `N` nearly doubles how much slower naive recalculation runs."
+    answer: "O(h) where h is the tree height, due to recursive call stack frames",
+    explanation: "Each recursive step places a function activation record on the call stack. For a balanced tree, $h = O(\log N)$; for a skewed tree, $h = O(N)$. Iterative implementations can reduce Search/Insert auxiliary space to $O(1)$."
   },
   {
     id: 25,
-    question: "What is the key engineering takeaway from Sukanta Sir's Barrackpore Lab on AVL Height Tracking?",
+    question: "How do you find the Minimum and Maximum keys in a non-empty Binary Search Tree?",
     options: [
-      "Storing `int height` inside each `AVLNode` is a classic space-time tradeoff: 4 bytes of per-node state unlocks `O(1)` balance checks, provided rotations always update the child's height before the parent's",
-      "Never store extra fields in tree structs; always recompute height recursively from leaves",
-      "Skip `NULL` checks on `node->left` and `node->right` to keep `get_balance()` fast",
-      "Only update `root->height` at the very top of the tree after all insertions finish"
+      "Minimum is the leftmost node (`while(curr->left) curr=curr->left`); Maximum is the rightmost node (`while(curr->right) curr=curr->right`)",
+      "Minimum is always the root node; Maximum is the deepest right leaf",
+      "Perform a full Level-Order traversal and find the extremes in an array",
+      "Minimum is found via Preorder; Maximum is found via Postorder"
     ],
-    answer: "Storing `int height` inside each `AVLNode` is a classic space-time tradeoff: 4 bytes of per-node state unlocks `O(1)` balance checks, provided rotations always update the child's height before the parent's",
-    explanation: "Caching `height` locally, keeping `NULL` conventions consistent, updating child before parent on rotation, and freeing postorder are the four pillars of industrial AVL trees in C."
+    answer: "Minimum is the leftmost node (`while(curr->left) curr=curr->left`); Maximum is the rightmost node (`while(curr->right) curr=curr->right`)",
+    explanation: "Due to the BST invariant, smaller keys always lie to the left and larger keys always lie to the right. Following left pointers leads directly to the minimum key in O(h) time."
+  },
+  {
+    id: 26,
+    question: "Given a sorted array of N elements, how do you construct a height-balanced BST with minimal height O(log N)?",
+    options: [
+      "Pick middle element as root, recursively build left subtree from left half, and right subtree from right half (Divide & Conquer in O(N) time)",
+      "Insert elements sequentially from index 0 to N-1 using standard insert()",
+      "Insert elements in reverse order from index N-1 down to 0",
+      "Sort array with HeapSort and link adjacent array slots with pointers"
+    ],
+    answer: "Pick middle element as root, recursively build left subtree from left half, and right subtree from right half (Divide & Conquer in O(N) time)",
+    explanation: "Selecting `mid = (start + end)/2` ensures an equal number of elements in both left and right subtrees at every step, creating a perfectly balanced BST of height floor(log2(N)) in O(N) total time."
+  },
+  {
+    id: 27,
+    question: "What is the primary architectural difference between an unbalanced BST and self-balancing trees like AVL or Red-Black trees?",
+    options: [
+      "Self-balancing trees enforce height/color balance invariants and perform rotations (LL, RR, LR, RL) during insert/delete to guarantee O(log N) worst-case bounds",
+      "Unbalanced BSTs store keys in arrays while AVL trees store keys in hash tables",
+      "AVL trees allow duplicate keys while standard BSTs do not",
+      "Red-Black trees do not require pointers in memory"
+    ],
+    answer: "Self-balancing trees enforce height/color balance invariants and perform rotations (LL, RR, LR, RL) during insert/delete to guarantee O(log N) worst-case bounds",
+    explanation: "A standard BST can degenerate into an O(N) linear list if keys arrive in sorted order. AVL and Red-Black trees monitor balance factors and execute tree rotations in O(1) time to keep height bounded by O(log N)."
+  },
+  {
+    id: 28,
+    question: "On a 64-bit architecture, what is the physical memory size of `struct BSTNode { int data; struct BSTNode *left, *right; }`?",
+    options: [
+      "24 bytes (4 bytes int + 4 bytes padding + 8 bytes left pointer + 8 bytes right pointer)",
+      "12 bytes (4 bytes int + 4 bytes left + 4 bytes right)",
+      "16 bytes exactly with zero padding",
+      "32 bytes due to cache line allocation minimums"
+    ],
+    answer: "24 bytes (4 bytes int + 4 bytes padding + 8 bytes left pointer + 8 bytes right pointer)",
+    explanation: "On 64-bit systems, pointers must align to 8-byte boundaries. The compiler inserts 4 invisible padding bytes after the 4-byte `int` so that `left` starts at an 8-byte aligned offset: 4 + 4(pad) + 8 + 8 = 24 bytes."
+  },
+  {
+    id: 29,
+    question: "How does Level-Order Traversal (Breadth-First Search) differ from Depth-First Traversals (Inorder, Preorder, Postorder)?",
+    options: [
+      "Level-Order visits nodes horizontally level-by-level using an auxiliary FIFO Queue, while DFS traversals use a LIFO Call Stack / recursion",
+      "Level-Order always sorts the tree keys in descending order",
+      "Level-Order only visits leaf nodes",
+      "Level-Order requires O(1) total memory under all circumstances"
+    ],
+    answer: "Level-Order visits nodes horizontally level-by-level using an auxiliary FIFO Queue, while DFS traversals use a LIFO Call Stack / recursion",
+    explanation: "Level-Order pushes root to a queue, then repeatedly dequeues a node, prints its key, and enqueues its left and right children. It explores the tree layer by layer."
+  },
+  {
+    id: 30,
+    question: "Why are Binary Search Trees preferred over sorted arrays for dynamic datasets requiring frequent insertions and deletions?",
+    options: [
+      "BSTs perform dynamic insert/delete in O(h) time by updating pointers without shifting elements, whereas sorted arrays require O(N) data shifts per mutation",
+      "Sorted arrays cannot be searched in logarithmic time",
+      "BSTs require 90% less memory than arrays",
+      "CPUs execute tree dereferences faster than array indexing"
+    ],
+    answer: "BSTs perform dynamic insert/delete in O(h) time by updating pointers without shifting elements, whereas sorted arrays require O(N) data shifts per mutation",
+    explanation: "While sorted arrays allow O(log N) binary search, inserting or deleting an element in the middle requires shifting up to N elements (O(N) memory moves). A BST achieves O(log N) search AND O(log N) dynamic insert/delete without shifting memory buffers."
   }
 ];
 

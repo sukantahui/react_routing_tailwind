@@ -1,0 +1,40 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.2 · TOPIC 2
+LINEAR & QUASILINEAR COMPLEXITIES: O(n), O(n log log n), O(n log n), O(n sqrt(n))
+================================================================================
+
+1. O(n) — LINEAR COMPLEXITY
+   - Visits each item a fixed constant number of times. Doubling N doubles time (2x).
+   - Examples:
+     * Kadane's Maximum Subarray (1 pass, O(1) space)
+     * Two-Pointer pair sum / array reverse
+     * Linear Search (worst case)
+     * BFS / DFS Graph Traversal -> O(V + E)
+     * Counting Sort (when value range k = O(n))
+     * Dutch National Flag 3-way partition
+
+2. O(n log log n) — NEAR-LINEAR SIEVE COMPLEXITY
+   - Sieve of Eratosthenes marks multiples ONLY for primes p <= sqrt(n):
+     Total inner steps = n/2 + n/3 + n/5 + n/7 + ... = O(n log log n)!
+   - Even for n = 10^8, log2(log2(10^8)) < 5!
+
+3. O(n log n) — LINEARITHMIC (QUASILINEAR) GOLD STANDARD
+   - "Process N elements at each of log2(N) recursion/heap levels."
+   - Doubling N multiplies runtime by ~2.1x (barely worse than linear!).
+   - Examples:
+     * Merge Sort (Theta(N log N) guaranteed worst-case)
+     * Heap Sort (Theta(N log N) time, O(1) extra space)
+     * Quick Sort (O(N log N) average)
+     * Comparison sorting theoretical lower bound: log2(N!) = Theta(N log N)
+     * Harmonic nested divisor loop: for(i=1..n) for(j=i..n; j+=i)
+
+4. O(n sqrt(n)) — N-ROOT-N COMPLEXITY
+   - Sits strictly between O(n log n) and O(n^2). Safe up to N ~ 2 x 10^5 in 1s.
+   - Examples:
+     * Mo's Offline Range Query Algorithm (sorting queries by block `L / sqrt(N)`)
+     * Shell Sort (classic Hibbard/basic gap sequences)
+     * Brute factorization of every number 1..N
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

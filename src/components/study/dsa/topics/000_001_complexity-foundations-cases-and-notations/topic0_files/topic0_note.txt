@@ -1,0 +1,37 @@
+================================================================================
+SPECIAL COMPLEXITY SEGMENT · MODULE 0.1 · TOPIC 0
+TIME COMPLEXITY VS SPACE COMPLEXITY (TOTAL, AUXILIARY & CALL STACK)
+================================================================================
+
+1. TIME COMPLEXITY (HOW MANY OPERATIONS?)
+   - Measures how the number of elementary operations (comparisons, swaps,
+     arithmetic, pointer dereferences) grows as input size N grows.
+   - Independent of CPU GHz, compiler optimization, or background load.
+   - Example: Sum an array of N ints -> 1 loop of N iterations -> O(N) Time.
+
+2. SPACE COMPLEXITY (HOW MUCH MEMORY?)
+   Total Space Complexity = Input Space + Auxiliary Space
+
+   A) Input Space:
+      Memory strictly required to store the caller's input (e.g. `int arr[N]` = 4N bytes).
+   B) Auxiliary Space:
+      Extra temporary memory allocated by the algorithm itself:
+      - Local variables (`int i, temp`)
+      - Temporary heap arrays (`malloc(N * sizeof(int))` -> O(N))
+      - Recursive call stack frames (each recursive call pushes a frame!)
+
+3. THE IN-PLACE VS OUT-OF-PLACE RULE
+   - An algorithm is IN-PLACE when Auxiliary Space is O(1) (or O(log N) stack):
+     * Reverse array via left/right swap: Time O(N), Total Space O(N), Aux Space O(1).
+     * Reverse array by allocating `copy[N]`: Time O(N), Aux Space O(N).
+     * Merge Sort uses a `temp[N]` merge buffer: Aux Space O(N).
+     * Quick Sort uses recursion depth O(log N) avg, O(N) worst-case Aux Stack.
+
+4. RECURSIVE CALL STACK TRAP
+   int sum(int arr[], int n) { return n==0 ? 0 : arr[n-1] + sum(arr, n-1); }
+   - No `malloc()` is called! Yet Auxiliary Space is STILL O(N) because N active
+     stack frames sit simultaneously in RAM until recursion unwinds.
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================
