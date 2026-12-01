@@ -1,16 +1,167 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Subject: Data Structures & Algorithms in C
-Module: Heaps, Priority Queues & Huffman Coding
-Topic 0: Binary Heap Representation in 1D Arrays (Parent/Child Index Math)
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+Module 002_002: Heaps, Priority Queues & Huffman Coding
+Topic 0: Binary Heap Representation in 1D Arrays (Zero-Based Indexing Math)
+Mentor: Sukanta Hui (Barrackpore, West Bengal, India)
 ================================================================================
 
-1. INDEX FORMULAS (0-INDEXED)
+1. PLAIN-ENGLISH ANALOGY: THE NUMBERED APARTMENT BUILDING
 --------------------------------------------------------------------------------
-Parent Index:      (i - 1) / 2
-Left Child Index:  2 * i + 1
-Right Child Index: 2 * i + 2
+Imagine a tournament bracket or a corporate hierarchy drawn as a family tree,
+except every floor fills strictly from left to right with zero empty seats
+before opening the next floor down.
+
+Because there are NO gaps in any floor (a Complete Binary Tree), you do not
+need expensive `struct Node *left, *right` street-address pointers to find
+relatives! Instead, you number the rooms sequentially starting at Room 0:
+
+  Level 0 (1 room):   [0]
+  Level 1 (2 rooms):  [1] [2]
+  Level 2 (4 rooms):  [3] [4] [5] [6]
+  Level 3 (8 rooms):  [7] [8] [9] ...
+
+Just by knowing someone's room number `i`, instant arithmetic tells you
+where their boss (parent) and two direct reports (left and right children)
+live in a single flat 1D array `heap[0 .. N-1]`.
+
+
+2. WHY A BINARY HEAP FITS PERFECTLY IN A 1D ARRAY
+--------------------------------------------------------------------------------
+A Binary Heap satisfies TWO strict invariants:
+  (A) Shape Property (Complete Binary Tree):
+      Every level is completely filled except possibly the deepest level,
+      which is filled strictly from LEFT to RIGHT without holes.
+  (B) Heap-Order Property:
+      - Min-Heap: For every node i > 0,  heap[(i - 1) / 2] <= heap[i]
+      - Max-Heap: For every node i > 0,  heap[(i - 1) / 2] >= heap[i]
+
+Because of Property (A), level-order (BFS) traversal maps the tree 1-to-1
+onto array indices 0, 1, 2, ..., N-1 with ZERO wasted slots!
+
+
+3. ZERO-BASED INDEXING FORMULAS (0 .. N-1)
+--------------------------------------------------------------------------------
+Given a node at 0-based index `i`:
+
+  +----------------------+----------------------+------------------------------+
+  | Relationship         | Formula              | Boundary Guard               |
+  +----------------------+----------------------+------------------------------+
+  | Parent               | (i - 1) / 2          | Valid ONLY if i > 0          |
+  | Left Child           | 2 * i + 1            | Valid ONLY if 2 * i + 1 < N  |
+  | Right Child          | 2 * i + 2            | Valid ONLY if 2 * i + 2 < N  |
+  | Left Sibling (if R)  | i - 1                | Valid if i > 0 and i is even |
+  | Right Sibling (if L) | i + 1                | Valid if i is odd and i+1<N  |
+  +----------------------+----------------------+------------------------------+
+
+Why does `2 * i + 1` work?
+  Notice how many nodes exist BEFORE node `i`!
+  In level-order, every node `k < i` occupies 2 child slots ahead of `i`'s
+  children. Plus root `[0]` itself takes 1 slot:
+    - Nodes ahead of `i` = `i` nodes -> they claim `2 * i` child slots.
+    - Root `[0]` claims slot `0`.
+    - Therefore `i`'s left child lands right at `1 + 2 * i = 2 * i + 1`!
+    - And `i`'s right child lands right next to it at `2 * i + 2`!
+
+
+4. WORKED TRACE EXAMPLE (MIN-HEAP, N = 10)
+--------------------------------------------------------------------------------
+Tree View (shown as [index]=value):
+
+                  [0]=7
+                /       \
+            [1]=9        [2]=12
+           /     \      /      \
+       [3]=21  [4]=18 [5]=55  [6]=35
+       /    \    /
+   [7]=64 [8]=42 [9]=29
+
+Flat 1D Array View:
+  Index:   0    1    2    3    4    5    6    7    8    9
+  Value: [ 7 |  9 | 12 | 21 | 18 | 55 | 35 | 64 | 42 | 29 ]
+
+Verification Table:
+  i=0 (7)  : Parent = NONE (root) | Left = 2(0)+1 = [1]=9   | Right = 2(0)+2 = [2]=12
+  i=1 (9)  : Parent = (1-1)/2=[0] | Left = 2(1)+1 = [3]=21  | Right = 2(1)+2 = [4]=18
+  i=2 (12) : Parent = (2-1)/2=[0] | Left = 2(2)+1 = [5]=55  | Right = 2(2)+2 = [6]=35
+  i=3 (21) : Parent = (3-1)/2=[1] | Left = 2(3)+1 = [7]=64  | Right = 2(3)+2 = [8]=42
+  i=4 (18) : Parent = (4-1)/2=[1] | Left = 2(4)+1 = [9]=29  | Right = 2(4)+2 = 10 (OUT!)
+  i=5..9   : Leaves! Both 2*i+1 >= 10 and 2*i+2 >= 10.
+
+
+5. INTERNAL NODES VS LEAF NODES BOUNDARY THEOREM
+--------------------------------------------------------------------------------
+For a 0-based Complete Binary Tree of size N (with N >= 1):
+  - Internal (Non-Leaf) Nodes: indices `0` through `(N / 2) - 1`
+  - Leaf Nodes:                indices `N / 2` through `N - 1`
+  - Last Internal Node:        index `(N / 2) - 1` (which is also `parent(N - 1)`)
+
+Why?
+  The very first node that has NO left child satisfies:
+      2 * i + 1 >= N   ==>   2 * i >= N - 1   ==>   i >= ceil((N - 1) / 2) = floor(N / 2).
+  In C integer arithmetic, `N / 2` (for N >= 0) equals `floor(N / 2)`!
+  Example (N = 10):
+    Internal = [0 .. 4] (5 nodes)
+    Leaves   = [5 .. 9] (5 nodes) -> roughly HALF of all nodes are leaves!
+
+
+6. 0-BASED VS 1-BASED INDEXING COMPARISON
+--------------------------------------------------------------------------------
+  Property              0-Based [0..N-1]          1-Based [1..N] (Index 0 unused)
+  ------------------------------------------------------------------------------
+  Root Index            0                         1
+  Parent of i           (i - 1) / 2               i / 2   (or i >> 1)
+  Left Child of i       2 * i + 1                 2 * i   (or i << 1)
+  Right Child of i      2 * i + 2                 2 * i + 1 ((i << 1) | 1)
+  Last Internal Node    (N / 2) - 1               N / 2
+  Memory Overhead       0 wasted elements         1 sentinel slot wasted at [0]
+  Standard in C/C++/JS  YES (matches C arrays)    Common in textbooks / heapsort
+
+
+7. MEMORY & CACHE ADVANTAGE OVER POINTER-BASED TREES
+--------------------------------------------------------------------------------
+Pointer Tree Node on 64-bit C:
+  struct Node { int val; struct Node *left; struct Node *right; };
+  Size = 4B (val) + 4B (padding) + 8B (left) + 8B (right) = 24 bytes/node!
+  Plus malloc metadata (~16B) and scattered heap addresses -> frequent L1 cache misses.
+
+1D Array Binary Heap in C:
+  int *data = malloc(N * sizeof(int));
+  Size = 4 bytes/node (6x smaller!).
+  Sequential indices sit in the SAME 64-byte CPU L1 cache line (16 ints/line),
+  delivering dramatic hardware prefetching and zero pointer-dereference overhead.
+
+
+8. CRITICAL CORNER CASES & C TRAPS
+--------------------------------------------------------------------------------
+1) The `(0 - 1) / 2` C Truncation Trap:
+   In C, integer division truncates toward ZERO: `(-1) / 2 == 0`, NOT `-1`!
+   If you forget `if (i > 0)` before `parentIndex(i)`, a loop like
+   `while (heap[parent(i)] > heap[i])` will inspect `heap[0]` against `heap[0]`.
+   Always guard with `if (i <= 0)`!
+
+2) Single-Child Internal Node (When N is EVEN):
+   When N is even (e.g., N = 10), the last internal node `i = (N / 2) - 1 = 4`
+   has a LEFT child (`2*4 + 1 = 9 < 10`) but NO right child (`2*4 + 2 = 10 == N`).
+   Always check `left < N` and `right < N` independently!
+
+3) Signed Integer Overflow in `2 * i + 1`:
+   If `i > (INT_MAX - 2) / 2`, computing `2 * i + 1` directly overflows signed `int`
+   (Undefined Behavior in C). Use `i < (size - 1) / 2` or `size_t` for huge buffers.
+
+4) Empty Heap (N = 0) & Single-Element Heap (N = 1):
+   At N = 1, `N / 2 == 0`, so leaf range starts at 0 -> root `[0]` is ALSO a leaf!
+
+
+9. COMPLEXITY SUMMARY
+--------------------------------------------------------------------------------
+  Operation                        Time Complexity     Auxiliary Space
+  --------------------------------------------------------------------
+  Locate Parent / Left / Right     O(1)                O(1)
+  Check Leaf vs Internal Node      O(1)                O(1)
+  Peek Root (Min or Max)           O(1)                O(1)
+  Storage for N Keys               O(N) build/alloc    O(N) contiguous, 0 ptrs
+  Random Insert / Delete (next)    O(log N)            O(1) iterative
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

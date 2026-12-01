@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "Which ordering principle defines the Queue Abstract Data Type (ADT)?",
+    options: [
+      "FIFO (First-In, First-Out) — elements leave in the exact order they arrived",
+      "LIFO (Last-In, First-Out) — the newest element leaves first",
+      "Priority-only — the largest integer always leaves first",
+      "Random Access — any middle index is removed directly"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "FIFO (First-In, First-Out) — elements leave in the exact order they arrived",
+    explanation: "A Queue inserts at the rear (`enqueue`) and removes from the front (`dequeue`), ensuring the earliest inserted item is served first (FIFO)."
   },
   {
-    "id": 2,
-    "question": "In \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "In a naive non-shifting Linear Array Queue of capacity MAX = 5 (indices 0..4), suppose `front = 2` and `rear = 4`. What happens when you call `enqueue(60)`?",
+    options: [
+      "It reports Overflow (False Full) because `rear == MAX - 1`, even though slots 0 and 1 are empty",
+      "It automatically wraps `rear` to index 0 and stores 60",
+      "It shifts indices 2..4 down to 0..2 and stores 60 at index 3",
+      "It overwrites index 4 with 60 without warning"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "It reports Overflow (False Full) because `rear == MAX - 1`, even though slots 0 and 1 are empty",
+    explanation: "A naive linear queue checks `rear == MAX - 1`. Since `rear` is 4, it falsely declares the queue full even though two slots at the front (0 and 1) are unused."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Stacks, Queues & Priority Buffers\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "What name is given to the problem where a linear array queue rejects new insertions while empty slots still exist before `front`?",
+    options: [
+      "Rightward Drift (False Full)",
+      "Stack Underflow",
+      "Pointer Inversion",
+      "Hash Collision"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "Rightward Drift (False Full)",
+    explanation: "Because both `front` and `rear` only increment rightward in a non-shifting linear queue, vacated slots below `front` become unreachable, causing a 'False Full' state."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "If you fix linear queue drift by shifting all remaining elements one position left on every `dequeue()`, what is the time complexity of `dequeue()` for N elements?",
+    options: [
+      "O(N) — up to N - 1 elements must be copied each time",
+      "O(1) — shifting happens in constant time",
+      "O(log N) — binary shifting cuts copies in half",
+      "O(N^2) — every dequeue scans the array twice"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "O(N) — up to N - 1 elements must be copied each time",
+    explanation: "Shifting elements `arr[1..rear]` one index left after removing `arr[0]` requires moving up to N - 1 items per dequeue, degrading `dequeue()` from O(1) to O(N)."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "Why is shifting on `dequeue()` called 'The Shifting Dilemma' in array-based queues?",
+    options: [
+      "Without shifting you waste vacated front space; with shifting you lose O(1) dequeue performance",
+      "Shifting corrupts the integer values stored in the array",
+      "C arrays do not allow reading index `i + 1` inside a loop",
+      "Shifting forces `enqueue()` to run in O(N) time instead of O(1)"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "Without shifting you waste vacated front space; with shifting you lose O(1) dequeue performance",
+    explanation: "In a straight linear array, you seem forced to choose between wasting space (no shifting) and wasting O(N) time (shifting). Circular modulo indexing solves both in O(1)!"
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "In a Circular Queue of capacity `MAX = 5` (indices 0..4), if `rear = 4`, what does `(rear + 1) % MAX` evaluate to?",
+    options: [
+      "0",
+      "5",
+      "4",
+      "1"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "0",
+    explanation: "`(4 + 1) % 5 = 5 % 5 = 0`. The modulo operator wraps `rear` seamlessly from the end of the array back to index 0."
   },
   {
-    "id": 7,
-    "question": "In \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "In a Circular Queue with sentinel initialization (`front = -1`, `rear = -1`), what is the exact condition for `isFull()` when capacity is `MAX`?",
+    options: [
+      "front != -1 && (rear + 1) % MAX == front",
+      "rear == MAX - 1",
+      "front == 0 && rear == MAX - 1",
+      "front == rear"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "front != -1 && (rear + 1) % MAX == front",
+    explanation: "A circular queue is full whenever the next slot after `rear` (modulo MAX) collides with `front`. Checking `rear == MAX - 1` would wrongly block wrap-around."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "With `MAX = 5`, `front = 2`, and `rear = 4` in a Circular Queue, how many elements are currently stored and is the queue full?",
+    options: [
+      "3 elements (at slots 2, 3, 4); NOT full because `(4 + 1) % 5 = 0 != 2`",
+      "5 elements; FULL because `rear == MAX - 1`",
+      "2 elements; NOT full",
+      "3 elements; FULL because `front > 0`"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "3 elements (at slots 2, 3, 4); NOT full because `(4 + 1) % 5 = 0 != 2`",
+    explanation: "Slots 2, 3, and 4 hold 3 elements, while slots 0 and 1 are empty. Since `(4 + 1) % 5 = 0` is not equal to `front` (2), 2 more items can still be enqueued!"
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "Continuing from `MAX = 5`, `front = 2`, `rear = 4`, you call `enqueue(60)` and then `enqueue(70)` on the Circular Queue. Where are 60 and 70 stored?",
+    options: [
+      "60 at slot 0 and 70 at slot 1, leaving `front = 2` and `rear = 1`",
+      "60 at slot 5 and 70 at slot 6",
+      "60 at slot 0, and `enqueue(70)` fails with Overflow",
+      "60 at slot 1 and 70 at slot 0"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "60 at slot 0 and 70 at slot 1, leaving `front = 2` and `rear = 1`",
+    explanation: "First `(4 + 1) % 5 = 0` stores 60 at index 0 (`rear = 0`). Next `(0 + 1) % 5 = 1` stores 70 at index 1 (`rear = 1`). Now all 5 slots (2, 3, 4, 0, 1) are full!"
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "In the state `MAX = 5`, `front = 2`, `rear = 1` (all 5 slots occupied), what does `(rear + 1) % MAX == front` evaluate to?",
+    options: [
+      "(1 + 1) % 5 == 2 -> True (TRUE FULL)",
+      "(1 + 1) % 5 == 2 -> False",
+      "(2 + 1) % 5 == 1 -> False",
+      "Overflow is impossible when `rear < front`"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "(1 + 1) % 5 == 2 -> True (TRUE FULL)",
+    explanation: "When `rear = 1` and `front = 2`, `(1 + 1) % 5 = 2 == front`. All 5 slots are genuinely occupied, so this is a True Full condition."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "During `dequeue()` in a sentinel-based Circular Queue (`front = -1, rear = -1` when empty), what must you do when `front == rear` before removal?",
+    options: [
+      "Return `arr[front]` and reset both `front = -1` and `rear = -1`",
+      "Increment `front = (front + 1) % MAX` and leave `rear` unchanged",
+      "Decrement `rear` by 1",
+      "Report Underflow because `front == rear` means empty"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "Return `arr[front]` and reset both `front = -1` and `rear = -1`",
+    explanation: "When `front == rear` (and not `-1`), there is exactly ONE element left in the queue. Removing it makes the queue empty, so both indices must reset to `-1`."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "In a Circular Queue (`MAX = 5`), if `front = 4` and there are 3 elements (`4, 0, 1`), how does `front` update when you `dequeue()` one element?",
+    options: [
+      "front = (front + 1) % 5 = 0",
+      "front = front + 1 = 5",
+      "front = (front - 1) % 5 = 3",
+      "front resets to -1"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "front = (front + 1) % 5 = 0",
+    explanation: "Just like `rear`, `front` also wraps around using `(front + 1) % MAX`. From index 4, `(4 + 1) % 5` moves `front` to index 0."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "When `front = 3`, `rear = 1`, and `MAX = 5` in a non-empty Circular Queue, why does the naive formula `rear - front + 1` fail to give the element count?",
+    options: [
+      "It produces `1 - 3 + 1 = -1` (negative) because `rear` has wrapped ahead of `front`",
+      "It always returns `MAX`",
+      "It skips slot 0 in the count",
+      "Integer division rounds it to 0"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "It produces `1 - 3 + 1 = -1` (negative) because `rear` has wrapped ahead of `front`",
+    explanation: "When `rear < front`, `rear - front + 1` becomes negative. The correct wrap-safe formula for a non-empty circular queue is `(rear - front + MAX) % MAX + 1`."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "Using `(rear - front + MAX) % MAX + 1`, how many elements are in a Circular Queue with `MAX = 5`, `front = 3`, and `rear = 1`?",
+    options: [
+      "4 elements (slots 3, 4, 0, 1)",
+      "2 elements (slots 1, 3)",
+      "3 elements (slots 3, 4, 0)",
+      "5 elements (slots 0..4)"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "4 elements (slots 3, 4, 0, 1)",
+    explanation: "`(1 - 3 + 5) % 5 + 1 = 3 % 5 + 1 = 3 + 1 = 4`. Indeed, slots 3, 4, 0, and 1 hold 4 items."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "What happens if you enqueue into an EMPTY Circular Queue (`front == -1, rear == -1`) and forget the `if (front == -1)` check, running `rear = (rear + 1) % MAX` directly?",
+    options: [
+      "`rear` becomes `(-1 + 1) % MAX = 0`, but `front` stays `-1`, corrupting `isEmpty()` and `dequeue()`",
+      "Both `front` and `rear` automatically become 0",
+      "The program fails to compile",
+      "It writes to `arr[-1]`"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "`rear` becomes `(-1 + 1) % MAX = 0`, but `front` stays `-1`, corrupting `isEmpty()` and `dequeue()`",
+    explanation: "If `front` remains `-1` after inserting the first item, `isEmpty()` (`front == -1`) will still return true and `dequeue()` will fail!"
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "In the alternative 'Sacrifice 1 Slot' Circular Queue convention (`front = 0, rear = 0` initially, empty when `front == rear`, full when `(rear + 1) % MAX == front`), how many items can a size-5 array hold?",
+    options: [
+      "4 items (`MAX - 1`), because 1 slot is kept empty to distinguish Full from Empty",
+      "5 items (`MAX`), using all 5 slots",
+      "3 items (`MAX - 2`)",
+      "6 items (`MAX + 1`)"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "4 items (`MAX - 1`), because 1 slot is kept empty to distinguish Full from Empty",
+    explanation: "If all 5 slots were filled starting from `front = 0, rear = 0`, `rear` would equal `front` again, making Full indistinguishable from Empty without a sentinel or size counter."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "How can you avoid BOTH the `-1` sentinel checks AND sacrificing a slot in a Circular Queue?",
+    options: [
+      "Maintain an explicit `int size` (or `count`) counter initialized to 0",
+      "Allocate an array of size `MAX / 2`",
+      "Sort the array after every `enqueue()`",
+      "Use a `float` index instead of `int`"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "Maintain an explicit `int size` (or `count`) counter initialized to 0",
+    explanation: "Tracking `size` (increment on enqueue, decrement on dequeue) makes `isEmpty()` simply `size == 0` and `isFull()` simply `size == MAX`, using all `MAX` slots cleanly."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "What is the time complexity of `enqueue()`, `dequeue()`, and `peek()` in a Circular Array Queue?",
+    options: [
+      "O(1) for all three operations",
+      "O(1) for `enqueue()` and `peek()`, O(N) for `dequeue()`",
+      "O(N) for `enqueue()`, O(1) for `dequeue()` and `peek()`",
+      "O(log N) for all three operations"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "O(1) for all three operations",
+    explanation: "Each operation performs only a constant number of index arithmetic steps (`(idx + 1) % MAX`) and array accesses—no loops or shifting."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "What is the correct way to print all elements of a non-empty Circular Queue from oldest (`front`) to newest (`rear`)?",
+    options: [
+      "Start at `i = front`, print `arr[i]`, stop if `i == rear`, else advance `i = (i + 1) % MAX`",
+      "Loop `for (i = 0; i <= rear; i++)`",
+      "Loop `for (i = front; i <= rear; i++)`",
+      "Loop `for (i = rear; i >= front; i--)`"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Start at `i = front`, print `arr[i]`, stop if `i == rear`, else advance `i = (i + 1) % MAX`",
+    explanation: "Because `rear` may have wrapped behind `front` (`rear < front`), a standard `i <= rear` loop misses everything or prints nothing. Always step circularly with `(i + 1) % MAX`."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "If `MAX` is a power of 2 (e.g., `MAX = 8`), which bitwise expression is equivalent to `(rear + 1) % 8` for non-negative `rear`?",
+    options: [
+      "(rear + 1) & (MAX - 1), i.e., `(rear + 1) & 7`",
+      "(rear + 1) | MAX",
+      "(rear + 1) ^ MAX",
+      "rear >> 1"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "(rear + 1) & (MAX - 1), i.e., `(rear + 1) & 7`",
+    explanation: "When `MAX` is a power of 2, `x % MAX` equals `x & (MAX - 1)`. High-performance kernel and embedded ring buffers often use bitmasks for this reason."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "In C, why should you call `free(q->data)` BEFORE `free(q)` when destroying a dynamically allocated CircularQueue struct?",
+    options: [
+      "Because freeing `q` first causes a use-after-free when reading `q->data`, or leaks `q->data` if skipped",
+      "Because `free(q)` automatically deletes `q->data` too",
+      "Because `free()` only works on `int*` pointers",
+      "The order does not matter at all in C"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Because freeing `q` first causes a use-after-free when reading `q->data`, or leaks `q->data` if skipped",
+    explanation: "Once `free(q)` runs, accessing `q->data` is undefined behavior (use-after-free). Always free inner owned allocations (`q->data`) before freeing the outer struct (`q`)."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "What does `peek()` (also called `frontElement()`) do on a Queue, and what happens if the queue is empty?",
+    options: [
+      "Returns `arr[front]` without modifying `front` or `rear`; reports Underflow/error if empty",
+      "Removes and returns `arr[front]`",
+      "Returns `arr[rear]` and decrements `rear`",
+      "Clears the queue and returns 0"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "Returns `arr[front]` without modifying `front` or `rear`; reports Underflow/error if empty",
+    explanation: "`peek()` inspects the next item to be served without removing it. Calling it on an empty queue (`front == -1`) is an invalid/underflow access."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Queue ADT & The Shifting Dilemma: Why linear array queues waste space and how Circular Queue modulo math ((rear + 1) % MAX) solves it\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "In a Circular Queue with `MAX = 6`, starting empty (`front = -1, rear = -1`), you perform: Enqueue(1), Enqueue(2), Enqueue(3), Dequeue(), Enqueue(4), Enqueue(5), Enqueue(6), Dequeue(). What are `(front, rear)` now?",
+    options: [
+      "front = 2, rear = 5",
+      "front = 1, rear = 5",
+      "front = 2, rear = 0",
+      "front = 0, rear = 4"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "front = 2, rear = 5",
+    explanation: "Trace: Enq 1(0,0), Enq 2(0,1), Enq 3(0,2), Deq->1(1,2), Enq 4(1,3), Enq 5(1,4), Enq 6(1,5), Deq->2(2,5). Notice `rear` reaches 5 and `front` is 2."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "Continuing from Question 23 (`MAX = 6`, `front = 2`, `rear = 5`), if you now call `Enqueue(7)` and `Enqueue(8)`, what are `(front, rear)`?",
+    options: [
+      "front = 2, rear = 1",
+      "front = 2, rear = 0",
+      "Overflow on `Enqueue(7)`",
+      "front = 0, rear = 1"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "front = 2, rear = 1",
+    explanation: "From `rear = 5`: `Enqueue(7)` sets `rear = (5 + 1) % 6 = 0`. `Enqueue(8)` sets `rear = (0 + 1) % 6 = 1`. Both succeed because slots 0 and 1 were free!"
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "Which real-world system directly relies on a fixed-size Circular Queue (ring buffer) with O(1) wrap-around?",
+    options: [
+      "Keyboard input buffers, OS Round-Robin schedulers, and audio/network packet ring buffers",
+      "Recursive backtracking in a maze (uses a Stack)",
+      "Undo/Redo history in a text editor (uses Stacks)",
+      "Binary Search on a sorted static file"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Keyboard input buffers, OS Round-Robin schedulers, and audio/network packet ring buffers",
+    explanation: "Ring buffers are ubiquitous in hardware I/O, OS scheduling, and streaming audio/network queues because they provide predictable O(1) speed with zero dynamic heap churn."
   }
 ];
 

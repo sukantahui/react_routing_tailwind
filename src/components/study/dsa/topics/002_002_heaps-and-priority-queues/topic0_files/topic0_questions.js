@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "Why can a Binary Heap be stored inside a flat 1D array without any left or right child pointers?",
+    options: [
+      "Because a Binary Heap is always a Complete Binary Tree with no gaps between levels from left to right",
+      "Because every node in a Binary Heap has at most one child",
+      "Because Binary Heaps are always sorted in ascending order from index 0 to N - 1",
+      "Because C compilers automatically convert tree structs into contiguous arrays"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Because a Binary Heap is always a Complete Binary Tree with no gaps between levels from left to right",
+    explanation: "A Complete Binary Tree fills every level completely except possibly the last level, which fills strictly from left to right. This guarantees a gapless 1-to-1 level-order mapping onto array indices 0..N-1."
   },
   {
-    "id": 2,
-    "question": "In \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "In a 0-based 1D array representation of a Binary Heap, what is the index of the left child of a node at index i?",
+    options: [
+      "2 * i + 1",
+      "2 * i",
+      "2 * i + 2",
+      "(i - 1) / 2"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "2 * i + 1",
+    explanation: "In 0-based indexing, root is at 0, its children are at 1 and 2. For any node at index i, its left child is at 2 * i + 1 and its right child is at 2 * i + 2."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Heaps, Priority Queues & Huffman Coding\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "In a 0-based Binary Heap array, what is the index of the right child of a node at index i?",
+    options: [
+      "2 * i + 2",
+      "2 * i + 1",
+      "2 * i - 1",
+      "(i + 1) / 2"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "2 * i + 2",
+    explanation: "Since the left child of node i resides at 2 * i + 1, the right child immediately follows it in level-order at 2 * i + 2."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "For any non-root node at 0-based index i (where i > 0) in a Binary Heap array, which expression computes its parent index using integer division?",
+    options: [
+      "(i - 1) / 2",
+      "i / 2",
+      "(i + 1) / 2",
+      "2 * i - 1"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "(i - 1) / 2",
+    explanation: "Both a left child (2p + 1) and a right child (2p + 2) satisfy ((child - 1) / 2) == p under integer floor division for p >= 0."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "In a 0-based Binary Heap containing N = 11 elements (indices 0..10), what are the parent, left child, and right child indices of the node at index 4?",
+    options: [
+      "Parent: 1, Left: 9, Right: 10",
+      "Parent: 2, Left: 8, Right: 9",
+      "Parent: 1, Left: 8, Right: 9",
+      "Parent: 2, Left: 9, Right: 10"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "Parent: 1, Left: 9, Right: 10",
+    explanation: "Parent = (4 - 1) / 2 = 3 / 2 = 1. Left = 2 * 4 + 1 = 9. Right = 2 * 4 + 2 = 10. All three are within [0..10]."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "What happens in C if you evaluate the 0-based parent formula (i - 1) / 2 when i = 0 without guarding for the root?",
+    options: [
+      "It evaluates to 0 because C integer division truncates -1 / 2 toward zero",
+      "It evaluates to -1, triggering an automatic array bounds exception",
+      "It wraps around to INT_MAX",
+      "It causes a compile-time error"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "It evaluates to 0 because C integer division truncates -1 / 2 toward zero",
+    explanation: "In C, (-1) / 2 truncates toward zero and yields 0, NOT -1. If a sift-up loop fails to check i > 0, it will compare heap[0] with itself or misbehave."
   },
   {
-    "id": 7,
-    "question": "In \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "In a 0-based Binary Heap of size N, which index range contains ONLY leaf nodes (nodes with zero children)?",
+    options: [
+      "N / 2 to N - 1",
+      "0 to (N / 2) - 1",
+      "(N / 2) + 1 to N - 1",
+      "N - 2 to N - 1"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "N / 2 to N - 1",
+    explanation: "A node at index i is a leaf iff its left child 2 * i + 1 >= N, which reduces to i >= floor(N / 2). Thus indices N / 2 through N - 1 are all leaves."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "In a 0-based Binary Heap with N = 12 nodes, which index is the LAST internal (non-leaf) node?",
+    options: [
+      "5",
+      "6",
+      "4",
+      "11"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "5",
+    explanation: "Internal nodes occupy indices 0 to (N / 2) - 1. For N = 12, (12 / 2) - 1 = 5. Notice index 5 has left child 11 (< 12) and no right child (12 >= 12)."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "If a 0-based Binary Heap has an EVEN number of elements N (for example N = 10), what is true about its last internal node at index (N / 2) - 1?",
+    options: [
+      "It has a left child at index N - 1, but NO right child",
+      "It has a right child, but NO left child",
+      "It has both a left child and a right child",
+      "It is actually a leaf node with zero children"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "It has a left child at index N - 1, but NO right child",
+    explanation: "For even N, let i = (N / 2) - 1. Then 2*i + 1 = N - 1 (valid last element), while 2*i + 2 = N (out of bounds). That single-child node is a classic corner case!"
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "Given a 0-based Binary Heap array [5, 12, 9, 20, 15, 18, 10], which element is at index 2 and what is its right child?",
+    options: [
+      "Value at index 2 is 9, and its right child is 10 at index 6",
+      "Value at index 2 is 12, and its right child is 15 at index 4",
+      "Value at index 2 is 9, and its right child is 18 at index 5",
+      "Value at index 2 is 5, and its right child is 9 at index 2"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "Value at index 2 is 9, and its right child is 10 at index 6",
+    explanation: "Index 2 holds 9. Its left child is at 2 * 2 + 1 = 5 (value 18), and its right child is at 2 * 2 + 2 = 6 (value 10)."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "How can you tell purely from a 0-based index i (where i > 0) whether node i is a LEFT child or a RIGHT child of its parent?",
+    options: [
+      "If i is odd, it is a left child; if i is even, it is a right child",
+      "If i is even, it is a left child; if i is odd, it is a right child",
+      "If i is divisible by 3, it is a left child",
+      "It cannot be determined without reading the parent value"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "If i is odd, it is a left child; if i is even, it is a right child",
+    explanation: "Left children have the form 2 * p + 1 (always odd), while right children have the form 2 * p + 2 = 2 * (p + 1) (always even for i > 0)."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "If node i is a LEFT child (i > 0 and i is odd) in a 0-based Binary Heap of size N, which index holds its right sibling (if present)?",
+    options: [
+      "i + 1 (provided i + 1 < N)",
+      "i - 1",
+      "2 * i + 1",
+      "(i + 1) / 2"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "i + 1 (provided i + 1 < N)",
+    explanation: "Since left child = 2p + 1 and right child = 2p + 2, the right sibling is always directly adjacent at index i + 1 in the flat array."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "In a 0-based array, how does a 1D Binary Heap save memory compared to a pointer-based binary tree node struct on a 64-bit system?",
+    options: [
+      "It stores only the key (e.g., 4 bytes per int) with zero 8-byte left/right pointers and zero struct padding",
+      "It compresses integers into 1-bit flags",
+      "It stores only leaf nodes and recomputes internal nodes on the fly",
+      "It allocates all nodes inside CPU registers rather than RAM"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "It stores only the key (e.g., 4 bytes per int) with zero 8-byte left/right pointers and zero struct padding",
+    explanation: "A pointer-based node on 64-bit C typically needs 4B int + 4B padding + 8B left + 8B right = 24 bytes plus malloc headers, whereas a flat int array uses only 4 bytes per element."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "Why does traversing from parent to children in a 1D array heap achieve superior CPU cache performance compared to linked tree nodes?",
+    options: [
+      "Elements are stored in contiguous memory addresses, allowing 64-byte L1 cache lines and hardware prefetching to serve nearby levels rapidly",
+      "Arrays bypass virtual memory translation completely",
+      "Linked tree nodes cannot be stored in RAM",
+      "Array indexing runs on the GPU instead of the CPU"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "Elements are stored in contiguous memory addresses, allowing 64-byte L1 cache lines and hardware prefetching to serve nearby levels rapidly",
+    explanation: "Contiguous array storage places multiple adjacent heap nodes (such as siblings and top levels) inside the same 64-byte cache line, avoiding pointer-chasing L1 cache misses."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "Which of the following 0-based arrays satisfies the Min-Heap order invariant (parent <= children for every node)?",
+    options: [
+      "[4, 10, 7, 15, 12, 9, 20]",
+      "[4, 10, 7, 8, 12, 9, 20]",
+      "[10, 4, 7, 15, 12, 9, 20]",
+      "[4, 10, 7, 15, 12, 6, 20]"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "[4, 10, 7, 15, 12, 9, 20]",
+    explanation: "Check internal nodes: index 0 (4) <= 10, 7; index 1 (10) <= 15, 12; index 2 (7) <= 9, 20. Every other option has a child smaller than its parent."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "Which of the following 0-based arrays satisfies the Max-Heap order invariant (parent >= children for every node)?",
+    options: [
+      "[50, 35, 40, 20, 30, 15, 25]",
+      "[50, 35, 40, 38, 30, 15, 25]",
+      "[50, 35, 40, 20, 30, 45, 25]",
+      "[35, 50, 40, 20, 30, 15, 25]"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "[50, 35, 40, 20, 30, 15, 25]",
+    explanation: "Index 0 (50) >= 35, 40; index 1 (35) >= 20, 30; index 2 (40) >= 15, 25. All parent-child pairs obey Max-Heap order."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "If you store a Binary Heap using 1-based indexing [1..N] (leaving index 0 unused) instead of 0-based [0..N-1], what do the parent and left child formulas become?",
+    options: [
+      "Parent: i / 2, Left Child: 2 * i",
+      "Parent: (i - 1) / 2, Left Child: 2 * i + 1",
+      "Parent: (i + 1) / 2, Left Child: 2 * i - 1",
+      "Parent: i / 2, Left Child: 2 * i + 2"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "Parent: i / 2, Left Child: 2 * i",
+    explanation: "With root at index 1, children are at 2 and 3, so left = 2*i, right = 2*i + 1, and parent = i / 2, at the cost of one unused slot at index 0."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "In a 0-based Complete Binary Tree of N = 15 nodes (indices 0..14), what is the height of the tree (root at level 0)?",
+    options: [
+      "3",
+      "4",
+      "2",
+      "7"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "3",
+    explanation: "Levels 0, 1, 2, 3 hold 1 + 2 + 4 + 8 = 15 nodes. Therefore floor(log2(15)) = 3, with leaves at indices 7..14 on level 3."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "In a 0-based Binary Heap of size N, at which array index does Level L (where Level 0 is the root) begin?",
+    options: [
+      "2^L - 1",
+      "2^L",
+      "2^(L - 1)",
+      "2^L + 1"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "2^L - 1",
+    explanation: "Levels 0 through L - 1 contain 1 + 2 + ... + 2^(L-1) = 2^L - 1 nodes. Hence the first node of Level L sits at index 2^L - 1 (e.g., Level 0->0, Level 1->1, Level 2->3, Level 3->7)."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "Using 0-based indexing, which formula finds the index of the GRANDPARENT of node i (assuming i >= 3)?",
+    options: [
+      "((i - 1) / 2 - 1) / 2",
+      "(i - 2) / 4",
+      "i / 4",
+      "(i - 1) / 4"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "((i - 1) / 2 - 1) / 2",
+    explanation: "Applying parent(parent(i)) yields ((i - 1) / 2 - 1) / 2. For instance, at i = 7, parent is 3 and grandparent is (3 - 1) / 2 = 1. Note that (i - 3) / 4 also simplifies to the same value for i >= 3."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "In C, why is checking left < size safer with i < (size - 1) / 2 or size_t when size is near INT_MAX?",
+    options: [
+      "Because computing 2 * i + 1 directly can cause signed integer overflow (Undefined Behavior in C)",
+      "Because C arrays do not support multiplication inside brackets",
+      "Because 2 * i + 1 always returns a negative float",
+      "Because size - 1 converts signed ints to pointers"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Because computing 2 * i + 1 directly can cause signed integer overflow (Undefined Behavior in C)",
+    explanation: "If i is larger than (INT_MAX - 1) / 2, evaluating 2 * i + 1 overflows signed int before the < size comparison runs, causing undefined behavior."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "When N = 1 in a 0-based Binary Heap, how many internal nodes and how many leaf nodes exist?",
+    options: [
+      "0 internal nodes and 1 leaf node (index 0)",
+      "1 internal node (index 0) and 0 leaf nodes",
+      "1 internal node and 1 leaf node",
+      "0 internal nodes and 0 leaf nodes"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "0 internal nodes and 1 leaf node (index 0)",
+    explanation: "Using the boundary formula, internal range is [0 .. (1/2) - 1] which is empty, and leaf range is [1/2 .. 0] = [0 .. 0]. Index 0 is both root and leaf."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Binary Heap Representation in 1D Arrays: Zero-based indexing math for parents and children\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "Where is the MINIMUM element guaranteed to reside in a 0-based Max-Heap of size N (assuming distinct elements)?",
+    options: [
+      "Somewhere among the leaf indices N / 2 through N - 1",
+      "Always at index N - 1",
+      "Always at index 1 or index 2",
+      "Always at index (N / 2) - 1"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Somewhere among the leaf indices N / 2 through N - 1",
+    explanation: "In a Max-Heap, every internal node is greater than its children, so the global minimum cannot be an internal node and must lie in the leaf half [N / 2 .. N - 1]—though not necessarily at N - 1."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "What is the time complexity to locate the parent, left child, and right child of any node at index i in a 1D array Binary Heap?",
+    options: [
+      "O(1) constant time",
+      "O(log N) logarithmic time",
+      "O(N) linear time",
+      "O(N log N) time"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "O(1) constant time",
+    explanation: "Parent (i - 1) / 2, left 2 * i + 1, and right 2 * i + 2 are pure arithmetic offsets on a contiguous array, executing in O(1) constant time."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "In a 0-based Min-Heap, if a node at index i = 7 has value 15, what must be true about the values at indices 3, 1, and 0?",
+    options: [
+      "arr[0] <= arr[1] <= arr[3] <= 15",
+      "arr[0] >= arr[1] >= arr[3] >= 15",
+      "arr[3] must be strictly less than arr[1]",
+      "No relationship exists because index 7 is on a different level"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "arr[0] <= arr[1] <= arr[3] <= 15",
+    explanation: "Tracing parents upward from i = 7 gives (7-1)/2 = 3, (3-1)/2 = 1, and (1-1)/2 = 0. By the Min-Heap invariant along every root-to-node path, ancestors must be <= descendants."
   }
 ];
 

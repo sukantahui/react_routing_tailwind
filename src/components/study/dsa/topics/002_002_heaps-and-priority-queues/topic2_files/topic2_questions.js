@@ -1,303 +1,328 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    level: "basic",
+    question: "In Floyd's bottom-up buildHeap algorithm on a 0-based array of size N, which indices represent leaf nodes that can be skipped completely?",
+    options: [
+      "Indices from floor(N / 2) to N - 1",
+      "Indices from 0 to floor(N / 2) - 1",
+      "Only the last two indices N - 2 and N - 1",
+      "All odd indices in the array"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Indices from floor(N / 2) to N - 1",
+    explanation: "In a 0-based binary heap, index i has left child at 2*i + 1. Whenever i >= floor(N / 2), 2*i + 1 >= N, so the node has no children and is a trivial 1-element heap."
   },
   {
-    "id": 2,
-    "question": "In \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    level: "basic",
+    question: "What is the starting index of the backward loop in 0-based Floyd's bottom-up buildHeap for N >= 2 elements?",
+    options: [
+      "(N / 2) - 1",
+      "N / 2",
+      "N - 1",
+      "0"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "(N / 2) - 1",
+    explanation: "The last element in a 0-based array is at index N - 1. Its parent is at ((N - 1) - 1) / 2 = (N / 2) - 1, which is the last internal node with at least one child."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Heaps, Priority Queues & Huffman Coding\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    level: "basic",
+    question: "Why does Floyd's buildHeap loop run BACKWARD from (N / 2) - 1 down to 0 instead of forward from 0 up to (N / 2) - 1?",
+    options: [
+      "Sifting down at index i requires its left and right subtrees to already be valid heaps",
+      "Backward loops automatically sort the array in ascending order",
+      "C compilers optimize decrement loops twice as fast as increment loops",
+      "Sifting down at index 0 deletes the root element"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "Sifting down at index i requires its left and right subtrees to already be valid heaps",
+    explanation: "The correctness invariant of siftDown(i) assumes the subtrees rooted at 2i+1 and 2i+2 are already valid heaps. Processing smaller subtrees near the bottom first establishes that invariant."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    level: "basic",
+    question: "What is the tight worst-case time complexity of Floyd's bottom-up buildHeap on N elements?",
+    options: [
+      "Theta(N)",
+      "Theta(N log N)",
+      "Theta(N^2)",
+      "Theta(log N)"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "Theta(N)",
+    explanation: "Although a single siftDown can cost O(log N) at the root, most nodes sit near the bottom with height 0 or 1. Summing work across all heights yields O(N), and inspecting every non-leaf requires Omega(N), giving Theta(N)."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    level: "basic",
+    question: "What is the auxiliary space complexity of in-place iterative Floyd's buildHeap in C?",
+    options: [
+      "O(1) constant extra space",
+      "O(log N) heap stack frames",
+      "O(N) auxiliary buffer space",
+      "O(N log N) pointer table space"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "O(1) constant extra space",
+    explanation: "Iterative siftDown swaps elements directly within the input array using only a few integer index variables and one temporary swap variable, requiring O(1) auxiliary space."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    level: "basic",
+    question: "Roughly what fraction of nodes in a complete binary tree of N nodes are leaves (height 0)?",
+    options: [
+      "About half (ceil(N / 2) nodes)",
+      "About one quarter (N / 4 nodes)",
+      "Only log2(N) nodes",
+      "Exactly sqrt(N) nodes"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "About half (ceil(N / 2) nodes)",
+    explanation: "In any complete binary tree, indices floor(N/2) through N-1 are leaves, which equals ceil(N/2) nodes—more than half of the entire heap does zero swaps during buildHeap."
   },
   {
-    "id": 7,
-    "question": "In \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    level: "moderate",
+    question: "In the buildHeap proof, why must we measure a node's work by its HEIGHT h rather than its DEPTH d?",
+    options: [
+      "siftDown moves a node downward toward the leaves, so the maximum number of swaps equals the edges below it (height h)",
+      "Depth is always greater than N",
+      "Height and depth are identical for every node in a heap",
+      "siftDown moves a node upward toward the root"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "siftDown moves a node downward toward the leaves, so the maximum number of swaps equals the edges below it (height h)",
+    explanation: "Sift-up (top-down) moves toward the root so its worst case is depth d. Sift-down (bottom-up) moves toward a leaf, so its worst case is the node's height h."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    level: "moderate",
+    question: "At most how many nodes exist at height h in an N-element binary heap (where leaves have height 0)?",
+    options: [
+      "ceil(N / 2^(h + 1))",
+      "floor(N / 2^h)",
+      "2^h",
+      "N - 2^h"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "ceil(N / 2^(h + 1))",
+    explanation: "Height 0 (leaves) has ceil(N / 2) = ceil(N / 2^1) nodes; height 1 has at most ceil(N / 4) = ceil(N / 2^2) nodes; in general, height h has at most ceil(N / 2^(h + 1)) nodes."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    level: "moderate",
+    question: "What is the exact value of the infinite series S = sum_{h=1}^{infinity} (h / 2^h) that appears in the buildHeap proof?",
+    options: [
+      "2",
+      "1",
+      "4",
+      "log2(N)"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "2",
+    explanation: "Using S = 1/2 + 2/4 + 3/8 + 4/16 + ..., subtracting S from 2S = 1 + 2/2 + 3/4 + 4/8 + ... gives S = 1 + 1/2 + 1/4 + 1/8 + ... = 2."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    level: "moderate",
+    question: "Using the bound count(h) <= N / 2^(h + 1) and max swaps h per node, what upper bound does (N / 2) * sum_{h=1}^{infinity} (h / 2^h) evaluate to?",
+    options: [
+      "N swaps (and therefore at most 2N comparisons)",
+      "N log2(N) swaps",
+      "N / 2 swaps",
+      "4N swaps"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "N swaps (and therefore at most 2N comparisons)",
+    explanation: "Since sum_{h=1}^{infinity} (h / 2^h) = 2, multiplying by (N / 2) gives (N / 2) * 2 = N swaps. Each downward step checks at most 2 children, bounding total comparisons by 2N."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    level: "moderate",
+    question: "Why does naive Top-Down heap construction (calling insert/siftUp N times on [1, 2, ..., N]) take Theta(N log N) time instead of Theta(N)?",
+    options: [
+      "The ceil(N / 2) leaves sit at depth floor(log2 N) and each must siftUp all the way to the root",
+      "insert() allocates a new array on every call",
+      "siftUp compares three children at every level",
+      "Top-Down construction cannot skip internal nodes"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "The ceil(N / 2) leaves sit at depth floor(log2 N) and each must siftUp all the way to the root",
+    explanation: "When inserting [1, 2, ..., N] into a Max-Heap one by one, every newly appended element is larger than all existing elements, forcing the last N/2 elements to climb Theta(log N) levels each."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    level: "moderate",
+    question: "Trace Floyd's Max-Heap buildHeap on A = [1, 2, 3, 4, 5, 6, 7] (N = 7). What is the resulting array?",
+    options: [
+      "[7, 5, 6, 4, 2, 1, 3]",
+      "[7, 6, 5, 4, 3, 2, 1]",
+      "[7, 4, 6, 1, 2, 5, 3]",
+      "[7, 5, 6, 1, 2, 3, 4]"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "[7, 5, 6, 4, 2, 1, 3]",
+    explanation: "i=2 swaps 3 with 7 -> [1,2,7,4,5,6,3]. i=1 swaps 2 with 5 -> [1,5,7,4,2,6,3]. i=0 swaps 1 with 7, then 1 with 6 -> [7,5,6,4,2,1,3]."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    level: "moderate",
+    question: "For N = 7 in the dry run on [1, 2, 3, 4, 5, 6, 7], how many total swaps does Floyd's Max-Heap buildHeap perform?",
+    options: [
+      "4 swaps",
+      "7 swaps",
+      "10 swaps",
+      "14 swaps"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "4 swaps",
+    explanation: "Node i=2 performs 1 swap, i=1 performs 1 swap, and i=0 performs 2 swaps, for a total of 4 swaps (which equals N - popcount(7) = 7 - 3 = 4)."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    level: "moderate",
+    question: "In a 1-based binary heap array A[1..N], what is the index of the last non-leaf node where Floyd's loop starts?",
+    options: [
+      "floor(N / 2)",
+      "floor(N / 2) - 1",
+      "floor((N + 1) / 2)",
+      "N - 1"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "floor(N / 2)",
+    explanation: "In 1-based indexing, the parent of node N is floor(N / 2), and children of i are 2i and 2i + 1. So floor(N / 2) is the last internal node."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    level: "moderate",
+    question: "If you store the loop variable i as unsigned `size_t` in `for (size_t i = (n / 2) - 1; i >= 0; i--)`, what bug occurs in C when n = 2 or when i reaches 0?",
+    options: [
+      "Unsigned integer underflow wraps i from 0 - 1 to SIZE_MAX, causing an infinite loop and out-of-bounds crash",
+      "The compiler automatically converts size_t to signed int",
+      "The loop terminates one iteration early at i = 1",
+      "It halves the number of swaps"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "Unsigned integer underflow wraps i from 0 - 1 to SIZE_MAX, causing an infinite loop and out-of-bounds crash",
+    explanation: "An unsigned variable is always >= 0. When i is 0 and decrements, it wraps around to SIZE_MAX, and when n = 1, (n / 2) - 1 immediately underflows to SIZE_MAX."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    level: "moderate",
+    question: "In C, why should buildHeap guard `if (arr == NULL || n <= 1) return;` before starting the loop?",
+    options: [
+      "To avoid NULL pointer dereferencing and pointless work when 0 or 1 elements are already trivially a valid heap",
+      "Because heaps cannot store negative integers",
+      "Because malloc always fails for n <= 1",
+      "To force the array into ascending order"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "To avoid NULL pointer dereferencing and pointless work when 0 or 1 elements are already trivially a valid heap",
+    explanation: "An array of 0 or 1 elements has no parent-child pairs and therefore satisfies the heap invariant automatically; checking arr == NULL prevents crashes on invalid pointers."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    level: "advanced",
+    question: "What is the EXACT worst-case number of swaps performed by bottom-up buildHeap on an N-element heap (where s_2(N) is the number of 1-bits in the binary representation of N)?",
+    options: [
+      "N - s_2(N)",
+      "2N - 1",
+      "N + log2(N)",
+      "N / 2"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "N - s_2(N)",
+    explanation: "Each subtree of size 2^k - 1 in the binary decomposition contributes (2^k - 1) - k + ... telescoping across levels to exactly N - s_2(N) swaps (for example, N=15 has 4 one-bits, giving max 15 - 4 = 11 swaps)."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    level: "advanced",
+    question: "For a perfect binary tree of N = 15 nodes (height H = 3), what is the exact worst-case swap count summed level by level?",
+    options: [
+      "11 swaps (8*0 + 4*1 + 2*2 + 1*3)",
+      "15 swaps",
+      "30 swaps",
+      "45 swaps"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "11 swaps (8*0 + 4*1 + 2*2 + 1*3)",
+    explanation: "8 leaves do 0 swaps; 4 nodes at height 1 do at most 1 swap each (4); 2 nodes at height 2 do at most 2 swaps each (4); 1 root at height 3 does at most 3 swaps (3). Total = 4 + 4 + 3 = 11 < 15."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    level: "advanced",
+    question: "During siftDown in a Max-Heap, why can one single downward step require TWO array comparisons?",
+    options: [
+      "One comparison finds the larger of the left and right children, and the second compares that larger child against the parent",
+      "One comparison checks if the index is prime, and the second checks parity",
+      "The parent must be compared with its grandparent as well",
+      "Both children are always swapped sequentially"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "One comparison finds the larger of the left and right children, and the second compares that larger child against the parent",
+    explanation: "Because a parent can have two children (2i+1 and 2i+2), siftDown compares the left and right children first (when both exist) and then compares the winning child with the parent, giving <= 2h comparisons at height h."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    level: "advanced",
+    question: "Why does Heapsort still take O(N log N) overall even though its initial buildHeap phase takes only O(N) time?",
+    options: [
+      "The second phase calls extractMax / siftDown N - 1 times from the root (height ~ log N), costing Theta(N log N)",
+      "buildHeap actually takes O(N log N) when called inside Heapsort",
+      "Swapping the root with the last element costs O(N) per iteration",
+      "Array reversal at the end takes O(N log N)"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "The second phase calls extractMax / siftDown N - 1 times from the root (height ~ log N), costing Theta(N log N)",
+    explanation: "Heapsort runs buildHeap once in O(N), then repeatedly swaps A[0] with A[end] and runs siftDown from the root (index 0) N - 1 times. Total = O(N) + O(N log N) = O(N log N)."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    level: "advanced",
+    question: "In a d-ary heap (where every internal node has up to d children), how does Floyd's bottom-up buildHeap still compare asymptotically?",
+    options: [
+      "Total swaps remain O(N) because the fraction of leaves increases to roughly (d - 1)/d of all nodes, though comparisons pick up a factor of d",
+      "It becomes O(N^2) for d >= 3",
+      "It becomes O(log N) independent of N",
+      "Bottom-up heapification does not work for d > 2"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Total swaps remain O(N) because the fraction of leaves increases to roughly (d - 1)/d of all nodes, though comparisons pick up a factor of d",
+    explanation: "For fixed d >= 2, sum_{h>=1} h / d^h = d / (d - 1)^2, so swaps are O(N / d) and comparisons across d children per step are O(d * N / d) = O(N)!"
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    level: "advanced",
+    question: "Suppose we implement siftDown recursively in C instead of iteratively. What risk arises if an invalid heap size or corrupted index occurs, and what changes in space complexity?",
+    options: [
+      "Space complexity rises from O(1) to O(log N) call-stack frames, and missing base bounds can cause stack overflow",
+      "Time complexity degrades to O(N^2)",
+      "Recursive siftDown cannot construct a Min-Heap",
+      "The compiler disables tail-call execution and deletes the array"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "Space complexity rises from O(1) to O(log N) call-stack frames, and missing base bounds can cause stack overflow",
+    explanation: "Even though siftDown is tail-recursive (at most O(log N) depth), an iterative while loop guarantees strict O(1) stack space regardless of compiler optimization level (-O0 vs -O2)."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Linear Time Build-Heap Algorithm: Mathematical summation proof of O(n) bottom-up heap construction\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    level: "advanced",
+    question: "In the algebraic proof for S = sum_{h=1}^{infinity} h / 2^h, what happens when we compute 2S - S?",
+    options: [
+      "The coefficients (h + 1) - h cancel to 1, reducing the sum to the standard geometric series 1 + 1/2 + 1/4 + ... = 2",
+      "Every odd term cancels out leaving 1 / (N log N)",
+      "The series diverges to infinity",
+      "It yields N - 1 directly"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "The coefficients (h + 1) - h cancel to 1, reducing the sum to the standard geometric series 1 + 1/2 + 1/4 + ... = 2",
+    explanation: "Shifting S by multiplying by 2 aligns (h+1)/2^h with h/2^h, whose difference is 1/2^h—a convergent geometric series summing to 2."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    level: "advanced",
+    question: "If you need to find the k largest elements from an unsorted array of N integers in RAM where k is small, how does Floyd's O(N) buildHeap help?",
+    options: [
+      "Building a Max-Heap in O(N) and extracting k times gives O(N + k log N) time instead of O(N log N) sorting",
+      "buildHeap automatically puts the k largest elements in indices 0..k-1 in sorted order",
+      "It reduces extraction time to O(1) per element",
+      "It avoids having to inspect all N input elements"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "Building a Max-Heap in O(N) and extracting k times gives O(N + k log N) time instead of O(N log N) sorting",
+    explanation: "When k = O(N / log N), O(N + k log N) is linear O(N) overall, strictly beating O(N log N) full sorting or top-down heap insertion."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    level: "advanced",
+    question: "In C, if `int left = 2 * i + 1;` is computed on a 32-bit signed `int` when `i` exceeds INT_MAX / 2, what bug occurs?",
+    options: [
+      "Signed integer overflow (Undefined Behavior in C), which can wrap negative and cause out-of-bounds memory access",
+      "The CPU automatically promotes left to a 128-bit integer",
+      "siftDown silently skips the left child safely",
+      "The heap automatically switches from 0-based to 1-based"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Signed integer overflow (Undefined Behavior in C), which can wrap negative and cause out-of-bounds memory access",
+    explanation: "Signed overflow is Undefined Behavior in ISO C. For massive arrays approaching INT_MAX / 2, use `size_t` for sizes/child indices (while keeping downward loop termination safe, e.g., `for (size_t i = n / 2; i-- > 0; )`)."
   }
 ];
 

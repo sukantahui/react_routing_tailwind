@@ -2,16 +2,142 @@
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Subject: Data Structures & Algorithms in C
 Module: Heaps, Priority Queues & Huffman Coding
-Topic 3: Heap Sort Algorithm & Performance Analysis
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+Topic 3: Priority Queue Implementation in C
+         (Generic Priority Queue Struct Backed by Dynamic Array Heap)
+Mentor: Sukanta Hui (Barrackpore Lab, West Bengal)
 ================================================================================
 
-1. HEAP SORT TIME & SPACE BOUNDS
+1. WHAT IS A PRIORITY QUEUE? (THE ER TRIAGE MENTAL MODEL)
 --------------------------------------------------------------------------------
-Best Time:    O(n log n)
-Average Time: O(n log n)
-Worst Time:   O(n log n) Guaranteed
-Space:        O(1) Auxiliary Memory
+A normal FIFO queue serves whoever arrived first. A Priority Queue serves
+whoever has the HIGHEST URGENCY (or lowest cost in a Min-PQ), regardless of
+arrival order.
+
+Think of a Hospital Emergency Room (ER) triage desk:
+  - A patient with a sprained ankle arrives at 9:00 AM (Priority 3).
+  - A patient with a high fever arrives at 9:05 AM (Priority 7).
+  - A cardiac arrest patient arrives at 9:06 AM (Priority 10).
+Even though the sprain arrived first, the ER treats Priority 10 immediately!
+
+2. WHY BACK IT WITH A DYNAMIC ARRAY BINARY HEAP?
+--------------------------------------------------------------------------------
+Compare three candidate backing structures for N items:
+  +------------------------+------------+--------------+---------+
+  | Structure              | Enqueue    | Dequeue Top  | Peek    |
+  +------------------------+------------+--------------+---------+
+  | Unsorted Array         | O(1)       | O(N) scan    | O(N)    |
+  | Sorted Array           | O(N) shift | O(1)         | O(1)    |
+  | Binary Heap (Dynamic)  | O(log N)*  | O(log N)     | O(1)    |
+  +------------------------+------------+--------------+---------+
+  * Enqueue is O(log N) amortized because occasional capacity doubling is O(N)
+    spread over N/2 insertions -> O(1) amortized resize + O(log N) sift-up.
+
+Why a DYNAMIC array instead of a fixed-size array?
+  - Fixed array (MAX_QUEUE) wastes RAM if overestimated or overflows if full.
+  - Dynamic array starts small (e.g., capacity = 2 or 4) and doubles via
+    realloc() whenever size == capacity.
+
+3. THE GENERIC C STRUCT DESIGN
+--------------------------------------------------------------------------------
+In C, we make the Priority Queue generic (usable for ER patients, Dijkstra
+edges, OS jobs, or Huffman nodes) by storing `void **` plus a comparator:
+
+  typedef int (*PQComparator)(const void *a, const void *b);
+
+  typedef struct {
+      void **data;       /* Heap-allocated array of generic item pointers   */
+      size_t size;       /* Number of active items currently in the heap    */
+      size_t capacity;   /* Total allocated slots in data[]                 */
+      PQComparator cmp;  /* > 0 if 'a' has higher priority than 'b'         */
+  } PriorityQueue;
+
+Key insight:
+  Flipping ONLY the comparator function turns a Max-Priority Queue into a
+  Min-Priority Queue without changing a single line of heap code!
+
+4. SAFE CAPACITY DOUBLING WITH realloc()
+--------------------------------------------------------------------------------
+When size == capacity, double new_cap = capacity * 2:
+
+  void **resized = realloc(pq->data, new_cap * sizeof(*(pq->data)));
+  if (resized == NULL) {
+      /* pq->data is STILL valid! Return error cleanly without leaking it. */
+      return 0;
+  }
+  pq->data = resized;
+  pq->capacity = new_cap;
+
+TRAP: Never write `pq->data = realloc(pq->data, ...);` directly! If realloc()
+returns NULL on out-of-memory, overwriting `pq->data` permanently leaks the
+original buffer.
+
+Why double (2x) instead of growing by +1?
+  - Growing by +1 copies 1 + 2 + 3 + ... + N = O(N^2) pointers over N inserts.
+  - Doubling copies 2 + 4 + 8 + ... + N <= 2N pointers over N inserts -> O(1)
+    amortized resize cost per enqueue!
+
+5. ZERO-BASED HEAP INDEX ARITHMETIC
+--------------------------------------------------------------------------------
+For any valid index `i` in `0 <= i < size`:
+  - Parent index:      (i - 1) / 2       (only when i > 0)
+  - Left child index:  2 * i + 1         (valid if < size)
+  - Right child index: 2 * i + 2         (valid if < size)
+  - Highest priority:  pq->data[0]       (root of the complete binary tree)
+
+6. CORE OPERATIONS STEP BY STEP
+--------------------------------------------------------------------------------
+A. PEEK -> O(1) worst-case
+   1. Guard: if (pq == NULL || pq->size == 0) return NULL;
+   2. Return pq->data[0].
+
+B. ENQUEUE (Push + Sift-Up) -> O(log N) amortized
+   1. Guard against NULL queue/item; ensure size < capacity (double if full).
+   2. Place new item at index i = pq->size; increment pq->size.
+   3. While i > 0:
+      parent = (i - 1) / 2;
+      if (pq->cmp(pq->data[i], pq->data[parent]) > 0)
+          swap(&pq->data[i], &pq->data[parent]), i = parent;
+      else
+          break;
+
+C. DEQUEUE (Extract Top + Sift-Down) -> O(log N) worst-case
+   1. Guard: if (pq == NULL || pq->size == 0) return NULL;
+   2. Save root = pq->data[0].
+   3. Move last item to root: pq->data[0] = pq->data[--pq->size].
+   4. Sift-down from i = 0 while left = 2*i + 1 < pq->size:
+      - Pick best = left; if (right < pq->size && cmp(data[right], data[left]) > 0)
+        best = right.
+      - If cmp(data[best], data[i]) > 0, swap data[i] and data[best], i = best;
+        else break.
+   5. Return root.
+
+7. MEMORY OWNERSHIP & ZERO-LEAK CLEANUP
+--------------------------------------------------------------------------------
+Because `data[]` stores `void *` pointers to caller objects, ownership must
+be explicit:
+  - `pq_dequeue()` returns the `void *` payload to the caller; the caller is
+    responsible for calling `free(served)` when done.
+  - `pq_destroy(pq, free_item)` walks `0 .. pq->size - 1` calling `free_item`
+    (if non-NULL) for any remaining items, then calls `free(pq->data)`, sets
+    `pq->data = NULL`, and calls `free(pq)`.
+
+8. SUMMARY OF COMPLEXITY & PITFALLS
+--------------------------------------------------------------------------------
+  - Create / Empty Check : O(1)
+  - Peek Highest         : O(1)
+  - Enqueue              : O(log N) amortized (O(N) on resize step)
+  - Dequeue Highest      : O(log N) worst-case
+  - Auxiliary Space      : O(N) for N item pointers (<= 2N capacity slots)
+
+Common Bugs to Avoid:
+  1. Calling `pq_dequeue` without checking `size == 0` -> underflow / UB.
+  2. Writing `2*i + 2 < size` unchecked or comparing `right` before checking
+     `right < pq->size`.
+  3. Overwriting `pq->data` directly with `realloc` without a temporary pointer.
+  4. Leaking un-dequeued payloads inside `pq_destroy()` or forgetting to free
+     `pq->data` before `free(pq)`.
+  5. Ignoring tie-breaking in comparators when FIFO fairness for equal
+     priorities is required (include a monotonic arrival `id` in the struct!).
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "In a Separate Chaining hash table implemented in C, what is the exact type of the dynamic bucket array field inside struct HashTable?",
+    options: [
+      "Node **buckets, representing a heap-allocated array of M head pointers (each of type Node *)",
+      "Node *buckets, representing a single contiguous array of inline Node structs",
+      "Node buckets[7], which prevents resizing at runtime",
+      "void *buckets, which stores raw integers directly without pointers"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Node **buckets, representing a heap-allocated array of M head pointers (each of type Node *)",
+    explanation: "Each slot in the bucket array stores a head pointer (Node *) to the first collided node in that bucket's linked list. Dynamically allocating an array of M Node * pointers yields a pointer-to-pointer (Node **)."
   },
   {
-    "id": 2,
-    "question": "In \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "Why is calloc(capacity, sizeof(Node *)) preferred over malloc(capacity * sizeof(Node *)) when creating the bucket array?",
+    options: [
+      "calloc() zero-initializes every bucket pointer to NULL (0x0), preventing wild garbage pointer dereferences on the first insert or search",
+      "calloc() automatically allocates all linked list nodes in advance",
+      "calloc() prevents hash collisions by sorting keys inside RAM",
+      "calloc() allocates buckets on the CPU stack instead of the heap"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "calloc() zero-initializes every bucket pointer to NULL (0x0), preventing wild garbage pointer dereferences on the first insert or search",
+    explanation: "malloc() leaves indeterminate garbage bytes in the bucket array. If an empty bucket is checked with while (curr != NULL), a garbage pointer causes an immediate SIGSEGV. calloc() zeroes all bytes so every empty bucket begins safely as NULL."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Hash Tables, Collision Resolution & Hash Functions\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "On a 64-bit system (8-byte pointers, 4-byte ints), what is sizeof(struct Node) for struct Node { int key; int value; struct Node *next; }?",
+    options: [
+      "16 bytes with 0 padding bytes, because key (4B) + value (4B) = 8B aligns the 8-byte next pointer naturally",
+      "24 bytes because every struct field is padded to 8 bytes",
+      "12 bytes because pointers are 4 bytes on 64-bit systems",
+      "32 bytes due to mandatory cache-line alignment"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "16 bytes with 0 padding bytes, because key (4B) + value (4B) = 8B aligns the 8-byte next pointer naturally",
+    explanation: "Ordering two 4-byte ints consecutively consumes offsets 0..7, leaving offset 8 cleanly aligned on an 8-byte boundary for struct Node *next (offsets 8..15). Total size is 16 bytes with zero wasted alignment padding."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "If a programmer instead writes struct Node { int key; struct Node *next; int value; } on a 64-bit machine, what happens to memory consumption?",
+    options: [
+      "The compiler inserts 4 bytes of padding after key and 4 bytes of tail padding after value, inflating each node from 16 bytes to 24 bytes",
+      "The compiler automatically reorders struct fields to save memory",
+      "The struct shrinks to 12 bytes",
+      "The program fails to compile with an alignment error"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "The compiler inserts 4 bytes of padding after key and 4 bytes of tail padding after value, inflating each node from 16 bytes to 24 bytes",
+    explanation: "C forbids compiler reordering of struct members. Putting an 8-byte pointer between two 4-byte ints forces 4B internal padding before next and 4B tail padding so arrays/allocations stay 8-byte aligned, wasting 8 bytes per node."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "How does Separate Chaining differ from Open Addressing in terms of CPU cache locality?",
+    options: [
+      "Separate Chaining suffers pointer-chasing cache misses across scattered heap-allocated Node blocks whenever a bucket chain has length > 1",
+      "Separate Chaining guarantees 100% L1 cache hits because all chain nodes sit in one contiguous array",
+      "Open Addressing uses more heap pointers per element than Separate Chaining",
+      "Both have identical memory layouts in physical RAM"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "Separate Chaining suffers pointer-chasing cache misses across scattered heap-allocated Node blocks whenever a bucket chain has length > 1",
+    explanation: "While the bucket array buckets[0..M-1] is contiguous, each malloc(sizeof(Node)) returns an independent heap chunk that may reside far apart in RAM, causing L1/L2 cache misses during chain traversal."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "Suppose M = 7 and h(k) = k % 7. If keys 10, 17, 24, and 31 are inserted sequentially using O(1) head insertion, what is the resulting chain in Bucket[3]?",
+    options: [
+      "Bucket[3] -> [31] -> [24] -> [17] -> [10] -> NULL",
+      "Bucket[3] -> [10] -> [17] -> [24] -> [31] -> NULL",
+      "Bucket[3] -> [10] -> [31] -> NULL (middle keys are overwritten)",
+      "Keys 17, 24, and 31 are placed in Buckets 4, 5, and 6 respectively"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "Bucket[3] -> [31] -> [24] -> [17] -> [10] -> NULL",
+    explanation: "10%7=3, 17%7=3, 24%7=3, 31%7=3. With head insertion (new_node->next = buckets[idx]; buckets[idx] = new_node;), each newly arriving key becomes the new head of Bucket[3] in O(1) time."
   },
   {
-    "id": 7,
-    "question": "In \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "Why must ht_insert() still scan the target bucket's linked list even when using O(1) head insertion?",
+    options: [
+      "To check whether the key already exists in that bucket so its value can be updated in-place instead of inserting a duplicate key",
+      "To count the total number of buckets in the entire hash table",
+      "To sort the linked list in ascending order after every insertion",
+      "To find the tail pointer because head insertion cannot link to NULL"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "To check whether the key already exists in that bucket so its value can be updated in-place instead of inserting a duplicate key",
+    explanation: "A dictionary/map must preserve key uniqueness. Scanning the bucket chain (which has average length alpha) ensures duplicate keys update the existing node rather than leaking stale duplicates behind the head."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "When deleting the FIRST node (head) of Bucket[idx] in Separate Chaining, which pointer update is required?",
+    options: [
+      "Update ht->buckets[idx] = curr->next before calling free(curr)",
+      "Set curr->next = NULL and leave ht->buckets[idx] untouched",
+      "Call free(ht->buckets) and reallocate the bucket array",
+      "Set prev->next = curr->next when prev is NULL"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "Update ht->buckets[idx] = curr->next before calling free(curr)",
+    explanation: "When deleting the head node (prev == NULL), there is no preceding Node struct; the bucket slot ht->buckets[idx] itself holds the head pointer and must be reassigned to curr->next prior to free(curr)."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "Why does deleting a node in Separate Chaining NOT require tombstone markers (unlike Linear Probing)?",
+    options: [
+      "Because each bucket's linked list is independent; relinking prev->next = curr->next (or updating buckets[idx]) cleanly removes the node without breaking any other key's lookup path",
+      "Because Separate Chaining forbids deleting keys once inserted",
+      "Because deleted keys are moved to Bucket[0]",
+      "Because Separate Chaining never experiences hash collisions"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "Because each bucket's linked list is independent; relinking prev->next = curr->next (or updating buckets[idx]) cleanly removes the node without breaking any other key's lookup path",
+    explanation: "In Open Addressing, keys share a single array and form probe chains across slots, so clearing a slot breaks downstream lookups. In Separate Chaining, relinking pointers removes the node immediately and frees its heap memory."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "What happens if we swap the two pointer assignment lines during head insertion: ht->buckets[idx] = new_node; followed by new_node->next = ht->buckets[idx];?",
+    options: [
+      "new_node->next points to new_node itself (a self-loop), and the entire existing chain in Bucket[idx] is permanently leaked",
+      "The insertion works identically in reverse order",
+      "The compiler automatically swaps the two statements back",
+      "The bucket pointer automatically becomes NULL"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "new_node->next points to new_node itself (a self-loop), and the entire existing chain in Bucket[idx] is permanently leaked",
+    explanation: "Overwriting ht->buckets[idx] before saving it into new_node->next loses the address of the old head and creates an infinite cycle (new_node->next == new_node), hanging future searches and leaking the old chain."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "In C, why is `int idx = key % capacity;` dangerous when key can be negative (for example, key = -4, capacity = 7)?",
+    options: [
+      "In C99/C11, (-4) % 7 evaluates to -4, causing an out-of-bounds negative array access ht->buckets[-4] and potential memory corruption or SIGSEGV",
+      "In C, negative modulo always returns 0",
+      "The % operator refuses to compile on signed int types",
+      "Negative keys automatically wrap around to capacity - 1"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "In C99/C11, (-4) % 7 evaluates to -4, causing an out-of-bounds negative array access ht->buckets[-4] and potential memory corruption or SIGSEGV",
+    explanation: "C truncates division toward zero, so the remainder keeps the dividend's sign. Indexing buckets[-4] reads memory before the heap array. Normalizing with `if (idx < 0) idx += capacity;` safely maps -4 into bucket 3."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "What bug occurs inside ht_destroy() if a student writes `free(curr); curr = curr->next;`?",
+    options: [
+      "Use-After-Free (Undefined Behavior): reading curr->next accesses heap memory already returned to the allocator",
+      "A compile-time syntax error in GCC",
+      "Automatic double-free protection by the C standard library",
+      "The loop terminates early without error"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "Use-After-Free (Undefined Behavior): reading curr->next accesses heap memory already returned to the allocator",
+    explanation: "Once free(curr) executes, the allocator may immediately overwrite the chunk's metadata/payload. You must cache `Node *next_node = curr->next;` before calling `free(curr);`."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "What is the correct bottom-up deallocation order in ht_destroy(HashTable **ht_ref) to guarantee zero memory leaks and zero dangling pointers?",
+    options: [
+      "Free every Node in every bucket chain, then free(ht->buckets), then free(ht), and finally set *ht_ref = NULL",
+      "free(ht) first, then free(ht->buckets), then loop over buckets[i] to free nodes",
+      "Only call free(ht->buckets) because the OS frees linked nodes automatically",
+      "Only call free(ht) and rely on Garbage Collection"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "Free every Node in every bucket chain, then free(ht->buckets), then free(ht), and finally set *ht_ref = NULL",
+    explanation: "Freeing the outer HashTable or buckets array first loses the pointers needed to reach and free the inner linked-list nodes (or triggers Use-After-Free when reading ht->capacity / ht->buckets[i]). Bottom-up cleanup avoids all leaks."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "Why should ht_destroy() accept `HashTable **ht_ref` instead of `HashTable *ht`?",
+    options: [
+      "Passing a pointer-to-pointer allows ht_destroy() to set the caller's pointer variable to NULL after freeing, preventing Use-After-Free bugs",
+      "Because C forbids passing single pointers to free()",
+      "Because HashTable * cannot be checked against NULL",
+      "To double the size of the bucket array during cleanup"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "Passing a pointer-to-pointer allows ht_destroy() to set the caller's pointer variable to NULL after freeing, preventing Use-After-Free bugs",
+    explanation: "In C, arguments are passed by value. Setting `ht = NULL` inside a function taking `HashTable *ht` only clears the local copy, leaving the caller's variable dangling. Using `HashTable **` neutralizes the caller's pointer directly."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "What happens if ht_create() successfully allocates `ht` with malloc(), but the subsequent `calloc()` for `ht->buckets` returns NULL?",
+    options: [
+      "ht_create() must call free(ht) before returning NULL, otherwise the HashTable struct itself leaks on the out-of-memory error path",
+      "ht_create() can still return ht safely with buckets == NULL",
+      "The OS automatically frees ht when calloc fails",
+      "The C compiler converts calloc into a stack array"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "ht_create() must call free(ht) before returning NULL, otherwise the HashTable struct itself leaks on the out-of-memory error path",
+    explanation: "Partial allocation failures are a classic source of leaks in systems code. Every constructor performing multiple allocations must unwind earlier allocations if a later allocation fails."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "In Separate Chaining with n elements and M buckets, what is the load factor alpha (α), and can α exceed 1.0?",
+    options: [
+      "α = n / M, and yes, α can exceed 1.0 because each bucket's linked list grows dynamically beyond 1 element",
+      "α = M / n, and α is always strictly less than 1.0",
+      "α = n - M, and insertion fails once n equals M",
+      "α = n * M, representing total bytes allocated"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "α = n / M, and yes, α can exceed 1.0 because each bucket's linked list grows dynamically beyond 1 element",
+    explanation: "Unlike Open Addressing (where alpha <= 1.0 because each slot holds at most one item), Separate Chaining places collided items in linked lists, allowing n > M and alpha > 1.0 (though performance degrades linearly with alpha)."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "Under the Simple Uniform Hashing Assumption (SUHA), what is the expected average-case time complexity of search, insert, and delete in Separate Chaining?",
+    options: [
+      "O(1 + alpha), which simplifies to O(1) when the number of buckets M scales proportionally to n (alpha = O(1))",
+      "O(log n) for search and O(n) for insert",
+      "Always O(n) regardless of bucket count M",
+      "O(M * n) for every operation"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "O(1 + alpha), which simplifies to O(1) when the number of buckets M scales proportionally to n (alpha = O(1))",
+    explanation: "Computing the hash takes O(1) and the expected length of each bucket chain is alpha = n / M. Checking the chain therefore takes Theta(1 + alpha) expected time, which is O(1) when alpha is bounded by a constant."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "What is the worst-case time complexity of searching or deleting a key in a Separate Chaining hash table of n elements?",
+    options: [
+      "O(n), occurring if all n keys collide into the exact same bucket forming a single linked list of length n",
+      "O(1), because hash tables never degrade below constant time",
+      "O(log n), because chains are balanced binary trees by default",
+      "O(n^2) for a single search operation"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "O(n), occurring if all n keys collide into the exact same bucket forming a single linked list of length n",
+    explanation: "If a poor hash function or adversarial input maps all n keys to the same bucket index (e.g., all multiples of 7 with M = 7), the hash table degenerates into a single unsorted linked list requiring O(n) traversal."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "What is the total auxiliary space complexity of a Separate Chaining hash table storing n key-value pairs across M buckets?",
+    options: [
+      "O(M + n), because it stores M bucket pointers plus n heap-allocated linked-list nodes",
+      "O(1), regardless of n and M",
+      "O(n^2), because every node points to every other node",
+      "O(M log n) due to bucket tree metadata"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "O(M + n), because it stores M bucket pointers plus n heap-allocated linked-list nodes",
+    explanation: "Memory usage equals M * sizeof(Node *) bytes for the bucket array plus n * sizeof(Node) bytes for the active nodes (ignoring allocator header overhead), giving O(M + n) space complexity."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "If you insert n keys into a Separate Chaining table with M = 7 without rehashing and n grows to 7,000, what happens to lookup latency?",
+    options: [
+      "Average chain length becomes alpha = 1000, so lookups traverse ~500-1000 scattered heap nodes on average, degrading from O(1) toward O(n)",
+      "The table rejects insertions after the 7th key",
+      "Lookup speed stays identical at 1 CPU cycle",
+      "The C runtime automatically doubles M to 14,000"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "Average chain length becomes alpha = 1000, so lookups traverse ~500-1000 scattered heap nodes on average, degrading from O(1) toward O(n)",
+    explanation: "Without periodic rehashing to increase M as n grows, alpha = n / M increases linearly. Every lookup pays both linear list traversal and repeated pointer-chasing cache misses."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "Why is choosing a prime bucket count such as M = 7, 13, or 101 strongly recommended with division hashing h(k) = k % M?",
+    options: [
+      "A prime M has no shared factors with common key strides (like multiples of 2, 4, or 10), preventing keys from clustering into a small subset of buckets",
+      "Prime numbers make the % CPU instruction execute 10x faster than powers of 2",
+      "C's calloc() only accepts prime numbers",
+      "Prime capacities guarantee zero collisions for any input set"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "A prime M has no shared factors with common key strides (like multiples of 2, 4, or 10), preventing keys from clustering into a small subset of buckets",
+    explanation: "If M = 8 and all memory-aligned keys are multiples of 4, then k % 8 can only ever produce 0 or 4, leaving 6 buckets permanently empty. A prime M distributes patterned keys across all buckets."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "When storing string keys (`char *key`) inside a Separate Chaining `Node` in C, what additional cleanup step is mandatory inside both `ht_delete()` and `ht_destroy()`?",
+    options: [
+      "Call free(curr->key) before calling free(curr), assuming each node owns a heap-duplicated copy of its string key",
+      "Cast curr->key to (int) and ignore it",
+      "Only free(curr) because C automatically frees nested char * pointers",
+      "Overwrite curr->key[0] with '\\0' without freeing"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "Call free(curr->key) before calling free(curr), assuming each node owns a heap-duplicated copy of its string key",
+    explanation: "C does not cascade free() to nested heap pointers. If each Node owns a malloc'd string buffer for its key, failing to free(curr->key) prior to free(curr) leaks the string buffer on every deletion and teardown."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Separate Chaining Mechanics: Dynamic bucket array, linked list collision chaining, and memory cleanup\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "How do production runtimes like Java's HashMap (Java 8+) mitigate worst-case O(n) collision chains in Separate Chaining?",
+    options: [
+      "Once a single bucket's chain length reaches a threshold (e.g., 8 nodes), the bucket converts its linked list into a balanced Red-Black Tree, bounding worst-case bucket lookup to O(log n)",
+      "They drop any new key once a bucket reaches 8 items",
+      "They switch the entire table to Linear Probing at runtime",
+      "They allocate a separate thread for every bucket"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Once a single bucket's chain length reaches a threshold (e.g., 8 nodes), the bucket converts its linked list into a balanced Red-Black Tree, bounding worst-case bucket lookup to O(log n)",
+    explanation: "Treeifying overly long collision chains prevents HashDoS (hash flooding) attacks from degrading lookups to O(n), while keeping normal short buckets lightweight as simple linked lists."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "In Separate Chaining, when is it strictly safer than Open Addressing in real-world C systems?",
+    options: [
+      "When deletion frequency is high, key sizes are large or variable, or load factor α may temporarily exceed 0.8-1.0 without immediate resizing",
+      "When total memory is so tight that even one 8-byte pointer per node cannot be spared",
+      "When keys are guaranteed to be dense consecutive integers 0..N-1",
+      "When heap allocation (malloc/free) is completely unavailable in the environment"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "When deletion frequency is high, key sizes are large or variable, or load factor α may temporarily exceed 0.8-1.0 without immediate resizing",
+    explanation: "Separate Chaining handles heavy deletions without tombstone accumulation, tolerates alpha > 1 gracefully without full-table overflow, and keeps bucket headers compact."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "Why does GCC's `malloc(sizeof(*new_node))` idiom reduce maintenance bugs in C hash table implementations?",
+    options: [
+      "sizeof(*new_node) automatically tracks the pointed-to struct type even if the variable type changes, avoiding under-allocation from writing sizeof(new_node) (which is only 8 bytes)",
+      "sizeof(*new_node) forces malloc to return zero-initialized memory",
+      "sizeof(*new_node) eliminates the need for checking if malloc returned NULL",
+      "sizeof(*new_node) doubles the allocated buffer size as a safety margin"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "sizeof(*new_node) automatically tracks the pointed-to struct type even if the variable type changes, avoiding under-allocation from writing sizeof(new_node) (which is only 8 bytes)",
+    explanation: "Writing `malloc(sizeof(ptr))` allocates only 8 bytes (pointer size) instead of 16 bytes (Node size), triggering heap buffer overflow on `ptr->next = ...`. `sizeof(*ptr)` always matches the exact struct size."
   }
 ];
 

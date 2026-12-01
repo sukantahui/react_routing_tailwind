@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "According to the ISO C standard (C99/C11/C17/C23), how is the array subscript operator `E1[E2]` formally defined?",
-    "options": [
-      "`E1[E2]` is defined as `(*((E1) + (E2)))`",
-      "`E1[E2]` is defined as `E1 * E2`",
-      "`E1[E2]` is defined as `E1->E2`",
-      "`E1[E2]` is defined as `&E1 + E2`"
+    id: 1,
+    question: "According to the C Standard, how is the array subscript expression E1[E2] formally defined?",
+    options: [
+      "(*((E1) + (E2)))",
+      "((E1) * sizeof(E2))",
+      "(*((E1) - (E2)))",
+      "&((E1) + (E2))"
     ],
-    "answer": "`E1[E2]` is defined as `(*((E1) + (E2)))`",
-    "explanation": "Section 6.5.2.1 of the ISO C standard specifies that array subscripting is pure syntactic sugar for pointer addition and dereferencing: `E1[E2]` is identical to `(*((E1) + (E2)))`."
+    answer: "(*((E1) + (E2)))",
+    explanation: "ISO C defines E1[E2] identically as (*((E1) + (E2))), which is why subscripting translates directly into pointer addition and dereferencing."
   },
   {
-    "id": 2,
-    "question": "Why is `3[arr]` valid C syntax and completely identical to `arr[3]`?",
-    "options": [
-      "Because `3[arr]` expands to `*(3 + arr)`, and since addition is commutative (`3 + arr == arr + 3`), it evaluates to `*(arr + 3) == arr[3]`",
-      "Because C compilers reverse all array expressions",
-      "Because 3 is a pointer",
-      "Because arr is an integer"
+    id: 2,
+    question: "Why is i[arr] valid C syntax that evaluates to the exact same element as arr[i]?",
+    options: [
+      "Because addition in *(arr + i) is commutative, so *(i + arr) equals i[arr]",
+      "Because C creates a reverse lookup table for every integer variable",
+      "Because i automatically decays into an array pointer when placed first",
+      "Because GCC converts all integers into pointers during optimization"
     ],
-    "answer": "Because `3[arr]` expands to `*(3 + arr)`, and since addition is commutative (`3 + arr == arr + 3`), it evaluates to `*(arr + 3) == arr[3]`",
-    "explanation": "The commutative property of pointer addition guarantees that `*(arr + 3)` and `*(3 + arr)` produce the identical memory address and value."
+    answer: "Because addition in *(arr + i) is commutative, so *(i + arr) equals i[arr]",
+    explanation: "arr[i] expands to *(arr + i), which equals *(i + arr) by commutativity of pointer-integer addition, which matches the definition of i[arr]."
   },
   {
-    "id": 3,
-    "question": "What is the difference between `arr` and `&arr` for a static array `int arr[5]` in C?",
-    "options": [
-      "Both point to the same physical memory address, but `arr` has type `int*` (points to element 0), while `&arr` has type `int (*)[5]` (pointer to the entire array of 5 integers)",
-      "They have completely different memory addresses",
-      "`&arr` is illegal in C",
-      "`arr` is a double pointer"
-    ],
-    "answer": "Both point to the same physical memory address, but `arr` has type `int*` (points to element 0), while `&arr` has type `int (*)[5]` (pointer to the entire array of 5 integers)",
-    "explanation": "Although the numerical address `0x1000` is the same, `arr + 1` advances by 4 bytes (`sizeof(int)`), while `&arr + 1` advances by 20 bytes (`sizeof(int[5])`)."
-  },
-  {
-    "id": 4,
-    "question": "If `arr` is an array of 5 integers starting at address 0x1000, what is the value of `&arr + 1`?",
-    "options": [
-      "0x1014 (0x1000 + 5 * 4 = 0x1000 + 20 bytes = 0x1014 in hex)",
-      "0x1004",
-      "0x1001",
+    id: 3,
+    question: "Suppose int arr[5] = {10, 20, 30, 40, 50}; starts at address 0x1000 and sizeof(int) is 4. What address does (arr + 3) compute?",
+    options: [
+      "0x1003",
+      "0x100C",
+      "0x1012",
       "0x1008"
     ],
-    "answer": "0x1014 (0x1000 + 5 * 4 = 0x1000 + 20 bytes = 0x1014 in hex)",
-    "explanation": "Because `&arr` has type 'pointer to array of 5 ints', adding 1 steps past the entire 20-byte array: `0x1000 + 20 = 0x1014`."
+    answer: "0x100C",
+    explanation: "Pointer addition scales the integer by sizeof(int): 0x1000 + 3 * 4 = 0x1000 + 12 = 0x100C in hexadecimal."
   },
   {
-    "id": 5,
-    "question": "Can an array name in C be modified as an lvalue (e.g. `arr++` or `arr = ptr`)?",
-    "options": [
-      "NO: An array name is a non-modifiable lvalue representing a fixed address; attempting `arr++` triggers a compile error",
-      "YES: It increments the array by 1",
-      "YES: It points to the next array",
-      "Only inside loops"
+    id: 4,
+    question: "What will `printf(\"%d\", 2[arr]);` print for `int arr[] = {5, 15, 25, 35};`?",
+    options: [
+      "15",
+      "25",
+      "2",
+      "Compile-time syntax error"
     ],
-    "answer": "NO: An array name is a non-modifiable lvalue representing a fixed address; attempting `arr++` triggers a compile error",
-    "explanation": "An array identifier represents the fixed location of the allocated block. You cannot reassign or increment the array name itself."
+    answer: "25",
+    explanation: "2[arr] lowers to *(2 + arr), which is *(arr + 2), i.e., arr[2] = 25."
   },
   {
-    "id": 6,
-    "question": "How does `*arr + 2` differ from `*(arr + 2)` in C operator precedence?",
-    "options": [
-      "`*arr + 2` dereferences the first element and adds 2 to the value (`arr[0] + 2`), whereas `*(arr + 2)` accesses the element at index 2 (`arr[2]`)",
-      "They are identical",
-      "`*arr + 2` causes a syntax error",
-      "`*(arr + 2)` multiplies by 2"
+    id: 5,
+    question: "What is the key difference between `*(arr + 2)` and `*arr + 2` when `int arr[] = {10, 50, 90};`?",
+    options: [
+      "*(arr + 2) gives 90, whereas *arr + 2 gives 12",
+      "Both expressions evaluate to 90",
+      "*arr + 2 causes a compile error because * cannot precede arr",
+      "*(arr + 2) gives 12, whereas *arr + 2 gives 90"
     ],
-    "answer": "`*arr + 2` dereferences the first element and adds 2 to the value (`arr[0] + 2`), whereas `*(arr + 2)` accesses the element at index 2 (`arr[2]`)",
-    "explanation": "Dereference `*` has higher precedence than addition `+`. Thus `*arr + 2` evaluates as `(*arr) + 2`."
+    answer: "*(arr + 2) gives 90, whereas *arr + 2 gives 12",
+    explanation: "Unary `*` has higher precedence than `+`, so `*arr + 2` parses as `(*arr) + 2` = `10 + 2` = `12`, while `*(arr + 2)` accesses `arr[2]` = `90`."
   },
   {
-    "id": 7,
-    "question": "What does the expression `*(*matrix + i)` evaluate to for a 2D array `int matrix[3][4]`?",
-    "options": [
-      "`matrix[0][i]` (the i-th element of row 0)",
-      "`matrix[i][0]`",
-      "`matrix[i][i]`",
-      "`matrix[3][4]`"
+    id: 6,
+    question: "Can `2[arr] = 100;` be used on the left-hand side of an assignment in C?",
+    options: [
+      "Yes, because *(2 + arr) is a modifiable lvalue representing arr[2]",
+      "No, because an integer literal cannot start an lvalue",
+      "Only if `arr` is allocated with malloc",
+      "Only in C++, not in standard C"
     ],
-    "answer": "`matrix[0][i]` (the i-th element of row 0)",
-    "explanation": "`*matrix` decays to a pointer to the first element of row 0 (`&matrix[0][0]`). Adding `i` and dereferencing gives `matrix[0][i]`."
+    answer: "Yes, because *(2 + arr) is a modifiable lvalue representing arr[2]",
+    explanation: "Since `2[arr]` is identical to `*(2 + arr)`, and dereferencing a non-const `int *` produces a modifiable lvalue, `2[arr] = 100;` modifies `arr[2]`."
   },
   {
-    "id": 8,
-    "question": "How is the 2D array element `matrix[i][j]` expressed purely in pointer dereference notation?",
-    "options": [
-      "`*(*(matrix + i) + j)`",
-      "`*(matrix + i + j)`",
-      "`**(matrix + i * j)`",
-      "`*matrix[i] + j`"
+    id: 7,
+    question: "What happens if `arr` is `double arr[4]` (sizeof(double) = 8) at 0x2000 and you evaluate `*(2 + arr)`?",
+    options: [
+      "Reads 8 bytes from address 0x2010",
+      "Reads 8 bytes from address 0x2002",
+      "Reads 4 bytes from address 0x2008",
+      "Fails to compile because `double *` cannot be added on the right"
     ],
-    "answer": "`*(*(matrix + i) + j)`",
-    "explanation": "`matrix[i]` is `*(matrix + i)`. Subscripting `[j]` on that result gives `*(*(matrix + i) + j)`."
+    answer: "Reads 8 bytes from address 0x2010",
+    explanation: "Pointer arithmetic scales by the pointed-to type size: `0x2000 + 2 * 8 = 0x2000 + 16 = 0x2010`."
   },
   {
-    "id": 9,
-    "question": "In C, what is the type of the expression `matrix + 1` for `int matrix[3][4]`?",
-    "options": [
-      "`int (*)[4]` (pointer to an array of 4 integers, pointing to row 1)",
-      "`int*`",
-      "`int**`",
-      "`int`"
+    id: 8,
+    question: "In which two common expressions does an array name `arr` NOT decay into a pointer to its first element?",
+    options: [
+      "sizeof(arr) and &arr",
+      "arr + 1 and arr[0]",
+      "*(arr + 1) and 1[arr]",
+      "Passing arr to a function and assigning `int *p = arr`"
     ],
-    "answer": "`int (*)[4]` (pointer to an array of 4 integers, pointing to row 1)",
-    "explanation": "`matrix` decays to a pointer to its first row (`int (*)[4]`). Adding 1 steps forward by one entire row (`4 * sizeof(int) = 16` bytes)."
+    answer: "sizeof(arr) and &arr",
+    explanation: "`sizeof(arr)` yields the full byte size of the array, and `&arr` yields a pointer to the whole array (`int (*)[N]`) rather than `int *`."
   },
   {
-    "id": 10,
-    "question": "What is the difference between `int *arr[5]` and `int (*arr)[5]`?",
-    "options": [
-      "`int *arr[5]` is an array of 5 pointers to integers; `int (*arr)[5]` is a single pointer to an array of 5 integers",
-      "They are identical syntax",
-      "`int (*arr)[5]` is an array of functions",
-      "`int *arr[5]` is a 2D array on the stack"
+    id: 9,
+    question: "Given `int arr[5]` at 0x1000 (with 4-byte ints), what are `(arr + 1)` and `(&arr + 1)` respectively?",
+    options: [
+      "0x1004 and 0x1014",
+      "0x1004 and 0x1004",
+      "0x1001 and 0x1005",
+      "0x1014 and 0x1004"
     ],
-    "answer": "`int *arr[5]` is an array of 5 pointers to integers; `int (*arr)[5]` is a single pointer to an array of 5 integers",
-    "explanation": "Operator precedence: brackets `[]` bind tighter than dereference `*`. Parentheses `(*arr)` ensure `arr` is declared as a pointer to an array."
+    answer: "0x1004 and 0x1014",
+    explanation: "`arr` decays to `int *` (+4 bytes -> 0x1004), while `&arr` has type `int (*)[5]` (+20 bytes = +0x14 -> 0x1014)."
   },
   {
-    "id": 11,
-    "question": "What does `sizeof(&arr)` return for `int arr[10]` on a 64-bit platform?",
-    "options": [
-      "8 bytes (the size of a pointer to an array)",
-      "40 bytes",
-      "10 bytes",
-      "4 bytes"
+    id: 10,
+    question: "Why does `arr++` fail to compile when `int arr[5]` is an array, while `int *p = arr; p++;` succeeds?",
+    options: [
+      "An array name decays to a non-modifiable address value (not a modifiable lvalue), whereas `p` is a pointer variable",
+      "C forbids incrementing integers stored inside arrays",
+      "`arr` is always stored in read-only ROM",
+      "`++` has lower precedence than array decay"
     ],
-    "answer": "8 bytes (the size of a pointer to an array)",
-    "explanation": "`&arr` produces a pointer (`int (*)[10]`). The size of any memory pointer on a 64-bit architecture is 8 bytes."
+    answer: "An array name decays to a non-modifiable address value (not a modifiable lvalue), whereas `p` is a pointer variable",
+    explanation: "`arr` represents a fixed block of storage, so you cannot reassign its base address. `p` is a distinct pointer variable holding a copy of that address."
   },
   {
-    "id": 12,
-    "question": "Why does `sizeof(arr)` evaluate to total array bytes inside the function where it is defined, but 8 bytes when passed to another function?",
-    "options": [
-      "Inside the defining scope, the compiler knows the full array type definition; in function parameter lists, arrays decay to raw pointers (`int*`)",
-      "Because the other function uses a 32-bit compiler",
-      "Because passing arguments copies only the first element",
-      "It is a bug in GCC"
+    id: 11,
+    question: "Do `arr[i]`, `*(arr + i)`, `*(i + arr)`, and `i[arr]` differ in runtime time complexity?",
+    options: [
+      "No, all four compile to the exact same O(1) base-plus-scaled-offset instruction",
+      "Yes, `*(arr + i)` is faster than `arr[i]` at runtime",
+      "Yes, `i[arr]` takes O(i) time because it starts from `i`",
+      "Yes, `arr[i]` requires an extra function call"
     ],
-    "answer": "Inside the defining scope, the compiler knows the full array type definition; in function parameter lists, arrays decay to raw pointers (`int*`)",
-    "explanation": "Parameter syntax `void f(int a[100])` is converted by the compiler to `void f(int* a)`. The size information is lost upon decay."
+    answer: "No, all four compile to the exact same O(1) base-plus-scaled-offset instruction",
+    explanation: "Because `[]` is purely compile-time syntactic sugar, the generated assembly and O(1) runtime cost are identical for all four forms."
   },
   {
-    "id": 13,
-    "question": "What is the value of `*(&arr[0] + 3)` if `arr = {10, 20, 30, 40, 50}`?",
-    "options": [
-      "40 (`arr[3]`)",
-      "13",
+    id: 12,
+    question: "What does `int *p = arr + 3; printf(\"%d\", p[-2]);` print for `int arr[] = {10, 20, 30, 40, 50};`?",
+    options: [
+      "20",
       "30",
-      "50"
+      "10",
+      "Always crashes with a segmentation fault"
     ],
-    "answer": "40 (`arr[3]`)",
-    "explanation": "`&arr[0]` is pointer to index 0. Adding 3 steps to index 3. Dereferencing yields value `40`."
+    answer: "20",
+    explanation: "`p` points to `arr[3]` (40). `p[-2]` expands to `*(p + (-2))` = `*(arr + 3 - 2)` = `arr[1]` = `20`, which is valid since it stays inside `arr`."
   },
   {
-    "id": 14,
-    "question": "What does the expression `*(int*)((char*)arr + 8)` evaluate to if `int arr[] = {100, 200, 300, 400}` on a 32/64-bit system where `sizeof(int) == 4`?",
-    "options": [
-      "300 (advancing 8 raw bytes moves 2 integer slots forward to index 2)",
-      "108",
-      "200",
-      "400"
+    id: 13,
+    question: "Is the expression `(-1)[p]` valid if `int *p = &arr[2]` inside `int arr[] = {10, 20, 30, 40};`?",
+    options: [
+      "Yes, it evaluates to *((-1) + p) which is arr[1] = 20",
+      "No, negative indices are always syntax errors in C",
+      "No, negative numbers cannot precede `[`",
+      "Yes, and it evaluates to arr[3] = 40"
     ],
-    "answer": "300 (advancing 8 raw bytes moves 2 integer slots forward to index 2)",
-    "explanation": "Casting to `char*` enables byte-level pointer arithmetic. Adding 8 bytes skips `8 / 4 = 2` integer elements, landing on `arr[2] = 300`."
+    answer: "Yes, it evaluates to *((-1) + p) which is arr[1] = 20",
+    explanation: "`(-1)[p]` expands to `*(-1 + p)` = `*(p - 1)` = `arr[1]` = 20. Since `&arr[1]` is within the same array, it is completely well-defined."
   },
   {
-    "id": 15,
-    "question": "Why is `i[arr]` considered poor coding style in production code despite being 100% legal ISO C?",
-    "options": [
-      "It harms readability, confuses developers unfamiliar with pointer commutativity, and violates clean code standards without providing any performance benefit",
-      "It executes 2x slower",
-      "It causes compiler warnings in Clang",
-      "It disables optimization"
+    id: 14,
+    question: "Given `int *heapArr = malloc(5 * sizeof(int));`, which of the following accesses index 4?",
+    options: [
+      "All of: heapArr[4], *(heapArr + 4), *(4 + heapArr), and 4[heapArr]",
+      "Only heapArr[4] because heap memory does not support pointer arithmetic",
+      "Only *(heapArr + 4) because malloc returns a pointer, not an array",
+      "None, because `4[heapArr]` only works on stack arrays"
     ],
-    "answer": "It harms readability, confuses developers unfamiliar with pointer commutativity, and violates clean code standards without providing any performance benefit",
-    "explanation": "While mathematically valid in C grammar, `i[arr]` is obfuscated and obscures intent."
+    answer: "All of: heapArr[4], *(heapArr + 4), *(4 + heapArr), and 4[heapArr]",
+    explanation: "Because `E1[E2]` works whenever one operand is a pointer (`int *`), all four forms work identically on heap pointers from `malloc`."
   },
   {
-    "id": 16,
-    "question": "Can `arr[-1]` ever be legal and safe in C?",
-    "options": [
-      "YES: If a pointer `p = &arr[2]`, then `p[-1]` legally accesses `arr[1]` (`*(p - 1)`) within valid array boundaries",
-      "NO: Negative indices are strictly illegal in C syntax",
-      "NO: It causes a compilation error",
-      "Only in Python"
+    id: 15,
+    question: "What happens if you try to compile `void *vp = arr; int x = *(vp + 1);` under strict standard C?",
+    options: [
+      "Compile error, because `void` is an incomplete type with no defined sizeof for scaling",
+      "It always adds 4 bytes automatically",
+      "It reads 1 byte safely in ISO C",
+      "It converts `vp` to `int *` at runtime"
     ],
-    "answer": "YES: If a pointer `p = &arr[2]`, then `p[-1]` legally accesses `arr[1]` (`*(p - 1)`) within valid array boundaries",
-    "explanation": "Because `p[-1]` expands to `*(p - 1)`, if `p` points to an interior element, negative index offsets are valid."
+    answer: "Compile error, because `void` is an incomplete type with no defined sizeof for scaling",
+    explanation: "Standard ISO C requires a pointer to a complete object type to scale `+ 1` by `sizeof(*ptr)`. (`-Wpointer-arith` flags GCC's non-standard `void *` extension too)."
   },
   {
-    "id": 17,
-    "question": "What is the output of `printf(\"%c\", *(\"Barrackpore\" + 4))` in C?",
-    "options": [
-      "'a' (index 4 in string \"Barrackpore\": B=0, a=1, r=2, r=3, a=4)",
+    id: 16,
+    question: "If `int *p = &arr[1]` and `int *q = &arr[4]`, what is `q - p`?",
+    options: [
+      "3 (the number of int elements between p and q)",
+      "12 (the number of bytes between p and q)",
+      "Compile error, because pointers cannot be subtracted",
+      "A new pointer pointing to arr[3]"
+    ],
+    answer: "3 (the number of int elements between p and q)",
+    explanation: "Subtracting two pointers into the same array returns a `ptrdiff_t` representing the element count `(addr_q - addr_p) / sizeof(int)`, which is 3."
+  },
+  {
+    id: 17,
+    question: "Can you write `*(p + q)` where both `p` and `q` are `int *` pointers?",
+    options: [
+      "No, adding two pointers is illegal in C",
+      "Yes, it averages the two memory addresses",
+      "Yes, it computes the byte sum of both addresses",
+      "Yes, if both point into the same malloc block"
+    ],
+    answer: "No, adding two pointers is illegal in C",
+    explanation: "In C, you can add a pointer and an integer (`p + i` or `i + p`), or subtract two pointers (`q - p`), but you can never add two pointers (`p + q`)."
+  },
+  {
+    id: 18,
+    question: "What does `\"Barrackpore\"[4]` evaluate to in C?",
+    options: [
+      "'a'",
       "'r'",
       "'c'",
-      "'k'"
+      "Compile error because string literals cannot be subscripted"
     ],
-    "answer": "'a' (index 4 in string \"Barrackpore\": B=0, a=1, r=2, r=3, a=4)",
-    "explanation": "String literals are `const char[]` arrays. Adding 4 advances to character at index 4 ('a')."
+    answer: "'a'",
+    explanation: "A string literal decays to `const char *`. Index 0='B', 1='a', 2='r', 3='r', 4='a'. Even `4[\"Barrackpore\"]` evaluates to `'a'`!"
   },
   {
-    "id": 18,
-    "question": "What does `4[\"Barrackpore\"]` evaluate to in C?",
-    "options": [
-      "'a' (the character at index 4, identical to \"Barrackpore\"[4])",
-      "Compile error",
-      "Null character '\\0'",
-      "4"
+    id: 19,
+    question: "In the expression `2[\"ABCD\"]`, what is the resulting character?",
+    options: [
+      "'C'",
+      "'B'",
+      "'D'",
+      "Undefined Behavior"
     ],
-    "answer": "'a' (the character at index 4, identical to \"Barrackpore\"[4])",
-    "explanation": "`4[\"Barrackpore\"]` expands to `*(4 + \"Barrackpore\")`, returning the 4th index character 'a'."
+    answer: "'C'",
+    explanation: "`2[\"ABCD\"]` lowers to `*(2 + \"ABCD\")`, which accesses index 2 of the string literal: 'A'(0), 'B'(1), 'C'(2)."
   },
   {
-    "id": 19,
-    "question": "What happens when you pass an array to a function declared as `void printArray(int arr[100])` with an array of size 5?",
-    "options": [
-      "The program compiles and runs because the dimension `100` in the parameter list is ignored by the compiler and treated as `int* arr`",
-      "Compilation error due to size mismatch",
-      "Runtime exception",
-      "The array is padded with 95 zeros"
+    id: 20,
+    question: "Inside a function `void printSizes(int arr[])`, what does `sizeof(arr)` return on a 64-bit system?",
+    options: [
+      "8 bytes (the size of an int * pointer, due to parameter decay)",
+      "The total bytes of the caller's array",
+      "4 bytes always, regardless of architecture",
+      "Compile error because `[]` has no bound"
     ],
-    "answer": "The program compiles and runs because the dimension `100` in the parameter list is ignored by the compiler and treated as `int* arr`",
-    "explanation": "In C function parameter declarations, `int arr[100]` is syntactic sugar for `int* arr`. The compiler does not verify or enforce the size 100."
+    answer: "8 bytes (the size of an int * pointer, due to parameter decay)",
+    explanation: "In C function parameters, `int arr[]` is silently adjusted by the compiler to `int *arr`, so `sizeof(arr)` measures the pointer (8 bytes on 64-bit), not the array."
   },
   {
-    "id": 20,
-    "question": "How can C99 array parameter static bounds checking be enabled in supporting compilers?",
-    "options": [
-      "Using the `static` keyword inside the parameter brackets: `void func(int arr[static 10])` guarantees the argument is non-null and holds at least 10 elements",
-      "Using `const int arr[10]`",
-      "Using `pragma array_check`",
-      "Using `static void func(int arr[])`"
+    id: 21,
+    question: "If `struct Student { int id; double gpa; } s[3];` has size 16 bytes per struct at 0x5000, what address does `1 + s` point to?",
+    options: [
+      "0x5010",
+      "0x5001",
+      "0x5004",
+      "0x5008"
     ],
-    "answer": "Using the `static` keyword inside the parameter brackets: `void func(int arr[static 10])` guarantees the argument is non-null and holds at least 10 elements",
-    "explanation": "C99 `[static N]` informs the compiler and static analyzers that the pointer must point to an array of at least N valid elements."
+    answer: "0x5010",
+    explanation: "Adding 1 to `s` adds `1 * sizeof(struct Student)` = `16` bytes (`0x10` in hex), giving `0x5000 + 0x10 = 0x5010`."
   },
   {
-    "id": 21,
-    "question": "What is the result of `++*ptr` vs `*ptr++` vs `*++ptr`?",
-    "options": [
-      "`++*ptr` increments the pointed-to value; `*ptr++` reads the value and then increments the pointer address; `*++ptr` increments pointer address first and reads the new value",
-      "All three perform the identical operation",
-      "`*ptr++` multiplies ptr by 2",
-      "`++*ptr` causes a syntax error"
+    id: 22,
+    question: "Which statement best describes why `*(arr + i)` works identically when `i` is a `size_t` or `long` vs `int`?",
+    options: [
+      "C allows any integer type to be added to a pointer, multiplying it by sizeof(*arr)",
+      "The compiler converts `arr` into `size_t` before addition",
+      "Only signed `int` triggers scaling; `size_t` adds raw bytes",
+      "`i[arr]` fails when `i` is `size_t`"
     ],
-    "answer": "`++*ptr` increments the pointed-to value; `*ptr++` reads the value and then increments the pointer address; `*++ptr` increments pointer address first and reads the new value",
-    "explanation": "Postfix `++` has higher precedence than prefix `*`. Understanding operator binding is essential for C pointer manipulation."
+    answer: "C allows any integer type to be added to a pointer, multiplying it by sizeof(*arr)",
+    explanation: "Any integer type (`int`, `long`, `size_t`, `ptrdiff_t`) added to an object pointer scales by `sizeof(*ptr)`."
   },
   {
-    "id": 22,
-    "question": "What is the output of `int a[] = {1, 2, 3}; int* p = a; printf(\"%d \", *p++); printf(\"%d\", *p);`?",
-    "options": [
-      "`1 2`",
-      "`2 2`",
-      "`1 1`",
-      "`2 3`"
+    id: 23,
+    question: "What is the value of `*(arr + 1) + *(1 + arr)` if `int arr[] = {10, 25, 40};`?",
+    options: [
+      "50",
+      "20",
+      "35",
+      "80"
     ],
-    "answer": "`1 2`",
-    "explanation": "`*p++` returns `*p` (value 1) and then increments `p` to point to `a[1]`. The second printf prints `*p` (value 2)."
+    answer: "50",
+    explanation: "Both `*(arr + 1)` and `*(1 + arr)` access `arr[1]`, which is `25`. Therefore `25 + 25 = 50`."
   },
   {
-    "id": 23,
-    "question": "Why does `int arr[5]; int* p = arr;` allow `p` to be incremented (`p++`) while `arr++` is forbidden?",
-    "options": [
-      "`p` is an allocated pointer variable stored in memory with its own storage, whereas `arr` is an immutable constant address label representing the array",
-      "`arr` is stored in ROM",
-      "`p` is a macro",
-      "Because `arr` is unsigned"
+    id: 24,
+    question: "Is computing `int *end = arr + 5;` for `int arr[5]` allowed by the C Standard?",
+    options: [
+      "Yes, forming a one-past-the-end pointer is legal as long as you never dereference `*end`",
+      "No, even computing `arr + 5` without dereferencing causes a crash",
+      "Yes, and dereferencing `*end` safely returns 0",
+      "Only if `arr` is declared static"
     ],
-    "answer": "`p` is an allocated pointer variable stored in memory with its own storage, whereas `arr` is an immutable constant address label representing the array",
-    "explanation": "A pointer variable is an lvalue with distinct memory. An array identifier is a non-modifiable symbol table address."
+    answer: "Yes, forming a one-past-the-end pointer is legal as long as you never dereference `*end`",
+    explanation: "C explicitly permits forming a pointer one element past the end of an array (often used as a loop sentinel `p < arr + n`), provided you do not dereference it."
   },
   {
-    "id": 24,
-    "question": "How does the compiler generate machine code for `arr[i]` on x86-64 assembly?",
-    "options": [
-      "Using the indexed addressing mode instruction `mov eax, [rdi + rsi * 4]` where `rdi` is base address, `rsi` is index, and `4` is scale factor",
-      "Using a loop with N jumps",
-      "Using a floating point instruction",
-      "Calling a runtime function `__get_array_elem`"
+    id: 25,
+    question: "In Sukanta Sir's Barrackpore lab rule, why should production code avoid writing `i[arr]` even though it is 100% legal C?",
+    options: [
+      "It severely hurts code readability and confuses teammates, even though the compiled machine code is identical",
+      "It uses twice as much stack memory as `arr[i]`",
+      "Modern C23 compilers disable `i[arr]` by default",
+      "It disables CPU cache prefetching"
     ],
-    "answer": "Using the indexed addressing mode instruction `mov eax, [rdi + rsi * 4]` where `rdi` is base address, `rsi` is index, and `4` is scale factor",
-    "explanation": "x86-64 hardware supports Base + Index * Scale addressing natively in a single CPU clock cycle."
-  },
-  {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore lab discussion on array syntax?",
-    "options": [
-      "In C, array brackets `[]` are not a distinct data type operator, but pure algebraic syntactic sugar for pointer arithmetic and memory dereferencing (`*(base + offset)`)",
-      "Pointers are obsolete in modern C",
-      "Arrays should always be replaced with linked lists",
-      "C does not support 1D arrays"
-    ],
-    "answer": "In C, array brackets `[]` are not a distinct data type operator, but pure algebraic syntactic sugar for pointer arithmetic and memory dereferencing (`*(base + offset)`)",
-    "explanation": "Understanding that `arr[i] == *(arr + i)` demystifies memory access, multi-dimensional stride, and dynamic pointer manipulation in systems programming."
+    answer: "It severely hurts code readability and confuses teammates, even though the compiled machine code is identical",
+    explanation: "`i[arr]` proves you understand C's `E1[E2] == *(E1 + E2)` rule, but clean software engineering favors `arr[i]` for immediate human clarity."
   }
 ];
 

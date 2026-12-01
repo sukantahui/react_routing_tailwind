@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "Why should the hash accumulator in DJB2 be declared as `uint32_t` (or `unsigned long`) rather than a signed `int` in C?",
+    options: [
+      "Unsigned integer overflow wraps cleanly modulo 2^32, whereas signed integer overflow is Undefined Behavior in C",
+      "Signed int variables cannot store numbers larger than 5381",
+      "The bit-shift operator << only compiles for unsigned variables",
+      "Unsigned integers automatically allocate heap memory for long strings"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Unsigned integer overflow wraps cleanly modulo 2^32, whereas signed integer overflow is Undefined Behavior in C",
+    explanation: "In C99/C11, overflowing a signed `int` invokes Undefined Behavior (the compiler may optimize away wrap-around checks), whereas `uint32_t` arithmetic is guaranteed to wrap modulo 2^32 on every step of `hash * 33 + c`."
   },
   {
-    "id": 2,
-    "question": "In \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "In the C implementation of DJB2, why is `*p` cast to `unsigned char` before adding it to `hash`?",
+    options: [
+      "On platforms where `char` is signed, byte values 128..255 sign-extend to negative `int` values and corrupt the hash",
+      "Because `unsigned char` doubles the bit-width of each character to 16 bits",
+      "Because `const char *` pointers cannot be incremented without casting",
+      "To convert uppercase ASCII letters into lowercase letters automatically"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "On platforms where `char` is signed, byte values 128..255 sign-extend to negative `int` values and corrupt the hash",
+    explanation: "If `char` is signed, a UTF-8 byte such as `0xE9` evaluates to `-23`, which promotes to `0xFFFFFFE9` when added to `uint32_t`. Casting via `(const unsigned char *)` keeps byte values strictly in `0..255`."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Hash Tables, Collision Resolution & Hash Functions\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "What happens in C if a programmer implements the Division Method naively as `return key % table_size;` and receives `key = -17` with `table_size = 11`?",
+    options: [
+      "C computes `-6`, causing an out-of-bounds negative array index read or SIGSEGV when indexing `buckets[-6]`",
+      "C automatically wraps `-17 % 11` to `+5` like Python does",
+      "The compiler refuses to compile `%` with a negative left operand",
+      "The modulo operator returns `0` whenever the left operand is negative"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "C computes `-6`, causing an out-of-bounds negative array index read or SIGSEGV when indexing `buckets[-6]`",
+    explanation: "C99/C11 defines `%` via truncation toward zero: `-17 / 11 == -1` and `-17 % 11 == -6`. Indexing `buckets[-6]` reads memory before the start of the array. Safe code normalizes with `((key % m) + m) % m`."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "Why is choosing a power of two such as `M = 16` or `M = 64` dangerous for the Division Method `h(k) = k % M`?",
+    options: [
+      "`k % 2^p` depends exclusively on the lowest `p` bits of `k`, ignoring all upper bits and causing massive collisions on aligned keys",
+      "The CPU hardware division unit cannot divide by powers of two",
+      "Powers of two require floating-point registers instead of integer ALU registers",
+      "It forces the hash table to allocate `2^32` bytes on the stack"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "`k % 2^p` depends exclusively on the lowest `p` bits of `k`, ignoring all upper bits and causing massive collisions on aligned keys",
+    explanation: "Computing `k % 16` is identical to `k & 15`, which discards bits 4..31. If integer keys are multiples of 16 (like `1008, 1024, 1040, 1056`), every single key lands in bucket `0`."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "Which table size `M` is generally ideal when using the Division Method `h(k) = k % M`?",
+    options: [
+      "A prime number that is not close to an exact power of 2 or power of 10",
+      "An even composite number ending in `0` such as `100` or `1000`",
+      "An exact power of 2 such as `1024`",
+      "Zero, so the modulo operator bypasses division"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "A prime number that is not close to an exact power of 2 or power of 10",
+    explanation: "A prime `M` shares no common factors with key step strides (such as multiples of 2, 4, 8, or 10), forcing all bits of the key to influence the remainder."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "In Knuth's Multiplication Method `h(k) = floor(M * ((k * A) mod 1))`, what mathematical constant did Donald Knuth recommend for `A`?",
+    options: [
+      "The golden ratio conjugate `(sqrt(5) - 1) / 2`, approximately `0.6180339887`",
+      "Euler's number `e`, approximately `2.7182818284`",
+      "Exactly `0.5000000000`",
+      "Pi divided by 2, approximately `1.5707963267`"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "The golden ratio conjugate `(sqrt(5) - 1) / 2`, approximately `0.6180339887`",
+    explanation: "Knuth proved that `A = (sqrt(5) - 1) / 2` distributes consecutive integer keys `k, k+1, k+2, ...` most uniformly across `[0, 1)` without forming large gaps."
   },
   {
-    "id": 7,
-    "question": "In \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "Why does Knuth's Multiplication Method tolerate `M = 2^p` (a power of 2) cleanly while the Division Method fails on `M = 2^p`?",
+    options: [
+      "Multiplication by `A` mixes all bits of `k` into the fractional part before multiplying by `M`, making `M` choice far less sensitive",
+      "Knuth's method automatically rounds `M` up to the nearest prime at runtime",
+      "Multiplication only hashes string keys and never hashes integers",
+      "Powers of two make the fractional part `(k * A) mod 1` equal to zero"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "Multiplication by `A` mixes all bits of `k` into the fractional part before multiplying by `M`, making `M` choice far less sensitive",
+    explanation: "Because `A` is an irrational multiplier, every bit of `k` contributes to the fractional bits right below the binary point, so choosing `M = 2^p` is completely safe and even unlocks fast bit-shifts."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "How is Knuth's Multiplication Method implemented in pure 32-bit integer arithmetic without `double` when `M = 2^p`?",
+    options: [
+      "`(uint32_t)(key * 2654435769u) >> (32 - p)`",
+      "`(key / 2654435769u) << p`",
+      "`(key & 2654435769u) % p`",
+      "`(key ^ 5381u) >> p`"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "`(uint32_t)(key * 2654435769u) >> (32 - p)`",
+    explanation: "`2654435769u` is `floor(2^32 * (sqrt(5) - 1) / 2)`. Multiplying modulo `2^32` keeps the fractional part in the 32-bit word, and right-shifting by `32 - p` extracts the top `p` bits as an index in `0 .. 2^p - 1`."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "What initial seed value does Daniel J. Bernstein's DJB2 algorithm assign to `hash` before looping over the string?",
+    options: [
+      "`5381`",
+      "`0`",
+      "`33`",
+      "`2166136261`"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "`5381`",
+    explanation: "DJB2 initializes `hash = 5381` (`0x1505`). Initializing to a non-zero odd constant ensures that leading null/zero-like inputs or empty strings do not collapse to `0` across steps."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "Inside the DJB2 loop, why is `((hash << 5) + hash) + c` equivalent to `hash * 33 + c`?",
+    options: [
+      "Left-shifting by 5 multiplies `hash` by `2^5 = 32`, and adding `hash` once more yields `32 * hash + hash = 33 * hash`",
+      "Left-shifting by 5 adds `32` to `hash`, and adding `hash` yields `33`",
+      "The `<< 5` operator rotates bits through the carry flag 33 times",
+      "It is only equivalent when `c` is a power of two"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "Left-shifting by 5 multiplies `hash` by `2^5 = 32`, and adding `hash` once more yields `32 * hash + hash = 33 * hash`",
+    explanation: "Historically, Bernstein wrote `(hash << 5) + hash` so older CPUs without fast single-cycle integer multipliers could compute `* 33` using one bit-shift and one addition."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "If you replace DJB2 with a naive sum of ASCII codes (`hash += c`), what happens for the strings `cat` and `act`?",
+    options: [
+      "Both produce the exact same hash (`99 + 97 + 116 = 312`), causing a guaranteed collision for every anagram pair",
+      "`act` produces a negative hash because `'a'` comes before `'c'`",
+      "The compiler detects the anagram at compile time and separates them",
+      "`cat` takes O(n^2) time while `act` takes O(1) time"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "Both produce the exact same hash (`99 + 97 + 116 = 312`), causing a guaranteed collision for every anagram pair",
+    explanation: "Addition alone is commutative (`a + b + c == c + a + b`). Multiplying the accumulator by `33` at every step weights earlier characters by higher powers of `33`, making DJB2 order-sensitive."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "What is the exact value returned by `hash_djb2_raw(\"a\", 0)` (assuming ASCII `'a' = 97`)?",
+    options: [
+      "`177670`",
+      "`5478`",
+      "`177573`",
+      "`5381`"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "`177670`",
+    explanation: "Starting from `5381`, one iteration computes `5381 * 33 + 97 = 177573 + 97 = 177670`."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "What is the time complexity of computing the DJB2 hash of a C string of length `L` (excluding table lookup after hashing)?",
+    options: [
+      "`O(L)` because each character is processed once in a single linear pass until the `\\0` terminator",
+      "`O(1)` regardless of whether the string has 5 bytes or 5 megabytes",
+      "`O(L log L)` due to bit-shift sorting",
+      "`O(L^2)` because `* 33` re-reads previous characters"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "`O(L)` because each character is processed once in a single linear pass until the `\\0` terminator",
+    explanation: "DJB2 performs one shift, two additions, and one pointer increment per byte until `*p == '\\0'`, so runtime scales linearly with string length `L` and uses `O(1)` auxiliary space."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "What runtime fault occurs if `table_size == 0` is passed unguarded into `key % table_size` in C?",
+    options: [
+      "Integer division by zero triggers a hardware exception (`SIGFPE` / arithmetic fault), crashing the process",
+      "The `%` operator safely returns `0` when the divisor is zero",
+      "The OS kernel automatically doubles `table_size` to `2`",
+      "It produces a `NULL` pointer dereference (`SIGSEGV`)"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "Integer division by zero triggers a hardware exception (`SIGFPE` / arithmetic fault), crashing the process",
+    explanation: "Hardware integer division instructions (`idiv`/`div`) raise a divide-by-zero fault (`SIGFPE` on POSIX) if the divisor is `0`. Production hash wrappers must guard `table_size == 0`."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "What happens if `hash_djb2_raw(NULL, 0)` is called without an explicit `if (str == NULL)` guard?",
+    options: [
+      "Dereferencing `*p` reads virtual address `0x0`, triggering an immediate Segmentation Fault (`SIGSEGV`)",
+      "The `while (*p)` loop treats `NULL` as an empty string and returns `5381`",
+      "The C standard library converts `NULL` to `\"null\"` automatically",
+      "It returns `-1` to signal an invalid string"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "Dereferencing `*p` reads virtual address `0x0`, triggering an immediate Segmentation Fault (`SIGSEGV`)",
+    explanation: "Virtual page `0x0` is unmapped by the OS MMU. Checking `*p != '\\0'` on a `NULL` pointer immediately crashes with `SIGSEGV` unless guarded."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "Which fundamental invariant MUST every valid hash table hash function satisfy?",
+    options: [
+      "Determinism: identical keys must always produce the exact same hash code across calls",
+      "Injectivity: two distinct keys may never produce the same hash code",
+      "Monotonicity: if `k1 < k2`, then `h(k1) < h(k2)` must hold",
+      "Reversibility: the original key must be uniquely recoverable from `h(k)`"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "Determinism: identical keys must always produce the exact same hash code across calls",
+    explanation: "Because the key space is larger than `M`, collisions are mathematically unavoidable (Pigeonhole Principle). However, if `h(k)` is not deterministic (e.g., incorporates `rand()` or memory addresses of different buffers), lookups fail completely."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "Why does hashing a `char *` pointer address `(uintptr_t)str % M` instead of the characters inside `str` break string lookups in C?",
+    options: [
+      "Two separate buffers holding identical text (`\"Swadeep\"` on stack vs heap) have different memory addresses, so lookups miss",
+      "Pointer values cannot be cast to integers in C",
+      "Stack addresses are always divisible by prime numbers",
+      "The `%` operator only works on 8-bit values"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "Two separate buffers holding identical text (`\"Swadeep\"` on stack vs heap) have different memory addresses, so lookups miss",
+    explanation: "Value equality (`strcmp(a, b) == 0`) requires hashing the string's byte contents, not the pointer address where a particular copy happens to live."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "When allocating a hash table bucket array of `M` pointers on the heap with `calloc(M, sizeof(Node *))`, what physical memory benefit do you get compared to `malloc`?",
+    options: [
+      "All `M` contiguous pointer slots are zero-initialized to `NULL` in one step, preventing uninitialized garbage pointers",
+      "`calloc` stores the buckets inside CPU L1 registers instead of RAM",
+      "`calloc` automatically frees each node when `main()` returns",
+      "`calloc` removes the need to check if the returned pointer is `NULL`"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "All `M` contiguous pointer slots are zero-initialized to `NULL` in one step, preventing uninitialized garbage pointers",
+    explanation: "Zero-initializing bucket heads guarantees every empty bucket starts as `NULL` rather than garbage bytes, and allocating a contiguous array keeps bucket pointer indexing `O(1)` and cache-friendly."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "Suppose you design a C struct `typedef struct { char tag; uint32_t hash; size_t bucket; } HashEntry;` on a 64-bit LP64 machine. What is the main memory layout concern?",
+    options: [
+      "Compiler struct padding inserts 3 bytes after `char tag` to align `uint32_t hash` on a 4-byte boundary, inflating `sizeof(HashEntry)`",
+      "The compiler deletes `char tag` to save space",
+      "64-bit machines cannot place `uint32_t` and `size_t` in the same struct",
+      "Struct padding causes `hash` to lose its bottom 8 bits"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Compiler struct padding inserts 3 bytes after `char tag` to align `uint32_t hash` on a 4-byte boundary, inflating `sizeof(HashEntry)`",
+    explanation: "CPUs align multi-byte fields to multiples of their size. Putting a 1-byte `char` before a 4-byte `uint32_t` creates 3 padding bytes; ordering fields largest-to-smallest minimizes wasted padding."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "In Knuth's floating-point formula `floor(M * ((k * A) mod 1))`, what does `(x) mod 1` mean mathematically?",
+    options: [
+      "The fractional part `x - floor(x)`, a real number in `[0, 1)`",
+      "The remainder of `x` divided by `2`",
+      "Rounding `x` up to the nearest integer",
+      "Multiplying `x` by `1.0`"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "The fractional part `x - floor(x)`, a real number in `[0, 1)`",
+    explanation: "For non-negative `x = k * A`, `x - floor(x)` strips the integer part and leaves a fraction in `[0, 1)`. Multiplying by `M` and taking `floor` maps it strictly into `{0, 1, ..., M - 1}`."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "Suppose `k = 100`, `A = 0.6180339887`, and `M = 10`. Which bucket index does Knuth's Multiplication Method compute?",
+    options: [
+      "`8`",
+      "`0`",
+      "`6`",
+      "`1`"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "`8`",
+    explanation: "`100 * 0.6180339887 = 61.80339887`. Its fractional part is `0.80339887`. Multiplying by `M = 10` gives `8.0339887`, and `floor(8.0339887) = 8`."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "If a hash table reads `hash_djb2_bucket(\"\", 13)` on an empty C string `\"\"`, what happens?",
+    options: [
+      "The `while (*p != '\\0')` loop executes 0 times and returns `5381 % 13 = 12` safely",
+      "It enters an infinite loop because there are no characters",
+      "It triggers a divide-by-zero exception",
+      "It always returns `0` for empty strings"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "The `while (*p != '\\0')` loop executes 0 times and returns `5381 % 13 = 12` safely",
+    explanation: "An empty C string starts with `'\\0'`, so the loop terminates immediately leaving `hash = 5381`. `5381 = 413 * 13 + 12`, so `5381 % 13 == 12`."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Hash Function Design: Division method, Multiplication method, and DJB2 string hashing algorithm\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "What does the Avalanche Effect measure in hash function engineering?",
+    options: [
+      "Changing a single input bit or character flips roughly 50% of the output hash bits unpredictably",
+      "Memory usage doubles every time a collision happens",
+      "All keys with the same prefix land in consecutive buckets",
+      "The CPU L1 cache flushes after every modulo instruction"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Changing a single input bit or character flips roughly 50% of the output hash bits unpredictably",
+    explanation: "Strong avalanche ensures closely related keys like `user_1` and `user_2` scatter into independent buckets instead of clustering side-by-side."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "Why should DJB2 NOT be used for password storage or adversarial internet-facing hash tables without a secret key?",
+    options: [
+      "DJB2 is fast and unkeyed, so attackers can precompute thousands of colliding strings (HashDoS) and lacks cryptographic preimage resistance",
+      "DJB2 cannot hash strings longer than 16 characters",
+      "DJB2 only runs on 32-bit Windows systems",
+      "DJB2 requires floating-point division that fails on passwords"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "DJB2 is fast and unkeyed, so attackers can precompute thousands of colliding strings (HashDoS) and lacks cryptographic preimage resistance",
+    explanation: "DJB2 is a non-cryptographic hash designed for fast in-memory hash tables. Public-facing servers defending against HashDoS use keyed hashes like SipHash-2-4, and password storage uses slow KDFs like Argon2id."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "After measuring bucket collision statistics using `size_t *counts = calloc(M, sizeof(*counts))` in C, what cleanup sequence prevents both memory leaks and dangling pointers?",
+    options: [
+      "`free(counts); counts = NULL;`",
+      "`counts = NULL; free(counts);`",
+      "`memset(counts, 0, M);` without calling `free`",
+      "`free(&counts);`"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "`free(counts); counts = NULL;`",
+    explanation: "Calling `counts = NULL` before `free(counts)` leaks the heap block because `free(NULL)` is a no-op! Always call `free(counts)` first, then neutralize `counts = NULL` to prevent Use-After-Free."
   }
 ];
 

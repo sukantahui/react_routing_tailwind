@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 // ============================================================================
 // CODER & ACCOTAX BARRACKPORE LAB - C MEMORY ARCHITECTURE & DSA

@@ -1,303 +1,303 @@
 const questions = [
   {
     "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "Why does setting a deleted slot directly to EMPTY break lookup correctness in a linear-probing hash table?",
     "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+      "Search stops as soon as it sees EMPTY, prematurely terminating the probe chain before reaching colliding keys stored further down",
+      "EMPTY slots automatically trigger a full table memory reallocation",
+      "The hash function returns a different modulo value after deletion",
+      "Linear probing only works when the table is 100% full"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    "answer": "Search stops as soon as it sees EMPTY, prematurely terminating the probe chain before reaching colliding keys stored further down",
+    "explanation": "In linear probing, a key pushed past its home index due to a collision relies on every earlier slot in its probe chain remaining non-EMPTY. Wiping a slot to EMPTY severs that chain and causes false-negative lookups."
   },
   {
     "id": 2,
-    "question": "In \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
+    "question": "Suppose M = 8, h(k) = k % 8. We insert 10 (slot 2) and then 18 (collides at slot 2, placed at slot 3). If key 10 is naively deleted by marking slot 2 as EMPTY, what happens on search(18)?",
     "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+      "It probes slot 2, sees EMPTY, and falsely returns NOT FOUND even though 18 is still at slot 3",
+      "It jumps directly to slot 3 and finds 18 in 1 probe",
+      "It overwrites slot 3 with 10",
+      "It enters an infinite loop at slot 2"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    "answer": "It probes slot 2, sees EMPTY, and falsely returns NOT FOUND even though 18 is still at slot 3",
+    "explanation": "Search(18) hashes to 18 % 8 = 2. Seeing EMPTY at slot 2 signals that no collision chain ever passed through slot 2, so the search stops and misses 18 sitting at slot 3."
   },
   {
     "id": 3,
-    "question": "Why must dynamic memory allocations in \"Hash Tables, Collision Resolution & Hash Functions\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
+    "question": "What are the three distinct slot states required by the Tombstone Deletion Pattern in open addressing?",
     "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+      "EMPTY (never used), OCCUPIED (active entry), and DELETED / TOMBSTONE (previously occupied, now deleted)",
+      "READ, WRITE, and EXECUTE",
+      "HEAD, TAIL, and NULL",
+      "LOCKED, UNLOCKED, and SHARED"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    "answer": "EMPTY (never used), OCCUPIED (active entry), and DELETED / TOMBSTONE (previously occupied, now deleted)",
+    "explanation": "Separating 'never used' (EMPTY) from 'used then removed' (DELETED/TOMBSTONE) allows search to stop at EMPTY while continuing past DELETED slots."
   },
   {
     "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "During a lookup (search) operation in a linear-probing table with tombstones, what should the algorithm do when it encounters a TOMBSTONE (SLOT_DELETED) slot?",
     "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+      "Treat it as a bridge and keep probing to the next slot in the probe sequence",
+      "Stop immediately and return NOT FOUND",
+      "Convert the TOMBSTONE back to EMPTY immediately",
+      "Reset the probe counter back to index 0"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    "answer": "Treat it as a bridge and keep probing to the next slot in the probe sequence",
+    "explanation": "A tombstone means another key may have collided at this slot earlier and been placed further down the probe sequence, so search must continue probing past it."
   },
   {
     "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "During a delete(key) operation using tombstones, what happens if the probe sequence encounters an existing TOMBSTONE before finding the target key?",
     "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+      "It skips over the existing TOMBSTONE and continues probing until it finds the key or hits EMPTY",
+      "It deletes the TOMBSTONE again and returns true",
+      "It stops immediately and reports key not found",
+      "It shifts the entire array one index to the left"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    "answer": "It skips over the existing TOMBSTONE and continues probing until it finds the key or hits EMPTY",
+    "explanation": "Delete begins with the exact same lookup rule as search: it must step past OCCUPIED non-matches and TOMBSTONE slots until it either finds the target key or reaches EMPTY."
   },
   {
     "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "Why is it a critical bug for insert(key, val) to stop and write immediately at the first TOMBSTONE slot it encounters without probing further?",
     "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+      "The same key might already exist further down the probe chain, which would create duplicate copies of the key in the table",
+      "Tombstone slots are read-only in C memory",
+      "Writing to a tombstone slot always causes integer overflow",
+      "It deletes the next OCCUPIED slot automatically"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    "answer": "The same key might already exist further down the probe chain, which would create duplicate copies of the key in the table",
+    "explanation": "If key 18 sits at slot 3 and slot 2 is a tombstone, inserting 18 again must update slot 3 rather than placing a second copy of 18 into slot 2. Insert must remember the first tombstone and continue probing until EMPTY (or key match)."
   },
   {
     "id": 7,
-    "question": "In \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\", what is the primary state transition or recursion step?",
+    "question": "What is the correct insertion algorithm when a TOMBSTONE is encountered before an EMPTY slot?",
     "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+      "Record the index of the first TOMBSTONE seen, keep probing until key match (update) or EMPTY, then insert into that first TOMBSTONE if key was not found",
+      "Ignore all tombstones and always insert into the EMPTY slot",
+      "Record the last TOMBSTONE seen and stop as soon as two tombstones are passed",
+      "Rehash the table on every single insertion"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    "answer": "Record the index of the first TOMBSTONE seen, keep probing until key match (update) or EMPTY, then insert into that first TOMBSTONE if key was not found",
+    "explanation": "Tracking the first tombstone lets you place a genuinely new key as close to its home slot as possible while still verifying no duplicate exists further down the chain."
   },
   {
     "id": 8,
-    "question": "When executing pointer updates in \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\", why is update ordering critical?",
+    "question": "When a new key is inserted into a TOMBSTONE slot, how must the table counters be updated?",
     "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+      "Increment live size by 1 and decrement tombstone count by 1",
+      "Increment both live size and tombstone count by 1",
+      "Keep both counters unchanged",
+      "Decrement live size by 1 and set capacity to 0"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    "answer": "Increment live size by 1 and decrement tombstone count by 1",
+    "explanation": "Reusing a TOMBSTONE converts a deleted slot into an OCCUPIED slot, so tombstones decreases by 1 and active size increases by 1."
   },
   {
     "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "What is 'tombstone pollution' (or tombstone accumulation) in an open-addressed hash table?",
     "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+      "Repeated insertions and deletions leave many SLOT_DELETED markers that lengthen probe chains even when the number of live keys is small",
+      "Heap memory leaks caused by calling malloc without free",
+      "Compiler warnings from unused enum constants",
+      "Hash collisions caused by prime table capacities"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    "answer": "Repeated insertions and deletions leave many SLOT_DELETED markers that lengthen probe chains even when the number of live keys is small",
+    "explanation": "Because searches must probe past tombstones, a table with 15% live keys and 70% tombstones behaves almost as slowly as an 85%-full table."
   },
   {
     "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "Which load-factor metric accurately reflects probe length and should trigger rehashing in a tombstone-based hash table?",
     "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+      "Effective load factor (size + tombstones) / capacity",
+      "Live-only load factor size / capacity",
+      "Tombstone-only ratio tombstones / size",
+      "Capacity divided by sizeof(int)"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    "answer": "Effective load factor (size + tombstones) / capacity",
+    "explanation": "Both OCCUPIED and DELETED slots force probes to keep moving. Measuring (size + tombstones) / capacity ensures rehashing happens before probe lengths degrade."
   },
   {
     "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "What happens if every EMPTY slot in a hash table gets replaced by OCCUPIED or TOMBSTONE slots and a search loop only terminates on SLOT_EMPTY?",
     "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+      "An unsuccessful search loops infinitely around the table unless bounded by at most capacity steps",
+      "The CPU automatically breaks out of the while loop",
+      "Search finishes in O(1) time by jumping to index -1",
+      "The operating system clears the tombstones automatically"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    "answer": "An unsuccessful search loops infinitely around the table unless bounded by at most capacity steps",
+    "explanation": "If zero EMPTY slots remain, a `while (slot != EMPTY)` loop has no stopping condition when a key is absent. Always bound probing with `for (step = 0; step < capacity; step++)`."
   },
   {
     "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "If (size + tombstones) / capacity exceeds the 0.70 threshold purely because tombstones accumulated while live size is still small (e.g., size < capacity / 2), what is the smartest rehash capacity choice?",
     "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+      "Rehash into a fresh table of the same capacity (no doubling needed) to purge all tombstones",
+      "Shrink the capacity to 1 slot",
+      "Leave the tombstones in place and disable insertions",
+      "Convert the table into a binary search tree"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    "answer": "Rehash into a fresh table of the same capacity (no doubling needed) to purge all tombstones",
+    "explanation": "Rehashing only live OCCUPIED entries into a fresh table of the same size resets tombstones to 0 without wasting extra RAM on unnecessary capacity doubling."
   },
   {
     "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
+    "question": "What happens to TOMBSTONE slots during a full table rehash?",
     "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+      "They are skipped and discarded; only OCCUPIED entries are re-inserted into a clean table of EMPTY slots",
+      "They are copied into the new table at the same indices",
+      "They are converted into OCCUPIED entries with key 0",
+      "They are moved to a separate linked list"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    "answer": "They are skipped and discarded; only OCCUPIED entries are re-inserted into a clean table of EMPTY slots",
+    "explanation": "Rehashing rebuilds probe chains from scratch using only live keys, which cleanly purges all tombstones and restores short lookup chains."
   },
   {
     "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
+    "question": "Why is an explicit `SlotState` enum (`SLOT_EMPTY`, `SLOT_OCCUPIED`, `SLOT_DELETED`) generally safer in C than sentinel key values like `-1` and `-2`?",
     "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+      "An explicit enum allows every possible integer—including 0, -1, and -2—to be stored as a valid user key without collisions",
+      "Enums execute arithmetic twice as fast as integers",
+      "Sentinel values cannot be compared with == in C",
+      "Enums eliminate the need to allocate an array"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    "answer": "An explicit enum allows every possible integer—including 0, -1, and -2—to be stored as a valid user key without collisions",
+    "explanation": "Using magic sentinel keys fails whenever valid application data happens to equal -1 or -2. An explicit state field keeps the entire key domain intact."
   },
   {
     "id": 15,
-    "question": "What happens if a recursive function in \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\" lacks a proper base termination condition?",
+    "question": "In C, why should hash index calculation for signed `int` keys normalize negative remainders using `((key % M) + M) % M` (or `if (r < 0) r += M`)?",
     "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+      "Because C's `%` operator can return a negative remainder for negative keys, which would cause an out-of-bounds array index",
+      "Because C forbids applying `%` to prime capacities",
+      "Because adding M converts linear probing into quadratic probing",
+      "Because negative keys always hash to tombstones"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    "answer": "Because C's `%` operator can return a negative remainder for negative keys, which would cause an out-of-bounds array index",
+    "explanation": "In C99/C11, `-10 % 8` evaluates to `-2`. Indexing `slots[-2]` is undefined behavior (buffer underflow); adding `M` normalizes it to valid index `6`."
   },
   {
     "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "Does the Tombstone Deletion Pattern also work for Quadratic Probing and Double Hashing, or only Linear Probing?",
     "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+      "It works uniformly for Linear Probing, Quadratic Probing, and Double Hashing",
+      "It works only for Linear Probing because Quadratic Probing never collides",
+      "It works only for Separate Chaining linked lists",
+      "It fails on Double Hashing unless M is a power of 2"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    "answer": "It works uniformly for Linear Probing, Quadratic Probing, and Double Hashing",
+    "explanation": "Any open-addressing probe sequence `h(k, i)` relies on non-EMPTY markers to preserve downstream probe paths, making tombstones a universal open-addressing deletion technique."
   },
   {
     "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\"?",
+    "question": "What is the main alternative to Tombstone deletion in Linear Probing that avoids leaving any deleted markers behind?",
     "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+      "Backward-Shift Deletion, which shifts subsequent displaced keys backward into the vacated slot when valid",
+      "Forward-Shift Deletion, which moves keys toward the end of RAM",
+      "Lazy Garbage Collection via signal handlers",
+      "Converting the array into a doubly linked list on every delete"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    "answer": "Backward-Shift Deletion, which shifts subsequent displaced keys backward into the vacated slot when valid",
+    "explanation": "Backward-shift deletion closes the hole immediately by shifting displaced keys that can legally move backward, avoiding tombstones—but it is specific to linear probing and does not generalize easily to double hashing."
   },
   {
     "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
+    "question": "In a table of size M = 8, keys 2, 10, 18 all have h(k) = 2 and sit at slots 2, 3, 4. Key 10 (slot 3) is deleted with a TOMBSTONE. How many probes does search(18) take?",
     "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+      "3 probes (slot 2 -> slot 3 TOMBSTONE -> slot 4 FOUND)",
+      "1 probe (slot 4 directly)",
+      "2 probes (slot 2 -> stops at slot 3)",
+      "8 probes (full scan)"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    "answer": "3 probes (slot 2 -> slot 3 TOMBSTONE -> slot 4 FOUND)",
+    "explanation": "Search(18) starts at h(18) = 2 (sees key 2), probes slot 3 (sees TOMBSTONE, continues), and checks slot 4 where it finds 18 on the 3rd probe."
   },
   {
     "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
+    "question": "How does Separate Chaining handle deletion compared to Open Addressing?",
     "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+      "Separate Chaining simply unlinks and frees the node from the bucket's linked list without needing tombstones",
+      "Separate Chaining requires two tombstones per deleted node",
+      "Separate Chaining forbids deletion completely",
+      "Separate Chaining must rehash the entire table on every delete"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    "answer": "Separate Chaining simply unlinks and frees the node from the bucket's linked list without needing tombstones",
+    "explanation": "In Separate Chaining, colliding keys share an explicit linked list rather than borrowing neighboring array slots, so unlinking one node never breaks access to later nodes."
   },
   {
     "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
+    "question": "In `ht_destroy(HashTable **ht_ref)`, why should `ht->slots` be freed BEFORE freeing `ht` itself?",
     "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+      "Freeing `ht` first would make `ht->slots` a use-after-free read or leak the slots array pointer",
+      "The C compiler refuses to free structs containing pointers",
+      "`free(ht)` automatically frees every nested heap pointer recursively",
+      "Freeing `slots` first compacts the CPU cache"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    "answer": "Freeing `ht` first would make `ht->slots` a use-after-free read or leak the slots array pointer",
+    "explanation": "C's `free()` is shallow—it only releases the struct block, not heap arrays pointed to inside it. Always free inner owned buffers (`ht->slots`) before freeing the outer struct (`ht`)."
   },
   {
     "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
+    "question": "If a hash table uses linear probing with effective load factor alpha_eff = (n + t) / M kept strictly below 0.70, what is the expected average-case time complexity of delete(k)?",
     "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+      "O(1) expected time",
+      "O(M log M) expected time",
+      "O(M^2) expected time",
+      "O(2^M) expected time"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    "answer": "O(1) expected time",
+    "explanation": "With bounded effective load factor below 0.70, expected probe chain length is a small constant (~2.5-3.3 probes), giving O(1) expected time for search, insert, and tombstone delete."
   },
   {
     "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\" to detect memory leaks and boundary violations at runtime?",
+    "question": "What happens in the C `ht_insert` function if a key already exists in the table at slot 5 and a TOMBSTONE sits at slot 2 along the same probe path?",
     "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+      "It updates the value at slot 5 in-place and leaves the TOMBSTONE at slot 2 untouched",
+      "It deletes slot 5 and moves the key to slot 2",
+      "It writes a duplicate copy into slot 2 and keeps slot 5",
+      "It returns false because a tombstone was seen"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    "answer": "It updates the value at slot 5 in-place and leaves the TOMBSTONE at slot 2 untouched",
+    "explanation": "Updating an existing key in-place preserves key uniqueness and avoids extra slot mutations."
   },
   {
     "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots\" actively applied?",
+    "question": "Suppose `ht_rehash` allocates `new_slots` with `malloc` and `malloc` returns `NULL`. What must `ht_rehash` do to keep the hash table safe?",
     "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+      "Return `false` immediately without freeing `old_slots` or overwriting `ht->slots`, preserving existing data",
+      "Free `old_slots` anyway and set `ht->slots = NULL`",
+      "Continue writing entries into address 0x0",
+      "Increment `ht->capacity` without allocating memory"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    "answer": "Return `false` immediately without freeing `old_slots` or overwriting `ht->slots`, preserving existing data",
+    "explanation": "Checking allocation success before mutating `ht->slots` guarantees strong exception-style safety in C: no data loss and no NULL dereference on out-of-memory."
   },
   {
     "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
+    "question": "Why does Open Addressing with Tombstones still outperform Separate Chaining on modern CPUs for read-heavy workloads when tombstones are periodically purged?",
     "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+      "Linear probing scans contiguous array slots inside a single 64-byte CPU cache line, avoiding pointer-chasing cache misses",
+      "Open Addressing never experiences any hash collisions",
+      "Separate Chaining cannot store integer keys",
+      "Tombstones compress memory by 90%"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    "answer": "Linear probing scans contiguous array slots inside a single 64-byte CPU cache line, avoiding pointer-chasing cache misses",
+    "explanation": "Contiguous `HashSlot` arrays enjoy hardware spatial locality: probing slots 2, 3, and 4 often hits the exact same L1 cache line already fetched from RAM."
   },
   {
     "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
+    "question": "During a `search` operation, when can you safely conclude that a key is definitely NOT in the hash table?",
     "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+      "The first time the probe sequence encounters a SLOT_EMPTY slot (or after probing all M slots without finding it)",
+      "The first time the probe sequence encounters a SLOT_DELETED tombstone",
+      "Whenever the key's home slot holds a different OCCUPIED key",
+      "Only after rehashing the entire table"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    "answer": "The first time the probe sequence encounters a SLOT_EMPTY slot (or after probing all M slots without finding it)",
+    "explanation": "Because inserts never skip over a SLOT_EMPTY slot, hitting SLOT_EMPTY proves the key could never have been placed further down the probe chain."
   }
 ];
 

@@ -1,16 +1,172 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Subject: Data Structures & Algorithms in C
-Module: Heaps, Priority Queues & Huffman Coding
-Topic 2: Priority Queue Implementation Backed by Binary Heap in C
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+Module: Heaps, Priority Queues & Huffman Coding (002_002)
+Topic 2: Linear Time Build-Heap Algorithm (Floyd's Bottom-Up O(n) Proof)
+Mentor: Sukanta Hui (Barrackpore Lab, West Bengal)
 ================================================================================
 
-1. PRIORITY QUEUE COMPLEXITY
+1. THE CORE PARADOX: WHY IS BUILD-HEAP O(N) AND NOT O(N log N)?
 --------------------------------------------------------------------------------
-Enqueue (Insert): O(log n)
-Dequeue (Pop):    O(log n)
-Peek Highest:     O(1)
+Suppose you are given an unsorted array A[0 .. N-1] of N elements and asked to
+turn it into a valid Max-Heap (or Min-Heap) in-place.
+
+Naive Approach (Top-Down Repeated Insertion / Sift-Up):
+  - Treat A[0..0] as a heap of size 1.
+  - For k = 1 to N-1: insert A[k] and siftUp(k).
+  - Half of all N elements sit at the bottom leaf level (depth ~ log2 N).
+  - In the worst case (e.g., an ascending array [1, 2, ..., N] turned into a
+    Max-Heap), each of those N/2 leaves must climb all the way to the root!
+  - Total work = (N/2) * log2(N) + ... = Theta(N log N).
+
+Floyd's Approach (Bottom-Up Heapification / Sift-Down):
+  - Notice that every leaf node has NO children, so a single-element subtree is
+    ALREADY a valid heap!
+  - In a 0-based binary heap of size N:
+      * Indices [0 .. floor(N/2) - 1]  --> Internal nodes (have >= 1 child)
+      * Indices [floor(N/2) .. N - 1]  --> Leaves (0 children; skip completely!)
+  - Loop backward: for i = floor(N/2) - 1 down to 0:
+        siftDown(A, N, i);
+  - Why does this flip the cost from O(N log N) to O(N)?
+    Because the HUGE majority of nodes are near the bottom with tiny height h,
+    while only ONE node (the root) has the maximum height floor(log2 N)!
+
+
+2. HEIGHT VS. DEPTH (DO NOT MIX THEM UP!)
+--------------------------------------------------------------------------------
+  Depth d(v)  = number of edges from the ROOT down to node v.
+                Root has depth 0; leaves have depth floor(log2 N).
+  Height h(v) = number of edges on the LONGEST downward path from v to a leaf.
+                Leaves have height 0; root has height H = floor(log2 N).
+
+  Example for a perfect tree of N = 15 nodes (H = 3):
+
+        Level / Height h      Node Count       Max Swaps per Node (h)
+        ----------------      ----------       ----------------------
+        h = 3 (root)          1                3   (1 * 3 = 3)
+        h = 2                 2                2   (2 * 2 = 4)
+        h = 1                 4                1   (4 * 1 = 4)
+        h = 0 (leaves)        8  (SKIPPED!)    0   (8 * 0 = 0)
+        -------------------------------------------------------------
+        Total nodes = 15                       Max total swaps = 11 < N!
+
+
+3. COMPLETE MATHEMATICAL SUMMATION PROOF OF O(N)
+--------------------------------------------------------------------------------
+Step 1: Count nodes at height h.
+  In an N-element complete binary tree (heap), the number of nodes at height h
+  is at most:
+      count(h) <= ceil( N / 2^(h + 1) )
+
+  Check for N = 15:
+      h = 0: ceil(15 / 2)  = 8 leaves
+      h = 1: ceil(15 / 4)  = 4 nodes
+      h = 2: ceil(15 / 8)  = 2 nodes
+      h = 3: ceil(15 / 16) = 1 root
+
+Step 2: Bound the work of siftDown at height h.
+  At height h, siftDown can descend at most h edges:
+      - At most h swaps (each move drops 1 level).
+      - At most 2h comparisons (up to 2 children checked per level).
+
+Step 3: Sum over all heights h = 0 to H = floor(log2 N).
+  Total Swaps S(N) <= sum_{h=1}^{H} ( N / 2^(h + 1) ) * h
+                    = (N / 2) * sum_{h=1}^{H} ( h / 2^h )
+                    < (N / 2) * sum_{h=1}^{infinity} ( h / 2^h )
+
+  Wait: what about the ceiling? For any finite tree, a tighter bound using
+  binary representation shows exact worst-case swaps S(N) <= N - s_2(N), where
+  s_2(N) is the number of 1-bits in N! And using N / 2^(h+1) + 1 adds at most
+  H = O(log N) << N, still strictly O(N).
+
+Step 4: Evaluate the infinite series S_inf = sum_{h=1}^{infinity} (h / 2^h).
+  Method A (Calculus / Geometric Series Differentiation):
+      Recall that for |x| < 1:
+          sum_{h=0}^{infinity} x^h = 1 / (1 - x)
+      Differentiate both sides with respect to x:
+          sum_{h=1}^{infinity} h * x^(h - 1) = 1 / (1 - x)^2
+      Multiply both sides by x:
+          sum_{h=1}^{infinity} h * x^h = x / (1 - x)^2
+      Plug in x = 1/2:
+          sum_{h=1}^{infinity} h / 2^h = (1/2) / (1 - 1/2)^2 = (1/2) / (1/4) = 2.
+
+  Method B (Algebraic Shifting - No Calculus Needed!):
+      Let S = 1/2 + 2/4 + 3/8 + 4/16 + 5/32 + ...
+      Multiply by 2:
+          2S = 1 + 2/2 + 3/4 + 4/8 + 5/16 + ...
+      Subtract S from 2S term by term:
+          2S - S = 1 + (2/2 - 1/2) + (3/4 - 2/4) + (4/8 - 3/8) + ...
+               S = 1 + 1/2 + 1/4 + 1/8 + 1/16 + ...
+               S = 2.
+
+Step 5: Final Complexity Bound.
+  Total Swaps       <= (N / 2) * 2 = N       (exact worst-case: N - popcount(N))
+  Total Comparisons <= 2 * N       = 2N      (since 2 comparisons per swap step)
+  Therefore, Floyd's Build-Heap executes in strictly Theta(N) time and O(1)
+  auxiliary space (in-place)!
+
+
+4. STEP-BY-STEP DRY RUN (MAX-HEAP ON A = [1, 2, 3, 4, 5, 6, 7], N = 7)
+--------------------------------------------------------------------------------
+  Initial array: [1, 2, 3, 4, 5, 6, 7]
+  Last internal index = floor(7 / 2) - 1 = 3 - 1 = 2.
+  Leaves skipped: indices 3, 4, 5, 6 (values 4, 5, 6, 7).
+
+  Step 1: i = 2 (value = 3, children: A[5]=6, A[6]=7)
+          Largest child is A[6]=7. Swap A[2] and A[6].
+          Array: [1, 2, 7, 4, 5, 6, 3]   (1 swap)
+
+  Step 2: i = 1 (value = 2, children: A[3]=4, A[4]=5)
+          Largest child is A[4]=5. Swap A[1] and A[4].
+          Array: [1, 5, 7, 4, 2, 6, 3]   (1 swap)
+
+  Step 3: i = 0 (value = 1, children: A[1]=5, A[2]=7)
+          Largest child is A[2]=7. Swap A[0] and A[2].
+          Now at index 2 (value = 1, children: A[5]=6, A[6]=3).
+          Largest child is A[5]=6. Swap A[2] and A[5].
+          Array: [7, 5, 6, 4, 2, 1, 3]   (2 swaps)
+
+  Total swaps for N = 7: 1 + 1 + 2 = 4 <= 7 (and notice 7 - popcount(7) = 7 - 3 = 4!).
+  Total comparisons: 2 + 2 + 4 = 8 <= 2 * 7 = 14.
+
+
+5. CRITICAL CORNER CASES & C IMPLEMENTATION PITFALLS
+--------------------------------------------------------------------------------
+  1. Empty or single-element array (N = 0 or N = 1):
+     (N / 2) - 1 is -1 or 0? Wait:
+       - If N = 0: (0 / 2) - 1 = -1 -> loop `i >= 0` does not execute.
+       - If N = 1: (1 / 2) - 1 = -1 -> loop `i >= 0` does not execute.
+     Still guard explicitly with `if (arr == NULL || n <= 1) return;`!
+     WARNING: If `i` is `size_t` (unsigned), `i = (n / 2) - 1` when `n == 1`
+     underflows to `SIZE_MAX` and `i >= 0` becomes an infinite loop! Always use
+     signed `int` (or `ssize_t`) for downward loops, or guard `n <= 1` first.
+
+  2. 0-Based vs 1-Based Indexing Confusion:
+     - 0-based array A[0..N-1]: last internal node = (N / 2) - 1, children = 2i+1, 2i+2.
+     - 1-based array A[1..N]:   last internal node = N / 2,       children = 2i,   2i+1.
+     Mixing them skips index 0 or reads out of bounds at A[N]!
+
+  3. Integer Overflow on 2 * i + 1:
+     If N is close to INT_MAX / 2, `2 * i + 1` can overflow signed 32-bit `int`.
+     For huge arrays, use `size_t` for index arithmetic or guard bounds safely.
+
+  4. Forward Loop Bug (0 up to N/2 - 1):
+     Running siftDown FORWARD from 0 to N/2 - 1 breaks the bottom-up invariant!
+     Children are not heaps yet when the root sifts down, so a large element deep
+     in a leaf (like 7 at index 6) may never reach the root.
+
+
+6. COMPLEXITY COMPARISON SUMMARY
+--------------------------------------------------------------------------------
+  Method                  Time (Worst)    Time (Avg)   Aux Space   Cache Behavior
+  ----------------------  --------------  -----------  ----------  --------------
+  Top-Down (N inserts)    O(N log N)      O(N)         O(1)        Upward jumps
+  Bottom-Up (Floyd's)     Theta(N)        Theta(N)     O(1)        Local subtrees
+
+  Wait: even on RANDOM arrays, Top-Down average is O(N) only if elements are
+  independent uniform random, whereas sorted/nearly-sorted inputs trigger its
+  O(N log N) worst case. Floyd's Bottom-Up guarantees Theta(N) in ALL cases,
+  including worst-case ascending arrays!
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

@@ -1,33 +1,171 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Segment 2 · Module: Hash Tables, Collision Resolution & Hash Functions
-Topic: Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing
+Topic 2: Open Addressing Techniques - Linear Probing (Primary Clustering),
+         Quadratic Probing, and Double Hashing
 Educator: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. CONCEPT OVERVIEW & THEORETICAL FOUNDATIONS
+1. WHAT IS OPEN ADDRESSING?
 --------------------------------------------------------------------------------
-Topic Title: Open Addressing Techniques: Linear Probing (Primary Clustering), Quadratic Probing, and Double Hashing
-Course Module: Hash Tables, Collision Resolution & Hash Functions
+In Separate Chaining, each slot in the hash table points to an external linked
+list. In OPEN ADDRESSING (also called Closed Hashing), ALL keys live directly
+inside the single fixed-size array of M slots. No pointers, no malloc per node!
 
-Core Principles:
-  • Memory Integrity: Strict bounds checking on all array indices and pointers.
-  • Time Invariants: Asymptotically optimal step execution.
-  • Space Optimization: Minimal auxiliary allocation to leverage CPU cache lines.
+Because every key must fit inside the array:
+  - Load factor: alpha = n / M  (must ALWAYS satisfy 0 <= alpha <= 1.0)
+  - Recommended practical ceiling: alpha <= 0.70 (or <= 0.50 for pure i^2
+    Quadratic Probing) before triggering a rehash into a larger prime table.
 
-2. ASYMPTOTIC COMPLEXITY ANALYSIS
---------------------------------------------------------------------------------
-Operation / Phase         Time Complexity       Auxiliary Space
---------------------------------------------------------------------------------
-Primary Execution         O(N) or O(log N)      O(1) / O(N)
-Memory Allocation         O(1)                  O(N) total block
-Teardown / Cleanup        O(1) or O(N)          O(1)
+When key k hashes to home slot h1(k) and finds it already occupied, Open
+Addressing follows a deterministic PROBE SEQUENCE:
+  h(k, 0), h(k, 1), h(k, 2), ..., h(k, M-1)
+until it finds an empty slot (for insertion) or matches key k / hits EMPTY
+(for search).
 
-3. MEMORY SAFETY & POINTER INVARIANTS
+
+2. TECHNIQUE 1: LINEAR PROBING & PRIMARY CLUSTERING
 --------------------------------------------------------------------------------
-[✓] Check pointer return after malloc(): `if (!ptr) { exit(EXIT_FAILURE); }`
-[✓] Neutralize pointers post-deallocation: `free(ptr); ptr = NULL;`
-[✓] Never access memory outside allocated boundaries: `0 <= index < capacity`
+Formula:
+  h(k, i) = (h1(k) + i) mod M      for i = 0, 1, 2, ..., M-1
+
+How it works:
+  If slot h1(k) is taken, check h1(k)+1, then h1(k)+2, wrapping around mod M.
+
+Hardware Advantage (Why systems engineers still use it):
+  Sequential probes [idx], [idx+1], [idx+2] sit inside the SAME 64-byte CPU
+  L1 cache line (~1ns access vs ~100ns main RAM fetch). At low load factor
+  (alpha < 0.50), Linear Probing is often faster in real wall-clock time than
+  Double Hashing or Chaining!
+
+The Trap -> PRIMARY CLUSTERING:
+  As keys collide, they form contiguous blocks ("runs") of occupied slots.
+  Suppose slots [0, 1, 2, 3] are occupied (a run of length 4).
+  Now ANY key whose h1(k) lands at 0, 1, 2, OR 3 must walk past the end and
+  land at slot 4 — making the run length 5!
+  Even worse, if another run sits at [5, 6], filling slot 4 MERGES both runs
+  into a giant 7-slot cluster [0..6].
+  Result: Longer clusters have a higher probability of being hit, so they grow
+  faster than short clusters ("the rich get richer").
+
+
+3. TECHNIQUE 2: QUADRATIC PROBING & SECONDARY CLUSTERING
+--------------------------------------------------------------------------------
+Formula:
+  h(k, i) = (h1(k) + c1 * i + c2 * i^2) mod M
+
+Common choices:
+  (A) Pure Squares (c1 = 0, c2 = 1):
+      h(k, i) = (h1(k) + i^2) mod M   => offsets: +0, +1, +4, +9, +16, ...
+      WARNING: With prime M, i^2 mod M produces only (M + 1)/2 distinct
+      residues! Guaranteed to find a slot ONLY when alpha < 0.5 (table <= half
+      full). At M = 11, offsets mod 11 are {0, 1, 4, 9, 5, 3} — only 6 slots!
+
+  (B) Triangular Numbers (c1 = 1/2, c2 = 1/2, M = 2^p):
+      h(k, i) = (h1(k) + i*(i + 1)/2) mod M => offsets: +0, +1, +3, +6, +10...
+      Visits ALL M slots when M is a power of 2.
+
+Pros & Cons:
+  [+] Eliminates PRIMARY Clustering: keys with different home slots jump at
+      widely spaced offsets rather than piling into adjacent runs.
+  [-] Suffers from SECONDARY Clustering: any two keys with the SAME h1(k)
+      follow the exact same probe sequence (because i^2 depends only on i,
+      not on key k).
+  [-] Poorer CPU cache locality once i >= 3 (jumps cross cache line boundaries).
+
+
+4. TECHNIQUE 3: DOUBLE HASHING (GOLD STANDARD OF PROBING)
+--------------------------------------------------------------------------------
+Formula:
+  h(k, i) = (h1(k) + i * h2(k)) mod M
+
+Classic Choice for Prime M (e.g., M = 11, R = 7):
+  h1(k) = k mod M
+  h2(k) = R - (k mod R)     where R is a prime strictly less than M.
+
+Two Non-Negotiable Rules for h2(k):
+  1. h2(k) MUST NEVER BE 0!
+     If h2(k) == 0, then (h1(k) + i * 0) mod M == h1(k) forever -> infinite loop!
+     Using R - (k mod R) guarantees 1 <= h2(k) <= R, so 0 is impossible.
+  2. gcd(h2(k), M) MUST EQUAL 1 (coprime to table size M)!
+     If M is prime and 1 <= h2(k) < M, gcd(h2(k), M) is ALWAYS 1, ensuring
+     every single one of the M slots is visited before the sequence repeats.
+
+Why Double Hashing Wins mathematically:
+  Two keys colliding at the same h1(k) almost always get DIFFERENT h2(k) step
+  sizes! That creates M * (M - 1) distinct probe sequences instead of just M,
+  eliminating BOTH Primary and Secondary Clustering.
+
+
+5. WORKED COMPARISON TRACE (M = 11, R = 7)
+--------------------------------------------------------------------------------
+Keys inserted in order: [22, 33, 44, 55, 12, 23, 34]
+Note: h1(22,33,44,55) = 0;  h1(12,23,34) = 1.
+
+  Linear Probing (h1 + i) mod 11:
+    22 -> [0]                            (1 probe)
+    33 -> [0]->[1]                       (2 probes)
+    44 -> [0]->[1]->[2]                  (3 probes)
+    55 -> [0]->[1]->[2]->[3]             (4 probes)
+    12 -> [1]->[2]->[3]->[4]             (4 probes)  <- hits 22..55 cluster!
+    23 -> [1]->[2]->[3]->[4]->[5]        (5 probes)
+    34 -> [1]->[2]->[3]->[4]->[5]->[6]   (6 probes)
+    Total = 25 probes (avg 3.57) | Contiguous Cluster [0..6] = 7 slots!
+
+  Quadratic Probing (h1 + i^2) mod 11:
+    22 -> [0]                            (1 probe)
+    33 -> [0]->[1]                       (2 probes)
+    44 -> [0]->[1]->[4]                  (3 probes)
+    55 -> [0]->[1]->[4]->[9]             (4 probes)
+    12 -> [1]->[2]                       (2 probes)
+    23 -> [1]->[2]->[5]                  (3 probes)
+    34 -> [1]->[2]->[5]->[10]            (4 probes)
+    Total = 19 probes (avg 2.71) | Cluster broken into smaller gaps!
+
+  Double Hashing (h1 + i * (7 - k%7)) mod 11:
+    22 (h2=6) -> [0]                     (1 probe)
+    33 (h2=2) -> [0]->[2]                (2 probes)
+    44 (h2=5) -> [0]->[5]                (2 probes)
+    55 (h2=1) -> [0]->[1]                (2 probes)
+    12 (h2=2) -> [1]->[3]                (2 probes)
+    23 (h2=5) -> [1]->[6]                (2 probes)
+    34 (h2=1) -> [1]->[2]->[3]->[4]      (4 probes)
+    Total = 15 probes (avg 2.14) | Minimal collisions!
+
+
+6. EXPECTED PROBES & COMPLEXITY SUMMARY (alpha = n / M < 1)
+--------------------------------------------------------------------------------
+Technique            Unsuccessful Search       Successful Search      Space
+--------------------------------------------------------------------------------
+Linear Probing       ~ 0.5*(1 + 1/(1-a)^2)     ~ 0.5*(1 + 1/(1-a))    O(M)
+Quadratic Probing    Better than Linear,       Better than Linear,    O(M)
+                     suffers secondary clust.  half-table cap (i^2)
+Double Hashing       ~ 1 / (1 - alpha)         ~ (1/a)*ln(1/(1-a))    O(M)
+Worst-Case (any)     O(n) / O(M)               O(n) / O(M)            O(M)
+
+
+7. CRITICAL C ENGINEERING INVARIANTS & CORNER CASES
+--------------------------------------------------------------------------------
+[1] Negative Keys in C:
+    `-15 % 11` in C evaluates to `-4`! Always normalize:
+      int rem = key % M;
+      return (rem < 0) ? (rem + M) : rem;
+
+[2] Integer Overflow in Quadratic / Double Offsets:
+    For large M, `i * i` or `i * h2` can overflow 32-bit `int`. Cast to
+    `long long` before taking `% M`:
+      (int)((h1 + (long long)i * i) % M)
+
+[3] Tombstones (SLOT_DELETED) Preview:
+    Never mark a deleted slot back to SLOT_EMPTY directly — that breaks search
+    chains for keys placed after it! Mark it SLOT_DELETED (tombstone).
+    During insert(), record the FIRST tombstone seen, keep scanning until
+    SLOT_EMPTY (to avoid inserting duplicates), then place at the tombstone.
+
+[4] Heap Cleanup Discipline:
+    Always allocate slots with `calloc(capacity, sizeof(*ht->slots))` so all
+    initial states are cleanly `SLOT_EMPTY` (0), check for NULL, and free
+    `ht->slots` before freeing `ht`, setting pointers to `NULL`.
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

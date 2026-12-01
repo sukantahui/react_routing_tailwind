@@ -1,16 +1,135 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Subject: Data Structures & Algorithms in C
-Module: Array Data Structure, Dynamic Arrays & Matrix Algorithms
-Topic 2: Dynamic Array Resizing with realloc(), malloc(), and free()
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+CODER & ACCOTAX - PRINTABLE STUDY NOTE: MULTI-DIMENSIONAL ARRAYS & CACHE LINES
+Course: Data Structures & Algorithms in C
+Educator: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. AMORTIZED CONSTANT TIME RESIZING
+1. THE CORE TRUTH: RAM IS ONE-DIMENSIONAL (FLAT)
 --------------------------------------------------------------------------------
-By doubling capacity (1 → 2 → 4 → 8 → 16) when the array is full,
-the amortized time complexity of push operation is O(1)!
+We draw a 3 x 4 matrix like a 2D chessboard on paper:
 
-================================================================================
-Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
+        Col 0   Col 1   Col 2   Col 3
+  Row 0 [ 10 ]  [ 20 ]  [ 30 ]  [ 40 ]
+  Row 1 [ 50 ]  [ 60 ]  [ 70 ]  [ 80 ]
+  Row 2 [ 90 ]  [100 ]  [110 ]  [120 ]
+
+However, physical RAM has NO rows or columns! RAM is just one long street
+of numbered byte mailboxes: 0x1000, 0x1004, 0x1008, ...
+Therefore, the compiler MUST flatten every 2D matrix into a 1D strip.
+There are two classic ways to flatten a matrix of R rows and C columns:
+
+  A. ROW-MAJOR ORDER (Used by C, C++, Python/NumPy default, Java, Rust)
+     -> Pack Row 0 completely, then Row 1, then Row 2...
+     Flat RAM: [10, 20, 30, 40 | 50, 60, 70, 80 | 90, 100, 110, 120]
+               |<--- Row 0 --->|<--- Row 1 --->|<----- Row 2 ----->|
+
+  B. COLUMN-MAJOR ORDER (Used by Fortran, MATLAB, Julia, R, Eigen/BLAS)
+     -> Pack Column 0 completely, then Column 1, then Column 2, then Column 3...
+     Flat RAM: [10, 50, 90 | 20, 60, 100 | 30, 70, 110 | 40, 80, 120]
+               |<- Col 0 ->|<-- Col 1 -->|<-- Col 2 -->|<-- Col 3 -->|
+
+
+2. EXACT 2D-TO-1D MAPPING FORMULAS (0-BASED & 1-BASED)
+--------------------------------------------------------------------------------
+Let:
+  R = total number of rows
+  C = total number of columns
+  w = sizeof(element) in bytes (e.g., 4 bytes for int, 8 bytes for double)
+  Base = starting memory address of element [0][0] (or [LB_r][LB_c])
+
+[0-BASED INDEXING] (C / C++ / Python / Java)
+  * Row-Major:
+      flat_index(r, c) = (r * C) + c
+      Address(r, c)    = Base + ((r * C) + c) * w
+
+  * Column-Major:
+      flat_index(r, c) = (c * R) + r
+      Address(r, c)    = Base + ((c * R) + r) * w
+
+[GENERAL LOWER-BOUND INDEXING] (Exam / Gate / Fortran: r in [Lr..Ur], c in [Lc..Uc])
+  Let R = (Ur - Lr + 1) and C = (Uc - Lc + 1):
+  * Row-Major:
+      Address(r, c) = Base + ( (r - Lr) * C + (c - Lc) ) * w
+  * Column-Major:
+      Address(r, c) = Base + ( (c - Lc) * R + (r - Lr) ) * w
+
+Notice:
+  * Row-major formula depends on C (number of columns), NOT R!
+    That is why in C, a function parameter `void fn(int mat[][4])` MUST
+    specify the column count `4`, while the row count can be omitted!
+  * Column-major formula depends on R (number of rows), NOT C!
+
+
+3. 3D ARRAYS (PLANES, ROWS, COLUMNS)
+--------------------------------------------------------------------------------
+For a 3D array `A[P][R][C]` (P planes, R rows per plane, C cols per row):
+  * Row-Major offset from Base:
+      flat_index(p, r, c) = (p * R * C) + (r * C) + c
+  * Column-Major offset from Base:
+      flat_index(p, r, c) = (c * P * R) + (r * P) + p  (or Fortran dim order)
+
+
+4. L1 / L2 CACHE LINES & SPATIAL LOCALITY
+--------------------------------------------------------------------------------
+The CPU does NOT fetch 4 bytes (1 int) from RAM at a time!
+When you read `mat[0][0]`, the memory controller loads an entire **64-byte
+Cache Line** into ultra-fast L1 Data Cache (typically 64 bytes = 16 ints).
+
+  RAM Fetch (64-byte Cache Line):
+  ┌────┬────┬────┬────┬────┬────┬────┬────┬─────────────────────────┐
+  │ 10 │ 20 │ 30 │ 40 │ 50 │ 60 │ 70 │ 80 │ ... up to 16 ints (64B) │
+  └────┴────┴────┴────┴────┴────┴────┴────┴─────────────────────────┘
+    ^ miss!             ^ hit! ^ hit! ^ hit! ...
+
+Case A: Row-Major Loop in C (FAST - Sequential Stride = 1 element = 4 bytes)
+  for (r = 0; r < N; r++)
+      for (c = 0; c < N; c++)
+          sum += mat[r][c];
+  -> Reads mat[r][0] (1 cache miss loads 16 ints), then [r][1]..[r][15] are
+     15 FREE L1 cache hits! Miss rate = 1/16 = 6.25%.
+
+Case B: Column-Major Loop in C (SLOW - Strided Jump = N * 4 bytes)
+  for (c = 0; c < N; c++)
+      for (r = 0; r < N; r++)
+          sum += mat[r][c];
+  -> Reads mat[0][c] (cache miss!), next reads mat[1][c] which is N*4 bytes
+     away (e.g., 8192 bytes away for N=2048). That skips past the 64-byte line!
+     Every single access triggers a slow L1/L2/RAM miss (~100% miss rate).
+     Even worse: power-of-2 strides (like N=1024 or 2048) cause cache set
+     conflict thrashing!
+
+
+5. CACHE BLOCKING / LOOP TILING & MATRIX TRANSPOSE
+--------------------------------------------------------------------------------
+When an algorithm MUST access both rows and columns (like Matrix Multiplication
+C = A * B or Matrix Transpose), how do we stop strided misses on B?
+  1. Loop Reordering (ikj order instead of ijk for A * B):
+     Makes both inner loops sweep linearly across rows!
+  2. Cache Blocking (Tiling):
+     Divide the large matrix into small B x B tiles (e.g., 32 x 32 ints = 4 KB)
+     that fit completely inside L1 cache (32 KB - 48 KB), process each tile
+     completely before moving on.
+
+
+6. COMPLEXITY & MEMORY LATENCY REFERENCE TABLE
+--------------------------------------------------------------------------------
+Operation / Access Pattern       | Time Complexity | Cache Misses (N x N int)
+---------------------------------+-----------------+-------------------------
+Direct Index Lookup mat[r][c]    | O(1)            | 1 (if cold) / 0 (if hot)
+Row-wise full scan in C          | O(R * C)        | ~(R * C) / 16  (Fastest)
+Col-wise full scan in C          | O(R * C)        | ~R * C         (5x-20x slower)
+Tiled / Blocked Matrix Transpose | O(R * C)        | ~(2 * R * C) / 16
+Flat 1D heap array vs int** ptrs | O(1) lookup     | 1 deref vs 2 derefs
+
+7. TOP BEGINNER TRAPS TO AVOID
+--------------------------------------------------------------------------------
+[X] Trap 1: Confusing Row-Major `(r * C + c)` with `(r * R + c)`.
+    Always multiply the row index by the NUMBER OF COLUMNS `C` (the row width)!
+[X] Trap 2: Writing `void print(int a[][])` in C.
+    Illegal! C needs the column dimension `int a[][4]` to compute `r * 4 + c`.
+[X] Trap 3: Thinking `int **arr` (array of malloc pointers) is a contiguous 2D
+    matrix. Each row is a separate heap allocation scattered in RAM, causing
+    extra pointer dereferences and broken cross-row cache prefetching.
+[X] Trap 4: Ignoring loop order in C (`col` outer, `row` inner) when summing
+    or copying large matrices—same Big-O O(N^2), but 5x-20x slower in wall time!
 ================================================================================

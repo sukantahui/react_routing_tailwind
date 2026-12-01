@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "What is the Next Greater Element (NGE) for each item in the array [4, 5, 2, 10, 8]?",
+    options: [
+      "[5, 10, 10, -1, -1]",
+      "[5, 10, 8, -1, -1]",
+      "[5, 2, 10, 8, -1]",
+      "[10, 10, 10, -1, -1]"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "[5, 10, 10, -1, -1]",
+    explanation: "4's first greater element to the right is 5; 5's is 10; 2's is 10; 10 and 8 have no greater elements to their right, so both become -1."
   },
   {
-    "id": 2,
-    "question": "In \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "When scanning left-to-right to solve Next Greater Element, what invariant does the monotonic stack maintain from bottom to top?",
+    options: [
+      "Monotonic decreasing (non-increasing) values",
+      "Strictly increasing values",
+      "Values sorted by absolute magnitude",
+      "Values alternating between odd and even"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "Monotonic decreasing (non-increasing) values",
+    explanation: "Whenever a larger element arrives, it pops all smaller elements from the top. Thus the remaining elements on the stack stay in decreasing (non-increasing) order from bottom to top."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Stacks, Queues & Priority Buffers\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "Why is the monotonic stack solution for Next Greater Element O(n) despite having a while-loop inside a for-loop?",
+    options: [
+      "Each array index is pushed once and popped at most once, giving at most 2n stack operations",
+      "The while-loop runs at most log(n) times per element",
+      "The compiler automatically parallelizes the inner loop",
+      "The stack size never exceeds 2 elements"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "Each array index is pushed once and popped at most once, giving at most 2n stack operations",
+    explanation: "By amortized analysis, every index enters the stack once and leaves at most once. Even if one iteration pops multiple items, those popped items can never be popped again."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "What is the worst-case time complexity of the naive nested-loop brute force approach for Next Greater Element?",
+    options: [
+      "O(n^2)",
+      "O(n log n)",
+      "O(n)",
+      "O(2^n)"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "O(n^2)",
+    explanation: "On a strictly decreasing array like [5, 4, 3, 2, 1], each element scans all remaining elements to its right, resulting in n(n-1)/2 comparisons."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "Why do we normally push array indices instead of array values onto the monotonic stack?",
+    options: [
+      "So we can write the answer directly into nge[popped_index] and handle duplicate values safely",
+      "Because C stacks cannot store negative numbers",
+      "Because indices take fewer CPU registers than integers",
+      "Because values cannot be compared inside a while-loop"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "So we can write the answer directly into nge[popped_index] and handle duplicate values safely",
+    explanation: "Storing indices identifies the exact position to fill in the output array, disambiguates duplicate values, and also supports distance calculations like (i - popped_index)."
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "What is the exact pop condition inside the left-to-right NGE loop when looking for a STRICTLY greater element?",
+    options: [
+      "top >= 0 && arr[stack[top]] < arr[i]",
+      "top >= 0 && arr[stack[top]] <= arr[i]",
+      "top >= 0 && arr[stack[top]] > arr[i]",
+      "arr[stack[top]] < arr[i] && top >= 0"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "top >= 0 && arr[stack[top]] < arr[i]",
+    explanation: "We must check top >= 0 first to avoid out-of-bounds access, and use strict '<' so equal values do not falsely count as 'strictly greater'."
   },
   {
-    "id": 7,
-    "question": "In \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "What happens if you accidentally write `arr[stack[top]] < arr[i] && top >= 0` in C?",
+    options: [
+      "When top is -1, C evaluates arr[stack[-1]] first, causing undefined behavior or a crash",
+      "C automatically swaps the two conditions during optimization",
+      "The loop simply skips the first element safely",
+      "It reverses the output array"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "When top is -1, C evaluates arr[stack[-1]] first, causing undefined behavior or a crash",
+    explanation: "Logical AND (&&) evaluates left-to-right. Guarding `top >= 0` first ensures `stack[top]` is only read when the stack is non-empty."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "For the input [5, 5, 10], what should the Next Greater Element output be?",
+    options: [
+      "[10, 10, -1]",
+      "[5, 10, -1]",
+      "[-1, 10, -1]",
+      "[10, -1, -1]"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "[10, 10, -1]",
+    explanation: "The first 5 is NOT strictly smaller than the second 5, so both 5s wait on the stack until 10 arrives and pops both of them."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "If you used `<=` instead of `<` in the pop condition for [5, 5, 10], what buggy output would you get?",
+    options: [
+      "[5, 10, -1]",
+      "[10, 10, -1]",
+      "[-1, -1, -1]",
+      "[10, 5, -1]"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "[5, 10, -1]",
+    explanation: "Using `<=` causes the second 5 to pop the first 5 and record 5 as its Next Greater Element, which is incorrect because 5 is not strictly greater than 5."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "What does it mean if an index remains on the stack after the main for-loop finishes?",
+    options: [
+      "No element to its right is strictly greater than it, so its NGE is -1",
+      "It is smaller than every element in the array",
+      "It was a duplicate element that got skipped",
+      "Its NGE is the first element of the array"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "No element to its right is strictly greater than it, so its NGE is -1",
+    explanation: "Only elements that never encountered a larger element to their right survive on the stack until the end; their NGE must be set to -1."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "During the trace of [4, 5, 2, 10, 8], which elements are on the stack right after processing index 2 (value 2)?",
+    options: [
+      "[5, 2] (indices 1 and 2)",
+      "[4, 5, 2] (indices 0, 1, 2)",
+      "[2] (index 2 only)",
+      "[5] (index 1 only)"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "[5, 2] (indices 1 and 2)",
+    explanation: "5 already popped 4 earlier. Then 2 is smaller than 5, so 2 does not pop 5 and sits on top of 5: stack holds indices 1 (val 5) and 2 (val 2)."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "In [4, 5, 2, 10, 8], how many elements get popped when index 3 (value 10) is processed?",
+    options: [
+      "2 elements (values 2 and 5)",
+      "1 element (value 2 only)",
+      "3 elements (values 4, 5, and 2)",
+      "0 elements"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "2 elements (values 2 and 5)",
+    explanation: "When 10 arrives, the stack holds [5, 2]. First 2 (< 10) pops with NGE=10, then 5 (< 10) pops with NGE=10. Value 4 was already popped when 5 arrived."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "Which input array causes the monotonic decreasing stack to reach its maximum possible size of n?",
+    options: [
+      "[9, 7, 5, 3, 1] (strictly decreasing)",
+      "[1, 3, 5, 7, 9] (strictly increasing)",
+      "[1, 9, 1, 9, 1] (alternating)",
+      "[4, 5, 2, 10, 8]"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "[9, 7, 5, 3, 1] (strictly decreasing)",
+    explanation: "In a strictly decreasing array, no incoming element is ever greater than the stack top, so nothing pops during the main loop and all n indices accumulate on the stack."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "For the strictly increasing array [1, 3, 5, 7, 9], what is the maximum number of indices simultaneously on the stack at any point?",
+    options: [
+      "1",
+      "2",
+      "5",
+      "0"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "1",
+    explanation: "Each new element immediately pops the previous single element on the stack before pushing itself, so the stack never holds more than 1 index at a time."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "What is the auxiliary space complexity of the monotonic stack NGE algorithm in the worst case?",
+    options: [
+      "O(n)",
+      "O(1)",
+      "O(log n)",
+      "O(n^2)"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "O(n)",
+    explanation: "If the input array is decreasing, all n indices sit on the stack simultaneously, requiring O(n) extra memory."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "For [13, 7, 6, 12], what is the Next Greater Element array?",
+    options: [
+      "[-1, 12, 12, -1]",
+      "[-1, -1, 12, -1]",
+      "[12, 12, 12, -1]",
+      "[-1, 6, 12, -1]"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "[-1, 12, 12, -1]",
+    explanation: "13 waits on the stack and never sees anything larger (-1). Both 7 and 6 wait until 12 arrives, which pops 6 and 7 and sets both their NGEs to 12. 12 finishes with -1."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "How would you modify the monotonic stack pattern to find the Next SMALLER Element (first element to the right that is strictly smaller)?",
+    options: [
+      "Maintain a monotonic INCREASING stack by popping while arr[stack[top]] > arr[i]",
+      "Reverse the input array and take negative square roots",
+      "Change stack[top--] to stack[++top]",
+      "Sort the array before pushing onto the stack"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "Maintain a monotonic INCREASING stack by popping while arr[stack[top]] > arr[i]",
+    explanation: "Flipping `<` to `>` pops elements strictly larger than arr[i], meaning arr[i] is their Next Smaller Element and the remaining stack stays monotonic increasing."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "In the Daily Temperatures problem (find how many days until a warmer day), what value do you store in ans[popped_idx] when arr[i] pops popped_idx?",
+    options: [
+      "i - popped_idx",
+      "arr[i]",
+      "arr[i] - arr[popped_idx]",
+      "popped_idx + 1"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "i - popped_idx",
+    explanation: "Because we push indices onto the monotonic decreasing stack, the waiting distance in days is simply current index i minus popped_idx."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "What happens if you allocate `stack` and `nge` with `malloc` in C and forget `free(stack)` inside `find_next_greater_elements`?",
+    options: [
+      "The helper stack memory is leaked on every function call",
+      "The C compiler refuses to compile with any flags",
+      "The returned nge array becomes corrupted automatically",
+      "The OS frees stack inside the for-loop"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "The helper stack memory is leaked on every function call",
+    explanation: "Once `find_next_greater_elements` returns, the local pointer `stack` goes out of scope. If it wasn't freed before returning, that heap block is leaked."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "If you trace [4, 5, 2, 10, 8] using the index-based monotonic stack, what are the exact push and pop counts across the entire run (including cleanup)?",
+    options: [
+      "5 pushes and 5 pops (10 total operations)",
+      "5 pushes and 3 pops (8 total operations)",
+      "10 pushes and 5 pops (15 total operations)",
+      "25 comparisons total"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "5 pushes and 5 pops (10 total operations)",
+    explanation: "All 5 indices are pushed once (5 pushes). Three indices (0, 2, 1) pop during the loop and two leftover indices (4, 3) pop during cleanup, totaling 5 pops."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "Which variation finds Next Greater Element in a CIRCULAR array (wrapping around from index n-1 back to 0)?",
+    options: [
+      "Iterate i from 0 to 2*n - 1 using index (i % n), and only push indices during the first pass (i < n)",
+      "Run the normal loop once and copy nge[0] into nge[n-1]",
+      "Sort the array and binary search every element",
+      "Use a queue instead of a stack"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "Iterate i from 0 to 2*n - 1 using index (i % n), and only push indices during the first pass (i < n)",
+    explanation: "Simulating two passes with `i % n` lets elements near the end wrap around to resolve against earlier elements in O(2n) = O(n) time."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "Can Next Greater Element also be solved by scanning RIGHT-TO-LEFT with a monotonic decreasing stack?",
+    options: [
+      "Yes: pop while top <= arr[i], peek top for nge[i] (or -1 if empty), then push arr[i]",
+      "No, monotonic stacks only work from left to right",
+      "Yes, but right-to-left scanning degrades to O(n^2)",
+      "Only if the array contains no negative numbers"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "Yes: pop while top <= arr[i], peek top for nge[i] (or -1 if empty), then push arr[i]",
+    explanation: "Scanning right-to-left keeps potential future candidates to the right on the stack. Popping values <= arr[i] leaves the closest strictly greater element right on top."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "In the Stock Span problem (number of consecutive days before today with price <= today's price), which monotonic stack pattern applies?",
+    options: [
+      "Previous Greater Element using a monotonic decreasing stack of indices",
+      "Next Smaller Element using a monotonic increasing stack",
+      "Sorting prices daily with Insertion Sort",
+      "Maintaining a FIFO queue of all historical prices"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "Previous Greater Element using a monotonic decreasing stack of indices",
+    explanation: "We pop all earlier days with price <= today's price so the stack top becomes the nearest Previous Greater day, giving span = i - stack[top] (or i + 1 if empty)."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "What should `find_next_greater_elements` return for a single-element array `[42]`?",
+    options: [
+      "[-1]",
+      "[42]",
+      "[0]",
+      "NULL"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "[-1]",
+    explanation: "Index 0 is pushed onto the stack during the loop and never finds a greater element to its right, so cleanup sets nge[0] = -1."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "Why does the brute-force inner scan do wasted work that the monotonic stack avoids?",
+    options: [
+      "Brute force repeatedly walks over smaller valleys that were already proven too small to be anyone's NGE",
+      "Brute force allocates too much heap memory on the stack",
+      "Brute force skips negative integers",
+      "Brute force requires sorting the array first"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Brute force repeatedly walks over smaller valleys that were already proven too small to be anyone's NGE",
+    explanation: "Once a larger element arrives and pops smaller elements, those smaller 'valley' elements are retired permanently, so future elements never re-scan them."
   }
 ];
 

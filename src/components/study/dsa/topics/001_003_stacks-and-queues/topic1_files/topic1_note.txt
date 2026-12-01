@@ -1,17 +1,144 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
 Subject: Data Structures & Algorithms in C
-Module: Stacks, Queues & Priority Buffers
-Topic 1: Infix to Postfix Shunting-Yard Algorithm
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+Module: 001_003 - Stacks, Queues & Priority Buffers
+Topic 1: Expression Parsing Engine (Infix, Postfix, Prefix & Shunting-Yard)
+Mentor: Sukanta Hui (Barrackpore Lab, West Bengal)
 ================================================================================
 
-1. SHUNTING-YARD ALGORITHM RULES
+1. WHY DO COMPUTERS HATE INFIX EXPRESSIONS?
 --------------------------------------------------------------------------------
-1. Operands → Output string immediately.
-2. '(' → Push to operator stack.
-3. ')' → Pop stack to output string until '(' is encountered. Pop '('.
-4. Operator op → Pop stack operators of higher/equal precedence to output string, then push op.
+Humans write INFIX: (3 + 4) * 2 - 5
+To evaluate this, your eyes jump around for parentheses and PEMDAS/BODMAS rules.
+A CPU or compiler prefers a single left-to-right scan with ZERO parentheses
+and ZERO ambiguity:
+
+  - INFIX   (Operator between operands) : (A + B) * C - D
+  - POSTFIX (Reverse Polish / RPN)       : A B + C * D -
+  - PREFIX  (Polish Notation)            : - * + A B C D
+
+Notice that BOTH Postfix and Prefix need NO parentheses and NO precedence table
+at evaluation time! That is why compilers, JVM bytecode, and PostScript use
+Postfix stack machines.
+
+2. THE RAILWAY SHUNTING-YARD MENTAL MODEL (EDSGER DIJKSTRA)
+--------------------------------------------------------------------------------
+Imagine a train track shaped like a 'T':
+  - Main Track (Right -> Left): Operands (A, B, 3, 4) roll straight through
+    to the Output Track without stopping!
+  - Siding Track (Operator Stack): Operators (+, -, *, /, ^) and '(' wait on
+    the dead-end siding until a lower-or-equal priority operator arrives.
+
+3. OPERATOR PRECEDENCE & ASSOCIATIVITY TABLE
+--------------------------------------------------------------------------------
+  Level 3 (Highest) :  ^        (Right-to-Left associative! 2^3^2 = 2^(3^2) = 512)
+  Level 2           :  *  /  %  (Left-to-Right associative)
+  Level 1 (Lowest)  :  +  -     (Left-to-Right associative)
+
+4. STEP-BY-STEP SHUNTING-YARD ALGORITHM (INFIX -> POSTFIX)
+--------------------------------------------------------------------------------
+Initialize an empty Operator Stack S and empty Output list Q.
+Scan each token T from Left to Right:
+
+  Rule 1 (Operand: A, B, 42):
+      Append T directly to Output Q.
+
+  Rule 2 (Left Parenthesis '('):
+      Push '(' onto Operator Stack S. (Acts as a temporary wall!)
+
+  Rule 3 (Right Parenthesis ')'):
+      Pop operators from S and append to Q UNTIL '(' is at top of S.
+      Pop and discard '(' (do NOT put parentheses in Postfix!).
+
+  Rule 4 (Operator op):
+      While S is non-empty AND top(S) != '(' AND:
+        [ prec(top(S)) > prec(op) ]
+        OR
+        [ prec(top(S)) == prec(op) AND op is LEFT-associative (+, -, *, /) ]
+      DO: Pop top(S) and append to Q.
+      Finally, push op onto S.
+
+  Rule 5 (End of Input):
+      Pop all remaining operators from S and append to Q.
+
+5. WORKED TRACE: (A + B) * C - D
+--------------------------------------------------------------------------------
+  Token | Action                        | Op Stack | Postfix Output
+  ------+-------------------------------+----------+----------------
+    (   | Push '('                      | (        |
+    A   | Operand -> Output             | (        | A
+    +   | Push '+' (top is '(')         | ( +      | A
+    B   | Operand -> Output             | ( +      | A B
+    )   | Pop until '(' & discard '('   | [empty]  | A B +
+    *   | Stack empty -> Push '*'       | *        | A B +
+    C   | Operand -> Output             | *        | A B + C
+    -   | '*' (prec 2) >= '-' (prec 1)  | -        | A B + C *
+        | -> Pop '*', then Push '-'     |          |
+    D   | Operand -> Output             | -        | A B + C * D
+   END  | Flush remaining stack         | [empty]  | A B + C * D -
+
+6. INFIX -> PREFIX (THE 4-STEP REVERSAL TRICK)
+--------------------------------------------------------------------------------
+Instead of writing a separate parser, reuse Shunting-Yard:
+  Step 1: Reverse the infix expression string.
+  Step 2: Swap every '(' with ')' and every ')' with '('.
+  Step 3: Run modified Shunting-Yard (pop when prec(top) > prec(op), or
+          prec(top) == prec(op) ONLY if op is '^' to preserve associativity).
+  Step 4: Reverse the resulting string to get the final Prefix expression!
+
+  Example: (A + B) * C
+    1. Reverse         : C * ) B + A (
+    2. Swap brackets   : C * ( B + A )
+    3. Modified Postfix: C B A + *
+    4. Reverse result  : * + A B C
+
+7. POSTFIX EVALUATION ALGORITHM (SINGLE STACK)
+--------------------------------------------------------------------------------
+Initialize an empty Value Stack V. Scan Postfix tokens Left to Right:
+  - If token is a number: push(V, number)
+  - If token is an operator op:
+      right = pop(V)    <-- FIRST pop is the RIGHT operand!
+      left  = pop(V)    <-- SECOND pop is the LEFT operand!
+      push(V, left op right)
+  - At end of expression, pop(V) is the final answer.
+
+  CRITICAL TRAP: Subtraction & Division are NOT commutative!
+  For "10 3 -": first pop is 3 (right), second pop is 10 (left) -> 10 - 3 = 7.
+  Swapping them gives 3 - 10 = -7 (WRONG!).
+
+  Worked Trace for (3 + 4) * 2 - 5  =>  Postfix: 3 4 + 2 * 5 -
+    Token 3 -> Push 3              | Stack: [3]
+    Token 4 -> Push 4              | Stack: [3, 4]
+    Token + -> Pop 4,3 -> 3+4 = 7  | Stack: [7]
+    Token 2 -> Push 2              | Stack: [7, 2]
+    Token * -> Pop 2,7 -> 7*2 = 14 | Stack: [14]
+    Token 5 -> Push 5              | Stack: [14, 5]
+    Token - -> Pop 5,14 -> 14-5=9  | Stack: [9]  ==> Answer: 9
+
+8. CORNER CASES & BEGINNER TRAPS
+--------------------------------------------------------------------------------
+  1. Right-associativity of '^':
+     In A^B^C, when the second '^' arrives, top of stack is '^'. Because '^'
+     is RIGHT-associative, do NOT pop the first '^'! Result must be A B C ^ ^.
+  2. Multi-digit numbers in C:
+     Do not read digit-by-digit blindly without delimiters! "12+3" must become
+     "12 3 +" (space-separated), NOT "123+" (which looks like 123!).
+  3. Mismatched parentheses:
+     If ')' arrives and stack empties without seeing '(', or '(' remains at
+     the end after flushing, the input expression has unbalanced brackets.
+
+9. TIME & SPACE COMPLEXITY SUMMARY
+--------------------------------------------------------------------------------
+  Operation                     | Time Complexity | Auxiliary Space
+  ------------------------------+-----------------+----------------
+  Infix -> Postfix (Shunting)   | O(N)            | O(N) (Op stack)
+  Infix -> Prefix               | O(N)            | O(N)
+  Postfix Evaluation            | O(N)            | O(N) (Val stack)
+  Prefix Evaluation (Right->Left| O(N)            | O(N) (Val stack)
+
+  Why O(N) despite the inner while loop?
+  Every operator is pushed onto the stack AT MOST ONCE and popped AT MOST ONCE!
+  By amortized analysis, total stack operations <= 2N -> O(N) linear time.
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

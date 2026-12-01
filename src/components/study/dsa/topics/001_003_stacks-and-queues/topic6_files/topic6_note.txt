@@ -1,33 +1,102 @@
 ================================================================================
 CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Segment 1 · Module: Stacks, Queues & Priority Buffers
-Topic: Classroom Lab Dialogue: Sukanta Sir on Full vs Empty Condition Ambiguity in Circular Queue ((rear + 1) % N == front)
-Educator: Sukanta Hui · Barrackpore, West Bengal, India
+Subject: Data Structures & Algorithms in C
+Module: Stacks, Queues & Priority Buffers (001_003)
+Topic 6: Circular Queue Full vs Empty Ambiguity ((rear + 1) % N == front)
+         & Practical Stack/Queue Lab Guide
+Mentor: Sukanta Hui (Barrackpore, West Bengal)
 ================================================================================
 
-1. CONCEPT OVERVIEW & THEORETICAL FOUNDATIONS
+1. WHY DOES CIRCULAR QUEUE FULL vs EMPTY AMBIGUITY HAPPEN?
 --------------------------------------------------------------------------------
-Topic Title: Classroom Lab Dialogue: Sukanta Sir on Full vs Empty Condition Ambiguity in Circular Queue ((rear + 1) % N == front)
-Course Module: Stacks, Queues & Priority Buffers
+Consider a ring buffer array `data[N]` of size `N = 5` (indices `0..4`).
+How many valid states can the queue have?
+  -> `N + 1` possible sizes: `0, 1, 2, 3, 4, 5` elements!
 
-Core Principles:
-  • Memory Integrity: Strict bounds checking on all array indices and pointers.
-  • Time Invariants: Asymptotically optimal step execution.
-  • Space Optimization: Minimal auxiliary allocation to leverage CPU cache lines.
+How many possible relative gaps `(rear - front + N) % N` exist?
+  -> Only `N` values (`0, 1, 2, 3, 4`)!
 
-2. ASYMPTOTIC COMPLEXITY ANALYSIS
---------------------------------------------------------------------------------
-Operation / Phase         Time Complexity       Auxiliary Space
---------------------------------------------------------------------------------
-Primary Execution         O(N) or O(log N)      O(1) / O(N)
-Memory Allocation         O(1)                  O(N) total block
-Teardown / Cleanup        O(1) or O(N)          O(1)
+By the Pigeonhole Principle, if you start at `front = 0, rear = 0` and allow
+all `N` slots to be filled, then BOTH an empty queue (0 items) and a completely
+full queue (N items) wrap around to the exact same pointer state:
+  front == rear  (AMBIGUOUS!)
 
-3. MEMORY SAFETY & POINTER INVARIANTS
+2. TWO CLEAN SOLUTIONS USED IN INDUSTRY & LABS
 --------------------------------------------------------------------------------
-[✓] Check pointer return after malloc(): `if (!ptr) { exit(EXIT_FAILURE); }`
-[✓] Neutralize pointers post-deallocation: `free(ptr); ptr = NULL;`
-[✓] Never access memory outside allocated boundaries: `0 <= index < capacity`
+SOLUTION A: 1-Slot Sentinel Technique (No `count` variable)
+  - Convention: `front` points to first element; `rear` points to NEXT free slot.
+  - Initialize: `front = 0; rear = 0;`
+  - Empty Check: `front == rear`
+  - Full  Check: `(rear + 1) % N == front`
+  - Enqueue(x):  if Full -> reject; else `data[rear] = x; rear = (rear + 1) % N;`
+  - Dequeue():   if Empty -> reject; else `x = data[front]; front = (front + 1) % N;`
+  - Usable Capacity: `N - 1` items (1 slot stays intentionally empty as a guard).
+  - Where used: Lock-Free Single-Producer / Single-Consumer Ring Buffers
+    (Project 23), OS kernel UART/audio DMA buffers where Producer only writes
+    `head` (`rear`) and Consumer only writes `tail` (`front`) without a shared
+    `count` lock!
+
+  ASCII Ring View (N = 5, 4 items stored, 1 sentinel gap at index 4):
+    Index:   [ 0 ]   [ 1 ]   [ 2 ]   [ 3 ]   [ 4 ]
+    Data :   [10 ]   [20 ]   [30 ]   [40 ]   [   ]  <-- Sentinel empty slot!
+               ^                               ^
+             front                           rear
+    Check Full: (rear + 1) % 5 = (4 + 1) % 5 = 0 == front  -> FULL!
+
+SOLUTION B: Explicit `count` Variable (100% Slot Utilization)
+  - Initialize: `front = 0; rear = -1; count = 0;`
+  - Empty Check: `count == 0`
+  - Full  Check: `count == N`
+  - Enqueue(x):  if Full -> reject; else `rear = (rear + 1) % N; data[rear] = x; count++;`
+  - Dequeue():   if Empty -> reject; else `x = data[front]; front = (front + 1) % N; count--;`
+  - Usable Capacity: All `N` items.
+  - Where used: Single-threaded Circular Queue ADTs (Project 6).
+
+3. COMPARISON TABLE: CHOOSING THE RIGHT DESIGN
+--------------------------------------------------------------------------------
+Feature                 1-Slot Sentinel              Explicit `count`
+--------------------------------------------------------------------------------
+Empty Condition         `front == rear`              `count == 0`
+Full Condition          `(rear + 1) % N == front`    `count == N`
+Max Stored Elements     `N - 1`                      `N`
+Thread-Safe (SPSC)      Yes (disjoint writers)       No (`count` has 2 writers)
+Extra Struct Field      None                         `int count`
+
+4. ESSENTIAL STACK, QUEUE & DEQUE SAFETY RULES (25 LAB PROJECTS CHECKLIST)
+--------------------------------------------------------------------------------
+[1] Array Stack (`top = -1`):
+    - Overflow guard before push : `if (top >= MAX - 1) return;`
+    - Underflow guard before pop : `if (top < 0) return -1;`
+[2] Linked Stack / Linked Queue:
+    - Save `Node *temp = top;` (or `front`) and extract data/next BEFORE `free(temp)`.
+    - Linked Queue single-node trap: when `front` becomes `NULL` after dequeue,
+      ALWAYS set `rear = NULL;` too so `rear` does not become a dangling pointer!
+    - Free every remaining node on teardown (`free_stack` / `free_queue` / `free_tree`).
+[3] Circular Deque Negative Modulo Trap:
+    - Stepping `front` backward in C: NEVER write `(front - 1) % N`!
+      In C, `-1 % 5 == -1` (out-of-bounds crash!).
+    - ALWAYS write: `front = (front - 1 + N) % N;`
+[4] Non-Commutative Postfix Evaluation (`a b -`, `a b /`):
+    - Pop `op2` FIRST (top of stack), then `op1`, then compute `op1 op op2`.
+[5] Min-Stack / Min-Max Stack Duplicates:
+    - Push to `min_stack` on `val <= min_top` (or push `min(val, cur_min)` every
+      time) so popping one duplicate minimum does not lose the other copy.
+[6] Monotonic Stack & Monotonic Deque:
+    - Each element/index is pushed at most once and popped at most once -> `O(N)`.
+    - In Sliding Window Max (Deque), store INDICES so expired elements can be
+      evicted via `dq[front] <= i - k`.
+
+5. ASYMPTOTIC COMPLEXITY SUMMARY
+--------------------------------------------------------------------------------
+Data Structure / Pattern        Primary Ops          Time        Aux Space
+--------------------------------------------------------------------------------
+Array / Linked Stack            push, pop, peek      O(1)        O(N)
+Circular Queue (Array)          enqueue, dequeue     O(1)        O(N)
+Circular Array Deque            push/pop both ends   O(1)        O(N)
+Queue using Two Stacks          enqueue / dequeue    O(1) amort. O(N)
+Min-Max Stack                   push, pop, min, max  O(1)        O(N)
+Monotonic Stack (NGE/Hist)      next greater / area  O(N) total  O(N)
+Monotonic Deque (Window Max)    sliding max size K   O(N) total  O(K)
 
 ================================================================================
 Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India

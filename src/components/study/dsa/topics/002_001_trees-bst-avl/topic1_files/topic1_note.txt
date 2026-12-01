@@ -1,20 +1,150 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Subject: Data Structures & Algorithms in C
-Module: Binary Trees, BST & AVL Self-Balancing Trees
-Topic 1: AVL Tree Balance Factors & Single/Double Rotations (LL, RR, LR, RL)
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+CODER & ACCOTAX - STUDENT STUDY NOTE
+Segment 2 · Module: Binary Trees, BST & AVL Self-Balancing Trees
+Topic 1: Recursive & Iterative Traversals (Inorder, Preorder, Postorder, Level-Order)
+Mentor: Sukanta Hui · Barrackpore, West Bengal, India
 ================================================================================
 
-1. AVL ROTATION RULES
+1. OVERVIEW: DFS VS. BFS TREE TRAVERSAL FAMILIES
 --------------------------------------------------------------------------------
-Case            Balance Factor  Unbalance Cause     Rotation Required
---------------------------------------------------------------------------------
-LL Case         > +1            Left child left     Single Right Rotate
-RR Case         < -1            Right child right   Single Left Rotate
-LR Case         > +1            Left child right    Left Rotate child + Right Rotate parent
-RL Case         < -1            Right child left    Right Rotate child + Left Rotate parent
+Visiting every node in a binary tree exactly once in a deterministic sequence
+is called Tree Traversal. Traversals fall into two fundamental families:
 
-================================================================================
-Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
+  A. Depth-First Search (DFS) — Uses a Stack (Implicit Call Stack or Explicit):
+     1. Preorder  (Root -> Left -> Right) : Visit parent BEFORE children.
+     2. Inorder   (Left -> Root -> Right) : Visit left, then parent, then right.
+     3. Postorder (Left -> Right -> Root) : Visit children BEFORE parent.
+
+  B. Breadth-First Search (BFS) — Uses a Dynamic Queue (FIFO):
+     4. Level-Order (Level 0, Level 1, Level 2, ..., Left to Right).
+
+Reference 7-Node Binary Tree:
+                 [50]
+                /    \
+             [30]    [70]
+             /  \    /  \
+           [20][40][60][80]
+
+Traversal Outputs on the Reference Tree:
+  • Preorder  (Root-L-R) : 50, 30, 20, 40, 70, 60, 80
+  • Inorder   (L-Root-R) : 20, 30, 40, 50, 60, 70, 80  (Sorted if BST!)
+  • Postorder (L-R-Root) : 20, 40, 30, 60, 80, 70, 50
+  • Level-Order (BFS)    : 50, 30, 70, 20, 40, 60, 80
+
+
+2. RECURSIVE DFS TRAVERSALS (CALL STACK MECHANICS)
+--------------------------------------------------------------------------------
+Each recursive call pushes an Activation Frame onto the CPU Call Stack containing:
+  - Pointer `root` (current node address)
+  - Return address (where to resume after left or right subtree finishes)
+
+Why does Inorder produce sorted output on a Binary Search Tree (BST)?
+  Because in a BST, every key in `root->left` is smaller than `root->data`,
+  and every key in `root->right` is larger than `root->data`.
+  Visiting Left -> Root -> Right therefore emits keys in ascending order!
+
+Practical Applications:
+  • Preorder  : Cloning/serializing a tree, prefix expressions, directory listing.
+  • Inorder   : Retrieving sorted keys from a BST, infix expression printing.
+  • Postorder : Freeing heap memory (`freeTree`), computing subtree height/size,
+                evaluating postfix (Reverse Polish) expression trees.
+  • Level-Order: Shortest path in unweighted trees, printing level-by-level,
+                 serializing complete/heap trees into contiguous arrays.
+
+
+3. ITERATIVE DFS TRAVERSALS (EXPLICIT HEAP STACK)
+--------------------------------------------------------------------------------
+Why convert recursion to iteration?
+  In a skewed (degenerate) tree of N = 1,000,000 nodes, recursion depth is N.
+  The OS thread Call Stack (typically 1 MB to 8 MB) overflows (SIGSEGV)!
+  An explicit heap-allocated stack (`malloc`/`realloc`) grows dynamically in RAM
+  and avoids stack-overflow crashes.
+
+[A] Iterative Preorder (Push Right, Then Left):
+    1. Push `root` onto stack.
+    2. While stack is not empty:
+       - `curr = pop()` -> print `curr->data`
+       - If `curr->right != NULL`: push `curr->right`
+       - If `curr->left != NULL` : push `curr->left`
+    * Critical Rule: Push RIGHT child BEFORE LEFT child so LIFO pops LEFT first!
+
+[B] Iterative Inorder (Spine Drill-Down):
+    1. Set `curr = root`.
+    2. While `curr != NULL || !isEmpty(stack)`:
+       - While `curr != NULL`: push `curr`, move `curr = curr->left`.
+       - Pop `curr`, print `curr->data`.
+       - Move `curr = curr->right`.
+
+[C] Iterative Postorder (Single Stack + `lastVisited` Pointer):
+    1. Set `curr = root`, `lastVisited = NULL`.
+    2. While `curr != NULL || !isEmpty(stack)`:
+       - If `curr != NULL`: push `curr`, move `curr = curr->left`.
+       - Else:
+         `topNode = peek(stack)`
+         If `topNode->right != NULL && lastVisited != topNode->right`:
+             `curr = topNode->right`   // Must explore right subtree first!
+         Else:
+             print `topNode->data`
+             `lastVisited = pop(stack)`
+
+
+4. LEVEL-ORDER TRAVERSAL USING DYNAMIC QUEUE (FIFO)
+--------------------------------------------------------------------------------
+Level-order visits nodes by depth (0, 1, 2, ...) from left to right.
+A FIFO Queue ensures nodes discovered earlier (shallower depth) are expanded first.
+
+Dynamic Linked-List Queue vs Fixed Array Queue:
+  • Fixed static array queues risk overflow if tree width exceeds constant size.
+  • A dynamic linked-list queue allocates `QueueNode` structs on the heap as
+    needed and frees each `QueueNode` immediately upon `dequeue()`, keeping
+    memory proportional to the maximum width `W` of the tree.
+
+Step-by-Step Queue Trace on [50, 30, 70, 20, 40, 60, 80]:
+  Init    : Queue = [50]                         Output = []
+  Step 1  : Dequeue 50 -> Enqueue 30, 70         Queue = [30, 70]       Out: [50]
+  Step 2  : Dequeue 30 -> Enqueue 20, 40         Queue = [70, 20, 40]   Out: [50, 30]
+  Step 3  : Dequeue 70 -> Enqueue 60, 80         Queue = [20, 40, 60, 80] Out: [50, 30, 70]
+  Step 4  : Dequeue 20 (leaves: no children)     Queue = [40, 60, 80]   Out: [50, 30, 70, 20]
+  Step 5  : Dequeue 40                           Queue = [60, 80]       Out: [..., 40]
+  Step 6  : Dequeue 60                           Queue = [80]           Out: [..., 60]
+  Step 7  : Dequeue 80                           Queue = []             Out: [50, 30, 70, 20, 40, 60, 80]
+
+Level-by-Level Grouping Trick:
+  At the start of each outer loop iteration, snapshot `int levelSize = q->size;`.
+  Run an inner `for (int i = 0; i < levelSize; i++)` loop to dequeue ONLY the
+  current level's nodes while enqueueing the next level's children behind them.
+
+
+5. COMPLEXITY & MEMORY COMPARISON SUMMARY
+--------------------------------------------------------------------------------
+Traversal          Time     Space (Balanced)   Space (Skewed)   Auxiliary DS
+--------------------------------------------------------------------------------
+Preorder (Rec)     O(N)     O(log N)           O(N)             Call Stack
+Inorder  (Rec)     O(N)     O(log N)           O(N)             Call Stack
+Postorder(Rec)     O(N)     O(log N)           O(N)             Call Stack
+Pre/In/Post (Iter) O(N)     O(log N)           O(N)             Explicit Stack
+Level-Order (BFS)  O(N)     O(N/2) = O(N)      O(1)             Dynamic Queue
+--------------------------------------------------------------------------------
+Notice the Space Tradeoff:
+  • Balanced/Perfect tree: DFS uses only O(log N) stack space (height), while
+    BFS queue holds up to ~N/2 leaves at the widest bottom level = O(N)!
+  • Skewed (chain) tree  : DFS uses O(N) stack space, while BFS queue holds at
+    most 1 node at a time = O(1)!
+
+
+6. CORNER CASES & C MEMORY SAFETY CHECKLIST
+--------------------------------------------------------------------------------
+  1. Empty Tree (`root == NULL`):
+     Always guard at function entry before dereferencing `root->left` or pushing
+     `NULL` onto a stack/queue.
+  2. Single-Node Tree:
+     All 4 traversals must emit the single value cleanly and leave stack/queue empty.
+  3. Order of `free()` in Postorder:
+     Never free `root` before visiting `root->left` and `root->right` (Use-After-Free).
+     Postorder (`freeTree`) is the ONLY safe recursive order to deallocate a tree!
+  4. Dynamic Queue Cleanup:
+     Always `free(temp)` inside `dequeue()` and call `freeQueue(&q)` at exit.
+     Reset `q->rear = NULL` whenever `q->front` becomes `NULL` after the last dequeue!
+  5. Iterative Preorder Child Push Order:
+     Pushing `left` before `right` causes Right-before-Left traversal (wrong!).
 ================================================================================

@@ -1,303 +1,303 @@
 const questions = [
   {
-    "id": 1,
-    "question": "What is the primary physical memory allocation pattern utilized in \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-      "Randomly scattered virtual pages without memory alignment",
-      "Unbuffered disk swap paging exclusively",
-      "Hardware register banking without RAM involvement"
+    id: 1,
+    question: "Why can a Binary Heap be stored inside a contiguous 1D array without `left` or `right` pointers, unlike a general Binary Search Tree?",
+    options: [
+      "Because a Binary Heap is always a Complete Binary Tree with no gaps between indices 0 and N - 1, allowing arithmetic index mapping",
+      "Because Binary Heaps never have more than 16 nodes in memory",
+      "Because C structs cannot store two pointers to the same struct type",
+      "Because Binary Search Trees do not obey any ordering rule"
     ],
-    "answer": "Contiguous heap/stack buffer layout designed to maximize CPU L1/L2 cache line hits and deterministic address calculation",
-    "explanation": "In C systems programming, efficient data structures prioritize contiguous byte layout to leverage hardware spatial locality and minimize L1 cache miss latency."
+    answer: "Because a Binary Heap is always a Complete Binary Tree with no gaps between indices 0 and N - 1, allowing arithmetic index mapping",
+    explanation: "Completeness guarantees every level is filled left-to-right with zero holes, so level-order slots 0..N-1 map deterministically via 2*i + 1, 2*i + 2, and (i - 1) / 2."
   },
   {
-    "id": 2,
-    "question": "In \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\", what is the exact consequence of dereferencing a NULL or uninitialized pointer?",
-    "options": [
-      "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-      "Silently returns integer value 0 without interrupting execution",
-      "The C runtime automatically allocates a new node on the heap",
-      "The CPU switches to single-threaded mode"
+    id: 2,
+    question: "On a standard 64-bit CPU (where pointers are 8 bytes and `int` is 4 bytes), what is `sizeof(struct PtrNode)` for `struct PtrNode { int key; struct PtrNode *left; struct PtrNode *right; };`?",
+    options: [
+      "24 bytes (4-byte key + 4 bytes alignment padding + two 8-byte pointers)",
+      "20 bytes (4 + 8 + 8 with no padding)",
+      "12 bytes (4 + 4 + 4)",
+      "4 bytes (the compiler optimizes away the pointers)"
     ],
-    "answer": "Triggers an immediate Hardware Segmentation Fault (SIGSEGV) because page 0 (0x0) is protected by the OS MMU",
-    "explanation": "The virtual memory page containing address 0x0 is mapped as non-accessible by the Operating System kernel. Attempting to read or write to it raises an unrecoverable SIGSEGV signal."
+    answer: "24 bytes (4-byte key + 4 bytes alignment padding + two 8-byte pointers)",
+    explanation: "The 8-byte `left` pointer must be 8-byte aligned, so the compiler inserts 4 padding bytes after `int key`, yielding 4 + 4 + 8 + 8 = 24 bytes per node before malloc metadata."
   },
   {
-    "id": 3,
-    "question": "Why must dynamic memory allocations in \"Heaps, Priority Queues & Huffman Coding\" be performed using `sizeof(*ptr)` rather than hardcoded primitive sizes?",
-    "options": [
-      "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-      "It compresses heap chunks by 50%",
-      "It is required by the POSIX thread standard",
-      "It forces the memory to be allocated in read-only segments"
+    id: 3,
+    question: "Compared to a contiguous `int` array heap (4 bytes per element), how much raw struct memory does a 3-pointer binary tree node (`key`, `left`, `right`, `parent`) consume per element on 64-bit systems?",
+    options: [
+      "32 bytes per node (8x the memory of a 4-byte `int` array element, excluding malloc chunk headers)",
+      "16 bytes per node (4x the memory)",
+      "8 bytes per node (2x the memory)",
+      "4 bytes per node (identical memory footprint)"
     ],
-    "answer": "It ensures type-safety and eliminates allocation size mismatches if the pointer's declared type is modified during refactoring",
-    "explanation": "Writing `ptr = malloc(sizeof(*ptr))` automatically binds allocation size directly to the target struct or variable type, preventing buffer overflow bugs."
+    answer: "32 bytes per node (8x the memory of a 4-byte `int` array element, excluding malloc chunk headers)",
+    explanation: "4B `key` + 4B padding + three 8B pointers = 32 bytes per node, which is 8x the RAM of a 4-byte `int` element—leaving out the extra 8-16 bytes of heap allocator header per `malloc()`."
   },
   {
-    "id": 4,
-    "question": "How does CPU Spatial Locality impact the execution time of algorithms in \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-      "It disables CPU speculative execution",
-      "It compresses all integer arithmetic into 8-bit registers",
-      "It eliminates the need for pointer validation"
+    id: 4,
+    question: "How many 4-byte `int` heap elements fit inside a single standard 64-byte CPU L1 data cache line?",
+    options: [
+      "16 consecutive heap elements",
+      "4 consecutive heap elements",
+      "8 consecutive heap elements",
+      "64 consecutive heap elements"
     ],
-    "answer": "When a memory byte is accessed, the hardware prefetcher loads adjacent 64-byte cache lines into L1 cache, making subsequent sequential accesses ~100x faster than random memory jumps",
-    "explanation": "Reading from L1 cache takes ~1ns (4-5 CPU cycles) whereas reading from main RAM takes ~100ns (200-300 cycles). Spatial locality is a cornerstone of low-latency DSA design."
+    answer: "16 consecutive heap elements",
+    explanation: "64 bytes / 4 bytes per `int` = 16 contiguous integers. Accessing index 0 pulls indices 0 through 15 (the entire top 4 levels of the heap!) into L1 cache in one fetch."
   },
   {
-    "id": 5,
-    "question": "What is the risk of Struct Padding and Byte Alignment when creating custom node structures for \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-      "It causes compilation failure on 64-bit systems",
-      "It reverses the byte endianness of integer fields",
-      "It converts structs into unions"
+    id: 5,
+    question: "In a 0-based array-backed heap, which complete tree levels all reside inside the very first 64-byte L1 cache line (indices 0..15)?",
+    options: [
+      "Levels 0, 1, 2, and 3 (root, its 2 children, 4 grandchildren, and 8 great-grandchildren — indices 0..14)",
+      "Only Level 0 (the root at index 0)",
+      "Levels 0 through 15",
+      "Only the leaf nodes at the bottom level"
     ],
-    "answer": "The compiler inserts invisible padding bytes to align members to natural word boundaries (4 or 8 bytes), increasing total memory consumption per node",
-    "explanation": "To optimize memory bus transfers, CPUs require data to align with addresses divisible by their size. Ordering struct fields from largest to smallest minimizes padding waste."
+    answer: "Levels 0, 1, 2, and 3 (root, its 2 children, 4 grandchildren, and 8 great-grandchildren — indices 0..14)",
+    explanation: "Levels 0..3 contain 1 + 2 + 4 + 8 = 15 nodes (indices 0..14), occupying 60 bytes—so all 4 top levels sit together in Cache Line #0!"
   },
   {
-    "id": 6,
-    "question": "What is the core algorithmic invariant that must be maintained throughout \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-      "All arrays must be strictly sorted in descending order",
-      "Every function must execute in O(1) time",
-      "All memory blocks must be smaller than 1 kilobyte"
+    id: 6,
+    question: "Why do pointer-linked binary trees suffer far worse L1/L2 cache latency than array-backed heaps during `sift_down` or `sift_up`?",
+    options: [
+      "Each `malloc()` node can live on a scattered heap page, causing dependent pointer-chasing stalls (~80-100 ns DRAM misses) instead of ~1 ns L1 cache hits",
+      "Pointers cannot be stored in CPU registers",
+      "Array indexing requires floating-point division on every step",
+      "Pointer-linked trees cannot be traversed iteratively"
     ],
-    "answer": "Strict adherence to the structural ordering property and validity of boundary indices/pointers across all mutations",
-    "explanation": "Algorithmic correctness relies on preserving invariant state (e.g. BST search property, heap order, or sliding window bounds) before and after every state transition."
+    answer: "Each `malloc()` node can live on a scattered heap page, causing dependent pointer-chasing stalls (~80-100 ns DRAM misses) instead of ~1 ns L1 cache hits",
+    explanation: "The CPU cannot prefetch the next child node until the current node's `left` or `right` pointer finishes loading from memory—creating a serial dependency chain of cache misses."
   },
   {
-    "id": 7,
-    "question": "In \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\", what is the primary state transition or recursion step?",
-    "options": [
-      "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-      "Executing an infinite loop until RAM is exhausted",
-      "Rebooting the CPU thread pool on each iteration",
-      "Converting dynamic structures to static arrays"
+    id: 7,
+    question: "In a 0-based array-backed binary heap (`HEAP_001`..`HEAP_010`), what are the exact formulas for Left child, Right child, and Parent of index `i`?",
+    options: [
+      "Left = `2 * i + 1`, Right = `2 * i + 2`, Parent = `(i - 1) / 2` (for `i > 0`)",
+      "Left = `2 * i`, Right = `2 * i + 1`, Parent = `i / 2`",
+      "Left = `i + 1`, Right = `i + 2`, Parent = `i - 1`",
+      "Left = `i / 2`, Right = `i / 2 + 1`, Parent = `2 * i`"
     ],
-    "answer": "Subdividing the primary problem space into smaller independent or overlapping sub-problems and aggregating optimal sub-solutions",
-    "explanation": "Whether through Divide-and-Conquer, Dynamic Programming, or iterative window shrinking, reducing problem dimension systematically ensures convergence."
+    answer: "Left = `2 * i + 1`, Right = `2 * i + 2`, Parent = `(i - 1) / 2` (for `i > 0`)",
+    explanation: "With root at index 0, root's children are 1 and 2, index 1's children are 3 and 4, and `(1 - 1) / 2 == (2 - 1) / 2 == 0`."
   },
   {
-    "id": 8,
-    "question": "When executing pointer updates in \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\", why is update ordering critical?",
-    "options": [
-      "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-      "The compiler will reverse the execution order automatically",
-      "Pointers can only be updated once per process",
-      "It causes integer underflow in CPU registers"
+    id: 8,
+    question: "In a 1-based array-backed heap (with dummy sentinel at index 0 and root at index 1), how do the index formulas simplify using bitwise shifts?",
+    options: [
+      "Left = `i << 1`, Right = `(i << 1) | 1`, Parent = `i >> 1`",
+      "Left = `(i << 1) + 1`, Right = `(i << 1) + 2`, Parent = `(i - 1) >> 1`",
+      "Left = `i >> 1`, Right = `(i >> 1) + 1`, Parent = `i << 1`",
+      "Left = `i + 2`, Right = `i + 4`, Parent = `i - 2`"
     ],
-    "answer": "Modifying a pointer before securing reference to its target or downstream chain permanently breaks linked connectivity, orphaning unreferenced nodes in memory",
-    "explanation": "In pointer-based structures, updating `curr->next = new_node` without first saving `new_node->next = curr->next` permanently loses the rest of the list."
+    answer: "Left = `i << 1`, Right = `(i << 1) | 1`, Parent = `i >> 1`",
+    explanation: "1-based indexing aligns each binary tree level cleanly with powers of 2, turning parent and child math into single-cycle bit shifts without `+ 1` or `- 1` offsets."
   },
   {
-    "id": 9,
-    "question": "How does in-place algorithm execution compare to auxiliary buffer allocation in \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-      "In-place execution requires O(N^2) extra RAM",
-      "Auxiliary allocation is always faster than in-place mutation",
-      "In-place algorithms cannot be written in C"
+    id: 9,
+    question: "What subtle bug occurs if you write `for (size_t i = n / 2 - 1; i >= 0; --i)` for Floyd's O(N) `build_heap()` (`HEAP_004`) using an unsigned `size_t` loop counter?",
+    options: [
+      "`i >= 0` is ALWAYS true for unsigned `size_t`, so decrementing `0` wraps around to `SIZE_MAX` and causes an infinite loop / segfault",
+      "`n / 2 - 1` rounds upward to `n`",
+      "`size_t` cannot be compared with `0` in C",
+      "The compiler silently converts `size_t` to `double`"
     ],
-    "answer": "In-place execution operates within the existing memory footprint in O(1) auxiliary space, preserving cache warmth and reducing memory pressure",
-    "explanation": "In-place mutation avoids expensive heap allocation system calls and keeps active data residing inside CPU cache hierarchies."
+    answer: "`i >= 0` is ALWAYS true for unsigned `size_t`, so decrementing `0` wraps around to `SIZE_MAX` and causes an infinite loop / segfault",
+    explanation: "With unsigned `size_t`, write `for (size_t i = n / 2; i > 0; --i) { sift_down(arr, n, i - 1); }` so the loop terminates cleanly when `i` reaches 0."
   },
   {
-    "id": 10,
-    "question": "What role do sentinel nodes (dummy heads/tails) play in simplifying pointer logic in \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-      "They double the memory capacity of the container",
-      "They automatically sort the elements",
-      "They prevent stack allocation limits"
+    id: 10,
+    question: "Why does Floyd's bottom-up `build_heap()` (`HEAP_004`) run in O(N) time instead of O(N log N), and why is it also cache-friendly?",
+    options: [
+      "Half of all nodes are leaves (0 swaps) and most internal nodes sit near the bottom with tiny sift distances (sum <= 2N), while scanning backwards through contiguous memory triggers hardware prefetching",
+      "It sorts the array first in O(N) using counting sort",
+      "It skips checking right children during heapify",
+      "It allocates each subtree on a separate CPU core"
     ],
-    "answer": "They eliminate edge-case branching for empty structures and insertions/deletions at boundary positions (head/tail)",
-    "explanation": "A dummy sentinel guarantees that every valid element always has a non-null preceding and succeeding neighbor, removing tedious `if (!head)` checks."
+    answer: "Half of all nodes are leaves (0 swaps) and most internal nodes sit near the bottom with tiny sift distances (sum <= 2N), while scanning backwards through contiguous memory triggers hardware prefetching",
+    explanation: "Mathematically, the sum of `(h * N) / 2^(h+1)` over all heights `h` converges to `O(N)`, and contiguous backward traversal from `N/2 - 1` to `0` keeps memory streams warm."
   },
   {
-    "id": 11,
-    "question": "What critical edge case must always be checked first when implementing \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-      "Checking if the computer is connected to the internet",
-      "Verifying if numbers are prime",
-      "Checking floating point precision mode"
+    id: 11,
+    question: "In `sift_down()` (`HEAP_002`), why must you verify `left < size` and `right < size` independently before comparing `arr[left]` and `arr[right]`?",
+    options: [
+      "Because in a complete binary tree the last internal node may have a valid `left` child while `right >= size` is out of bounds",
+      "Because `left` is always greater than `right`",
+      "Because C arrays automatically resize on out-of-bounds reads",
+      "Because root index 0 never has a left child"
     ],
-    "answer": "Empty input container, NULL base pointer, or container size N = 0 and N = 1",
-    "explanation": "Boundary inputs (empty, single-element, or identical values) are the most frequent causes of null-pointer exceptions and infinite loops."
+    answer: "Because in a complete binary tree the last internal node may have a valid `left` child while `right >= size` is out of bounds",
+    explanation: "When `N` is even (for example `N = 4`), node `1` has `left = 3` (`< 4`) and `right = 4` (`== N`, out of bounds!). Reading `arr[4]` without guarding `right < size` is a buffer over-read."
   },
   {
-    "id": 12,
-    "question": "What is a 'Dangling Pointer' bug in the context of \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-      "A pointer declared with the `const` qualifier",
-      "A pointer that points to static global memory",
-      "A pointer stored in an array"
+    id: 12,
+    question: "In Project 23 (`HEAP_023`, 4-Ary Heap with branching factor `D = 4`), what are the child and parent formulas for 0-based index `i`?",
+    options: [
+      "Children = `4*i + 1, 4*i + 2, 4*i + 3, 4*i + 4`; Parent = `(i - 1) / 4`",
+      "Children = `4*i, 4*i + 1, 4*i + 2, 4*i + 3`; Parent = `i / 4`",
+      "Children = `2*i + 1, 2*i + 2`; Parent = `(i - 1) / 2`",
+      "Children = `i + 1, i + 2, i + 3, i + 4`; Parent = `i - 4`"
     ],
-    "answer": "A pointer that continues to hold the memory address of a node or buffer that has already been deallocated via `free()`",
-    "explanation": "Deallocating memory releases the heap block to the allocator's free list, but leaves the pointer variable holding the old address. Reading or writing to it results in Use-After-Free corruption."
+    answer: "Children = `4*i + 1, 4*i + 2, 4*i + 3, 4*i + 4`; Parent = `(i - 1) / 4`",
+    explanation: "For a D-ary heap in a 0-based array, the `j`-th child (`0 <= j < D`) is `D * i + j + 1`, and the parent of `i > 0` is `(i - 1) / D`."
   },
   {
-    "id": 13,
-    "question": "What is the standard industrial remedy to eliminate Dangling Pointer bugs after `free(ptr)`?",
-    "options": [
-      "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-      "Call malloc immediately with size 0",
-      "Recompile the code with optimization flags -O3",
-      "Cast the pointer to `void*`"
+    id: 13,
+    question: "Why does a 4-ary or 8-ary array-backed heap (`HEAP_023`) often outperform a binary (2-ary) heap in real-world CPU benchmarks despite doing more comparisons per level?",
+    options: [
+      "All `D` sibling children sit adjacent in the same 64-byte L1 cache line (1 fetch), while tree height shrinks from `log2(N)` to `log_D(N)`, cutting total cache misses",
+      "Comparing 4 elements in C takes fewer CPU instructions than comparing 2 elements",
+      "D-ary heaps avoid the need for `swap()` during `insert`",
+      "D-ary heaps have O(1) extract-max time complexity"
     ],
-    "answer": "Immediately set `ptr = NULL;` so any accidental future access triggers an instant, predictable SIGSEGV crash instead of silent memory corruption",
-    "explanation": "Neutralizing pointers to NULL prevents Use-After-Free security vulnerabilities, and `free(NULL)` is guaranteed to be a safe no-op by ISO C."
+    answer: "All `D` sibling children sit adjacent in the same 64-byte L1 cache line (1 fetch), while tree height shrinks from `log2(N)` to `log_D(N)`, cutting total cache misses",
+    explanation: "On modern CPUs, DRAM latency dominates arithmetic comparisons; scanning 4 contiguous `int`s inside one already-loaded cache line is practically free compared to halving the tree depth."
   },
   {
-    "id": 14,
-    "question": "What catastrophic vulnerability occurs when dynamic memory is reallocated using `ptr = realloc(ptr, new_size)` without a temporary pointer?",
-    "options": [
-      "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-      "The operating system terminates all running threads",
-      "The file system enters read-only mode",
-      "The compiler converts the array to a linked list"
+    id: 14,
+    question: "How does In-Place HeapSort (`HEAP_006`) achieve O(N log N) worst-case sorting with O(1) auxiliary space?",
+    options: [
+      "It builds a Max-Heap in-place, repeatedly swaps the root `arr[0]` with the tail `arr[i]`, shrinks the active heap boundary, and sifts down `arr[0]`",
+      "It allocates a second pointer-linked binary tree and runs inorder traversal",
+      "It uses a recursive merge buffer of size `N`",
+      "It relies on random pivot selection like QuickSort"
     ],
-    "answer": "If `realloc()` fails and returns NULL, `ptr` is overwritten with NULL, causing an unrecoverable memory leak of the original allocated block",
-    "explanation": "Always use `void* tmp = realloc(ptr, new_size); if (!tmp) { /* handle error */ } else { ptr = tmp; }` to preserve the original pointer on failure."
+    answer: "It builds a Max-Heap in-place, repeatedly swaps the root `arr[0]` with the tail `arr[i]`, shrinks the active heap boundary, and sifts down `arr[0]`",
+    explanation: "Swapping the max element at `arr[0]` into its final sorted slot at the back of the same array requires zero extra allocation (`O(1)` auxiliary space)."
   },
   {
-    "id": 15,
-    "question": "What happens if a recursive function in \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\" lacks a proper base termination condition?",
-    "options": [
-      "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-      "The function returns 0 automatically",
-      "The CPU executes the function in negative time",
-      "The operating system increases stack RAM to infinite capacity"
+    id: 15,
+    question: "Even though HeapSort (`HEAP_006`) and MergeSort both run in O(N log N) worst-case time, why is QuickSort/TimSort often faster than HeapSort for huge arrays?",
+    options: [
+      "HeapSort jumps by powers of 2 (`2*i + 1`) across distant cache lines late in `sift_down`, whereas QuickSort scans sequentially within L1 cache lines",
+      "HeapSort has O(N^2) worst-case time complexity",
+      "HeapSort requires O(N) auxiliary pointers per node",
+      "QuickSort never performs swaps"
     ],
-    "answer": "Unbounded recursive activation frames are pushed onto the Call Stack until the OS stack guard page is breached, triggering a Stack Overflow (SIGSEGV) crash",
-    "explanation": "Call stack memory is strictly bounded (typically 1-8 MB). Unbounded recursion exhausts stack memory rapidly, causing a hard process crash."
+    answer: "HeapSort jumps by powers of 2 (`2*i + 1`) across distant cache lines late in `sift_down`, whereas QuickSort scans sequentially within L1 cache lines",
+    explanation: "Sukanta Sir highlights that while array heaps crush pointer trees in locality, `2*i + 1` strides still cross cache lines at deep levels (`i > 1000`), which motivates Cache-Oblivious / B-Heap layouts (`HEAP_025`)."
   },
   {
-    "id": 16,
-    "question": "What is the optimal Asymptotic Time Complexity targeted in \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-      "O(N!) factorial time",
-      "O(2^N) exponential time",
-      "O(N^4) polynomial time"
+    id: 16,
+    question: "What is the core idea behind the Cache-Oblivious / B-Heap layout in Project 25 (`HEAP_025`)?",
+    options: [
+      "Grouping small subtrees or blocks into contiguous cache-line-sized chunks (`CacheBlock`) so multiple parent-child hops stay within the same L1 cache block",
+      "Replacing the array with a singly linked list",
+      "Allocating every element with a separate `calloc()` call",
+      "Disabling the CPU L1 cache during heap operations"
     ],
-    "answer": "O(1) constant or O(log N) logarithmic / O(N) linear time depending on the exact operational phase",
-    "explanation": "Industrial algorithms strive for logarithmic O(log N) or linear O(N) upper bounds to ensure scalable execution on millions of data records."
+    answer: "Grouping small subtrees or blocks into contiguous cache-line-sized chunks (`CacheBlock`) so multiple parent-child hops stay within the same L1 cache block",
+    explanation: "Packing small subtrees into contiguous blocks aligns parent-child transitions with cache lines even at deep levels of a multi-million element heap."
   },
   {
-    "id": 17,
-    "question": "What is the difference between 'Auxiliary Space Complexity' and 'Total Space Complexity' for \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\"?",
-    "options": [
-      "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-      "Auxiliary Space includes the hard disk swap partition",
-      "Total Space measures only CPU register usage",
-      "There is no difference between auxiliary and total space"
+    id: 17,
+    question: "In Project 7 (`HEAP_007`: Find K-th Largest Element in a Stream), why do we maintain a MIN-Heap of size `K` rather than a MAX-Heap of size `N`?",
+    options: [
+      "A size-`K` Min-Heap stores only the `K` largest candidates in `O(K)` cache-hot memory, and its root `arr[0]` is immediately the K-th largest threshold to beat in `O(N log K)` time",
+      "Min-Heaps can only hold `K` elements in C",
+      "Max-Heaps cannot be stored in arrays",
+      "A size-`K` Min-Heap finds the K-th largest element in `O(1)` total time"
     ],
-    "answer": "Auxiliary Space measures only the extra temporary working memory allocated by the algorithm, excluding the input data size itself",
-    "explanation": "An algorithm that sorts an array of size N in-place uses O(N) total space (for input) but strictly O(1) auxiliary working space."
+    answer: "A size-`K` Min-Heap stores only the `K` largest candidates in `O(K)` cache-hot memory, and its root `arr[0]` is immediately the K-th largest threshold to beat in `O(N log K)` time",
+    explanation: "For streaming data (`N` unbounded, `K` small), keeping `K` integers in a tiny contiguous array fits entirely inside L1 cache and avoids storing all `N` elements."
   },
   {
-    "id": 18,
-    "question": "What is the formal definition of 'Amortized Time Complexity' in data structure operations?",
-    "options": [
-      "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-      "The best-case execution time on a sorted array",
-      "The time taken when running on multiple CPU cores",
-      "The compilation time of the program"
+    id: 18,
+    question: "In Project 19 (`HEAP_019`: Dynamic Median Maintenance), which dual-heap invariant keeps the median accessible in O(1) time?",
+    options: [
+      "A Max-Heap stores the smaller half of numbers and a Min-Heap stores the larger half, balanced so their sizes differ by at most 1",
+      "Two Min-Heaps store odd and even indices separately",
+      "A single pointer-linked AVL tree without rebalancing",
+      "A Max-Heap of size 2 and a circular queue of size N"
     ],
-    "answer": "The average time per operation evaluated over a worst-case sequence of N consecutive operations (e.g. dynamic array doubling)",
-    "explanation": "Amortized analysis guarantees that even if an occasional single operation is expensive (e.g. O(N) reallocation), the average cost per operation across a long sequence remains strictly O(1)."
+    answer: "A Max-Heap stores the smaller half of numbers and a Min-Heap stores the larger half, balanced so their sizes differ by at most 1",
+    explanation: "The largest element of the lower half (`maxHeap[0]`) and smallest element of the upper half (`minHeap[0]`) meet right at the median boundary."
   },
   {
-    "id": 19,
-    "question": "According to the Master Theorem for divide-and-conquer recurrences T(n) = aT(n/b) + f(n), what determines the overall complexity?",
-    "options": [
-      "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-      "The total number of global variables in the C source file",
-      "The physical clock speed of the CPU in GHz",
-      "The RAM bus width"
+    id: 19,
+    question: "In Project 14 (`HEAP_014`: Connect N Ropes with Minimum Cost) and Huffman Coding, why does a Min-Heap shrink the greedy pairing cost from O(N^2) to O(N log N)?",
+    options: [
+      "Extracting the two shortest ropes and inserting their combined rope takes `O(log N)` per merge instead of `O(N)` linear scanning or re-sorting",
+      "Because Min-Heaps automatically compress ASCII strings without building a tree",
+      "Because rope lengths are always powers of 2",
+      "Because `extract_min()` never modifies the heap"
     ],
-    "answer": "The asymptotic comparison between the work done at the leaves n^(log_b a) and the work done at the divide/combine step f(n)",
-    "explanation": "The Master Theorem compares $f(n)$ against the watershed function $n^{\\log_b a}$ to determine whether leaf work, root work, or balanced tree work dominates the asymptotic bound."
+    answer: "Extracting the two shortest ropes and inserting their combined rope takes `O(log N)` per merge instead of `O(N)` linear scanning or re-sorting",
+    explanation: "Repeating `2 * extract_min` + `1 * insert_min` for `N - 1` merges executes `O(N log N)` total work on a compact array Min-Heap."
   },
   {
-    "id": 20,
-    "question": "Why is an algorithm with O(N log N) time complexity vastly superior to O(N^2) for N = 1,000,000 elements?",
-    "options": [
-      "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-      "Because log N removes negative numbers",
-      "Because O(N^2) is not compilable in modern C",
-      "Because O(N log N) uses zero CPU power"
+    id: 20,
+    question: "What happens when a dynamic array-backed heap grows via `heap->arr = realloc(heap->arr, new_cap * sizeof(int))` without assigning to a temporary pointer first?",
+    options: [
+      "If `realloc()` returns `NULL` on out-of-memory, the original `heap->arr` pointer is overwritten with `NULL`, leaking the entire existing heap block",
+      "`realloc()` automatically frees `heap->arr` before failing",
+      "The heap switches automatically to a linked list",
+      "The compiler flags a syntax error"
     ],
-    "answer": "For N = 10^6, N log2(N) is ~20 million operations, whereas N^2 is 1 trillion (10^12) operations—running in milliseconds vs hours",
-    "explanation": "Asymptotic growth curves diverge exponentially at scale: a 1-trillion operation workload takes ~16 minutes at 1 GHz, while 20 million operations take ~0.02 seconds."
+    answer: "If `realloc()` returns `NULL` on out-of-memory, the original `heap->arr` pointer is overwritten with `NULL`, leaking the entire existing heap block",
+    explanation: "Always capture `int *tmp = realloc(heap->arr, new_cap * sizeof(*heap->arr));` and only assign `heap->arr = tmp;` after verifying `tmp != NULL`."
   },
   {
-    "id": 21,
-    "question": "In the Barrackpore Lab dialogue for \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\", what key insight does Sukanta Sir emphasize regarding pointer ownership?",
-    "options": [
-      "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-      "All pointers should be global variables to avoid passing arguments",
-      "Pointers should never be freed until the operating system shuts down",
-      "Always cast every pointer to a float"
+    id: 21,
+    question: "How does an Indexed Array-Backed Heap (`HEAP_018`) support arbitrary-key deletion or `decrease_key()` (`HEAP_010`) in O(log N) without adding `left`/`right`/`parent` pointers to every node?",
+    options: [
+      "It pairs the contiguous heap array with a parallel `pos[id]` lookup array mapping each item ID to its current heap index in O(1)",
+      "It performs a linear search across all `N` nodes in O(N) time",
+      "It converts the array into a doubly linked list before every update",
+      "It forbids modifying keys once inserted"
     ],
-    "answer": "Every dynamically allocated heap resource must have exactly ONE clearly designated owner responsible for its lifecycle and deallocation",
-    "explanation": "Disciplined resource ownership prevents both orphaned memory leaks and catastrophic double-free heap corruption bugs in enterprise C architectures."
+    answer: "It pairs the contiguous heap array with a parallel `pos[id]` lookup array mapping each item ID to its current heap index in O(1)",
+    explanation: "Maintaining `pos[id]` keeps all data in cache-friendly flat arrays while locating any arbitrary element in `O(1)` before sifting up or down in `O(log N)`."
   },
   {
-    "id": 22,
-    "question": "Which compiler flag in GCC/Clang should always be enabled during development of \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\" to detect memory leaks and boundary violations at runtime?",
-    "options": [
-      "-fsanitize=address -g (AddressSanitizer / ASan)",
-      "-O3 (Maximum optimization only)",
-      "-w (Disable all warnings)",
-      "-fno-exceptions"
+    id: 22,
+    question: "In the Barrackpore Lab dialogue, when does Sukanta Sir recommend a pointer-linked heap (like Binomial Heap `HEAP_021` or Fibonacci Heap `HEAP_022`) over an array-backed binary heap?",
+    options: [
+      "When the workload is dominated by merging (`meld`) two large priority queues in O(log N) or O(1) time, rather than `N` array rebuilds",
+      "Whenever `N` is smaller than 100 elements",
+      "Whenever you want to reduce per-node RAM usage below 4 bytes",
+      "When running HeapSort on a contiguous integer array"
     ],
-    "answer": "-fsanitize=address -g (AddressSanitizer / ASan)",
-    "explanation": "AddressSanitizer instruments memory operations with shadow memory guards, reporting exact source code line numbers for out-of-bounds reads/writes and memory leaks."
+    answer: "When the workload is dominated by merging (`meld`) two large priority queues in O(log N) or O(1) time, rather than `N` array rebuilds",
+    explanation: "Array-backed binary heaps require `O(N + M)` to merge two heaps, whereas Binomial (`O(log N)`) and Fibonacci (`O(1)`) pointer-linked heaps link root lists without copying elements."
   },
   {
-    "id": 23,
-    "question": "In real-world enterprise infrastructure (e.g. Linux Kernel, Redis, PostgreSQL), where is \"Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality\" actively applied?",
-    "options": [
-      "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-      "Writing simple word processing macros only",
-      "Designing static HTML pages",
-      "Disabling hardware interrupts exclusively"
+    id: 23,
+    question: "What teardown advantage does an array-backed heap have over a pointer-linked binary tree when destroying a 1,000,000-element priority queue?",
+    options: [
+      "An array-backed heap is freed in a single `O(1)` call `free(arr); arr = NULL;`, whereas a pointer-linked tree requires an `O(N)` traversal calling `free()` 1,000,000 times",
+      "Pointer-linked trees do not need to be freed in C",
+      "Calling `free()` on the root node of a pointer tree automatically frees all descendants",
+      "Array-backed heaps cannot be allocated with `malloc()`"
     ],
-    "answer": "Core system subsystems such as memory allocators, database index engines, virtual file systems (VFS), and high-throughput network packet buffers",
-    "explanation": "The data structures and algorithmic patterns in this track form the fundamental bedrock of operating system kernels, relational storage engines, and high-frequency trading engines."
+    answer: "An array-backed heap is freed in a single `O(1)` call `free(arr); arr = NULL;`, whereas a pointer-linked tree requires an `O(N)` traversal calling `free()` 1,000,000 times",
+    explanation: "One contiguous heap buffer means one `malloc()` and one `free()`, avoiding a million allocator calls and potential recursion stack overflow during `free_tree()`."
   },
   {
-    "id": 24,
-    "question": "What is the diagnostic difference between a 'Definitely Lost' leak and a 'Still Reachable' leak in Valgrind Memcheck?",
-    "options": [
-      "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-      "'Still Reachable' means the CPU memory is permanently damaged",
-      "'Definitely Lost' indicates a hardware disk fault",
-      "Both indicate syntax compilation errors"
+    id: 24,
+    question: "Which index expression can trigger Signed Integer Overflow (Undefined Behavior in C) when `idx` is a signed `int` near `INT_MAX / 2`?",
+    options: [
+      "`int left = 2 * idx + 1;`",
+      "`int parent = (idx - 1) / 2;` (for `idx > 0`)",
+      "`int root = 0;`",
+      "`int empty = (size == 0);`"
     ],
-    "answer": "'Definitely Lost' means all pointers to the allocated block were lost (unrecoverable leak); 'Still Reachable' means pointers to the block still exist at program exit",
-    "explanation": "Definitely lost leaks represent fundamental bugs where memory became unreachable during runtime. Still reachable blocks are typically global pointers not explicitly freed before process termination."
+    answer: "`int left = 2 * idx + 1;`",
+    explanation: "Multiplying a large signed `int` by 2 overflows `INT_MAX` before the bounds check `left < size` executes. Using `size_t` (or checking `idx < (size - 1) / 2`) prevents UB."
   },
   {
-    "id": 25,
-    "question": "What is the ultimate takeaway from Sukanta Sir's Barrackpore Lab on mastering Data Structures in C?",
-    "options": [
-      "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-      "Memorizing syntax without understanding memory is sufficient",
-      "Always avoid pointers and use global variables",
-      "C is strictly a theoretical academic language"
+    id: 25,
+    question: "Which combined takeaway best summarizes Sukanta Sir's Barrackpore Lab comparison of Array-Backed Heaps vs Pointer-Linked Binary Trees?",
+    options: [
+      "Array-backed heaps eliminate pointer RAM overhead (4B vs 24-32B+ per node), pack 16 `int`s per 64-byte L1 cache line, and free in O(1) — reserving pointer-linked heaps for O(1)/O(log N) meld workloads",
+      "Pointer-linked binary trees always beat array heaps in L1 cache locality",
+      "Array-backed heaps require two 64-bit pointers per element for parent-child navigation",
+      "Asymptotic Big-O ignores cache misses, so array heaps and pointer trees always run at identical speed"
     ],
-    "answer": "True mastery requires bridging high-level mathematical abstractions with exact low-level physical byte layouts, cache locality, and zero-leak memory management",
-    "explanation": "Understanding how algorithms interact with CPU cache lines, stack frames, and the OS heap allocator is what distinguishes an exceptional systems engineer from a syntax coder."
+    answer: "Array-backed heaps eliminate pointer RAM overhead (4B vs 24-32B+ per node), pack 16 `int`s per 64-byte L1 cache line, and free in O(1) — reserving pointer-linked heaps for O(1)/O(log N) meld workloads",
+    explanation: "Both structures share `O(log N)` insert/extract Big-O, yet contiguous array layout dominates real hardware performance via spatial locality and zero pointer overhead."
   }
 ];
 

@@ -1,18 +1,114 @@
 ================================================================================
-CODER & ACCOTAX - PRINTABLE STUDY NOTE
-Subject: Data Structures & Algorithms in C
-Module: Stacks, Queues & Priority Buffers
-Topic 3: Circular Queue Modulo Arithmetic
-Mentor: Sukanta Hui (Barrackpore, West Bengal)
+DSA TOPIC 3: DOUBLE-ENDED QUEUE (DEQUE)
+Circular Array Implementation & Dynamic Two-Way Buffer Mechanics
+Course: DSA-C-101 | Coder & AccoTax (Barrackpore Lab) | Mentor: Sukanta Hui
 ================================================================================
 
-1. CIRCULAR QUEUE INVARIANTS
+1. MENTAL MODEL: THE TWO-DOOR CIRCULAR SHUTTLE
 --------------------------------------------------------------------------------
-Is Full Condition:  (rear + 1) % MAX == front
-Is Empty Condition: front == -1
-Advance Front:      front = (front + 1) % MAX
-Advance Rear:       rear = (rear + 1) % MAX
+A Double-Ended Queue (Deque, pronounced "deck") generalizes both a Stack and a
+Queue. You can insert AND remove items from BOTH ends in O(1) time:
 
-================================================================================
-Coder & AccoTax Computer Education Center · Barrackpore, West Bengal, India
+   Push Front ---> [  front  ...elements...  rear  ] <--- Push Rear
+   Pop  Front <--- [                               ] ---> Pop  Rear
+
+Why NOT use a plain flat array starting at index 0?
+- Pushing at index 0 in a flat array forces shifting all N elements right: O(N).
+- Instead, we treat a contiguous array `data[0 .. N-1]` as a RING using modulo
+  arithmetic! When `front` steps backward past 0, it wraps smoothly to `N - 1`.
+  When `rear` steps forward past `N - 1`, it wraps smoothly back to `0`.
+
+
+2. THE FOUR GOLDEN INDEX FORMULAS (CAPACITY = N)
+--------------------------------------------------------------------------------
+Assume `front = -1`, `rear = -1`, `size = 0` when empty:
+
+  Operation     | Empty Case (`size == 0`) | General Case (`size > 0`)
+  --------------|--------------------------|------------------------------------
+  push_front(x) | front = rear = 0         | front = (front - 1 + N) % N
+  push_rear(x)  | front = rear = 0         | rear  = (rear + 1) % N
+  pop_front()   | Underflow (error/false)  | front = (front + 1) % N  (if size==1 -> -1)
+  pop_rear()    | Underflow (error/false)  | rear  = (rear - 1 + N) % N (if size==1 -> -1)
+
+CRITICAL C PITFALL — WHY "+ N" IS MANDATORY WHEN STEPPING BACKWARD:
+In C, the `%` operator computes truncated remainder, NOT mathematical modulo!
+  -1 % 8  evaluates to  -1   (ILLEGAL array index -> Out-of-bounds crash!)
+  (-1 + 8) % 8  evaluates to  7   (VALID wrap-around to the last slot!)
+
+So ALWAYS write:
+  front = (front - 1 + N) % N;   // for push_front
+  rear  = (rear  - 1 + N) % N;   // for pop_rear
+
+
+3. EMPTY VS FULL DETECTION (TWO APPROACHES)
+--------------------------------------------------------------------------------
+Approach A — Explicit `size` counter (Recommended for clarity & dynamic resize):
+  - Empty : `size == 0`
+  - Full  : `size == capacity`
+  - Advantage: All `capacity` slots are usable; zero off-by-one ambiguity.
+
+Approach B — Pure pointer math (Sentinel `-1` or One-Slot-Wasted):
+  - Full (all slots used, sentinel -1): `(rear + 1) % N == front`
+  - Empty (sentinel -1): `front == -1`
+  - Single-element check during pop: `front == rear` -> reset both to `-1`.
+
+
+4. DYNAMIC TWO-WAY BUFFER RESIZING (UNWRAPPING THE RING)
+--------------------------------------------------------------------------------
+What happens when `size == capacity` and a new element arrives at EITHER end?
+If you simply `realloc()` a larger buffer and leave wrapped elements in place,
+the modulo indices `(front - 1 + 2N) % 2N` will point into uninitialized gaps!
+
+WRONG:
+  Old (N=4, front=2, rear=1): [ 30, 40, 10, 20 ]
+  Naive realloc(N=8):         [ 30, 40, 10, 20, ?, ?, ?, ? ]  <-- BROKEN!
+  Next push_rear checks index (1+1)%8 = 2 and overwrites 10!
+
+RIGHT (Unwrap into logical Front -> Rear order):
+  Allocate `new_data` of size `new_cap = 2 * capacity`.
+  Copy `i = 0 .. size - 1`:
+      new_data[i] = old_data[(front + i) % capacity];
+  Free `old_data`, then set:
+      data = new_data;
+      capacity = new_cap;
+      front = 0;
+      rear  = size - 1;
+
+Result (N=8): [ 10, 20, 30, 40, _, _, _, _ ]  (front=0, rear=3)
+Every push/pop remains O(1) amortized!
+
+
+5. CORNER CASES TO ALWAYS CHECK
+--------------------------------------------------------------------------------
+1. First insertion into an empty deque:
+   Both `push_front` and `push_rear` MUST set `front = 0` and `rear = 0` when
+   `size == 0`, otherwise `( -1 - 1 + N ) % N` produces `N - 2`!
+2. Deleting the last remaining element (`size == 1` or `front == rear`):
+   Reset `front = -1` and `rear = -1` so the deque returns to a clean empty state.
+3. Negative modulo in C:
+   Never write `(front - 1) % N` in C; always add `N`: `(front - 1 + N) % N`.
+4. Memory ownership on resize & destroy:
+   Always `free(old_data)` after unwrapping, and check `malloc` return for NULL.
+
+
+6. COMPLEXITY SUMMARY TABLE
+--------------------------------------------------------------------------------
+  Operation           | Circular Array (Fixed) | Dynamic Circular Array
+  --------------------|------------------------|-------------------------
+  push_front          | O(1) worst-case        | O(1) amortized (O(N) on resize)
+  push_rear           | O(1) worst-case        | O(1) amortized (O(N) on resize)
+  pop_front           | O(1) worst-case        | O(1) worst-case (or amortized if shrinking)
+  pop_rear            | O(1) worst-case        | O(1) worst-case
+  peek_front / rear   | O(1)                   | O(1)
+  random access [i]   | O(1) via (front+i)%N   | O(1) via (front+i)%N
+  Space complexity    | O(N)                   | O(N)
+
+
+7. REAL-WORLD APPLICATIONS
+--------------------------------------------------------------------------------
+- Sliding Window Maximum / Minimum (Monotonic Deque in O(N))
+- Work-Stealing Thread Schedulers (owner pushes/pops own end; thief steals other)
+- Undo/Redo History Buffers with bounded capacity (evict oldest from opposite end)
+- Palindrome Verification & Browser Navigation Buffers
+- Replacing both Stack (push_rear + pop_rear) and Queue (push_rear + pop_front)
 ================================================================================
