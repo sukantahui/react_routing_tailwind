@@ -21,7 +21,7 @@ export default function Topic7() {
           </span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Execution Order in SQL: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY
+          Execution Order in SQL: FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; SELECT &rarr; ORDER BY
         </h1>
         <p className="mt-2 text-base text-slate-400 max-w-4xl leading-relaxed">
           Logical Query Processing · Clause Execution Lifecycle · Alias Scoping Rules. Master this essential CBSE examination topic with verified query patterns, execution order analysis, and authentic board exam question sets.

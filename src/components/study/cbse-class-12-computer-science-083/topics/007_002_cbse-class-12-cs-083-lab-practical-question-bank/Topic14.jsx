@@ -61,7 +61,7 @@ export default function Topic14() {
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Uses f-strings with width specifiers (e.g. f'{r[0]:<10}{r[1]:<25}') for clean terminal formatting.</span>
+            <span className="text-sm text-slate-300">Uses f-strings with width specifiers (e.g. {"f'{r[0]:<10}{r[1]:<25}'"}) for clean terminal formatting.</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />

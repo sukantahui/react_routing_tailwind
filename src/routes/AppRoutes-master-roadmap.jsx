@@ -40,6 +40,8 @@ const LinkedListVisualizer = lazy(() => import('../common/LinkedListVisualizer')
 const DoublyLinkedListVisualizer = lazy(() => import('../common/DoublyLinkedListVisualizer'));
 const BinaryTreeVisualizer = lazy(() => import('../common/BinaryTreeVisualizer'));
 const AvlTreeVisualizer = lazy(() => import('../common/AvlTreeVisualizer'));
+const GraphVisualizer = lazy(() => import('../common/GraphVisualizer'));
+const HashVisualizer = lazy(() => import('../common/HashVisualizer'));
 
 // Study – class‑specific
 const Study = lazy(() => import('../components/study/Study'));
@@ -117,6 +119,9 @@ const ROUTES = {
   DOUBLY_LINKED_LIST: '/DoublyLinkedListVisualizer',
   BINARY_TREE: '/BinaryTreeVisualizer',
   AVL_TREE: '/AvlTreeVisualizer',
+  GRAPH: '/GraphVisualizer',
+  HASH: '/HashVisualizer',
+  HASH_TABLE: '/HashTableVisualizer',
   CERTIFICATE_GENERATOR: '/certificate',
   STUDENT_CERTIFICATE_STUDIO: '/certificates/issue',
   ADMIN_CERTIFICATES_LIST: '/admin/certificates',
@@ -710,6 +715,9 @@ export default function AppRoutes() {
         <Route path={ROUTES.DOUBLY_LINKED_LIST} element={<DoublyLinkedListVisualizer />} />
         <Route path={ROUTES.BINARY_TREE} element={<BinaryTreeVisualizer />} />
         <Route path={ROUTES.AVL_TREE} element={<AvlTreeVisualizer />} />
+        <Route path={ROUTES.GRAPH} element={<GraphVisualizer />} />
+        <Route path={ROUTES.HASH} element={<HashVisualizer />} />
+        <Route path={ROUTES.HASH_TABLE} element={<HashVisualizer />} />
 
         {/* ---------- Protected routes (admin / internal) ---------- */}
         <Route

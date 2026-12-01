@@ -71,7 +71,7 @@ const Topic5 = () => {
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
               <li>Forward Traversal: Initialize i = 0; loop while i &lt; arr.length; increment i++.</li>
-              <li>Reverse Traversal: Initialize i = arr.length - 1; loop while i >= 0; decrement i--.</li>
+              <li>Reverse Traversal: Initialize i = arr.length - 1; loop while i &gt;= 0; decrement i--.</li>
               <li>Step Sizing: Modify increment expression (e.g. i += 2) to visit alternate or even/odd indexed elements.</li>
               <li>Accumulator Pattern: Initialize running sum or count variable before loop; update inside loop body.</li>
               <li>In-Place Transformation: Modify array elements directly inside loop using arr[i] = transformedValue.</li>
@@ -114,7 +114,7 @@ const Topic5 = () => {
             <h3 className="font-semibold text-rose-300 mb-2">Common Board Exam Pitfall</h3>
             <ul className="text-sm text-slate-400 space-y-1.5 list-disc list-inside">
               <li>Off-by-one error: Starting loop at i = 1 skips the first element at index 0.</li>
-              <li>Ending reverse loop at i > 0 skips the first element at index 0.</li>
+              <li>Ending reverse loop at i &gt; 0 skips the first element at index 0.</li>
               <li>Modifying the loop counter variable arbitrarily inside the loop body causing skipped elements or infinite loops.</li>
             </ul>
           </div>

@@ -70,7 +70,7 @@ const Topic13 = () => {
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-              <li>Maximum Index Tracking: Assume max_idx = i; search j = i + 1 to n - 1 for arr[j] > arr[max_idx].</li>
+              <li>Maximum Index Tracking: Assume max_idx = i; search j = i + 1 to n - 1 for arr[j] &gt; arr[max_idx].</li>
               <li>Pass Progression: First pass places largest at index 0; second pass places 2nd largest at index 1.</li>
               <li>Swap Efficiency: Swaps at most n - 1 times throughout the entire sorting process.</li>
               <li>Independent of Initial Order: Selection sort always makes the same number of comparisons regardless of initial order.</li>
@@ -113,7 +113,7 @@ const Topic13 = () => {
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-rose-300 mb-2">Common Board Exam Pitfall</h3>
             <ul className="text-sm text-slate-400 space-y-1.5 list-disc list-inside">
-              <li>Using '&lt;' instead of '>' in comparison condition, producing ascending rather than descending order.</li>
+              <li>Using '&lt;' instead of '&gt;' in comparison condition, producing ascending rather than descending order.</li>
               <li>Starting inner loop from j = i instead of j = i + 1, doing a redundant self-comparison.</li>
               <li>Swapping arr[max_idx] with arr[j] instead of arr[i].</li>
             </ul>

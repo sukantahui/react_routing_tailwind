@@ -73,7 +73,7 @@ const Topic9 = () => {
               <li>Prerequisite Condition: The array MUST be sorted in ascending or descending order prior to search.</li>
               <li>Three Pointers: Maintain 'low = 0', 'high = length - 1', and calculate 'mid = (low + high) / 2'.</li>
               <li>Branch Logic: If arr[mid] == target, found; if target &lt; arr[mid], high = mid - 1; else low = mid + 1.</li>
-              <li>Termination Condition: Loop continues while low &lt;= high; terminates when low > high if not found.</li>
+              <li>Termination Condition: Loop continues while low &lt;= high; terminates when low &gt; high if not found.</li>
               <li>Logarithmic Efficiency: Halves the search space every iteration, taking at most log2(n) comparisons.</li>
             </ul>
           </div>

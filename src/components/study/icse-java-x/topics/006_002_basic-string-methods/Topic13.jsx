@@ -112,8 +112,8 @@ const Topic13 = () => {
             <h3 className="font-semibold text-rose-300 mb-2">Common Board Exam Pitfall</h3>
             <ul className="text-sm text-slate-400 space-y-1.5 list-disc list-inside">
               <li>Off-by-one error: Forgetting that endIndex is EXCLUSIVE, missing the final desired character.</li>
-              <li>StringIndexOutOfBoundsException when beginIndex &lt; 0 or endIndex > length().</li>
-              <li>IllegalArgumentException / Index error when beginIndex > endIndex.</li>
+              <li>StringIndexOutOfBoundsException when beginIndex &lt; 0 or endIndex &gt; length().</li>
+              <li>IllegalArgumentException / Index error when beginIndex &gt; endIndex.</li>
             </ul>
           </div>
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">

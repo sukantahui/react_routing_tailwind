@@ -104,7 +104,7 @@ DELETE FROM Employee;
           <h2 className="text-lg font-bold">CBSE Board Exam Traps & Common Examiner Pitfalls</h2>
         </div>
         <p className="text-sm text-amber-200/90 leading-relaxed">
-          Always pay attention to string quoting and clause ordering: FROM -> WHERE -> ORDER BY.
+          Always pay attention to string quoting and clause ordering: FROM &rarr; WHERE &rarr; ORDER BY.
         </p>
       </section>
 

@@ -1,0 +1,32 @@
+- generic [ref=f15e3]:
+  - banner [ref=f15e5]:
+    - generic [ref=f15e7]:
+      - link "Coder & AccoTax Coder&AccoTax ISO 9001" [ref=f15e9] [cursor=pointer]:
+        - /url: /
+        - img "Coder & AccoTax" [ref=f15e11]
+        - generic [ref=f15e13]:
+          - generic [ref=f15e14]: Coder&AccoTax
+          - generic [ref=f15e15]: ISO 9001
+      - navigation [ref=f15e17]:
+        - link "Courses" [ref=f15e18] [cursor=pointer]:
+          - /url: /#courses
+        - button "Tools " [ref=f15e20] [cursor=pointer]:
+          - generic [ref=f15e21]: Tools
+          - generic [ref=f15e22]: 
+        - button "Tutorials " [ref=f15e24] [cursor=pointer]:
+          - generic [ref=f15e25]: Tutorials
+          - generic [ref=f15e26]: 
+        - button "About " [ref=f15e28] [cursor=pointer]:
+          - generic [ref=f15e29]: About
+          - generic [ref=f15e30]: 
+      - generic [ref=f15e31]:
+        - button " ⌘K" [ref=f15e32] [cursor=pointer]:
+          - generic [ref=f15e33]: 
+          - generic [ref=f15e34]: ⌘K
+        - link "Portal Sign In" [ref=f15e35] [cursor=pointer]:
+          - /url: /login
+          - generic [ref=f15e36]: 
+          - generic [ref=f15e37]: Sign In
+        - text:   
+  - main [ref=f15e38]:
+    - paragraph [ref=f15e42]: Loading course curriculum...

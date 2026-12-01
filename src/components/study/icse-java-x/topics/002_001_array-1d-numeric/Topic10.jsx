@@ -63,14 +63,14 @@ const Topic10 = () => {
           Algorithmic Principles & Trace
         </h2>
         <p className="text-slate-300 leading-relaxed text-sm md:text-base">
-          Bubble sort repeatedly steps through the array, compares adjacent elements, and swaps them if they are in the wrong order (arr[j] > arr[j+1]). After each complete outer pass, the largest remaining element bubbles to its final rightmost position.
+          Bubble sort repeatedly steps through the array, compares adjacent elements, and swaps them if they are in the wrong order (arr[j] &gt; arr[j+1]). After each complete outer pass, the largest remaining element bubbles to its final rightmost position.
         </p>
         <InstructionalSVG />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-              <li>Adjacent Swapping: Compare arr[j] with arr[j+1]; swap if arr[j] > arr[j+1] for ascending order.</li>
+              <li>Adjacent Swapping: Compare arr[j] with arr[j+1]; swap if arr[j] &gt; arr[j+1] for ascending order.</li>
               <li>Outer Loop Bounds: Runs (n - 1) passes from i = 0 to i &lt; n - 1.</li>
               <li>Inner Loop Optimization: Runs from j = 0 to j &lt; n - 1 - i to skip already sorted end elements.</li>
               <li>Temporary Variable Swap: Swap requires a temporary variable: int temp = arr[j]; arr[j] = arr[j+1]; arr[j+1] = temp;.</li>
@@ -115,7 +115,7 @@ const Topic10 = () => {
             <ul className="text-sm text-slate-400 space-y-1.5 list-disc list-inside">
               <li>Inner loop bound error (j &lt; n instead of j &lt; n - 1 - i) causing ArrayIndexOutOfBoundsException when checking arr[j+1].</li>
               <li>Overwriting values during swap without using a temporary variable.</li>
-              <li>Confusing ascending condition (>) with descending condition (&lt;).</li>
+              <li>Confusing ascending condition (&gt;) with descending condition (&lt;).</li>
             </ul>
           </div>
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">

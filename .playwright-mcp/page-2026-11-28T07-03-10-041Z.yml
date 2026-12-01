@@ -1,0 +1,243 @@
+- generic [ref=e3]:
+  - banner [ref=e5]:
+    - generic [ref=e7]:
+      - link "Coder & AccoTax Coder&AccoTax ISO 9001" [ref=e9] [cursor=pointer]:
+        - /url: /
+        - img "Coder & AccoTax" [ref=e11]
+        - generic [ref=e13]:
+          - generic [ref=e14]: Coder&AccoTax
+          - generic [ref=e15]: ISO 9001
+      - navigation [ref=e17]:
+        - link "Courses" [ref=e18] [cursor=pointer]:
+          - /url: /#courses
+        - button "Tools " [ref=e20] [cursor=pointer]:
+          - generic [ref=e21]: Tools
+          - generic [ref=e22]: 
+        - button "Tutorials " [ref=e24] [cursor=pointer]:
+          - generic [ref=e25]: Tutorials
+          - generic [ref=e26]: 
+        - button "About " [ref=e28] [cursor=pointer]:
+          - generic [ref=e29]: About
+          - generic [ref=e30]: 
+      - generic [ref=e31]:
+        - button " ⌘K" [ref=e32] [cursor=pointer]:
+          - generic [ref=e33]: 
+          - generic [ref=e34]: ⌘K
+        - link "Portal Sign In" [ref=e35] [cursor=pointer]:
+          - /url: /login
+          - generic [ref=e36]: 
+          - generic [ref=e37]: Sign In
+        - text:   
+  - main [ref=e38]:
+    - generic [ref=e44]:
+      - generic [ref=e45]:
+        - generic [ref=e46]:
+          - generic [ref=e47]: DSA STUDIO · GRAPH DATA STRUCTURES
+          - heading "Graph Visualizer & Algorithm Studio" [level=1] [ref=e49]
+          - paragraph [ref=e50]: Interactive topological playground for BFS, DFS, Dijkstra's Shortest Path, and Cycle Detection with live queue/stack tracking and dual representations.
+        - generic [ref=e51]:
+          - button "Close Guide" [active] [ref=e52] [cursor=pointer]
+          - button "Show Algorithm & Explanation C / O(V+E)" [ref=e57] [cursor=pointer]:
+            - generic [ref=e60]: Show Algorithm & Explanation
+            - generic [ref=e61]: C / O(V+E)
+      - generic [ref=e63]:
+        - generic [ref=e64]:
+          - generic [ref=e69]:
+            - heading "How to Use the Graph Visualizer Interactive Quick-Start Guide" [level=2] [ref=e70]:
+              - text: How to Use the Graph Visualizer
+              - generic [ref=e71]: Interactive Quick-Start Guide
+            - paragraph [ref=e72]: Follow these 4 simple steps to build graphs, run algorithms, and inspect data structures.
+          - button [ref=e73] [cursor=pointer]
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - generic [ref=e79]: STEP 1
+            - heading "Move & Add Vertices" [level=3] [ref=e84]
+            - list [ref=e85]:
+              - listitem [ref=e86]:
+                - text: •
+                - strong [ref=e87]: "Drag to Move:"
+                - text: Click & hold any node circle to drag it anywhere on the canvas.
+              - listitem [ref=e88]:
+                - text: •
+                - strong [ref=e89]: "Add Node:"
+                - text: Click
+                - code [ref=e90]: + Vertex
+                - text: to spawn new nodes (A, B, C...).
+              - listitem [ref=e91]:
+                - text: •
+                - strong [ref=e92]: "Start Ring:"
+                - text: The selected start vertex has a spinning dashed ring around it.
+          - generic [ref=e93]:
+            - generic [ref=e94]: STEP 2
+            - heading "Draw Edges & Topologies" [level=3] [ref=e102]
+            - list [ref=e103]:
+              - listitem [ref=e104]:
+                - text: •
+                - strong [ref=e105]: "Connect Edges:"
+                - text: Click node 1 (glows red), then click node 2 to draw an edge!
+              - listitem [ref=e106]:
+                - text: •
+                - strong [ref=e107]: "Directed Mode:"
+                - text: Toggle
+                - code [ref=e108]: Directed (→)
+                - text: to add arrowheads.
+              - listitem [ref=e109]:
+                - text: •
+                - strong [ref=e110]: "Instant Presets:"
+                - text: Click
+                - emphasis [ref=e111]: Classic
+                - text: ","
+                - emphasis [ref=e112]: Weighted
+                - text: ","
+                - emphasis [ref=e113]: Cycle
+                - text: ", or"
+                - emphasis [ref=e114]: DAG
+                - text: for ready setups.
+          - generic [ref=e115]:
+            - generic [ref=e116]: STEP 3
+            - heading "Run Graph Algorithms" [level=3] [ref=e120]
+            - list [ref=e121]:
+              - listitem [ref=e122]:
+                - text: •
+                - strong [ref=e123]: "Run BFS:"
+                - text: Level-by-level breadth exploration with the live Queue.
+              - listitem [ref=e124]:
+                - text: •
+                - strong [ref=e125]: "Run DFS:"
+                - text: Deep branch exploration with Call Stack & backtracking.
+              - listitem [ref=e126]:
+                - text: •
+                - strong [ref=e127]: "Dijkstra:"
+                - text: Relaxes edges and finds shortest paths with distance tags.
+              - listitem [ref=e128]:
+                - text: •
+                - strong [ref=e129]: "Detect Cycle:"
+                - text: Highlights loop back-edges in red.
+          - generic [ref=e130]:
+            - generic [ref=e131]: STEP 4
+            - heading "Speed & Representations" [level=3] [ref=e134]
+            - list [ref=e135]:
+              - listitem [ref=e136]:
+                - text: •
+                - strong [ref=e137]: "Speed & Pause:"
+                - text: Toggle speed (0.5x, 1x, 2x) or hit Pause anytime.
+              - listitem [ref=e138]:
+                - text: •
+                - strong [ref=e139]: "3 View Modes:"
+                - text: Toggle between
+                - emphasis [ref=e140]: Canvas
+                - text: ","
+                - emphasis [ref=e141]: Adjacency List
+                - text: ", and"
+                - emphasis [ref=e142]: Matrix
+                - text: .
+              - listitem [ref=e143]:
+                - text: •
+                - strong [ref=e144]: "C Implementation:"
+                - text: Click
+                - emphasis [ref=e145]: Algorithm Studio
+                - text: to inspect production C code!
+        - generic [ref=e146]:
+          - generic [ref=e147]: "Color Legend:"
+          - generic [ref=e151]:
+            - generic [ref=e152]: Unvisited
+            - generic [ref=e154]: In Queue / Stack
+            - generic [ref=e156]: Currently Exploring
+            - generic [ref=e158]: Visited
+            - generic [ref=e160]: Shortest Path Edge
+            - generic [ref=e162]: Cycle Back-Edge
+      - generic [ref=e164]:
+        - generic [ref=e165]:
+          - generic [ref=e166]:
+            - generic [ref=e167]: "Presets:"
+            - button "Classic 6-Node" [ref=e168] [cursor=pointer]
+            - button "Weighted (Dijkstra)" [ref=e169] [cursor=pointer]
+            - button "Cycle Graph" [ref=e170] [cursor=pointer]
+            - button "Directed DAG" [ref=e171] [cursor=pointer]
+          - generic [ref=e172]:
+            - generic [ref=e173]: "Speed:"
+            - button "0.5x" [ref=e175] [cursor=pointer]
+            - button "1x" [ref=e176] [cursor=pointer]
+            - button "2x" [ref=e177] [cursor=pointer]
+        - generic [ref=e178]:
+          - generic [ref=e179]:
+            - generic [ref=e180]: "Start Vertex:"
+            - combobox [ref=e181] [cursor=pointer]:
+              - option "Vertex A" [selected]
+              - option "Vertex B"
+              - option "Vertex C"
+              - option "Vertex D"
+              - option "Vertex E"
+              - option "Vertex F"
+            - button "Undirected (—)" [ref=e182] [cursor=pointer]
+            - button "Vertex" [ref=e186] [cursor=pointer]
+          - generic [ref=e188]:
+            - button "Run BFS" [ref=e189] [cursor=pointer]
+            - button "Run DFS" [ref=e196] [cursor=pointer]
+            - button "Dijkstra" [ref=e202] [cursor=pointer]
+            - button "Detect Cycle" [ref=e208] [cursor=pointer]
+            - button "Reset Visuals" [ref=e213] [cursor=pointer]
+        - generic [ref=e214]:
+          - generic [ref=e215]:
+            - generic [ref=e216]: "View Mode:"
+            - button "Interactive Canvas" [ref=e217] [cursor=pointer]
+            - button "Adjacency List" [ref=e218] [cursor=pointer]
+            - button "Adjacency Matrix" [ref=e219] [cursor=pointer]
+          - generic [ref=e220]:
+            - generic [ref=e221]:
+              - text: "Vertices:"
+              - strong [ref=e222]: "6"
+            - generic [ref=e223]:
+              - text: "Edges:"
+              - strong [ref=e224]: "7"
+      - generic [ref=e225]:
+        - generic [ref=e226]:
+          - generic [ref=e227]: ⚡
+          - generic [ref=e228]:
+            - generic [ref=e229]: Live Graph Traversal State
+            - paragraph [ref=e230]: Graph visualizer ready. Choose a preset or algorithm, then click 'Run Algorithm' to start.
+        - generic [ref=e231]:
+          - generic [ref=e232]:
+            - generic [ref=e233]: Drag nodes freely · Click a node to start an edge
+            - generic [ref=e239]:
+              - generic [ref=e240]: Unvisited
+              - generic [ref=e242]: Queue / Stack
+              - generic [ref=e244]: Exploring
+              - generic [ref=e246]: Visited
+          - img [ref=e249]:
+            - generic [ref=e250]: "3"
+            - generic [ref=e255]: "2"
+            - generic [ref=e260]: "4"
+            - generic [ref=e265]: "5"
+            - generic [ref=e270]: "1"
+            - generic [ref=e274]: "2"
+            - generic [ref=e279]: "6"
+            - generic [ref=e284]: A
+            - generic [ref=e287]: B
+            - generic [ref=e289]: C
+            - generic [ref=e291]: D
+            - generic [ref=e293]: E
+            - generic [ref=e295]: F
+      - generic [ref=e297]:
+        - generic [ref=e298]:
+          - generic [ref=e299]:
+            - generic [ref=e300]: Active Queue
+            - generic [ref=e306]: 0 item(s)
+          - generic [ref=e307]: Structure is currently empty
+          - generic [ref=e309]:
+            - text: 💡
+            - strong [ref=e310]: "Algorithm Insight:"
+            - text: BFS uses a FIFO Queue to guarantee shortest paths level-by-level; DFS uses a LIFO Call Stack for deep branch exploration; Dijkstra uses a Min-Heap Priority Queue for optimal edge relaxation.
+        - generic [ref=e311]:
+          - generic [ref=e312]:
+            - generic [ref=e313]: Live Graph Execution Trace Console
+            - button "Clear Log" [ref=e316] [cursor=pointer]
+          - generic [ref=e317]:
+            - generic [ref=e318]:
+              - generic [ref=e319]: "[00:00]"
+              - generic [ref=e320]: ">"
+              - generic [ref=e321]: Graph Visualizer initialized with 6 vertices and 7 edges.
+            - generic [ref=e322]:
+              - generic [ref=e323]: "[00:00]"
+              - generic [ref=e324]: ">"
+              - generic [ref=e325]: Ready for BFS, DFS, Dijkstra, or Cycle Detection.

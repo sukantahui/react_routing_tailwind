@@ -124,6 +124,20 @@ const NavBar = () => {
           tag: "DSA",
         },
         {
+          to: "/GraphVisualizer",
+          label: "Graph Visualizer",
+          desc: "BFS, DFS, Dijkstra & Cycle Detection animations",
+          icon: "bi-diagram-3-fill",
+          tag: "DSA",
+        },
+        {
+          to: "/HashVisualizer",
+          label: "Hash Table Visualizer",
+          desc: "Chaining, Probing, Load Factors & Rehash animations",
+          icon: "bi-grid-3x3-gap-fill",
+          tag: "DSA",
+        },
+        {
           to: "/tools/sorting-visualizer",
           label: "Sorting Visualizer",
           desc: "Step-by-step array sorting animations",
@@ -497,7 +511,7 @@ const NavBar = () => {
 
   // Check active routes for tools, tutorials, and about
   const isToolsActive = useMemo(() => {
-    const paths = ["/tools", "/screen-recorder", "/python-play", "/play", "/vscode", "/whiteBoard", "/qrcode", "/icons", "/LinkedListVisualizer", "/DoublyLinkedListVisualizer", "/BinaryTreeVisualizer", "/AvlTreeVisualizer", "/wampserver-guide", "/wamp", "/student-course-qr"];
+    const paths = ["/tools", "/screen-recorder", "/python-play", "/play", "/vscode", "/whiteBoard", "/qrcode", "/icons", "/LinkedListVisualizer", "/DoublyLinkedListVisualizer", "/BinaryTreeVisualizer", "/AvlTreeVisualizer", "/GraphVisualizer", "/HashVisualizer", "/HashTableVisualizer", "/wampserver-guide", "/wamp", "/student-course-qr"];
     return paths.some((p) => location.pathname.startsWith(p));
   }, [location.pathname]);
 

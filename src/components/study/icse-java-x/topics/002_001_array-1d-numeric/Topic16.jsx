@@ -71,8 +71,8 @@ const Topic16 = () => {
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
               <li>Dual Variable Initialization: Initialize max1 = Integer.MIN_VALUE and max2 = Integer.MIN_VALUE.</li>
-              <li>Primary Update: If arr[i] > max1, shift max2 = max1 and update max1 = arr[i].</li>
-              <li>Secondary Update: Else if arr[i] > max2 and arr[i] != max1, update max2 = arr[i].</li>
+              <li>Primary Update: If arr[i] &gt; max1, shift max2 = max1 and update max1 = arr[i].</li>
+              <li>Secondary Update: Else if arr[i] &gt; max2 and arr[i] != max1, update max2 = arr[i].</li>
               <li>Duplicate Handling: The condition arr[i] != max1 ensures duplicate maximums do not corrupt the second distinct largest.</li>
               <li>Optimal O(n) Efficiency: Solves the problem in a single pass without the O(n log n) overhead of sorting.</li>
             </ul>
@@ -114,7 +114,7 @@ const Topic16 = () => {
             <h3 className="font-semibold text-rose-300 mb-2">Common Board Exam Pitfall</h3>
             <ul className="text-sm text-slate-400 space-y-1.5 list-disc list-inside">
               <li>Assuming second largest is at index (length - 2) after sorting without checking for duplicate maximums.</li>
-              <li>Forgetting to update max2 when arr[i] > max1.</li>
+              <li>Forgetting to update max2 when arr[i] &gt; max1.</li>
               <li>Failing to handle arrays where all elements are identical.</li>
             </ul>
           </div>

@@ -53,19 +53,19 @@ export default function Topic0() {
           
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Lab Test: 12 Marks total -> Python Program (8 Marks) + SQL Queries (4 Marks).</span>
+            <span className="text-sm text-slate-300">Lab Test: 12 Marks total &rarr; Python Program (8 Marks) + SQL Queries (4 Marks).</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Report File: 7 Marks -> Minimum 15 Python programs (Files, Stack) and 5 SQL command sets.</span>
+            <span className="text-sm text-slate-300">Report File: 7 Marks &rarr; Minimum 15 Python programs (Files, Stack) and 5 SQL command sets.</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Project Work: 8 Marks -> End-to-end Python front-end with MySQL back-end application.</span>
+            <span className="text-sm text-slate-300">Project Work: 8 Marks &rarr; End-to-end Python front-end with MySQL back-end application.</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Viva Voce: 3 Marks -> Oral questioning by external examiner on Python, SQL, and project.</span>
+            <span className="text-sm text-slate-300">Viva Voce: 3 Marks &rarr; Oral questioning by external examiner on Python, SQL, and project.</span>
           </div>
         </div>
       </section>

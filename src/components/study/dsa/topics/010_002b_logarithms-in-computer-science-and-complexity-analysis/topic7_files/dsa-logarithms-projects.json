@@ -1,0 +1,139 @@
+{
+  "projectCategory": "DSA Module 10.2b: Logarithms in Computer Science & Complexity Analysis",
+  "subject": "Data Structures & Algorithms in C",
+  "board": "University & Industrial Standards",
+  "class": "Computer Science Core / BCA / B.Tech",
+  "tools": [
+    "GCC Compiler",
+    "VS Code",
+    "GDB Debugger",
+    "Valgrind"
+  ],
+  "institute": {
+    "author": "Sukanta Hui",
+    "name": "Coder & AccoTax",
+    "location": "Barrackpore & Naihati"
+  },
+  "projects": [
+    {
+      "projectId": "LOG_001",
+      "title": "Iterative Division by 2 & Binary Halving Depth Counter",
+      "difficulty": "Beginner",
+      "description": "Logarithm base 2 fundamentally answers: 'How many times can you divide N by 2 before reaching 1?' In this project, you will build a binary halving depth counter in C. The loop divides N by 2 iteratively until N <= 1, counting each halving step. You will test N = 1024, 65536, and 1,000,000 to empirically demonstrate the exact correspondence with floor(log2(N)).",
+      "learningOutcome": "Binary Halving Mechanics, log2(N) Intuition & Exact Step Verification",
+      "exampleText": "Input N = 1024",
+      "exampleOutput": "--- Binary Halving Depth Counter ---\nN = 1024\nStep 1: 1024 / 2 = 512\nStep 2: 512 / 2 = 256\n...\nStep 10: 2 / 2 = 1 (Halting)\nTotal Halving Steps: 10 (log2(1024) = 10.00)",
+      "logicExplanation": "1. **Repeated Division**: Halving N at each step: N, N/2, N/4, ..., N/2^k.\n2. **Termination**: When N/2^k <= 1 => 2^k >= N => k = ceil(log2 N).\n3. **Asymptotic Class**: Theta(log N).",
+      "answerFile": "./answers/answer1.c",
+      "codeExplanation": "1. `count_halvings(long long n)`: Iteratively divides by 2 while counting steps.\n2. Compares with `log2(n)`."
+    },
+    {
+      "projectId": "LOG_002",
+      "title": "Change-of-Base Theorem Comparator in C (log2 vs log10 vs ln)",
+      "difficulty": "Beginner",
+      "description": "In CS, why do we write O(log N) without specifying base 2, 10, or e? In this project, you will build a multi-base logarithmic comparison tool. You will compute log2(N), log10(N), and ln(N) across inputs up to 10^9, calculating their conversion constants (e.g. log2 N = 3.3219 * log10 N). This proves that changing the base merely multiplies by a constant factor c, which Big-O notation absorbs.",
+      "learningOutcome": "Change-of-Base Theorem, Constant Factor Absorption & Base Invariance in Big-O",
+      "exampleText": "Input N = 1000000",
+      "exampleOutput": "--- Change-of-Base Logarithmic Comparator ---\nN = 1,000,000\nlog2(N)  = 19.9315\nlog10(N) = 6.0000\nln(N)    = 13.8155\nRatio log2(N) / log10(N) = 3.3219 (Constant = 1/log10(2))\nRatio log2(N) / ln(N)    = 1.4427 (Constant = 1/ln(2))\nConclusion: All bases belong to the identical asymptotic class O(log N).",
+      "logicExplanation": "1. **Log Identity**: `log_b(N) = log_a(N) / log_a(b)`.\n2. **Constant Multiplier**: `1 / log_a(b)` is a pure constant independent of N.\n3. **Big-O Absorption**: `O(c * log N) = O(log N)`.",
+      "answerFile": "./answers/answer2.c",
+      "codeExplanation": "1. Computes mathematical logs using standard C library.\n2. Derives ratios to verify constant factor invariance."
+    },
+    {
+      "projectId": "LOG_003",
+      "title": "Integer Bit Length Calculator via Logarithmic Floor (floor(log2 N) + 1)",
+      "difficulty": "Beginner",
+      "description": "How many bits are needed to store an integer N in computer hardware? Mathematically, the minimum number of binary bits required is floor(log2(N)) + 1. In this project, you will build an integer bit length counter in C that compares the bitwise right-shift method (N >>= 1) against the logarithmic formula, proving the profound physical link between logarithms and RAM bit representations.",
+      "learningOutcome": "Physical CS Connection, Bit Width Computation & floor(log2 N) + 1",
+      "exampleText": "Input N = 255 (unsigned byte limit)",
+      "exampleOutput": "--- Integer Bit Width Calculator ---\nNumber N = 255\nBit Shift Count: 8 bits\nFormula floor(log2(255)) + 1: 7 + 1 = 8 bits\nExact Match: YES (Max representable unsigned: 2^8 - 1 = 255)",
+      "logicExplanation": "1. **Binary Representation**: An integer `N` requires `k` bits where `2^(k-1) <= N < 2^k`.\n2. **Log Formula**: Taking log2: `k - 1 <= log2(N) < k` => `k = floor(log2 N) + 1`.",
+      "answerFile": "./answers/answer3.c",
+      "codeExplanation": "1. `calc_bits_shift(uint64_t n)`: Shifts right until zero.\n2. `calc_bits_log(uint64_t n)`: Evaluates `floor(log2(n)) + 1`."
+    },
+    {
+      "projectId": "LOG_004",
+      "title": "Binary Search Exact Step Counter vs Linear Scan Benchmark",
+      "difficulty": "Intermediate",
+      "description": "Binary Search is the iconic O(log N) algorithm. In this project, you will create a side-by-side benchmark executing both Linear Search (O(N)) and Binary Search (O(log N)) on a sorted array of 1,000,000 elements. You will measure the exact count of comparisons made. While Linear Search requires 1,000,000 checks in the worst case, Binary Search succeeds in at most 20 comparisons!",
+      "learningOutcome": "Binary Search Comparison Invariants, Search Space Halving & O(log N) Profiling",
+      "exampleText": "Array Size N = 1000000, Target at last position",
+      "exampleOutput": "--- Binary Search vs Linear Search Benchmark ---\nArray Size N = 1,000,000\nLinear Search Steps: 1,000,000 comparisons (O(N))\nBinary Search Steps: 20 comparisons (O(log2 N))\nSpeedup Factor: 50,000x fewer comparisons!",
+      "logicExplanation": "1. **Halving Property**: Search space range `high - low + 1` divides by 2 on each comparison.\n2. **Max Depth**: `floor(log2 N) + 1 = 19 + 1 = 20` steps max for 10^6 elements.",
+      "answerFile": "./answers/answer4.c",
+      "codeExplanation": "1. Runs iterative linear search with comparison counter.\n2. Runs iterative binary search with comparison counter."
+    },
+    {
+      "projectId": "LOG_005",
+      "title": "Perfect Binary Tree Height & Capacity Calculator (h = ceil(log2(N+1)) - 1)",
+      "difficulty": "Intermediate",
+      "description": "In trees, heaps, and hierarchical data structures, height dictates the worst-case operational cost. In this project, you will write a tree geometry analyzer that computes total node capacity for height h (N = 2^(h+1) - 1) and calculates the exact minimal height required to store N elements using ceil(log2(N+1)) - 1. You will verify this relationship across heights from 1 to 30.",
+      "learningOutcome": "Binary Tree Geometry, Height Formula & Logarithmic Depth Bounds",
+      "exampleText": "Height h = 3",
+      "exampleOutput": "--- Binary Tree Height & Capacity Engine ---\nHeight h = 3:\nLevel 0: 1 node | Level 1: 2 nodes | Level 2: 4 nodes | Level 3: 8 nodes\nTotal Capacity N = 2^(3+1) - 1 = 15 nodes\nInversion: For N = 15, h = ceil(log2(16)) - 1 = 4 - 1 = 3.",
+      "logicExplanation": "1. **Geometric Series**: Sum_{i=0}^h 2^i = 2^(h+1) - 1 = N.\n2. **Height Derivation**: `N + 1 = 2^(h+1)` => `h = log2(N + 1) - 1`.",
+      "answerFile": "./answers/answer5.c",
+      "codeExplanation": "1. Computes capacities per level.\n2. Inverts capacity using logarithmic formula to determine minimum tree height."
+    },
+    {
+      "projectId": "LOG_006",
+      "title": "Fast Binary Exponentiation (Exponentiation by Squaring) in O(log Exp)",
+      "difficulty": "Intermediate",
+      "description": "Computing Base^Exp naively with a loop takes O(Exp) multiplications. For a 64-bit exponent, this would take trillions of operations! Exponentiation by squaring exploits binary representation: if Exp is even, Base^Exp = (Base^2)^(Exp/2); if odd, Base * Base^(Exp-1). In this project, you will implement binary modular exponentiation in C, tracking the number of multiplications and showing it takes strictly <= 2 * log2(Exp) steps.",
+      "learningOutcome": "Exponentiation by Squaring, Divide-and-Conquer Multiplication & O(log Exp)",
+      "exampleText": "Base = 3, Exp = 1000",
+      "exampleOutput": "--- Fast Binary Exponentiation Engine ---\nBase = 3, Exp = 1000\nNaive Loop Multiplications: 1,000 steps\nBinary Exponentiation Steps: 15 multiplications (<= 2*log2(1000))\nEfficiency Improvement: 66x faster!",
+      "logicExplanation": "1. **Binary Bits**: Evaluates bits of `Exp` from least to most significant.\n2. **Squaring**: Base squares on each step (`base = base * base`), halving the exponent.",
+      "answerFile": "./answers/answer6.c",
+      "codeExplanation": "1. `power_naive`: Loops `exp` times.\n2. `power_fast`: Uses while loop with bitwise check `exp & 1` and `exp >>= 1`."
+    },
+    {
+      "projectId": "LOG_007",
+      "title": "Double Logarithm Step Bounding Simulation (O(log log N))",
+      "difficulty": "Advanced",
+      "description": "In specialized algorithms like Interpolation Search on uniformly distributed data or Van Emde Boas Priority Queues, operations run in double logarithmic time O(log log N). In this project, you will construct a loop where the search space is square-rooted at each step: N_new = sqrt(N). For N = 4,294,967,296 (2^32), square-rooting reaches <= 2 in just 5 iterations! Your program demonstrates this ultra-flat growth curve.",
+      "learningOutcome": "Double Logarithmic Growth, Square-Root Search Shrinking & O(log log N)",
+      "exampleText": "Input N = 4294967296 (2^32)",
+      "exampleOutput": "--- Double Logarithm Step Bounding (O(log log N)) ---\nStarting N = 4,294,967,296\nStep 1: sqrt(N) = 65,536\nStep 2: sqrt(N) = 256\nStep 3: sqrt(N) = 16\nStep 4: sqrt(N) = 4\nStep 5: sqrt(N) = 2 (Halting)\nTotal Steps: 5 (log2(log2(2^32)) = log2(32) = 5.00)\nConclusion: O(log log N) is practically constant for all numbers in computing!",
+      "logicExplanation": "1. **Square Root Shrinking**: N -> N^(1/2) -> N^(1/4) -> ... -> N^(1/2^k) = 2.\n2. **Solving for k**: log2(N^(1/2^k)) = 1 => (1/2^k) * log2 N = 1 => 2^k = log2 N => k = log2(log2 N).",
+      "answerFile": "./answers/answer7.c",
+      "codeExplanation": "1. Iteratively applies square root to integer.\n2. Counts steps and compares with `log2(log2(n))`."
+    },
+    {
+      "projectId": "LOG_008",
+      "title": "Binary Heap Tree Depth & Bubble-Up Comparison Counter",
+      "difficulty": "Intermediate",
+      "description": "When inserting an element into a binary heap, the new node bubbles up toward the root along a single parent branch. Because a heap of N elements has a maximum path length of floor(log2 N), insertion executes at most log2(N) swaps. In this project, you will simulate worst-case heap insertions across sizes N = 7, 63, 1023, and 65535, tracking bubble-up comparison counts and verifying the logarithmic ceiling.",
+      "learningOutcome": "Heap Tree Path Length, Parent-Child Index Math & Bubble-Up Invariant",
+      "exampleText": "Heap with N = 1023 nodes",
+      "exampleOutput": "--- Binary Heap Bubble-Up Comparison Counter ---\nHeap Size N = 1023\nHeap Depth: 9 levels\nWorst-Case Bubble-Up Steps: 9 comparisons\nTheoretical floor(log2(1023)): 9 steps\nMatch Status: EXACT (O(log N))",
+      "logicExplanation": "1. **Heap Indexing**: Parent of node `i` is at `(i - 1) / 2`.\n2. **Path Depth**: Distance from leaf to root = `floor(log2 N)`.",
+      "answerFile": "./answers/answer8.c",
+      "codeExplanation": "1. Simulates bubble-up from index `N` to 0.\n2. Counts comparisons and verifies against logarithmic heap height."
+    },
+    {
+      "projectId": "LOG_009",
+      "title": "Iterated Logarithm log*(N) Path Compression Counter",
+      "difficulty": "Advanced",
+      "description": "The iterated logarithm log*(N) represents the number of times you must apply the log2 function before the result becomes <= 1. It grows so slowly that for any number of atoms in the observable universe (N = 10^80), log*(N) <= 5! In this project, you will implement the iterated logarithm counter in C and test numbers from N = 2 up to N = 10^18, demonstrating why Disjoint Set Union (DSU) operations run in virtually constant time.",
+      "learningOutcome": "Iterated Logarithm log*(N), DSU Amortized Complexity & Universal Bounding",
+      "exampleText": "Testing N = 2, 4, 16, 65536, 2^65536",
+      "exampleOutput": "--- Iterated Logarithm log*(N) Calculator ---\nN = 2              -> log*(N) = 1\nN = 4              -> log*(N) = 2\nN = 16             -> log*(N) = 3\nN = 65,536         -> log*(N) = 4\nN = 2^65536        -> log*(N) = 5\nConclusion: log*(N) never exceeds 5 for any practical input size on planet Earth!",
+      "logicExplanation": "1. **Definition**: log*(N) = 0 if N <= 1; 1 + log*(log2 N) if N > 1.\n2. **Tower of Powers**: log*(2^2^2^... (k times)) = k.",
+      "answerFile": "./answers/answer9.c",
+      "codeExplanation": "1. `iterated_log(double n)`: Loops applying `log2` until `n <= 1.0`.\n2. Prints values across power-of-two milestones."
+    },
+    {
+      "projectId": "LOG_010",
+      "title": "Divide-and-Conquer N log N Step Accumulator (Merge Sort Pass Profiler)",
+      "difficulty": "Advanced",
+      "description": "In Merge Sort, an array of size N is divided into 2 halves recursively for log2(N) levels. At each level of the recursion tree, exactly N total elements are compared and merged. In this project, you will construct an exact step accumulator that profiles the recursive splitting and linear merging passes. Your program proves why Merge Sort executes exactly N * log2(N) operations, validating the theoretical lower bound for comparison sorting.",
+      "learningOutcome": "Recursion Tree Levels, Linear Work per Level & N log N Lower Bound",
+      "exampleText": "Array Size N = 1024",
+      "exampleOutput": "--- Merge Sort Pass Profiler ---\nArray Size N = 1024\nRecursion Tree Depth: 10 levels (log2(1024))\nElements Processed per Level: 1024\nTotal Merge Comparisons: 10,240 steps\nFormula N * log2(N): 1024 * 10 = 10,240\nMatch Status: 100% EXACT (Theta(N log N))",
+      "logicExplanation": "1. **Tree Depth**: Array halves until size 1 => log2(N) levels.\n2. **Work per Level**: Sum of merged sub-arrays across all nodes at level `k` = N.\n3. **Total Work**: `N * log2(N)`.",
+      "answerFile": "./answers/answer10.c",
+      "codeExplanation": "1. Simulates recursion tree levels.\n2. Accumulates comparisons per level and verifies against `N log2 N`."
+    }
+  ]
+}

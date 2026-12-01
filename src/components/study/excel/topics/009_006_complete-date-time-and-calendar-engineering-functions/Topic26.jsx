@@ -340,7 +340,7 @@ export default function Topic26() {
         <rect x="270" y="40" width="260" height="110" rx="10" fill="#0F172A" stroke="#10B981" strokeWidth="2" />
         <text x="400" y="70" textAnchor="middle" fill="#10B981" className="text-xs font-bold font-mono">INDIAN FY ENGINE</text>
         <text x="400" y="100" textAnchor="middle" fill="#6EE7B7" className="text-xl font-black font-mono">FY 2026-27</text>
-        <text x="400" y="125" textAnchor="middle" fill="#94A3B8" className="text-[10px]">=IF(MONTH>=4, Yr & "-" & Yr+1, ...)</text>
+        <text x="400" y="125" textAnchor="middle" fill="#94A3B8" className="text-[10px]">=IF(MONTH&gt;=4, Yr & "-" & Yr+1, ...)</text>
 
         <path d="M 540 95 L 580 95" stroke="#F59E0B" strokeWidth="2" markerEnd="url(#arrow)" />
 

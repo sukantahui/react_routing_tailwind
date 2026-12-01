@@ -1,0 +1,1452 @@
+- generic [ref=f3e3]:
+  - banner [ref=f3e5]:
+    - generic [ref=f3e7]:
+      - link "Coder & AccoTax Coder&AccoTax ISO 9001" [ref=f3e9] [cursor=pointer]:
+        - /url: /
+        - img "Coder & AccoTax" [ref=f3e11]
+        - generic [ref=f3e13]:
+          - generic [ref=f3e14]: Coder&AccoTax
+          - generic [ref=f3e15]: ISO 9001
+      - navigation [ref=f3e17]:
+        - link "Courses" [ref=f3e18] [cursor=pointer]:
+          - /url: /#courses
+        - generic [ref=f3e19]:
+          - button "Tools " [expanded] [active] [ref=f3e20] [cursor=pointer]:
+            - generic [ref=f3e21]: Tools
+            - generic [ref=f3e22]: 
+          - generic [ref=f3e43]:
+            - generic [ref=f3e44]:
+              - generic [ref=f3e45]: Interactive Compilers, Visualizers & Utilities
+              - generic [ref=f3e48]: 25 Utilities Ready
+            - generic [ref=f3e49]:
+              - generic [ref=f3e50]:
+                - generic [ref=f3e51]:
+                  - generic [ref=f3e52]: 
+                  - generic [ref=f3e53]: Compilers & Editors
+                - generic [ref=f3e54]:
+                  - link " Python Playground Interactive in-browser Python 3 execution" [ref=f3e55] [cursor=pointer]:
+                    - /url: /python-play
+                    - generic [ref=f3e56]: 
+                    - generic [ref=f3e58]:
+                      - generic [ref=f3e59]: Python Playground
+                      - paragraph [ref=f3e61]: Interactive in-browser Python 3 execution
+                  - link " JavaScript Editor Live HTML, CSS & JavaScript sandbox" [ref=f3e62] [cursor=pointer]:
+                    - /url: /play
+                    - generic [ref=f3e63]: 
+                    - generic [ref=f3e65]:
+                      - generic [ref=f3e66]: JavaScript Editor
+                      - paragraph [ref=f3e68]: Live HTML, CSS & JavaScript sandbox
+                  - link " Web VS Code Guide Cloud coding environment & cheatsheet" [ref=f3e69] [cursor=pointer]:
+                    - /url: /vscode
+                    - generic [ref=f3e70]: 
+                    - generic [ref=f3e72]:
+                      - generic [ref=f3e73]: Web VS Code Guide
+                      - paragraph [ref=f3e75]: Cloud coding environment & cheatsheet
+                  - link " WampServer & VC++ Guide Bilingual step-by-step WAMP 3.4.0 & VC++ installer guide" [ref=f3e76] [cursor=pointer]:
+                    - /url: /tools/wampserver-guide
+                    - generic [ref=f3e77]: 
+                    - generic [ref=f3e79]:
+                      - generic [ref=f3e80]: WampServer & VC++ Guide
+                      - paragraph [ref=f3e82]: Bilingual step-by-step WAMP 3.4.0 & VC++ installer guide
+                  - link " Smart Whiteboard Interactive canvas for diagrams & notes" [ref=f3e83] [cursor=pointer]:
+                    - /url: /whiteBoard
+                    - generic [ref=f3e84]: 
+                    - generic [ref=f3e86]:
+                      - generic [ref=f3e87]: Smart Whiteboard
+                      - paragraph [ref=f3e89]: Interactive canvas for diagrams & notes
+              - generic [ref=f3e90]:
+                - generic [ref=f3e91]:
+                  - generic [ref=f3e92]: 
+                  - generic [ref=f3e93]: Data Structure Visualizers
+                - generic [ref=f3e94]:
+                  - link " Linked List Visualizer Step-by-step singly linked list animation" [ref=f3e95] [cursor=pointer]:
+                    - /url: /LinkedListVisualizer
+                    - generic [ref=f3e96]: 
+                    - generic [ref=f3e98]:
+                      - generic [ref=f3e99]: Linked List Visualizer
+                      - paragraph [ref=f3e101]: Step-by-step singly linked list animation
+                  - link " Doubly Linked List Bidirectional pointer operations live" [ref=f3e102] [cursor=pointer]:
+                    - /url: /DoublyLinkedListVisualizer
+                    - generic [ref=f3e103]: 
+                    - generic [ref=f3e105]:
+                      - generic [ref=f3e106]: Doubly Linked List
+                      - paragraph [ref=f3e108]: Bidirectional pointer operations live
+                  - link " Binary Tree Visualizer BST insertions, deletions & traversals" [ref=f3e109] [cursor=pointer]:
+                    - /url: /BinaryTreeVisualizer
+                    - generic [ref=f3e110]: 
+                    - generic [ref=f3e112]:
+                      - generic [ref=f3e113]: Binary Tree Visualizer
+                      - paragraph [ref=f3e115]: BST insertions, deletions & traversals
+                  - link " AVL Tree Visualizer Self-balancing binary search trees" [ref=f3e116] [cursor=pointer]:
+                    - /url: /AvlTreeVisualizer
+                    - generic [ref=f3e117]: 
+                    - generic [ref=f3e119]:
+                      - generic [ref=f3e120]: AVL Tree Visualizer
+                      - paragraph [ref=f3e122]: Self-balancing binary search trees
+                  - link " Graph Visualizer BFS, DFS, Dijkstra & Cycle Detection animations" [ref=f3e123] [cursor=pointer]:
+                    - /url: /GraphVisualizer
+                    - generic [ref=f3e124]: 
+                    - generic [ref=f3e126]:
+                      - generic [ref=f3e127]: Graph Visualizer
+                      - paragraph [ref=f3e129]: BFS, DFS, Dijkstra & Cycle Detection animations
+                  - link " Hash Table Visualizer Chaining, Probing, Load Factors & Rehash animations" [ref=f3e130] [cursor=pointer]:
+                    - /url: /HashVisualizer
+                    - generic [ref=f3e131]: 
+                    - generic [ref=f3e133]:
+                      - generic [ref=f3e134]: Hash Table Visualizer
+                      - paragraph [ref=f3e136]: Chaining, Probing, Load Factors & Rehash animations
+                  - link " Sorting Visualizer Step-by-step array sorting animations" [ref=f3e137] [cursor=pointer]:
+                    - /url: /tools/sorting-visualizer
+                    - generic [ref=f3e138]: 
+                    - generic [ref=f3e140]:
+                      - generic [ref=f3e141]: Sorting Visualizer
+                      - paragraph [ref=f3e143]: Step-by-step array sorting animations
+                  - link " Big-O Calculator Step count & asymptotic profiler" [ref=f3e144] [cursor=pointer]:
+                    - /url: /tools/big-o-calculator
+                    - generic [ref=f3e145]: 
+                    - generic [ref=f3e147]:
+                      - generic [ref=f3e148]: Big-O Calculator
+                      - paragraph [ref=f3e150]: Step count & asymptotic profiler
+              - generic [ref=f3e151]:
+                - generic [ref=f3e152]:
+                  - generic [ref=f3e153]: 
+                  - generic [ref=f3e154]: Skills & Utilities
+                - generic [ref=f3e155]:
+                  - link " CNAT Screen Recorder Download Windows screen & audio recorder software (.EXE)" [ref=f3e156] [cursor=pointer]:
+                    - /url: /tools/screen-recorder
+                    - generic [ref=f3e157]: 
+                    - generic [ref=f3e159]:
+                      - generic [ref=f3e160]: CNAT Screen Recorder
+                      - paragraph [ref=f3e162]: Download Windows screen & audio recorder software (.EXE)
+                  - link " Image Compressor & Resizer Compress pictures to desired size (KB/MB) & resolution" [ref=f3e163] [cursor=pointer]:
+                    - /url: /tools/image-compressor
+                    - generic [ref=f3e164]: 
+                    - generic [ref=f3e166]:
+                      - generic [ref=f3e167]: Image Compressor & Resizer
+                      - paragraph [ref=f3e169]: Compress pictures to desired size (KB/MB) & resolution
+                  - link " JSON Formatter Format, minify & validate JSON data" [ref=f3e170] [cursor=pointer]:
+                    - /url: /tools/json-formatter
+                    - generic [ref=f3e171]: 
+                    - generic [ref=f3e173]:
+                      - generic [ref=f3e174]: JSON Formatter
+                      - paragraph [ref=f3e176]: Format, minify & validate JSON data
+                  - link " Typing Speed Test Measure WPM & accuracy in real time" [ref=f3e177] [cursor=pointer]:
+                    - /url: /tools/type-test
+                    - generic [ref=f3e178]: 
+                    - generic [ref=f3e180]:
+                      - generic [ref=f3e181]: Typing Speed Test
+                      - paragraph [ref=f3e183]: Measure WPM & accuracy in real time
+                  - link " Typing Learn Tutor Touch typing lessons & muscle memory" [ref=f3e184] [cursor=pointer]:
+                    - /url: /tools/typing-learn
+                    - generic [ref=f3e185]: 
+                    - generic [ref=f3e187]:
+                      - generic [ref=f3e188]: Typing Learn Tutor
+                      - paragraph [ref=f3e190]: Touch typing lessons & muscle memory
+                  - link " Audio Extractor Extract MP3/WAV tracks from video files" [ref=f3e191] [cursor=pointer]:
+                    - /url: /tools/audioextract
+                    - generic [ref=f3e192]: 
+                    - generic [ref=f3e194]:
+                      - generic [ref=f3e195]: Audio Extractor
+                      - paragraph [ref=f3e197]: Extract MP3/WAV tracks from video files
+                  - link " Student Course QR Generate student fee QR & WhatsApp advice" [ref=f3e198] [cursor=pointer]:
+                    - /url: /student-course-qr
+                    - generic [ref=f3e199]: 
+                    - generic [ref=f3e201]:
+                      - generic [ref=f3e202]: Student Course QR
+                      - paragraph [ref=f3e204]: Generate student fee QR & WhatsApp advice
+                  - link " QR Code Generator Instant dynamic QR generator & scanner" [ref=f3e205] [cursor=pointer]:
+                    - /url: /qrcode
+                    - generic [ref=f3e206]: 
+                    - generic [ref=f3e208]:
+                      - generic [ref=f3e209]: QR Code Generator
+                      - paragraph [ref=f3e211]: Instant dynamic QR generator & scanner
+                  - link " Developer Icons Searchable icon cheatsheet & glyphs" [ref=f3e212] [cursor=pointer]:
+                    - /url: /icons
+                    - generic [ref=f3e213]: 
+                    - generic [ref=f3e215]:
+                      - generic [ref=f3e216]: Developer Icons
+                      - paragraph [ref=f3e218]: Searchable icon cheatsheet & glyphs
+              - generic [ref=f3e219]:
+                - generic [ref=f3e220]:
+                  - generic [ref=f3e221]: 
+                  - generic [ref=f3e222]: Verifications & Resources
+                - generic [ref=f3e223]:
+                  - link " Certificate Verification Online verification for issued certificates" [ref=f3e224] [cursor=pointer]:
+                    - /url: /certificates
+                    - generic [ref=f3e225]: 
+                    - generic [ref=f3e227]:
+                      - generic [ref=f3e228]: Certificate Verification
+                      - paragraph [ref=f3e230]: Online verification for issued certificates
+                  - link " All Training Programs View professional diplomas & durations" [ref=f3e231] [cursor=pointer]:
+                    - /url: /courses
+                    - generic [ref=f3e232]: 
+                    - generic [ref=f3e234]:
+                      - generic [ref=f3e235]: All Training Programs
+                      - paragraph [ref=f3e237]: View professional diplomas & durations
+                  - link " Our Expert Faculty Meet certified mentors and trainers" [ref=f3e238] [cursor=pointer]:
+                    - /url: /teachers
+                    - generic [ref=f3e239]: 
+                    - generic [ref=f3e241]:
+                      - generic [ref=f3e242]: Our Expert Faculty
+                      - paragraph [ref=f3e244]: Meet certified mentors and trainers
+            - generic [ref=f3e245]:
+              - generic [ref=f3e246]:
+                - generic [ref=f3e247]: 
+                - text: Live client-side interpreters & interactive visualizers
+              - link " Open Whiteboard" [ref=f3e248] [cursor=pointer]:
+                - /url: /whiteBoard
+                - generic [ref=f3e249]: 
+                - generic [ref=f3e250]: Open Whiteboard
+        - button "Tutorials " [ref=f3e24] [cursor=pointer]:
+          - generic [ref=f3e25]: Tutorials
+          - generic [ref=f3e26]: 
+        - button "About " [ref=f3e28] [cursor=pointer]:
+          - generic [ref=f3e29]: About
+          - generic [ref=f3e30]: 
+      - generic [ref=f3e31]:
+        - button " ⌘K" [ref=f3e32] [cursor=pointer]:
+          - generic [ref=f3e33]: 
+          - generic [ref=f3e34]: ⌘K
+        - link "Portal Sign In" [ref=f3e35] [cursor=pointer]:
+          - /url: /login
+          - generic [ref=f3e36]: 
+          - generic [ref=f3e37]: Sign In
+        - text:   
+  - main [ref=f3e38]:
+    - generic [ref=f3e251]:
+      - generic [ref=f3e252]:
+        - heading "Coder & AccoTax — Best Coding, Programming, DSA & Software Training Institute in Barrackpore | Python, Java, React, Web Development & Tally GST Accounting | Pin 700122 & 700121" [level=1] [ref=f3e254]
+        - generic [ref=f3e255]:
+          - generic [ref=f3e256]: ISO 9001:2015 Certified Institute
+          - heading "Coder & AccoTax" [level=2] [ref=f3e259]
+          - paragraph [ref=f3e260]: Shaping Futures with Code & Compliance.
+          - generic [ref=f3e261]:
+            - link "Explore Courses " [ref=f3e262] [cursor=pointer]:
+              - /url: /#courses
+              - generic [ref=f3e263]: Explore Courses
+              - generic [ref=f3e264]: 
+            - link "Contact Us" [ref=f3e265] [cursor=pointer]:
+              - /url: /#contact
+      - generic [ref=f3e268]:
+        - generic [ref=f3e269]:
+          - generic [ref=f3e270]:
+            - generic [ref=f3e271]:
+              - generic [ref=f3e275]: Today Live
+              - generic [ref=f3e276]: •
+              - generic [ref=f3e277]: 03:24:45 pm IST
+            - generic [ref=f3e278]:
+              - button "" [ref=f3e279] [cursor=pointer]
+              - button " Sat, 28 Nov, 2026 " [ref=f3e281] [cursor=pointer]:
+                - generic [ref=f3e282]: 
+                - generic [ref=f3e283]: Sat, 28 Nov, 2026
+                - generic [ref=f3e284]: 
+              - button "" [ref=f3e285] [cursor=pointer]
+          - generic [ref=f3e287]:
+            - button " Spotlight" [ref=f3e288] [cursor=pointer]:
+              - generic [ref=f3e289]: 
+              - generic [ref=f3e290]: Spotlight
+            - button " Month Grid" [ref=f3e291] [cursor=pointer]:
+              - generic [ref=f3e292]: 
+              - generic [ref=f3e293]: Month Grid
+            - button " Daily Quiz" [ref=f3e294] [cursor=pointer]:
+              - generic [ref=f3e295]: 
+              - generic [ref=f3e296]: Daily Quiz
+            - button " 365 Explorer" [ref=f3e297] [cursor=pointer]:
+              - generic [ref=f3e298]: 
+              - generic [ref=f3e299]: 365 Explorer
+        - generic [ref=f3e301]:
+          - generic [ref=f3e302]:
+            - generic [ref=f3e303]:
+              - generic [ref=f3e304]: 
+              - generic [ref=f3e305]: Daily Tech & Tax Byte • Day 28
+            - heading "Capital vs Revenue Expenditure" [level=3] [ref=f3e306]
+            - paragraph [ref=f3e307]: "\"Capital expenditure enhances long-term asset value and is capitalized; revenue expenditure maintains day-to-day operations.\""
+            - generic [ref=f3e308]:
+              - generic [ref=f3e309]: Accounting & Taxation
+              - generic [ref=f3e310]: •
+              - generic [ref=f3e311]: Coder & AccoTax Daily Curriculum
+          - generic [ref=f3e313]:
+            - generic [ref=f3e314]:
+              - generic [ref=f3e315]:
+                - generic [ref=f3e316]: 
+                - generic [ref=f3e317]: Next Milestone
+              - generic [ref=f3e318]: in 2 days
+            - generic [ref=f3e319]:
+              - generic [ref=f3e320]:
+                - generic [ref=f3e321]:
+                  - generic [ref=f3e322]: 🛡️
+                  - generic [ref=f3e323]: Computer Security Day
+                - generic [ref=f3e324]: 30 November • Technology & Code
+              - button "Preview" [ref=f3e325] [cursor=pointer]
+      - generic [ref=f3e327]:
+        - generic [ref=f3e328]:
+          - text: About Coder & AccoTax
+          - heading "Pioneering IT & Accounting Education Since 1998" [level=2] [ref=f3e329]
+          - paragraph [ref=f3e330]: For over 28 years, Coder & AccoTax has been the premier training institute in Barrackpore, bridging the gap between traditional academics and real-world industry demands with rigorous hands-on practice.
+        - generic [ref=f3e331]:
+          - generic [ref=f3e332]:
+            - generic [ref=f3e333]: 28+
+            - generic [ref=f3e334]: Years Legacy
+            - generic [ref=f3e335]: Since 1998 in Barrackpore
+          - generic [ref=f3e336]:
+            - generic [ref=f3e337]: 5,000+
+            - generic [ref=f3e338]: Students Trained
+            - generic [ref=f3e339]: Alumni across IT & Finance
+          - generic [ref=f3e340]:
+            - generic [ref=f3e341]: 18+
+            - generic [ref=f3e342]: Specialized Courses
+            - generic [ref=f3e343]: Coding, Accounts & Academics
+          - generic [ref=f3e344]:
+            - generic [ref=f3e345]: 4.9 ★
+            - generic [ref=f3e346]: Google Rating
+            - generic [ref=f3e347]: 170+ Verified Reviews
+        - generic [ref=f3e348]:
+          - generic [ref=f3e349]:
+            - generic [ref=f3e350]:
+              - generic [ref=f3e351]: Our Mission & Legacy
+              - heading "Empowering Students to Visualise Code & Master Financial Compliance" [level=3] [ref=f3e354]
+              - generic [ref=f3e355]:
+                - paragraph [ref=f3e356]:
+                  - text: Founded by
+                  - strong [ref=f3e357]: Mr. Sukanta Hui
+                  - text: and
+                  - strong [ref=f3e358]: Ms. Tanusree Hui
+                  - text: ", Coder & AccoTax started with a singular vision: to make high-end programming logic and financial compliance accessible, intuitive, and deeply practical for every learner."
+                - paragraph [ref=f3e359]:
+                  - text: Whether you are a school student preparing for
+                  - strong [ref=f3e360]: ICSE/ISC Board Exams (Java/Python)
+                  - text: ", a college graduate aspiring to become a"
+                  - strong [ref=f3e361]: Full Stack Developer
+                  - text: ", a commerce professional mastering"
+                  - strong [ref=f3e362]: TallyPrime, GST Filing & TDS Returns
+                  - text: ", or a working individual filing"
+                  - strong [ref=f3e363]: Income Tax Returns (ITR-1, ITR-4)
+                  - text: ", we provide complete personalized mentorship tailored to your learning pace."
+            - generic [ref=f3e364]:
+              - generic [ref=f3e366]:
+                - generic [ref=f3e367]: 
+                - generic [ref=f3e368]: Barrackpore · Sodepore · Ichapore · Barasat · Sreerampore — Pin 700122
+              - link " Explore Student GitHub Repos " [ref=f3e369] [cursor=pointer]:
+                - /url: https://github.com/codernaccotax
+                - generic [ref=f3e370]: 
+                - generic [ref=f3e371]: Explore Student GitHub Repos
+                - generic [ref=f3e372]: 
+          - generic [ref=f3e373]:
+            - generic [ref=f3e374]:
+              - generic [ref=f3e375]: 🏅
+              - text: Accreditation
+              - heading "ISO 9001:2015 Certified" [level=3] [ref=f3e376]
+              - paragraph [ref=f3e377]: Our curriculum and training methodologies adhere to international quality standards for technical education.
+              - generic [ref=f3e378]:
+                - generic [ref=f3e379]:
+                  - generic [ref=f3e380]: 
+                  - generic [ref=f3e381]: Standardized Syllabus Modules
+                - generic [ref=f3e382]:
+                  - generic [ref=f3e383]: 
+                  - generic [ref=f3e384]: Structured Lab Evaluations
+                - generic [ref=f3e385]:
+                  - generic [ref=f3e386]: 
+                  - generic [ref=f3e387]: Verified Completion Certificates
+            - generic [ref=f3e388]:
+              - link " Download ISO Certificate" [ref=f3e389] [cursor=pointer]:
+                - /url: /docs/iso-certificate.pdf
+                - generic [ref=f3e390]: 
+                - generic [ref=f3e391]: Download ISO Certificate
+              - link "Visit Our Campus " [ref=f3e392] [cursor=pointer]:
+                - /url: /#contact
+                - generic [ref=f3e393]: Visit Our Campus
+                - generic [ref=f3e394]: 
+        - generic [ref=f3e395]:
+          - generic [ref=f3e397]:
+            - generic [ref=f3e398]: 
+            - heading "Real-World Practical Learning" [level=4] [ref=f3e400]
+            - paragraph [ref=f3e401]: Zero rote learning. Every student builds live web applications, designs relational databases, or files authentic GST, TDS & Income Tax returns with real company ledgers in TallyPrime.
+          - generic [ref=f3e403]:
+            - generic [ref=f3e404]: 
+            - heading "Dedicated 1-on-1 Mentorship" [level=4] [ref=f3e406]
+            - paragraph [ref=f3e407]: Small focused batches with individualized attention, step-by-step lab guidance, code reviews, and lifetime post-course support from experienced mentors.
+          - generic [ref=f3e409]:
+            - generic [ref=f3e410]: 
+            - heading "ISO 9001:2015 Certified Quality" [level=4] [ref=f3e412]
+            - paragraph [ref=f3e413]: Internationally certified training standard and curriculum aligned with modern industry hiring trends and CBSE/ICSE/ISC board exam excellence.
+          - generic [ref=f3e415]:
+            - generic [ref=f3e416]: 
+            - heading "Career & Placement Assistance" [level=4] [ref=f3e418]
+            - paragraph [ref=f3e419]: Portfolio development on GitHub, mock technical interviews, resume building, and direct guidance to help freshers and professionals transition smoothly.
+      - generic [ref=f3e421]:
+        - generic [ref=f3e422]:
+          - generic [ref=f3e423]:
+            - generic [ref=f3e424]: Course Catalog & Curriculum
+            - generic [ref=f3e430]: Database Catalog
+            - button "Refresh courses from database" [ref=f3e433] [cursor=pointer]
+          - heading "Explore Comprehensive Courses" [level=2] [ref=f3e439]
+          - paragraph [ref=f3e440]: Hands-on practical training designed for beginners, high-school students, and job seekers. Click any course to view full syllabus & projects.
+        - generic [ref=f3e441]:
+          - generic [ref=f3e442]:
+            - generic [ref=f3e443]: 
+            - textbox "Search courses" [ref=f3e444]:
+              - /placeholder: Search by course name, topic, or technology (e.g. React, Python, Tally, Java, SQL, ICSE)...
+          - generic [ref=f3e445]:
+            - button "All" [ref=f3e446] [cursor=pointer]
+            - button "Web Development" [ref=f3e447] [cursor=pointer]
+            - button "Programming Languages" [ref=f3e448] [cursor=pointer]
+            - button "RDBMS & SQL" [ref=f3e449] [cursor=pointer]
+            - button "Accounts & Taxation" [ref=f3e450] [cursor=pointer]
+            - button "Data Analysis" [ref=f3e451] [cursor=pointer]
+            - button "School Courses (CBSE/ICSE/WBCHSE)" [ref=f3e452] [cursor=pointer]
+          - generic [ref=f3e453]:
+            - generic [ref=f3e454]: Showing All Programs
+            - generic [ref=f3e455]: Total 18 professional courses ready
+        - generic [ref=f3e456]:
+          - generic [ref=f3e458] [cursor=pointer]:
+            - generic [ref=f3e459]:
+              - generic [ref=f3e460]:
+                - img "Web Development icon" [ref=f3e462]
+                - generic [ref=f3e463]:
+                  - heading "Web Development 4 courses" [level=3] [ref=f3e464]:
+                    - generic [ref=f3e465]: Web Development
+                    - generic [ref=f3e466]: 4 courses
+                  - paragraph [ref=f3e467]: Web Designing is the art and science of creating visually appealing and user-friendly websites. It involves crafting layouts, selecting color schemes, designing graphics, and organizing content to deliver a smooth and engaging user experience. It uses tools like HTML, CSS, JavaScript, Bootstrap, and Figma to bring ideas to life on the web.
+              - generic [ref=f3e468]: 
+            - generic [ref=f3e470]:
+              - generic [ref=f3e471]: Full Stack Web Development, Frontend Development with React, Backend Development with Node.js...
+              - generic [ref=f3e472]:
+                - generic [ref=f3e473]: View Courses
+                - generic [ref=f3e474]: 
+          - generic [ref=f3e476] [cursor=pointer]:
+            - generic [ref=f3e477]:
+              - generic [ref=f3e478]:
+                - img "Programming Languages icon" [ref=f3e480]
+                - generic [ref=f3e481]:
+                  - heading "Programming Languages 5 courses" [level=3] [ref=f3e482]:
+                    - generic [ref=f3e483]: Programming Languages
+                    - generic [ref=f3e484]: 5 courses
+                  - paragraph [ref=f3e485]: Programming is the foundation of software development, enabling you to instruct computers to perform tasks efficiently and intelligently. Learn core logic, algorithms, and object-oriented programming in multiple languages.
+              - generic [ref=f3e486]: 
+            - generic [ref=f3e488]:
+              - generic [ref=f3e489]: Python Programming, Python Programming Advance, C Programming...
+              - generic [ref=f3e490]:
+                - generic [ref=f3e491]: View Courses
+                - generic [ref=f3e492]: 
+          - generic [ref=f3e494] [cursor=pointer]:
+            - generic [ref=f3e495]:
+              - generic [ref=f3e496]:
+                - img "RDBMS & SQL icon" [ref=f3e498]
+                - generic [ref=f3e499]:
+                  - heading "RDBMS & SQL 3 courses" [level=3] [ref=f3e500]:
+                    - generic [ref=f3e501]: RDBMS & SQL
+                    - generic [ref=f3e502]: 3 courses
+                  - paragraph [ref=f3e503]: Master relational database concepts, SQL queries, and data management techniques for real-world applications.
+              - generic [ref=f3e504]: 
+            - generic [ref=f3e506]:
+              - generic [ref=f3e507]: MySQL Fundamentals, Advanced SQL & Database Optimization, Database Design & ER Modeling...
+              - generic [ref=f3e508]:
+                - generic [ref=f3e509]: View Courses
+                - generic [ref=f3e510]: 
+          - generic [ref=f3e512] [cursor=pointer]:
+            - generic [ref=f3e513]:
+              - generic [ref=f3e514]:
+                - img "Accounts & Taxation icon" [ref=f3e516]
+                - generic [ref=f3e517]:
+                  - heading "Accounts & Taxation 2 courses" [level=3] [ref=f3e518]:
+                    - generic [ref=f3e519]: Accounts & Taxation
+                    - generic [ref=f3e520]: 2 courses
+                  - paragraph [ref=f3e521]: Equip yourself with practical knowledge of financial accounting, GST, TDS, and Income Tax filing.
+              - generic [ref=f3e522]: 
+            - generic [ref=f3e524]:
+              - generic [ref=f3e525]: Tally Prime, Advanced GST Compliance...
+              - generic [ref=f3e526]:
+                - generic [ref=f3e527]: View Courses
+                - generic [ref=f3e528]: 
+          - generic [ref=f3e530] [cursor=pointer]:
+            - generic [ref=f3e531]:
+              - generic [ref=f3e532]:
+                - img "Data Analysis icon" [ref=f3e534]
+                - generic [ref=f3e535]:
+                  - heading "Data Analysis 2 courses" [level=3] [ref=f3e536]:
+                    - generic [ref=f3e537]: Data Analysis
+                    - generic [ref=f3e538]: 2 courses
+                  - paragraph [ref=f3e539]: The Data Analysis group focuses on turning raw data into meaningful insights. Learn Excel, Power BI, SQL, Python, and Tableau.
+              - generic [ref=f3e540]: 
+            - generic [ref=f3e542]:
+              - generic [ref=f3e543]: Data Analytics with Excel & Power BI, Machine Learning Fundamentals...
+              - generic [ref=f3e544]:
+                - generic [ref=f3e545]: View Courses
+                - generic [ref=f3e546]: 
+          - generic [ref=f3e548] [cursor=pointer]:
+            - generic [ref=f3e549]:
+              - generic [ref=f3e550]:
+                - img "School Courses (CBSE/ICSE/WBCHSE) icon" [ref=f3e552]
+                - generic [ref=f3e553]:
+                  - heading "School Courses (CBSE/ICSE/WBCHSE) 2 courses" [level=3] [ref=f3e554]:
+                    - generic [ref=f3e555]: School Courses (CBSE/ICSE/WBCHSE)
+                    - generic [ref=f3e556]: 2 courses
+                  - paragraph [ref=f3e557]: Courses designed for Class V–XII students following CBSE, ICSE, and WB boards. Strong conceptual clarity and exam guidance.
+              - generic [ref=f3e558]: 
+            - generic [ref=f3e560]:
+              - generic [ref=f3e561]: Computer Science (CBSE/ICSE/WB), Mathematics (XI–XII)...
+              - generic [ref=f3e562]:
+                - generic [ref=f3e563]: View Courses
+                - generic [ref=f3e564]: 
+      - generic [ref=f3e566]:
+        - generic [ref=f3e567]:
+          - generic [ref=f3e568]: Instant & 0% Fee UPI Payment
+          - heading "Pay Course Fees Online" [level=2] [ref=f3e571]
+          - paragraph [ref=f3e572]: Scan using Google Pay, PhonePe, Paytm, or any banking UPI application to pay your admission or monthly course fee securely with instant digital confirmation.
+        - generic [ref=f3e573]:
+          - generic [ref=f3e574]:
+            - generic [ref=f3e575]:
+              - generic [ref=f3e576]:
+                - img "Coder & AccoTax" [ref=f3e578]
+                - generic [ref=f3e579]:
+                  - heading "Coder & AccoTax" [level=3] [ref=f3e581]
+                  - paragraph [ref=f3e585]: Verified Institute Account
+              - generic [ref=f3e586]: Zero Convenience Fee
+            - generic [ref=f3e589]:
+              - generic [ref=f3e590]: "Select Amount (₹) or Enter Custom Tuition Fee:"
+              - generic [ref=f3e591]:
+                - button "₹500" [ref=f3e592] [cursor=pointer]
+                - button "₹1,000" [ref=f3e593] [cursor=pointer]
+                - button "₹1,500" [ref=f3e594] [cursor=pointer]
+                - button "₹2,000" [ref=f3e595] [cursor=pointer]
+                - button "₹2,500" [ref=f3e596] [cursor=pointer]
+                - button "₹3,000" [ref=f3e597] [cursor=pointer]
+                - button "₹5,000" [ref=f3e598] [cursor=pointer]
+              - generic [ref=f3e599]:
+                - generic [ref=f3e600]:
+                  - generic [ref=f3e601]:
+                    - generic [ref=f3e602]: ₹
+                    - spinbutton "e.g. 1500 (Optional)" [ref=f3e603]
+                  - generic [ref=f3e604]: Leave empty to type in app
+                - generic [ref=f3e605]:
+                  - textbox "Student Name (e.g. Rahul Sen)" [ref=f3e606]
+                  - generic [ref=f3e607]: Included in payment remark
+              - generic [ref=f3e608]:
+                - combobox [ref=f3e610]:
+                  - option "-- Choose Course from Catalog --" [selected]
+                  - option "[Web Development] Full Stack Web Development (₹24,000)"
+                  - option "[Web Development] Frontend Development with React (₹9,500)"
+                  - option "[Web Development] Backend Development with Node.js (₹8,000)"
+                  - option "[Web Development] HTML & CSS Fundamentals (₹4,000)"
+                  - option "[Programming Languages] Python Programming (₹8,500)"
+                  - option "[Programming Languages] Python Programming Advance (₹18,000)"
+                  - option "[Programming Languages] C Programming (₹6,000)"
+                  - option "[Programming Languages] Data Structures & Algorithms (DSA) (₹12,000)"
+                  - option "[Programming Languages] C++ Programming (₹9,500)"
+                  - option "[RDBMS & SQL] MySQL Fundamentals (₹7,000)"
+                  - option "[RDBMS & SQL] Advanced SQL & Database Optimization (₹9,500)"
+                  - option "[RDBMS & SQL] Database Design & ER Modeling (₹8,000)"
+                  - option "[Accounts & Taxation] Tally Prime (₹9,000)"
+                  - option "[Accounts & Taxation] Advanced GST Compliance (₹11,500)"
+                  - option "[Data Analysis] Data Analytics with Excel & Power BI (₹10,000)"
+                  - option "[Data Analysis] Machine Learning Fundamentals (₹14,000)"
+                  - option "[School Courses (CBSE/ICSE/WBCHSE)] Computer Science (CBSE/ICSE/WB) (₹12,000)"
+                  - option "[School Courses (CBSE/ICSE/WBCHSE)] Mathematics (XI–XII) (₹11,000)"
+                - textbox "Course / Batch / Remarks (Custom)" [ref=f3e612]
+              - generic [ref=f3e613]:
+                - generic [ref=f3e618]:
+                  - generic [ref=f3e619]: Student Course QR Studio
+                  - generic [ref=f3e620]: Generate personalized course advice & WhatsApp message
+                - button "Open Studio" [ref=f3e621] [cursor=pointer]
+            - generic [ref=f3e629]:
+              - generic [ref=f3e630]:
+                - generic [ref=f3e631]:
+                  - generic:
+                    - img "Logo"
+                - generic [ref=f3e635]: Scan to Pay
+              - generic [ref=f3e643]:
+                - generic [ref=f3e644]:
+                  - generic [ref=f3e645]: Official UPI ID / VPA
+                  - generic [ref=f3e646]:
+                    - generic [ref=f3e647]: 9432456083@upi
+                    - button "Copy" [ref=f3e651] [cursor=pointer]
+                - generic [ref=f3e656]:
+                  - link "Pay via UPI App (Enter Amount in App)" [ref=f3e657] [cursor=pointer]:
+                    - /url: upi://pay?pa=9432456083@upi&pn=Coder%20%26%20AccoTax&cu=INR
+                  - paragraph [ref=f3e665]:
+                    - generic [ref=f3e666]: 💡
+                    - generic [ref=f3e667]: Select an amount chip above to pre-fill, or enter custom fee in your app.
+                - button "Download Payment QR Code" [ref=f3e668] [cursor=pointer]
+            - generic [ref=f3e673]:
+              - generic [ref=f3e674]: "Supported UPI & Banking Apps:"
+              - generic [ref=f3e675]:
+                - generic [ref=f3e676]: Google Pay
+                - generic [ref=f3e677]: PhonePe
+                - generic [ref=f3e678]: Paytm
+                - generic [ref=f3e679]: BHIM UPI
+                - generic [ref=f3e680]: Amazon Pay
+                - generic [ref=f3e681]: Cred
+          - generic [ref=f3e682]:
+            - generic [ref=f3e683]:
+              - heading "3 Simple Steps to Pay" [level=3] [ref=f3e689]
+              - generic [ref=f3e690]:
+                - generic [ref=f3e691]:
+                  - generic [ref=f3e692]: "1"
+                  - generic [ref=f3e693]:
+                    - heading "Scan QR or Pay to UPI ID" [level=4] [ref=f3e694]
+                    - paragraph [ref=f3e695]:
+                      - text: Open Google Pay, PhonePe, Paytm, or BHIM. Scan the QR code or enter UPI ID
+                      - strong [ref=f3e696]: 9432456083@upi
+                      - text: .
+                - generic [ref=f3e697]:
+                  - generic [ref=f3e698]: "2"
+                  - generic [ref=f3e699]:
+                    - heading "Enter Amount & Student Name" [level=4] [ref=f3e700]
+                    - paragraph [ref=f3e701]:
+                      - text: Enter the tuition fee amount and add the
+                      - strong [ref=f3e702]: Student Name & Course
+                      - text: in the remark / note box for effortless identification.
+                - generic [ref=f3e703]:
+                  - generic [ref=f3e704]: "3"
+                  - generic [ref=f3e705]:
+                    - heading "Share Screenshot on WhatsApp" [level=4] [ref=f3e706]
+                    - paragraph [ref=f3e707]: Send the payment confirmation screenshot or UTR number to WhatsApp (+91 94324 56083) to receive your official stamped receipt.
+            - generic [ref=f3e708]:
+              - generic [ref=f3e709]:
+                - generic [ref=f3e710]: 
+                - generic [ref=f3e712]:
+                  - heading "Instant Fee Receipt" [level=4] [ref=f3e713]
+                  - paragraph [ref=f3e714]: "WhatsApp Helpline: +91 94324 56083"
+              - paragraph [ref=f3e715]: Already made the payment? Click below to send your details and transaction screenshot directly to our admissions desk for immediate acknowledgment and fee receipt.
+              - link " Send Screenshot on WhatsApp" [ref=f3e716] [cursor=pointer]:
+                - /url: https://wa.me/919432456083?text=Hi%20Coder%20%26%20AccoTax%2C%20I%20have%20completed%20my%20fee%20payment%20via%20UPI.%0A%0A%E2%80%A2%20Payee%20UPI%3A%209432456083%40upi%0A%0APlease%20find%20my%20attached%20payment%20screenshot%20%2F%20UTR%20for%20fee%20receipt%20generation.
+                - generic [ref=f3e717]: 
+                - generic [ref=f3e718]: Send Screenshot on WhatsApp
+            - generic [ref=f3e719]:
+              - generic [ref=f3e720]: 100% Secure & NPCI Unified Payments Interface Standard
+              - generic [ref=f3e725]: ISO 9001:2015 Certified Educational Institute
+              - generic [ref=f3e730]: Official Digital Stamped Fee Receipt issued for all payments
+      - generic [ref=f3e736]:
+        - generic [ref=f3e737]:
+          - text: Why Students Trust Us
+          - heading "Key Advantages & Google Reviews" [level=2] [ref=f3e738]
+          - paragraph [ref=f3e739]: Over 28+ years of teaching excellence in Barrackpore. Verified feedback from students and alumni who are now professors, software developers, and tax professionals.
+        - generic [ref=f3e740]:
+          - generic [ref=f3e741]:
+            - generic [ref=f3e742]: 🙋‍♂️
+            - heading "1-on-1 Mentorship" [level=3] [ref=f3e743]
+            - paragraph [ref=f3e744]: Personalized doubt clearing & career direction
+          - generic [ref=f3e745]:
+            - generic [ref=f3e746]: 📅
+            - heading "Flexible Batches" [level=3] [ref=f3e747]
+            - paragraph [ref=f3e748]: Weekday, weekend & evening slots
+          - generic [ref=f3e749]:
+            - generic [ref=f3e750]: 💼
+            - heading "Project-Based Learning" [level=3] [ref=f3e751]
+            - paragraph [ref=f3e752]: Real-world apps, GST filings & live code
+          - generic [ref=f3e753]:
+            - generic [ref=f3e754]: 📚
+            - heading "Lifetime Access" [level=3] [ref=f3e755]
+            - paragraph [ref=f3e756]: Free source code, lecture notes & repositories
+        - generic [ref=f3e757]:
+          - generic [ref=f3e758]:
+            - heading "Google Verified Reviews  4.9 / 5.0 (100+ Reviews)" [level=3] [ref=f3e759]:
+              - generic [ref=f3e760]: Google Verified Reviews
+              - generic [ref=f3e761]:
+                - generic [ref=f3e762]: 
+                - generic [ref=f3e763]: 4.9 / 5.0 (100+ Reviews)
+            - paragraph [ref=f3e764]: Featuring profile pictures, student designations, course tags, and contact details.
+          - generic [ref=f3e765]:
+            - button "All" [ref=f3e766] [cursor=pointer]
+            - button "Software" [ref=f3e767] [cursor=pointer]
+            - button "Academic" [ref=f3e768] [cursor=pointer]
+            - button "Accounting" [ref=f3e769] [cursor=pointer]
+        - generic [ref=f3e770]:
+          - generic [ref=f3e771]:
+            - generic [ref=f3e772]:
+              - generic [ref=f3e773]:
+                - generic [ref=f3e774]:
+                  - generic [ref=f3e775]: ★★★★★
+                  - generic [ref=f3e776]: "5.0"
+                - generic [ref=f3e777]:
+                  - generic [ref=f3e778]: 
+                  - generic [ref=f3e779]: Full Stack & Java
+              - paragraph [ref=f3e780]: "\"My coding journey began under his guidance, and today, as I complete 5+ years in my IT career, I can confidently say that the strongest foundation of my career was laid by Sukanta Sir. He makes you visualise code running inside your mind.\""
+            - generic [ref=f3e781]:
+              - generic [ref=f3e782]:
+                - img "Abhirupa Das" [ref=f3e783]
+                - generic [ref=f3e784]:
+                  - heading "Abhirupa Das " [level=4] [ref=f3e785]:
+                    - generic [ref=f3e786]: Abhirupa Das
+                    - generic "Verified Google Reviewer" [ref=f3e787]: 
+                  - paragraph [ref=f3e788]: Software Engineer
+                  - paragraph [ref=f3e789]: IT Consultant (5+ yrs)
+              - generic [ref=f3e790]:
+                - link " abhirupa.das@alumni.codernaccotax.co.in" [ref=f3e791] [cursor=pointer]:
+                  - /url: mailto:abhirupa.das@alumni.codernaccotax.co.in
+                  - generic [ref=f3e792]: 
+                  - generic [ref=f3e793]: abhirupa.das@alumni.codernaccotax.co.in
+                - button "Copy email for Abhirupa Das" [ref=f3e794]:
+                  - generic [ref=f3e795]: 
+          - generic [ref=f3e796]:
+            - generic [ref=f3e797]:
+              - generic [ref=f3e798]:
+                - generic [ref=f3e799]:
+                  - generic [ref=f3e800]: ★★★★★
+                  - generic [ref=f3e801]: "5.0"
+                - generic [ref=f3e802]:
+                  - generic [ref=f3e803]: 
+                  - generic [ref=f3e804]: CS & Advanced Algorithms
+              - paragraph [ref=f3e805]: "\"I am now an Assistant Professor at Swami Vivekananda University, and all the credit goes to my Guru, Sukanta Hui. Without his mentorship, I wouldn't have reached my goals. Truly one of the best computer training centres in Barrackpore.\""
+            - generic [ref=f3e806]:
+              - generic [ref=f3e807]:
+                - img "N. G. Sutradhar" [ref=f3e808]
+                - generic [ref=f3e809]:
+                  - heading "N. G. Sutradhar " [level=4] [ref=f3e810]:
+                    - generic [ref=f3e811]: N. G. Sutradhar
+                    - generic "Verified Google Reviewer" [ref=f3e812]: 
+                  - paragraph [ref=f3e813]: Assistant Professor
+                  - paragraph [ref=f3e814]: Swami Vivekananda University
+              - generic [ref=f3e815]:
+                - link " ng.sutradhar@alumni.codernaccotax.co.in" [ref=f3e816] [cursor=pointer]:
+                  - /url: mailto:ng.sutradhar@alumni.codernaccotax.co.in
+                  - generic [ref=f3e817]: 
+                  - generic [ref=f3e818]: ng.sutradhar@alumni.codernaccotax.co.in
+                - button "Copy email for N. G. Sutradhar" [ref=f3e819]:
+                  - generic [ref=f3e820]: 
+          - generic [ref=f3e821]:
+            - generic [ref=f3e822]:
+              - generic [ref=f3e823]:
+                - generic [ref=f3e824]:
+                  - generic [ref=f3e825]: ★★★★★
+                  - generic [ref=f3e826]: "5.0"
+                - generic [ref=f3e827]:
+                  - generic [ref=f3e828]: 
+                  - generic [ref=f3e829]: C, C++ & Data Structures
+              - paragraph [ref=f3e830]: "\"I learnt programming from Sukanta Sir from school through Class 12. What I learned here gave me a massive edge during my Computer Science degree at Jadavpur University and my current corporate career.\""
+            - generic [ref=f3e831]:
+              - generic [ref=f3e832]:
+                - img "Arnab Mitra" [ref=f3e833]
+                - generic [ref=f3e834]:
+                  - heading "Arnab Mitra " [level=4] [ref=f3e835]:
+                    - generic [ref=f3e836]: Arnab Mitra
+                    - generic "Verified Google Reviewer" [ref=f3e837]: 
+                  - paragraph [ref=f3e838]: Software Engineer
+                  - paragraph [ref=f3e839]: Samsung
+              - generic [ref=f3e840]:
+                - link " arnab.mitra@alumni.codernaccotax.co.in" [ref=f3e841] [cursor=pointer]:
+                  - /url: mailto:arnab.mitra@alumni.codernaccotax.co.in
+                  - generic [ref=f3e842]: 
+                  - generic [ref=f3e843]: arnab.mitra@alumni.codernaccotax.co.in
+                - button "Copy email for Arnab Mitra" [ref=f3e844]:
+                  - generic [ref=f3e845]: 
+          - generic [ref=f3e846]:
+            - generic [ref=f3e847]:
+              - generic [ref=f3e848]:
+                - generic [ref=f3e849]:
+                  - generic [ref=f3e850]: ★★★★★
+                  - generic [ref=f3e851]: "5.0"
+                - generic [ref=f3e852]:
+                  - generic [ref=f3e853]: 
+                  - generic [ref=f3e854]: Python & Database Labs
+              - paragraph [ref=f3e855]: "\"Overall experience is outstanding. I recommend Coder & AccoTax to all my students and juniors. Sukanta Sir and Madam understand students deeply and provide unmatched academic and practical project guidance.\""
+            - generic [ref=f3e856]:
+              - generic [ref=f3e857]:
+                - img "Bhaswati Mukhopadhyay" [ref=f3e858]
+                - generic [ref=f3e859]:
+                  - heading "Bhaswati Mukhopadhyay " [level=4] [ref=f3e860]:
+                    - generic [ref=f3e861]: Bhaswati Mukhopadhyay
+                    - generic "Verified Google Reviewer" [ref=f3e862]: 
+                  - paragraph [ref=f3e863]: Professor & Academician
+                  - paragraph [ref=f3e864]: Higher Education
+              - generic [ref=f3e865]:
+                - link " bhaswati.m@alumni.codernaccotax.co.in" [ref=f3e866] [cursor=pointer]:
+                  - /url: mailto:bhaswati.m@alumni.codernaccotax.co.in
+                  - generic [ref=f3e867]: 
+                  - generic [ref=f3e868]: bhaswati.m@alumni.codernaccotax.co.in
+                - button "Copy email for Bhaswati Mukhopadhyay" [ref=f3e869]:
+                  - generic [ref=f3e870]: 
+          - generic [ref=f3e871]:
+            - generic [ref=f3e872]:
+              - generic [ref=f3e873]:
+                - generic [ref=f3e874]:
+                  - generic [ref=f3e875]: ★★★★★
+                  - generic [ref=f3e876]: "5.0"
+                - generic [ref=f3e877]:
+                  - generic [ref=f3e878]: 
+                  - generic [ref=f3e879]: MERN Stack Web Dev
+              - paragraph [ref=f3e880]: "\"The best institute I've ever attended! And as sir always says, 'once a student, always a student!' Whatever web development and coding logic I've mastered is purely because of the hands-on guidance here.\""
+            - generic [ref=f3e881]:
+              - generic [ref=f3e882]:
+                - generic [ref=f3e883]: TD
+                - generic [ref=f3e884]:
+                  - heading "Tamoshree Dey " [level=4] [ref=f3e885]:
+                    - generic [ref=f3e886]: Tamoshree Dey
+                    - generic "Verified Google Reviewer" [ref=f3e887]: 
+                  - paragraph [ref=f3e888]: Frontend Developer
+                  - paragraph [ref=f3e889]: Web Solutions
+              - generic [ref=f3e890]:
+                - link " tamoshree.dey@alumni.codernaccotax.co.in" [ref=f3e891] [cursor=pointer]:
+                  - /url: mailto:tamoshree.dey@alumni.codernaccotax.co.in
+                  - generic [ref=f3e892]: 
+                  - generic [ref=f3e893]: tamoshree.dey@alumni.codernaccotax.co.in
+                - button "Copy email for Tamoshree Dey" [ref=f3e894]:
+                  - generic [ref=f3e895]: 
+          - generic [ref=f3e896]:
+            - generic [ref=f3e897]:
+              - generic [ref=f3e898]:
+                - generic [ref=f3e899]:
+                  - generic [ref=f3e900]: ★★★★★
+                  - generic [ref=f3e901]: "5.0"
+                - generic [ref=f3e902]:
+                  - generic [ref=f3e903]: 
+                  - generic [ref=f3e904]: Tally Prime & GST Filing
+              - paragraph [ref=f3e905]: "\"The practical Tally Prime sessions with real GST return filing and TDS calculations made all the difference. Their interview prep and mock sessions helped me crack my accounting job within weeks.\""
+            - generic [ref=f3e906]:
+              - generic [ref=f3e907]:
+                - generic [ref=f3e908]: SG
+                - generic [ref=f3e909]:
+                  - heading "Sourav Ghosh " [level=4] [ref=f3e910]:
+                    - generic [ref=f3e911]: Sourav Ghosh
+                    - generic "Verified Google Reviewer" [ref=f3e912]: 
+                  - paragraph [ref=f3e913]: Tax & Accounts Executive
+                  - paragraph [ref=f3e914]: Taxation Consultancy
+              - generic [ref=f3e915]:
+                - link " sourav.ghosh@alumni.codernaccotax.co.in" [ref=f3e916] [cursor=pointer]:
+                  - /url: mailto:sourav.ghosh@alumni.codernaccotax.co.in
+                  - generic [ref=f3e917]: 
+                  - generic [ref=f3e918]: sourav.ghosh@alumni.codernaccotax.co.in
+                - button "Copy email for Sourav Ghosh" [ref=f3e919]:
+                  - generic [ref=f3e920]: 
+        - generic [ref=f3e921]:
+          - button "View All 18 Reviews " [ref=f3e922] [cursor=pointer]:
+            - generic [ref=f3e923]: View All 18 Reviews
+            - generic [ref=f3e924]: 
+          - link " Read 100+ Live Google Reviews (4.9 ★) " [ref=f3e925] [cursor=pointer]:
+            - /url: https://www.google.com/search?q=Coder+%26+AccoTax+Reviews#lrd=0x39f89b8eb3168ac5:0x7666eac9a1c26430,1,,,
+            - generic [ref=f3e926]: 
+            - generic [ref=f3e927]: Read 100+ Live Google Reviews (4.9 ★)
+            - generic [ref=f3e928]: 
+      - region "Best Coding and Programming Institute near Barrackpore, Titagarh, Sodepore, Barasat, 700121, 700122" [ref=f3e929]:
+        - generic [ref=f3e930]:
+          - generic [ref=f3e932]:
+            - generic [ref=f3e933]: 
+            - generic [ref=f3e934]: Smart Location & Campus Reach System • North 24 Parganas & Kolkata
+          - heading "Check Training Availability & Commute in Your Area" [level=2] [ref=f3e935]
+          - paragraph [ref=f3e936]: Discover direct local train, bus, and ferry transit times to our Barrackpore campus, or join live interactive 1-on-1 virtual labs.
+          - generic [ref=f3e938]:
+            - button " In-Person Campus Lab (Barrackpore)" [ref=f3e939] [cursor=pointer]:
+              - generic [ref=f3e940]: 
+              - generic [ref=f3e941]: In-Person Campus Lab (Barrackpore)
+            - button " Live 1-on-1 Online Lab (Pan-India)" [ref=f3e942] [cursor=pointer]:
+              - generic [ref=f3e943]: 
+              - generic [ref=f3e944]: Live 1-on-1 Online Lab (Pan-India)
+          - generic [ref=f3e945]:
+            - generic [ref=f3e946]:
+              - generic [ref=f3e947]:
+                - generic [ref=f3e948]:
+                  - generic [ref=f3e949]: Select or Search Your Area / PIN
+                  - generic [ref=f3e950]: 12 Direct Transit Zones
+                - generic [ref=f3e951]:
+                  - generic [ref=f3e952]: 
+                  - textbox "Type PIN (e.g. 700121, 700110) or Area..." [ref=f3e953]
+              - generic [ref=f3e954]:
+                - generic [ref=f3e955] [cursor=pointer]:
+                  - generic [ref=f3e956]:
+                    - generic [ref=f3e957]: 
+                    - generic [ref=f3e958]:
+                      - generic [ref=f3e959]: Barrackpore (Nonachandanpukur / Station)
+                      - generic [ref=f3e960]: 15 mins walk / 5 mins E-Rickshaw from Station
+                  - generic [ref=f3e961]:
+                    - generic [ref=f3e962]: "700122"
+                    - text: Base Campus Location
+                - generic [ref=f3e963] [cursor=pointer]:
+                  - generic [ref=f3e964]:
+                    - generic [ref=f3e965]: 
+                    - generic [ref=f3e966]:
+                      - generic [ref=f3e967]: Titagarh / Kolkata
+                      - generic [ref=f3e968]: ~4 mins via Sealdah Main Line Local Train
+                  - generic [ref=f3e969]:
+                    - generic [ref=f3e970]: "700121"
+                    - text: Direct 1-Stop Transit
+                - generic [ref=f3e971] [cursor=pointer]:
+                  - generic [ref=f3e972]:
+                    - generic [ref=f3e973]: 
+                    - generic [ref=f3e974]:
+                      - generic [ref=f3e975]: Barrackpore Sadar / Cantonment
+                      - generic [ref=f3e976]: ~5-8 mins via SN Banerjee Road Auto
+                  - generic [ref=f3e977]:
+                    - generic [ref=f3e978]: "700120"
+                    - text: Direct Neighborhood Reach
+                - generic [ref=f3e979] [cursor=pointer]:
+                  - generic [ref=f3e980]:
+                    - generic [ref=f3e981]: 
+                    - generic [ref=f3e982]:
+                      - generic [ref=f3e983]: Titagarh Town
+                      - generic [ref=f3e984]: ~6 mins via Local Train or Bus
+                  - generic [ref=f3e985]:
+                    - generic [ref=f3e986]: "700119"
+                    - text: Direct Connectivity
+                - generic [ref=f3e987] [cursor=pointer]:
+                  - generic [ref=f3e988]:
+                    - generic [ref=f3e989]: 
+                    - generic [ref=f3e990]:
+                      - generic [ref=f3e991]: Sodepore
+                      - generic [ref=f3e992]: ~10 mins via Local Train (3 stops) / BT Road Bus
+                  - generic [ref=f3e993]:
+                    - generic [ref=f3e994]: "700110"
+                    - text: High Frequency Train Reach
+                - generic [ref=f3e995] [cursor=pointer]:
+                  - generic [ref=f3e996]:
+                    - generic [ref=f3e997]: 
+                    - generic [ref=f3e998]:
+                      - generic [ref=f3e999]: Ichapore
+                      - generic [ref=f3e1000]: ~6 mins via Local Train (2 stops) / Ghoshpara Road
+                  - generic [ref=f3e1001]:
+                    - generic [ref=f3e1002]: "743144"
+                    - text: Direct 2-Stop Transit
+                - generic [ref=f3e1003] [cursor=pointer]:
+                  - generic [ref=f3e1004]:
+                    - generic [ref=f3e1005]: 
+                    - generic [ref=f3e1006]:
+                      - generic [ref=f3e1007]: Barasat
+                      - generic [ref=f3e1008]: ~18 mins via Barasat-Barrackpore Road (Bus 81 / Auto)
+                  - generic [ref=f3e1009]:
+                    - generic [ref=f3e1010]: "700124"
+                    - text: Direct Road Bus Route
+                - generic [ref=f3e1011] [cursor=pointer]:
+                  - generic [ref=f3e1012]:
+                    - generic [ref=f3e1013]: 
+                    - generic [ref=f3e1014]:
+                      - generic [ref=f3e1015]: Sreerampore (Hooghly)
+                      - generic [ref=f3e1016]: ~15 mins via Sreerampore-Barrackpore Ferry Service
+                  - generic [ref=f3e1017]:
+                    - generic [ref=f3e1018]: "712203"
+                    - text: Scenic 15-min Ferry Transit
+                - generic [ref=f3e1019] [cursor=pointer]:
+                  - generic [ref=f3e1020]:
+                    - generic [ref=f3e1021]: 
+                    - generic [ref=f3e1022]:
+                      - generic [ref=f3e1023]: Shyamnagar
+                      - generic [ref=f3e1024]: ~8 mins via Local Train (3 stops)
+                  - generic [ref=f3e1025]:
+                    - generic [ref=f3e1026]: "743127"
+                    - text: Frequent Train Transit
+                - generic [ref=f3e1027] [cursor=pointer]:
+                  - generic [ref=f3e1028]:
+                    - generic [ref=f3e1029]: 
+                    - generic [ref=f3e1030]:
+                      - generic [ref=f3e1031]: Naihati
+                      - generic [ref=f3e1032]: ~14 mins via Main Line Local Train
+                  - generic [ref=f3e1033]:
+                    - generic [ref=f3e1034]: "743165"
+                    - text: Fast Train Reach
+                - generic [ref=f3e1035] [cursor=pointer]:
+                  - generic [ref=f3e1036]:
+                    - generic [ref=f3e1037]: 
+                    - generic [ref=f3e1038]:
+                      - generic [ref=f3e1039]: Agarpara
+                      - generic [ref=f3e1040]: ~13 mins via Sealdah Local Train
+                  - generic [ref=f3e1041]:
+                    - generic [ref=f3e1042]: "700109"
+                    - text: Direct Train Transit
+                - generic [ref=f3e1043] [cursor=pointer]:
+                  - generic [ref=f3e1044]:
+                    - generic [ref=f3e1045]: 
+                    - generic [ref=f3e1046]:
+                      - generic [ref=f3e1047]: Belgharia
+                      - generic [ref=f3e1048]: ~16 mins via Sealdah Local Train / BT Road
+                  - generic [ref=f3e1049]:
+                    - generic [ref=f3e1050]: "700056"
+                    - text: Direct Highway & Train Reach
+              - generic [ref=f3e1051]:
+                - generic [ref=f3e1052]: "📍 Campus: Nonachandanpukur, Barrackpore"
+                - generic [ref=f3e1053]: ● Live Batches Open
+            - generic [ref=f3e1054]:
+              - generic [ref=f3e1056]:
+                - generic [ref=f3e1057]:
+                  - generic [ref=f3e1058]:
+                    - generic [ref=f3e1059]:
+                      - generic [ref=f3e1060]: 
+                      - text: Verified Reach
+                    - generic [ref=f3e1061]: "PIN: 700122"
+                  - heading "Barrackpore (Nonachandanpukur / Station)" [level=3] [ref=f3e1062]
+                  - paragraph [ref=f3e1063]: Local Campus Zone • Base Campus Location
+                - generic [ref=f3e1064]:
+                  - generic [ref=f3e1065]: Transit to Campus
+                  - generic [ref=f3e1066]: 15 mins walk / 5 mins E-Rickshaw from Station
+              - generic [ref=f3e1067]:
+                - generic [ref=f3e1068]:
+                  - generic [ref=f3e1069]:
+                    - generic [ref=f3e1070]: 
+                    - generic [ref=f3e1071]: Transit Route & Mode
+                  - generic [ref=f3e1072]: Walk (15 mins) / E-Rickshaw (5 mins) / Auto
+                - generic [ref=f3e1073]:
+                  - generic [ref=f3e1074]:
+                    - generic [ref=f3e1075]: 
+                    - generic [ref=f3e1076]: Available Batches
+                  - generic [ref=f3e1077]: Daily & Weekend Batches (Morning, Evening & Weekend)
+              - generic [ref=f3e1078]:
+                - generic [ref=f3e1079]: "Choose Your Target Subject to Check Batch Timing:"
+                - generic [ref=f3e1080]:
+                  - button " Python Programming" [ref=f3e1081] [cursor=pointer]:
+                    - generic [ref=f3e1082]: 
+                    - generic [ref=f3e1083]: Python Programming
+                  - button " Java & DSA Mastery" [ref=f3e1084] [cursor=pointer]:
+                    - generic [ref=f3e1085]: 
+                    - generic [ref=f3e1086]: Java & DSA Mastery
+                  - button " Full Stack Web Dev" [ref=f3e1087] [cursor=pointer]:
+                    - generic [ref=f3e1088]: 
+                    - generic [ref=f3e1089]: Full Stack Web Dev
+                  - button " TallyPrime ERP & GST" [ref=f3e1090] [cursor=pointer]:
+                    - generic [ref=f3e1091]: 
+                    - generic [ref=f3e1092]: TallyPrime ERP & GST
+                  - button " ICSE / ISC / CBSE Coding" [ref=f3e1093] [cursor=pointer]:
+                    - generic [ref=f3e1094]: 
+                    - generic [ref=f3e1095]: ICSE / ISC / CBSE Coding
+                  - button " Income Tax & TDS E-Filing" [ref=f3e1096] [cursor=pointer]:
+                    - generic [ref=f3e1097]: 
+                    - generic [ref=f3e1098]: Income Tax & TDS E-Filing
+              - generic [ref=f3e1099]:
+                - generic [ref=f3e1100]: "📍 Campus: Nonachandanpukur, Barrackpore•📞 +91-9432456083"
+                - link " Enquire for Barrackpore Batch" [ref=f3e1101] [cursor=pointer]:
+                  - /url: https://wa.me/919432456083?text=Hi%20Coder%20%26%20AccoTax!%20%F0%9F%91%8B%0A%0AI%20am%20located%20at%20*Barrackpore%20(Nonachandanpukur%20%2F%20Station)%20(PIN%3A%20700122)*.%0AI%20am%20interested%20in%20joining%20your%20*Python%20%26%20DSA*%20batch%20(*In-Person%20Classroom%20Lab%20at%20Barrackpore*).%0A%0APlease%20share%20upcoming%20batch%20timings%2C%20syllabus%2C%20and%20admission%20details.
+                  - generic [ref=f3e1102]: 
+                  - generic [ref=f3e1103]: Enquire for Barrackpore Batch
+          - generic [ref=f3e1104]:
+            - paragraph [ref=f3e1105]: Core Learning Tracks at Coder & AccoTax Institute (Barrackpore • Pin 700122 / 700121)
+            - generic [ref=f3e1106]:
+              - generic [ref=f3e1107]:
+                - generic [ref=f3e1108]: 
+                - generic [ref=f3e1110]:
+                  - heading "Python Programming" [level=4] [ref=f3e1111]
+                  - paragraph [ref=f3e1112]: Core, OOPs, Automation & Data Science
+              - generic [ref=f3e1113]:
+                - generic [ref=f3e1114]: 
+                - generic [ref=f3e1116]:
+                  - heading "Java & DSA Mastery" [level=4] [ref=f3e1117]
+                  - paragraph [ref=f3e1118]: Data Structures, Algorithms & Placement Prep
+              - generic [ref=f3e1119]:
+                - generic [ref=f3e1120]: 
+                - generic [ref=f3e1122]:
+                  - heading "Full Stack Web Dev" [level=4] [ref=f3e1123]
+                  - paragraph [ref=f3e1124]: React.js, Node.js, Express & MongoDB
+              - generic [ref=f3e1125]:
+                - generic [ref=f3e1126]: 
+                - generic [ref=f3e1128]:
+                  - heading "TallyPrime ERP & GST" [level=4] [ref=f3e1129]
+                  - paragraph [ref=f3e1130]: Live Haal Khata, ITC Reconciliations & E-Way Bills
+              - generic [ref=f3e1131]:
+                - generic [ref=f3e1132]: 
+                - generic [ref=f3e1134]:
+                  - heading "ICSE / ISC / CBSE Coding" [level=4] [ref=f3e1135]
+                  - paragraph [ref=f3e1136]: Class 9-12 Computer Applications & Java
+              - generic [ref=f3e1137]:
+                - generic [ref=f3e1138]: 
+                - generic [ref=f3e1140]:
+                  - heading "Income Tax & TDS E-Filing" [level=4] [ref=f3e1141]
+                  - paragraph [ref=f3e1142]: ITR 1-4, AIS/TIS Reconciliations & Challan 280
+            - paragraph [ref=f3e1143]: 🏅 ISO 9001:2015 Certified | 28+ Years Legacy | 4.9 ★ Google Rating (170+ Reviews) | Serving Pin 700122, 700121, Sodepore, Titagarh, Barasat, Ichapore & Greater Kolkata.
+      - generic [ref=f3e1145]:
+        - generic [ref=f3e1146]:
+          - text: Faculty
+          - heading "Meet Our Mentors" [level=2] [ref=f3e1147]
+          - paragraph [ref=f3e1148]: Industry professionals offering personalized 1-on-1 mentorship and practical guidance.
+        - generic [ref=f3e1149]:
+          - generic [ref=f3e1150]:
+            - generic [ref=f3e1151]:
+              - generic [ref=f3e1152]:
+                - img "Mr. Sukanta Hui" [ref=f3e1153]
+                - 'generic "Date of Commencement: 1998 (28+ years)" [ref=f3e1154]': 28+ Yrs Exp
+              - heading "Mr. Sukanta Hui" [level=3] [ref=f3e1155]
+              - paragraph [ref=f3e1156]: Head of Software Training & Mentorship
+              - generic [ref=f3e1157]:
+                - generic [ref=f3e1158]: 
+                - generic [ref=f3e1159]: 28+ Years Experience
+                - generic [ref=f3e1160]: (Since 1998)
+              - generic [ref=f3e1161]:
+                - paragraph [ref=f3e1162]: Mr. Sukanta Hui is a seasoned full-stack developer and programming expert with over 28+ years of experience guiding learners from beginner to professional level. With deep expertise in modern programming languages and software development, he has mentored engineers from diverse organizations and guided countless B.Tech and M.Tech students throughout their academic and professional journeys. Beyond technical mastery, Mr. Sukanta is a passionate educator with vast insight into the education system, a dedicated career guide, and a motivational speaker who inspires future technologists to achieve excellence. A true problem solver at heart, he continues to shape the next generation of software engineers through his mentorship and leadership.
+                - button "Read Full Bio →" [ref=f3e1163]
+            - generic [ref=f3e1164]:
+              - link " Email" [ref=f3e1165] [cursor=pointer]:
+                - /url: mailto:sukantahui@codernaccotax.co.in
+                - generic [ref=f3e1166]: 
+                - generic [ref=f3e1167]: Email
+              - link " GitHub" [ref=f3e1168] [cursor=pointer]:
+                - /url: https://github.com/sukantahui
+                - generic [ref=f3e1169]: 
+                - generic [ref=f3e1170]: GitHub
+          - generic [ref=f3e1171]:
+            - generic [ref=f3e1172]:
+              - generic [ref=f3e1173]:
+                - img "Ms. Tanusree Hui" [ref=f3e1174]
+                - 'generic "Date of Commencement: 2003 (23+ years)" [ref=f3e1175]': 23+ Yrs Exp
+              - heading "Ms. Tanusree Hui" [level=3] [ref=f3e1176]
+              - paragraph [ref=f3e1177]: Data Structures & Algorithms Mentor
+              - generic [ref=f3e1178]:
+                - generic [ref=f3e1179]: 
+                - generic [ref=f3e1180]: 23+ Years Experience
+                - generic [ref=f3e1181]: (Since 2003)
+              - generic [ref=f3e1182]:
+                - paragraph [ref=f3e1183]: Ms. Tanusree Hui is an accomplished educator and programming instructor with over 23+ years of experience teaching a wide range of programming languages and mathematical concepts. With a strong command over complex algorithms and a deep understanding of how students learn, she excels at guiding learners from the fundamentals to advanced problem-solving. As a dedicated high school computer teacher and co-founder of Coder & AccoTax, Ms. Tanusree has developed a unique approach that bridges academic knowledge with real-world application. Her expertise in both mathematics and computer science, combined with her insights into modern education systems, makes her a highly respected mentor who empowers students to build confidence and achieve excellence in technology and learning.
+                - button "Read Full Bio →" [ref=f3e1184]
+            - generic [ref=f3e1185]:
+              - link " Email" [ref=f3e1186] [cursor=pointer]:
+                - /url: mailto:tanusreehui@codernaccotax.co.in
+                - generic [ref=f3e1187]: 
+                - generic [ref=f3e1188]: Email
+              - link " GitHub" [ref=f3e1189] [cursor=pointer]:
+                - /url: https://github.com/tanusreehui
+                - generic [ref=f3e1190]: 
+                - generic [ref=f3e1191]: GitHub
+          - generic [ref=f3e1192]:
+            - generic [ref=f3e1193]:
+              - generic [ref=f3e1194]:
+                - img "Mr. Chandan Das" [ref=f3e1195]
+                - 'generic "Date of Commencement: 2008 (18+ years)" [ref=f3e1196]': 18+ Yrs Exp
+              - heading "Mr. Chandan Das" [level=3] [ref=f3e1197]
+              - paragraph [ref=f3e1198]: Data Analytics and Taxation Expert
+              - generic [ref=f3e1199]:
+                - generic [ref=f3e1200]: 
+                - generic [ref=f3e1201]: 18+ Years Experience
+                - generic [ref=f3e1202]: (Since 2008)
+              - paragraph [ref=f3e1204]: Mr. Chandan Das has 18+ years of experience in taxation and data analytics for small and large businesses.
+            - link " Email" [ref=f3e1206] [cursor=pointer]:
+              - /url: mailto:chandandas@codernaccotax.co.in
+              - generic [ref=f3e1207]: 
+              - generic [ref=f3e1208]: Email
+          - generic [ref=f3e1209]:
+            - generic [ref=f3e1210]:
+              - generic [ref=f3e1211]:
+                - img "CA Keshav Mishra" [ref=f3e1212]
+                - 'generic "Date of Commencement: 2023 (3+ years)" [ref=f3e1213]': 3+ Yrs Exp
+              - heading "CA Keshav Mishra" [level=3] [ref=f3e1214]
+              - paragraph [ref=f3e1215]: Chartered Accountant
+              - generic [ref=f3e1216]:
+                - generic [ref=f3e1217]: 
+                - generic [ref=f3e1218]: 3+ Years Experience
+                - generic [ref=f3e1219]: (Since 2023)
+              - generic [ref=f3e1220]:
+                - paragraph [ref=f3e1221]: CA Keshav Mishra is a highly experienced professional and educator in advanced corporate accounting, auditing, and taxation.
+                - button "Read Full Bio →" [ref=f3e1222]
+            - link " Email" [ref=f3e1224] [cursor=pointer]:
+              - /url: mailto:keshavmishra@codernaccotax.co.in
+              - generic [ref=f3e1225]: 
+              - generic [ref=f3e1226]: Email
+          - generic [ref=f3e1227]:
+            - generic [ref=f3e1228]:
+              - generic [ref=f3e1229]:
+                - img "Ms. Sreeparna Das" [ref=f3e1230]
+                - 'generic "Date of Commencement: 2019 (7+ years)" [ref=f3e1231]': 7+ Yrs Exp
+              - heading "Ms. Sreeparna Das" [level=3] [ref=f3e1232]
+              - paragraph [ref=f3e1233]: Data Structures and Algorithms
+              - generic [ref=f3e1234]:
+                - generic [ref=f3e1235]: 
+                - generic [ref=f3e1236]: 7+ Years Experience
+                - generic [ref=f3e1237]: (Since 2019)
+              - paragraph [ref=f3e1239]: Ms. Sreeparna Das simplifies complex DSA topics and focuses on logic building with hands-on coding sessions.
+            - generic [ref=f3e1240]:
+              - link " Email" [ref=f3e1241] [cursor=pointer]:
+                - /url: mailto:sreeparnadas@codernaccotax.co.in
+                - generic [ref=f3e1242]: 
+                - generic [ref=f3e1243]: Email
+              - link " GitHub" [ref=f3e1244] [cursor=pointer]:
+                - /url: https://github.com/sreeparnadas
+                - generic [ref=f3e1245]: 
+                - generic [ref=f3e1246]: GitHub
+          - generic [ref=f3e1247]:
+            - generic [ref=f3e1248]:
+              - generic [ref=f3e1249]:
+                - img "Ms. Mounita Bhandari" [ref=f3e1250]
+                - 'generic "Date of Commencement: 2021 (5+ years)" [ref=f3e1251]': 5+ Yrs Exp
+              - heading "Ms. Mounita Bhandari" [level=3] [ref=f3e1252]
+              - paragraph [ref=f3e1253]: Lab Instructor
+              - generic [ref=f3e1254]:
+                - generic [ref=f3e1255]: 
+                - generic [ref=f3e1256]: 5+ Years Experience
+                - generic [ref=f3e1257]: (Since 2021)
+              - paragraph [ref=f3e1259]: Ms. Mounita Bhandari ensures practical knowledge through lab-based learning, supporting students step-by-step.
+            - generic [ref=f3e1260]:
+              - link " Email" [ref=f3e1261] [cursor=pointer]:
+                - /url: mailto:mounitabhandari@codernaccotax.co.in
+                - generic [ref=f3e1262]: 
+                - generic [ref=f3e1263]: Email
+              - link " GitHub" [ref=f3e1264] [cursor=pointer]:
+                - /url: https://github.com/mounitbhandari
+                - generic [ref=f3e1265]: 
+                - generic [ref=f3e1266]: GitHub
+          - generic [ref=f3e1267]:
+            - generic [ref=f3e1268]:
+              - generic [ref=f3e1269]:
+                - img "Ms. Ritaja Ghosh" [ref=f3e1270]
+                - 'generic "Date of Commencement: 2022 (4+ years)" [ref=f3e1271]': 4+ Yrs Exp
+              - heading "Ms. Ritaja Ghosh" [level=3] [ref=f3e1272]
+              - paragraph [ref=f3e1273]: Lab Instructor
+              - generic [ref=f3e1274]:
+                - generic [ref=f3e1275]: 
+                - generic [ref=f3e1276]: 4+ Years Experience
+                - generic [ref=f3e1277]: (Since 2022)
+              - generic [ref=f3e1278]:
+                - paragraph [ref=f3e1279]: Ms. Ritaja Ghosh guides students in lab sessions with patience and precision, helping them gain real-world skills. She encourages hands-on practice and ensures every student is confident with the tools.
+                - button "Read Full Bio →" [ref=f3e1280]
+            - generic [ref=f3e1281]:
+              - link " Email" [ref=f3e1282] [cursor=pointer]:
+                - /url: mailto:ritajaghosh@codernaccotax.co.in
+                - generic [ref=f3e1283]: 
+                - generic [ref=f3e1284]: Email
+              - link " GitHub" [ref=f3e1285] [cursor=pointer]:
+                - /url: https://github.com/ritajaghosh
+                - generic [ref=f3e1286]: 
+                - generic [ref=f3e1287]: GitHub
+          - generic [ref=f3e1288]:
+            - generic [ref=f3e1289]:
+              - generic [ref=f3e1290]:
+                - img "Mr. Sourav Bhattachariya" [ref=f3e1291]
+                - 'generic "Date of Commencement: 2022 (4+ years)" [ref=f3e1292]': 4+ Yrs Exp
+              - heading "Mr. Sourav Bhattachariya" [level=3] [ref=f3e1293]
+              - paragraph [ref=f3e1294]: Accounts & Tally
+              - generic [ref=f3e1295]:
+                - generic [ref=f3e1296]: 
+                - generic [ref=f3e1297]: 4+ Years Experience
+                - generic [ref=f3e1298]: (Since 2022)
+              - generic [ref=f3e1299]:
+                - paragraph [ref=f3e1300]: Mr. Sourav Bhattachariya is an Accounts and Tally professional with over 4+ years of experience in taxation and data analytics. He has worked with both small and large businesses, providing practical insights and efficient financial solutions. His expertise lies in managing accounts, optimizing tax processes, and leveraging data analytics to support informed business decisions.
+                - button "Read Full Bio →" [ref=f3e1301]
+            - link " Email" [ref=f3e1303] [cursor=pointer]:
+              - /url: mailto:bhattacharjeesourav12@gmail.com
+              - generic [ref=f3e1304]: 
+              - generic [ref=f3e1305]: Email
+      - generic [ref=f3e1307]:
+        - generic [ref=f3e1308]:
+          - text: Get in Touch
+          - heading "Contact & Center Location" [level=2] [ref=f3e1309]
+          - paragraph [ref=f3e1310]: Have questions regarding syllabus, batch schedules, fees, or certifications? Chat with us on WhatsApp, call our helplines, or submit an inquiry.
+        - generic [ref=f3e1311]:
+          - generic [ref=f3e1312]:
+            - link " Instant WhatsApp Chat +91 94324 56083 Fastest response for admissions & fees " [ref=f3e1313] [cursor=pointer]:
+              - /url: https://wa.me/919432456083?text=Hi%20Coder%20%26%20AccoTax!%20I'd%20like%20to%20inquire%20about%20course%20syllabus%2C%20admissions%2C%20and%20batch%20timings.
+              - generic [ref=f3e1314]:
+                - generic [ref=f3e1315]: 
+                - generic [ref=f3e1320]:
+                  - heading "Instant WhatsApp Chat" [level=4] [ref=f3e1321]
+                  - paragraph [ref=f3e1322]: +91 94324 56083
+                  - text: Fastest response for admissions & fees
+              - generic [ref=f3e1323]: 
+            - generic [ref=f3e1325]:
+              - generic [ref=f3e1326]:
+                - generic [ref=f3e1327]:
+                  - generic [ref=f3e1328]: 
+                  - generic [ref=f3e1330]: Phone Helplines
+                - generic [ref=f3e1331]: "Mon - Sat: 10 AM – 7 PM"
+              - generic [ref=f3e1332]:
+                - generic [ref=f3e1333]:
+                  - generic [ref=f3e1334]:
+                    - link "+91 94324 56083" [ref=f3e1335] [cursor=pointer]:
+                      - /url: tel:9432456083
+                    - generic [ref=f3e1336]: Primary / WhatsApp
+                  - generic [ref=f3e1337]:
+                    - link "Call +91 94324 56083" [ref=f3e1338] [cursor=pointer]:
+                      - /url: tel:9432456083
+                      - generic [ref=f3e1339]: 
+                    - button "Copy phone +91 94324 56083" [ref=f3e1340]:
+                      - generic [ref=f3e1341]: 
+                - generic [ref=f3e1342]:
+                  - generic [ref=f3e1343]:
+                    - link "+91 70037 56860" [ref=f3e1344] [cursor=pointer]:
+                      - /url: tel:7003756860
+                    - generic [ref=f3e1345]: Admissions Helpline
+                  - generic [ref=f3e1346]:
+                    - link "Call +91 70037 56860" [ref=f3e1347] [cursor=pointer]:
+                      - /url: tel:7003756860
+                      - generic [ref=f3e1348]: 
+                    - button "Copy phone +91 70037 56860" [ref=f3e1349]:
+                      - generic [ref=f3e1350]: 
+                - generic [ref=f3e1351]:
+                  - generic [ref=f3e1352]:
+                    - link "+91 82404 06079" [ref=f3e1353] [cursor=pointer]:
+                      - /url: tel:8240406079
+                    - generic [ref=f3e1354]: Academic Inquiry
+                  - generic [ref=f3e1355]:
+                    - link "Call +91 82404 06079" [ref=f3e1356] [cursor=pointer]:
+                      - /url: tel:8240406079
+                      - generic [ref=f3e1357]: 
+                    - button "Copy phone +91 82404 06079" [ref=f3e1358]:
+                      - generic [ref=f3e1359]: 
+                - generic [ref=f3e1360]:
+                  - generic [ref=f3e1361]:
+                    - link "+91 98312 65392" [ref=f3e1362] [cursor=pointer]:
+                      - /url: tel:9831265392
+                    - generic [ref=f3e1363]: Accounts & GST
+                  - generic [ref=f3e1364]:
+                    - link "Call +91 98312 65392" [ref=f3e1365] [cursor=pointer]:
+                      - /url: tel:9831265392
+                      - generic [ref=f3e1366]: 
+                    - button "Copy phone +91 98312 65392" [ref=f3e1367]:
+                      - generic [ref=f3e1368]: 
+              - generic [ref=f3e1369]:
+                - generic [ref=f3e1370]:
+                  - generic [ref=f3e1371]: 
+                  - generic [ref=f3e1372]: Email Support
+                - generic [ref=f3e1373]:
+                  - generic [ref=f3e1374]:
+                    - link "info.codenaccotax@co.in" [ref=f3e1375] [cursor=pointer]:
+                      - /url: mailto:info.codenaccotax@co.in
+                    - button "Copy email info.codenaccotax@co.in" [ref=f3e1376]:
+                      - generic [ref=f3e1377]: 
+                  - generic [ref=f3e1378]:
+                    - link "codenaccotax@gmail.com" [ref=f3e1379] [cursor=pointer]:
+                      - /url: mailto:codenaccotax@gmail.com
+                    - button "Copy email codenaccotax@gmail.com" [ref=f3e1380]:
+                      - generic [ref=f3e1381]: 
+            - generic [ref=f3e1382]:
+              - generic [ref=f3e1383]:
+                - generic [ref=f3e1384]:
+                  - generic [ref=f3e1385]: 
+                  - generic [ref=f3e1387]:
+                    - heading "Institute Address" [level=4] [ref=f3e1388]
+                    - paragraph [ref=f3e1389]: 25(10/A) Shibtala Road, Nona Chandan Pukur,Barrackpore, Kolkata – 700122 (Near Station)
+                - link "Google Maps " [ref=f3e1390] [cursor=pointer]:
+                  - /url: https://www.google.com/maps/search/?api=1&query=Coder+%26+AccoTax,+25(10/A)+Shibtala+Road,+Nona+Chandan+Pukur,+Barrackpore,+Kolkata+700122
+                  - generic [ref=f3e1391]: Google Maps
+                  - generic [ref=f3e1392]: 
+              - iframe [ref=f3e1394]
+          - generic [ref=f3e1396]:
+            - generic [ref=f3e1397]:
+              - generic [ref=f3e1398]:
+                - generic [ref=f3e1399]: ⚡ Quick Response
+                - heading "Send an Inquiry" [level=3] [ref=f3e1401]
+                - paragraph [ref=f3e1402]: Submit your query below and our team will get back to you within 24 hours.
+              - generic [ref=f3e1403]: 
+            - generic [ref=f3e1405]:
+              - generic [ref=f3e1406]:
+                - generic [ref=f3e1407]: Full Name *
+                - generic [ref=f3e1408]:
+                  - generic: 
+                  - textbox "Full Name *" [ref=f3e1409]:
+                    - /placeholder: e.g. Rahul Sharma
+              - generic [ref=f3e1410]:
+                - generic [ref=f3e1411]:
+                  - generic [ref=f3e1412]: Email Address (Optional)
+                  - generic [ref=f3e1413]:
+                    - generic: 
+                    - textbox "Email Address (Optional)" [ref=f3e1414]:
+                      - /placeholder: name@example.com
+                - generic [ref=f3e1415]:
+                  - generic [ref=f3e1416]: Phone / WhatsApp (Optional)
+                  - generic [ref=f3e1417]:
+                    - generic: 
+                    - textbox "Phone / WhatsApp (Optional)" [ref=f3e1418]:
+                      - /placeholder: e.g. +91 98765 43210
+              - generic [ref=f3e1419]:
+                - generic [ref=f3e1420]: Course of Interest *
+                - generic [ref=f3e1421]:
+                  - generic: 
+                  - combobox "Course of Interest *" [ref=f3e1422] [cursor=pointer]:
+                    - option "-- Choose a Course / Domain * --" [selected]
+                    - option "Full Stack Web Development (MERN / React)"
+                    - option "Python Programming & AI / Data Science"
+                    - option "C / C++ Programming & DSA"
+                    - option "Frontend Web Design (HTML, CSS, JS, Tailwind)"
+                    - option "Tally Prime with GST & e-Filing"
+                    - option "Professional Accounting & Taxation (Income Tax, TDS)"
+                    - option "Advanced Excel & Office Financial Analytics"
+                    - option "ICSE / ISC Java & Computer Applications"
+                    - option "CBSE / State Board Computer Science (Class 9 - 12)"
+                    - option "BCA / B.Tech / MCA Academic Coaching & Projects"
+                    - option "SQL, MySQL & Database Administration"
+                    - option "Other Certification / General Inquiry"
+                  - generic: 
+              - generic [ref=f3e1423]:
+                - generic [ref=f3e1424]:
+                  - generic [ref=f3e1425]: Message / Specific Questions (Optional)
+                  - generic [ref=f3e1426]: 0 / 2000
+                - generic [ref=f3e1427]:
+                  - generic: 
+                  - textbox "Message / Specific Questions (Optional)" [ref=f3e1428]:
+                    - /placeholder: Tell us about your learning goals, current background, preferred batch timing, or any questions...
+              - button " Submit Course Inquiry" [ref=f3e1429] [cursor=pointer]:
+                - generic [ref=f3e1430]: 
+                - generic [ref=f3e1431]: Submit Course Inquiry
+              - paragraph [ref=f3e1432]:
+                - generic [ref=f3e1433]: 
+                - generic [ref=f3e1434]: We respect your privacy. No spam or unsolicited calls.
+      - generic [ref=f3e1435]:
+        - generic [ref=f3e1437]:
+          - generic [ref=f3e1438]:
+            - generic [ref=f3e1439]:
+              - img "Coder & AccoTax" [ref=f3e1440]
+              - generic [ref=f3e1441]:
+                - text: Coder & AccoTax
+                - paragraph [ref=f3e1442]: ISO 9001:2015 Certified
+            - paragraph [ref=f3e1443]: Barrackpore's trusted center of excellence for full stack development, Python, practical accounting, taxation, and board curriculum since 1998.
+            - generic [ref=f3e1444]:
+              - generic [ref=f3e1445]: 
+              - generic [ref=f3e1446]: 28+ Years of Academic Trust
+            - generic [ref=f3e1447]:
+              - link "Official Facebook Page" [ref=f3e1448] [cursor=pointer]:
+                - /url: https://www.facebook.com/profile.php?id=61561702110617
+                - generic [ref=f3e1449]: 
+                - generic [ref=f3e1450]: Facebook
+              - link "Official Instagram Page" [ref=f3e1451] [cursor=pointer]:
+                - /url: https://www.instagram.com/codernaccotax
+                - generic [ref=f3e1452]: 
+                - generic [ref=f3e1453]: Instagram
+          - generic [ref=f3e1454]:
+            - heading " Explore Links" [level=4] [ref=f3e1455]:
+              - generic [ref=f3e1456]: 
+              - generic [ref=f3e1457]: Explore Links
+            - list [ref=f3e1458]:
+              - listitem [ref=f3e1459]:
+                - link "Home" [ref=f3e1460] [cursor=pointer]:
+                  - /url: /#top
+              - listitem [ref=f3e1461]:
+                - link "About Us" [ref=f3e1462] [cursor=pointer]:
+                  - /url: /#about
+              - listitem [ref=f3e1463]:
+                - link "All Courses & Programs" [ref=f3e1464] [cursor=pointer]:
+                  - /url: /#courses
+              - listitem [ref=f3e1465]:
+                - link "Instructors & Faculty" [ref=f3e1466] [cursor=pointer]:
+                  - /url: /#teachers
+              - listitem [ref=f3e1467]:
+                - link "Corporate Services" [ref=f3e1468] [cursor=pointer]:
+                  - /url: /#services
+              - listitem [ref=f3e1469]:
+                - link "Admissions & Contact" [ref=f3e1470] [cursor=pointer]:
+                  - /url: /#contact
+          - generic [ref=f3e1471]:
+            - heading " Popular Tracks" [level=4] [ref=f3e1472]:
+              - generic [ref=f3e1473]: 
+              - generic [ref=f3e1474]: Popular Tracks
+            - list [ref=f3e1475]:
+              - listitem [ref=f3e1476]:
+                - link "Full Stack Web Dev (React + Node)" [ref=f3e1477] [cursor=pointer]:
+                  - /url: /courses/web-development
+              - listitem [ref=f3e1478]:
+                - link "Python & Data Analytics" [ref=f3e1479] [cursor=pointer]:
+                  - /url: /courses/python-programming
+              - listitem [ref=f3e1480]:
+                - link "GST Return Filing & Compliance" [ref=f3e1481] [cursor=pointer]:
+                  - /url: /courses/gst-filing
+              - listitem [ref=f3e1482]:
+                - link "TDS & Income Tax Returns" [ref=f3e1483] [cursor=pointer]:
+                  - /url: /courses/tds-income-tax
+              - listitem [ref=f3e1484]:
+                - link "TallyPrime & Practical Accounting" [ref=f3e1485] [cursor=pointer]:
+                  - /url: /courses/tally-accounting
+              - listitem [ref=f3e1486]:
+                - link "All Courses & Programs →" [ref=f3e1487] [cursor=pointer]:
+                  - /url: /#courses
+          - generic [ref=f3e1488]:
+            - heading " Institute Hub" [level=4] [ref=f3e1489]:
+              - generic [ref=f3e1490]: 
+              - generic [ref=f3e1491]: Institute Hub
+            - generic [ref=f3e1492]:
+              - paragraph [ref=f3e1493]: Ground Floor, 25(10/A) Shibtala Road, Nona Chandan Pukur, Barrackpore, Kolkata - 700122
+              - paragraph [ref=f3e1494]:
+                - strong [ref=f3e1495]: "Phone Support:"
+                - link "+91 94324 56083" [ref=f3e1496] [cursor=pointer]:
+                  - /url: tel:9432456083
+                - text: /
+                - link "+91 70037 56860" [ref=f3e1497] [cursor=pointer]:
+                  - /url: tel:7003756860
+              - paragraph [ref=f3e1498]:
+                - strong [ref=f3e1499]: "Email Inquiries:"
+                - link "info.codenaccotax@co.in" [ref=f3e1500] [cursor=pointer]:
+                  - /url: mailto:info.codenaccotax@co.in
+        - generic [ref=f3e1502]:
+          - paragraph [ref=f3e1503]: © 2026 Coder & AccoTax. All rights reserved.
+          - link "Back to top" [ref=f3e1505] [cursor=pointer]:
+            - /url: /#top
+            - generic [ref=f3e1506]: Back to Top
+            - generic [ref=f3e1507]: 

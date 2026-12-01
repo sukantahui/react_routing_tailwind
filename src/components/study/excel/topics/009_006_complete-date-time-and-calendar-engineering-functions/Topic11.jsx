@@ -142,7 +142,7 @@ export default function Topic11() {
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
               <span className="text-sky-400 text-base font-bold">✓</span>
-              <span><strong>Production Pattern:</strong> =WEEKDAY(A2, 2) >= 6 (Identifies Sat/Sun Weekend)</span>
+              <span><strong>Production Pattern:</strong> =WEEKDAY(A2, 2) &gt;= 6 (Identifies Sat/Sun Weekend)</span>
             </div>
           </div>
         </header>
@@ -394,7 +394,7 @@ export default function Topic11() {
                 The Superiority of Return Type 2 for Weekend Logic
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-                Why Return Type 2 simplifies weekend conditional formatting from a clumsy OR to a clean >=
+                Why Return Type 2 simplifies weekend conditional formatting from a clumsy OR to a clean &gt;=
               </p>
             </div>
           </div>
@@ -441,7 +441,7 @@ export default function Topic11() {
             <span className="text-sky-400">📐</span> Visual Semantic Architecture & Flow Diagram
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
-            Return Type 2 mapping Monday through Sunday, placing weekends conveniently at >= 6.
+            Return Type 2 mapping Monday through Sunday, placing weekends conveniently at &gt;= 6.
           </p>
 
           <div className="bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-800 flex justify-center overflow-x-auto">
@@ -546,7 +546,7 @@ export default function Topic11() {
                 {"Factory workers performing shifts on Saturday or Sunday earn 2.0x base wage rate in cell C2; weekday shifts earn standard 1.0x pay."}
               </p>
               <div className="p-3.5 rounded-xl bg-slate-900/90 font-mono text-xs text-indigo-300 space-y-1.5 border border-slate-800">
-                <div className="text-slate-500 text-[11px]">// Test WEEKDAY >= 6 under Return Type 2</div>
+                <div className="text-slate-500 text-[11px]">// Test WEEKDAY &gt;= 6 under Return Type 2</div>
                 <div className="text-emerald-300 font-bold">{"=C2 * IF(WEEKDAY(A2, 2) >= 6, 2.0, 1.0)"}</div>
                 <div className="text-slate-400 text-[11px] pt-1 border-t border-slate-800/60">
                   <span className="text-amber-300 font-semibold">Yields:</span> {"INR 2,400.00 (double pay for Saturday shift)"}
@@ -676,7 +676,7 @@ export default function Topic11() {
             </div>
 
             <div key="1" className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <span className="text-indigo-400 font-bold">Step 2: Apply the >= 6 Weekend Filter</span>
+              <span className="text-indigo-400 font-bold">Step 2: Apply the &gt;= 6 Weekend Filter</span>
               <p>{"Because Saturday is 6 and Sunday is 7, testing >= 6 isolates both weekend days instantly."}</p>
               <div className="p-2.5 rounded bg-slate-900 font-mono text-xs text-indigo-300 whitespace-pre-line">{"=WEEKDAY(A2, 2) >= 6"}</div>
             </div>

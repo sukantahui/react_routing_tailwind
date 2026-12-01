@@ -61,7 +61,7 @@ export default function Topic11() {
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">NOT IN: True if the column value does NOT match any item in the list: '(column <> val1 AND column <> val2)'.</span>
+            <span className="text-sm text-slate-300">NOT IN: True if the column value does NOT match any item in the list: '(column &lt;&gt; val1 AND column &lt;&gt; val2)'.</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
@@ -109,7 +109,7 @@ SELECT * FROM Orders WHERE OrderId IN (1001, 1005, 1009);`}
           <h2 className="text-lg font-bold">CBSE Board Exam Traps & Common Examiner Pitfalls</h2>
         </div>
         <p className="text-sm text-amber-200/90 leading-relaxed">
-          Always pay attention to string quoting and clause ordering: FROM -> WHERE -> ORDER BY.
+          Always pay attention to string quoting and clause ordering: FROM &rarr; WHERE &rarr; ORDER BY.
         </p>
       </section>
 

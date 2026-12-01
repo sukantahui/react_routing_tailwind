@@ -65,7 +65,7 @@ export default function Topic7() {
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">CBSE Exam Classic: Formatted display with column headers using string formatting: f"{row[0]:<10}{row[1]:<25}{row[2]:>8.2f}".</span>
+            <span className="text-sm text-slate-300">CBSE Exam Classic: Formatted display with column headers using string formatting: {"f\"{row[0]:<10}{row[1]:<25}{row[2]:>8.2f}\""}.</span>
           </div>
         </div>
       </section>

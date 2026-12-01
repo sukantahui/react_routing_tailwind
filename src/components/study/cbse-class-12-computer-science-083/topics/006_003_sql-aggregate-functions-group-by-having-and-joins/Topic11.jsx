@@ -53,7 +53,7 @@ export default function Topic11() {
           
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Join condition belongs in the WHERE clause alongside any filtering criteria: 'WHERE E.DeptId = D.DeptId AND E.Salary > 50000'.</span>
+            <span className="text-sm text-slate-300">Join condition belongs in the WHERE clause alongside any filtering criteria: 'WHERE E.DeptId = D.DeptId AND E.Salary &gt; 50000'.</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />

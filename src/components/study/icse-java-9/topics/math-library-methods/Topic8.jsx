@@ -69,8 +69,8 @@ const Topic8 = () => {
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
               <li>Return Type: Matches argument type (e.g. int for int, double for double).</li>
-              <li>Mixed Types: int is widened to double: Math.min(5, 7.5) -> 5.0.</li>
-              <li>Negatives: More negative number is smaller (Math.min(-15, -28) -> -28).</li>
+              <li>Mixed Types: int is widened to double: Math.min(5, 7.5) &rarr; 5.0.</li>
+              <li>Negatives: More negative number is smaller (Math.min(-15, -28) &rarr; -28).</li>
               <li>Three Numbers: Compare via nesting: Math.min(a, Math.min(b, c)).</li>
               <li>Signed Zero: -0.0 is strictly considered smaller than 0.0.</li>
             </ul>

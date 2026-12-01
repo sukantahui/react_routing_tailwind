@@ -82,7 +82,7 @@ const Topic3 = () => {
           <div className="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-bold text-emerald-400 text-sm">Classroom Scenario</h3>
             <p>
-              Debangshu from Barrackpore extracts file extensions (e.g. 'Project.java' -> 'java') using lastIndexOf('.').
+              Debangshu from Barrackpore extracts file extensions (e.g. 'Project.java' &rarr; 'java') using lastIndexOf('.').
             </p>
             <p>
               Mastering this method prototype is essential for passing ICSE Section A questions and constructing robust Section B algorithms.

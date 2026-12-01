@@ -28,7 +28,7 @@ const TopicVisualDiagram = () => {
           
           <rect x="60" y="70" width="310" height="65" rx="8" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
           <text x="215" y="95" fill="#38bdf8" fontSize="11" textAnchor="middle">Compare: arr[j].compareTo(arr[j+1])</text>
-          <text x="215" y="120" fill="#ffffff" fontSize="13" textAnchor="middle">"Kolkata".compareTo("Barrackpore") > 0</text>
+          <text x="215" y="120" fill="#ffffff" fontSize="13" textAnchor="middle">"Kolkata".compareTo("Barrackpore") &gt; 0</text>
 
           <path d="M 380 102 L 440 102" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#arrow)" />
           <text x="410" y="94" fill="#f59e0b" fontSize="10" textAnchor="middle">swap</text>

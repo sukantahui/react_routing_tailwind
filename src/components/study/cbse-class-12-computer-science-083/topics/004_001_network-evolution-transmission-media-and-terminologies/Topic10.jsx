@@ -158,7 +158,7 @@ export default function Topic10() {
           <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 text-purple-400 font-bold">
               <CheckCircle2 size={20} />
-              <span>Rule 4: Remote Island / Mining Camp (> 100km)</span>
+              <span>Rule 4: Remote Island / Mining Camp (&gt; 100km)</span>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed">
               Suggest <strong className="text-white">Satellite Communication (VSAT)</strong>. Justify with ubiquitous worldwide reach independent of terrestrial terrain, wire lines, or cellular towers.

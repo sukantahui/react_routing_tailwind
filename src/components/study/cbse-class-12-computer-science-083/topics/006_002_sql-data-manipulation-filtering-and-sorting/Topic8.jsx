@@ -47,7 +47,7 @@ export default function Topic8() {
           <span>Compound Conditions with Logical Connectives</span>
         </h2>
         <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
-          Logical operators combine multiple search conditions into compound predicates. Understanding precedence (NOT > AND > OR) is vital for CBSE exams.
+          Logical operators combine multiple search conditions into compound predicates. Understanding precedence (NOT &gt; AND &gt; OR) is vital for CBSE exams.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           
@@ -110,7 +110,7 @@ WHERE (Dept = 'Sales' OR Dept = 'HR') AND Salary > 50000;`}
           <h2 className="text-lg font-bold">CBSE Board Exam Traps & Common Examiner Pitfalls</h2>
         </div>
         <p className="text-sm text-amber-200/90 leading-relaxed">
-          Always pay attention to string quoting and clause ordering: FROM -> WHERE -> ORDER BY.
+          Always pay attention to string quoting and clause ordering: FROM &rarr; WHERE &rarr; ORDER BY.
         </p>
       </section>
 

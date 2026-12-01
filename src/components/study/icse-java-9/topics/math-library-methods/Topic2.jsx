@@ -66,7 +66,7 @@ const Topic2 = () => {
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-              <li>Return Type: ALWAYS 'double' (e.g. Math.cbrt(27) -> 3.0).</li>
+              <li>Return Type: ALWAYS 'double' (e.g. Math.cbrt(27) &rarr; 3.0).</li>
               <li>Negative Numbers: Math.cbrt(-8) evaluates to -2.0 (NOT NaN, because (-2)^3 = -8).</li>
               <li>Zero Value: Math.cbrt(0) safely evaluates to 0.0.</li>
               <li>Narrowing: Store into int using explicit type cast: int r = (int) Math.cbrt(x);</li>

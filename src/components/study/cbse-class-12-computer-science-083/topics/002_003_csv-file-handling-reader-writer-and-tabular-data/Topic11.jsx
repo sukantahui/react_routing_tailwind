@@ -13,8 +13,8 @@ import {
   Play,
   Pause
 } from "lucide-react";
-import FAQTemplate from "../../common/FAQTemplate";
-import PlainTextPrint from "../../common/PlainTextPrint";
+import FAQTemplate from "../../../../../common/FAQTemplate";
+import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import { samplePaperSets } from "./topic11_files/sample_paper_sets.js";
 import { questions } from "./topic11_files/topic11_questions.js";
 import noteText from "./topic11_files/topic11_note.txt?raw";

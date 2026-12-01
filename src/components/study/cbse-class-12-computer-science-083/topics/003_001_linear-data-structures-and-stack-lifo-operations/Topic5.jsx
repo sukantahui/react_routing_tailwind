@@ -124,7 +124,7 @@ export default function Topic5() {
           role="Senior Computer Science Educator"
           school="Coder & AccoTax, Barrackpore"
           experience="25+ Years Experience in CBSE & Vocational CS Training"
-          tip="In board exams, read carefully whether the question asks you to 'return the deleted item' or 'display the deleted item'. If it asks to return, write 'return stk.pop()'. If it asks to display, write 'print("Deleted item:", stk.pop())'. Matching the exact wording avoids minor mark deductions!"
+          tip="In board exams, read carefully whether the question asks you to 'return the deleted item' or 'display the deleted item'. If it asks to return, write 'return stk.pop()'. If it asks to display, write 'print(&quot;Deleted item:&quot;, stk.pop())'. Matching the exact wording avoids minor mark deductions!"
         />
 
         {/* 7. Downloadable Revision Notes */}

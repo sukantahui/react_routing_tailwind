@@ -57,11 +57,11 @@ export default function Topic6() {
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">HAVING operates on summary groups and CAN contain aggregate functions: e.g. 'HAVING COUNT(*) > 5'.</span>
+            <span className="text-sm text-slate-300">HAVING operates on summary groups and CAN contain aggregate functions: e.g. 'HAVING COUNT(*) &gt; 5'.</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Execution Order: WHERE filters tuples -> GROUP BY creates groups -> HAVING filters groups.</span>
+            <span className="text-sm text-slate-300">Execution Order: WHERE filters tuples &rarr; GROUP BY creates groups &rarr; HAVING filters groups.</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />

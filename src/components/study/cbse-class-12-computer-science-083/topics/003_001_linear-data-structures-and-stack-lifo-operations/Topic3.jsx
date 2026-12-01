@@ -127,7 +127,7 @@ export default function Topic3() {
           role="Senior Computer Science Educator"
           school="Coder & AccoTax, Barrackpore"
           experience="25+ Years Experience in CBSE & Vocational CS Training"
-          tip="In board coding questions where you must write def Pop(stk) or def Peek(stk), ALWAYS start with the empty check: 'if len(stk) == 0: print("Underflow"); return None'. Never jump straight to stk.pop()! Examiners check this first before anything else."
+          tip="In board coding questions where you must write def Pop(stk) or def Peek(stk), ALWAYS start with the empty check: 'if len(stk) == 0: print(&quot;Underflow&quot;); return None'. Never jump straight to stk.pop()! Examiners check this first before anything else."
         />
 
         {/* 6. Downloadable Revision Notes */}

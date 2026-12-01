@@ -114,9 +114,9 @@ export default function Topic11() {
                 <tr><th className="p-2 border border-slate-700 text-amber-300">EmpId (PK)</th><th className="p-2 border border-slate-700">Name</th><th className="p-2 border border-slate-700 text-indigo-300">DeptId (FK)</th></tr>
               </thead>
               <tbody className="divide-y divide-slate-800 text-slate-300">
-                <tr><td className="p-2">101</td><td className="p-2">Amit</td><td className="p-2 text-emerald-300 font-bold">10 -> Valid</td></tr>
-                <tr><td className="p-2">102</td><td className="p-2">Pooja</td><td className="p-2 text-emerald-300 font-bold">20 -> Valid</td></tr>
-                <tr><td className="p-2">103</td><td className="p-2">Sneha</td><td className="p-2 text-slate-400 font-bold">NULL -> Valid</td></tr>
+                <tr><td className="p-2">101</td><td className="p-2">Amit</td><td className="p-2 text-emerald-300 font-bold">10 &rarr; Valid</td></tr>
+                <tr><td className="p-2">102</td><td className="p-2">Pooja</td><td className="p-2 text-emerald-300 font-bold">20 &rarr; Valid</td></tr>
+                <tr><td className="p-2">103</td><td className="p-2">Sneha</td><td className="p-2 text-slate-400 font-bold">NULL &rarr; Valid</td></tr>
               </tbody>
             </table>
           </div>

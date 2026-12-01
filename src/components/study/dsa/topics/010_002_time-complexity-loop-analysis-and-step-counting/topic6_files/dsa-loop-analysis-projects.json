@@ -3,7 +3,12 @@
   "subject": "Data Structures & Algorithms in C",
   "board": "University & Industrial Standards",
   "class": "Computer Science Core / BCA / B.Tech",
-  "tools": ["GCC Compiler", "VS Code", "GDB Debugger", "Valgrind"],
+  "tools": [
+    "GCC Compiler",
+    "VS Code",
+    "GDB Debugger",
+    "Valgrind"
+  ],
   "institute": {
     "author": "Sukanta Hui",
     "name": "Coder & AccoTax",
@@ -14,13 +19,121 @@
       "projectId": "LOOP_001",
       "title": "Single Loop Linear Step Counter and Time Complexity Profiler",
       "difficulty": "Beginner",
-      "description": "Demonstrates O(N) linear time complexity step counting in a single loop traversal.",
-      "learningOutcome": "Step Counting, O(N) Profiling",
-      "exampleText": "N = 100",
-      "exampleOutput": "--- Single Loop Profiler ---\nTotal Steps Executed: 100",
-      "logicExplanation": "1. **Single Loop**: Loop runs N times.\n2. **Step Count**: Total execution steps = N.",
+      "description": "In algorithm analysis, time complexity is fundamentally measured by counting the number of basic operations (comparisons, additions, assignments) executed as a function of the input size N. In this project, you will write a C program that inspects a basic single loop (for i = 0 to N-1). You will instrument the loop with an explicit step counter variable that increments on every single iteration. Running this for multiple values of N (e.g., 10, 50, 100, 1000) directly proves that the step count scales linearly in direct proportion to N, confirming the formal asymptotic bound of Theta(N).",
+      "learningOutcome": "Basic Operation Step Counting, Linear Loop Mechanics & Theta(N) Verification",
+      "exampleText": "Input N = 100",
+      "exampleOutput": "--- Single Loop Step Counter Profiler ---\nTesting N = 10 -> Steps Executed: 10 (Ratio Steps/N = 1.00)\nTesting N = 50 -> Steps Executed: 50 (Ratio Steps/N = 1.00)\nTesting N = 100 -> Steps Executed: 100 (Ratio Steps/N = 1.00)\nConclusion: Execution steps scale strictly as f(N) = N -> Theta(N) Linear Time.",
+      "logicExplanation": "1. **Loop Invariant**: Loop variable `i` starts at 0 and increments by 1 on each step.\n2. **Termination Condition**: Loop halts when `i == N`.\n3. **Step Summation**: Sum from `i = 0` to `N - 1` of 1 operation = N steps.",
       "answerFile": "./answers/answer1.c",
-      "codeExplanation": "1. `count_steps()`: Tracks loop iteration counts."
+      "codeExplanation": "1. `profile_single_loop(int n)`: Iterates from 0 to n-1 while incrementing `step_count`.\n2. Computes the ratio `step_count / n` to empirically verify linear scaling."
+    },
+    {
+      "projectId": "LOOP_002",
+      "title": "Independent 2D Nested Loops & Matrix Grid Cell Step Counter",
+      "difficulty": "Beginner",
+      "description": "When loops are nested and the inner loop boundaries do not depend on the outer loop index, the loops are called independent nested loops. In this project, you will analyze a nested 2D loop simulating a matrix or grid traversal where the outer loop iterates R times (rows) and the inner loop iterates C times (columns). By tracking total inner steps executed, your program empirically confirms the product rule: Total Steps = R * C = O(R * C), which simplifies to Theta(N^2) for a square N x N matrix.",
+      "learningOutcome": "Product Rule of Nested Loops, Matrix Traversal Complexity & Theta(N^2)",
+      "exampleText": "Input Rows R = 10, Columns C = 20",
+      "exampleOutput": "--- Independent Nested Loops Step Counter ---\nMatrix Dimensions: 10 Rows x 20 Cols\nTotal Iteration Steps: 200\nFormula: R * C = 10 * 20 = 200 steps\nEmpirical Step Match: EXACT (Theta(R * C))",
+      "logicExplanation": "1. **Independence**: For every iteration of outer loop `i`, inner loop `j` runs exactly `C` times.\n2. **Double Summation**: Sum_{i=0}^{R-1} (Sum_{j=0}^{C-1} 1) = Sum_{i=0}^{R-1} C = R * C.",
+      "answerFile": "./answers/answer2.c",
+      "codeExplanation": "1. Outer loop runs from `i = 0` to `rows - 1`.\n2. Inner loop runs from `j = 0` to `cols - 1`.\n3. Total step counter increments inside inner body, proving product `R * C`."
+    },
+    {
+      "projectId": "LOOP_003",
+      "title": "Dependent Triangular Nested Loop Step Formula (Gaussian Summation)",
+      "difficulty": "Intermediate",
+      "description": "In elementary comparison sorting algorithms like Bubble Sort and Selection Sort, the inner loop depends directly on the outer loop index (e.g., for j = i + 1 to N-1). This creates a decreasing triangular iteration pattern. In this project, you will construct a C step profiler that counts the exact number of operations executed in such dependent loops. Your program will evaluate the historic Gaussian triangular formula N(N-1)/2 and compare the mathematical prediction with the runtime step counter, proving why these algorithms run in Theta(N^2) despite the shrinking inner loop.",
+      "learningOutcome": "Dependent Loops, Arithmetic Progressions & Gauss Formula N(N-1)/2",
+      "exampleText": "Input N = 10",
+      "exampleOutput": "--- Triangular Nested Loop Step Counter ---\nArray Size N = 10\nPass 0: Inner steps = 9\nPass 1: Inner steps = 8\n...\nPass 8: Inner steps = 1\nTotal Runtime Steps: 45\nTheoretical Gauss Formula: 10 * 9 / 2 = 45 steps\nMatch Status: 100% IDENTICAL (Theta(N^2))",
+      "logicExplanation": "1. **Decreasing Horizon**: For outer index `i`, inner loop executes `(N - 1 - i)` times.\n2. **Arithmetic Series**: Sum_{i=0}^{N-2} (N - 1 - i) = (N - 1) + (N - 2) + ... + 1 = N(N - 1) / 2.\n3. **Asymptotic Order**: (N^2 - N) / 2 = 0.5 N^2 - 0.5 N = Theta(N^2).",
+      "answerFile": "./answers/answer3.c",
+      "codeExplanation": "1. Nested loop tracks outer passes and accumulates inner iterations.\n2. Computes theoretical Gauss sum and prints comparison."
+    },
+    {
+      "projectId": "LOOP_004",
+      "title": "Multiplicative Step Jumps & Logarithmic Growth Profiler (i *= 2)",
+      "difficulty": "Intermediate",
+      "description": "When a loop variable does not increase by a constant addition (i++) but instead doubles on each iteration (i *= 2), the total number of iterations collapses drastically! In this project, you will build a logarithmic loop analyzer in C. Starting from i = 1, the loop doubles i until i exceeds N. Your program records each step, the value of i, and computes floor(log2(N)) + 1. Testing with massive values of N (e.g., 1,000,000) demonstrates why logarithmic algorithms are extraordinarily fast (requiring only 20 steps for 1 million items).",
+      "learningOutcome": "Logarithmic Step Counting, Multiplicative Indices & O(log N) Mechanics",
+      "exampleText": "Input N = 1000000",
+      "exampleOutput": "--- Logarithmic Step Counter (i *= 2) ---\nN = 1,000,000\nStep 1: i = 1\nStep 2: i = 2\nStep 3: i = 4\n...\nStep 20: i = 524288\nTotal Steps Executed: 20\nTheoretical floor(log2(N)) + 1 = 19 + 1 = 20 steps\nComparison: Linear would take 1,000,000 steps; Log takes only 20!",
+      "logicExplanation": "1. **Multiplication Sequence**: Values taken by `i` are 2^0, 2^1, 2^2, ..., 2^k.\n2. **Halting Invariant**: Loop terminates when 2^k > N, meaning k = floor(log2 N) + 1.\n3. **Complexity Class**: Theta(log N).",
+      "answerFile": "./answers/answer4.c",
+      "codeExplanation": "1. `profile_log_loop(int n)`: Iterates while `i <= n`, multiplying `i *= 2`.\n2. Records step count and compares with `log2(n)`."
+    },
+    {
+      "projectId": "LOOP_005",
+      "title": "Square Root Step Bounding for Fast Primality Verification (i * i <= N)",
+      "difficulty": "Intermediate",
+      "description": "Checking whether an integer N is prime by testing all divisors up to N-1 takes O(N) time. However, every composite number N must have at least one factor less than or equal to sqrt(N). In this project, you will implement and analyze the famous square root loop idiom in C: for (int i = 2; i * i <= N; i++). Your program benchmarks step counts between the naive O(N) approach and the optimized O(sqrt(N)) bound for large numbers (e.g., N = 100,000,007), showing an empirical 10,000x reduction in execution steps.",
+      "learningOutcome": "Square Root Loop Bounding (O(sqrt(N))) & Divisor Symmetry Invariants",
+      "exampleText": "Testing Primality for N = 1000003",
+      "exampleOutput": "--- Square Root Primality Step Counter ---\nCandidate Number: 1000003\nNaive Linear Limit: 1,000,002 steps\nSquare Root Limit (i * i <= N): 1,000 steps\nActual Steps Run: 1,000\nResult: 1000003 is PRIME!\nEfficiency Gain: 1000x fewer steps!",
+      "logicExplanation": "1. **Factor Complementarity**: If `d` divides `N`, then `N/d` also divides `N`. If both were > sqrt(N), their product would exceed `N`.\n2. **Loop Condition**: `i * i <= N` is equivalent to `i <= sqrt(N)` without floating-point overhead.\n3. **Step Count**: Total steps <= sqrt(N) = O(sqrt(N)).",
+      "answerFile": "./answers/answer5.c",
+      "codeExplanation": "1. Evaluates loop condition `i * i <= n` using integer arithmetic.\n2. Counts steps and displays primality status."
+    },
+    {
+      "projectId": "LOOP_006",
+      "title": "Harmonic Progression Loop Step Counter (Sieve of Eratosthenes)",
+      "difficulty": "Advanced",
+      "description": "In algorithms where the inner loop step size is tied to the outer loop value (for j = i; j <= N; j += i), the total number of operations forms a Harmonic Series: N/2 + N/3 + N/4 + ... + N/N = N * (1/2 + 1/3 + ... + 1/N). Mathematically, the sum of the harmonic series equals ln(N) + Euler's constant gamma. In this project, you will implement the inner step counter of the Sieve of Eratosthenes and prove empirically that the total step count grows strictly as Theta(N log N).",
+      "learningOutcome": "Harmonic Series Analysis, Sieve Inner Stepping & Theta(N log N)",
+      "exampleText": "Input N = 1000",
+      "exampleOutput": "--- Harmonic Series Loop Step Counter ---\nUpper Bound N = 1000\nOuter i = 2 -> Inner Steps = 500\nOuter i = 3 -> Inner Steps = 333\nOuter i = 4 -> Inner Steps = 250\n...\nTotal Accumulated Steps: 6069\nTheoretical N * ln(N) = 1000 * 6.907 = 6907\nComplexity Verified: Theta(N log N)",
+      "logicExplanation": "1. **Inner Iterations**: For each `i`, inner loop runs `floor(N / i)` times.\n2. **Harmonic Sum**: Sum_{i=2}^{N} (N / i) = N * Sum_{i=2}^{N} (1 / i) = N * (ln N + gamma - 1).\n3. **Asymptotic Order**: Theta(N log N).",
+      "answerFile": "./answers/answer6.c",
+      "codeExplanation": "1. Outer loop runs from 2 to n; inner loop steps by `i`.\n2. Tracks total inner steps and compares with logarithmic harmonic sum."
+    },
+    {
+      "projectId": "LOOP_007",
+      "title": "Early-Exit Break Condition: Best-Case O(1) vs Worst-Case O(N)",
+      "difficulty": "Beginner",
+      "description": "Not all loops execute their full iteration limit! In algorithms like Linear Search or early-exit validation checks, a conditional `break` statement can terminate the loop prematurely. In this project, you will build a diagnostic harness that demonstrates the divergence between Best-Case, Average-Case, and Worst-Case time complexity. You will measure step counts when the target key is located at index 0 (Best: 1 step), in the middle (Average: N/2 steps), and absent entirely (Worst: N steps).",
+      "learningOutcome": "Best/Worst/Average Asymptotic Cases & Early Break Diagnostics",
+      "exampleText": "Array Size N = 1000, Search Keys: [arr[0], arr[500], Missing]",
+      "exampleOutput": "--- Early-Exit Step Diagnostics (N = 1000) ---\nKey at Index 0   -> Steps: 1   (Best Case: Omega(1))\nKey at Index 500 -> Steps: 501 (Average Case: Theta(N/2))\nKey NOT in Array -> Steps: 1000 (Worst Case: O(N))\nConclusion: Best and Worst case complexities differ by a factor of N!",
+      "logicExplanation": "1. **Early Termination**: `if (arr[i] == target) break;` halts immediately on match.\n2. **Best Case**: Target found at index 0 -> 1 iteration -> Omega(1).\n3. **Worst Case**: Target absent -> N iterations -> O(N).\n4. **Average Case**: Under uniform distribution, expected iterations = (N + 1) / 2 = Theta(N).",
+      "answerFile": "./answers/answer7.c",
+      "codeExplanation": "1. Performs linear search with counter.\n2. Tests 3 distinct scenarios and prints step count comparison."
+    },
+    {
+      "projectId": "LOOP_008",
+      "title": "Arbitrary Base Multiplicative Step Jumps (i *= k)",
+      "difficulty": "Intermediate",
+      "description": "While binary multiplication (i *= 2) yields base-2 logarithms, incrementing the multiplier (e.g., i *= 3, i *= 5, or i *= 10) changes the logarithmic base. In this project, you will write a generalized step-counting loop for any base k. By running simulations for k = 2, 3, 5, and 10 with N = 1,000,000, you will confirm that the step count equals floor(log_k(N)) + 1. Furthermore, your program proves the Change-of-Base theorem in CS: all logarithmic bases differ only by a constant multiplier and belong to the same complexity class O(log N).",
+      "learningOutcome": "Arbitrary Base Logarithms, Change of Base & Constant Multiplier Invariance",
+      "exampleText": "Input N = 1000000, Multipliers k = [2, 3, 5, 10]",
+      "exampleOutput": "--- Arbitrary Multiplier Step Analyzer (N = 1,000,000) ---\nBase k = 2  -> Steps: 20 (log2(10^6) = 19.93)\nBase k = 3  -> Steps: 13 (log3(10^6) = 12.57)\nBase k = 5  -> Steps: 9  (log5(10^6) = 8.58)\nBase k = 10 -> Steps: 6  (log10(10^6) = 6.00)\nAll configurations run in O(log N) time!",
+      "logicExplanation": "1. **Generalized Sequence**: `i` takes values k^0, k^1, k^2, ..., k^p <= N.\n2. **Formula**: p = floor(log_k N) + 1.\n3. **Asymptotic Equivalence**: log_k N = log2 N / log2 k = c * log2 N = Theta(log N).",
+      "answerFile": "./answers/answer8.c",
+      "codeExplanation": "1. Runs loops with different step multipliers.\n2. Validates step count with mathematical formula for each base."
+    },
+    {
+      "projectId": "LOOP_009",
+      "title": "Triple Nested Independent Loops & Cubic Step Accumulator (O(N^3))",
+      "difficulty": "Intermediate",
+      "description": "Algorithms like standard 3-loop Matrix Multiplication or 3-Sum Brute Force iterate across 3 independent nested loops (i, j, k from 0 to N-1). In this project, you will create a cubic complexity analyzer in C. You will track the cubic step explosion as N increases from 10 to 100. Seeing steps jump from 1,000 to 1,000,000 provides students with an unforgettable visual understanding of why O(N^3) algorithms become unusable for large datasets.",
+      "learningOutcome": "Cubic Complexity Explosion, Triple Nested Loops & Theta(N^3) Profiling",
+      "exampleText": "Testing N = 10, 50, 100",
+      "exampleOutput": "--- Triple Nested Loop Step Accumulator ---\nN = 10  -> Total Steps: 1,000       (10^3)\nN = 50  -> Total Steps: 125,000     (50^3)\nN = 100 -> Total Steps: 1,000,000   (100^3)\nWarning: Doubling N increases execution time by 8x! (2^3 = 8)",
+      "logicExplanation": "1. **Triple Product**: Sum_{i=0}^{N-1} Sum_{j=0}^{N-1} Sum_{k=0}^{N-1} 1 = N * N * N = N^3.\n2. **Scaling Factor**: If input size doubles (N -> 2N), steps scale by (2N)^3 = 8 N^3.",
+      "answerFile": "./answers/answer9.c",
+      "codeExplanation": "1. Triple nested loop tracks `step_count`.\n2. Computes the ratio `steps / N^3` to confirm cubic bound."
+    },
+    {
+      "projectId": "LOOP_010",
+      "title": "Amortized Two-Pointer Linear Scan (While Loop Mutation)",
+      "difficulty": "Advanced",
+      "description": "Beginners often mistakenly assume that a nested while loop inside a for loop always runs in O(N^2) time. However, in Two-Pointer sliding window techniques, the inner while loop only increments an index pointer (e.g., right or left) that NEVER resets across outer iterations! In this project, you will instrument a two-pointer sliding window loop in C. You will show that although the inner while loop sits inside an outer loop, the inner pointer increments at most N times IN TOTAL throughout the entire execution, proving an optimal amortized time complexity of O(N) rather than O(N^2).",
+      "learningOutcome": "Amortized Loop Analysis, Two-Pointer Non-Resetting Invariant & O(N) Proof",
+      "exampleText": "Array Size N = 100, Sliding Window Range Expansion",
+      "exampleOutput": "--- Amortized Two-Pointer Step Counter ---\nArray Size N = 100\nOuter Loop Iterations: 100\nTotal Inner Loop Steps across ALL outer iterations: 100\nTotal Combined Operations: 200 (2N)\nConclusion: Amortized complexity is O(N), NOT O(N^2)!",
+      "logicExplanation": "1. **Monotonic Pointer**: Inner index `right` starts at 0 and only moves forward (`right++`). It never resets.\n2. **Aggregate Bound**: `right` can increment at most `N` times before hitting array end.\n3. **Total Work**: Outer steps (N) + Inner steps (<= N) = 2N = O(N).",
+      "answerFile": "./answers/answer10.c",
+      "codeExplanation": "1. Implements two-pointer sliding window.\n2. Tracks separate counters for outer and inner steps to prove aggregate linear bound."
     }
   ]
 }

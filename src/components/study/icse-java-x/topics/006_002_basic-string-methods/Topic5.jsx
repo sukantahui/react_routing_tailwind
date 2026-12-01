@@ -62,7 +62,7 @@ const Topic5 = () => {
           toLowerCase() Method Deep Dive
         </h1>
         <p className="text-base md:text-lg text-slate-400 leading-relaxed max-w-4xl">
-          Complete exploration of public String toLowerCase(). Character ASCII shift rules (A-Z -> a-z by adding 32) and case normalization for ICSE algorithms.
+          Complete exploration of public String toLowerCase(). Character ASCII shift rules (A-Z &rarr; a-z by adding 32) and case normalization for ICSE algorithms.
         </p>
       </header>
 

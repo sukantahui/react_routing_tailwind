@@ -593,7 +593,7 @@ export default function Topic0() {
                 {"HR requires capturing an immutable check-in timestamp when an employee clicks 'Check-In' in cell B2, without having the timestamp update on subsequent days."}
               </p>
               <div className="p-3.5 rounded-xl bg-slate-900/90 font-mono text-xs text-indigo-300 space-y-1.5 border border-slate-800">
-                <div className="text-slate-500 text-[11px]">// Requires Iterative Calculation enabled (Options > Formulas > Enable iterative calculation)</div>
+                <div className="text-slate-500 text-[11px]">// Requires Iterative Calculation enabled (Options &gt; Formulas &gt; Enable iterative calculation)</div>
                 <div className="text-emerald-300 font-bold">{"=IF(B2=\"Check-In\", IF(C2=\"\", NOW(), C2), \"\")"}</div>
                 <div className="text-slate-400 text-[11px] pt-1 border-t border-slate-800/60">
                   <span className="text-amber-300 font-semibold">Yields:</span> {"46338.37500 (Displays 09:00:00 AM permanently in C2)"}

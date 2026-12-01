@@ -61,7 +61,7 @@ export default function Topic18() {
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Filter groups: HAVING COUNT(*) >= 2 or HAVING AVG(Salary) > 50000.</span>
+            <span className="text-sm text-slate-300">Filter groups: HAVING COUNT(*) &gt;= 2 or HAVING AVG(Salary) &gt; 50000.</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />

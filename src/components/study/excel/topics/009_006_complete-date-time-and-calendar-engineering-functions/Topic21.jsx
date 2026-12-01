@@ -128,7 +128,7 @@ export default function Topic21() {
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
               <span className="text-sky-400 text-base font-bold">✓</span>
-              <span><strong>Production Pattern:</strong> =A2 + 1462 (Reconcile Mac 1904 into Windows 1900) | File > Options > Advanced > Use 1904</span>
+              <span><strong>Production Pattern:</strong> =A2 + 1462 (Reconcile Mac 1904 into Windows 1900) | File &gt; Options &gt; Advanced &gt; Use 1904</span>
             </div>
           </div>
         </header>

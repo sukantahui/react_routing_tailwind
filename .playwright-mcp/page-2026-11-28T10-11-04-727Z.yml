@@ -1,0 +1,1055 @@
+- generic [active] [ref=f8e1]:
+  - generic [ref=f8e3]:
+    - banner [ref=f8e5]:
+      - generic [ref=f8e7]:
+        - link "Coder & AccoTax Coder&AccoTax ISO 9001" [ref=f8e9] [cursor=pointer]:
+          - /url: /
+          - img "Coder & AccoTax" [ref=f8e11]
+          - generic [ref=f8e13]:
+            - generic [ref=f8e14]: Coder&AccoTax
+            - generic [ref=f8e15]: ISO 9001
+        - navigation [ref=f8e17]:
+          - link "Courses" [ref=f8e18] [cursor=pointer]:
+            - /url: /#courses
+          - button "Tools " [ref=f8e20] [cursor=pointer]:
+            - generic [ref=f8e21]: Tools
+            - generic [ref=f8e22]: 
+          - button "Tutorials " [ref=f8e24] [cursor=pointer]:
+            - generic [ref=f8e25]: Tutorials
+            - generic [ref=f8e26]: 
+          - button "About " [ref=f8e28] [cursor=pointer]:
+            - generic [ref=f8e29]: About
+            - generic [ref=f8e30]: 
+        - generic [ref=f8e31]:
+          - button " ⌘K" [ref=f8e32] [cursor=pointer]:
+            - generic [ref=f8e33]: 
+            - generic [ref=f8e34]: ⌘K
+          - link "Portal Sign In" [ref=f8e35] [cursor=pointer]:
+            - /url: /login
+            - generic [ref=f8e36]: 
+            - generic [ref=f8e37]: Sign In
+          - text:   
+    - main [ref=f8e38]:
+      - generic [ref=f8e43]:
+        - generic [ref=f8e45]:
+          - generic [ref=f8e46]:
+            - link "Overview" [ref=f8e47] [cursor=pointer]:
+              - /url: /dsa/module/001_002_linked-list-structures
+            - generic [ref=f8e52]: Singly, Doubly & Circular Linked Lists
+            - link "Next Module" [ref=f8e58] [cursor=pointer]:
+              - /url: /dsa/topic/001_003_stacks-and-queues/0
+          - generic [ref=f8e62]:
+            - generic [ref=f8e63]:
+              - generic [ref=f8e66]: 4/7
+              - generic [ref=f8e69]: 14%
+            - button "Hide Topics" [ref=f8e70]
+            - button "Workspace" [ref=f8e73]
+            - button "Annotate" [ref=f8e77]
+            - button "🇧🇩" [ref=f8e84] [cursor=pointer]
+            - button "Lookup Word Meaning & Vocabulary Dictionary" [ref=f8e86]
+            - button "Open Mathematical Symbols & Pronunciation Dictionary" [ref=f8e90]
+            - button "Focus Mode (Hide sidebars & clutter)" [ref=f8e93]
+            - button "A+" [ref=f8e99]
+            - button "Bookmark topic" [ref=f8e100]
+            - button "Copy topic link" [ref=f8e103]
+            - button "Done" [ref=f8e107]
+            - generic [ref=f8e112]:
+              - link "Prev" [ref=f8e113] [cursor=pointer]:
+                - /url: /dsa/topic/001_002_linked-list-structures/2
+              - link "Next" [ref=f8e117] [cursor=pointer]:
+                - /url: /dsa/topic/001_002_linked-list-structures/4
+        - generic [ref=f8e122]:
+          - complementary [ref=f8e123]:
+            - generic [ref=f8e124]:
+              - generic [ref=f8e125]:
+                - generic [ref=f8e126]: Module Progress
+                - generic [ref=f8e127]: 1/7 (14%)
+              - generic [ref=f8e130]:
+                - generic [ref=f8e131]: 5 hrs
+                - generic [ref=f8e132]: Intermediate
+            - textbox "Filter topics..." [ref=f8e137]
+            - generic [ref=f8e138]:
+              - 'link "01.Self-Referential Struct Mechanics: Struct padding, heap node allocation via malloc(), and NULL pointer sentinel checks" [ref=f8e139] [cursor=pointer]':
+                - /url: /dsa/topic/001_002_linked-list-structures/0
+                - generic [ref=f8e141]:
+                  - generic [ref=f8e142]: "01."
+                  - text: "Self-Referential Struct Mechanics: Struct padding, heap node allocation via malloc(), and NULL pointer sentinel checks"
+              - 'link "02.Singly Linked List: Head/Tail insertion, middle deletion, and iterative 3-pointer list reversal" [ref=f8e143] [cursor=pointer]':
+                - /url: /dsa/topic/001_002_linked-list-structures/1
+                - generic [ref=f8e145]:
+                  - generic [ref=f8e146]: "02."
+                  - text: "Singly Linked List: Head/Tail insertion, middle deletion, and iterative 3-pointer list reversal"
+              - 'link "03.Floyd''s Cycle-Finding Algorithm: Mathematical proof of cycle detection, loop start node location, and loop removal" [ref=f8e147] [cursor=pointer]':
+                - /url: /dsa/topic/001_002_linked-list-structures/2
+                - generic [ref=f8e149]:
+                  - generic [ref=f8e150]: "03."
+                  - text: "Floyd's Cycle-Finding Algorithm: Mathematical proof of cycle detection, loop start node location, and loop removal"
+              - 'link "04.Doubly Linked List: Bidirectional pointers (prev, next), node swapping, and memory cleanup traversal" [ref=f8e151] [cursor=pointer]':
+                - /url: /dsa/topic/001_002_linked-list-structures/3
+                - generic [ref=f8e155]:
+                  - generic [ref=f8e156]: "04."
+                  - text: "Doubly Linked List: Bidirectional pointers (prev, next), node swapping, and memory cleanup traversal"
+              - 'link "05.Circular Linked Lists: Tail pointer optimization, round-robin process scheduler simulation, and break-loop mechanics" [ref=f8e157] [cursor=pointer]':
+                - /url: /dsa/topic/001_002_linked-list-structures/4
+                - generic [ref=f8e159]:
+                  - generic [ref=f8e160]: "05."
+                  - text: "Circular Linked Lists: Tail pointer optimization, round-robin process scheduler simulation, and break-loop mechanics"
+              - 'link "06.Example & Discussion: Polynomial Addition & Sparse Polynomial Multiplication using Sorted Linked Nodes" [ref=f8e161] [cursor=pointer]':
+                - /url: /dsa/topic/001_002_linked-list-structures/5
+                - generic [ref=f8e163]:
+                  - generic [ref=f8e164]: "06."
+                  - text: "Example & Discussion: Polynomial Addition & Sparse Polynomial Multiplication using Sorted Linked Nodes"
+              - 'link "07.Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on Dangling Pointers after free(node)" [ref=f8e165] [cursor=pointer]':
+                - /url: /dsa/topic/001_002_linked-list-structures/6
+                - generic [ref=f8e167]:
+                  - generic [ref=f8e168]: "07."
+                  - text: "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on Dangling Pointers after free(node)"
+            - generic [ref=f8e169]:
+              - link "Next Module Stacks, Queues & Priority Buffers" [ref=f8e170] [cursor=pointer]:
+                - /url: /dsa/topic/001_003_stacks-and-queues/0
+                - generic [ref=f8e171]: Next Module
+                - generic [ref=f8e175]: Stacks, Queues & Priority Buffers
+              - link "← Module Overview" [ref=f8e176] [cursor=pointer]:
+                - /url: /dsa/module/001_002_linked-list-structures
+              - link "📍 Course Roadmap" [ref=f8e177] [cursor=pointer]:
+                - /url: /dsa/roadmap
+          - main [ref=f8e178]:
+            - generic [ref=f8e179]:
+              - generic [ref=f8e180]:
+                - generic [ref=f8e181]:
+                  - generic [ref=f8e182]: 🇧🇩
+                  - generic [ref=f8e183]:
+                    - generic [ref=f8e184]:
+                      - generic [ref=f8e185]: Bilingual Concept Guide (বাংলায় সহজ পাঠ)
+                      - generic [ref=f8e186]: Bengali Explainer
+                    - paragraph [ref=f8e187]: টপিকটির Core Concepts সাধারণ বাংলায় বুঝতে এবং প্রয়োজনীয় English Technical Terms বাস্তব উদাহরণ সহ জানতে এখানে ক্লিক করুন।
+                - button "বাংলায় বুঝুন (Explain in Bengali)" [ref=f8e188] [cursor=pointer]
+              - generic [ref=f8e193]:
+                - generic [ref=f8e194]:
+                  - generic [ref=f8e195]:
+                    - generic [ref=f8e196]: ⚡
+                    - generic [ref=f8e197]: DSA Module 001_002 · Topic 3
+                  - 'heading "Doubly Linked List: Bidirectional Pointers, O(1) Deletion & Node Swapping" [level=1] [ref=f8e198]'
+                  - paragraph [ref=f8e199]:
+                    - text: "Master the dual-pointer paradigm: why adding a"
+                    - code [ref=f8e200]: prev
+                    - text: pointer unlocks instantaneous
+                    - code [ref=f8e201]: O(1)
+                    - text: deletion, enables reverse walking, and powers the world's most critical systems architecture from browser history to LRU cache engines.
+                  - generic [ref=f8e202]:
+                    - generic [ref=f8e203]: "Course: DSA-C-103"
+                    - generic [ref=f8e204]: Coder & AccoTax (Barrackpore Lab)
+                    - generic [ref=f8e205]: "Mentor: Sukanta Hui"
+                - generic [ref=f8e207]:
+                  - generic [ref=f8e208]:
+                    - generic [ref=f8e209]:
+                      - 'heading "Master the Vocabulary: Every Term Explained in Simple Words" [level=2] [ref=f8e213]'
+                      - paragraph [ref=f8e214]: New to doubly linked lists? Understand each term upfront with real-life metaphors and C equivalents before writing code.
+                    - textbox "Search term (e.g. prev, swap, lru)..." [ref=f8e219]
+                  - generic [ref=f8e220]:
+                    - button "All" [ref=f8e221] [cursor=pointer]
+                    - button "Core Basics" [ref=f8e222] [cursor=pointer]
+                    - button "Pointer Wiring" [ref=f8e223] [cursor=pointer]
+                    - button "Operations" [ref=f8e224] [cursor=pointer]
+                    - button "Memory & Hazards" [ref=f8e225] [cursor=pointer]
+                    - button "Architecture" [ref=f8e226] [cursor=pointer]
+                    - button "Industrial Patterns" [ref=f8e227] [cursor=pointer]
+                  - generic [ref=f8e228]:
+                    - generic [ref=f8e229]:
+                      - generic [ref=f8e230] [cursor=pointer]:
+                        - generic [ref=f8e231]:
+                          - generic [ref=f8e232]: Doubly Linked Node (দ্বিমুখী নোড)
+                          - generic [ref=f8e233]: Building Block
+                        - paragraph [ref=f8e234]: A 3-compartment memory storage unit containing data, a backward address (prev), and a forward address (next).
+                      - generic [ref=f8e235] [cursor=pointer]:
+                        - generic [ref=f8e236]:
+                          - generic [ref=f8e237]: prev Pointer (পূর্ববর্তী পয়েন্টার)
+                          - generic [ref=f8e238]: Left Link
+                        - paragraph [ref=f8e239]: A 64-bit memory pointer storing the exact RAM address of the preceding node.
+                      - generic [ref=f8e240] [cursor=pointer]:
+                        - generic [ref=f8e241]:
+                          - generic [ref=f8e242]: next Pointer (পরবর্তী পয়েন্টার)
+                          - generic [ref=f8e243]: Right Link
+                        - paragraph [ref=f8e244]: A 64-bit memory pointer storing the exact RAM address of the subsequent node.
+                      - generic [ref=f8e245] [cursor=pointer]:
+                        - generic [ref=f8e246]:
+                          - generic [ref=f8e247]: Head & Tail Pointers (হেড ও টেইল)
+                          - generic [ref=f8e248]: Boundary Anchors
+                        - paragraph [ref=f8e249]: The two boundary anchor pointers marking the beginning and conclusion of the list.
+                      - generic [ref=f8e250] [cursor=pointer]:
+                        - generic [ref=f8e251]:
+                          - generic [ref=f8e252]: Symmetric Invariant (প্রতিসম নিয়ম)
+                          - generic [ref=f8e253]: Golden Rule
+                        - paragraph [ref=f8e254]: "The fundamental rule: If node A's next points to B, then node B's prev MUST point to A."
+                      - generic [ref=f8e255] [cursor=pointer]:
+                        - generic [ref=f8e256]:
+                          - generic [ref=f8e257]: O(1) Direct Deletion (সরাসরি নোড অপসারণ)
+                          - generic [ref=f8e258]: O(1) Superpower
+                        - paragraph [ref=f8e259]: Unlinking and freeing any known node pointer in constant O(1) time without traversing from head.
+                      - generic [ref=f8e260] [cursor=pointer]:
+                        - generic [ref=f8e261]:
+                          - generic [ref=f8e262]: Adjacent Node Swap (পাশাপাশি নোড বিনিময়)
+                          - generic [ref=f8e263]: 4-Pointer Relink
+                        - paragraph [ref=f8e264]: Swapping two adjacent nodes (A and B) by rewiring all 4 internal and external pointers without copying data.
+                      - generic [ref=f8e265] [cursor=pointer]:
+                        - generic [ref=f8e266]:
+                          - generic [ref=f8e267]: In-Place DLL Reversal (সম্পূর্ণ তালিকা উল্টানো)
+                          - generic [ref=f8e268]: In-Place O(1) Space
+                        - paragraph [ref=f8e269]: Inverting the entire list direction by swapping the prev and next pointers of every node in O(N) time and O(1) memory.
+                      - generic [ref=f8e270] [cursor=pointer]:
+                        - generic [ref=f8e271]:
+                          - generic [ref=f8e272]: Memory Overhead & Stride (স্মৃতি ওভারহেড)
+                          - generic [ref=f8e273]: 24 Bytes / Node
+                        - paragraph [ref=f8e274]: "A 64-bit DLL node occupies 24 bytes in RAM: 4B integer + 4B padding + 8B prev + 8B next."
+                      - generic [ref=f8e275] [cursor=pointer]:
+                        - generic [ref=f8e276]:
+                          - generic [ref=f8e277]: Head/Tail NULL Dereference Trap
+                          - generic [ref=f8e278]: Critical Trap
+                        - paragraph [ref=f8e279]: "A lethal crash when attempting `del->prev->next` when deleting the head node (where `del->prev` is NULL!)."
+                      - generic [ref=f8e280] [cursor=pointer]:
+                        - generic [ref=f8e281]:
+                          - generic [ref=f8e282]: Sentinel / Dummy Nodes (সেন্টিনেল নোড)
+                          - generic [ref=f8e283]: Pro Pattern
+                        - paragraph [ref=f8e284]: Permanent empty placeholder nodes at the head and tail that never hold real data but eliminate NULL checks.
+                      - generic [ref=f8e285] [cursor=pointer]:
+                        - generic [ref=f8e286]:
+                          - generic [ref=f8e287]: LRU Cache Architecture (এলআরইউ ক্যাশ)
+                          - generic [ref=f8e288]: FAANG Favorite
+                        - paragraph [ref=f8e289]: "The world's most famous systems data structure: Hash Map + Doubly Linked List for O(1) lookup and O(1) eviction."
+                    - generic [ref=f8e290]:
+                      - generic [ref=f8e291]:
+                        - generic [ref=f8e292]:
+                          - text: Core Basics
+                          - heading "📌 Doubly Linked Node (দ্বিমুখী নোড)" [level=3] [ref=f8e293]:
+                            - generic [ref=f8e294]: 📌
+                            - text: Doubly Linked Node (দ্বিমুখী নোড)
+                        - generic [ref=f8e295]: Building Block
+                      - generic [ref=f8e296]:
+                        - generic [ref=f8e297]:
+                          - generic [ref=f8e298]:
+                            - generic [ref=f8e299]: 💡
+                            - text: "In Plain Simple Words:"
+                          - paragraph [ref=f8e300]: A 3-compartment memory storage unit containing data, a backward address (prev), and a forward address (next).
+                        - generic [ref=f8e301]:
+                          - generic [ref=f8e302]:
+                            - generic [ref=f8e303]: 🌍
+                            - text: "Real-World Metaphor:"
+                          - paragraph [ref=f8e304]: "\"A railway carriage with mechanical couplers at both the front and rear, allowing train engineers to walk in either direction.\""
+                        - generic [ref=f8e305]:
+                          - generic [ref=f8e306]: "In C Code:"
+                          - code [ref=f8e312]: "typedef struct DNode { int data; struct DNode *prev; struct DNode *next; } DNode;"
+                        - generic [ref=f8e313]:
+                          - generic [ref=f8e314]: "Why It Matters Here:"
+                          - paragraph [ref=f8e317]: Unlike singly linked nodes that only look forward, each doubly linked node is aware of both its left and right neighbors.
+                - generic [ref=f8e319]:
+                  - generic [ref=f8e320]:
+                    - generic [ref=f8e321]: 🧭
+                    - generic [ref=f8e322]:
+                      - 'heading "Teacher''s Desk: Two-Way Streets & The Symmetry Principle" [level=2] [ref=f8e323]'
+                      - paragraph [ref=f8e324]: Why Singly Linked Lists make backward steps impossible, and how Doubly Linked Lists solve it
+                  - generic [ref=f8e325]:
+                    - generic [ref=f8e326]:
+                      - generic [ref=f8e327]: 1. Two-Way Freedom
+                      - paragraph [ref=f8e331]:
+                        - text: Just like browser
+                        - strong [ref=f8e332]: Back
+                        - text: and
+                        - strong [ref=f8e333]: Forward
+                        - text: buttons or Undo/Redo in VS Code, every node stores both
+                        - code [ref=f8e334]: prev
+                        - text: and
+                        - code [ref=f8e335]: next
+                        - text: pointers.
+                    - generic [ref=f8e336]:
+                      - generic [ref=f8e337]: 2. True O(1) Deletion
+                      - paragraph [ref=f8e340]:
+                        - text: If someone gives you a pointer to node
+                        - code [ref=f8e341]: del
+                        - text: ", you don't need to loop from"
+                        - code [ref=f8e342]: head
+                        - text: to find the predecessor! You can delete it in 2 pointer assignments.
+                    - generic [ref=f8e343]:
+                      - generic [ref=f8e344]: 3. The Symmetry Invariant
+                      - paragraph [ref=f8e348]:
+                        - text: "Every forward wire has an exact twin backward wire: If"
+                        - code [ref=f8e349]: A->next == B
+                        - text: ", then"
+                        - code [ref=f8e350]: B->prev
+                        - text: MUST equal
+                        - code [ref=f8e351]: A
+                        - text: . Never update one without the other!
+                  - generic [ref=f8e352]:
+                    - heading "💬 Barrackpore Lab Classroom Discussion" [level=3] [ref=f8e353]:
+                      - generic [ref=f8e354]: 💬
+                      - text: Barrackpore Lab Classroom Discussion
+                    - generic [ref=f8e355]:
+                      - paragraph [ref=f8e356]:
+                        - strong [ref=f8e357]: "Swadeep:"
+                        - emphasis [ref=f8e358]:
+                          - text: "\"Sir, why did my program crash with a Segmentation Fault when I wrote"
+                          - code [ref=f8e359]: del->prev->next = del->next;
+                          - text: on the very first node?"
+                      - paragraph [ref=f8e360]:
+                        - strong [ref=f8e361]: "Sukanta Sir:"
+                        - emphasis [ref=f8e362]:
+                          - text: "\"Think about what lives before the first node! If"
+                          - code [ref=f8e363]: del == head
+                          - text: ", then"
+                          - code [ref=f8e364]: del->prev
+                          - text: is
+                          - code [ref=f8e365]: "NULL"
+                          - text: . Writing
+                          - code [ref=f8e366]: NULL->next
+                          - text: causes the operating system to terminate your program! Always guard with
+                          - code [ref=f8e367]: if (del->prev) del->prev->next = del->next; else *head = del->next;
+                          - text: ."
+                      - paragraph [ref=f8e368]:
+                        - strong [ref=f8e369]: "Tuhina:"
+                        - emphasis [ref=f8e370]: "\"Sir, in 64-bit systems, why does one node take 24 bytes in RAM when an integer is only 4 bytes?\""
+                      - paragraph [ref=f8e371]:
+                        - strong [ref=f8e372]: "Sukanta Sir:"
+                        - emphasis [ref=f8e373]:
+                          - text: "\"Because pointers in 64-bit architecture are 8 bytes each! You have"
+                          - code [ref=f8e374]: prev
+                          - text: (8 bytes) +
+                          - code [ref=f8e375]: next
+                          - text: (8 bytes) +
+                          - code [ref=f8e376]: int data
+                          - text: (4 bytes) + 4 bytes of struct alignment padding = 24 bytes! You are trading memory footprint for algorithmic speed."
+                      - paragraph [ref=f8e377]:
+                        - strong [ref=f8e378]: "Abhronila:"
+                        - emphasis [ref=f8e379]:
+                          - text: "\"So if we delete a node, we should also reset both"
+                          - code [ref=f8e380]: del->prev = NULL
+                          - text: and
+                          - code [ref=f8e381]: del->next = NULL
+                          - text: before calling
+                          - code [ref=f8e382]: free(del)
+                          - text: to avoid accidental dangling references?"
+                      - paragraph [ref=f8e383]:
+                        - strong [ref=f8e384]: "Sukanta Sir:"
+                        - emphasis [ref=f8e385]: "\"Exactly right, Abhronila! That is defensive enterprise coding. It ensures no dangling pointers linger in your memory space.\""
+                - generic [ref=f8e387]:
+                  - generic [ref=f8e388]:
+                    - generic [ref=f8e389]:
+                      - heading "🔬 Interactive Bidirectional Doubly Linked List Simulator" [level=2] [ref=f8e390]:
+                        - generic [ref=f8e391]: 🔬
+                        - text: Interactive Bidirectional Doubly Linked List Simulator
+                      - paragraph [ref=f8e392]:
+                        - text: Click any node to place your
+                        - code [ref=f8e393]: curr
+                        - text: cursor, step backward/forward, delete in O(1), or swap neighbors!
+                    - link "Full-Screen Visualizer Studio" [ref=f8e395] [cursor=pointer]:
+                      - /url: /DoublyLinkedListVisualizer
+                  - generic [ref=f8e401]:
+                    - generic [ref=f8e402]:
+                      - generic [ref=f8e403]: Node Count (N)
+                      - text: "5"
+                    - generic [ref=f8e404]:
+                      - generic [ref=f8e405]: Node Size (64-bit)
+                      - text: 24 Bytes
+                    - generic [ref=f8e406]:
+                      - generic [ref=f8e407]: Total Heap Memory
+                      - generic [ref=f8e408]: 120 Bytes
+                    - generic [ref=f8e409]:
+                      - generic [ref=f8e410]: Active Cursor (curr)
+                      - text: "[30] @ 0x2030"
+                  - generic [ref=f8e412]:
+                    - generic [ref=f8e413]:
+                      - generic [ref=f8e414]: HEAD BOUNDARY
+                      - generic [ref=f8e415]: NULL (0x0)
+                    - generic [ref=f8e416]:
+                      - generic [ref=f8e417]: →
+                      - generic [ref=f8e418]: ←
+                    - generic [ref=f8e419]:
+                      - generic [ref=f8e420]: HEAD
+                      - button "0x2000 prev NULL data 10 next 0x2018" [ref=f8e422] [cursor=pointer]:
+                        - generic [ref=f8e423]: "0x2000"
+                        - generic [ref=f8e424]:
+                          - generic [ref=f8e425]:
+                            - generic [ref=f8e426]: prev
+                            - generic [ref=f8e427]: "NULL"
+                          - generic [ref=f8e428]:
+                            - generic [ref=f8e429]: data
+                            - generic [ref=f8e430]: "10"
+                          - generic [ref=f8e431]:
+                            - generic [ref=f8e432]: next
+                            - generic [ref=f8e433]: "0x2018"
+                    - generic [ref=f8e434]:
+                      - generic [ref=f8e435]: →
+                      - generic [ref=f8e436]: ←
+                    - button "0x2018 prev 0x2000 data 20 next 0x2030" [ref=f8e438] [cursor=pointer]:
+                      - generic [ref=f8e439]: "0x2018"
+                      - generic [ref=f8e440]:
+                        - generic [ref=f8e441]:
+                          - generic [ref=f8e442]: prev
+                          - generic [ref=f8e443]: "0x2000"
+                        - generic [ref=f8e444]:
+                          - generic [ref=f8e445]: data
+                          - generic [ref=f8e446]: "20"
+                        - generic [ref=f8e447]:
+                          - generic [ref=f8e448]: next
+                          - generic [ref=f8e449]: "0x2030"
+                    - generic [ref=f8e450]:
+                      - generic [ref=f8e451]: →
+                      - generic [ref=f8e452]: ←
+                    - generic [ref=f8e453]:
+                      - generic [ref=f8e454]: curr
+                      - button "0x2030 prev 0x2018 data 30 next 0x2048" [ref=f8e456] [cursor=pointer]:
+                        - generic [ref=f8e457]: "0x2030"
+                        - generic [ref=f8e458]:
+                          - generic [ref=f8e459]:
+                            - generic [ref=f8e460]: prev
+                            - generic [ref=f8e461]: "0x2018"
+                          - generic [ref=f8e462]:
+                            - generic [ref=f8e463]: data
+                            - generic [ref=f8e464]: "30"
+                          - generic [ref=f8e465]:
+                            - generic [ref=f8e466]: next
+                            - generic [ref=f8e467]: "0x2048"
+                    - generic [ref=f8e468]:
+                      - generic [ref=f8e469]: →
+                      - generic [ref=f8e470]: ←
+                    - button "0x2048 prev 0x2030 data 40 next 0x2060" [ref=f8e472] [cursor=pointer]:
+                      - generic [ref=f8e473]: "0x2048"
+                      - generic [ref=f8e474]:
+                        - generic [ref=f8e475]:
+                          - generic [ref=f8e476]: prev
+                          - generic [ref=f8e477]: "0x2030"
+                        - generic [ref=f8e478]:
+                          - generic [ref=f8e479]: data
+                          - generic [ref=f8e480]: "40"
+                        - generic [ref=f8e481]:
+                          - generic [ref=f8e482]: next
+                          - generic [ref=f8e483]: "0x2060"
+                    - generic [ref=f8e484]:
+                      - generic [ref=f8e485]: →
+                      - generic [ref=f8e486]: ←
+                    - generic [ref=f8e487]:
+                      - generic [ref=f8e488]: TAIL
+                      - button "0x2060 prev 0x2048 data 50 next NULL" [ref=f8e490] [cursor=pointer]:
+                        - generic [ref=f8e491]: "0x2060"
+                        - generic [ref=f8e492]:
+                          - generic [ref=f8e493]:
+                            - generic [ref=f8e494]: prev
+                            - generic [ref=f8e495]: "0x2048"
+                          - generic [ref=f8e496]:
+                            - generic [ref=f8e497]: data
+                            - generic [ref=f8e498]: "50"
+                          - generic [ref=f8e499]:
+                            - generic [ref=f8e500]: next
+                            - generic [ref=f8e501]: "NULL"
+                    - generic [ref=f8e502]:
+                      - generic [ref=f8e503]: →
+                      - generic [ref=f8e504]: ←
+                    - generic [ref=f8e505]:
+                      - generic [ref=f8e506]: TAIL BOUNDARY
+                      - generic [ref=f8e507]: NULL (0x0)
+                  - generic [ref=f8e508]:
+                    - generic [ref=f8e509]:
+                      - button "Step Backward (curr->prev)" [ref=f8e510] [cursor=pointer]
+                      - button "Step Forward (curr->next)" [ref=f8e514] [cursor=pointer]
+                      - generic [ref=f8e518]:
+                        - spinbutton "Val" [ref=f8e519]
+                        - button "+ Head" [ref=f8e520] [cursor=pointer]
+                        - button "+ Tail" [ref=f8e521] [cursor=pointer]
+                    - generic [ref=f8e522]:
+                      - button "Swap curr with Next Neighbor (4-Pointer Swap)" [ref=f8e523] [cursor=pointer]
+                      - button "Reverse Entire List (In-Place)" [ref=f8e528] [cursor=pointer]
+                      - button "Delete curr in O(1)" [ref=f8e535] [cursor=pointer]
+                      - button "Reset List" [ref=f8e543] [cursor=pointer]
+                  - generic [ref=f8e548]:
+                    - generic [ref=f8e549]:
+                      - generic [ref=f8e550]: ⚡
+                      - generic [ref=f8e551]: "Moved forward via curr = curr->next to [30] (RAM: 0x2030)."
+                    - generic [ref=f8e552]: "> Pointer step: curr = curr->next. Target node is at 0x2030."
+                - generic [ref=f8e553]:
+                  - 'heading "📚 Mechanical Mastery: Swapping, Reversal & Physical Stride" [level=2] [ref=f8e554]':
+                    - generic [ref=f8e555]: 📚
+                    - text: "Mechanical Mastery: Swapping, Reversal & Physical Stride"
+                  - generic [ref=f8e556]:
+                    - generic [ref=f8e557]:
+                      - heading "1. The Adjacent Node Swap Algorithm" [level=3] [ref=f8e562]
+                      - paragraph [ref=f8e563]:
+                        - text: Swapping two nodes A and B (where B = A->next) without modifying data requires updating exactly
+                        - strong [ref=f8e564]: 4 distinct pointers
+                        - text: ":"
+                      - generic [ref=f8e565]:
+                        - generic [ref=f8e566]: "// Step 1: Cache outer neighbors"
+                        - generic [ref=f8e567]: DNode *before = A->prev;
+                        - generic [ref=f8e568]: DNode *after = B->next;
+                        - generic [ref=f8e569]: "// Step 2: Relink outer neighbors to new inner nodes"
+                        - generic [ref=f8e570]: if (before) before->next = B; else *head = B;
+                        - generic [ref=f8e571]: if (after) after->prev = A; else *tail = A;
+                        - generic [ref=f8e572]: "// Step 3: Rewire internal twins between B and A"
+                        - generic [ref=f8e573]: B->prev = before;
+                        - generic [ref=f8e574]: B->next = A;
+                        - generic [ref=f8e575]: A->prev = B;
+                        - generic [ref=f8e576]: A->next = after;
+                      - generic [ref=f8e577]:
+                        - strong [ref=f8e578]: "Why not just swap `val`?"
+                        - text: In enterprise C and Linux kernel drivers, nodes represent massive payloads or hardware locks. Swapping pointers avoids copying hundreds of bytes or invalidating external handle references.
+                    - generic [ref=f8e579]:
+                      - heading "2. Physical 64-bit Memory Layout (24 Bytes)" [level=3] [ref=f8e584]
+                      - paragraph [ref=f8e585]: "Understanding compiler struct alignment and memory strides on x86-64 hardware:"
+                      - generic [ref=f8e586]:
+                        - generic [ref=f8e587]:
+                          - generic [ref=f8e588]: Byte 0..3
+                          - generic [ref=f8e589]: Byte 4..7
+                          - generic [ref=f8e590]: Byte 8..15
+                          - generic [ref=f8e591]: Byte 16..23
+                        - generic [ref=f8e592]:
+                          - generic [ref=f8e593]: int data (4B)
+                          - generic [ref=f8e594]: Padding (4B)
+                          - generic [ref=f8e595]: prev* (8B)
+                          - generic [ref=f8e596]: next* (8B)
+                      - list [ref=f8e597]:
+                        - listitem [ref=f8e598]:
+                          - strong [ref=f8e599]: "Data Efficiency:"
+                          - text: Only 4 / 24 ≈ 16.6% of the RAM stores payload data; 83.4% is pointer and alignment overhead!
+                        - listitem [ref=f8e600]:
+                          - strong [ref=f8e601]: "Cache Locality:"
+                          - text: Nodes scattered across heap memory cause CPU cache line misses compared to contiguous arrays.
+                        - listitem [ref=f8e602]:
+                          - strong [ref=f8e603]: "Trade-Off:"
+                          - text: Use DLL when you require O(1) random node eviction (like LRU Cache) where arrays would require slow O(N) element shifts.
+                - generic [ref=f8e604]:
+                  - generic [ref=f8e605]:
+                    - 'heading "Runnable C99 Implementation: Doubly Linked List" [level=2] [ref=f8e606]'
+                    - generic [ref=f8e612]: doubly_linked_list_demo.c
+                  - generic [ref=f8e613]:
+                    - generic [ref=f8e614]:
+                      - generic [ref=f8e615]: C Code Editor
+                      - generic [ref=f8e621]:
+                        - button "Font" [ref=f8e623]
+                        - button "🎨 Theme" [ref=f8e627]
+                        - button "Format" [ref=f8e628]
+                        - button "Reset" [ref=f8e632]
+                        - button "Copy" [ref=f8e638]
+                        - button "Save" [ref=f8e642]
+                        - button "Full" [ref=f8e646]
+                    - code [ref=f8e654]:
+                      - generic [ref=f8e655]:
+                        - textbox "Editor content"
+                        - textbox [aria-hidden] [ref=f8e656]
+                        - generic [aria-hidden] [ref=f8e658]:
+                          - generic [ref=f8e659]:
+                            - generic [ref=f8e661] [cursor=pointer]: 
+                            - generic [ref=f8e662]: "1"
+                          - generic [ref=f8e663]: "2"
+                          - generic [ref=f8e665]: "3"
+                          - generic [ref=f8e667]: "4"
+                          - generic [ref=f8e669]: "5"
+                          - generic [ref=f8e671]: "6"
+                          - generic [ref=f8e673]: "7"
+                          - generic [ref=f8e675]: "8"
+                          - generic [ref=f8e677]: "9"
+                          - generic [ref=f8e679]: "10"
+                          - generic [ref=f8e681]: "11"
+                          - generic [ref=f8e683]: "12"
+                          - generic [ref=f8e685]:
+                            - generic [ref=f8e686] [cursor=pointer]: 
+                            - generic [ref=f8e687]: "13"
+                          - generic [ref=f8e688]: "14"
+                          - generic [ref=f8e690]: "15"
+                          - generic [ref=f8e692]: "16"
+                          - generic [ref=f8e694]: "17"
+                          - generic [ref=f8e696]: "18"
+                          - generic [ref=f8e698]:
+                            - generic [ref=f8e699] [cursor=pointer]: 
+                            - generic [ref=f8e700]: "19"
+                          - generic [ref=f8e701]: "20"
+                          - generic [ref=f8e703]:
+                            - generic [ref=f8e704] [cursor=pointer]: 
+                            - generic [ref=f8e705]: "21"
+                          - generic [ref=f8e706]: "22"
+                          - generic [ref=f8e708]: "23"
+                          - generic [ref=f8e710]: "24"
+                          - generic [ref=f8e712]: "25"
+                          - generic [ref=f8e714]: "26"
+                          - generic [ref=f8e716]: "27"
+                          - generic [ref=f8e718]: "28"
+                          - generic [ref=f8e720]: "29"
+                          - generic [ref=f8e722]: "30"
+                          - generic [ref=f8e724]: "31"
+                          - generic [ref=f8e726]:
+                            - generic [ref=f8e727] [cursor=pointer]: 
+                            - generic [ref=f8e728]: "32"
+                          - generic [ref=f8e729]: "33"
+                          - generic [ref=f8e731]:
+                            - generic [ref=f8e732] [cursor=pointer]: 
+                            - generic [ref=f8e733]: "34"
+                          - generic [ref=f8e734]: "35"
+                          - generic [ref=f8e736]: "36"
+                          - generic [ref=f8e738]: "37"
+                          - generic [ref=f8e740]: "38"
+                          - generic [ref=f8e742]: "39"
+                          - generic [ref=f8e744]: "40"
+                          - generic [ref=f8e746]: "41"
+                          - generic [ref=f8e748]: "42"
+                          - generic [ref=f8e750]: "43"
+                          - generic [ref=f8e752]:
+                            - generic [ref=f8e753] [cursor=pointer]: 
+                            - generic [ref=f8e754]: "44"
+                          - generic [ref=f8e755]: "45"
+                          - generic [ref=f8e757]: "46"
+                          - generic [ref=f8e759]: "47"
+                          - generic [ref=f8e761]: "48"
+                          - generic [ref=f8e763]: "49"
+                          - generic [ref=f8e765]: "50"
+                          - generic [ref=f8e767]: "51"
+                          - generic [ref=f8e769]: "52"
+                          - generic [ref=f8e771]: "53"
+                          - generic [ref=f8e773]: "54"
+                          - generic [ref=f8e775]: "55"
+                          - generic [ref=f8e777]: "56"
+                          - generic [ref=f8e779]:
+                            - generic [ref=f8e780] [cursor=pointer]: 
+                            - generic [ref=f8e781]: "57"
+                          - generic [ref=f8e782]: "58"
+                          - generic [ref=f8e784]: "59"
+                          - generic [ref=f8e786]: "60"
+                          - generic [ref=f8e788]: "61"
+                          - generic [ref=f8e790]: "62"
+                          - generic [ref=f8e792]: "63"
+                          - generic [ref=f8e794]: "64"
+                          - generic [ref=f8e796]: "65"
+                          - generic [ref=f8e798]: "66"
+                          - generic [ref=f8e800]: "67"
+                          - generic [ref=f8e802]: "68"
+                          - generic [ref=f8e804]: "69"
+                          - generic [ref=f8e806]: "70"
+                          - generic [ref=f8e808]: "71"
+                          - generic [ref=f8e810]: "72"
+                          - generic [ref=f8e812]: "73"
+                          - generic [ref=f8e814]: "74"
+                          - generic [ref=f8e816]: "75"
+                          - generic [ref=f8e818]: "76"
+                          - generic [ref=f8e820]:
+                            - generic [ref=f8e821] [cursor=pointer]: 
+                            - generic [ref=f8e822]: "77"
+                          - generic [ref=f8e823]: "78"
+                          - generic [ref=f8e825]:
+                            - generic [ref=f8e826] [cursor=pointer]: 
+                            - generic [ref=f8e827]: "79"
+                          - generic [ref=f8e828]: "80"
+                          - generic [ref=f8e830]: "81"
+                          - generic [ref=f8e832]: "82"
+                          - generic [ref=f8e834]: "83"
+                          - generic [ref=f8e836]: "84"
+                          - generic [ref=f8e838]: "85"
+                          - generic [ref=f8e840]:
+                            - generic [ref=f8e841] [cursor=pointer]: 
+                            - generic [ref=f8e842]: "86"
+                          - generic [ref=f8e843]: "87"
+                          - generic [ref=f8e845]:
+                            - generic [ref=f8e846] [cursor=pointer]: 
+                            - generic [ref=f8e847]: "88"
+                          - generic [ref=f8e848]: "89"
+                          - generic [ref=f8e850]: "90"
+                          - generic [ref=f8e852]: "91"
+                          - generic [ref=f8e854]: "92"
+                          - generic [ref=f8e856]: "93"
+                          - generic [ref=f8e858]: "94"
+                          - generic [ref=f8e860]:
+                            - generic [ref=f8e861] [cursor=pointer]: 
+                            - generic [ref=f8e862]: "95"
+                          - generic [ref=f8e863]: "96"
+                          - generic [ref=f8e865]:
+                            - generic [ref=f8e866] [cursor=pointer]: 
+                            - generic [ref=f8e867]: "97"
+                          - generic [ref=f8e868]: "98"
+                          - generic [ref=f8e870]: "99"
+                          - generic [ref=f8e872]: "100"
+                          - generic [ref=f8e874]: "101"
+                          - generic [ref=f8e876]: "102"
+                          - generic [ref=f8e878]: "103"
+                          - generic [ref=f8e880]: "104"
+                          - generic [ref=f8e882]: "105"
+                          - generic [ref=f8e884]:
+                            - generic [ref=f8e885] [cursor=pointer]: 
+                            - generic [ref=f8e886]: "106"
+                          - generic [ref=f8e887]: "107"
+                          - generic [ref=f8e889]: "108"
+                          - generic [ref=f8e891]: "109"
+                          - generic [ref=f8e893]: "110"
+                          - generic [ref=f8e895]: "111"
+                          - generic [ref=f8e897]: "112"
+                          - generic [ref=f8e899]: "113"
+                          - generic [ref=f8e901]: "114"
+                          - generic [ref=f8e903]: "115"
+                          - generic [ref=f8e905]: "116"
+                          - generic [ref=f8e907]: "117"
+                          - generic [ref=f8e909]: "118"
+                          - generic [ref=f8e911]: "119"
+                          - generic [ref=f8e913]: "120"
+                          - generic [ref=f8e915]: "121"
+                          - generic [ref=f8e917]: "122"
+                          - generic [ref=f8e919]: "123"
+                          - generic [ref=f8e921]: "124"
+                          - generic [ref=f8e923]: "125"
+                          - generic [ref=f8e925]: "126"
+                          - generic [ref=f8e927]: "127"
+                          - generic [ref=f8e929]: "128"
+                        - generic [aria-hidden] [ref=f8e1166]:
+                          - generic [ref=f8e1167]: /**
+                          - generic [ref=f8e1169]: "* ============================================================================"
+                          - generic [ref=f8e1171]: "* Course: Data Structures & Algorithms in C (Coder & AccoTax, Barrackpore)"
+                          - generic [ref=f8e1173]: "* Mentor: Sukanta Hui"
+                          - generic [ref=f8e1175]: "* Topic 3: Doubly Linked List — Bidirectional Pointers (prev, next),"
+                          - generic [ref=f8e1177]: "* O(1) Node Deletion, Node Swapping & Safe Memory Cleanup"
+                          - generic [ref=f8e1179]: "* ============================================================================"
+                          - generic [ref=f8e1181]: "*/"
+                          - generic [ref=f8e1184]: "#include <stdio.h>"
+                          - generic [ref=f8e1186]: "#include <stdlib.h>"
+                          - generic [ref=f8e1189]: "typedef struct DNode {"
+                          - generic [ref=f8e1191]: int data;
+                          - generic [ref=f8e1193]: struct DNode *prev;
+                          - generic [ref=f8e1195]: struct DNode *next;
+                          - generic [ref=f8e1197]: "} DNode;"
+                          - generic [ref=f8e1200]: "DNode* createDNode(int val) {"
+                          - generic [ref=f8e1202]: DNode *n = (DNode *)malloc(sizeof(*n));
+                          - generic [ref=f8e1204]: "if (!n) {"
+                          - generic [ref=f8e1206]: fprintf(stderr, "Heap allocation failed!\n");
+                          - generic [ref=f8e1208]: exit(EXIT_FAILURE);
+                          - generic [ref=f8e1210]: "}"
+                          - generic [ref=f8e1212]: n->data = val;
+                          - generic [ref=f8e1214]: n->prev = NULL;
+                          - generic [ref=f8e1216]: n->next = NULL;
+                          - generic [ref=f8e1218]: return n;
+                          - generic [ref=f8e1220]: "}"
+                          - generic [ref=f8e1223]: "// Insert at Tail maintaining both head and tail pointers: O(1)"
+                          - generic [ref=f8e1225]: "void insertTail(DNode **headRef, DNode **tailRef, int val) {"
+                          - generic [ref=f8e1227]: DNode *n = createDNode(val);
+                          - generic [ref=f8e1229]: "if (*headRef == NULL) {"
+                          - generic [ref=f8e1231]: "*headRef = *tailRef = n;"
+                          - generic [ref=f8e1233]: return;
+                          - generic [ref=f8e1235]: "}"
+                          - generic [ref=f8e1237]: n->prev = *tailRef;
+                          - generic [ref=f8e1239]: (*tailRef)->next = n;
+                          - generic [ref=f8e1241]: "*tailRef = n;"
+                          - generic [ref=f8e1243]: "}"
+                          - generic [ref=f8e1246]: // Delete a known node pointer directly in O(1) time!
+                          - generic [ref=f8e1248]: "void deleteNode(DNode **headRef, DNode **tailRef, DNode *del) {"
+                          - generic [ref=f8e1250]: if (!headRef || !del) return;
+                          - generic [ref=f8e1253]: if (*headRef == del) *headRef = del->next;
+                          - generic [ref=f8e1255]: if (*tailRef == del) *tailRef = del->prev;
+                          - generic [ref=f8e1258]: if (del->next != NULL) del->next->prev = del->prev;
+                          - generic [ref=f8e1260]: if (del->prev != NULL) del->prev->next = del->next;
+                          - generic [ref=f8e1263]: free(del);
+                          - generic [ref=f8e1265]: "}"
+                          - generic [ref=f8e1268]: // Swap adjacent nodes A and B (where B == A->next) by relinking pointers
+                          - generic [ref=f8e1270]: "void swapAdjacent(DNode **headRef, DNode **tailRef, DNode *a) {"
+                          - generic [ref=f8e1272]: if (!a || !a->next) return;
+                          - generic [ref=f8e1274]: DNode *b = a->next;
+                          - generic [ref=f8e1276]: DNode *before = a->prev;
+                          - generic [ref=f8e1278]: DNode *after = b->next;
+                          - generic [ref=f8e1281]: "// Step 1: Connect outer neighbors to new inner nodes"
+                          - generic [ref=f8e1283]: if (before) before->next = b;
+                          - generic [ref=f8e1285]: else *headRef = b;
+                          - generic [ref=f8e1288]: if (after) after->prev = a;
+                          - generic [ref=f8e1290]: else *tailRef = a;
+                          - generic [ref=f8e1293]: "// Step 2: Rewire A and B between before and after"
+                          - generic [ref=f8e1295]: b->prev = before;
+                          - generic [ref=f8e1297]: b->next = a;
+                          - generic [ref=f8e1299]: a->prev = b;
+                          - generic [ref=f8e1301]: a->next = after;
+                          - generic [ref=f8e1303]: "}"
+                          - generic [ref=f8e1306]: "void printForward(const DNode *head, const char *label) {"
+                          - generic [ref=f8e1308]: "printf(\"%s (Forward): NULL <- \", label);"
+                          - generic [ref=f8e1310]: "while (head) {"
+                          - generic [ref=f8e1312]: "printf(\"[%d]%s\", head->data, head->next ? \" <-> \" : \" -> \");"
+                          - generic [ref=f8e1314]: head = head->next;
+                          - generic [ref=f8e1316]: "}"
+                          - generic [ref=f8e1318]: printf("NULL\n");
+                          - generic [ref=f8e1320]: "}"
+                          - generic [ref=f8e1323]: "void printBackward(const DNode *tail, const char *label) {"
+                          - generic [ref=f8e1325]: "printf(\"%s (Backward): NULL <- \", label);"
+                          - generic [ref=f8e1327]: "while (tail) {"
+                          - generic [ref=f8e1329]: "printf(\"[%d]%s\", tail->data, tail->prev ? \" <-> \" : \" -> \");"
+                          - generic [ref=f8e1331]: tail = tail->prev;
+                          - generic [ref=f8e1333]: "}"
+                          - generic [ref=f8e1335]: printf("NULL\n");
+                          - generic [ref=f8e1337]: "}"
+                          - generic [ref=f8e1340]: "void freeDoublyList(DNode **headRef, DNode **tailRef) {"
+                          - generic [ref=f8e1342]: DNode *curr = *headRef;
+                          - generic [ref=f8e1344]: "while (curr != NULL) {"
+                          - generic [ref=f8e1346]: DNode *temp = curr->next;
+                          - generic [ref=f8e1348]: free(curr);
+                          - generic [ref=f8e1350]: curr = temp;
+                          - generic [ref=f8e1352]: "}"
+                          - generic [ref=f8e1354]: "*headRef = NULL;"
+                          - generic [ref=f8e1356]: "*tailRef = NULL;"
+                          - generic [ref=f8e1358]: "}"
+                          - generic [ref=f8e1361]: "int main(void) {"
+                          - generic [ref=f8e1363]: DNode *head = NULL, *tail = NULL;
+                          - generic [ref=f8e1366]: insertTail(&head, &tail, 10);
+                          - generic [ref=f8e1368]: insertTail(&head, &tail, 20);
+                          - generic [ref=f8e1370]: insertTail(&head, &tail, 30);
+                          - generic [ref=f8e1372]: insertTail(&head, &tail, 40);
+                          - generic [ref=f8e1375]: printForward(head, "Initial");
+                          - generic [ref=f8e1377]: printBackward(tail, "Initial");
+                          - generic [ref=f8e1380]: // Swap [20] and [30]
+                          - generic [ref=f8e1382]: swapAdjacent(&head, &tail, head->next);
+                          - generic [ref=f8e1384]: printForward(head, "After Swapping 20 & 30");
+                          - generic [ref=f8e1387]: // Delete [30] directly in O(1)
+                          - generic [ref=f8e1389]: deleteNode(&head, &tail, head->next);
+                          - generic [ref=f8e1391]: printForward(head, "After Deleting 30");
+                          - generic [ref=f8e1394]: freeDoublyList(&head, &tail);
+                          - generic [ref=f8e1396]: return 0;
+                          - generic [ref=f8e1398]: "}"
+                - generic [ref=f8e1403]:
+                  - generic [ref=f8e1404]:
+                    - generic [ref=f8e1405]:
+                      - text: Lab Practical & University Semester Examination
+                      - heading "📝 Doubly Linked List Assessment Paper" [level=2] [ref=f8e1406]:
+                        - generic [ref=f8e1407]: 📝
+                        - text: Doubly Linked List Assessment Paper
+                    - generic [ref=f8e1408]:
+                      - generic [ref=f8e1409]: "Time: 45 Mins"
+                      - generic [ref=f8e1410]: "Full Marks: 20"
+                  - generic [ref=f8e1411]:
+                    - generic [ref=f8e1412]:
+                      - generic [ref=f8e1413]:
+                        - generic [ref=f8e1414]: "Group A: Conceptual Fundamentals (2 × 2 = 4 Marks)"
+                        - button "Hide Solution" [ref=f8e1734] [cursor=pointer]
+                      - generic [ref=f8e1420]:
+                        - paragraph [ref=f8e1421]:
+                          - strong [ref=f8e1422]: "Q1(a):"
+                          - text: State the Symmetric Invariant of a Doubly Linked List. What specific runtime fault occurs if this invariant is broken? [2 Marks]
+                        - paragraph [ref=f8e1423]:
+                          - strong [ref=f8e1424]: "Q1(b):"
+                          - text: Why is node deletion in a Doubly Linked List considered O(1) while in a Singly Linked List it is O(N), even when a direct pointer to the target node is provided? [2 Marks]
+                      - generic [ref=f8e1740]:
+                        - generic [ref=f8e1741]: "Model Solution & Step Marking:"
+                        - paragraph [ref=f8e1742]:
+                          - strong [ref=f8e1743]: "Q1(a) [2 Marks]:"
+                          - text: "The invariant states: For any adjacent nodes A and B, if A->next == B, then B->prev == A [1 Mark]. If broken, forward and backward traversals yield inconsistent views of the list, leading to dangling pointers, orphaned memory leaks, or infinite loops [1 Mark]."
+                        - paragraph [ref=f8e1744]:
+                          - strong [ref=f8e1745]: "Q1(b) [2 Marks]:"
+                          - text: In SLL, to delete node P, you must modify P's predecessor (P_prev->next = P->next). Since SLL has no backward pointer, finding the predecessor requires an O(N) walk from head [1 Mark]. In DLL, the predecessor is directly accessible via P->prev in O(1) time without traversing [1 Mark].
+                    - generic [ref=f8e1425]:
+                      - generic [ref=f8e1426]:
+                        - generic [ref=f8e1427]: "Group B: Physical Memory Allocation (6 Marks)"
+                        - button "Show Model Answer" [ref=f8e1428] [cursor=pointer]
+                      - generic [ref=f8e1433]:
+                        - paragraph [ref=f8e1434]:
+                          - strong [ref=f8e1435]: "Q2:"
+                          - text: "Consider the standard node structure on a 64-bit compiler:"
+                        - generic [ref=f8e1436]: "typedef struct DNode { int data; // 4 bytes struct DNode *prev; // 8 bytes struct DNode *next; // 8 bytes } DNode;"
+                        - paragraph [ref=f8e1437]:
+                          - text: (i) Calculate
+                          - code [ref=f8e1438]: sizeof(DNode)
+                          - text: and explain the presence of internal compiler padding bytes. [3 Marks](ii) If a doubly linked list contains 100,000 integer elements, calculate the total heap memory consumed and contrast it with an equivalent 100,000-element raw C integer array. [3 Marks]
+                    - generic [ref=f8e1439]:
+                      - generic [ref=f8e1440]:
+                        - generic [ref=f8e1441]: "Group C: Algorithm Implementation & Traversal (10 Marks)"
+                        - button "Show Model Answer" [ref=f8e1442] [cursor=pointer]
+                      - paragraph [ref=f8e1448]:
+                        - strong [ref=f8e1449]: "Q3:"
+                        - text: Write a fully safe ANSI C function
+                        - code [ref=f8e1450]: void swapAdjacent(DNode **headRef, DNode **tailRef, DNode *a)
+                        - text: that swaps node
+                        - code [ref=f8e1451]: a
+                        - text: with its next neighbor
+                        - code [ref=f8e1452]: b = a->next
+                        - text: "by pointer manipulation. Your function must handle all boundary conditions: when"
+                        - code [ref=f8e1453]: a
+                        - text: is the head, when
+                        - code [ref=f8e1454]: b
+                        - text: is the tail, and when the list has only 2 nodes. [10 Marks]
+                - generic [ref=f8e1456]:
+                  - generic [ref=f8e1457]:
+                    - generic [ref=f8e1458]:
+                      - generic [ref=f8e1459]:
+                        - heading "❓ Frequently Asked Questions" [level=2] [ref=f8e1460]:
+                          - generic [ref=f8e1461]: ❓
+                          - text: Frequently Asked Questions
+                        - paragraph [ref=f8e1462]: Test your understanding with these domain mastery questions
+                        - generic [ref=f8e1463]:
+                          - generic [ref=f8e1464]: 📝 25 Questions
+                          - generic [ref=f8e1465]: ✅ 0 Answered
+                      - generic [ref=f8e1466]:
+                        - button "🖨️ Print" [ref=f8e1467]
+                        - button "📖 Expand All" [ref=f8e1468]
+                        - button "📝 Collapse All" [ref=f8e1469]
+                    - generic [ref=f8e1471]:
+                      - generic [ref=f8e1472]: Mastery Progress
+                      - generic [ref=f8e1473]: 0% (0/25)
+                  - generic [ref=f8e1475]:
+                    - generic [ref=f8e1476]:
+                      - generic: 🔍
+                      - textbox "Filter questions by keyword or formula..." [ref=f8e1477]
+                    - generic [ref=f8e1478]:
+                      - generic [ref=f8e1479]: "Shortcuts:"
+                      - generic [ref=f8e1480]: Ctrl+E
+                      - generic [ref=f8e1481]: Ctrl+C
+                      - generic [ref=f8e1482]: Ctrl+P
+                  - generic [ref=f8e1484]:
+                    - button "Q01. How many pointer fields does each node in a standard Doubly Linked List contain? ▼" [ref=f8e1486]:
+                      - generic [ref=f8e1487]:
+                        - generic [ref=f8e1488]: Q01.
+                        - generic [ref=f8e1489]: How many pointer fields does each node in a standard Doubly Linked List contain?
+                      - generic [ref=f8e1490]: ▼
+                    - 'button "Q02. On a 64-bit GCC system, what is `sizeof(struct DNode)` for `{ int data; struct DNode *prev; struct DNode *next; }`? ▼" [ref=f8e1493]':
+                      - generic [ref=f8e1494]:
+                        - generic [ref=f8e1495]: Q02.
+                        - generic [ref=f8e1496]: "On a 64-bit GCC system, what is `sizeof(struct DNode)` for `{ int data; struct DNode *prev; struct DNode *next; }`?"
+                      - generic [ref=f8e1497]: ▼
+                    - 'button "Q03. What is the biggest asymptotic advantage of a Doubly Linked List over a Singly Linked List when you are ALREADY given a pointer `del` to the node to remove? ▼" [ref=f8e1500]':
+                      - generic [ref=f8e1501]:
+                        - generic [ref=f8e1502]: Q03.
+                        - generic [ref=f8e1503]: "What is the biggest asymptotic advantage of a Doubly Linked List over a Singly Linked List when you are ALREADY given a pointer `del` to the node to remove?"
+                      - generic [ref=f8e1504]: ▼
+                    - 'button "Q04. In a healthy, non-empty Doubly Linked List, what must `head->prev` and `tail->next` equal? ▼" [ref=f8e1507]':
+                      - generic [ref=f8e1508]:
+                        - generic [ref=f8e1509]: Q04.
+                        - generic [ref=f8e1510]: "In a healthy, non-empty Doubly Linked List, what must `head->prev` and `tail->next` equal?"
+                      - generic [ref=f8e1511]: ▼
+                    - 'button "Q05. When deleting `del` in a DLL, why MUST you guard `if (del->prev != NULL)` and `if (del->next != NULL)` before updating neighbor pointers? ▼" [ref=f8e1514]':
+                      - generic [ref=f8e1515]:
+                        - generic [ref=f8e1516]: Q05.
+                        - generic [ref=f8e1517]: "When deleting `del` in a DLL, why MUST you guard `if (del->prev != NULL)` and `if (del->next != NULL)` before updating neighbor pointers?"
+                      - generic [ref=f8e1518]: ▼
+                    - 'button "Q06. When inserting `newNode` at the HEAD of a non-empty Doubly Linked List, which 3 pointer updates are required? ▼" [ref=f8e1521]':
+                      - generic [ref=f8e1522]:
+                        - generic [ref=f8e1523]: Q06.
+                        - generic [ref=f8e1524]: "When inserting `newNode` at the HEAD of a non-empty Doubly Linked List, which 3 pointer updates are required?"
+                      - generic [ref=f8e1525]: ▼
+                    - 'button "Q07. What is the Symmetry Invariant for every adjacent pair of nodes `A` and `B` in a Doubly Linked List? ▼" [ref=f8e1528]':
+                      - generic [ref=f8e1529]:
+                        - generic [ref=f8e1530]: Q07.
+                        - generic [ref=f8e1531]: "What is the Symmetry Invariant for every adjacent pair of nodes `A` and `B` in a Doubly Linked List?"
+                      - generic [ref=f8e1532]: ▼
+                    - 'button "Q08. If you swap two adjacent nodes `A` and `B` (where `B = A->next`) by relinking pointers instead of copying data, how many nodes'' pointers may change (including outer neighbors)? ▼" [ref=f8e1535]':
+                      - generic [ref=f8e1536]:
+                        - generic [ref=f8e1537]: Q08.
+                        - generic [ref=f8e1538]: "If you swap two adjacent nodes `A` and `B` (where `B = A->next`) by relinking pointers instead of copying data, how many nodes' pointers may change (including outer neighbors)?"
+                      - generic [ref=f8e1539]: ▼
+                    - 'button "Q09. When is swapping node pointers better than simply swapping `A->data` and `B->data`? ▼" [ref=f8e1542]':
+                      - generic [ref=f8e1543]:
+                        - generic [ref=f8e1544]: Q09.
+                        - generic [ref=f8e1545]: "When is swapping node pointers better than simply swapping `A->data` and `B->data`?"
+                      - generic [ref=f8e1546]: ▼
+                    - 'button "Q10. Which famous real-world data structure pairs a Hash Map with a Doubly Linked List for O(1) `get` and `put`? ▼" [ref=f8e1549]':
+                      - generic [ref=f8e1550]:
+                        - generic [ref=f8e1551]: Q10.
+                        - generic [ref=f8e1552]: "Which famous real-world data structure pairs a Hash Map with a Doubly Linked List for O(1) `get` and `put`?"
+                      - generic [ref=f8e1553]: ▼
+                    - 'button "Q11. What happens if you delete the ONLY node in a Doubly Linked List (`head == tail == del`)? ▼" [ref=f8e1556]':
+                      - generic [ref=f8e1557]:
+                        - generic [ref=f8e1558]: Q11.
+                        - generic [ref=f8e1559]: "What happens if you delete the ONLY node in a Doubly Linked List (`head == tail == del`)?"
+                      - generic [ref=f8e1560]: ▼
+                    - 'button "Q12. What is the time complexity of deleting the LAST node (`tail`) in a Doubly Linked List that tracks `tail`? ▼" [ref=f8e1563]':
+                      - generic [ref=f8e1564]:
+                        - generic [ref=f8e1565]: Q12.
+                        - generic [ref=f8e1566]: "What is the time complexity of deleting the LAST node (`tail`) in a Doubly Linked List that tracks `tail`?"
+                      - generic [ref=f8e1567]: ▼
+                    - button "Q13. How do you reverse an entire Doubly Linked List in-place in O(N) time and O(1) space? ▼" [ref=f8e1570]:
+                      - generic [ref=f8e1571]:
+                        - generic [ref=f8e1572]: Q13.
+                        - generic [ref=f8e1573]: How do you reverse an entire Doubly Linked List in-place in O(N) time and O(1) space?
+                      - generic [ref=f8e1574]: ▼
+                    - 'button "Q14. What bug occurs when inserting `newNode` after `prevNode` if you execute `prevNode->next = newNode;` BEFORE `newNode->next = prevNode->next;`? ▼" [ref=f8e1577]':
+                      - generic [ref=f8e1578]:
+                        - generic [ref=f8e1579]: Q14.
+                        - generic [ref=f8e1580]: "What bug occurs when inserting `newNode` after `prevNode` if you execute `prevNode->next = newNode;` BEFORE `newNode->next = prevNode->next;`?"
+                      - generic [ref=f8e1581]: ▼
+                    - 'button "Q15. During `freeDoublyList(&head, &tail)`, why should you ALSO set `*tailRef = NULL;` in addition to `*headRef = NULL;`? ▼" [ref=f8e1584]':
+                      - generic [ref=f8e1585]:
+                        - generic [ref=f8e1586]: Q15.
+                        - generic [ref=f8e1587]: "During `freeDoublyList(&head, &tail)`, why should you ALSO set `*tailRef = NULL;` in addition to `*headRef = NULL;`?"
+                      - generic [ref=f8e1588]: ▼
+                    - button "Q16. Which common UI/application feature directly maps to a Doubly Linked List? ▼" [ref=f8e1591]:
+                      - generic [ref=f8e1592]:
+                        - generic [ref=f8e1593]: Q16.
+                        - generic [ref=f8e1594]: Which common UI/application feature directly maps to a Doubly Linked List?
+                      - generic [ref=f8e1595]: ▼
+                    - button "Q17. What is an XOR Linked List used for in memory-constrained C systems? ▼" [ref=f8e1598]:
+                      - generic [ref=f8e1599]:
+                        - generic [ref=f8e1600]: Q17.
+                        - generic [ref=f8e1601]: What is an XOR Linked List used for in memory-constrained C systems?
+                      - generic [ref=f8e1602]: ▼
+                    - 'button "Q18. In `swapAdjacent(&head, &tail, a)` where `a` is the `head` node and `b = a->next`, what happens if you forget `else *headRef = b;` when `a->prev == NULL`? ▼" [ref=f8e1605]':
+                      - generic [ref=f8e1606]:
+                        - generic [ref=f8e1607]: Q18.
+                        - generic [ref=f8e1608]: "In `swapAdjacent(&head, &tail, a)` where `a` is the `head` node and `b = a->next`, what happens if you forget `else *headRef = b;` when `a->prev == NULL`?"
+                      - generic [ref=f8e1609]: ▼
+                    - 'button "Q19. What is the time complexity to search for a key `X` in an unsorted Doubly Linked List of `N` nodes? ▼" [ref=f8e1612]':
+                      - generic [ref=f8e1613]:
+                        - generic [ref=f8e1614]: Q19.
+                        - generic [ref=f8e1615]: "What is the time complexity to search for a key `X` in an unsorted Doubly Linked List of `N` nodes?"
+                      - generic [ref=f8e1616]: ▼
+                    - button "Q20. How can a Sentinel (Dummy Head + Dummy Tail) Doubly Linked List simplify insertion and deletion? ▼" [ref=f8e1619]:
+                      - generic [ref=f8e1620]:
+                        - generic [ref=f8e1621]: Q20.
+                        - generic [ref=f8e1622]: How can a Sentinel (Dummy Head + Dummy Tail) Doubly Linked List simplify insertion and deletion?
+                      - generic [ref=f8e1623]: ▼
+                    - 'button "Q21. If you traverse a DLL backward starting from `tail`, what loop condition terminates cleanly at the beginning? ▼" [ref=f8e1626]':
+                      - generic [ref=f8e1627]:
+                        - generic [ref=f8e1628]: Q21.
+                        - generic [ref=f8e1629]: "If you traverse a DLL backward starting from `tail`, what loop condition terminates cleanly at the beginning?"
+                      - generic [ref=f8e1630]: ▼
+                    - 'button "Q22. In a DLL, if `curr->next != NULL` and `curr->next->prev != curr`, what does that indicate? ▼" [ref=f8e1633]':
+                      - generic [ref=f8e1634]:
+                        - generic [ref=f8e1635]: Q22.
+                        - generic [ref=f8e1636]: "In a DLL, if `curr->next != NULL` and `curr->next->prev != curr`, what does that indicate?"
+                      - generic [ref=f8e1637]: ▼
+                    - 'button "Q23. What happens if `freeDoublyList` deletes nodes from `tail` backward (`curr = curr->prev`) vs from `head` forward (`curr = curr->next`)? ▼" [ref=f8e1640]':
+                      - generic [ref=f8e1641]:
+                        - generic [ref=f8e1642]: Q23.
+                        - generic [ref=f8e1643]: "What happens if `freeDoublyList` deletes nodes from `tail` backward (`curr = curr->prev`) vs from `head` forward (`curr = curr->next`)?"
+                      - generic [ref=f8e1644]: ▼
+                    - 'button "Q24. If you need a Double-Ended Queue (Deque) with O(1) `push_front`, `push_back`, `pop_front`, and `pop_back` and unbounded dynamic size, which list type fits best? ▼" [ref=f8e1647]':
+                      - generic [ref=f8e1648]:
+                        - generic [ref=f8e1649]: Q24.
+                        - generic [ref=f8e1650]: "If you need a Double-Ended Queue (Deque) with O(1) `push_front`, `push_back`, `pop_front`, and `pop_back` and unbounded dynamic size, which list type fits best?"
+                      - generic [ref=f8e1651]: ▼
+                    - button "Q25. What is the main memory trade-off when choosing a Doubly Linked List over a Singly Linked List? ▼" [ref=f8e1654]:
+                      - generic [ref=f8e1655]:
+                        - generic [ref=f8e1656]: Q25.
+                        - generic [ref=f8e1657]: What is the main memory trade-off when choosing a Doubly Linked List over a Singly Linked List?
+                      - generic [ref=f8e1658]: ▼
+                - generic [ref=f8e1661]:
+                  - button "Print Note" [ref=f8e1662]
+                  - button "Download TXT" [ref=f8e1665]
+                - generic [ref=f8e1669]:
+                  - img "Sukanta Hui" [ref=f8e1671]
+                  - heading "Sukanta Hui" [level=2] [ref=f8e1672]
+                  - link "github.com/sukantahui" [ref=f8e1677] [cursor=pointer]:
+                    - /url: https://github.com/sukantahui
+                  - generic [ref=f8e1678]: "Corporate & Academic Experience: 28+ Years"
+                  - paragraph [ref=f8e1679]: Senior Lead Software Architect & Corporate Instructor with 28+ years of industry experience across enterprise architecture, advanced analytics, financial modeling, and engineering systems.
+              - generic [ref=f8e1680]:
+                - heading "Have a Question About This Topic?" [level=3] [ref=f8e1684]
+                - paragraph [ref=f8e1685]: Ask your calculation, formulation, or theorem doubt directly to instructor Sukanta Hui.
+                - textbox "Type your question or problem statement here..." [ref=f8e1686]
+                - button "Send Query via WhatsApp" [ref=f8e1687]
+              - generic [ref=f8e1691]:
+                - generic [ref=f8e1698]:
+                  - generic [ref=f8e1699]: "Same Segment: Segment 1 - Linear Data Structures & Memory Foundations"
+                  - generic [ref=f8e1700]: Stacks, Queues & Priority Buffers
+                - link "Go to Next Module" [ref=f8e1701] [cursor=pointer]:
+                  - /url: /dsa/topic/001_003_stacks-and-queues/0
+              - navigation [ref=f8e1705]:
+                - 'link "Previous Topic Floyd''s Cycle-Finding Algorithm: Mathematical proof of cycle detection, loop start node location, and loop removal" [ref=f8e1706] [cursor=pointer]':
+                  - /url: /dsa/topic/001_002_linked-list-structures/2
+                  - generic [ref=f8e1709]:
+                    - generic [ref=f8e1710]: Previous Topic
+                    - generic [ref=f8e1711]: "Floyd's Cycle-Finding Algorithm: Mathematical proof of cycle detection, loop start node location, and loop removal"
+                - 'link "Next Topic Circular Linked Lists: Tail pointer optimization, round-robin process scheduler simulation, and break-loop mechanics" [ref=f8e1712] [cursor=pointer]':
+                  - /url: /dsa/topic/001_002_linked-list-structures/4
+                  - generic [ref=f8e1713]:
+                    - generic [ref=f8e1714]: Next Topic
+                    - generic [ref=f8e1715]: "Circular Linked Lists: Tail pointer optimization, round-robin process scheduler simulation, and break-loop mechanics"
+        - generic [ref=f8e1719]:
+          - button "CNAT Mam Ask CNAT Mam AI Mentor" [ref=f8e1720] [cursor=pointer]:
+            - generic [ref=f8e1724]:
+              - img "CNAT Mam" [ref=f8e1726]
+              - generic [ref=f8e1727]: Ask CNAT Mam
+            - generic [ref=f8e1728]: AI Mentor
+          - button "Close AI Assistant" [ref=f8e1729] [cursor=pointer]
+  - generic [ref=f8e1733]:
+    - alert
+    - alert

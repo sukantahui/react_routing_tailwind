@@ -1,0 +1,255 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e5]:
+    - generic [ref=f1e7]:
+      - link "Coder & AccoTax Coder&AccoTax ISO 9001" [ref=f1e9] [cursor=pointer]:
+        - /url: /
+        - img "Coder & AccoTax" [ref=f1e11]
+        - generic [ref=f1e13]:
+          - generic [ref=f1e14]: Coder&AccoTax
+          - generic [ref=f1e15]: ISO 9001
+      - navigation [ref=f1e17]:
+        - link "Courses" [ref=f1e18] [cursor=pointer]:
+          - /url: /#courses
+        - button "Tools " [ref=f1e20] [cursor=pointer]:
+          - generic [ref=f1e21]: Tools
+          - generic [ref=f1e22]: 
+        - button "Tutorials " [ref=f1e24] [cursor=pointer]:
+          - generic [ref=f1e25]: Tutorials
+          - generic [ref=f1e26]: 
+        - button "About " [ref=f1e28] [cursor=pointer]:
+          - generic [ref=f1e29]: About
+          - generic [ref=f1e30]: 
+      - generic [ref=f1e31]:
+        - button " ⌘K" [ref=f1e32] [cursor=pointer]:
+          - generic [ref=f1e33]: 
+          - generic [ref=f1e34]: ⌘K
+        - link "Portal Sign In" [ref=f1e35] [cursor=pointer]:
+          - /url: /login
+          - generic [ref=f1e36]: 
+          - generic [ref=f1e37]: Sign In
+        - text:   
+  - main [ref=f1e38]:
+    - generic [ref=f1e43]:
+      - generic [ref=f1e45]:
+        - generic [ref=f1e52]:
+          - heading "Hash Table Visualizer O(1) Studio" [level=1] [ref=f1e54]:
+            - text: Hash Table Visualizer
+            - generic [ref=f1e55]: O(1) Studio
+          - paragraph [ref=f1e56]: Interactive Chaining, Open Addressing, Hash Functions & Load Factor Resizing
+        - generic [ref=f1e57]:
+          - button "How to Use" [ref=f1e418] [cursor=pointer]
+          - button "Algorithm Studio" [ref=f1e62] [cursor=pointer]
+      - main [ref=f1e66]:
+        - generic [ref=f1e139]:
+          - generic [ref=f1e140]:
+            - generic [ref=f1e141]:
+              - generic [ref=f1e142]:
+                - generic [ref=f1e143]: "Strategy:"
+                - combobox [ref=f1e144] [cursor=pointer]:
+                  - option "Separate Chaining" [selected]
+                  - option "Linear Probing"
+                  - option "Quadratic Probing"
+                  - option "Double Hashing"
+              - generic [ref=f1e145]:
+                - generic [ref=f1e146]: "Hash Func:"
+                - combobox [ref=f1e147] [cursor=pointer]:
+                  - option "Division Method (k % m)" [selected]
+                  - option "DJB2 Polynomial Hash"
+                  - option "Knuth Multiplication"
+                  - option "Mid-Square Method"
+              - generic [ref=f1e148]:
+                - generic [ref=f1e149]: "Capacity m:"
+                - combobox [ref=f1e150] [cursor=pointer]:
+                  - option "m = 5 (Prime)"
+                  - option "m = 7 (Prime)"
+                  - option "m = 11 (Prime)" [selected]
+                  - option "m = 13 (Prime)"
+                  - option "m = 17 (Prime)"
+                  - option "m = 19 (Prime)"
+                  - option "m = 23 (Prime)"
+                  - option "m = 29 (Prime)"
+                  - option "m = 31 (Prime)"
+                  - option "m = 37 (Prime)"
+                  - option "m = 41 (Prime)"
+                  - option "m = 43 (Prime)"
+                  - option "m = 47 (Prime)"
+            - generic [ref=f1e151]:
+              - generic [ref=f1e152]: "Presets:"
+              - button "Numbers" [ref=f1e153] [cursor=pointer]
+              - button "Collisions (Same Slot)" [ref=f1e154] [cursor=pointer]
+              - button "Words" [ref=f1e155] [cursor=pointer]
+              - button "Even Spread" [ref=f1e156] [cursor=pointer]
+              - generic [ref=f1e157]:
+                - button "0.5x" [ref=f1e158] [cursor=pointer]
+                - button "1x" [ref=f1e159] [cursor=pointer]
+                - button "2x" [ref=f1e160] [cursor=pointer]
+              - button "Clear Table" [ref=f1e161] [cursor=pointer]
+          - generic [ref=f1e165]:
+            - generic [ref=f1e166]:
+              - generic [ref=f1e167]: "Key:"
+              - textbox "e.g. 42 or 'apple'" [ref=f1e168]
+            - generic [ref=f1e169]:
+              - generic [ref=f1e170]: "Value:"
+              - textbox "e.g. 'fruit'" [ref=f1e171]
+            - generic [ref=f1e172]:
+              - button "Insert" [ref=f1e173] [cursor=pointer]
+              - button "Search" [ref=f1e176] [cursor=pointer]
+              - button "Delete" [ref=f1e181] [cursor=pointer]
+              - button "Rehash (2x Prime)" [ref=f1e186] [cursor=pointer]
+        - generic [ref=f1e193]:
+          - generic [ref=f1e194]:
+            - generic [ref=f1e195]: Load Factor (α = n / m)
+            - generic [ref=f1e196]:
+              - generic [ref=f1e197]: "0.09"
+              - generic [ref=f1e198]: (Optimal)
+          - generic [ref=f1e200]:
+            - generic [ref=f1e201]: Table Capacity (m)
+            - generic [ref=f1e202]: "11"
+            - text: Prime Array Slots
+          - generic [ref=f1e203]:
+            - generic [ref=f1e204]: Elements (n)
+            - generic [ref=f1e205]: "1"
+            - text: Stored Key-Values
+          - generic [ref=f1e206]:
+            - generic [ref=f1e207]: Total Collisions
+            - generic [ref=f1e208]: "0"
+            - text: Slot Contentions
+          - generic [ref=f1e209]:
+            - generic [ref=f1e210]: Max Chain Depth
+            - generic [ref=f1e211]: "1"
+            - text: Deepest Bucket
+        - generic [ref=f1e218]:
+          - generic [ref=f1e219]: Inserted '44' directly into empty bucket 0!
+          - generic [ref=f1e419]: "Calculation: h(44) = 44 % 11 = 0"
+        - generic [ref=f1e220]:
+          - generic [ref=f1e221]:
+            - heading "Separate Chaining Bucket Array & Linked Chains" [level=3] [ref=f1e222]
+            - generic [ref=f1e228]: "Capacity: 11 slots"
+          - generic [ref=f1e229]:
+            - generic [ref=f1e230]:
+              - generic [ref=f1e231]:
+                - generic [ref=f1e232]: "[0]"
+                - generic [ref=f1e233]:
+                  - text: Head
+                  - generic [ref=f1e234]: 1 item
+              - generic [ref=f1e237]:
+                - generic [ref=f1e435]:
+                  - generic [ref=f1e436]: "44"
+                  - generic [ref=f1e437]: ":"
+                  - generic [ref=f1e438]: "\"Leaf\""
+                - generic [ref=f1e439]: → NULL
+            - generic [ref=f1e239]:
+              - generic [ref=f1e240]:
+                - generic [ref=f1e241]: "[1]"
+                - generic [ref=f1e242]:
+                  - text: Head
+                  - generic [ref=f1e243]: 0 items
+              - generic [ref=f1e246]: NULL (Empty Bucket)
+            - generic [ref=f1e248]:
+              - generic [ref=f1e249]:
+                - generic [ref=f1e250]: "[2]"
+                - generic [ref=f1e251]:
+                  - text: Head
+                  - generic [ref=f1e252]: 0 items
+              - generic [ref=f1e255]: NULL (Empty Bucket)
+            - generic [ref=f1e257]:
+              - generic [ref=f1e258]:
+                - generic [ref=f1e259]: "[3]"
+                - generic [ref=f1e260]:
+                  - text: Head
+                  - generic [ref=f1e261]: 0 items
+              - generic [ref=f1e264]: NULL (Empty Bucket)
+            - generic [ref=f1e266]:
+              - generic [ref=f1e267]:
+                - generic [ref=f1e268]: "[4]"
+                - generic [ref=f1e269]:
+                  - text: Head
+                  - generic [ref=f1e270]: 0 items
+              - generic [ref=f1e273]: NULL (Empty Bucket)
+            - generic [ref=f1e275]:
+              - generic [ref=f1e276]:
+                - generic [ref=f1e277]: "[5]"
+                - generic [ref=f1e278]:
+                  - text: Head
+                  - generic [ref=f1e279]: 0 items
+              - generic [ref=f1e282]: NULL (Empty Bucket)
+            - generic [ref=f1e284]:
+              - generic [ref=f1e285]:
+                - generic [ref=f1e286]: "[6]"
+                - generic [ref=f1e287]:
+                  - text: Head
+                  - generic [ref=f1e288]: 0 items
+              - generic [ref=f1e291]: NULL (Empty Bucket)
+            - generic [ref=f1e293]:
+              - generic [ref=f1e294]:
+                - generic [ref=f1e295]: "[7]"
+                - generic [ref=f1e296]:
+                  - text: Head
+                  - generic [ref=f1e297]: 0 items
+              - generic [ref=f1e300]: NULL (Empty Bucket)
+            - generic [ref=f1e302]:
+              - generic [ref=f1e303]:
+                - generic [ref=f1e304]: "[8]"
+                - generic [ref=f1e305]:
+                  - text: Head
+                  - generic [ref=f1e306]: 0 items
+              - generic [ref=f1e309]: NULL (Empty Bucket)
+            - generic [ref=f1e311]:
+              - generic [ref=f1e312]:
+                - generic [ref=f1e313]: "[9]"
+                - generic [ref=f1e314]:
+                  - text: Head
+                  - generic [ref=f1e315]: 0 items
+              - generic [ref=f1e318]: NULL (Empty Bucket)
+            - generic [ref=f1e320]:
+              - generic [ref=f1e321]:
+                - generic [ref=f1e322]: "[10]"
+                - generic [ref=f1e323]:
+                  - text: Head
+                  - generic [ref=f1e324]: 0 items
+              - generic [ref=f1e327]: NULL (Empty Bucket)
+        - generic [ref=f1e329]:
+          - generic [ref=f1e330]:
+            - generic [ref=f1e331]: Live Hash Execution Trace Console
+            - button "Clear Log" [ref=f1e335] [cursor=pointer]
+          - generic [ref=f1e336]:
+            - generic [ref=f1e337]:
+              - generic [ref=f1e338]: "[16:44]"
+              - generic [ref=f1e339]: ">"
+              - generic [ref=f1e340]: "Successfully inserted '44' : 'Leaf' at bucket 0."
+            - generic [ref=f1e426]:
+              - generic [ref=f1e427]: "[16:43]"
+              - generic [ref=f1e428]: ">"
+              - generic [ref=f1e429]: "[INSERT] Key: '44', Val: 'Leaf' -> Calculated hash slot: 0"
+            - generic [ref=f1e430]:
+              - generic [ref=f1e431]: "[16:42]"
+              - generic [ref=f1e432]: ">"
+              - generic [ref=f1e433]: "Successfully inserted '33' : 'Branch2' at bucket 0."
+            - generic [ref=f1e440]:
+              - generic [ref=f1e441]: "[16:41]"
+              - generic [ref=f1e442]: ">"
+              - generic [ref=f1e443]: "[INSERT] Key: '33', Val: 'Branch2' -> Calculated hash slot: 0"
+            - generic [ref=f1e444]:
+              - generic [ref=f1e445]: "[16:39]"
+              - generic [ref=f1e446]: ">"
+              - generic [ref=f1e447]: "Successfully inserted '22' : 'Branch1' at bucket 0."
+            - generic [ref=f1e448]:
+              - generic [ref=f1e449]: "[16:38]"
+              - generic [ref=f1e450]: ">"
+              - generic [ref=f1e451]: "[INSERT] Key: '22', Val: 'Branch1' -> Calculated hash slot: 0"
+            - generic [ref=f1e452]:
+              - generic [ref=f1e453]: "[16:37]"
+              - generic [ref=f1e454]: ">"
+              - generic [ref=f1e455]: "Successfully inserted '11' : 'Root' at bucket 0."
+            - generic [ref=f1e456]:
+              - generic [ref=f1e457]: "[16:36]"
+              - generic [ref=f1e458]: ">"
+              - generic [ref=f1e459]: "[INSERT] Key: '11', Val: 'Root' -> Calculated hash slot: 0"
+            - generic [ref=f1e460]:
+              - generic [ref=f1e461]: "[16:36]"
+              - generic [ref=f1e462]: ">"
+              - generic [ref=f1e463]: Reset table to capacity m = 11 (chaining).
+            - generic [ref=f1e464]:
+              - generic [ref=f1e465]: "[00:00]"
+              - generic [ref=f1e466]: ">"
+              - generic [ref=f1e467]: Hash Table visualizer initialized (m = 11, Separate Chaining).

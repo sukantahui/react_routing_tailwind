@@ -75,7 +75,7 @@
             "Sparse Matrix Representation: 3-Tuple (Row, Column, Value) Array Structure and Fast Transpose Algorithm",
             "Example & Discussion: Memory Leak Prevention and Dangling Pointer Traps during Array Reallocation",
             "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on arr[i] vs *(arr + i) vs i[arr] Equivalence in C",
-            "Practical Coding Lab & Projects: 10 Comprehensive C Projects with Raw Source Code, Algorithms & Memory Mechanics"
+            "Practical Coding Lab & Projects: 35 Comprehensive C Projects with Raw Source Code, Algorithms & Memory Mechanics"
           ],
           "miniProjects": [
             "Dynamic C Vector Library with Auto-Shrinking and Bounds Checking"
@@ -134,7 +134,7 @@
             "Doubly Linked List: Bidirectional pointers (prev, next), node swapping, and memory cleanup traversal",
             "Circular Linked Lists: Tail pointer optimization, round-robin process scheduler simulation, and break-loop mechanics",
             "Example & Discussion: Polynomial Addition & Sparse Polynomial Multiplication using Sorted Linked Nodes",
-            "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on Dangling Pointers after free(node)"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions & Memory Diagnostics"
           ],
           "miniProjects": [
             "Sparse Polynomial Arithmetic Engine and Round-Robin Task Scheduler"
@@ -193,7 +193,7 @@
             "Double-Ended Queue (Deque): Circular array implementation and dynamic two-way buffer mechanics",
             "Monotonic Stack Pattern: Finding Next Greater Element in O(n) time using stack invariant maintenance",
             "Example & Discussion: Valid Parentheses Verification and Call Stack Overflow Simulation in C",
-            "Classroom Lab Dialogue: Sukanta Sir on Full vs Empty Condition Ambiguity in Circular Queue ((rear + 1) % N == front)"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Stacks, Queues & Deques)"
           ],
           "miniProjects": [
             "Full Arithmetic Expression Evaluator with Operator Precedence & Parentheses Support"
@@ -261,7 +261,7 @@
             "AVL Self-Balancing Trees: Balance Factor calculation and Single Rotations (LL, RR) & Double Rotations (LR, RL)",
             "Tree Serialization & Deserialization: Encoding binary trees to text streams and reconstructing pointer hierarchies",
             "Example & Discussion: Lowest Common Ancestor (LCA) in BST vs General Binary Trees",
-            "Classroom Lab Dialogue: Sukanta Sir on AVL Height Tracking vs Dynamic Height Recalculation Overhead"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Trees, BST & AVL)"
           ],
           "miniProjects": [
             "Self-Balancing AVL Dictionary with Real-Time Terminal ASCII Tree Visualizer"
@@ -320,7 +320,7 @@
             "Priority Queue Implementation in C: Generic priority queue struct backed by dynamic array heap",
             "Huffman Coding Tree Construction: Frequency counting, Min-Heap extraction, and prefix code generation",
             "Example & Discussion: Finding Top-K Largest Elements in a Stream using a Min-Heap of size K",
-            "Classroom Lab Dialogue: Sukanta Sir on Array-Backed Heaps vs Pointer-Linked Binary Trees Cache Locality"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Heaps & Priority Queues)"
           ],
           "miniProjects": [
             "Huffman File Compression & Decompression CLI Utility in C"
@@ -379,7 +379,7 @@
             "Load Factor Management: Monitoring alpha = n/m, dynamic array doubling, and full table rehashing in C",
             "Tombstone Deletion Pattern: Preserving linear probe lookup chains while marking deleted slots",
             "Example & Discussion: Building a High-Speed String Dictionary / Symbol Table in C",
-            "Classroom Lab Dialogue: Sukanta Sir on Worst-Case O(n) Hash Table Degradation vs Average O(1) Operations"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Hash Tables & Hashing)"
           ],
           "miniProjects": [
             "High-Throughput In-Memory Key-Value Store with Dynamic Rehashing in C"
@@ -446,7 +446,7 @@
             "Peak Element Detection in Mountain Arrays: Binary search on gradients without full array sorting",
             "Binary Search on Answer Space: Formulating the isPossible() monotonic predicate function and bound estimation",
             "Example & Discussion: The Painter's Partition / Book Allocation Problem Step-by-Step in C",
-            "Classroom Lab Dialogue: Sukanta Sir on Why Binary Search on Answer is the Most Common Hard Problem Pattern"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Binary Search Optimization)"
           ],
           "miniProjects": [
             "Search Engine Query Range Locator using Lower & Upper Bound Binary Search in C"
@@ -505,7 +505,7 @@
             "Dutch National Flag 3-Way Partitioning: Low, Mid, and High pointer array sorting in single pass O(n)",
             "Fast and Slow Pointer Mechanics: Finding linked list middle, detecting cycles, and palindrome linked list verification",
             "Example & Discussion: Trapping Rain Water using Two Pointers in O(n) Time and O(1) Auxiliary Space",
-            "Classroom Lab Dialogue: Sukanta Sir on Why Two Pointers Saves Heap Allocations in Embedded C"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Two-Pointer Mechanics)"
           ],
           "miniProjects": [
             "In-Place Memory Buffer Squeezer and Dutch Flag Memory Partitioner in C"
@@ -564,7 +564,7 @@
             "1D Prefix Sum Arrays: Construction in O(n) and answering arbitrary range queries Sum(L, R) = P[R] - P[L-1] in O(1)",
             "2D Prefix Sum Matrices: Submatrix sum formula Sum(r1,c1,r2,c2) = P[r2][c2] - P[r1-1][c2] - P[r2][c1-1] + P[r1-1][c1-1]",
             "Difference Array Technique: Range updates diff[L] += val, diff[R+1] -= val followed by prefix sum reconstruction",
-            "Example & Discussion: Minimum Window Substring in C using 256-element frequency table and match counter",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Sliding Window & Prefix Arrays)",
             "Classroom Lab Dialogue: Sukanta Sir on Sliding Window vs Prefix Sum Decision Framework"
           ],
           "miniProjects": [
@@ -632,7 +632,7 @@
             "Recursive Memory Teardown: Safely freeing multi-level Trie pointer nodes via post-order traversal",
             "Compact Trie / Radix Tree Concept: Edge compression to save child pointer memory in sparse dictionaries",
             "Example & Discussion: Building an Autocomplete Suggestion Engine in Terminal C",
-            "Classroom Lab Dialogue: Sukanta Sir on Trie Pointer Memory Footprint (26 * 8 bytes per node) vs Hash Tables"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (C Strings & Tries)"
           ],
           "miniProjects": [
             "Interactive Terminal Autocomplete & Spell-Check Dictionary in C"
@@ -691,7 +691,7 @@
             "KMP Linear Search Execution: Text traversal, pattern mismatch state jumps, and full match reporting",
             "Rabin-Karp Rolling Hash Mechanics: Polynomial hashing, modulo arithmetic, and constant-time window rolling",
             "Spurious Hits & Collision Handling: Why Rabin-Karp must verify string equality on hash match",
-            "Example & Discussion: Multi-Pattern Document Scanning using Rabin-Karp Rolling Hashes",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (KMP & Rabin-Karp)",
             "Classroom Lab Dialogue: Sukanta Sir on Why KMP is Preferred for Stream Processing without Buffering"
           ],
           "miniProjects": [
@@ -750,7 +750,7 @@
             "Manacher's Mirroring & Radius Array (P): Utilizing previously computed palindrome boundaries to skip checks",
             "Z-Algorithm Mechanics: Z-box window [L, R], prefix matching, and linear O(N) pattern search",
             "Example & Discussion: Finding the Longest Palindromic Substring in Sub-Millisecond Time",
-            "Classroom Lab Dialogue: Sukanta Sir on the Mathematical Elegance of Manacher's Mirror Invariant"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Palindromic & Advanced Strings)"
           ],
           "miniProjects": [
             "Linear Time Palindrome DNA Analyzer & Z-Pattern Matcher in C"
@@ -817,7 +817,7 @@
             "Endianness Inspection: Using (char*)&num to inspect physical memory byte layout (x86 Little-Endian vs Network Big-Endian)",
             "C Struct Bitfields: Syntax, packing rules, compiler padding, and memory-saving flag representations",
             "Example & Discussion: Swapping Two Variables in C using XOR without Temporary Variables (and why compilers optimize it)",
-            "Classroom Lab Dialogue: Sukanta Sir on Undefined Behavior in Bit Shifts (Shifting by >= 32 bits on 32-bit int)"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Bitwise Mechanics)"
           ],
           "miniProjects": [
             "Binary Bit-Inspector CLI: Visualizing Memory Byte Layout and Bitfields in Real Time"
@@ -876,7 +876,7 @@
             "Brian Kernighan's Algorithm: Repeatedly clearing lowest set bit via `n = n & (n - 1)` for fast popcount",
             "XOR Superpowers: Single Number (finding non-duplicate in array where every other element appears twice)",
             "GCC Built-in Intrinsics: `__builtin_popcount`, `__builtin_clz` (count leading zeros), `__builtin_ctz` (count trailing zeros)",
-            "Example & Discussion: Finding the Two Unique Non-Repeating Numbers in an Array using XOR Partitioning",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Bit Hacks & Kernighan)",
             "Classroom Lab Dialogue: Sukanta Sir on When to Use Intrinsics vs Pure C Bit Hacks for Portability"
           ],
           "miniProjects": [
@@ -936,7 +936,7 @@
             "Custom Bitset Data Structure in C: Memory layout `uint64_t *words`, bit offset math `index / 64` and `1ULL << (index % 64)`",
             "Bloom Filter Architecture: Probabilistic set membership, false positive rate calculation, and multi-hash hashing",
             "Example & Discussion: Solving the Traveling Salesperson Problem (TSP) State Space using Bitmask DP in C",
-            "Classroom Lab Dialogue: Sukanta Sir on Bloom Filter False Positives vs False Negatives Invariants"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Bitmasking & Compact Bitsets)"
           ],
           "miniProjects": [
             "High-Capacity Bloom Filter & Bitset Library for Million-Element URL Deduplication in C"
@@ -1003,7 +1003,7 @@
             "Union by Rank / Size Optimization: Attaching shorter trees under taller roots to prevent tree skew",
             "Amortized Inverse Ackermann Bound: Why alpha(n) <= 4 for all practical inputs n <= 10^80",
             "Cycle Detection & Connected Components: Answering connectivity queries `find(u) == find(v)` in O(1)",
-            "Example & Discussion: Number of Connected Components in an Incremental Grid (Island counting in C)",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Disjoint Set Union)",
             "Classroom Lab Dialogue: Sukanta Sir on Path Compression Recursion Stack vs Iterative Two-Pass DSU"
           ],
           "miniProjects": [
@@ -1063,7 +1063,7 @@
             "Point Update Mechanics: Updating leaf node and propagating changes up the ancestor path in O(log n)",
             "Lazy Propagation Architecture: Maintaining a secondary `lazy[]` array to defer expensive subtree updates",
             "Lazy Propagation Pushdown: Applying pending updates before querying child subtrees to guarantee correctness",
-            "Example & Discussion: Dynamic Range Sum Queries with Range Interval Increments [L, R] += V in C",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Segment Trees & Lazy Propagation)",
             "Classroom Lab Dialogue: Sukanta Sir on Why Lazy Propagation is Mandatory for Range Interval Updates"
           ],
           "miniProjects": [
@@ -1123,7 +1123,7 @@
             "B-Tree Fundamentals: Multi-way branching factor, minimum degree t, key ordering, and root splitting",
             "B+ Tree Architecture: Internal routing nodes vs linked leaf data nodes for ultra-fast sequential range scans",
             "Disk I/O & Hardware Alignment: Why wide shallow trees (B+ Trees) minimize mechanical disk seeks vs binary trees",
-            "Example & Discussion: Counting Inversions in an Array in O(n log n) using Fenwick Tree Coordinate Compression",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Fenwick Trees & B-Trees)",
             "Classroom Lab Dialogue: Sukanta Sir on Why SQLite and MySQL InnoDB Choose B+ Trees Over AVL / Red-Black Trees"
           ],
           "miniProjects": [
@@ -1192,7 +1192,7 @@
             "Topological Sorting via Kahn's Algorithm: In-degree calculation array, zero in-degree queue processing, and cycle verification",
             "Topological Sorting via DFS: Post-order traversal and reverse stack collection",
             "Cycle Detection in Directed Graphs: 3-State node coloring (WHITE = unvisited, GRAY = active on stack, BLACK = fully explored)",
-            "Example & Discussion: Course Schedule Prerequisite Resolution & Build Dependency Engine in C",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Graph Traversals BFS/DFS)",
             "Classroom Lab Dialogue: Sukanta Sir on Preventing Infinite Recursion in Cyclic Graph DFS Traversals"
           ],
           "miniProjects": [
@@ -1253,7 +1253,7 @@
             "Dijkstra's Algorithm: Greedy relaxation property `dist[v] = min(dist[v], dist[u] + weight)`, priority queue optimization",
             "Bellman-Ford Algorithm: V-1 edge relaxation passes, negative weight edge handling, and negative cycle detection loop",
             "Floyd-Warshall Algorithm: Intermediate vertex DP state transition `dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])` in O(V^3)",
-            "Example & Discussion: GPS City Transit Navigation & Route Optimization with Live Road Weights",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (MST & Shortest Paths)",
             "Classroom Lab Dialogue: Sukanta Sir on Why Dijkstra Fails on Graphs with Negative Edge Weights"
           ],
           "miniProjects": [
@@ -1314,7 +1314,7 @@
             "Bridges and Articulation Points in Undirected Graphs: Tarjan's bridge condition `low[v] > tin[u]` and articulation condition `low[v] >= tin[u]`",
             "Network Flow Fundamentals: Capacity constraints, flow conservation, residual capacities, and augmenting paths",
             "Ford-Fulkerson & Edmonds-Karp Algorithm: Finding augmenting paths via BFS and updating bottleneck capacities",
-            "Example & Discussion: Identifying Single Points of Failure in Telecommunications Networks in C",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (SCC & Network Flows)",
             "Classroom Lab Dialogue: Sukanta Sir on the Low-Link Invariant Proof in Tarjan's Algorithm"
           ],
           "miniProjects": [
@@ -1383,7 +1383,7 @@
             "Coin Change (Min Coins): State formulation `dp[amount] = min(dp[amount - coin] + 1)` and handling unreachable amounts",
             "Coin Change (Total Ways): Permutations vs Combinations loop ordering (`for coin` outer vs `for amount` outer)",
             "Longest Increasing Subsequence (LIS): O(n^2) classic DP formulation and O(n log n) Patience Sorting with Binary Search",
-            "Example & Discussion: Maximum Subarray Sum (Kadane's Algorithm) as a 1D DP Space Optimization",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (1D Dynamic Programming)",
             "Classroom Lab Dialogue: Sukanta Sir on Outer Loop Ordering (Combinations vs Permutations) in Unbounded Knapsack"
           ],
           "miniProjects": [
@@ -1443,7 +1443,7 @@
             "Subset Sum & Partition Equal Problem: Boolean reachability state transitions and target sum division",
             "Item Reconstruction Phase: Backtracking through the DP table from `dp[n][W]` to identify the exact subset of items selected",
             "Target Sum & 0/1 Knapsack Reductions: Reducing algebraic sum/difference problems to Subset Sum",
-            "Example & Discussion: Cargo Container Weight-Value Maximization System in C",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (2D Grid & Knapsack DP)",
             "Classroom Lab Dialogue: Sukanta Sir on Why 0/1 Knapsack Iterates Backwards while Unbounded Knapsack Iterates Forwards"
           ],
           "miniProjects": [
@@ -1504,7 +1504,7 @@
             "Interval DP Paradigm: Loop order by interval length `L = 2 to n`, splitting at intermediate points `k` in O(n^3)",
             "Matrix Chain Multiplication (MCM): Optimal parenthesization to minimize scalar matrix multiplications",
             "Bitmask DP Fundamentals: State representation `dp[mask][city]` where mask encodes visited cities",
-            "Example & Discussion: Traveling Salesperson Problem (TSP) in C — Reducing O(n!) Brute Force to O(n^2 * 2^n) via Bitmask DP",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (String, Interval & Bitmask DP)",
             "Classroom Lab Dialogue: Sukanta Sir on Diagnosing the Correct Loop Order in Interval DP"
           ],
           "miniProjects": [
@@ -1571,7 +1571,8 @@
             "Insertion Sort Mechanics: Shift vs swap comparisons, online sorting property, and adaptive O(n) performance",
             "Sorting Stability & Memory Classification: Preserving relative order of duplicate keys in structs",
             "Example & Discussion: Sorting Array of Employee Structs by Salary while Preserving Original ID Order",
-            "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on Why Modern Hybrid Sorts (TimSort) Use Insertion Sort"
+            "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on Why Modern Hybrid Sorts (TimSort) Use Insertion Sort",
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Bubble, Selection & Insertion Sort)"
           ],
           "miniProjects": [
             "Elementary Sort Comparator: Visualizing and Counting Real Swaps and Comparisons in C"
@@ -1630,7 +1631,7 @@
             "In-Place vs Auxiliary Memory Trade-Offs: Quick Sort O(log n) stack vs Merge Sort O(n) array buffers",
             "Cache Locality & Branch Prediction: Why Quick Sort cache friendliness makes it the fastest general-purpose sort",
             "Example & Discussion: Iterative Bottom-Up Merge Sort without Recursion",
-            "Classroom Lab Dialogue: Sukanta Sir on Quick Sort Worst-Case Stack Depth Explosion and Tail-Call Optimization"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Quick & Merge Sort)"
           ],
           "miniProjects": [
             "High-Speed Sorting Benchmark: Lomuto vs Hoare vs Merge Sort on Random, Sorted, and Reversed Datasets"
@@ -1690,7 +1691,7 @@
             "Radix Sort (LSD) Mechanics: Digit extraction with modulo math (n / exp) % 10 and multi-pass sorting",
             "Bucket Sort Mechanics: Normalizing floating-point numbers into linked buckets and sorting individual buckets",
             "Example & Discussion: Sorting 10 Million 32-bit Integers in Sub-Second Time using 4-Pass 8-bit Radix Sort",
-            "Classroom Lab Dialogue: Sukanta Sir on Stable Counting Sort as the Non-Negotiable Core of Radix Sort"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Heap & Non-Comparison Sorts)"
           ],
           "miniProjects": [
             "High-Performance 32-Bit Integer Radix Sort Engine with Byte-Level Bitwise Masking in C"
@@ -1748,7 +1749,7 @@
             "Real-World Benchmark Comparison: Execution times across random, sorted, reverse, and duplicate-heavy data",
             "Sorting Selection Decision Matrix: Choosing the right algorithm based on N, memory constraints, and stability needs",
             "Example & Discussion: Building a Mini-Hybrid Sorter in C (Quick Sort with Insertion Sort cutoff for n <= 16)",
-            "Classroom Lab Dialogue: Sukanta Sir on Why Production Language Runtimes (Python, Java, V8) Standardized on TimSort"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Hybrid Sorts & TimSort)"
           ],
           "miniProjects": [
             "Production-Grade Hybrid Sorter (Quick Sort + Heap Fallback + Insertion Sort Threshold) in C"
@@ -1807,7 +1808,7 @@
             "Analyze Tree Traversal Outputs, Stack State Transitions, and Heapify Step Traces",
             "Evaluate Sorting Step-by-Step Traces, Pivot Selection States, and Partition Array Snapshots",
             "Example & Discussion: Step-by-Step Memory Box Diagram Tracing of Complex C Struct Pointers",
-            "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on Common Technical Interview Output Traps"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Output Diagnostics Lab)"
           ],
           "miniProjects": [
             "Interactive C Code Output Tracing Engine with Step-by-Step Memory Visualizer"
@@ -1865,7 +1866,7 @@
             "Modular C Architecture: Separation of Concerns with .h Header Files and Clean Encapsulation",
             "Memory Leak Audit: Running Valgrind Memcheck and AddressSanitizer (ASan) on Capstone Codebases",
             "Example & Discussion: Benchmarking Custom Memory Pool vs Standard glibc malloc()",
-            "Classroom Lab Dialogue: Sukanta Sir on Writing Enterprise-Grade C Code for Portfolio and Interviews"
+            "Practical Coding Lab & Projects: 25 Comprehensive C Practical Questions with Solutions (Capstone Projects Hub)"
           ],
           "miniProjects": [
             "Complete Industrial C Portfolio Suite: Custom Memory Allocator, Text Buffer, and Transit Router"
@@ -1932,7 +1933,7 @@
             "Little-o (o) and Little-omega (ω) Strict Asymptotic Boundaries & Calculus Limit Tests (lim n->inf f(n)/g(n))",
             "Example & Discussion: Step-by-Step Mathematical Proof for Polynomial Growth (3n^2 + 5n + 12 = O(n^2) vs O(n))",
             "Example & Discussion: Constant Time O(1) Operations in C (Pointer Dereference, Direct Array Indexing, Bitwise Shifts)",
-            "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on the Common 'Big-O equals Worst-Case' Misconception"
+            "Practical Coding Lab & Projects: 25 Comprehensive Practical Questions with Solutions & Complexity Proofs"
           ],
           "miniProjects": [
             "Benchmarking Lab: Comparing Wall-Clock Execution Times vs Asymptotic Predictions in GCC"
@@ -1991,7 +1992,7 @@
             "Nested Dependent Loops: Triangular Summations (∑ i = n(n+1)/2 = Θ(n^2)) in Bubble & Selection Sort",
             "Non-Linear Loop Stepping: Square Root Bounds (O(sqrt(n))) in Primality Tests & Integer Factorization",
             "Example & Discussion: Harmonic Series Loops (∑ n/i = O(n log n)) in Sieve of Eratosthenes",
-            "Example & Discussion: Multi-Variable Nested Iterations (O(n * m) vs O(n + m)) in Graph & Matrix Traversals"
+            "Practical Coding Lab & Projects: 10 Comprehensive Practical Questions with Solutions & Step-Counting Diagnostics"
           ],
           "miniProjects": [
             "C Loop Profiler: Instrumenting C Loops with Counter Variables to Verify Analytical Summations"
@@ -2052,7 +2053,8 @@
             "Physical CS Connections: Integer bit length calculation (bits = floor(log2 N) + 1), balanced binary tree height (h = ceil(log2(N+1)) - 1), and heap depth",
             "Exotic Logarithmic Complexities: Double logarithms O(log log N) in Interpolation Search / Van Emde Boas Trees and Iterated Logarithms O(log* N) in DSU Path Compression",
             "Example & Discussion: Binary Search (O(log N)) vs Linear Search (O(N)) vs Jump Search (O(sqrt(N))) step growth for N = 1,000,000 (20 steps vs 1,000,000 steps)",
-            "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on why O(N log N) is the theoretical lower bound for comparison sorting algorithms"
+            "Classroom Lab Dialogue: Sukanta Sir & Barrackpore Students on why O(N log N) is the theoretical lower bound for comparison sorting algorithms",
+            "Practical Coding Lab & Projects: 10 Comprehensive Practical Questions with Solutions & Logarithmic Mechanics"
           ],
           "miniProjects": [
             "Logarithmic Step Instrumenter: C Benchmarking Tool Measuring Real Loop Iteration Counts vs Theoretical log2 N Predictions"
@@ -2110,7 +2112,8 @@
             "Master Theorem Masterclass: Standard Form T(n) = aT(n/b) + f(n) and All 3 Cases Explained",
             "Master Theorem Limitations & Extended Cases (Akra-Bazzi Intuition for Unequal Splits)",
             "Example & Discussion: Merge Sort (T(n) = 2T(n/2) + O(n)) vs Binary Search (T(n) = T(n/2) + O(1)) Tree Breakdown",
-            "Example & Discussion: Naive Recursive Fibonacci Explosion (T(n) = T(n-1) + T(n-2) = O(2^n)) vs Strassen's Matrix Multiplication (O(n^2.81))"
+            "Example & Discussion: Naive Recursive Fibonacci Explosion (T(n) = T(n-1) + T(n-2) = O(2^n)) vs Strassen's Matrix Multiplication (O(n^2.81))",
+            "Practical Coding Lab & Projects: 10 Comprehensive Practical Questions with Solutions & Recurrence Tree Diagnostics"
           ],
           "miniProjects": [
             "Recursive Call Tree Visualizer: Tracing and Counting Recursive Call Depths in C"
@@ -2169,7 +2172,8 @@
             "Tail Call Optimization (TCO) & Converting Deep Recursion to Iteration to Avoid Stack Overflow",
             "Example & Discussion: In-Place Array Inversion (O(1) Space) vs Linked List Copying (O(n) Space)",
             "Example & Discussion: Auxiliary Space in Recursive Sorts (Merge Sort O(n) vs Quick Sort O(log n) Stack Depth)",
-            "Memory Layout & Hardware Discussion: Struct Padding, Memory Alignment, and Cache Line Locality (L1/L2/L3 Cache Misses vs Big-O)"
+            "Memory Layout & Hardware Discussion: Struct Padding, Memory Alignment, and Cache Line Locality (L1/L2/L3 Cache Misses vs Big-O)",
+            "Practical Coding Lab & Projects: 10 Comprehensive Practical Questions with Solutions & Stack/Heap Memory Diagnostics"
           ],
           "miniProjects": [
             "Stack Depth & Memory Monitor: Tracking Physical Virtual Memory (VSS/RSS) and Stack Limits in C"
@@ -2228,7 +2232,8 @@
             "Potential Method (Physicist's Method): Defining Potential Energy Functions Φ(Di)",
             "Example & Discussion: Dynamic Vector Doubling (std::vector / C Dynamic Array) — Mathematical Proof of O(1) Amortized Push",
             "Example & Discussion: Multi-Pop Stack Operation (Push, Pop, MultiPop) Sequence Analysis",
-            "Example & Discussion: Binary Counter Bit-Flipping Cost Analysis from 0 to n"
+            "Example & Discussion: Binary Counter Bit-Flipping Cost Analysis from 0 to n",
+            "Practical Coding Lab & Projects: 10 Comprehensive Practical Questions with Solutions & Amortized Simulation"
           ],
           "miniProjects": [
             "Dynamic Array Resizing Benchmarking: Comparing Linear Increment vs Geometric Doubling Strategies"
@@ -2287,7 +2292,8 @@
             "Hidden Constant Factors (c) & Lower-Order Terms: When O(n^2) Beats O(n log n) for Small Inputs (n < 50)",
             "Example & Discussion: Traveling Salesperson Problem (TSP) Brute-Force O(n!) vs Held-Karp DP O(n^2 * 2^n) vs 2-Approximation",
             "Example & Discussion: Fibonacci 4-Way Comparison (Naive O(2^n), Memoized O(n), Iterative O(1) Space, Matrix Power O(log n))",
-            "Classroom Lab Dialogue: Hardware Profiling (Valgrind, Cachegrind, gprof) vs Theoretical Big-O Curves"
+            "Classroom Lab Dialogue: Hardware Profiling (Valgrind, Cachegrind, gprof) vs Theoretical Big-O Curves",
+            "Practical Coding Lab & Projects: 10 Comprehensive Practical Questions with Solutions & Profiling Benchmarks"
           ],
           "miniProjects": [
             "Empirical Benchmark Suite: Measuring CPU Instruction Counts and Cache Misses vs Big-O Predictions"

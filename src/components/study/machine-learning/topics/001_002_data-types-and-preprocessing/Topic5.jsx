@@ -1043,7 +1043,7 @@ const Topic5 = () => {
                   <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
                     Stage 3: Feature Map &amp; 1D Vector
                   </h4>
-                  <span className="text-[10px] font-mono text-emerald-400">Output: 2×2 -> R^4</span>
+                  <span className="text-[10px] font-mono text-emerald-400">Output: 2×2 &rarr; R^4</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-1.5 p-2 bg-slate-900 rounded-lg border border-slate-800 max-w-[140px] mx-auto">

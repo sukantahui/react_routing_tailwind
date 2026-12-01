@@ -66,10 +66,10 @@ const Topic3 = () => {
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-              <li>Return Type: ALWAYS 'double' (e.g. Math.ceil(4.2) -> 5.0).</li>
+              <li>Return Type: ALWAYS 'double' (e.g. Math.ceil(4.2) &rarr; 5.0).</li>
               <li>Direction: ALWAYS rounds UP towards positive infinity (to the right on number line).</li>
               <li>Negative Numbers: Math.ceil(-4.8) returns -4.0 (NOT -5.0, because -4.0 is greater than -4.8).</li>
-              <li>Exact Integers: Unchanged (e.g. Math.ceil(4.0) -> 4.0).</li>
+              <li>Exact Integers: Unchanged (e.g. Math.ceil(4.0) &rarr; 4.0).</li>
               <li>Narrowing: Store into int using explicit type cast: int r = (int) Math.ceil(x);</li>
             </ul>
           </div>

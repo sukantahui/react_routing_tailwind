@@ -66,10 +66,10 @@ const Topic6 = () => {
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-              <li>Return Type: MATCHES ARGUMENT TYPE (int -> int, double -> double, float -> float, long -> long).</li>
-              <li>Sign Stripping: Negative numbers become positive (e.g. Math.abs(-25) -> 25).</li>
-              <li>Positive Numbers: Remain unchanged (e.g. Math.abs(25) -> 25).</li>
-              <li>Zero: Math.abs(0) -> 0, Math.abs(-0.0) -> 0.0.</li>
+              <li>Return Type: MATCHES ARGUMENT TYPE (int &rarr; int, double &rarr; double, float &rarr; float, long &rarr; long).</li>
+              <li>Sign Stripping: Negative numbers become positive (e.g. Math.abs(-25) &rarr; 25).</li>
+              <li>Positive Numbers: Remain unchanged (e.g. Math.abs(25) &rarr; 25).</li>
+              <li>Zero: Math.abs(0) &rarr; 0, Math.abs(-0.0) &rarr; 0.0.</li>
               <li>Corner Case: Math.abs(Integer.MIN_VALUE) overflows and returns -2147483648.</li>
             </ul>
           </div>

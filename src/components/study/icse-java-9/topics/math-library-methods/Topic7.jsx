@@ -69,8 +69,8 @@ const Topic7 = () => {
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
               <li>Return Type: Matches argument type (e.g. int for int, double for double).</li>
-              <li>Mixed Types: int is widened to double: Math.max(10, 8.5) -> 10.0.</li>
-              <li>Negatives: Less negative number is greater (Math.max(-15, -28) -> -15).</li>
+              <li>Mixed Types: int is widened to double: Math.max(10, 8.5) &rarr; 10.0.</li>
+              <li>Negatives: Less negative number is greater (Math.max(-15, -28) &rarr; -15).</li>
               <li>Three Numbers: Compare via nesting: Math.max(a, Math.max(b, c)).</li>
               <li>NaN Rule: If either argument is NaN, the result is NaN.</li>
             </ul>

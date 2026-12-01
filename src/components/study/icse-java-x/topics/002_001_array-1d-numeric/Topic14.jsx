@@ -72,7 +72,7 @@ const Topic14 = () => {
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
               <li>Correct Initialization: Always initialize max = arr[0] (or Integer.MIN_VALUE). Never initialize max to 0 if negative numbers can exist.</li>
               <li>Loop Bound: Start scan from index 1 (i = 1 to i &lt; length) since arr[0] is already the baseline.</li>
-              <li>Comparison Check: If arr[i] > max, update max = arr[i].</li>
+              <li>Comparison Check: If arr[i] &gt; max, update max = arr[i].</li>
               <li>Index Tracking: Optionally maintain 'int maxIdx = 0' if the position of the largest element is required.</li>
               <li>Linear Complexity: Completes in exactly n - 1 comparisons, giving O(n) optimal time complexity.</li>
             </ul>

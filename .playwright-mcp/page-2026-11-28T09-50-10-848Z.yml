@@ -1,0 +1,224 @@
+- generic [ref=f2e3]:
+  - banner [ref=f2e5]:
+    - generic [ref=f2e7]:
+      - link "Coder & AccoTax Coder&AccoTax ISO 9001" [ref=f2e9] [cursor=pointer]:
+        - /url: /
+        - img "Coder & AccoTax" [ref=f2e11]
+        - generic [ref=f2e13]:
+          - generic [ref=f2e14]: Coder&AccoTax
+          - generic [ref=f2e15]: ISO 9001
+      - navigation [ref=f2e17]:
+        - link "Courses" [ref=f2e18] [cursor=pointer]:
+          - /url: /#courses
+        - button "Tools " [ref=f2e20] [cursor=pointer]:
+          - generic [ref=f2e21]: Tools
+          - generic [ref=f2e22]: 
+        - button "Tutorials " [ref=f2e24] [cursor=pointer]:
+          - generic [ref=f2e25]: Tutorials
+          - generic [ref=f2e26]: 
+        - button "About " [ref=f2e28] [cursor=pointer]:
+          - generic [ref=f2e29]: About
+          - generic [ref=f2e30]: 
+      - generic [ref=f2e31]:
+        - button " ⌘K" [ref=f2e32] [cursor=pointer]:
+          - generic [ref=f2e33]: 
+          - generic [ref=f2e34]: ⌘K
+        - link "Portal Sign In" [ref=f2e35] [cursor=pointer]:
+          - /url: /login
+          - generic [ref=f2e36]: 
+          - generic [ref=f2e37]: Sign In
+        - text:   
+  - main [ref=f2e38]:
+    - generic [ref=f2e43]:
+      - generic [ref=f2e45]:
+        - generic [ref=f2e52]:
+          - heading "Hash Table Visualizer O(1) Studio" [level=1] [ref=f2e54]:
+            - text: Hash Table Visualizer
+            - generic [ref=f2e55]: O(1) Studio
+          - paragraph [ref=f2e56]: Interactive Chaining, Open Addressing, Hash Functions & Load Factor Resizing
+        - generic [ref=f2e57]:
+          - button "How to Use" [ref=f2e58] [cursor=pointer]
+          - button "Algorithm Studio" [ref=f2e62] [cursor=pointer]
+      - main [ref=f2e66]:
+        - generic [ref=f2e67]:
+          - generic [ref=f2e68]:
+            - generic [ref=f2e69]:
+              - generic [ref=f2e70]:
+                - generic [ref=f2e71]: "Strategy:"
+                - combobox [disabled] [ref=f2e72] [cursor=pointer]:
+                  - option "Separate Chaining" [selected]
+                  - option "Linear Probing"
+                  - option "Quadratic Probing"
+                  - option "Double Hashing"
+              - generic [ref=f2e73]:
+                - generic [ref=f2e74]: "Hash Func:"
+                - combobox [disabled] [ref=f2e75] [cursor=pointer]:
+                  - option "Division Method (k % m)" [selected]
+                  - option "DJB2 Polynomial Hash"
+                  - option "Knuth Multiplication"
+                  - option "Mid-Square Method"
+              - generic [ref=f2e76]:
+                - generic [ref=f2e77]: "Capacity m:"
+                - combobox [disabled] [ref=f2e78] [cursor=pointer]:
+                  - option "m = 5 (Prime)"
+                  - option "m = 7 (Prime)"
+                  - option "m = 11 (Prime)" [selected]
+                  - option "m = 13 (Prime)"
+                  - option "m = 17 (Prime)"
+                  - option "m = 19 (Prime)"
+                  - option "m = 23 (Prime)"
+                  - option "m = 29 (Prime)"
+                  - option "m = 31 (Prime)"
+                  - option "m = 37 (Prime)"
+                  - option "m = 41 (Prime)"
+                  - option "m = 43 (Prime)"
+                  - option "m = 47 (Prime)"
+            - generic [ref=f2e79]:
+              - generic [ref=f2e80]: "Presets:"
+              - button "Numbers" [disabled] [ref=f2e81] [cursor=pointer]
+              - button "Collisions (Same Slot)" [disabled] [active] [ref=f2e82] [cursor=pointer]
+              - button "Words" [disabled] [ref=f2e83] [cursor=pointer]
+              - button "Even Spread" [disabled] [ref=f2e84] [cursor=pointer]
+              - generic [ref=f2e85]:
+                - button "0.5x" [ref=f2e86] [cursor=pointer]
+                - button "1x" [ref=f2e87] [cursor=pointer]
+                - button "2x" [ref=f2e88] [cursor=pointer]
+              - button "Clear Table" [disabled] [ref=f2e89] [cursor=pointer]
+          - generic [ref=f2e93]:
+            - generic [ref=f2e94]:
+              - generic [ref=f2e95]: "Key:"
+              - textbox "e.g. 42 or 'apple'" [disabled] [ref=f2e96]
+            - generic [ref=f2e97]:
+              - generic [ref=f2e98]: "Value:"
+              - textbox "e.g. 'fruit'" [disabled] [ref=f2e99]
+            - generic [ref=f2e100]:
+              - button "Insert" [disabled] [ref=f2e101] [cursor=pointer]
+              - button "Search" [disabled] [ref=f2e104] [cursor=pointer]
+              - button "Delete" [disabled] [ref=f2e109] [cursor=pointer]
+              - button "Rehash (2x Prime)" [disabled] [ref=f2e114] [cursor=pointer]
+        - generic [ref=f2e121]:
+          - generic [ref=f2e122]:
+            - generic [ref=f2e123]: Load Factor (α = n / m)
+            - generic [ref=f2e124]:
+              - generic [ref=f2e125]: "0"
+              - generic [ref=f2e126]: (Optimal)
+          - generic [ref=f2e128]:
+            - generic [ref=f2e129]: Table Capacity (m)
+            - generic [ref=f2e130]: "11"
+            - text: Prime Array Slots
+          - generic [ref=f2e131]:
+            - generic [ref=f2e132]: Elements (n)
+            - generic [ref=f2e133]: "0"
+            - text: Stored Key-Values
+          - generic [ref=f2e134]:
+            - generic [ref=f2e135]: Total Collisions
+            - generic [ref=f2e136]: "0"
+            - text: Slot Contentions
+          - generic [ref=f2e137]:
+            - generic [ref=f2e138]: Max Chain Depth
+            - generic [ref=f2e139]: "0"
+            - text: Deepest Bucket
+        - generic [ref=f2e140]:
+          - generic [ref=f2e146]:
+            - generic [ref=f2e147]: Hashing key '11' -> Initial slot h(k) = 0
+            - generic [ref=f2e148]: "Calculation: h(11) = 11 % 11 = 0"
+          - button "Pause" [ref=f2e150] [cursor=pointer]
+        - generic [ref=f2e155]:
+          - generic [ref=f2e156]:
+            - heading "Separate Chaining Bucket Array & Linked Chains" [level=3] [ref=f2e157]
+            - generic [ref=f2e163]: "Capacity: 11 slots"
+          - generic [ref=f2e164]:
+            - generic [ref=f2e165]:
+              - generic [ref=f2e166]:
+                - generic [ref=f2e167]: "[0]"
+                - generic [ref=f2e168]:
+                  - text: Head
+                  - generic [ref=f2e169]: 0 items
+              - generic [ref=f2e172]: NULL (Empty Bucket)
+            - generic [ref=f2e174]:
+              - generic [ref=f2e175]:
+                - generic [ref=f2e176]: "[1]"
+                - generic [ref=f2e177]:
+                  - text: Head
+                  - generic [ref=f2e178]: 0 items
+              - generic [ref=f2e181]: NULL (Empty Bucket)
+            - generic [ref=f2e183]:
+              - generic [ref=f2e184]:
+                - generic [ref=f2e185]: "[2]"
+                - generic [ref=f2e186]:
+                  - text: Head
+                  - generic [ref=f2e187]: 0 items
+              - generic [ref=f2e190]: NULL (Empty Bucket)
+            - generic [ref=f2e192]:
+              - generic [ref=f2e193]:
+                - generic [ref=f2e194]: "[3]"
+                - generic [ref=f2e195]:
+                  - text: Head
+                  - generic [ref=f2e196]: 0 items
+              - generic [ref=f2e199]: NULL (Empty Bucket)
+            - generic [ref=f2e201]:
+              - generic [ref=f2e202]:
+                - generic [ref=f2e203]: "[4]"
+                - generic [ref=f2e204]:
+                  - text: Head
+                  - generic [ref=f2e205]: 0 items
+              - generic [ref=f2e208]: NULL (Empty Bucket)
+            - generic [ref=f2e210]:
+              - generic [ref=f2e211]:
+                - generic [ref=f2e212]: "[5]"
+                - generic [ref=f2e213]:
+                  - text: Head
+                  - generic [ref=f2e214]: 0 items
+              - generic [ref=f2e217]: NULL (Empty Bucket)
+            - generic [ref=f2e219]:
+              - generic [ref=f2e220]:
+                - generic [ref=f2e221]: "[6]"
+                - generic [ref=f2e222]:
+                  - text: Head
+                  - generic [ref=f2e223]: 0 items
+              - generic [ref=f2e226]: NULL (Empty Bucket)
+            - generic [ref=f2e228]:
+              - generic [ref=f2e229]:
+                - generic [ref=f2e230]: "[7]"
+                - generic [ref=f2e231]:
+                  - text: Head
+                  - generic [ref=f2e232]: 0 items
+              - generic [ref=f2e235]: NULL (Empty Bucket)
+            - generic [ref=f2e237]:
+              - generic [ref=f2e238]:
+                - generic [ref=f2e239]: "[8]"
+                - generic [ref=f2e240]:
+                  - text: Head
+                  - generic [ref=f2e241]: 0 items
+              - generic [ref=f2e244]: NULL (Empty Bucket)
+            - generic [ref=f2e246]:
+              - generic [ref=f2e247]:
+                - generic [ref=f2e248]: "[9]"
+                - generic [ref=f2e249]:
+                  - text: Head
+                  - generic [ref=f2e250]: 0 items
+              - generic [ref=f2e253]: NULL (Empty Bucket)
+            - generic [ref=f2e255]:
+              - generic [ref=f2e256]:
+                - generic [ref=f2e257]: "[10]"
+                - generic [ref=f2e258]:
+                  - text: Head
+                  - generic [ref=f2e259]: 0 items
+              - generic [ref=f2e262]: NULL (Empty Bucket)
+        - generic [ref=f2e264]:
+          - generic [ref=f2e265]:
+            - generic [ref=f2e266]: Live Hash Execution Trace Console
+            - button "Clear Log" [ref=f2e270] [cursor=pointer]
+          - generic [ref=f2e271]:
+            - generic [ref=f2e272]:
+              - generic [ref=f2e273]: "[20:10]"
+              - generic [ref=f2e274]: ">"
+              - generic [ref=f2e275]: "[INSERT] Key: '11', Val: 'Root' -> Calculated hash slot: 0"
+            - generic [ref=f2e276]:
+              - generic [ref=f2e277]: "[20:10]"
+              - generic [ref=f2e278]: ">"
+              - generic [ref=f2e279]: Reset table to capacity m = 11 (chaining).
+            - generic [ref=f2e280]:
+              - generic [ref=f2e281]: "[00:00]"
+              - generic [ref=f2e282]: ">"
+              - generic [ref=f2e283]: Hash Table visualizer initialized (m = 11, Separate Chaining).

@@ -85,7 +85,7 @@ const Topic22 = () => {
           <div className="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-bold text-emerald-400 text-base">Classroom Scenario</h3>
             <p>
-              Tuhina and Abhronila deduplicate character sets (e.g. 'MISSISSIPPI' -> 'MISP') at Shyamnagar center.
+              Tuhina and Abhronila deduplicate character sets (e.g. 'MISSISSIPPI' &rarr; 'MISP') at Shyamnagar center.
             </p>
             <p>
               Every student in our Barrackpore and Naihati computer batches traces these operations using step-by-step memory tables before coding in BlueJ.

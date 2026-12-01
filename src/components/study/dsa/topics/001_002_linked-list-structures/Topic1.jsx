@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic1_files/topic1_questions";
 import noteText from "./topic1_files/topic1_note.txt?raw";
 import demoCode from "./topic1_files/singly_linked_list_demo.c?raw";
+import mainOnlyDemoCode from "./topic1_files/singly_linked_list_all_in_main_demo.c?raw";
 
 const INITIAL_NODES = [
   { id: 1, val: 10 },
@@ -27,6 +28,7 @@ export default function Topic1() {
   );
 
   // Interactive 3-Pointer Reversal Stepper State
+  const [activeCodeTab, setActiveCodeTab] = useState("main_only"); // "main_only" | "modular"
   const [revMode, setRevMode] = useState(false);
   const [revLinks, setRevLinks] = useState([]); // direction: "right" | "left" | "null"
   const [prevIdx, setPrevIdx] = useState(-1); // -1 represents NULL
@@ -556,12 +558,94 @@ export default function Topic1() {
           </div>
         </section>
 
-        {/* SECTION 5: CODE DEMO */}
-        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12 space-y-4">
-          <h2 className="text-2xl font-bold text-cyan-400 flex items-center gap-2">
-            <span>🛠️</span> Runnable C Implementation
-          </h2>
-          <EditableCCodeBlock code={demoCode} initialCode={demoCode} title="singly_linked_list_demo.c" />
+        {/* SECTION 5: CODE DEMOS (ALL-IN-MAIN & MODULAR) */}
+        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div>
+              <h2 className="text-2xl font-bold text-cyan-400 flex items-center gap-2">
+                <span>🛠️</span> Runnable C Implementations
+              </h2>
+              <p className="text-xs text-slate-400 mt-1">
+                Compare beginner-friendly monolithic code inside <code className="text-cyan-300 font-mono">main()</code> with production modular functions.
+              </p>
+            </div>
+
+            {/* Toggle Tabs */}
+            <div className="flex items-center gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-xl">
+              <button
+                onClick={() => setActiveCodeTab("main_only")}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+                  activeCodeTab === "main_only"
+                    ? "bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                <span>⭐ All-in-main() (No Functions)</span>
+              </button>
+              <button
+                onClick={() => setActiveCodeTab("modular")}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+                  activeCodeTab === "modular"
+                    ? "bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                <span>🏢 Modular C (With Functions)</span>
+              </button>
+            </div>
+          </div>
+
+          {activeCodeTab === "main_only" ? (
+            <div className="space-y-4">
+              {/* Pedagogical Explanation Banner */}
+              <div className="p-4 rounded-2xl bg-cyan-950/30 border border-cyan-500/30 space-y-3">
+                <div className="flex items-center gap-2 text-cyan-300 font-bold text-sm">
+                  <span>💡</span>
+                  <h3>Why Learn Linked Lists Inside main() First?</h3>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Many students struggle with linked lists not because the concept is hard, but because textbooks immediately introduce <strong>double pointers (<code className="text-amber-300 font-mono">Node **headRef</code>)</strong> and auxiliary function call stacks!
+                  In the code below, <strong>every operation (creation, linking, traversal, head insertion, middle deletion, and cleanup) is executed sequentially inside a single <code className="text-cyan-300 font-mono">main()</code> function</strong>. There are no helper functions and zero double pointers—just pure, transparent pointer manipulation.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-[11px] font-mono">
+                  <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                    <span className="text-cyan-400 font-bold block mb-1">1. Manual Linking</span>
+                    <span className="text-slate-400">head-&gt;next = second; second-&gt;next = third; third-&gt;next = NULL;</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                    <span className="text-emerald-400 font-bold block mb-1">2. Direct Head Insert</span>
+                    <span className="text-slate-400">newNode-&gt;next = head; head = newNode; (Zero double pointers!)</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                    <span className="text-rose-400 font-bold block mb-1">3. Safe Memory Free</span>
+                    <span className="text-slate-400">next = temp-&gt;next; free(temp); temp = next;</span>
+                  </div>
+                </div>
+              </div>
+
+              <EditableCCodeBlock
+                code={mainOnlyDemoCode}
+                initialCode={mainOnlyDemoCode}
+                title="singly_linked_list_all_in_main_demo.c"
+              />
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-slate-300 space-y-1">
+                <span className="font-bold text-cyan-300 block">Enterprise Modular Architecture:</span>
+                <p className="leading-relaxed">
+                  Once you understand how pointers wire together in <code className="font-mono text-cyan-300">main()</code>, production C software encapsulates operations into reusable functions. Notice the use of <code className="font-mono text-amber-300">Node **headRef</code> (pass-by-reference) so that modifications to <code className="font-mono">head</code> inside <code className="font-mono">insertHead()</code> persist back in the caller's scope!
+                </p>
+              </div>
+
+              <EditableCCodeBlock
+                code={demoCode}
+                initialCode={demoCode}
+                title="singly_linked_list_demo.c"
+              />
+            </div>
+          )}
         </section>
 
         {/* SECTION 6: FAQS */}

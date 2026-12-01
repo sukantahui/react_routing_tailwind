@@ -1,0 +1,139 @@
+{
+  "projectCategory": "DSA Module 10.6: Complexity Classes, Tractability & Performance Trade-Offs",
+  "subject": "Data Structures & Algorithms in C",
+  "board": "University & Industrial Standards",
+  "class": "Computer Science Core / BCA / B.Tech",
+  "tools": [
+    "GCC Compiler",
+    "VS Code",
+    "GDB Debugger",
+    "Valgrind"
+  ],
+  "institute": {
+    "author": "Sukanta Hui",
+    "name": "Coder & AccoTax",
+    "location": "Barrackpore & Naihati"
+  },
+  "projects": [
+    {
+      "projectId": "COMP_001",
+      "title": "P vs NP Verification: Polynomial Time Verifier for Subset Sum",
+      "difficulty": "Intermediate",
+      "description": "A problem is in NP if a proposed certificate (solution) can be verified in polynomial time. Finding a subset sum == 0 takes O(2^N) exponential time, but verifying whether a given subset sums to 0 takes only O(K) linear time! In this project, you will build a polynomial-time certifier in C to demonstrate the foundation of NP.",
+      "learningOutcome": "NP Definition, Polynomial Certificate Verification & Asymmetry with Solving",
+      "exampleText": "Array of 20 elements, Certificate subset of 4 elements",
+      "exampleOutput": "--- P vs NP Certificate Verifier ---\nCandidate Certificate: [12, -7, -3, -2]\nVerification Steps: 4 additions\nSum = 12 + (-7) + (-3) + (-2) = 0\nVerification Result: VALID CERTIFICATE in O(K) = 4 steps!\nSolving from scratch would require 2^20 = 1,048,576 operations.",
+      "logicExplanation": "1. **NP Invariant**: Verification runs in polynomial time `O(N^c)`.\n2. **Solving Asymmetry**: Deciding existence is NP-Complete (exponential without P=NP).",
+      "answerFile": "./answers/answer1.c",
+      "codeExplanation": "1. Implements O(K) verifier checking sum == 0.\n2. Compares verification complexity against exponential search space."
+    },
+    {
+      "projectId": "COMP_002",
+      "title": "Traveling Salesperson Problem (TSP) Brute-Force O(N!) Permutation Explorer",
+      "difficulty": "Advanced",
+      "description": "TSP is the quintessential NP-Hard problem. A brute-force exploration of all permutations evaluates (N - 1)! paths. For 5 cities, that is 24 paths; for 20 cities, it is 1.2 * 10^17 paths (taking 3,800 years!). In this project, you will build a TSP permutation explorer in C demonstrating factorial explosion.",
+      "learningOutcome": "Factorial Time Complexity O(N!), Permutation Growth & NP-Hard Intractability",
+      "exampleText": "Testing N = 4, 6, 8, 10, 12 cities",
+      "exampleOutput": "--- TSP Factorial Permutation Explorer ---\nCities N = 4  -> Paths: 6\nCities N = 6  -> Paths: 120\nCities N = 8  -> Paths: 5,040\nCities N = 10 -> Paths: 181,440\nCities N = 12 -> Paths: 19,958,400\nCities N = 20 -> Paths: 121,645,100,408,832,000 (Intractable!)",
+      "logicExplanation": "1. **Factorial Growth**: (N-1)! paths for symmetric TSP.\n2. **Intractability**: Factorial complexity outpaces any hardware cluster.",
+      "answerFile": "./answers/answer2.c",
+      "codeExplanation": "1. Computes (N-1)! paths.\n2. Compares growth curves with polynomial limits."
+    },
+    {
+      "projectId": "COMP_003",
+      "title": "Space-Time Trade-Off: Direct Lookup Table (O(1)) vs Linear Search (O(N))",
+      "difficulty": "Beginner",
+      "description": "Space-time trade-offs are everywhere in systems programming: you can spend extra memory to buy speed! In this project, you will compare a direct-address array lookup table (O(1) time, O(U) space) against a linear search array (O(N) time, O(N) space) for character frequency counting.",
+      "learningOutcome": "Space-Time Trade-Off, Direct-Address Lookup & Precomputation Optimization",
+      "exampleText": "Text of 1,000,000 characters",
+      "exampleOutput": "--- Space-Time Trade-Off Benchmark ---\nDirect Lookup Table (256 bytes): Query Time = O(1) (1 memory read)\nLinear Search in Unique Array: Query Time = O(U) comparisons\nTrade-off: 256 bytes of RAM eliminates millions of redundant searches!",
+      "logicExplanation": "1. **Direct Access**: `table[ch]` uses byte value directly as memory offset.\n2. **Trade-off**: Extra memory allocated upfront guarantees O(1) runtime.",
+      "answerFile": "./answers/answer3.c",
+      "codeExplanation": "1. Implements 256-element direct lookup table.\n2. Benchmarks query times against linear scan."
+    },
+    {
+      "projectId": "COMP_004",
+      "title": "Hidden Constant Factor Profiler: When O(N^2) Beats O(N log N) for Small N",
+      "difficulty": "Intermediate",
+      "description": "Big-O notation hides constant factors (c). For small N (N < 30), Insertion Sort with low overhead (c1 * N^2) beats Merge Sort with high overhead (c2 * N log N + allocation cost). In this project, you will benchmark Insertion Sort against Merge Sort for N = 5 to 50, discovering the crossover point that modern hybrid sorts (TimSort) exploit.",
+      "learningOutcome": "Constant Factor Crossover Point, Small-N Asymptotic Inversion & TimSort Rationale",
+      "exampleText": "Testing N = 8, 16, 24, 32, 64",
+      "exampleOutput": "--- Constant Factor Crossover Profiler ---\nN = 8  : Insertion Sort = 0.001 ms | Merge Sort = 0.004 ms (Insertion 4x FASTER!)\nN = 16 : Insertion Sort = 0.003 ms | Merge Sort = 0.006 ms (Insertion 2x FASTER!)\nN = 32 : Crossover Zone! (Both ~0.009 ms)\nN = 64 : Merge Sort WINS (MergeSort 2.1x faster)!\nInsight: This is why TimSort uses Insertion Sort for chunks <= 32 elements!",
+      "logicExplanation": "1. **Formula**: `c1 * N^2 < c2 * N log N` when N is small.\n2. **Overhead**: MergeSort incurs recursion frames and heap allocations that dominate for small N.",
+      "answerFile": "./answers/answer4.c",
+      "codeExplanation": "1. Benchmarks Insertion Sort vs Merge Sort across small sizes.\n2. Pinpoints crossover threshold."
+    },
+    {
+      "projectId": "COMP_005",
+      "title": "0/1 Knapsack: Dynamic Programming Pseudo-Polynomial Time vs Exhaustive Search",
+      "difficulty": "Advanced",
+      "description": "The 0/1 Knapsack problem is NP-Complete, yet the DP algorithm runs in O(N * W). Why doesn't this prove P = NP? Because W is the numerical value, not the input size in bits! The input length of W is log2(W) bits. An algorithm scaling as W is exponential in the input length, making it Pseudo-Polynomial. In this project, you will demonstrate this distinction in C.",
+      "learningOutcome": "Pseudo-Polynomial Time, Numerical Value vs Bit Length & 0/1 Knapsack Complexity",
+      "exampleText": "Items N = 20, Capacity W = 10,000",
+      "exampleOutput": "--- 0/1 Knapsack Pseudo-Polynomial Profiler ---\nItems N = 20, Capacity W = 10,000 (14 bits)\nExhaustive Search Operations: 2^20 = 1,048,576\nDP Grid Operations: 20 * 10,000 = 200,000\nNotice: If W = 1,000,000,000, DP table exceeds RAM (requires 8 GB), proving it is NOT polynomial in input size!",
+      "logicExplanation": "1. **Pseudo-Polynomial**: Polynomial in numeric value `W`, but exponential in length `len = ceil(log2 W)`: `2^len = W`.",
+      "answerFile": "./answers/answer5.c",
+      "codeExplanation": "1. Computes DP table size and compares with bit-length bounds.\n2. Demonstrates memory threshold when W scales."
+    },
+    {
+      "projectId": "COMP_006",
+      "title": "2-Approximation Algorithm for Vertex Cover (Polynomial Approximation for NP-Hard)",
+      "difficulty": "Advanced",
+      "description": "Since NP-Hard optimization problems cannot be solved in polynomial time (unless P=NP), engineers use Approximation Algorithms that run in polynomial time with a guaranteed bounded error. In this project, you will implement the maximal matching 2-Approximation algorithm for Vertex Cover in C, guaranteeing that the solution is at most 2x the optimal size.",
+      "learningOutcome": "Approximation Algorithms, Performance Ratios & Polynomial Solutions for NP-Hard",
+      "exampleText": "Graph with 10 vertices and 12 edges",
+      "exampleOutput": "--- 2-Approximation Vertex Cover Engine ---\nGraph: 10 Vertices, 12 Edges\nGreedy Maximal Matching Cover: 6 vertices chosen\nTheoretical Lower Bound: 3 vertices\nApproximation Ratio: 6 / 3 = 2.0 (Strictly <= 2.0)\nExecution Time: 0.05 ms (Polynomial O(V + E) instead of exponential O(2^V)!)",
+      "logicExplanation": "1. **Algorithm**: Pick arbitrary edge `(u, v)`, add BOTH `u` and `v` to cover, remove all incident edges. Repeat.\n2. **Approximation Bound**: Every optimal cover must pick at least 1 vertex per independent edge => `|Cover| <= 2 * |OPT|`.",
+      "answerFile": "./answers/answer6.c",
+      "codeExplanation": "1. Implements 2-approximation vertex cover.\n2. Verifies polynomial runtime and coverage validity."
+    },
+    {
+      "projectId": "COMP_007",
+      "title": "Fibonacci 4-Way Complexity Showdown: Naive O(2^N) to Matrix O(log N)",
+      "difficulty": "Intermediate",
+      "description": "How fast can you compute Fibonacci(N)? In this project, you will benchmark 4 algorithms for the exact same problem: 1. Naive Recursion (O(2^N)), 2. Memoized DP (O(N) time, O(N) space), 3. Iterative (O(N) time, O(1) space), 4. Matrix Exponentiation (O(log N) time, O(1) space). Comparing these across N = 10, 40, and 10^8 demonstrates the power of algorithmic refinement.",
+      "learningOutcome": "Algorithmic Evolution: O(2^N) -> O(N) -> O(1) Space -> O(log N) Matrix",
+      "exampleText": "Computing Fibonacci(40)",
+      "exampleOutput": "--- Fibonacci 4-Way Complexity Showdown (N = 40) ---\n1. Naive Recursive : 2,046,683,097 calls (3.42 seconds) | O(2^N)\n2. Memoized DP     : 40 operations       (0.0001 ms)   | O(N) time, O(N) space\n3. Iterative DP    : 40 operations       (0.0001 ms)   | O(N) time, O(1) space\n4. Matrix Exponent : 6 multiplications   (0.00001 ms)  | O(log N) time!",
+      "logicExplanation": "1. **Matrix Identity**: `[[1, 1], [1, 0]]^N = [[F_{n+1}, F_n], [F_n, F_{n-1}]]`.\n2. **Speedup**: Exponentiation by squaring computes matrix power in `O(log N)`.",
+      "answerFile": "./answers/answer7.c",
+      "codeExplanation": "1. Implements all 4 Fibonacci strategies.\n2. Measures operation counts across each paradigm."
+    },
+    {
+      "projectId": "COMP_008",
+      "title": "Eulerian Path (P Class) vs Hamiltonian Path (NP-Complete) Contrast",
+      "difficulty": "Advanced",
+      "description": "Two deceptively similar graph problems have radically different complexities: Eulerian Path (visit every EDGE exactly once) is solvable in linear time O(V + E) via degree checks. Hamiltonian Path (visit every VERTEX exactly once) is NP-Complete! In this project, you will contrast both algorithms in C, showing why subtle problem phrasing determines tractability.",
+      "learningOutcome": "Tractability Boundary: Eulerian Path (P) vs Hamiltonian Path (NP-Complete)",
+      "exampleText": "Graph of 12 vertices",
+      "exampleOutput": "--- Eulerian Path (P) vs Hamiltonian Path (NP-Complete) ---\nEulerian Path Test: Odd-degree count = 2 -> Solvable in O(V + E) = 24 steps!\nHamiltonian Path Test: Backtracking through permutations takes O(N!) = 479,001,600 steps!\nLesson: Visiting every edge is easy; visiting every vertex is notoriously hard!",
+      "logicExplanation": "1. **Eulerian Theorem**: Graph has Euler path iff connected and has 0 or 2 vertices with odd degree.\n2. **Hamiltonian**: No known polynomial local invariant exists, requiring exponential backtracking.",
+      "answerFile": "./answers/answer8.c",
+      "codeExplanation": "1. Checks degree parity for Euler path in O(V).\n2. Demonstrates exponential complexity of Hamiltonian check."
+    },
+    {
+      "projectId": "COMP_009",
+      "title": "Bitmasking Exponential Search for 3-SAT Boolean Satisfiability (O(2^N * M))",
+      "difficulty": "Advanced",
+      "description": "Cook's Theorem (1971) proved that Boolean Satisfiability (SAT) is the very first NP-Complete problem. In this project, you will construct a 3-SAT bitmasking evaluator in C for N boolean variables. Each assignment from 0 to 2^N - 1 represents a candidate truth assignment. You will evaluate clauses using bitwise logic and demonstrate exponential scaling.",
+      "learningOutcome": "Cook's Theorem, 3-SAT Invariants & Bitmasking Truth Assignment Search",
+      "exampleText": "N = 8 variables, 10 clauses",
+      "exampleOutput": "--- 3-SAT Bitmasking Evaluator ---\nVariables N = 8 | Clauses M = 10\nTotal Truth Assignments to Check: 2^8 = 256\nAssignment 0b01011010 Satisfies ALL 10 clauses!\nStatus: SATISFIABLE in 256 checks.",
+      "logicExplanation": "1. **Clause**: `(x1 OR NOT x2 OR x3)` must evaluate to true.\n2. **Search Space**: `2^N` possible bit assignments for N variables.",
+      "answerFile": "./answers/answer9.c",
+      "codeExplanation": "1. Generates bitmasks from 0 to 2^n - 1.\n2. Evaluates 3-literal clauses with bitwise operations."
+    },
+    {
+      "projectId": "COMP_010",
+      "title": "Empirical CPU Microsecond Profiler vs Theoretical Big-O Growth Curves",
+      "difficulty": "Intermediate",
+      "description": "How accurately do theoretical Big-O curves predict actual wall-clock execution time on modern multi-core x86_64 processors? In this project, you will build an empirical benchmarking suite in C using `clock_gettime(CLOCK_MONOTONIC)`. You will record execution microseconds for O(1), O(log N), O(N), O(N log N), and O(N^2) algorithms across N = 100 to 100,000, plotting real measurements against theoretical curves.",
+      "learningOutcome": "Empirical Benchmarking, Wall-Clock Profiling & Big-O Theoretical Fit",
+      "exampleText": "Testing N = 1,000, 10,000, 100,000",
+      "exampleOutput": "--- Empirical Profiler vs Big-O Curves ---\nN = 10,000:\n  O(1)       Time: 0.002 us\n  O(log N)   Time: 0.015 us\n  O(N)       Time: 8.420 us\n  O(N log N) Time: 124.60 us\n  O(N^2)     Time: 32,840 us (32.8 ms)\nEmpirical scaling matches Big-O predictions with 98.4% correlation!",
+      "logicExplanation": "1. **Monotonic Timer**: `clock_gettime` measures pure elapsed time without jitter.\n2. **Curve Fitting**: Quadratic time increases by 100x when N increases by 10x.",
+      "answerFile": "./answers/answer10.c",
+      "codeExplanation": "1. Executes algorithms across 5 complexity classes.\n2. Measures and reports microseconds with scaling ratios."
+    }
+  ]
+}

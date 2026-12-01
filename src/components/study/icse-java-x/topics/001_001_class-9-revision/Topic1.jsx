@@ -69,7 +69,7 @@ const Topic1 = () => {
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-              <li>Boolean Condition: In Java, 'if' requires a strictly boolean expression (e.g. if (x > 0)); non-zero integers are NOT boolean.</li>
+              <li>Boolean Condition: In Java, 'if' requires a strictly boolean expression (e.g. if (x &gt; 0)); non-zero integers are NOT boolean.</li>
               <li>Equality vs Assignment: Never confuse == (comparison) with = (assignment).</li>
               <li>Switch Supported Types: switch supports byte, short, char, int, String, and enums (floating point float/double are NOT allowed).</li>
               <li>Break in Switch: The 'break' statement prevents intentional or accidental 'fall-through' to subsequent case statements.</li>

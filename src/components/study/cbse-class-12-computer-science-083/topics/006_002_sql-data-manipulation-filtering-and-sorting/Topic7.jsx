@@ -57,7 +57,7 @@ export default function Topic7() {
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Relational Operators in SQL: '=' (equal), '!=' or '<>' (not equal), '<' (less than), '<=' (less or equal), '>' (greater than), '>=' (greater or equal).</span>
+            <span className="text-sm text-slate-300">Relational Operators in SQL: '=' (equal), '!=' or '&lt;&gt;' (not equal), '&lt;' (less than), '&lt;=' (less or equal), '&gt;' (greater than), '&gt;=' (greater or equal).</span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
@@ -65,7 +65,7 @@ export default function Topic7() {
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Date comparisons use 'YYYY-MM-DD' format: e.g. WHERE HireDate >= '2023-01-01'.</span>
+            <span className="text-sm text-slate-300">Date comparisons use 'YYYY-MM-DD' format: e.g. WHERE HireDate &gt;= '2023-01-01'.</span>
           </div>
         </div>
       </section>
@@ -103,7 +103,7 @@ SELECT EName, DOJ FROM Employee WHERE DOJ < '2022-01-01';`}
           <h2 className="text-lg font-bold">CBSE Board Exam Traps & Common Examiner Pitfalls</h2>
         </div>
         <p className="text-sm text-amber-200/90 leading-relaxed">
-          Always pay attention to string quoting and clause ordering: FROM -> WHERE -> ORDER BY.
+          Always pay attention to string quoting and clause ordering: FROM &rarr; WHERE &rarr; ORDER BY.
         </p>
       </section>
 

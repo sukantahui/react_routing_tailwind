@@ -66,7 +66,7 @@ const Topic1 = () => {
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-              <li>Return Type: ALWAYS 'double', even for integer perfect squares like Math.sqrt(49) -> 7.0.</li>
+              <li>Return Type: ALWAYS 'double', even for integer perfect squares like Math.sqrt(49) &rarr; 7.0.</li>
               <li>Negative Values: Math.sqrt(-25) returns 'NaN' (Not a Number), NEVER an exception.</li>
               <li>Zero Value: Math.sqrt(0) safely evaluates to 0.0.</li>
               <li>Narrowing: Store into int using explicit type cast: int r = (int) Math.sqrt(x);</li>

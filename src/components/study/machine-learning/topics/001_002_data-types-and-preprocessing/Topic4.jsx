@@ -1533,7 +1533,7 @@ const Topic4 = () => {
                 <strong>Problem:</strong> Patient Length of Stay (LOS) is continuous (hours in [4.0, 360.0]). Clinicians required automated operational alerts for bed vacancy management.
               </p>
               <p className="text-xs text-slate-400 leading-relaxed">
-                <strong>Binning Decision:</strong> Equal-width binning with 4 bins created an empty upper bucket [270h, 360h] with only 1 patient. The hospital transitioned to Quantile Binning (Quartiles) defining 4 balanced triage cohorts: Rapid (≤18h), Moderate (18-36h), Extended (36-72h), and Critical (>72h).
+                <strong>Binning Decision:</strong> Equal-width binning with 4 bins created an empty upper bucket [270h, 360h] with only 1 patient. The hospital transitioned to Quantile Binning (Quartiles) defining 4 balanced triage cohorts: Rapid (≤18h), Moderate (18-36h), Extended (36-72h), and Critical (&gt;72h).
               </p>
             </div>
             <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] text-purple-300">

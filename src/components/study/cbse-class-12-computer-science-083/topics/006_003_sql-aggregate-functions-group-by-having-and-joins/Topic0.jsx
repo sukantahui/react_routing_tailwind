@@ -100,7 +100,7 @@ FROM Employee;`}
           <h2 className="text-lg font-bold">CBSE Board Exam Traps & Common Examiner Pitfalls</h2>
         </div>
         <p className="text-sm text-amber-200/90 leading-relaxed">
-          Writing aggregate functions in the WHERE clause (e.g. 'WHERE Salary > AVG(Salary)') causes a SQL syntax error: Invalid use of group function. Use a subquery or HAVING instead.
+          Writing aggregate functions in the WHERE clause (e.g. 'WHERE Salary &gt; AVG(Salary)') causes a SQL syntax error: Invalid use of group function. Use a subquery or HAVING instead.
         </p>
       </section>
 

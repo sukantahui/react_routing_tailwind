@@ -398,7 +398,7 @@ export default function Topic7() {
           </div>
 
           <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
-            <p>Spreadsheet engineers frequently debate whether to write <code className="text-white font-mono">=B2 - A2</code>, <code className="text-indigo-300 font-mono">=DAYS(B2, A2)</code>, or <code className="text-sky-300 font-mono">=DATEDIF(A2, B2, "D")</code>.</p><p>Understanding their structural differences is vital: <br/>1. <code className="text-white font-mono">=B2 - A2</code> preserves fractional times. If B2 is 5:00 PM and A2 is 9:00 AM, subtraction yields <code className="text-white font-mono">0.333</code> days rather than a clean integer.<br/>2. <code className="text-sky-300 font-mono">=DATEDIF(A2, B2, "D")</code> strictly prohibits negative values; if start > end, it throws a fatal <code className="text-rose-400 font-mono">#NUM!</code> error.<br/>3. <code className="text-indigo-300 font-mono">=DAYS(B2, A2)</code> strips time automatically, handles text coercion, and safely returns signed negative integers when milestones are breached.</p>
+            <p>Spreadsheet engineers frequently debate whether to write <code className="text-white font-mono">=B2 - A2</code>, <code className="text-indigo-300 font-mono">=DAYS(B2, A2)</code>, or <code className="text-sky-300 font-mono">=DATEDIF(A2, B2, "D")</code>.</p><p>Understanding their structural differences is vital: <br/>1. <code className="text-white font-mono">=B2 - A2</code> preserves fractional times. If B2 is 5:00 PM and A2 is 9:00 AM, subtraction yields <code className="text-white font-mono">0.333</code> days rather than a clean integer.<br/>2. <code className="text-sky-300 font-mono">=DATEDIF(A2, B2, "D")</code> strictly prohibits negative values; if start &gt; end, it throws a fatal <code className="text-rose-400 font-mono">#NUM!</code> error.<br/>3. <code className="text-indigo-300 font-mono">=DAYS(B2, A2)</code> strips time automatically, handles text coercion, and safely returns signed negative integers when milestones are breached.</p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-2xl bg-slate-950 border border-rose-900/40 space-y-2">
@@ -409,7 +409,7 @@ export default function Topic7() {
                   {"=DATEDIF(TargetDeadline, TODAY(), \"D\")"}
                 </div>
                 <p className="text-xs text-slate-400">
-                  Throws #NUM! as soon as the project deadline passes (since start_date > end_date), destroying downstream dashboards.
+                  Throws #NUM! as soon as the project deadline passes (since start_date &gt; end_date), destroying downstream dashboards.
                 </p>
               </div>
 

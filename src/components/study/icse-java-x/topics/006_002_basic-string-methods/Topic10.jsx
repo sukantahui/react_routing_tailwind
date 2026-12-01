@@ -68,7 +68,7 @@ const Topic10 = () => {
           <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
             <h3 className="font-semibold text-sky-400 mb-2">Core Rules & Syntax</h3>
             <ul className="text-sm text-slate-300 space-y-1.5 list-disc list-inside">
-              <li>Return Values: Returns 0 if equal, &lt; 0 if this &lt; str, > 0 if this > str.</li>
+              <li>Return Values: Returns 0 if equal, &lt; 0 if this &lt; str, &gt; 0 if this &gt; str.</li>
               <li>ASCII Calculation: At the first differing character at index k, returns: this.charAt(k) - str.charAt(k).</li>
               <li>Prefix Length Rule: If one string is a prefix of another, returns: this.length() - str.length().</li>
               <li>Case Sensitivity: Uppercase letters have smaller ASCII values than lowercase ('A' is 65, 'a' is 97).</li>
