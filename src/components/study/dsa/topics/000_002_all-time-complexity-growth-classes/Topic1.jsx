@@ -20,7 +20,7 @@ const SUBLINEAR_TYPES = [
     heading: "text-emerald-300",
     code: "int val = arr[idx]; // 1 address calc + 1 read",
     examples: "Array index access, Stack push/pop, Hash lookup (avg), Bit parity (n & 1).",
-    detail: "Whether array length N is 5 or 500,000,000, RAM computes `base + idx * 4` in 1 step.",
+    detail: "Whether array length N is 5 or 500,000,000, RAM computes base + idx * 4 in 1 step.",
   },
   {
     badge: "O(α(n)) / O(log* n) · Inverse Ackermann",
@@ -38,7 +38,7 @@ const SUBLINEAR_TYPES = [
     heading: "text-cyan-300",
     code: "for (long long i = 2; i < n; i = i * i) ops++;",
     examples: "Interpolation Search (uniform keys), Van Emde Boas Tree (O(log log U)), Prime Sieve inner term.",
-    detail: "Going `2 -> 4 -> 16 -> 256 -> 65536 -> 4.29e9` hits 4 billion in just 5 loop iterations!",
+    detail: "Going 2 -> 4 -> 16 -> 256 -> 65536 -> 4.29e9 hits 4 billion in just 5 loop iterations!",
   },
   {
     badge: "O(log n) · Logarithmic",
@@ -56,7 +56,7 @@ const SUBLINEAR_TYPES = [
     heading: "text-blue-300",
     code: "for (long long d = 2; d <= n / d; d++) if (n % d == 0) ...",
     examples: "Primality Trial Division, All-Divisor Enumeration, Jump Search, Sqrt Decomposition.",
-    detail: "If `N = a * b`, one factor MUST be <= √N. Testing primality for N = 10^14 checks just 10^7 divisors (< 0.1s) instead of 10^14 (~11 days)!",
+    detail: "If N = a * b, one factor MUST be <= √N. Testing primality for N = 10^14 checks just 10^7 divisors (< 0.1s) instead of 10^14 (~11 days)!",
   },
 ];
 
@@ -87,11 +87,11 @@ export default function Topic1() {
         dialogue={[
           {
             speaker: "Swadeep",
-            text: "Sir, in `for (i = 2; i < n; i = i * i)`, `i` is multiplying — why isn't it O(log n)?",
+            text: "Sir, in for (i = 2; i < n; i = i * i), i is multiplying — why isn't it O(log n)?",
           },
           {
             speaker: "Sukanta Sir",
-            text: "Multiply by a CONSTANT (`i *= 2`) gives `2^k = n -> k = log2(n)`. Here `i` SQUARES itself (`2^(2^k) = n`), so taking logs TWICE gives `k = log2(log2 n) = O(log log n)`! For n = 4 billion, `i` jumps 2 -> 4 -> 16 -> 256 -> 65536 -> 4e9 in just 5 steps!",
+            text: "Multiply by a CONSTANT (i *= 2) gives 2^k = n -> k = log2(n). Here i SQUARES itself (2^(2^k) = n), so taking logs TWICE gives k = log2(log2 n) = O(log log n)! For n = 4 billion, i jumps 2 -> 4 -> 16 -> 256 -> 65536 -> 4e9 in just 5 steps!",
           },
         ]}
       />

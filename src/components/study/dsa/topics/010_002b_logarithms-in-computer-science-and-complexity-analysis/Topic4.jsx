@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic4_files/topic4_questions";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import demoCode from "./topic4_files/ExoticLogarithmsDemo.c?raw";
+import { LogTopicNav, LogTopicFooter, NonMathAnalogyBox } from "./logShared";
 
 export default function Topic4() {
   const sectionRefs = useRef([]);
@@ -87,6 +88,19 @@ export default function Topic4() {
           </div>
         </header>
 
+        <LogTopicNav currentIndex={4} />
+
+        <NonMathAnalogyBox
+          emoji="🧮"
+          title="The Calculator Button Story: What log log N and log* N Really Mean"
+          everydayStory="Think of log₂ as a 'Shrink Button' on a calculator. Put 1,000,000,000 (1 Billion) into the calculator and press Shrink ONCE → it drops to ~30! Now take that tiny 30 and press Shrink a SECOND time → it drops to ~5! That second answer (5) is log(log N). And if you ask 'How many times must I press Shrink before the screen finally hits 1?', that press count is log*(N) — even for ALL atoms in the universe (10⁸⁰), it only takes 5 presses!"
+          comparison={[
+            { label: "Double Log: log(log N)", detail: "Pressing the log shrink button twice: 1 Billion → 30 → 5 steps. Happens when loops square (i = i * i)." },
+            { label: "Iterated Log: log*(N)", detail: "Total button presses to reach ≤ 1. For every practical computer dataset ever made, log*(N) ≤ 5 (practically instant!)." },
+          ]}
+          takeaway="You don't need advanced calculus for log log N or log* N — just think of pressing 'log' twice vs pressing 'log' repeatedly until you reach 1."
+        />
+
         {/* SECTION 2: INTERACTIVE EXOTIC LOG STUDIO */}
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-cyan-500/30 shadow-2xl space-y-6">
@@ -143,7 +157,7 @@ export default function Topic4() {
               <span>💻</span>
               <span>C Program: Exotic Logarithm Benchmark</span>
             </h2>
-            <EditableCCodeBlock defaultCode={demoCode} />
+            <EditableCCodeBlock code={demoCode} initialCode={demoCode} />
           </div>
         </section>
 
@@ -165,6 +179,8 @@ export default function Topic4() {
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <PlainTextPrint content={noteText} title="Topic 4: Exotic Logarithms Study Note" />
         </section>
+
+        <LogTopicFooter currentIndex={4} />
 
       </div>
     </>

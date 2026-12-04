@@ -74,15 +74,15 @@ export default function Topic0() {
 
       <TeacherDeskSection
         metaphorTitle="From Walking Across a Room to Crossing Galaxies"
-        metaphorBody="At N = 10 elements, even O(n!) feels fast in C. At N = 50, O(1) and O(log n) take nanoseconds, O(n log n) takes a microsecond, O(n²) takes 25 microseconds... while O(2⁵⁰) takes 13 days, and O(50!) takes trillions of universe lifetimes! Knowing this ladder lets you look at any problem constraint `N` and immediately see which algorithms survive."
+        metaphorBody="At N = 10 elements, even O(n!) feels fast in C. At N = 50, O(1) and O(log n) take nanoseconds, O(n log n) takes a microsecond, O(n²) takes 25 microseconds... while O(2⁵⁰) takes 13 days, and O(50!) takes trillions of universe lifetimes! Knowing this ladder lets you look at any problem constraint N and immediately see which algorithms survive."
         dialogue={[
           {
             speaker: "Swadeep",
-            text: "Sir, why do competitive programming questions always give bounds like `N <= 20` or `N <= 100,000`?",
+            text: "Sir, why do competitive programming questions always give bounds like N <= 20 or N <= 100,000?",
           },
           {
             speaker: "Sukanta Sir",
-            text: "Those bounds are giant clues! A single C core executes roughly 10^8 simple steps per second. If `N <= 12`, O(N!) fits; if `N <= 22`, O(2^N) fits; if `N <= 500`, O(N³) fits; if `N <= 10^5`, you MUST find an O(N log N) or O(N) solution!",
+            text: "Those bounds are giant clues! A single C core executes roughly 10^8 simple steps per second. If N <= 12, O(N!) fits; if N <= 22, O(2^N) fits; if N <= 500, O(N³) fits; if N <= 10^5, you MUST find an O(N log N) or O(N) solution!",
           },
         ]}
       />
@@ -147,7 +147,7 @@ export default function Topic0() {
               All 13 Complexity Types: Interactive Step &amp; Runtime Calculator
             </h2>
             <p className="text-xs text-slate-400">
-              Pick any N (`10` to `1,000,000`) to inspect exact operation count &amp; wall-clock time at 10⁸ ops/sec. Click any row for deep details.
+              Pick any N (10 to 1,000,000) to inspect exact operation count &amp; wall-clock time at 10⁸ ops/sec. Click any row for deep details.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

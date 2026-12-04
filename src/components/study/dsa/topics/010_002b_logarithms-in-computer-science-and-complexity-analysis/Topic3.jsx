@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic3_files/topic3_questions";
 import noteText from "./topic3_files/topic3_note.txt?raw";
 import demoCode from "./topic3_files/BitLengthTreeHeightDemo.c?raw";
+import { LogTopicNav, LogTopicFooter, NonMathAnalogyBox } from "./logShared";
 
 export default function Topic3() {
   const sectionRefs = useRef([]);
@@ -80,6 +81,19 @@ export default function Topic3() {
           </div>
         </header>
 
+        <LogTopicNav currentIndex={3} />
+
+        <NonMathAnalogyBox
+          emoji="🌳"
+          title="Office Org-Chart & 20 Questions: Why Trees & Computer Memory Use log₂"
+          everydayStory="Imagine a company where the CEO manages 2 VPs, each VP manages 2 Directors, each Director manages 2 Managers, and so on. Just 10 levels (floors) deep can organize 1,024 employees! A message from the CEO only walks down 10 doors, NOT 1,024 desks. Similarly, with just 20 Yes/No switches (bits), a computer can give a unique ID badge to 1,048,576 users!"
+          comparison={[
+            { label: "Why Tree Height = log₂(N)", detail: "Because each level doubles the seats (1, 2, 4, 8, 16...), 1 million items fit inside ~20 levels!" },
+            { label: "Why Computer Bits = ⌊log₂(N)⌋ + 1", detail: "Just as numbers 0–999 need 3 decimal digits (10³), numbers 0–1,023 need 10 binary switches (bits)." },
+          ]}
+          takeaway="Whenever a tree splits cleanly into 2 sub-branches at every step, reaching any leaf out of N items only takes log₂(N) hops."
+        />
+
         {/* SECTION 2: INTERACTIVE HARDWARE & TREE CALCULATOR */}
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-cyan-500/30 shadow-2xl space-y-6">
@@ -146,7 +160,7 @@ export default function Topic3() {
               <span>💻</span>
               <span>C Program: Bit Shifts, Bit Length & Tree Depths</span>
             </h2>
-            <EditableCCodeBlock defaultCode={demoCode} />
+            <EditableCCodeBlock code={demoCode} initialCode={demoCode} />
           </div>
         </section>
 
@@ -168,6 +182,8 @@ export default function Topic3() {
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <PlainTextPrint content={noteText} title="Topic 3: Bit Length & Tree Heights Study Note" />
         </section>
+
+        <LogTopicFooter currentIndex={3} />
 
       </div>
     </>

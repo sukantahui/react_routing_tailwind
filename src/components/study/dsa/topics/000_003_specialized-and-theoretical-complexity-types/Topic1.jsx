@@ -87,15 +87,15 @@ export default function Topic1() {
 
       <TeacherDeskSection
         metaphorTitle="Leaf Explosion vs Root Combining (Tug-of-War)"
-        metaphorBody="Every recursive divide-and-conquer function `T(n) = a·T(n/b) + f(n)` is a tug-of-war between two forces: the bottom LEAF nodes multiplying as `n^(log_b a)` vs the top ROOT combine cost `f(n)`. Case 1: leaves win. Case 3: root wins. Case 2: exact tie across all `log n` levels, so multiply by `log n`!"
+        metaphorBody="Every recursive divide-and-conquer function T(n) = a·T(n/b) + f(n) is a tug-of-war between two forces: the bottom LEAF nodes multiplying as n^(log_b a) vs the top ROOT combine cost f(n). Case 1: leaves win. Case 3: root wins. Case 2: exact tie across all log n levels, so multiply by log n!"
         dialogue={[
           {
             speaker: "Tuhina",
-            text: "Sir, can I use Master Theorem on `T(n) = T(n - 1) + n` with `a = 1`?",
+            text: "Sir, can I use Master Theorem on T(n) = T(n - 1) + n with a = 1?",
           },
           {
             speaker: "Sukanta Sir",
-            text: "Careful! Master Theorem ONLY handles DIVISION `n / b` (because dividing shrinks to 1 in `log_b n` steps). Subtraction `n - 1` takes `n` steps! Unrolling `T(n - 1) + n` gives `n + (n - 1) + ... + 1 = Θ(n²)`, and `2·T(n - 1) + 1` explodes to `Θ(2ⁿ)`!",
+            text: "Careful! Master Theorem ONLY handles DIVISION n / b (because dividing shrinks to 1 in log_b n steps). Subtraction n - 1 takes n steps! Unrolling T(n - 1) + n gives n + (n - 1) + ... + 1 = Θ(n²), and 2·T(n - 1) + 1 explodes to Θ(2ⁿ)!",
           },
         ]}
       />

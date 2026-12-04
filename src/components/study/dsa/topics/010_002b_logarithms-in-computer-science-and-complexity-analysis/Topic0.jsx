@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic0_files/topic0_questions";
 import noteText from "./topic0_files/topic0_note.txt?raw";
 import demoCode from "./topic0_files/LogarithmFoundationsDemo.c?raw";
+import { LogTopicNav, LogTopicFooter, NonMathIntuitionPlayground } from "./logShared";
 
 export default function Topic0() {
   const sectionRefs = useRef([]);
@@ -116,6 +117,11 @@ export default function Topic0() {
             <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-emerald-400">Mentor: Sukanta Hui</span>
           </div>
         </header>
+
+        <LogTopicNav currentIndex={0} />
+
+        {/* ZERO-MATH INTUITION PLAYGROUND (FIRST STOP FOR NON-MATH LEARNERS) */}
+        <NonMathIntuitionPlayground />
 
         {/* SECTION 2: CORE DEFINITIONS & TAXONOMY CARD */}
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
@@ -429,7 +435,7 @@ export default function Topic0() {
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               Compile and run this C implementation to test step counts against exact logarithmic formulas across small and gigantic datasets.
             </p>
-            <EditableCCodeBlock defaultCode={demoCode} />
+            <EditableCCodeBlock code={demoCode} initialCode={demoCode} />
           </div>
         </section>
 
@@ -451,6 +457,8 @@ export default function Topic0() {
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <PlainTextPrint content={noteText} title="Topic 0: Mathematical Foundations of Logarithms in CS Study Note" />
         </section>
+
+        <LogTopicFooter currentIndex={0} />
 
       </div>
     </>

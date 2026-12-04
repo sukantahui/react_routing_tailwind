@@ -69,7 +69,7 @@ export default function Topic2() {
 
       <TeacherDeskSection
         metaphorTitle="Conveyor Belt vs Post-Office ZIP Sorting"
-        metaphorBody="Scanning every item once on a factory belt is O(n). Sorting mail by splitting bins in half recursively (`Merge Sort` / `Quick Sort`) pays O(n log n) — only ~17 passes for 100,000 letters! Even better, checking off prime multiples on a calendar grid (`Sieve of Eratosthenes`) is O(n log log n): just ~4.3 touches per cell even at N = 100,000!"
+        metaphorBody="Scanning every item once on a factory belt is O(n). Sorting mail by splitting bins in half recursively (Merge Sort / Quick Sort) pays O(n log n) — only ~17 passes for 100,000 letters! Even better, checking off prime multiples on a calendar grid (Sieve of Eratosthenes) is O(n log log n): just ~4.3 touches per cell even at N = 100,000!"
         dialogue={[
           {
             speaker: "Tuhina",
@@ -77,7 +77,7 @@ export default function Topic2() {
           },
           {
             speaker: "Sukanta Sir",
-            text: "Each halving cuts array length by 2! You can only cut 1,000,000 in half TWENTY times (`log2(10^6) ≈ 20`) before hitting size 1. Across those 20 levels, merging touches N items per level -> `20 * N` instead of `N * N` (`1,000,000 * N`)! That's a 50,000x speedup!",
+            text: "Each halving cuts array length by 2! You can only cut 1,000,000 in half TWENTY times (log2(10^6) ≈ 20) before hitting size 1. Across those 20 levels, merging touches N items per level -> 20 * N instead of N * N (1,000,000 * N)! That's a 50,000x speedup!",
           },
         ]}
       />

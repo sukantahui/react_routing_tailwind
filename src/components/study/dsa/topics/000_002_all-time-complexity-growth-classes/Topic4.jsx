@@ -68,15 +68,15 @@ export default function Topic4() {
 
       <TeacherDeskSection
         metaphorTitle="Chessboard Wheat Legend & Safe Combination Dial"
-        metaphorBody="Remember the famous Indian legend of the chessboard: putting 1 grain on square 1 and doubling on every square (`2^63`) totals 18 quintillion grains — more wheat than all harvests in human history! That's just N = 64 in O(2ⁿ). Now imagine `O(n!)`: a combination lock with N distinct buttons ordered differently (`20!` takes ~770 YEARS at 100 million guesses/second!)."
+        metaphorBody="Remember the famous Indian legend of the chessboard: putting 1 grain on square 1 and doubling on every square (2^63) totals 18 quintillion grains — more wheat than all harvests in human history! That's just N = 64 in O(2ⁿ). Now imagine O(n!): a combination lock with N distinct buttons ordered differently (20! takes ~770 YEARS at 100 million guesses/second!)."
         dialogue={[
           {
             speaker: "Abhronila",
-            text: "Sir, my naive `fib(50)` program hung for hours without printing anything — even though `fib(10)` was instant!",
+            text: "Sir, my naive fib(50) program hung for hours without printing anything — even though fib(10) was instant!",
           },
           {
             speaker: "Sukanta Sir",
-            text: "Each `+1` on `fib` multiplies calls by ~1.618 (`φ^50 ≈ 1.25 × 10^10` calls!). Caching answers in a 1D array `dp[51]` eliminates duplicate calls, cutting 12 BILLION recursive calls down to 50 iterations (`< 1 microsecond`)!",
+            text: "Each +1 on fib multiplies calls by ~1.618 (φ^50 ≈ 1.25 × 10^10 calls!). Caching answers in a 1D array dp[51] eliminates duplicate calls, cutting 12 BILLION recursive calls down to 50 iterations (< 1 microsecond)!",
           },
         ]}
       />
@@ -89,7 +89,7 @@ export default function Topic4() {
               Live Combinatorial Explosion Simulator (N = 5 to 25)
             </h2>
             <p className="text-xs text-slate-400">
-              Slide N carefully from 5 to 25 and watch `2ⁿ`, `3ⁿ`, `n!`, and `nⁿ` jump from nanoseconds to centuries!
+              Slide N carefully from 5 to 25 and watch 2ⁿ, 3ⁿ, n!, and nⁿ jump from nanoseconds to centuries!
             </p>
           </div>
           <div className="flex items-center gap-3 bg-slate-950 px-4 py-2 rounded-xl border border-slate-800">

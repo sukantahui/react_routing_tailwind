@@ -2,116 +2,90 @@
  * ============================================================================
  * Course: Data Structures & Algorithms in C (Coder & AccoTax, Barrackpore)
  * Mentor: Sukanta Hui
- * Topic: Asymptotic Notations: Big-O, Big-Omega, Big-Theta Mathematical Bounds
+ * Topic 0: Empirical Benchmarking Pitfalls vs Asymptotic Growth Model (RAM)
  * File: AsymptoticAnalysisDemo.c
+ * ============================================================================
+ * Compile with:
+ *   gcc -O0 AsymptoticAnalysisDemo.c -o demo_O0 && ./demo_O0
+ *   gcc -O3 AsymptoticAnalysisDemo.c -o demo_O3 && ./demo_O3
+ * Notice how Empirical clock() time changes drastically with -O0 vs -O3,
+ * while the Asymptotic RAM Step Count T(n) remains invariant!
  * ============================================================================
  */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <stdbool.h>
 
-// Step counter global for pedagogical benchmarking
-static unsigned long long totalElementaryOps = 0;
+/* Prevent compiler Dead-Code Elimination during empirical timing */
+static volatile long long sink = 0;
 
-// O(1) Constant Time Operation
-int constantTimeOperation(const int arr[], int n) {
-    totalElementaryOps += 1;
-    return (n > 0) ? arr[0] : -1;
-}
-
-// O(log N) Logarithmic Search Operation
-int logarithmicSearch(const int arr[], int n, int target) {
-    int low = 0, high = n - 1;
-    while (low <= high) {
-        totalElementaryOps += 3; // Comparison, arithmetic, assignment
-        int mid = low + (high - low) / 2;
-        if (arr[mid] == target) return mid;
-        else if (arr[mid] < target) low = mid + 1;
-        else high = mid - 1;
-    }
-    return -1;
-}
-
-// O(N) Linear Time Operation
-long long linearSum(const int arr[], int n) {
-    long long sum = 0;
+/* Algorithm A: Linear O(n) with high constant (1000 * n steps model) */
+long long algorithmLinearHighConst(int n, long long *ramSteps) {
+    long long acc = 0;
+    *ramSteps = 0;
     for (int i = 0; i < n; i++) {
-        totalElementaryOps += 2; // Loop step + addition
-        sum += arr[i];
-    }
-    return sum;
-}
-
-// O(N^2) Quadratic Nested Loops
-long long quadraticMatrixPairs(int n) {
-    long long pairCount = 0;
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            totalElementaryOps += 2;
-            pairCount += (i * j);
+        for (int k = 0; k < 200; k++) { /* Fixed 200 inner ops per element -> still O(n)! */
+            acc += (i ^ k) & 1;
+            (*ramSteps)++;
         }
     }
-    return pairCount;
+    return acc;
+}
+
+/* Algorithm B: Quadratic O(n^2) with low constant (n^2 steps) */
+long long algorithmQuadraticLowConst(int n, long long *ramSteps) {
+    long long acc = 0;
+    *ramSteps = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            acc += (i + j) & 1;
+            (*ramSteps)++;
+        }
+    }
+    return acc;
+}
+
+double elapsedMs(clock_t start, clock_t end) {
+    return ((double)(end - start) * 1000.0) / CLOCKS_PER_SEC;
 }
 
 int main(void) {
-    printf("=================================================================\n");
-    printf("     CODER & ACCOTAX - ASYMPTOTIC NOTATIONS & STEP ANALYSIS      \n");
-    printf("     Mentor: Sukanta Hui · Barrackpore Lab Demonstration         \n");
-    printf("=================================================================\n\n");
+    int sizes[] = {50, 200, 500, 2000};
+    int count = sizeof(sizes) / sizeof(sizes[0]);
 
-    int testSizes[] = {10, 100, 1000, 10000};
-    int numTests = sizeof(testSizes) / sizeof(testSizes[0]);
+    printf("===========================================================================\n");
+    printf(" EMPIRICAL BENCHMARK (clock) VS ASYMPTOTIC RAM STEP MODEL\n");
+    printf(" Small-N Crossover Example: Alg A (200*N = O(N)) vs Alg B (N^2 = O(N^2))\n");
+    printf("===========================================================================\n\n");
+    printf("  N    | Alg A Steps | Alg A Time(ms) | Alg B Steps | Alg B Time(ms) | Winner\n");
+    printf("-------+-------------+----------------+-------------+----------------+--------\n");
 
-    printf("Asymptotic Operation Step Counting vs Input Size N:\n");
-    printf("----------------------------------------------------------------------\n");
-    printf(" N Size    | O(1) Ops  | O(log2 N) Ops | O(N) Ops    | O(N^2) Ops     \n");
-    printf("----------------------------------------------------------------------\n");
+    for (int idx = 0; idx < count; idx++) {
+        int n = sizes[idx];
+        long long stepsA = 0, stepsB = 0;
 
-    for (int t = 0; t < numTests; t++) {
-        int N = testSizes[t];
-        int* data = (int*)malloc(N * sizeof(int));
-        for (int i = 0; i < N; i++) data[i] = i * 2;
+        clock_t t1 = clock();
+        sink = algorithmLinearHighConst(n, &stepsA);
+        clock_t t2 = clock();
 
-        // O(1)
-        totalElementaryOps = 0;
-        constantTimeOperation(data, N);
-        unsigned long long ops1 = totalElementaryOps;
+        clock_t t3 = clock();
+        sink = algorithmQuadraticLowConst(n, &stepsB);
+        clock_t t4 = clock();
 
-        // O(log N)
-        totalElementaryOps = 0;
-        logarithmicSearch(data, N, -99);
-        unsigned long long opsLogN = totalElementaryOps;
+        double msA = elapsedMs(t1, t2);
+        double msB = elapsedMs(t3, t4);
+        const char *winner = (stepsA < stepsB) ? "Alg A O(N)" :
+                             (stepsB < stepsA) ? "Alg B O(N^2)" : "TIE (n0=200)";
 
-        // O(N)
-        totalElementaryOps = 0;
-        linearSum(data, N);
-        unsigned long long opsN = totalElementaryOps;
-
-        // O(N^2) - capped at N=1000 for demo speed
-        unsigned long long opsN2 = 0;
-        if (N <= 1000) {
-            totalElementaryOps = 0;
-            quadraticMatrixPairs(N);
-            opsN2 = totalElementaryOps;
-        }
-
-        if (N <= 1000) {
-            printf(" %-9d | %-9llu | %-13llu | %-11llu | %-15llu\n", N, ops1, opsLogN, opsN, opsN2);
-        } else {
-            printf(" %-9d | %-9llu | %-13llu | %-11llu | (100,000,000+ ops)\n", N, ops1, opsLogN, opsN);
-        }
-
-        free(data);
+        printf("%6d | %11lld | %14.3f | %11lld | %14.3f | %s\n",
+               n, stepsA, msA, stepsB, msB, winner);
     }
-    printf("----------------------------------------------------------------------\n\n");
 
-    printf("Mathematical Invariants:\n");
-    printf("• Big-O (O):     Upper Asymptotic Bound -> T(n) <= c * g(n) for n >= n0\n");
-    printf("• Big-Omega (Ω): Lower Asymptotic Bound -> T(n) >= c * g(n) for n >= n0\n");
-    printf("• Big-Theta (Θ): Tight Asymptotic Bound -> c1 * g(n) <= T(n) <= c2 * g(n)\n");
-
+    printf("\nKEY TAKEAWAY:\n");
+    printf("1) At N = 50 (< 200), O(N^2) looks FASTER empirically (2,500 vs 10,000 steps)!\n");
+    printf("2) Above crossover N0 = 200, O(N) crushes O(N^2) regardless of CPU speed.\n");
+    printf("3) Wall-clock ms fluctuates with CPU frequency, cache, and -O0/-O3 flags,\n");
+    printf("   whereas RAM Step Counts stay identical on EVERY computer in the world!\n");
     return 0;
 }

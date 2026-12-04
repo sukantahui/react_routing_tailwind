@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic1_files/topic1_questions";
 import noteText from "./topic1_files/topic1_note.txt?raw";
 import demoCode from "./topic1_files/ChangeOfBaseDemo.c?raw";
+import { LogTopicNav, LogTopicFooter, NonMathAnalogyBox } from "./logShared";
 
 export default function Topic1() {
   const sectionRefs = useRef([]);
@@ -80,6 +81,19 @@ export default function Topic1() {
             <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-emerald-400">Mentor: Sukanta Hui</span>
           </div>
         </header>
+
+        <LogTopicNav currentIndex={1} />
+
+        <NonMathAnalogyBox
+          emoji="🛣️"
+          title="Kilometers vs Miles Analogy: Why Log Base Doesn't Matter!"
+          everydayStory="Imagine driving from Kolkata to Digha. One signboard says '185 Kilometers', and an American GPS says '115 Miles'. Did the road suddenly get shorter? No! You only changed the measuring unit (multiplied by a fixed constant). The exact same thing happens with logarithms: splitting a dictionary into 2 parts (log₂) vs 10 parts (log₁₀) only changes the step count by a fixed constant (~3.32x). In Big-O, fixed multipliers are ignored!"
+          comparison={[
+            { label: "Everyday Rule", detail: "Dividing by 2 vs dividing by 3 vs dividing by 10 all shrink data exponentially fast — only the constant pace differs." },
+            { label: "Why Programmers Drop the Base", detail: "Whether a tree has 2 branches per node (Binary) or 10 branches (B-Tree), Big-O simply writes O(log N) for both!" },
+          ]}
+          takeaway="Never worry whether a problem means log₂ N, log₁₀ N, or ln N — in Big-O time complexity they are ALL written simply as O(log N)."
+        />
 
         {/* SECTION 2: MATHEMATICAL PROOF */}
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
@@ -170,7 +184,7 @@ export default function Topic1() {
               <span>💻</span>
               <span>C Implementation: Verifying Constant Ratio Invariance</span>
             </h2>
-            <EditableCCodeBlock defaultCode={demoCode} />
+            <EditableCCodeBlock code={demoCode} initialCode={demoCode} />
           </div>
         </section>
 
@@ -192,6 +206,8 @@ export default function Topic1() {
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <PlainTextPrint content={noteText} title="Topic 1: Change of Base Theorem Study Note" />
         </section>
+
+        <LogTopicFooter currentIndex={1} />
 
       </div>
     </>

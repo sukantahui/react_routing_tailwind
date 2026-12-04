@@ -1,0 +1,30 @@
+================================================================================
+STEP-BY-STEP TIME COMPLEXITY SOLVER · TOPIC 4
+HOW TO CALCULATE TIME COMPLEXITY OF ANY RECURSIVE ALGORITHM STEP-BY-STEP
+================================================================================
+
+4-STEP UNIVERSAL RECIPE FOR RECURSION:
+  Step 1: Translate lines of C code into a Recurrence Relation T(n):
+          * Base case (`if (n <= 1) return ...;`) -> T(1) = c (or 1)
+          * Local non-recursive work (loops/splits) -> + f(n)
+          * Each recursive call -> + T(smaller size)
+
+  Step 2: Expand (Unroll) T(n) 2–3 times until a clean pattern appears.
+
+  Step 3: Write the General k-th Expansion `T(n) = ... in terms of k`.
+
+  Step 4: Set the inner argument equal to Base Case (`n - k = 1` or `n / b^k = 1`)
+          to solve for `k`, substitute back, and simplify to Theta(...)!
+
+THE 7 ESSENTIAL RECURSION TEMPLATES:
+  1. T(n) = T(n-1) + c         -> n = 1 + k => k = n-1          -> Theta(n)
+  2. T(n) = T(n/2) + c         -> n/2^k = 1 => k = log2(n)      -> Theta(log n)
+  3. T(n) = T(n-1) + n         -> n + (n-1) + ... + 1           -> Theta(n^2)
+  4. T(n) = 2T(n/2) + c        -> 1 + 2 + 4 + ... + n = 2n - 1  -> Theta(n)
+  5. T(n) = 2T(n/2) + n        -> (log2 n) levels * n per level -> Theta(n log n)
+  6. T(n) = 2T(n-1) + c        -> 1 + 2 + 4 + ... + 2^n - 1     -> Theta(2^n)
+  7. T(n) = T(n-1) + T(n-2) +c -> Golden ratio Fibonacci tree   -> Theta(1.618^n)
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

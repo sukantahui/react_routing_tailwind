@@ -2030,6 +2030,65 @@
           ]
         },
         {
+          "moduleId": "dsa-sorting-complexity-mastery",
+          "slug": "009_004b_sorting-algorithms-time-and-space-complexity-mastery",
+          "title": "All Sorting Algorithms: Chapter-by-Chapter Time & Space Complexity Mastery",
+          "level": "Foundational to Expert",
+          "estimatedHours": 6,
+          "tags": [
+            "sorting-complexity",
+            "time-complexity",
+            "space-complexity",
+            "stability",
+            "comparison-sort",
+            "linear-sort",
+            "hybrid-sort"
+          ],
+          "difficulty": "Intermediate",
+          "difficultyIndex": 3,
+          "summary": "Dedicated chapter-by-chapter analysis of Best, Average, and Worst-Case Time Complexity, Auxiliary Space, and Stability across all 14 major sorting algorithms—with live comparison counters, recursion-tree visualizers, pivot traps, linear range calculators, C step-counting demos, and an interactive self-check quiz.",
+          "learningOutcomes": [
+            "Compare all 14 sorting algorithms across Best, Average, Worst time, auxiliary RAM space, and stability",
+            "Explain why Bubble and Insertion Sort drop to O(N) on sorted arrays while Selection Sort stays Θ(N²) comparisons",
+            "Derive Merge Sort T(n) = 2T(n/2) + Θ(n) and analyze Quick Sort's O(N²) fixed-pivot trap vs O(N log N) balanced splits",
+            "Prove why bottom-up Heap Sort buildMaxHeap runs in O(N) while extraction dominates at Θ(N log N) with O(1) space",
+            "Evaluate Counting, Radix, and Bucket Sort linear complexity bounds alongside production hybrids TimSort and IntroSort"
+          ],
+          "topics": [
+            "Chapter 0: Sorting Complexity Overview, Decision Tree Lower Bound Ω(N log N) & Interactive Operation Growth Matrix",
+            "Chapter 1: Bubble, Selection & Insertion Sort (O(N²) Worst vs Ω(N) Best & Minimal Writes)",
+            "Chapter 2: Merge Sort Divide-and-Conquer Recurrence T(n) = 2T(n/2) + Θ(n) & Array vs Linked List Space",
+            "Chapter 3: Quick Sort Pivot Mechanics, Skewed Ratios, Stack Depth & O(N²) Trap",
+            "Chapter 4: Heap Sort (O(N) Build vs O(N log N) Extract, O(1) Space) & BST Tree Sort",
+            "Chapter 5: Non-Comparison Linear Sorts (Counting O(N + k), Radix O(d(N + b)) & Bucket Sort)",
+            "Chapter 6: Shell Sort (Knuth Gaps), TimSort (Natural Runs) & IntroSort (Depth Fallback)",
+            "Chapter 7: Master Sorting Decision Matrix & 14-Algorithm Complexity Challenge Quiz"
+          ],
+          "miniProjects": [
+            "Interactive Sorting Operation & Recurrence Benchmark Suite Across Best/Average/Worst Input Distributions"
+          ],
+          "exercises": {
+            "mcq": 40,
+            "coding": 8,
+            "diagnostics": 14
+          },
+          "assessment": {
+            "type": "Sorting Time & Space Complexity Mastery Check",
+            "passScore": 80
+          },
+          "useCases": [
+            "Choosing optimal sorting algorithms for memory-constrained embedded devices, linked lists, external disk merges, and bounded integer keys"
+          ],
+          "careerSkills": [
+            "Algorithmic complexity auditing & production sorting trade-off selection"
+          ],
+          "commonMistakes": [
+            "Assuming Selection Sort runs in O(N) on already sorted arrays",
+            "Assuming bottom-up buildMaxHeap takes O(N log N) instead of O(N)",
+            "Using Counting Sort blindly when key range k dwarfs input count N"
+          ]
+        },
+        {
           "moduleId": "dsa-output-practice-lab",
           "slug": "009_005_dsa-output-practice-and-memory-diagnostics-lab",
           "title": "Output Practice Lab: Mental Compiler Simulation & Memory Diagnostics",
@@ -2211,6 +2270,66 @@
             "Confusing Big-O (upper bound) with worst-case scenario (an input configuration)",
             "Ignoring lower-order terms prematurely before establishing formal constant n0",
             "Assuming O(1) means exactly 1 processor cycle rather than independent of input size n"
+          ]
+        },
+        {
+          "moduleId": "dsa-complexity-step-by-step-calculator",
+          "slug": "010_001b_step-by-step-time-complexity-calculator-and-solver",
+          "title": "How to Calculate Time Complexity Step-by-Step: Interactive Solver & Worked Algorithms",
+          "level": "Foundational to Advanced",
+          "estimatedHours": 5,
+          "tags": [
+            "time-complexity-calculation",
+            "frequency-count",
+            "step-by-step",
+            "sigma-summation",
+            "recursion-unrolling",
+            "master-theorem",
+            "algorithm-analysis"
+          ],
+          "difficulty": "Intermediate",
+          "difficultyIndex": 2,
+          "summary": "A dedicated, hands-on step-by-step workshop teaching students exactly how to calculate the Time Complexity of ANY given algorithm from scratch: Frequency-Count line tables, Sequential/Branch rules, Independent & Dependent Sigma summations (triangular, harmonic, sqrt), Multiplicative/Geometric/Squaring loops, Recursive Unrolling & Trees, and 12 worked classic algorithms (Searching, Sorting, Sieve, BFS/DFS, Dijkstra, DP).",
+          "learningOutcomes": [
+            "Compute T(n) line-by-line via Frequency Count Tables (including the n+1 loop header rule)",
+            "Calculate Sequential, Conditional if-else, and Independent Nested Loops cleanly",
+            "Unroll and solve Dependent Nested Loops (Triangular, Tetrahedral, Square-Root, and Harmonic Σ)",
+            "Derive O(log n), O(n log n), O(n), and O(log log n) for multiplicative, geometric, and squaring loops",
+            "Calculate Recursion Complexity via T(n) Unrolling, Recursion Tree Diagrams, and Master Theorem",
+            "Work through 12 complete real-world DSA algorithms step-by-step with toggleable solutions"
+          ],
+          "topics": [
+            "The 5-Step Universal Method: Line-by-Line Frequency Count Table & The (n + 1) Loop Header Rule",
+            "Calculating Sequential Blocks, if-else Worst-Case Branches & Independent Nested Loops",
+            "Calculating Dependent Nested Loops: Triangular Σ, Pyramid n³, √n Accumulation & Harmonic Sieve",
+            "Calculating Multiplicative (i *= 2), Dividing (i /= 2), Geometric Decay & Squaring (i = i*i) Loops",
+            "Calculating Recursive Algorithms Step-by-Step: Recurrence Writing, Tree Expansion & Unrolling",
+            "12 Worked Classic Algorithms Step-by-Step Practice Lab (Search, Sort, Graphs & DP)"
+          ],
+          "miniProjects": [
+            "C Step-Counter & Frequency Verifier: Comparing Pen-and-Paper T(n) Polynomials Against Live Counters"
+          ],
+          "exercises": {
+            "mcq": 180,
+            "coding": 12,
+            "diagnostics": 12
+          },
+          "assessment": {
+            "type": "Step-by-Step Complexity Derivation Exam",
+            "passScore": 75
+          },
+          "useCases": [
+            "Deriving exact T(n) polynomials and Big-Theta complexity during university exams & coding interviews",
+            "Identifying hidden O(N^2), O(N sqrt N), or O(2^N) bottlenecks in C code before deployment"
+          ],
+          "careerSkills": [
+            "Pen-and-paper algorithm runtime derivation",
+            "Sigma summation & recurrence relation solving"
+          ],
+          "commonMistakes": [
+            "Assuming `for (j=0; j<n; j++)` inside `for (i=n; i>0; i/=2)` has the same complexity as `for (j=0; j<i; j++)`",
+            "Forgetting that a loop header executes n + 1 times while its body runs n times",
+            "Treating two nested loops with early-break or monotonic pointers as O(n^2) blindly"
           ]
         },
         {

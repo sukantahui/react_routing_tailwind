@@ -22,19 +22,19 @@ const TRAPS = [
   },
   {
     id: "sliding-while",
-    title: "Trap 2: `while` Inside `for` (Two Pointers)",
+    title: "Trap 2: while Inside for (Two Pointers)",
     snippet: "for(r=0; r<N; r++) {\n  while(sum > K) sum -= a[l++];\n}",
     naiveWrong: "O(N²)  (Wrong! Blindly multiplied loops!)",
     actualTrue: "O(N)",
-    why: "`l` only moves forward (0 -> N) across the ENTIRE run! Total `while` executions across all N outer steps <= N -> O(2N) = O(N).",
+    why: "l only moves forward (0 -> N) across the ENTIRE run! Total while executions across all N outer steps <= N -> O(2N) = O(N).",
   },
   {
     id: "geom-decay",
-    title: "Trap 3: Shrinking Inner Loop `j < i` while `i /= 2`",
+    title: "Trap 3: Shrinking Inner Loop j < i while i /= 2",
     snippet: "for(i=N; i>0; i/=2)\n  for(j=0; j<i; j++) ops++;",
     naiveWrong: "O(N log N)  (Wrong! Inner bound shrinks!)",
     actualTrue: "O(N)",
-    why: "Work = N + N/2 + N/4 + ... + 1 <= 2N = Θ(N)! Compare that with `j < N` inside `i /= 2`, which IS O(N log N).",
+    why: "Work = N + N/2 + N/4 + ... + 1 <= 2N = Θ(N)! Compare that with j < N inside i /= 2, which IS O(N log N).",
   },
   {
     id: "string-sort",
@@ -42,7 +42,7 @@ const TRAPS = [
     snippet: "qsort(words, N, sizeof(char*), cmpStr);",
     naiveWrong: "O(N log N)  (Wrong! Forgot string compare cost!)",
     actualTrue: "O(N · L · log N)",
-    why: "Comparing two numbers is O(1), but `strcmp` checks up to L characters per comparison across O(N log N) comparisons!",
+    why: "Comparing two numbers is O(1), but strcmp checks up to L characters per comparison across O(N log N) comparisons!",
   },
   {
     id: "pseudo-poly",
@@ -74,21 +74,21 @@ export default function Topic3() {
             <span className="text-rose-400">Classic Interview Traps</span>
           </>
         }
-        subtitle="Counting `for` loops blindly leads directly to wrong Big-O answers. Learn multi-variable conservation, monotonic pointer amortization, string-compare multipliers, and hidden C standard library costs."
+        subtitle="Counting for loops blindly leads directly to wrong Big-O answers. Learn multi-variable conservation, monotonic pointer amortization, string-compare multipliers, and hidden C standard library costs."
         badges={["O(N + M)", "Monotonic while", "O(N·L log N)", "strlen() Trap"]}
       />
 
       <TeacherDeskSection
         metaphorTitle="Don't Count Braces — Count Total Variable Moves!"
-        metaphorBody="Students often memorize 'one loop = O(N), nested loop = O(N²)'. That shortcut breaks immediately on Sliding Window, Heapify, Binary Search, Sieve of Eratosthenes, and `strlen()` loops! Always ask: HOW MANY TOTAL TIMES CAN THIS LINE EXECUTE ACROSS THE ENTIRE PROGRAM RUN?"
+        metaphorBody="Students often memorize 'one loop = O(N), nested loop = O(N²)'. That shortcut breaks immediately on Sliding Window, Heapify, Binary Search, Sieve of Eratosthenes, and strlen() loops! Always ask: HOW MANY TOTAL TIMES CAN THIS LINE EXECUTE ACROSS THE ENTIRE PROGRAM RUN?"
         dialogue={[
           {
             speaker: "Tuhina",
-            text: "Sir, in Sliding Window there is clearly a `while` loop nested inside a `for` loop! Why isn't it O(N²)?",
+            text: "Sir, in Sliding Window there is clearly a while loop nested inside a for loop! Why isn't it O(N²)?",
           },
           {
             speaker: "Sukanta Sir",
-            text: "Check the direction of `l`! Does `l` reset back to 0 when `r` moves? NO! `l` only walks rightward from 0 to N across the whole program, so that `while` body runs at most N times COMBINED — making the pair O(N)!",
+            text: "Check the direction of l! Does l reset back to 0 when r moves? NO! l only walks rightward from 0 to N across the whole program, so that while body runs at most N times COMBINED — making the pair O(N)!",
           },
         ]}
       />

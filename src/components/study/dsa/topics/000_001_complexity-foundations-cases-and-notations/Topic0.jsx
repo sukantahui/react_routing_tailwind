@@ -86,7 +86,7 @@ export default function Topic0() {
           },
           {
             speaker: "Tuhina",
-            text: "Whereas an iterative for-loop reuses the same single stack frame and loop variable `i`, keeping Auxiliary Space strictly O(1)!",
+            text: "Whereas an iterative for-loop reuses the same single stack frame and loop variable i, keeping Auxiliary Space strictly O(1)!",
           },
         ]}
       />

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Teacher from "../../../../../common/TeacherSukantaHui";
 import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
@@ -6,333 +6,483 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic0_files/topic0_questions";
 import noteText from "./topic0_files/topic0_note.txt?raw";
 import demoCode from "./topic0_files/AsymptoticAnalysisDemo.c?raw";
+import { ComplexityGrowthGraph } from "../010_001b_step-by-step-time-complexity-calculator-and-solver/stepCalcShared";
+import { Cpu, AlertTriangle, CheckCircle2, Gauge, Compass, Wrench } from "lucide-react";
+
+const HARDWARE_PROFILES = [
+  { id: "old", label: "2016 Budget Laptop (-O0)", nsPerStep: 12.0, note: "Slow clock + unoptimized codegen" },
+  { id: "modern", label: "Modern Workstation (-O2)", nsPerStep: 1.5, note: "High clock + optimized scalar loop" },
+  { id: "o3", label: "Server CPU + -O3 Auto-Vec", nsPerStep: 0.4, note: "Aggressive SIMD / vectorization" },
+];
+
+const CACHE_MODES = [
+  { id: "cold", label: "Cold Cache + OS Background Noise", factor: 2.8 },
+  { id: "warm", label: "Warm L1/L2 Cache (Isolated Core)", factor: 1.0 },
+];
+
+const PITFALLS = [
+  {
+    num: "Pitfall 1",
+    title: "Hardware, CPU Speed & OS Scheduling Noise",
+    desc: "Running identical O(N²) Bubble Sort on a 2025 workstation vs a 2016 netbook yields vastly different milliseconds. Even on one machine, antivirus scans, thermal throttling, turbo boost, and OS context switches cause erratic latency spikes.",
+    example: "At N = 5,000, Bubble Sort on a 5 GHz desktop (~15 ms) beats Merge Sort on an old throttled microcontroller (~40 ms) — misleadingly making Bubble Sort look 'faster'!",
+  },
+  {
+    num: "Pitfall 2",
+    title: "Compiler Optimization & Dead-Code Elimination (-O0 vs -O3)",
+    desc: "Modern compilers like GCC/Clang evaluate unused or mathematically reducible loops at compile time. Forgetting a volatile sink or observable output deletes the entire benchmarked loop down to 0.000 ms!",
+    example: "for (int i=0; i<N; i++) sum += i; runs in ~3 sec with gcc -O0, yet collapses to O(1) formula N*(N-1)/2 (~0.000 ms) under gcc -O3 if sum is printed or deleted completely if unused!",
+  },
+  {
+    num: "Pitfall 3",
+    title: "Small-N Crossover Illusion",
+    desc: "When an asymptotically faster algorithm has a larger constant overhead c, empirical tests on small N crown the slower-scaling quadratic algorithm as the winner.",
+    example: "Alg A takes 200·N steps (O(N)) and Alg B takes N² steps (O(N²)). At N = 50: A = 10,000 vs B = 2,500 (B looks 4x faster!). Crossover occurs at n0 = 200; by N = 100,000, A = 20M vs B = 10 Billion (A is 500x faster!).",
+  },
+  {
+    num: "Pitfall 4",
+    title: "Cold vs Warm CPU Cache & Branch Misprediction",
+    desc: "Run #1 loads scattered pages from main RAM (~100 ns latency per miss). Run #2 hits already-warm L1 cache (~1 ns). Similarly, if (a[i] >= 128) runs 4x faster on sorted data than unsorted data purely due to hardware branch prediction!",
+    example: "Benchmarking without warm-up iterations or across only one run mixes L1 cache temperature into algorithm speed.",
+  },
+  {
+    num: "Pitfall 5",
+    title: "Input Bias & Physical Impossibility at Large N",
+    desc: "Benchmarks only report what happened on the exact test data you supplied, hiding pathological worst cases. Furthermore, exponential algorithms cannot even be timed at moderate N.",
+    example: "QuickSort passes random N = 50,000 in 3 ms yet collapses to O(N²) (~2s) on sorted inputs. Meanwhile, an O(2ⁿ) bug at N = 100 cannot finish before the sun burns out!",
+  },
+];
+
+function fmtTimeNs(ns) {
+  if (ns < 1000) return `${ns.toFixed(0)} ns`;
+  if (ns < 1e6) return `${(ns / 1000).toFixed(2)} µs`;
+  if (ns < 1e9) return `${(ns / 1e6).toFixed(2)} ms`;
+  return `${(ns / 1e9).toFixed(2)} sec`;
+}
 
 export default function Topic0() {
-  const sectionRefs = useRef([]);
+  const [nVal, setNVal] = useState(50);
+  const [hwId, setHwId] = useState("modern");
+  const [cacheId, setCacheId] = useState("warm");
 
-  // Interactive Visualizer State
-  const [items, setItems] = useState([12, 28, 45, 67, 89]);
-  const [activeStep, setActiveStep] = useState(0);
-  const [statusMessage, setStatusMessage] = useState("Visualizer initialized. Ready for step-by-step state simulation.");
-  const [inputValue, setInputValue] = useState("");
+  const hw = HARDWARE_PROFILES.find((h) => h.id === hwId) || HARDWARE_PROFILES[1];
+  const cache = CACHE_MODES.find((c) => c.id === cacheId) || CACHE_MODES[1];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
+  // RAM invariant step counts: Alg A = 200*N (O(N)), Alg B = N^2 (O(N^2))
+  const stepsA = 200 * nVal;
+  const stepsB = nVal * nVal;
 
-    sectionRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const addRef = (el) => {
-    if (el && !sectionRefs.current.includes(el)) {
-      sectionRefs.current.push(el);
-    }
-  };
-
-  const handleStepForward = () => {
-    setActiveStep((prev) => (prev + 1) % items.length);
-    setStatusMessage(`Advanced to step ${(activeStep + 1) % items.length}: Invariant verified at index ${(activeStep + 1) % items.length}.`);
-  };
-
-  const handleAddElement = () => {
-    const val = inputValue.trim() !== "" ? parseInt(inputValue, 10) : Math.floor(Math.random() * 90 + 10);
-    if (isNaN(val)) return;
-    setItems((prev) => [...prev.slice(-7), val]);
-    setStatusMessage(`Pushed value ${val} into active memory structure. Buffer state updated.`);
-    setInputValue("");
-  };
-
-  const handleReset = () => {
-    setItems([12, 28, 45, 67, 89]);
-    setActiveStep(0);
-    setStatusMessage("Structure reset to base state.");
-    setInputValue("");
-  };
+  // Simulated empirical wall-clock timings driven by hardware & cache factors
+  const timeNsA = stepsA * hw.nsPerStep * cache.factor;
+  const timeNsB = stepsB * hw.nsPerStep * cache.factor;
 
   return (
-    <>
-      <style>{`
-        .reveal-section {
-          opacity: 0.99;
-          transform: translateY(0);
-          transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-        }
-        .reveal-section.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      `}</style>
+    <div className="min-h-screen bg-slate-950 text-slate-100 py-8 px-4 sm:px-6 lg:px-10 space-y-10">
+      {/* SECTION 1: HEADER & CLEAR DEFINITIONS */}
+      <header className="max-w-6xl mx-auto rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/50 border border-cyan-500/30 p-7 sm:p-10 shadow-2xl space-y-4">
+        <div className="flex flex-wrap gap-2 text-xs font-mono">
+          <span className="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold">
+            DSA SEGMENT 10 · MODULE 010_001 · TOPIC 0
+          </span>
+          <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-bold">
+            EMPIRICAL PITFALLS VS RAM ASYMPTOTIC MODEL
+          </span>
+        </div>
 
-      <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8 md:p-12 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-        
-        {/* SECTION 1: HEADER & METADATA */}
-        <header ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-700/60 text-cyan-300 text-xs font-semibold uppercase tracking-wider shadow-lg">
-            <span>⚡</span>
-            <span>DSA Segment 10 · Topic 0</span>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+          Empirical Benchmarking Pitfalls vs{" "}
+          <span className="text-cyan-400">Asymptotic Growth Model</span>
+        </h1>
+
+        <p className="text-slate-300 text-sm sm:text-base max-w-4xl leading-relaxed">
+          Why measuring algorithms with a stopwatch (clock()) routinely deceives engineers, how the
+          hardware-independent <strong>RAM Machine Model</strong> gives universal clarity, and exactly when real-world teams rely on <strong>both</strong>.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div className="rounded-2xl bg-slate-950/80 border border-rose-500/30 p-4 space-y-1.5">
+            <div className="text-xs font-mono font-bold uppercase text-rose-300">
+              Definition 1 · Empirical Benchmarking (Experimental Timing)
+            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Compiling code and measuring <strong>actual physical execution time</strong> (ms/µs/cycles) on real silicon using timers (<code>clock()</code>, <code>clock_gettime()</code>, <code>perf</code>) on finite sample inputs.
+            </p>
           </div>
+          <div className="rounded-2xl bg-slate-950/80 border border-emerald-500/30 p-4 space-y-1.5">
+            <div className="text-xs font-mono font-bold uppercase text-emerald-300">
+              Definition 2 · Asymptotic Growth Model (RAM Machine Model)
+            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Evaluating algorithms on an idealized <strong>Random Access Machine (RAM)</strong> where every basic instruction costs <strong>1 unit step</strong> sequentially, measuring how total step count <code>T(n)</code> grows as <code>n → ∞</code>.
+            </p>
+          </div>
+        </div>
+      </header>
 
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 tracking-tight leading-tight">
-            Empirical Benchmarking Pitfalls vs Asymptotic Growth Model (RAM Machine Model)
-          </h1>
+      {/* SECTION 2: TEACHER'S DESK & CLASSROOM LAB */}
+      <section className="max-w-6xl mx-auto rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/30 border border-cyan-500/30 p-6 md:p-8 shadow-xl space-y-6">
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-2xl">
+            👨‍🏫
+          </div>
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-cyan-300">
+              Teacher&apos;s Desk: Why Stopwatches Lie Without Math
+            </h2>
+            <p className="text-xs font-mono text-slate-400">
+              Sukanta Hui &amp; Barrackpore Lab Discussion
+            </p>
+          </div>
+        </div>
 
-          <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
-            Mathematical Foundations &amp; Asymptotic Notations: Big-O, Omega, Theta, Little-o &amp; Little-omega: Deep technical architectural breakdown, memory layout mechanics, pointer invariants, and industrial C implementation at Coder &amp; AccoTax Barrackpore Lab.
+        <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 space-y-2.5">
+          <h3 className="text-base font-bold text-emerald-300">
+            💡 Car Top Speed vs Highway Traffic (Analogy)
+          </h3>
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Measuring algorithm quality by running a timer once on <code>N = 50</code> on a fast gaming PC is like judging a bicycle vs a bullet train across a 10-meter living room — the bicycle starts moving slightly quicker, so a naive stopwatch crowns the bicycle the winner! The Asymptotic Growth Model zooms out to 1,000 kilometers (N = 100,000+), where growth rate (O(N log N) vs O(N²)) dwarfs every local constant.
           </p>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-slate-400 pt-2">
-            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-cyan-400">Course Code: DSA-C-1000</span>
-            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-sky-400">Center: Coder &amp; AccoTax (Barrackpore Lab)</span>
-            <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-emerald-400">Mentor: Sukanta Hui</span>
+        <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 space-y-3">
+          <h3 className="text-base font-bold text-sky-300">💬 Barrackpore Lab Classroom Dialogue</h3>
+          <div className="space-y-3 border-l-2 border-cyan-500/40 pl-4 text-xs sm:text-sm">
+            <p className="text-slate-200 leading-relaxed">
+              <strong className="text-emerald-300">Swadeep:</strong>{" "}
+              <em>&ldquo;Sir! I timed an O(N²) loop with N = 100,000 under gcc -O3 and it printed 0.000 ms! Does -O3 make O(N²) run in O(1)?&rdquo;</em>
+            </p>
+            <p className="text-slate-200 leading-relaxed">
+              <strong className="text-cyan-300">Sukanta Sir:</strong>{" "}
+              <em>&ldquo;Great catch, Swadeep! You just fell into Dead-Code Elimination! Because you didn&apos;t print or assign your loop result to a volatile variable, GCC proved nobody read it and deleted your entire O(N²) loop at compile time! Never trust a benchmark timer blindly!&rdquo;</em>
+            </p>
+            <p className="text-slate-200 leading-relaxed">
+              <strong className="text-emerald-300">Tuhina:</strong>{" "}
+              <em>&ldquo;And when we use the RAM Machine Model, we count the exact loop operations mathematically BEFORE compiling — so compiler tricks or old CPUs can&apos;t hide an O(N²) bottleneck!&rdquo;</em>
+            </p>
           </div>
-        </header>
+        </div>
+      </section>
 
-        {/* SECTION 2: FRIENDLY TEACHER'S DESK */}
-        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12 space-y-6">
-          <div className="bg-gradient-to-br from-slate-900 via-slate-900/90 to-cyan-950/30 border border-cyan-500/30 rounded-2xl p-6 md:p-8 shadow-xl relative overflow-hidden">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-2xl">
-                👨‍🏫
-              </div>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-cyan-300">
-                  Teacher's Desk: Physical Intuition &amp; Mental Models
-                </h2>
-                <p className="text-xs text-slate-400 font-mono">
-                  Sukanta Hui &amp; Barrackpore Lab Classroom Dialogue
-                </p>
-              </div>
-            </div>
+      {/* SECTION 3: INTERACTIVE SIMULATOR — EMPIRICAL ILLUSION VS RAM STEP COUNTER */}
+      <section className="max-w-6xl mx-auto rounded-2xl bg-slate-900/90 border border-cyan-500/30 p-6 md:p-8 shadow-2xl space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-cyan-300 flex items-center gap-2">
+              <Gauge size={22} /> Interactive Dual Simulator: Empirical Timing vs RAM Steps (Crossover n0 = 200)
+            </h2>
+            <p className="text-xs text-slate-400 mt-1">
+              Compare <strong>Algorithm A</strong> (<code>T(n) = 200·n</code> → <code>O(n)</code>) against{" "}
+              <strong>Algorithm B</strong> (<code>T(n) = n²</code> → <code>O(n²)</code>). Toggle CPU speed, cache state, and N!
+            </p>
+          </div>
+        </div>
 
-            <div className="space-y-6 text-slate-300 leading-relaxed text-sm sm:text-base">
-              {/* Metaphor */}
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-5 space-y-3">
-                <h3 className="text-cyan-400 font-bold flex items-center gap-2 text-base">
-                  <span>💡</span> The Physical Intuition Behind Empirical Benchmarking Pitfalls vs Asymptotic Growth Model (RAM Machine Model)
-                </h3>
-                <p>
-                  In computer science and low-level C programming, algorithms are not abstract magic—they are physical instructions executed on silicon hardware! When manipulating memory, your primary goals are maximizing CPU Cache Line hits (64-byte spatial locality), eliminating pointer chasing, and guaranteeing zero memory leaks.
-                </p>
-              </div>
-
-              {/* Classroom Dialogue */}
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-5 space-y-3">
-                <h3 className="text-sky-400 font-bold flex items-center gap-2 text-base">
-                  <span>💬</span> Barrackpore Lab Classroom Discussion
-                </h3>
-                <div className="space-y-3 text-xs sm:text-sm font-sans border-l-2 border-cyan-500/40 pl-4 py-1">
-                  <p>
-                    <strong className="text-emerald-400">Swadeep:</strong> <em>"Sir, what is the most critical invariant we must protect when implementing Empirical Benchmarking Pitfalls vs Asymptotic Growth Model (RAM Machine Model) in C?"</em>
-                  </p>
-                  <p>
-                    <strong className="text-cyan-300">Sukanta Sir:</strong> <em>"Always validate your memory boundaries and pointer validity before dereferencing! In C, accessing memory past allocated bounds or dereferencing NULL causes undefined behavior or segmentation faults. Every allocation must have deterministic ownership and cleanup."</em>
-                  </p>
-                  <p>
-                    <strong className="text-emerald-400">Tuhina:</strong> <em>"And by setting pointers to NULL immediately after calling free(), we prevent Dangling Pointers and Use-After-Free bugs!"</em>
-                  </p>
-                  <p>
-                    <strong className="text-cyan-300">Sukanta Sir:</strong> <em>"Exactly right! That zero-leak discipline is what separates a novice coder from a world-class systems engineer."</em>
-                  </p>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="space-y-2">
+            <div className="text-xs font-mono text-slate-400 uppercase">1. Select Input Size N</div>
+            <div className="flex flex-wrap gap-2">
+              {[50, 200, 500, 5000, 50000].map((v) => (
+                <button
+                  key={v}
+                  onClick={() => setNVal(v)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold border cursor-pointer ${
+                    nVal === v
+                      ? "bg-cyan-500/20 border-cyan-400 text-cyan-200"
+                      : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600"
+                  }`}
+                >
+                  N={v.toLocaleString()}
+                </button>
+              ))}
             </div>
           </div>
-        </section>
 
-        {/* SECTION 3: INTERACTIVE VISUALIZER SIMULATOR */}
-        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12 space-y-6">
-          <div className="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-6 md:p-8 shadow-2xl space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-cyan-300 flex items-center gap-2">
-                  <span>🔬</span> Interactive State &amp; Memory Visualizer
-                </h2>
-                <p className="text-xs text-slate-400 font-mono mt-1">
-                  Step-by-step structural inspection &amp; pointer traversal simulation
-                </p>
-              </div>
-
-              {/* Status Badges */}
-              <div className="flex items-center gap-3">
-                <div className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-cyan-400">
-                  Elements: <strong className="text-white">{items.length}</strong>
-                </div>
-                <div className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-sky-400">
-                  Active Focus: <strong className="text-white">[{activeStep}]</strong>
-                </div>
-                <div className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-400">
-                  Memory: <strong className="text-white">{items.length * 4}B</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive Visual Element Chain */}
-            <div className="space-y-2">
-              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                Memory Nodes &amp; Pointer Registers:
-              </div>
-              <div className="flex flex-wrap items-center gap-3 p-4 bg-slate-950/80 rounded-xl border border-slate-800/80 min-h-[90px]">
-                {items.map((val, idx) => {
-                  const isFocused = idx === activeStep;
-                  return (
-                    <div key={idx} className="flex items-center gap-2">
-                      <div
-                        className={`flex flex-col items-center justify-center px-4 py-2.5 rounded-xl border transition-all duration-300 ${
-                          isFocused
-                            ? "bg-gradient-to-b from-cyan-950 to-slate-900 border-cyan-400 text-cyan-200 shadow-lg shadow-cyan-950/80 scale-105"
-                            : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
-                        }`}
-                      >
-                        <span className="text-[10px] font-mono text-slate-400">ptr[{idx}]</span>
-                        <span className="text-base font-bold my-0.5">{val}</span>
-                        <span className="text-[9px] font-mono text-cyan-500/80">0x{(2048 + idx * 8).toString(16)}</span>
-                      </div>
-                      {idx < items.length - 1 && (
-                        <span className="text-cyan-600 font-bold text-sm select-none">→</span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Controls */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <input
-                type="number"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Value"
-                className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-cyan-300 focus:outline-none focus:border-cyan-500 font-mono w-28"
-              />
-              <button
-                onClick={handleAddElement}
-                className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-sm transition-all shadow-md shadow-cyan-950 flex items-center gap-1.5"
-              >
-                <span>➕</span> Insert Node
-              </button>
-              <button
-                onClick={handleStepForward}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-all border border-slate-700 flex items-center gap-1.5"
-              >
-                <span>⏭️</span> Step Forward
-              </button>
-              <button
-                onClick={handleReset}
-                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-sm transition-all border border-slate-800"
-              >
-                Reset
-              </button>
-            </div>
-
-            {/* Real-time Status Log */}
-            <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 font-mono text-xs text-cyan-400 flex items-center gap-2">
-              <span className="text-base">ℹ️</span>
-              <span>{statusMessage}</span>
+          <div className="space-y-2">
+            <div className="text-xs font-mono text-slate-400 uppercase">2. Hardware &amp; Compiler Flag</div>
+            <div className="flex flex-col gap-1.5">
+              {HARDWARE_PROFILES.map((h) => (
+                <button
+                  key={h.id}
+                  onClick={() => setHwId(h.id)}
+                  className={`text-left px-3 py-1.5 rounded-lg text-xs font-mono border cursor-pointer ${
+                    hwId === h.id
+                      ? "bg-sky-500/20 border-sky-400 text-sky-200"
+                      : "bg-slate-950 border-slate-800 text-slate-400"
+                  }`}
+                >
+                  {h.label}
+                </button>
+              ))}
             </div>
           </div>
-        </section>
 
-        {/* SECTION 4: DEEP TECHNICAL EXPLANATION & ARCHITECTURE */}
-        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12 space-y-6">
-          <h2 className="text-2xl font-bold text-cyan-300 flex items-center gap-2">
-            <span>📚</span> Deep Technical Breakdown &amp; Architectural Invariants
+          <div className="space-y-2">
+            <div className="text-xs font-mono text-slate-400 uppercase">3. Cache &amp; OS Noise State</div>
+            <div className="flex flex-col gap-1.5">
+              {CACHE_MODES.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => setCacheId(c.id)}
+                  className={`text-left px-3 py-1.5 rounded-lg text-xs font-mono border cursor-pointer ${
+                    cacheId === c.id
+                      ? "bg-amber-500/20 border-amber-400 text-amber-200"
+                      : "bg-slate-950 border-slate-800 text-slate-400"
+                  }`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-xl bg-slate-950 border border-emerald-500/40 p-5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-emerald-300">Algorithm A · O(N) [200 · N]</span>
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">
+                Linear Growth
+              </span>
+            </div>
+            <div className="text-xs font-mono text-slate-400">
+              RAM Model Step Count (Invariant across ALL CPUs):
+            </div>
+            <div className="text-2xl font-mono font-extrabold text-white">
+              {stepsA.toLocaleString()} steps
+            </div>
+            <div className="text-xs font-mono text-sky-300">
+              Simulated Stopwatch Time ({hw.label} / {cache.id}): <strong>{fmtTimeNs(timeNsA)}</strong>
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-slate-950 border border-rose-500/40 p-5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-rose-300">Algorithm B · O(N²) [N²]</span>
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">
+                Quadratic Growth
+              </span>
+            </div>
+            <div className="text-xs font-mono text-slate-400">
+              RAM Model Step Count (Invariant across ALL CPUs):
+            </div>
+            <div className="text-2xl font-mono font-extrabold text-white">
+              {stepsB.toLocaleString()} steps
+            </div>
+            <div className="text-xs font-mono text-amber-300">
+              Simulated Stopwatch Time ({hw.label} / {cache.id}): <strong>{fmtTimeNs(timeNsB)}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl bg-cyan-950/30 border border-cyan-500/30 px-4 py-3 text-xs sm:text-sm text-cyan-200 font-mono">
+          {nVal < 200
+            ? `Small-N Illusion Active (N=${nVal} < 200): Quadratic Algorithm B looks ${(stepsA / stepsB).toFixed(1)}x faster empirically because constant 200 dominates small N!`
+            : nVal === 200
+            ? "Exact Crossover Point (n0 = 200): 200 * 200 = 40,000 steps == 200^2! Past N = 200, Linear A wins forever!"
+            : `Asymptotic Victory (N=${nVal.toLocaleString()} > 200): Linear Algorithm A is ${(stepsB / stepsA).toFixed(1)}x faster regardless of CPU speed, cache, or compiler flags!`}
+        </div>
+      </section>
+
+      {/* SECTION 4: THE 5 EMPIRICAL BENCHMARKING PITFALLS */}
+      <section className="max-w-6xl mx-auto space-y-5">
+        <div className="flex items-center gap-2">
+          <AlertTriangle className="text-rose-400" size={24} />
+          <h2 className="text-2xl font-bold text-rose-300">
+            5 Critical Empirical Benchmarking Pitfalls (With Concrete Examples)
           </h2>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Card 1 */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
-              <h3 className="text-lg font-bold text-cyan-400 flex items-center gap-2">
-                <span>1️⃣</span> Physical Memory &amp; Cache Mechanics
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Hardware memory efficiency is dictated by cache line utilization. Sequential accesses allow the CPU L1 prefetcher to load 64-byte blocks in a single ~1ns cycle instead of suffering ~100ns RAM stalls.
-              </p>
-              <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                <li>Stack vs Heap: Automatic fast frame cleanup vs dynamic lifetime control.</li>
-                <li>Struct Alignment: Fields ordered to prevent unnecessary compiler padding bytes.</li>
-              </ul>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {PITFALLS.map((p) => (
+            <div
+              key={p.num}
+              className="rounded-2xl bg-slate-900/90 border border-rose-500/30 p-5 space-y-2.5"
+            >
+              <div className="text-xs font-mono font-bold uppercase text-rose-400">{p.num}</div>
+              <h3 className="text-lg font-bold text-white">{p.title}</h3>
+              <p className="text-sm text-slate-300 leading-relaxed">{p.desc}</p>
+              <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 text-xs font-mono text-amber-200 leading-relaxed">
+                <strong>Example:</strong> {p.example}
+              </div>
             </div>
+          ))}
+        </div>
+      </section>
 
-            {/* Card 2 */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
-              <h3 className="text-lg font-bold text-sky-400 flex items-center gap-2">
-                <span>2️⃣</span> State Transitions &amp; Invariants
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Algorithmic correctness depends on strictly maintaining structural invariants before and after every pointer mutation or state transition.
+      {/* SECTION 5: ASYMPTOTIC GROWTH MODEL (RAM MACHINE MODEL) */}
+      <section className="max-w-6xl mx-auto rounded-2xl bg-slate-900/90 border border-emerald-500/30 p-6 md:p-8 space-y-6">
+        <div className="flex items-center gap-2">
+          <Cpu className="text-emerald-400" size={24} />
+          <h2 className="text-2xl font-bold text-emerald-300">
+            Asymptotic Growth Model (RAM Machine Model) — Rules &amp; Worked Proof Example
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-xl bg-slate-950 border border-slate-800 p-5 space-y-3">
+            <h3 className="font-bold text-sky-300">4 Core Assumptions of the RAM Model</h3>
+            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
+              <li>
+                <strong>Sequential Single CPU:</strong> Instructions execute one after another (no hidden GPU/multi-core parallelism).
+              </li>
+              <li>
+                <strong>Unit Arithmetic &amp; Logic Cost (1 step):</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>&lt;</code>, assignment on fixed-width words take 1 unit step.
+              </li>
+              <li>
+                <strong>Uniform Memory Access (1 step):</strong> Reading <code>arr[i]</code> or <code>node-&gt;next</code> takes 1 step (cache hierarchy idealized away).
+              </li>
+              <li>
+                <strong>Asymptotic Focus (<code>n → ∞</code>):</strong> Drop constants and lower terms from <code>T(n)</code> to isolate growth class (Big-O, Ω, Θ).
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-xl bg-slate-950 border border-slate-800 p-5 space-y-3">
+            <h3 className="font-bold text-emerald-300">Worked Example: Counting Exact RAM Steps</h3>
+            <pre className="text-xs font-mono text-cyan-200 bg-slate-900 p-3.5 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed">
+{`long sumPairs(int arr[], int n) {
+  long sum = 0;                 // 1 step
+  for (int i = 0; i < n; i++)   // 1 + (n+1) + n checks/incs
+    for (int j = i+1; j < n; j++) // n(n-1)/2 iterations
+      sum += arr[i] + arr[j];   // 3 ops * n(n-1)/2
+  return sum;                   // 1 step
+}`}
+            </pre>
+            <p className="text-xs font-mono text-emerald-200">
+              Exact T(n) = 1.5·n² + 0.5·n + 4  ⇒  Dominant Asymptotic Growth ={" "}
+              <strong>Θ(n²)</strong> on EVERY CPU!
+            </p>
+          </div>
+        </div>
+
+        {/* Formal Asymptotic Simplification Terminologies */}
+        <div className="rounded-xl bg-slate-950 border border-emerald-500/30 p-5 space-y-3">
+          <h3 className="text-sm sm:text-base font-bold text-emerald-300">
+            Asymptotic Reduction Terminologies Applied Above (as n → ∞)
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+              <div className="font-mono font-bold text-emerald-300">
+                Dominant (Fastest-Growing) Term: n²
+              </div>
+              <p className="text-slate-300 leading-relaxed">
+                Among 1.5n², 0.5n, and 4, <strong>n²</strong> grows fastest as n → ∞ (since lim (0.5n + 4) / n² = 0). This leading growth term dictates scalability.
               </p>
-              <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                <li>Base Cases: Explicit guards for empty containers or single-element inputs.</li>
-                <li>Pointer Ordering: Saving downstream references prior to link reassignment.</li>
-              </ul>
             </div>
-
-            {/* Card 3 */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
-              <h3 className="text-lg font-bold text-emerald-400 flex items-center gap-2">
-                <span>3️⃣</span> Asymptotic Complexity Bounds
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Asymptotic efficiency guarantees predictable execution time and minimal auxiliary space overhead across large input scales.
+            <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+              <div className="font-mono font-bold text-sky-300">
+                Lower-Order Terms: 0.5·n and 4
+              </div>
+              <p className="text-slate-300 leading-relaxed">
+                Additive terms growing strictly slower than n². At n = 10,000, 1.5n² = 150,000,000 while 0.5n + 4 = 5,004 (just 0.003% of total work) — so they are dropped.
               </p>
-              <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                <li>Time Complexity: Optimal average and worst-case mathematical bounds.</li>
-                <li>Auxiliary Space: Strictly constant O(1) or minimal linear working memory.</li>
-              </ul>
             </div>
-
-            {/* Card 4 */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
-              <h3 className="text-lg font-bold text-indigo-400 flex items-center gap-2">
-                <span>4️⃣</span> Memory Safety &amp; Zero-Leak Protocol
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Industrial C applications enforce strict ownership semantics and systematic deallocation routines to avoid production vulnerabilities.
+            <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+              <div className="font-mono font-bold text-amber-300">
+                Constant Factor (Coefficient): 1.5
+              </div>
+              <p className="text-slate-300 leading-relaxed">
+                The fixed multiplier in front of n². Because hardware clock speeds and compilers vary constants anyway, we ignore 1.5 to write pure <strong>Θ(n²)</strong> (while keeping separate variables like O(V + E)).
               </p>
-              <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside">
-                <li>Neutralization: Always setting ptr = NULL immediately following free(ptr).</li>
-                <li>Diagnostics: Verification via AddressSanitizer (-fsanitize=address) and Valgrind.</li>
-              </ul>
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* SECTION 5: CODE DEMO */}
-        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12 space-y-4">
-          <h2 className="text-2xl font-bold text-cyan-400 flex items-center gap-2">
-            <span>🛠️</span> Runnable Production C Implementation
+        {/* Visual Growth Rate Chart */}
+        <ComplexityGrowthGraph />
+      </section>
+
+      {/* SECTION 6: PRACTICAL USES OF BOTH APPROACHES */}
+      <section className="max-w-6xl mx-auto space-y-5">
+        <div className="flex items-center gap-2">
+          <CheckCircle2 className="text-cyan-400" size={24} />
+          <h2 className="text-2xl font-bold text-cyan-300">
+            Practical Engineering Uses: Where Asymptotic Analysis &amp; Empirical Benchmarking Shine
           </h2>
-          <EditableCCodeBlock code={demoCode} initialCode={demoCode} title="AsymptoticAnalysisDemo.c" />
-        </section>
+        </div>
 
-        {/* SECTION 6: FAQS */}
-        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
-          <FAQTemplate questions={questions} />
-        </section>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-2xl bg-slate-900/90 border border-emerald-500/30 p-6 space-y-3">
+            <h3 className="text-lg font-bold text-emerald-300 flex items-center gap-2">
+              <Compass size={18} /> Uses of Asymptotic Growth Model (Before Coding)
+            </h3>
+            <ul className="text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+              <li>
+                <strong>Scalability Forecasting &amp; TLE Filtering:</strong> Reject <code>O(N²)</code> immediately when constraints allow <code>N = 10⁵</code> without wasting hours coding it.
+              </li>
+              <li>
+                <strong>Hardware-Independent Comparison:</strong> Compare algorithms fairly across mobile ARM chips, Linux servers, and embedded C boards.
+              </li>
+              <li>
+                <strong>Worst-Case Security SLAs:</strong> Guarantee servers will not hang under adversarial sorted or hash-flood inputs.
+              </li>
+              <li>
+                <strong>Proving Theoretical Lower Bounds:</strong> Establish hard impossibility boundaries (e.g. comparison sorting cannot beat <code>Ω(N log N)</code>).
+              </li>
+            </ul>
+          </div>
 
-        {/* SECTION 7: PRINTABLE NOTE */}
-        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
-          <PlainTextPrint content={noteText} title="DSA Topic Note: Empirical Benchmarking Pitfalls vs Asymptotic Growth Model (RAM Machine Model)" />
-        </section>
+          <div className="rounded-2xl bg-slate-900/90 border border-sky-500/30 p-6 space-y-3">
+            <h3 className="text-lg font-bold text-sky-300 flex items-center gap-2">
+              <Wrench size={18} /> Uses of Empirical Benchmarking (During Optimization)
+            </h3>
+            <ul className="text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+              <li>
+                <strong>Breaking Ties Inside the Same Big-O Tier:</strong> Compare <code>i-k-j</code> vs <code>i-j-k</code> matrix loops (both <code>O(N³)</code>, 8x cache gap) or Hash Table vs Balanced BST constants.
+              </li>
+              <li>
+                <strong>Tuning Hybrid Cutoffs:</strong> Empirically locate crossover thresholds (why <code>std::sort</code> switches from QuickSort to Insertion Sort below <code>N ≤ 16</code>).
+              </li>
+              <li>
+                <strong>Measuring Hardware Factors RAM Ignores:</strong> Catch CPU L1/L2 cache misses (<code>Cachegrind</code>), SIMD vectorization, branch mispredictions, and disk/network I/O.
+              </li>
+              <li>
+                <strong>CI/CD Performance Regression Testing:</strong> Alert immediately if a pull request silently doubles production latency via the Doubling Ratio Test <code>T(2N)/T(N)</code>.
+              </li>
+            </ul>
+          </div>
+        </div>
 
-        {/* SECTION 8: MENTOR CARD */}
-        <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
-          <Teacher />
-        </section>
-      </div>
-    </>
+        <div className="rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-sky-950/40 border border-cyan-500/30 p-5 text-center text-sm text-cyan-200 font-medium">
+          <strong className="text-white">Golden Engineering Workflow:</strong> Use the{" "}
+          <span className="text-emerald-300 font-bold">Asymptotic Growth Model</span> first to pick the winning algorithm family (<code>O(N log N)</code> over <code>O(N²)</code>), then apply{" "}
+          <span className="text-sky-300 font-bold">controlled Empirical Benchmarking</span> (warm caches, <code>-O2/-O3</code>, <code>volatile</code> sinks, multi-scale <code>N</code>) to tune hardware speed!
+        </div>
+      </section>
+
+      {/* SECTION 7: CODE DEMO */}
+      <section className="max-w-6xl mx-auto space-y-4">
+        <h2 className="text-2xl font-bold text-cyan-300 flex items-center gap-2">
+          <span>🛠️</span> Runnable C Experiment: Empirical clock() vs Invariant RAM Step Counting
+        </h2>
+        <EditableCCodeBlock
+          code={demoCode}
+          initialCode={demoCode}
+          title="AsymptoticAnalysisDemo.c"
+        />
+      </section>
+
+      {/* SECTION 8: FAQS (30 QUESTIONS) */}
+      <section className="max-w-6xl mx-auto">
+        <FAQTemplate
+          title="Topic 0 Mastery Check: 30 Empirical Benchmarking & RAM Model Questions"
+          subtitle="Test your grasp of benchmarking pitfalls (-O3 dead code, cache warmth, crossover n0), RAM assumptions, and real-world uses"
+          questions={questions}
+        />
+      </section>
+
+      {/* SECTION 9: PRINTABLE NOTE */}
+      <section className="max-w-6xl mx-auto">
+        <PlainTextPrint
+          content={noteText}
+          title="DSA Topic Note: Empirical Benchmarking Pitfalls vs Asymptotic Growth Model (RAM)"
+        />
+      </section>
+
+      {/* SECTION 10: MENTOR CARD */}
+      <section className="max-w-6xl mx-auto">
+        <Teacher />
+      </section>
+    </div>
   );
 }

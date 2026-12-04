@@ -24,6 +24,7 @@ const BigOCalculator = lazy(() => import('../components/BigOCalculator'));
 const JsonFormatter = lazy(() => import('../components/JsonFormatter'));
 const ImageCompressor = lazy(() => import('../components/ImageCompressor'));
 const ScreenRecorder = lazy(() => import('../components/ScreenRecorder'));
+const LanDriveExplorer = lazy(() => import('../components/LanDriveExplorer'));
 const WampServerGuide = lazy(() => import('../components/wamp-guide/WampServerGuide'));
 const MenstrualCalendarApp = lazy(() => import('../components/menstrual-calendar/MenstrualCalendarApp'));
 
@@ -154,6 +155,7 @@ const ROUTES = {
   JSON_FORMATTER: '/tools/json-formatter',
   IMAGE_COMPRESSOR: '/tools/image-compressor',
   SCREEN_RECORDER: '/tools/screen-recorder',
+  LAN_DRIVE_EXPLORER: '/tools/lan-drive-explorer',
   WAMP_GUIDE: '/tools/wampserver-guide',
   PLAYGROUND: '/play',
 
@@ -696,6 +698,8 @@ export default function AppRoutes() {
         <Route path="/screen-recorder" element={<ScreenRecorder />} />
         <Route path="/tools/screenrecorder" element={<ScreenRecorder />} />
         <Route path="/tools/screen-recording" element={<ScreenRecorder />} />
+        <Route path={ROUTES.LAN_DRIVE_EXPLORER} element={<LanDriveExplorer />} />
+        <Route path="/lan-drive-explorer" element={<LanDriveExplorer />} />
         <Route path={ROUTES.WAMP_GUIDE} element={<WampServerGuide />} />
         <Route path="/tools/wamp" element={<WampServerGuide />} />
         <Route path="/wampserver-guide" element={<WampServerGuide />} />

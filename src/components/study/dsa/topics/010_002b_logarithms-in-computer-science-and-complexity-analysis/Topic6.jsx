@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic6_files/topic6_questions";
 import noteText from "./topic6_files/topic6_note.txt?raw";
 import demoCode from "./topic6_files/LogarithmBenchmarkLab.c?raw";
+import { LogTopicNav, LogTopicFooter } from "./logShared";
 
 export default function Topic6() {
   const sectionRefs = useRef([]);
@@ -79,6 +80,8 @@ export default function Topic6() {
           </div>
         </header>
 
+        <LogTopicNav currentIndex={6} />
+
         {/* SECTION 2: INTERACTIVE HARDWARE BENCH */}
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-cyan-500/30 shadow-2xl space-y-6">
@@ -137,7 +140,7 @@ export default function Topic6() {
               <span>💻</span>
               <span>C Program: Hardware CLZ vs Bit-Shifts vs Math Library</span>
             </h2>
-            <EditableCCodeBlock defaultCode={demoCode} />
+            <EditableCCodeBlock code={demoCode} initialCode={demoCode} />
           </div>
         </section>
 
@@ -159,6 +162,8 @@ export default function Topic6() {
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <PlainTextPrint content={noteText} title="Topic 6: Practical Logarithm Coding Lab Study Note" />
         </section>
+
+        <LogTopicFooter currentIndex={6} />
 
       </div>
     </>

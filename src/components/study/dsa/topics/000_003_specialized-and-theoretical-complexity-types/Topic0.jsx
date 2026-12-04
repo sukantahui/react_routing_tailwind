@@ -16,7 +16,7 @@ const SPACE_TIERS = [
     tier: "O(1) · Constant Auxiliary",
     color: "border-emerald-500/40 bg-emerald-950/20 text-emerald-300",
     bytes: () => 32,
-    examples: "Heap Sort, Two-Pointers, Floyd Cycle Detection, Morris Traversal, Iterative Fib, ASCII `freq[26]`.",
+    examples: "Heap Sort, Two-Pointers, Floyd Cycle Detection, Morris Traversal, Iterative Fib, ASCII freq[26].",
     why: "Uses only fixed scalar variables regardless of input N.",
   },
   {
@@ -30,21 +30,21 @@ const SPACE_TIERS = [
     tier: "O(N) · Linear Buffers / Stack",
     color: "border-indigo-500/40 bg-indigo-950/20 text-indigo-300",
     bytes: (n) => n * 4,
-    examples: "Merge Sort `temp[N]`, Hash Tables, Adjacency Lists `O(V+E)`, 1D Rolling DP, Skewed DFS stack.",
+    examples: "Merge Sort temp[N], Hash Tables, Adjacency Lists O(V+E), 1D Rolling DP, Skewed DFS stack.",
     why: "Allocates array/map/stack proportional to element count N.",
   },
   {
     tier: "O(N²) · Quadratic 2D Grid / Matrix",
     color: "border-amber-500/40 bg-amber-950/20 text-amber-300",
     bytes: (n) => n * n * 4,
-    examples: "2D LCS/Edit Distance DP table, Floyd-Warshall `dist[V][V]`, Adjacency Matrix.",
+    examples: "2D LCS/Edit Distance DP table, Floyd-Warshall dist[V][V], Adjacency Matrix.",
     why: "Hits 256 MB RAM ceiling quickly around N ≈ 8,000! Often reducible to O(N) via 2-row rolling buffer.",
   },
   {
     tier: "O(N · 2ⁿ) · Bitmask DP Table",
     color: "border-rose-500/40 bg-rose-950/20 text-rose-300",
     bytes: (n) => (n > 25 ? Infinity : n * (2 ** n) * 4),
-    examples: "Held-Karp TSP `dp[1 << N][N]`, Subset Assignment DP.",
+    examples: "Held-Karp TSP dp[1 << N][N], Subset Assignment DP.",
     why: "Explodes RAM cleanly once N > 22 (~369 MB at N=22, > 1.5 GB at N=24)!",
   },
 ];
@@ -79,7 +79,7 @@ export default function Topic0() {
 
       <TeacherDeskSection
         metaphorTitle="Desk Space vs Office Building Archive"
-        metaphorBody="Heap RAM (`malloc`) is like renting huge warehouse shelves (gigabytes available), whereas the CPU Call Stack is your tiny physical sticky-note pad (only 1 MB–8 MB!). That's why an O(N) iterative heap array of 200,000 ints (0.8 MB) runs smoothly, while a recursive function going 200,000 levels deep can explode the sticky-note Call Stack with SIGSEGV!"
+        metaphorBody="Heap RAM (malloc) is like renting huge warehouse shelves (gigabytes available), whereas the CPU Call Stack is your tiny physical sticky-note pad (only 1 MB–8 MB!). That's why an O(N) iterative heap array of 200,000 ints (0.8 MB) runs smoothly, while a recursive function going 200,000 levels deep can explode the sticky-note Call Stack with SIGSEGV!"
         dialogue={[
           {
             speaker: "Swadeep",
@@ -87,7 +87,7 @@ export default function Topic0() {
           },
           {
             speaker: "Sukanta Sir",
-            text: "Check the bytes! `30,000 × 30,000 × 4 bytes = 3.6 GB` — blowing right past the 256 MB limit! Notice `dp[i][j]` only looks at row `i - 1`, so swapping to two rolling rows `dp[2][30001]` slashes RAM from 3.6 GB down to just `240 KB`!",
+            text: "Check the bytes! 30,000 × 30,000 × 4 bytes = 3.6 GB — blowing right past the 256 MB limit! Notice dp[i][j] only looks at row i - 1, so swapping to two rolling rows dp[2][30001] slashes RAM from 3.6 GB down to just 240 KB!",
           },
         ]}
       />
@@ -96,7 +96,7 @@ export default function Topic0() {
       <section className="max-w-6xl mx-auto rounded-2xl bg-slate-900/90 border border-indigo-500/30 p-6 md:p-8 space-y-5 shadow-xl">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
           <h2 className="text-xl sm:text-2xl font-bold text-indigo-300">
-            RAM Footprint Across Space Complexity Tiers (32-bit `int` = 4 B)
+            RAM Footprint Across Space Complexity Tiers (32-bit int = 4 B)
           </h2>
           <div className="flex flex-wrap gap-2">
             {[16, 20, 22, 1000, 10000, 30000].map((v) => (

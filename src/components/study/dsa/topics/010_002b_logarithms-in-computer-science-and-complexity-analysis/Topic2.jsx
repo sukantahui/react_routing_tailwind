@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic2_files/topic2_questions";
 import noteText from "./topic2_files/topic2_note.txt?raw";
 import demoCode from "./topic2_files/MultiplicativeLoopDemo.c?raw";
+import { LogTopicNav, LogTopicFooter, NonMathAnalogyBox } from "./logShared";
 
 export default function Topic2() {
   const sectionRefs = useRef([]);
@@ -114,6 +115,19 @@ export default function Topic2() {
             <span className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-emerald-400">Mentor: Sukanta Hui</span>
           </div>
         </header>
+
+        <LogTopicNav currentIndex={2} />
+
+        <NonMathAnalogyBox
+          emoji="🏢"
+          title="Stairs vs Doubling Elevator: Spotting O(log N) Loops Without Math"
+          everydayStory="Suppose you need to reach Floor 64. If a loop takes +1 step (i++), you climb all 64 stairs one by one — that's O(N). Now imagine a magic elevator that DOUBLES your floor every push: Floor 1 → 2 → 4 → 8 → 16 → 32 → 64! You arrived in just 6 pushes! Conversely, starting at 64 and cutting in half (i /= 2) goes 64 → 32 → 16 → 8 → 4 → 2 → 1 in 6 steps."
+          comparison={[
+            { label: "Adding / Subtracting (i++, i--)", detail: "Slow walk through every floor → Linear Time O(N)." },
+            { label: "Multiplying / Dividing (i *= 2, i /= 2)", detail: "Giant doubling or halving leaps → Logarithmic Time O(log N)." },
+          ]}
+          takeaway="Look ONLY at the update part of a loop: '+' or '-' usually means O(N); '*' or '/' means O(log N)!"
+        />
 
         {/* SECTION 2: INTERACTIVE STEP COUNTER STUDIO */}
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
@@ -241,7 +255,7 @@ export default function Topic2() {
               <span>💻</span>
               <span>C Program: Multiplicative Loop Step Analysis</span>
             </h2>
-            <EditableCCodeBlock defaultCode={demoCode} />
+            <EditableCCodeBlock code={demoCode} initialCode={demoCode} />
           </div>
         </section>
 
@@ -267,6 +281,8 @@ This single diagnostic heuristic will solve 95% of all loop complexity questions
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <PlainTextPrint content={noteText} title="Topic 2: Multiplicative Loop Stepping Study Note" />
         </section>
+
+        <LogTopicFooter currentIndex={2} />
 
       </div>
     </>

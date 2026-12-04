@@ -1,0 +1,32 @@
+================================================================================
+STEP-BY-STEP TIME COMPLEXITY SOLVER · TOPIC 1
+SEQUENTIAL BLOCKS, IF-ELSE BRANCHES & INDEPENDENT NESTED LOOPS
+================================================================================
+
+RULE 1: SEQUENTIAL COMPOSITION (SUM RULE -> MAX)
+  Block 1 takes T1(n), Block 2 takes T2(n) sequentially:
+    Total T(n) = T1(n) + T2(n) = O(max(T1(n), T2(n)))
+  Ex: Build array O(n) + Sort O(n log n) + Print O(n) = O(n log n).
+  CAUTION: Two separate inputs n and m -> O(n + m), NOT O(n)!
+
+RULE 2: CONDITIONAL IF-ELSE (BRANCH WORST-CASE RULE)
+  if (condition)  [cost T_cond]
+      Block_True  [cost T_true]
+  else
+      Block_False [cost T_false]
+  Worst-Case T(n) = T_cond + max(T_true, T_false)!
+  Ex: Check sortedness in O(n); if sorted return O(1), else sort O(n log n)
+      ==> Worst Case = O(n) + max(O(1), O(n log n)) = O(n log n)!
+
+RULE 3: INDEPENDENT NESTED LOOPS (PRODUCT RULE -> MULTIPLY)
+  When inner loop bounds do NOT depend on the outer loop index:
+    for (i = 0; i < n; i++)
+      for (j = 0; j < m; j++)
+        for (k = 0; k < 50; k++)   // constant 50!
+          op();
+  Exact work = n * m * 50  ==>  Theta(n * m)  [if n == m => Theta(n^2)]!
+  Three N-dependent independent loops => N * N * N = Theta(n^3).
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

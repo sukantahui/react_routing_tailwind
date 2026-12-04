@@ -167,6 +167,13 @@ const NavBar = () => {
           tag: "Desktop App",
         },
         {
+          to: "/tools/lan-drive-explorer",
+          label: "LAN Drive Explorer",
+          desc: "Local network drive & file sharing archive (v1.0.0 .ZIP)",
+          icon: "bi-hdd-network-fill",
+          tag: "Network Tool",
+        },
+        {
           to: "/tools/image-compressor",
           label: "Image Compressor & Resizer",
           desc: "Compress pictures to desired size (KB/MB) & resolution",
@@ -511,7 +518,7 @@ const NavBar = () => {
 
   // Check active routes for tools, tutorials, and about
   const isToolsActive = useMemo(() => {
-    const paths = ["/tools", "/screen-recorder", "/python-play", "/play", "/vscode", "/whiteBoard", "/qrcode", "/icons", "/LinkedListVisualizer", "/DoublyLinkedListVisualizer", "/BinaryTreeVisualizer", "/AvlTreeVisualizer", "/GraphVisualizer", "/HashVisualizer", "/HashTableVisualizer", "/wampserver-guide", "/wamp", "/student-course-qr"];
+    const paths = ["/tools", "/screen-recorder", "/lan-drive-explorer", "/python-play", "/play", "/vscode", "/whiteBoard", "/qrcode", "/icons", "/LinkedListVisualizer", "/DoublyLinkedListVisualizer", "/BinaryTreeVisualizer", "/AvlTreeVisualizer", "/GraphVisualizer", "/HashVisualizer", "/HashTableVisualizer", "/wampserver-guide", "/wamp", "/student-course-qr"];
     return paths.some((p) => location.pathname.startsWith(p));
   }, [location.pathname]);
 

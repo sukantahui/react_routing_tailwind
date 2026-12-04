@@ -6,6 +6,7 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 import questions from "./topic5_files/topic5_questions";
 import noteText from "./topic5_files/topic5_note.txt?raw";
 import demoCode from "./topic5_files/SortingLowerBoundDemo.c?raw";
+import { LogTopicNav, LogTopicFooter, NonMathAnalogyBox } from "./logShared";
 
 export default function Topic5() {
   const sectionRefs = useRef([]);
@@ -83,6 +84,19 @@ export default function Topic5() {
           </div>
         </header>
 
+        <LogTopicNav currentIndex={5} />
+
+        <NonMathAnalogyBox
+          emoji="🗂️"
+          title="Sorting Exam Papers in Rounds: Why O(N log N) Happens"
+          everydayStory="Why does searching 1 name take O(log N) while sorting ALL N names takes O(N log N)? When you search ONE name in a sorted list, you throw half away at every step, so almost nobody gets checked. But when you SORT 1,024 unsorted exam papers (MergeSort), you split the stack in half over 10 rounds (log₂ 1024 = 10 rounds), and in EACH round you still have to glance at all 1,024 papers to merge them cleanly. Work = N papers × log N rounds!"
+          comparison={[
+            { label: "Searching 1 Item: O(log N)", detail: "1,024 papers → ~10 steps total (discard half every step)." },
+            { label: "Sorting All N Items: O(N log N)", detail: "1,024 papers × 10 halving rounds ≈ 10,240 quick comparisons (instead of 1,048,576 in O(N²)!)." },
+          ]}
+          takeaway="Think of O(N log N) as 'N items passing through log N halving/merging rounds'. For 1 Million items, 20 rounds is dramatically faster than 1,000,000 rounds!"
+        />
+
         {/* SECTION 2: INTERACTIVE DECISION TREE BENCHMARK */}
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-cyan-500/30 shadow-2xl space-y-6">
@@ -145,7 +159,7 @@ export default function Topic5() {
               <span>💻</span>
               <span>C Program: Decision Tree & Stirling's Approximation</span>
             </h2>
-            <EditableCCodeBlock defaultCode={demoCode} />
+            <EditableCCodeBlock code={demoCode} initialCode={demoCode} />
           </div>
         </section>
 
@@ -167,6 +181,8 @@ export default function Topic5() {
         <section ref={addRef} className="reveal-section max-w-5xl mx-auto mb-12">
           <PlainTextPrint content={noteText} title="Topic 5: Sorting Lower Bound Study Note" />
         </section>
+
+        <LogTopicFooter currentIndex={5} />
 
       </div>
     </>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import CProjectAnswerTemplateEnhanced from "../../../CProjectAnswerTemplateEnhanced";
 import projectsData from "./topic7_files/dsa-logarithms-projects.json";
+import { LogTopicNav, LogTopicFooter } from "./logShared";
 
 export default function Topic7() {
   const [enhancedData, setEnhancedData] = useState(null);
@@ -53,5 +54,11 @@ export default function Topic7() {
     );
   }
 
-  return <CProjectAnswerTemplateEnhanced data={enhancedData} />;
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 pt-8 pb-12">
+      <LogTopicNav currentIndex={7} />
+      <CProjectAnswerTemplateEnhanced data={enhancedData} />
+      <LogTopicFooter currentIndex={7} />
+    </div>
+  );
 }

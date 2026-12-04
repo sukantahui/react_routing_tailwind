@@ -1,0 +1,21 @@
+================================================================================
+STEP-BY-STEP TIME COMPLEXITY SOLVER · TOPIC 5
+12 CLASSIC ALGORITHMS — COMPLETE STEP-BY-STEP DERIVATION SUMMARY
+================================================================================
+
+ 1. Linear Search       : Best=Theta(1), Avg=(n+1)/2=Theta(n), Worst=Theta(n)
+ 2. Binary Search       : Best=Theta(1), Avg/Worst=T(n/2)+1=Theta(log n)
+ 3. Bubble Sort (flag)  : Best=Theta(n), Worst=sum(n-1..1)=Theta(n^2)
+ 4. Insertion Sort      : Best=Theta(n), Avg/Worst=1+2+..+(n-1)=Theta(n^2)
+ 5. Merge Sort          : T(n)=2T(n/2)+n -> All Cases=Theta(n log n)
+ 6. Quick Sort          : Balanced 2T(n/2)+n=O(n log n); Skewed T(n-1)+n=O(n^2)
+ 7. Heap Sort           : Build O(n) + Extract sum(log i)=Theta(n log n), Aux=O(1)
+ 8. Sieve Eratosthenes  : sum_{p<=sqrt(n)} (n/p) = Theta(n log log n)
+ 9. Naive String Match  : (N - M + 1) * M = O(N * M) vs KMP O(N + M)
+10. BFS / DFS (AdjList) : Enqueue V once + scan edges E -> Theta(V + E)
+11. Dijkstra (Min-Heap) : V extract-min (V log V) + E relax (E log V) = O((V+E) log V)
+12. Fibonacci DP vs 0/1 Knapsack: Fib=O(n) / O(log n Matrix); Knapsack=O(n * W)
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

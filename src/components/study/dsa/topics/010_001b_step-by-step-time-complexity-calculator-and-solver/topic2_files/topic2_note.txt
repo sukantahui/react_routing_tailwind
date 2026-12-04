@@ -1,0 +1,34 @@
+================================================================================
+STEP-BY-STEP TIME COMPLEXITY SOLVER · TOPIC 2
+DEPENDENT NESTED LOOPS: SIGMA SUMMATIONS, TRIANGULAR, SQRT & HARMONIC LOOPS
+================================================================================
+
+HOW TO SOLVE DEPENDENT LOOPS STEP-BY-STEP:
+Whenever the inner loop depends on outer index `i`, DO NOT simply guess `n * n`!
+Instead:
+  1. Write inner iteration count as a function of `i`: `count(i)`.
+  2. Wrap inside Sigma Summation over outer values: `T(n) = SUM_{i} count(i)`.
+  3. Apply known closed-form summation formulas!
+
+ESSENTIAL SUMMATION FORMULAS TO MEMORIZE:
+  (1) Arithmetic Sum:
+      1 + 2 + 3 + ... + n = n(n + 1) / 2 = Theta(n^2)
+      Trigger: for(i=1..n) for(j=1..i)  OR  for(j=i..n)
+
+  (2) Sum of Squares / Pyramid Loop:
+      1^2 + 2^2 + ... + n^2 = n(n + 1)(2n + 1) / 6 = Theta(n^3)
+      for(i=1..n) for(j=1..i) for(k=1..j) -> SUM j(j+1)/2 = n(n+1)(n+2)/6 = Theta(n^3)
+
+  (3) Cumulative Threshold (GATE CLASSIC!):
+      i = 1, s = 1; while (s <= n) { i++; s += i; }
+      At step k: s = 1 + 2 + ... + k = k(k + 1) / 2.
+      Stops when k(k + 1)/2 > n  ==>  k ≈ sqrt(2n) = Theta(sqrt(n))!
+
+  (4) Harmonic Sum (Divisor Jump):
+      for(i=1..n) for(j=i; j<=n; j+=i)
+      Count(i) = floor(n / i).
+      T(n) = n/1 + n/2 + n/3 + ... + n/n = n * H_n = Theta(n log n)!
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

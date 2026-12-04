@@ -73,15 +73,15 @@ export default function Topic2() {
 
       <TeacherDeskSection
         metaphorTitle="Jigsaw Puzzle vs Sudoku Verifier"
-        metaphorBody="Solving a 100×100 Sudoku from scratch might take exponential backtracking, YET if a friend hands you a filled grid, you can VERIFY every row, column, and box in seconds (`O(N^2)` polynomial time)! That exact asymmetry — hard to FIND, instant to CHECK — is the soul of NP."
+        metaphorBody="Solving a 100×100 Sudoku from scratch might take exponential backtracking, YET if a friend hands you a filled grid, you can VERIFY every row, column, and box in seconds (O(N^2) polynomial time)! That exact asymmetry — hard to FIND, instant to CHECK — is the soul of NP."
         dialogue={[
           {
             speaker: "Swadeep",
-            text: "Wait Sir — 0/1 Knapsack DP takes O(n × W) time! Isn't `n × W` a polynomial? Did DP prove P = NP?!",
+            text: "Wait Sir — 0/1 Knapsack DP takes O(n × W) time! Isn't n × W a polynomial? Did DP prove P = NP?!",
           },
           {
             speaker: "Sukanta Sir",
-            text: "Aha! Famous trap! Complexity measures runtime against **INPUT BIT LENGTH**. Writing `W = 1,000,000,000` only takes 30 bits (`b = log2 W`), yet `O(n × W)` runs a billion loops (`O(n × 2^b)`)! That's why it is **Pseudo-Polynomial**, not true Polynomial!",
+            text: "Aha! Famous trap! Complexity measures runtime against INPUT BIT LENGTH. Writing W = 1,000,000,000 only takes 30 bits (b = log2 W), yet O(n × W) runs a billion loops (O(n × 2^b))! That's why it is Pseudo-Polynomial, not true Polynomial!",
           },
         ]}
       />

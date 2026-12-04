@@ -100,11 +100,11 @@ export default function Topic2() {
         dialogue={[
           {
             speaker: "Debangshu",
-            text: "Sir, is `10n = O(n²)` wrong or right? My friend says linear functions are O(n), not O(n²).",
+            text: "Sir, is 10n = O(n²) wrong or right? My friend says linear functions are O(n), not O(n²).",
           },
           {
             speaker: "Sukanta Sir",
-            text: "Mathematically `10n = O(n²)` IS 100% TRUE because Big-O means 'at most' (<=), just like `10 <= 100` is true! What your friend really meant is `10n = Θ(n)` (tight bound) and `10n = o(n²)` (strictly smaller than quadratic).",
+            text: "Mathematically 10n = O(n²) IS 100% TRUE because Big-O means 'at most' (<=), just like 10 <= 100 is true! What your friend really meant is 10n = Θ(n) (tight bound) and 10n = o(n²) (strictly smaller than quadratic).",
           },
         ]}
       />

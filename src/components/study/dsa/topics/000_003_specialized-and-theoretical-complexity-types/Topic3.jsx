@@ -17,17 +17,17 @@ const UPGRADES = [
     title: "Case 1: Fibonacci F(N)",
     steps: [
       { gen: "v1 · Naive Recursion", time: "O(1.618ⁿ)", space: "O(N) stack", n50: "~125 sec (10^10 calls)", tip: "Recomputes identical subproblems exponentially!" },
-      { gen: "v2 · 1D Memo / Tabulation", time: "O(N)", space: "O(N) array", n50: "50 steps (< 1 µs)", tip: "Cache every state once in `dp[N+1]`." },
-      { gen: "v3 · Rolling 2-Var DP", time: "O(N)", space: "O(1) scalars", n50: "50 steps, 32 B RAM", tip: "Only last 2 values (`a`, `b`) ever needed!" },
-      { gen: "v4 · 2×2 Matrix Power", time: "O(log N)", space: "O(1) scalars", n50: "6 steps (handles N=10¹⁸!)", tip: "Binary Exponentiation over `[[1,1],[1,0]]`!" },
+      { gen: "v2 · 1D Memo / Tabulation", time: "O(N)", space: "O(N) array", n50: "50 steps (< 1 µs)", tip: "Cache every state once in dp[N+1]." },
+      { gen: "v3 · Rolling 2-Var DP", time: "O(N)", space: "O(1) scalars", n50: "50 steps, 32 B RAM", tip: "Only last 2 values (a, b) ever needed!" },
+      { gen: "v4 · 2×2 Matrix Power", time: "O(log N)", space: "O(1) scalars", n50: "6 steps (handles N=10¹⁸!)", tip: "Binary Exponentiation over [[1,1],[1,0]]!" },
     ],
   },
   {
     id: "twosum",
     title: "Case 2: Two-Sum (Unsorted)",
     steps: [
-      { gen: "v1 · Nested Pair Loops", time: "O(N²)", space: "O(1)", n50: "10¹⁰ ops at N=10⁵ (TLE!)", tip: "Checks every `(i, j)` pair blindly." },
-      { gen: "v2 · Sort + Two Pointers", time: "O(N log N)", space: "O(1) / O(log N)", n50: "~1.7×10⁶ ops (~5ms)", tip: "Sorts once, then narrows `l++` / `r--`." },
+      { gen: "v1 · Nested Pair Loops", time: "O(N²)", space: "O(1)", n50: "10¹⁰ ops at N=10⁵ (TLE!)", tip: "Checks every (i, j) pair blindly." },
+      { gen: "v2 · Sort + Two Pointers", time: "O(N log N)", space: "O(1) / O(log N)", n50: "~1.7×10⁶ ops (~5ms)", tip: "Sorts once, then narrows l++ / r--." },
       { gen: "v3 · Hash Map Complement", time: "O(N) avg", space: "O(N) map", n50: "~10⁵ ops (~1ms)", tip: "Trades O(N) RAM for O(1) complement lookup!" },
     ],
   },
@@ -36,7 +36,7 @@ const UPGRADES = [
     title: "Case 3: Range Sum Queries [L..R]",
     steps: [
       { gen: "v1 · Loop Per Query", time: "O(Q · N)", space: "O(1)", n50: "10¹⁰ ops at N,Q=10⁵ (TLE)", tip: "Re-adds same middle elements Q times!" },
-      { gen: "v2 · Static Prefix Sum", time: "O(N + Q)", space: "O(N)", n50: "2×10⁵ ops (~1ms!)", tip: "`pref[R+1] - pref[L]` answers any static range in O(1)!" },
+      { gen: "v2 · Static Prefix Sum", time: "O(N + Q)", space: "O(N)", n50: "2×10⁵ ops (~1ms!)", tip: "pref[R+1] - pref[L] answers any static range in O(1)!" },
       { gen: "v3 · Fenwick / SegTree (Mutable)", time: "O((N+Q) log N)", space: "O(N)", n50: "~3.4×10⁶ ops (~6ms)", tip: "Supports BOTH point updates AND range queries fast!" },
     ],
   },
@@ -66,7 +66,7 @@ export default function Topic3() {
 
       <TeacherDeskSection
         metaphorTitle="From Carrying Buckets One-by-One to Laying a Pipeline"
-        metaphorBody="When optimizing slow code, look for TWO smells: (1) Repeating identical work (`Fibonacci` / `Range Sum` -> fix with Memoization, Prefix Sums, or Monotonic Stacks), and (2) Brute-forcing unsorted searches inside an inner loop (fix with Hashing O(1) or Sorting + Binary Search / Two Pointers O(log N))."
+        metaphorBody="When optimizing slow code, look for TWO smells: (1) Repeating identical work (Fibonacci / Range Sum -> fix with Memoization, Prefix Sums, or Monotonic Stacks), and (2) Brute-forcing unsorted searches inside an inner loop (fix with Hashing O(1) or Sorting + Binary Search / Two Pointers O(log N))."
         dialogue={[
           {
             speaker: "Debangshu",
@@ -74,7 +74,7 @@ export default function Topic3() {
           },
           {
             speaker: "Sukanta Sir",
-            text: "Often yes — that classic pattern is a **Space-Time Trade-Off**! Yet sometimes clever structure gives you BOTH: Boyer-Moore Majority Vote, Kadane's Max Subarray, and Two-Pointer Trapping Rain Water hit `O(N)` Time AND `O(1)` Auxiliary Space simultaneously!",
+            text: "Often yes — that classic pattern is a Space-Time Trade-Off! Yet sometimes clever structure gives you BOTH: Boyer-Moore Majority Vote, Kadane's Max Subarray, and Two-Pointer Trapping Rain Water hit O(N) Time AND O(1) Auxiliary Space simultaneously!",
           },
         ]}
       />

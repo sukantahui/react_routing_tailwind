@@ -19,21 +19,21 @@ const POLY = [
     cls: "border-amber-500/40 bg-amber-950/20 text-amber-300",
     code: "for (i=0; i<n; i++) for (j=i+1; j<n; j++) check(arr[i], arr[j]);",
     ex: "Bubble/Selection/Insertion Sort, All-Pairs comparisons, LCS 2D DP, Adjacency Matrix DFS O(V²).",
-    limit: "Safe up to N ≈ 10,000 (~10⁸ ops). Notice triangular loop `n(n-1)/2` cuts work in HALF yet remains Θ(n²).",
+    limit: "Safe up to N ≈ 10,000 (~10⁸ ops). Notice triangular loop n(n-1)/2 cuts work in HALF yet remains Θ(n²).",
   },
   {
     badge: "O(n³) · Cubic (Doubling N = 8x Slower)",
     cls: "border-orange-500/40 bg-orange-950/20 text-orange-300",
     code: "for(k=0;k<n;k++) for(i=0;i<n;i++) for(j=0;j<n;j++) d[i][j]=min(d[i][j], d[i][k]+d[k][j]);",
     ex: "Schoolbook Matrix Multiplication, Floyd-Warshall All-Pairs Shortest Path, Interval DP (Matrix Chain).",
-    limit: "Safe up to N ≈ 450 (~9.1 × 10⁷ ops). Note loop ordering (`i-k-j`) in Matrix Multiply dramatically speeds up CPU cache hits!",
+    limit: "Safe up to N ≈ 450 (~9.1 × 10⁷ ops). Note loop ordering (i-k-j) in Matrix Multiply dramatically speeds up CPU cache hits!",
   },
   {
     badge: "O(nᵏ) · General Polynomial (Doubling N = 2ᵏx Slower)",
     cls: "border-yellow-500/40 bg-yellow-950/20 text-yellow-300",
     code: "// Fixed k-nested loops or checking every k-element subset C(N, k) ~ O(N^k)",
     ex: "Brute-force k-Sum (reducible via Sort+TwoPointers to O(N^(k-1))), Fixed k-Clique detection.",
-    limit: "Mathematically inside class P (tractable) when `k` is a FIXED constant; becomes exponential if `k` scales with N!",
+    limit: "Mathematically inside class P (tractable) when k is a FIXED constant; becomes exponential if k scales with N!",
   },
 ];
 
@@ -64,11 +64,11 @@ export default function Topic3() {
         dialogue={[
           {
             speaker: "Debangshu",
-            text: "Sir, my nested loop `for (j = i + 1; j < n; j++)` only runs HALF a square! Shouldn't its complexity be O(n² / 2)?",
+            text: "Sir, my nested loop for (j = i + 1; j < n; j++) only runs HALF a square! Shouldn't its complexity be O(n² / 2)?",
           },
           {
             speaker: "Sukanta Sir",
-            text: "Even though dividing by 2 cuts runtime in half on your stopwatch, `1/2` is a constant multiplier! In asymptotic notation `O(0.5 · n²) = Θ(n²)` — doubling N still multiplies work by 4x!",
+            text: "Even though dividing by 2 cuts runtime in half on your stopwatch, 1/2 is a constant multiplier! In asymptotic notation O(0.5 · n²) = Θ(n²) — doubling N still multiplies work by 4x!",
           },
         ]}
       />

@@ -1,0 +1,39 @@
+================================================================================
+STEP-BY-STEP TIME COMPLEXITY SOLVER · TOPIC 0
+THE 5-STEP FREQUENCY COUNT METHOD & THE (n + 1) LOOP HEADER RULE
+================================================================================
+
+HOW TO CALCULATE TIME COMPLEXITY OF ANY ALGORITHM ON PAPER:
+
+  STEP 1: Identify Input Size Parameter(s)
+          Usually `n` (array length), `n, m` (two strings / matrix R x C),
+          or `(V, E)` (graph vertices and edges).
+
+  STEP 2: List Every Executable Line & Assign Unit Cost c_i
+          - Declarations with no init (`int i;`) -> 0 (or 1 unit)
+          - Assignments, arithmetic, return, comparison -> 1 unit step each.
+
+  STEP 3: Count Frequency (Execution Count) of Each Line
+          CRITICAL RULE — Loop Header vs Loop Body:
+          for (int i = 0; i < n; i++)  {  body;  }
+            * `i = 0`          executes  1      time
+            * `i < n` check    executes  n + 1  times!  (runs n True + 1 False exit)
+            * `i++` increment  executes  n      times
+            * `body;`          executes  n      times
+
+  STEP 4: Multiply Cost * Frequency & Sum into T(n)
+          ArraySum Example:
+            T(n) = 1 + 1 + (n + 1) + n + n + 1 = 3n + 4.
+
+  STEP 5: Simplify Asymptotically (Drop Constants & Lower-Order Terms)
+          3n + 4  -->  Drop +4, Drop 3*  -->  Theta(n)!
+
+TWO VARIABLES EXAMPLE (Matrix Addition A[R][C] + B[R][C]):
+  for (i = 0; i < R; i++)          // R + 1
+    for (j = 0; j < C; j++)        // R * (C + 1)
+      C[i][j] = A[i][j] + B[i][j]; // R * C
+  T(R, C) = 2*R*C + 2*R + 1  -->  Theta(R * C)  [Square N x N => Theta(N^2)]
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================

@@ -1,0 +1,35 @@
+================================================================================
+STEP-BY-STEP TIME COMPLEXITY SOLVER · TOPIC 3
+MULTIPLICATIVE, DIVIDING, GEOMETRIC & SQUARING LOOPS (SOLVING BY k-STEP VALUE)
+================================================================================
+
+GOLDEN RECIPE FOR NON-ADDITIVE STEPPING LOOPS:
+  1. Trace value of `i` after `k` iterations: `i(k)`.
+  2. Set `i(k) = stopping_boundary` and solve for `k`!
+
+CASE A: MULTIPLICATIVE / DIVIDING SINGLE LOOP -> Theta(log n)
+  for (i = 1; i < n; i *= c)   ==> i(k) = c^k = n  ==> k = log_c(n) = Theta(log n).
+  for (i = n; i >= 1; i /= c)  ==> i(k) = n / c^k = 1 ==> k = log_c(n) = Theta(log n).
+
+CASE B: GEOMETRIC NESTED DECAY vs FULL-INNER NESTED -> WATCH THE INNER BOUND!
+  * Trap 1 (j < n): for (i = 1; i < n; i *= 2) for (j = 0; j < n; j++)
+    T(n) = n + n + ... (log2 n times) = Theta(n log n)!
+  * Trap 2 (j < i while i halves): for (i = n; i > 0; i /= 2) for (j = 0; j < i; j++)
+    T(n) = n + n/2 + n/4 + ... + 1 <= 2n = Theta(n)!  (NOT n log n!)
+  * Trap 3 (j < i while i doubles): for (i = 1; i <= n; i *= 2) for (j = 0; j < i; j++)
+    T(n) = 1 + 2 + 4 + ... + n = 2n - 1 = Theta(n)!  (NOT n log n!)
+
+CASE C: SQUARING / ROOT LOOP -> Theta(log log n)
+  for (i = 2; i < n; i = i * i)
+  i(0)=2, i(1)=2^2, i(2)=2^4, i(k)=2^(2^k).
+  Set 2^(2^k) = n ==> 2^k = log2(n) ==> k = log2(log2(n)) = Theta(log log n)!
+
+CASE D: TWO NESTED LOGARITHMIC LOOPS -> MULTIPLY!
+  for (i = 1; i < n; i *= 2)
+    for (j = 1; j < n; j *= 2)
+      op++;
+  T(n) = log2(n) * log2(n) = Theta((log n)^2)!
+
+================================================================================
+Coder & AccoTax · Barrackpore Lab · Sukanta Hui
+================================================================================
