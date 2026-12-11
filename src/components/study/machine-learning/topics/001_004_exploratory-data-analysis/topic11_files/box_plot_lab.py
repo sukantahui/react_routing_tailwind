@@ -1,77 +1,28 @@
 """
-=============================================================================
-TOPIC 11: BOX PLOT
-Module: Exploratory Data Analysis (Slug: 001_004_exploratory-data-analysis)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Box plot.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+TOPIC 11: BOX PLOT (5-NUMBER SUMMARY & TUKEY FENCES) — PURE PYTHON LAB
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic11LabEngine:
-    """
-    Simulation engine for Box plot in Exploratory Data Analysis.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+DELIVERY_MINS = [18, 20, 21, 22, 23, 24, 25, 27, 29, 31, 68]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Box plot",
-            "module": "Exploratory Data Analysis",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def quantile(sorted_vals, q):
+    pos = (len(sorted_vals) - 1) * q
+    lo = math.floor(pos)
+    hi = math.ceil(pos)
+    if lo == hi:
+        return float(sorted_vals[lo])
+    return sorted_vals[lo] + (pos - lo) * (sorted_vals[hi] - sorted_vals[lo])
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 11)")
-    print("BOX PLOT")
-    print("Module: Exploratory Data Analysis")
-    print("=" * 80)
-    
-    lab = Topic11LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def boxplot_summary(values, whis=1.5):
+    s = sorted(values)
+    q1, med, q3 = quantile(s, 0.25), quantile(s, 0.50), quantile(s, 0.75)
+    iqr = q3 - q1
+    f_lo, f_hi = q1 - whis * iqr, q3 + whis * iqr
+    inliers = [x for x in s if f_lo <= x <= f_hi]
+    outliers = [x for x in s if x < f_lo or x > f_hi]
+    print(f"5-Num Summary (whis={whis}): MinInlier={min(inliers)}, Q1={q1:.2f}, Med={med:.2f}, Q3={q3:.2f}, MaxInlier={max(inliers)}")
+    print(f"IQR={iqr:.2f} | Fences=[{f_lo:.2f}, {f_hi:.2f}] | Outliers={outliers}")
 
 if __name__ == "__main__":
-    run_laboratory()
+    boxplot_summary(DELIVERY_MINS, whis=1.5)

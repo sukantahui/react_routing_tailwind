@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2022-XII-CS-868",
+  "title": "ISC Class XII 2022 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII 2022",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Which Boolean identity simplifies `X + X'·Y`?\n(a) `X + Y`\n(b) `X · Y`\n(c) `X'`\n(d) `Y`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `X + Y`**\n\n**Explanation:** By the Absorption/Redundancy identity, `X + X'Y = (X+X')(X+Y) = 1·(X+Y) = X + Y`."
+        },
+        {
+          "q": "(ii) Which keyword allows a subclass to inherit a class in Java?\n(a) `implements`\n(b) `extends`\n(c) `inherits`\n(d) `super`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `extends`**\n\n**Explanation:** `class Sub extends Super` denotes single class inheritance."
+        },
+        {
+          "q": "(iii) A Full Adder adds how many bits simultaneously?\n(a) 1\n(b) 2\n(c) 3\n(d) 4",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) 3**\n\n**Explanation:** Two operand bits (`A, B`) plus an incoming Carry (`Cin`)."
+        },
+        {
+          "q": "(iv) In a Queue, if `front > rear` (for linear non-circular array implementation), the queue is:\n(a) Full\n(b) Overflowed\n(c) Empty\n(d) Corrupted",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Empty**\n\n**Explanation:** All elements up to `rear` have been dequeued."
+        },
+        {
+          "q": "(v) Which of the following is a valid recursive base case for computing `sum(n)` of natural numbers?\n(a) `if (n <= 0) return 0;`\n(b) `if (n == n) return n;`\n(c) `return sum(n + 1);`\n(d) None needed",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `if (n <= 0) return 0;`**\n\n**Explanation:** Terminates recursion cleanly when `n` drops to `0`."
+        },
+        {
+          "q": "(vi) The binary representation of maxterm `M₁₂` in 4 variables `(A, B, C, D)` corresponds to:\n(a) `A' + B' + C + D`\n(b) `A + B + C' + D'`\n(c) `A' · B' · C · D`\n(d) `A + B' + C + D`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A' + B' + C + D`**\n\n**Explanation:** `12 = 1100₂`, so complemented for `1` (`A', B'`) and uncomplemented for `0` (`C, D`)."
+        },
+        {
+          "q": "(vii) What is the worst-case time complexity of Insertion Sort?\n(a) `O(n)`\n(b) `O(n log n)`\n(c) `O(n²)`\n(d) `O(log n)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n²)`**\n\n**Explanation:** Reverse-sorted input forces `n(n-1)/2` comparisons and shifts."
+        },
+        {
+          "q": "(viii) Which pointer is null in the last node of a Single Linked List?\n(a) `start`\n(b) `link` / `next`\n(c) `head`\n(d) `prev`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `link` / `next`**\n\n**Explanation:** The terminal node's link field holds `null`."
+        },
+        {
+          "q": "(ix) How many select lines does a 16-to-1 Multiplexer require?\n(a) 2\n(b) 3\n(c) 4\n(d) 16",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) 4**\n\n**Explanation:** `2⁴ = 16` requires `4` selection lines."
+        },
+        {
+          "q": "(x) **Assertion (A):** Strings created with `String s = \"ISC\";` are immutable.\n**Reason (R):** Methods such as `toUpperCase()` modify the original character array inside `s`.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) A is true but R is false**\n\n**Explanation:** `String` methods return a new `String` object without altering the original."
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert the infix expression `(A + B) * C - D / (E + F)` to **prefix** notation.",
+          "marks": 2,
+          "answer": "**Prefix Expression:** `- * + A B C / D + E F`"
+        },
+        {
+          "q": "(ii) Integer array `X[1..5][1..4]` has `4`-byte elements in **Row-Major Order** starting at `1024`. Compute the address of `X[3][2]`.",
+          "marks": 2,
+          "answer": "**Address:** `1024 + 4 × [(3 - 1) × 4 + (2 - 1)] = 1024 + 4 × 9 = 1060`"
+        },
+        {
+          "q": "(iii) Find the output of `alpha(3)`:\n```java\nvoid alpha(int n) {\n    if (n == 0) return;\n    System.out.print(n + \" \");\n    alpha(n - 1);\n    System.out.print(n + \" \");\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `3 2 1 1 2 3 `"
+        },
+        {
+          "q": "(iv) State De Morgan's two laws and verify `(A + B)' = A' · B'` using a 4-row truth table.",
+          "marks": 2,
+          "answer": "Laws: `(A + B)' = A' · B'` and `(A · B)' = A' + B'`. For rows `00, 01, 10, 11`, both sides evaluate to `1, 0, 0, 0`."
+        },
+        {
+          "q": "(v) Mention two differences between Stack and Queue data structures.",
+          "marks": 2,
+          "answer": "1. **Ordering:** Stack uses **LIFO**; Queue uses **FIFO**.\n2. **Access Pointer:** Stack uses a single pointer `top`; Queue maintains two pointers `front` and `rear`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map]\n\n(a) Simplify `F(A, B, C, D) = Σ(2, 3, 6, 7, 8, 9, 10, 11, 14, 15)` using a 4-variable K-Map.\n(b) Differentiate between Half Adder and Full Adder.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | 0 (0) | 0 (1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | 0 (4) | 0 (5) | **1** (m7) | **1** (m6) |\n| **AB (11)** | 0 (12) | 0 (13) | **1** (m15) | **1** (m14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | **1** (m11) | **1** (m10) |\n\n- **Quad 1** `(m₂, m₃, m₆, m₇)` = `A'C`\n- **Quad 2** `(m₈, m₉, m₁₀, m₁₁)` = `AB'`\n- **Quad 3** `(m₆, m₇, m₁₄, m₁₅)` = `BC`\n\n**Minimal SOP:** `F(A, B, C, D) = A'C + AB' + BC`\n\n### (b) Half Adder vs Full Adder [4 Marks]\nHalf Adder adds 2 bits (`A, B`) with 1 XOR + 1 AND gate; Full Adder adds 3 bits (`A, B, Cin`) and takes two Half Adders + one OR gate."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Inference]\n\n(a) Simplify `F(W, X, Y, Z) = Π(0, 2, 4, 6, 8, 9, 12, 13)` using a 4-variable K-Map in POS form.\n(b) Explain the difference between Canonical SOP and Minimal SOP with an example.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (POS) [6 Marks]\n\n| WX \\ YZ | Y'Z' (00) | Y'Z (01) | YZ (11) | YZ' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **W'X' (00)** | **0** (M0) | 1 (1) | 1 (3) | **0** (M2) |\n| **W'X (01)** | **0** (M4) | 1 (5) | 1 (7) | **0** (M6) |\n| **WX (11)** | **0** (M12) | **0** (M13) | 1 (15) | 1 (14) |\n| **WX' (10)** | **0** (M8) | **0** (M9) | 1 (11) | 1 (10) |\n\n- **Quad 1** `(M₀, M₂, M₄, M₆)` = `(W + Z)`\n- **Quad 2** `(M₈, M₉, M₁₂, M₁₃)` = `(W' + Y)`\n\n**Minimal POS:** `F = (W + Z) · (W' + Y)`\n\n### (b) Canonical vs Minimal SOP [4 Marks]\nCanonical SOP expresses every term as a full minterm containing all variables (e.g., `AB' + AB`), whereas Minimal SOP simplifies algebraically or via K-Map to fewest literals (`A`)."
+        },
+        {
+          "q": "Question 5 [1-to-8 Demultiplexer & Universal NOR Gates]\n\n(a) Explain the working of a **1-to-8 Demultiplexer** with select lines `S₂, S₁, S₀` and data input `D`.\n(b) Implement an OR gate and an AND gate using only **NOR** gates.",
+          "marks": 10,
+          "answer": "### (a) 1-to-8 Demultiplexer [6 Marks]\nRoutes 1 input `D` to 1 of 8 outputs `Y₀..Y₇`: `Y₀ = S₂'S₁'S₀'D`, ..., `Y₇ = S₂S₁S₀D`.\n\n### (b) OR & AND using NOR Gates [4 Marks]\n- **OR:** Connect `A, B` into NOR `(A+B)'`, then invert via second NOR with tied inputs → `((A+B)')' = A + B` (2 NOR gates).\n- **AND:** Invert `A` and `B` with 2 NOR gates (`A'`, `B'`), feed into 3rd NOR → `(A' + B')' = A · B` (3 NOR gates)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Evil Number Checker]\n\nAn **Evil Number** is a positive whole number having an **even number of `1`s** in its binary equivalent (e.g. `3 = 11₂` has two 1s; `9 = 1001₂` has two 1s). Write class `Evil` to input `N` (`2 < N < 100`), display its binary equivalent, count of 1s, and verify whether it is an Evil Number.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Evil {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter N (2 < N < 100): \");\n        int N = sc.nextInt();\n        if (N <= 2 || N >= 100) { System.out.println(\"NUMBER OUT OF RANGE\"); return; }\n        int temp = N, count = 0;\n        String bin = \"\";\n        while (temp > 0) {\n            int rem = temp % 2;\n            if (rem == 1) count++;\n            bin = rem + bin;\n            temp /= 2;\n        }\n        System.out.println(\"BINARY EQUIVALENT: \" + bin);\n        System.out.println(\"NUMBER OF 1's: \" + count);\n        System.out.println(count % 2 == 0 ? \"EVIL NUMBER\" : \"NOT AN EVIL NUMBER\");\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 7 [2D Matrix Symmetric Check & Diagonals]\n\nWrite a Java program to input an `M × M` matrix (`2 < M < 10`), check if it is **Symmetric** (`A[i][j] == A[j][i]`), and find the sums of left and right diagonals.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SymmetricMatrix {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt();\n        if (M <= 2 || M >= 10) { System.out.println(\"SIZE OUT OF RANGE\"); return; }\n        int[][] A = new int[M][M];\n        for (int i = 0; i < M; i++)\n            for (int j = 0; j < M; j++) A[i][j] = sc.nextInt();\n        boolean sym = true;\n        int leftSum = 0, rightSum = 0;\n        for (int i = 0; i < M; i++) {\n            for (int j = 0; j < M; j++) {\n                if (A[i][j] != A[j][i]) sym = false;\n                if (i == j) leftSum += A[i][j];\n                if (i + j == M - 1) rightSum += A[i][j];\n            }\n        }\n        System.out.println(sym ? \"THE GIVEN MATRIX IS SYMMETRIC\" : \"NOT SYMMETRIC\");\n        System.out.println(\"Sum of left diagonal = \" + leftSum);\n        System.out.println(\"Sum of right diagonal = \" + rightSum);\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 8 [Word Capitalizer & Palindrome Words]\n\nWrite a Java program to read a sentence in uppercase, print all **Palindrome words**, and display their total frequency.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PalindromeWords {\n    static boolean isPal(String w) {\n        int l = 0, r = w.length() - 1;\n        while (l < r) {\n            if (w.charAt(l) != w.charAt(r)) return false;\n            l++; r--;\n        }\n        return w.length() > 0;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().trim().toUpperCase();\n        String clean = s.replaceAll(\"[.?!]$\", \"\").trim();\n        String[] words = clean.split(\"\\\\s+\");\n        int count = 0;\n        for (String w : words) {\n            if (isPal(w)) { System.out.print(w + \" \"); count++; }\n        }\n        System.out.println(\"\\nNUMBER OF PALINDROMIC WORDS = \" + count);\n        sc.close();\n    }\n}\n```"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: Account & Bank]\n\nSuperclass `Bank` (`name, accno, p`) displays details; subclass `Account` adds `amt`, computes simple interest (`(p * 12 * 1) / 100`) and updates balance when `type == 'D'` (deposit) or withdraws (`amt <= p`). Implement both classes.",
+          "marks": 5,
+          "answer": "```java\nclass Bank {\n    String name;\n    long accno;\n    double p;\n    Bank(String n, long a, double bal) { name = n; accno = a; p = bal; }\n    void display() { System.out.println(name + \" | Acc: \" + accno + \" | Balance: \" + p); }\n}\n\nclass Account extends Bank {\n    double amt;\n    Account(String n, long a, double bal, double x) { super(n, a, bal); amt = x; }\n    void deposit() { p += amt; }\n    void withdraw() {\n        if (amt > p) System.out.println(\"INSUFFICIENT BALANCE\");\n        else p -= amt;\n    }\n    void display() {\n        super.display();\n        System.out.println(\"Transaction Amount: \" + amt);\n    }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Stack Word Reversal]\n\nWrite `void pushChar(char ch)` and `char popChar()` inside class `CharStack` (`char st[]`, `int top, size`).",
+          "marks": 5,
+          "answer": "```java\nclass CharStack {\n    char[] st;\n    int top = -1, size;\n    CharStack(int s) { size = s; st = new char[size]; }\n    void pushChar(char ch) {\n        if (top == size - 1) System.out.println(\"STACK OVERFLOW\");\n        else st[++top] = ch;\n    }\n    char popChar() {\n        if (top == -1) return '\\\\';\n        return st[top--];\n    }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Properties]\n\nDefine: (a) Height of a Binary Tree (b) Root Node (c) Internal Node (d) External Node (e) Skewed Binary Tree.",
+          "marks": 5,
+          "answer": "- **(a) Height:** Length of the longest path (edges) from root to a leaf.\n- **(b) Root Node:** Topmost node of the tree with no parent.\n- **(c) Internal Node:** Any node with at least one child.\n- **(d) External Node:** Leaf node with zero children.\n- **(e) Skewed Binary Tree:** Tree where every node has at most one child (all left or all right)."
+        }
+      ]
+    }
+  ]
+}

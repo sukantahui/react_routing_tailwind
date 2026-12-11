@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-17",
+  "title": "ISC Class XII Sample Paper 17 – Redundant K-Map Groups, Bouncy Number, Recursive Power/GCD & Stack (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 17/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Out-degree of any external (leaf) node in a Binary Tree is always:\n(a) `2`\n(b) `1`\n(c) `0`\n(d) `n`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0`**"
+        },
+        {
+          "q": "(ii) Which universal gate forms an inverter (`A'`) when both inputs are tied together?\n(a) NAND only\n(b) NOR only\n(c) Either NAND or NOR\n(d) XOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Either NAND or NOR**"
+        },
+        {
+          "q": "(iii) **Assertion (A):** Strings created with `String s = \"JAVA\";` cannot be altered in-place.\n**Reason (R):** `String` objects in Java are immutable.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(iv) Cardinal SOP form of maxterm list `F(A, B, C) = Π(1, 3, 5, 7)` is:\n(a) `Σ(0, 2, 4, 6)`\n(b) `Σ(1, 3, 5, 7)`\n(c) `Σ(0, 1, 2, 3)`\n(d) `Σ(4, 5, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Σ(0, 2, 4, 6)`**"
+        },
+        {
+          "q": "(v) In a Circular Queue of capacity `N`, overflow occurs when:\n(a) `rear == N - 1`\n(b) `(rear + 1) % N == front`\n(c) `front == rear`\n(d) `front == -1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(rear + 1) % N == front`**"
+        },
+        {
+          "q": "(vi) Which Binary Tree traversal visits nodes in Left → Right → Root order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Postorder**"
+        },
+        {
+          "q": "(vii) Best-case time complexity of Insertion Sort on an already sorted array of size `n` is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**"
+        },
+        {
+          "q": "(viii) How many selection lines are needed for a 16-to-1 Multiplexer?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `4`**"
+        },
+        {
+          "q": "(ix) Which member of a superclass is NOT inherited by its subclass in Java?\n(a) `public` methods\n(b) `protected` fields\n(c) Constructors\n(d) Default methods in same package",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Constructors**"
+        },
+        {
+          "q": "(x) If `p = true` and `q = false`, then `¬(p ∧ q)` evaluates to:\n(a) `true`\n(b) `false`\n(c) Contingent\n(d) Invalid",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `true`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A + B) * (C ^ D) / E` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B + C D ^ * E /`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..4][0..4]` occupies `4` bytes/element in **Row-Major Order** with Base `1100`. Find `Address(ARR[3][4])`.",
+          "marks": 2,
+          "answer": "**Row-Major Calculation:**\n- Offset = `19`\n- Address = `1100 + 4 × 19 = 1176`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint ack(int a, int b) {\n    if (a == 0) return b + 1;\n    return ack(a - 1, b + 1);\n}\n// Call: ack(2, 3)\n```",
+          "marks": 2,
+          "answer": "**Output:** `6`\n\n`ack(2,3) → ack(1,4) → ack(0,5) → 6`."
+        },
+        {
+          "q": "(iv) Prove `(A · B) + (A · B') = A` stating each Boolean law.",
+          "marks": 2,
+          "answer": "`A · (B + B')` *(Distributive)* = `A · 1` *(Complement)* = `A` *(Identity)*."
+        },
+        {
+          "q": "(v) State two differences between Abstract Class and Concrete Class.",
+          "marks": 2,
+          "answer": "1. Abstract class cannot be instantiated with `new`; Concrete class can.\n2. Abstract class may contain unimplemented `abstract` methods; Concrete class must define all methods."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 1, 2, 3, 5, 7, 11, 15)` using a 4-variable K-Map.\n(b) Explain what a **Redundant Group** in a K-Map is and why it must be omitted.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | 0 (4) | **1** (m5) | **1** (m7) | 0 (6) |\n| **AB (11)** | 0 (12) | 0 (13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | 0 (8) | 0 (9) | **1** (m11) | 0 (10) |\n\n- **Quad 1** `(m₀, m₁, m₂, m₃)` = `A'B'`\n- **Quad 2** `(m₁, m₃, m₅, m₇)` = `A'D`\n- **Quad 3** `(m₃, m₇, m₁₁, m₁₅)` = `CD`\n\n**Minimal SOP:** `F(A, B, C, D) = A'B' + A'D + CD`\n\n### (b) Redundant Group [4 Marks]\nA group whose every `1` (or `0`) is already covered by other larger essential prime implicants; omitting it reduces gate count."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 2, 4, 6, 8, 9, 10, 11)` using a POS K-Map.\n(b) State the Distributive Laws of Propositional Logic.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | 1 (1) | 1 (3) | **0** (M2) |\n| **P'Q (01)** | **0** (M4) | 1 (5) | 1 (7) | **0** (M6) |\n| **PQ (11)** | 1 (12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | **0** (M9) | **0** (M11) | **0** (M10) |\n\n- **Quad 1** `(M₀, M₂, M₄, M₆)` = `(P + S)`\n- **Quad 2** `(M₈, M₉, M₁₀, M₁₁)` = `(P' + Q)`\n\n**Minimal POS:** `F(P, Q, R, S) = (P + S) · (P' + Q)`\n\n### (b) Distributive Laws [4 Marks]\n`p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)` and `p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)`."
+        },
+        {
+          "q": "Question 5 [3-to-8 Decoder Truth Table Output Analysis]\n\nExplain active outputs of a 3-to-8 Decoder when inputs change from `011` to `110`.",
+          "marks": 10,
+          "answer": "For `011`, only `D₃ = 1`; when inputs change to `110`, `D₃` becomes `0` and `D₆` becomes `1`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Bouncy Number Classifier (`BouncyCheck`)]\n\nA number is **Increasing** if digits never decrease left-to-right (`1344`), **Decreasing** if digits never increase (`953`), and **Bouncy** otherwise (`274`). Write a Java program to classify `N`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class BouncyCheck {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        boolean inc = true, dec = true;\n        for (int i = 0; i < s.length() - 1; i++) {\n            if (s.charAt(i) > s.charAt(i + 1)) inc = false;\n            if (s.charAt(i) < s.charAt(i + 1)) dec = false;\n        }\n        if (inc) System.out.println(\"INCREASING NUMBER\");\n        else if (dec) System.out.println(\"DECREASING NUMBER\");\n        else System.out.println(\"BOUNCY NUMBER\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Recursive Power & GCD (`PowerGCD`)]\n\nWrite recursive Java methods `long power(int x, int n)` and `int gcd(int a, int b)` and invoke both in `main()`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PowerGCD {\n    static long power(int x, int n) { return (n == 0) ? 1 : x * power(x, n - 1); }\n    static int gcd(int a, int b) { return (b == 0) ? a : gcd(b, a % b); }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt(), b = sc.nextInt();\n        System.out.println(\"a^b = \" + power(a, b) + \", GCD = \" + gcd(a, b));\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Recursive Palindrome (`RecPal`)]\n\nCheck if a string is a palindrome using a recursive `boolean isPal(String s, int l, int r)` method.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class RecPal {\n    static boolean isPal(String s, int l, int r) {\n        if (l >= r) return true;\n        if (s.charAt(l) != s.charAt(r)) return false;\n        return isPal(s, l + 1, r - 1);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next().toUpperCase();\n        System.out.println(isPal(s, 0, s.length() - 1) ? \"PALINDROME\" : \"NOT PALINDROME\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Team` & `Captain`]\n\nSuperclass `Team` (`teamName`); subclass `Captain` (`captainName, matches`) displays full leadership record.",
+          "marks": 5,
+          "answer": "```java\nclass Team { String teamName; Team(String t) { teamName = t; } }\nclass Captain extends Team {\n    String capName; int matches;\n    Captain(String t, String c, int m) { super(t); capName = c; matches = m; }\n    void show() { System.out.println(teamName + \" led by \" + capName + \" (\" + matches + \" matches)\"); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Check Balanced Parentheses Logic]\n\nDescribe the Stack algorithm to check balanced parentheses `() [] {}` in an expression.",
+          "marks": 5,
+          "answer": "```java\nScan characters left-to-right: push `(`, `[`, `{` onto the stack; on encountering `)`, `]`, `}`, pop and verify the top matches the opening bracket. Balanced iff never mismatched and stack is empty at end.\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Leaf & Height Relationship]\n\nHow many nodes are in a full Binary Tree of height `h = 2` (levels `0, 1, 2`)?",
+          "marks": 5,
+          "answer": "`2^(2+1) - 1 = 7` nodes (`4` leaves)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-XII-CS-868",
+  "title": "ISC Class XII 2026 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII (2026 Pattern)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Which Boolean law is represented by the identity X + (X · Y) = X?\n(a) Associative Law\n(b) Absorption Law\n(c) Distributive Law\n(d) De Morgan's Law",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Absorption Law**\n\n**Explanation:** By the Absorption Law, `X + X·Y = X·(1 + Y) = X·1 = X`."
+        },
+        {
+          "q": "(ii) **Assertion (A):** A constructor in Java can be inherited by a subclass.\n**Reason (R):** The `super` keyword is used inside a subclass constructor to invoke the superclass constructor.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) A is false but R is true**\n\n**Explanation:** Constructors are NOT inherited by subclasses in Java; however, a subclass constructor explicitly or implicitly invokes its superclass constructor using `super(...)`."
+        },
+        {
+          "q": "(iii) The dual of the Boolean expression `(A + 0) · (B' + 1) = A` is:\n(a) `(A · 1) + (B' · 0) = A`\n(b) `(A · 0) + (B' · 1) = A`\n(c) `(A' · 1) + (B · 0) = A'`\n(d) `(A + 1) · (B + 0) = A`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(A · 1) + (B' · 0) = A`**\n\n**Explanation:** The Principle of Duality replaces `+` with `·`, `·` with `+`, `0` with `1`, and `1` with `0`, leaving variables and complements unchanged."
+        },
+        {
+          "q": "(iv) The contrapositive of the conditional statement \"If `n` is divisible by 4, then `n` is even\" is:\n(a) If `n` is even, then `n` is divisible by 4\n(b) If `n` is not divisible by 4, then `n` is not even\n(c) If `n` is not even, then `n` is not divisible by 4\n(d) If `n` is even, then `n` is not divisible by 4",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) If `n` is not even, then `n` is not divisible by 4**\n\n**Explanation:** For `p ⇒ q`, the contrapositive is `¬q ⇒ ¬p`, which is logically equivalent to the original implication."
+        },
+        {
+          "q": "(v) In an 8-to-1 Multiplexer, how many selection lines are required?\n(a) 2\n(b) 3\n(c) 4\n(d) 8",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 3**\n\n**Explanation:** An `N`-to-1 Multiplexer requires `log₂(N)` select lines. Since `2³ = 8`, 3 selection lines (`S₂, S₁, S₀`) are required."
+        },
+        {
+          "q": "(vi) Which of the following best describes an `interface` in Java?\n(a) Supports multiple implementation and contains abstract/default/static methods\n(b) Can have instance constructors\n(c) Supports single inheritance only\n(d) Can be instantiated directly with `new`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Supports multiple implementation and contains abstract/default/static methods**\n\n**Explanation:** A class in Java can `implements` multiple interfaces, whereas it can `extends` only one class."
+        },
+        {
+          "q": "(vii) What is the canonical cardinal form of the maxterm `A + B' + C + D'` for variables `F(A, B, C, D)`?\n(a) `M₅`\n(b) `M₁₀`\n(c) `M₄`\n(d) `M₁₂`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `M₅`**\n\n**Explanation:** In a maxterm, uncomplemented variables = `0` (`A=0, C=0`) and complemented variables = `1` (`B=1, D=1`). Binary `0101` = decimal `5`, so `M₅`."
+        },
+        {
+          "q": "(viii) What is the worst-case time complexity of Binary Search on a sorted array of `n` elements?\n(a) `O(1)`\n(b) `O(n)`\n(c) `O(log n)`\n(d) `O(n log n)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(log n)`**\n\n**Explanation:** Binary Search halves the search interval at every comparison step, requiring at most `⌊log₂ n⌋ + 1` steps."
+        },
+        {
+          "q": "(ix) In a Circular Queue of capacity `N = 5` stored in array `cq[0..4]`, if `front = 3` and `rear = 1`, how many elements are currently in the queue?\n(a) 2\n(b) 3\n(c) 4\n(d) 5",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) 4**\n\n**Explanation:** Elements reside at indices `3, 4, 0, 1`. Formula: `(rear - front + N) % N + 1` = `(1 - 3 + 5) % 5 + 1` = `3 + 1 = 4`."
+        },
+        {
+          "q": "(x) Which data structure is used internally by the Java Virtual Machine (JVM) to manage recursive method calls?\n(a) Queue\n(b) Stack\n(c) Linked List\n(d) Binary Tree",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Stack**\n\n**Explanation:** The JVM uses the Call Stack (LIFO) to push activation frames on each recursive call and pop them upon return."
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert the following infix expression to its equivalent **postfix** notation showing stack status at every step:\n`A * (B + C) - D / E ^ F`",
+          "marks": 2,
+          "answer": "**Postfix Expression:** `A B C + * D E F ^ / -`\n\n**Step-by-step Trace (Precedence: `^` > `* /` > `+ -`):**\n1. `A` → Output: `A`\n2. `* (` → Stack: `* (`\n3. `B + C` → Inside `()`, `+` sits on stack, output becomes `A B C +`; `)` pops `+` and `(` → Stack: `*`\n4. `-` has lower precedence than `*` → pop `*` (`A B C + *`), push `-` → Stack: `-`\n5. `D / E ^ F`: `^` has higher precedence than `/`, so `^` pushes over `/` → Output appends `D E F`, then pop `^`, `/`, `-`.\n6. **Final Postfix:** `A B C + * D E F ^ / -`"
+        },
+        {
+          "q": "(ii) Each element of an integer array `ARR[0..9][0..4]` occupies `4` bytes. If the base address `ARR[0][0]` is `2000` and elements are stored in **Row-Major Order**, compute the memory address of `ARR[6][3]`.",
+          "marks": 2,
+          "answer": "**Row-Major Address Formula:**\n`Address(ARR[i][j]) = B + W × [(i - Lr) × C + (j - Lc)]`\n- Base `B = 2000`, Size `W = 4` bytes\n- Rows: `Lr = 0, Ur = 9` ⇒ `R = 10`; Columns: `Lc = 0, Uc = 4` ⇒ `C = 5`\n- Index `i = 6, j = 3`\n- Offset = `(6 - 0) × 5 + (3 - 0) = 30 + 3 = 33`\n- Address = `2000 + 4 × 33 = 2132`\n\n**Final Answer:** `2132`"
+        },
+        {
+          "q": "(iii) Predict the exact output returned by the call `mystery(1245)` for the recursive Java method below:\n```java\nint mystery(int n) {\n    if (n == 0) return 0;\n    return (n % 10) + mystery(n / 100);\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `7`\n\n**Dry Run Trace:**\n- Call 1 (`n = 1245`): `(1245 % 10) + mystery(12)` = `5 + mystery(12)`\n- Call 2 (`n = 12`): `(12 % 10) + mystery(0)` = `2 + mystery(0)`\n- Call 3 (`n = 0`): returns `0`\n- Total = `5 + 2 + 0 = 7`."
+        },
+        {
+          "q": "(iv) Reduce the Boolean expression `F(X, Y, Z) = (X' + Y')' + X · Y'` using Boolean Algebra laws (state the law used at each step).",
+          "marks": 2,
+          "answer": "**Simplified Result:** `X`\n\n**Step-by-step Proof:**\n1. `(X' + Y')' + X · Y' = (X'' · Y'') + X · Y'` *(De Morgan's Law)*\n2. `= (X · Y) + X · Y'` *(Involution Law: `X'' = X`)*\n3. `= X · (Y + Y')` *(Distributive Law)*\n4. `= X · 1` *(Complement Law: `Y + Y' = 1`)*\n5. `= X` *(Identity Law)*"
+        },
+        {
+          "q": "(v) State two differences between an **Abstract Class** and an **Interface** in Java.",
+          "marks": 2,
+          "answer": "1. **Inheritance Model:** A subclass can extend only **one** abstract class (`extends`), whereas a class can implement **multiple** interfaces (`implements`).\n2. **Members & Constructors:** An abstract class can contain instance variables, constructors, and concrete/abstract methods; an interface declares `public static final` constants and abstract (`default`/`static`) methods without instance constructors."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [K-Map SOP Reduction & Full Adder Circuit]\n\n(a) Given the Boolean function `F(A, B, C, D) = Σ(0, 1, 2, 3, 5, 7, 8, 9, 11, 15)`:\n  (i) Reduce the expression using a 4-variable Karnaugh Map, showing all groups clearly.\n  (ii) Draw the logic gate diagram for the simplified SOP expression.\n\n(b) Write the truth table for a **Full Adder** and derive the simplified Boolean expressions for its **Sum (`S`)** and **Carry (`Cout`)** outputs.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (SOP Reduction) [5 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | 0 (4) | **1** (m5) | **1** (m7) | 0 (6) |\n| **AB (11)** | 0 (12) | 0 (13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | **1** (m11) | 0 (10) |\n\n- **Quad 1** `(m₀, m₁, m₂, m₃)` = `A'B'`\n- **Quad 2** `(m₀, m₁, m₈, m₉)` = `B'C'`\n- **Quad 3** `(m₁, m₃, m₅, m₇)` = `A'D`\n- **Quad 4** `(m₃, m₇, m₁₁, m₁₅)` = `CD`\n\n**Simplified SOP Expression:**\n`F(A, B, C, D) = A'B' + B'C' + A'D + CD`\n\n**Logic Gate Circuit Description:**\n- Generate `A'`, `B'`, `C'` using NOT gates.\n- Use four 2-input AND gates for terms `A'B'`, `B'C'`, `A'D`, and `CD`.\n- Combine all four AND outputs into a 4-input OR gate to produce `F`.\n\n### (b) Full Adder Truth Table & Equations [5 Marks]\n\n| A | B | Cin | Sum (S) | Carry (Cout) |\n| :---: | :---: | :---: | :---: | :---: |\n| 0 | 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 1 | 0 |\n| 0 | 1 | 0 | 1 | 0 |\n| 0 | 1 | 1 | 0 | 1 |\n| 1 | 0 | 0 | 1 | 0 |\n| 1 | 0 | 1 | 0 | 1 |\n| 1 | 1 | 0 | 0 | 1 |\n| 1 | 1 | 1 | 1 | 1 |\n\n- **Sum:** `S = A ⊕ B ⊕ Cin`\n- **Carry:** `Cout = A·B + B·Cin + A·Cin = (A·B) + Cin·(A ⊕ B)`"
+        },
+        {
+          "q": "Question 4 [K-Map POS Reduction & Propositional Logic]\n\n(a) Given `F(P, Q, R, S) = Π(0, 1, 2, 4, 5, 6, 8, 10)`:\n  (i) Reduce `F` using a 4-variable K-Map in POS form.\n  (ii) Express the simplified result using basic OR/AND gates.\n\n(b) Verify using a truth table whether `((P ⇒ Q) ∧ P) ⇒ Q` is a **Tautology**, **Contradiction**, or **Contingency**. Name this rule of inference.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (POS Reduction) [5 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | 1 (3) | **0** (M2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | 1 (7) | **0** (M6) |\n| **PQ (11)** | 1 (12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | 1 (9) | 1 (11) | **0** (M10) |\n\n- **Quad 1** `(M₀, M₁, M₄, M₅)` = `(P + R)`\n- **Quad 2** `(M₀, M₂, M₄, M₆)` = `(P + S)`\n- **Quad 3** `(M₀, M₂, M₈, M₁₀)` = `(Q + S)`\n\n**Simplified POS Expression:**\n`F(P, Q, R, S) = (P + R) · (P + S) · (Q + S)`\n\n**Logic Circuit:** Three 2-input OR gates feeding `(P+R)`, `(P+S)`, `(Q+S)`, connected into one 3-input AND gate.\n\n### (b) Truth Table Verification (Modus Ponens) [5 Marks]\n\n| P | Q | P ⇒ Q | (P ⇒ Q) ∧ P | ((P ⇒ Q) ∧ P) ⇒ Q |\n| :---: | :---: | :---: | :---: | :---: |\n| 0 | 0 | 1 | 0 | **1** |\n| 0 | 1 | 1 | 0 | **1** |\n| 1 | 0 | 0 | 0 | **1** |\n| 1 | 1 | 1 | 1 | **1** |\n\nSince the final column is `1` (True) for all truth assignments, the proposition is a **Tautology**. This inference law is known as **Modus Ponens**."
+        },
+        {
+          "q": "Question 5 [4-to-1 Multiplexer & Decoder Comparison]\n\n(a) Explain the working of a **4-to-1 Multiplexer** with its block diagram, function table, and Boolean expression.\n\n(b) Realize the Boolean function `F(x, y, z) = Σ(1, 3, 5, 6)` using a 4-to-1 Multiplexer with selection lines `S₁ = x`, `S₀ = y` and data variable `z`.\n\n(c) State two differences between an Encoder and a Decoder.",
+          "marks": 10,
+          "answer": "### (a) 4-to-1 Multiplexer [4 Marks]\nA 4-to-1 MUX routes one of 4 input data lines (`I₀, I₁, I₂, I₃`) to a single output `Y` using 2 select lines (`S₁, S₀`):\n- Equation: `Y = S₁'S₀'I₀ + S₁'S₀I₁ + S₁S₀'I₂ + S₁S₀I₃`\n- When `S₁S₀ = 00 → I₀`, `01 → I₁`, `10 → I₂`, `11 → I₃`.\n\n### (b) Implementation Table for F(x, y, z) = Σ(1, 3, 5, 6) [4 Marks]\n\n| Minterm Pair | S₁S₀ (x y) | z' (0) | z (1) | MUX Input |\n| :--- | :---: | :---: | :---: | :--- |\n| `m₀, m₁` | 00 | 0 | **1** | `I₀ = z` |\n| `m₂, m₃` | 01 | 2 | **3** | `I₁ = z` |\n| `m₄, m₅` | 10 | 4 | **5** | `I₂ = z` |\n| `m₆, m₇` | 11 | **6** | 7 | `I₃ = z'` |\n\nConnect `I₀ = z`, `I₁ = z`, `I₂ = z`, `I₃ = z'` with select lines `S₁ = x, S₀ = y`.\n\n### (c) Encoder vs Decoder [2 Marks]\n- **Encoder:** Converts `2ⁿ` active input lines into an `n`-bit binary code (uses OR gates).\n- **Decoder:** Converts an `n`-bit binary input into `2ⁿ` mutually exclusive minterm output lines (uses AND gates)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Prime-Adam Integer Class]\n\nA **Prime-Adam** integer is a positive integer (without leading zeros) which is a **Prime** as well as an **Adam** number.\n- *Prime number:* Has only two factors (1 and itself).\n- *Adam number:* The square of the number and the square of its reverse are reverses of each other (e.g. `13² = 169`, reverse `31² = 961`).\n\nWrite a Java program with class `PrimeAdam` to accept two positive integers `m` and `n` (`m < n`), find and display all **Prime-Adam** integers in `[m, n]` along with their total frequency.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PrimeAdam {\n    int reverse(int num) {\n        int rev = 0;\n        while (num > 0) {\n            rev = rev * 10 + (num % 10);\n            num /= 10;\n        }\n        return rev;\n    }\n\n    boolean isPrime(int num) {\n        if (num < 2) return false;\n        for (int i = 2; i * i <= num; i++) {\n            if (num % i == 0) return false;\n        }\n        return true;\n    }\n\n    boolean isPrimeAdam(int num) {\n        if (!isPrime(num)) return false;\n        int rev = reverse(num);\n        long sq = (long) num * num;\n        long revSq = (long) rev * rev;\n        return reverse((int) sq) == revSq;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter m and n (m < n): \");\n        int m = sc.nextInt();\n        int n = sc.nextInt();\n        if (m >= n || m <= 0) {\n            System.out.println(\"INVALID INPUT\");\n            return;\n        }\n        PrimeAdam obj = new PrimeAdam();\n        int count = 0;\n        System.out.println(\"THE PRIME-ADAM INTEGERS ARE:\");\n        for (int i = m; i <= n; i++) {\n            if (obj.isPrimeAdam(i)) {\n                System.out.print(i + \" \");\n                count++;\n            }\n        }\n        if (count == 0) System.out.print(\"NIL\");\n        System.out.println(\"\\nFREQUENCY OF PRIME-ADAM INTEGERS IS: \" + count);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `m, n` | `int` | Lower and upper range bounds |\n| `rev` | `int` | Stores reversed digits of integer |\n| `sq, revSq` | `long` | Squares of original and reversed numbers |\n| `count` | `int` | Counts Prime-Adam integers in range |"
+        },
+        {
+          "q": "Question 7 [2D Matrix Boundary Sort & Diagonal Sum]\n\nWrite a Java program to declare a square matrix `A[][]` of order `M × M` where `3 < M < 10`.\n1. Input integers into `A[][]` and display the original matrix.\n2. Extract only the **boundary elements**, sort them in ascending order, and place them back on the boundary.\n3. Display the rearranged matrix and compute the sum of its **boundary elements**.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class BoundarySortMatrix {\n    int[][] A;\n    int M;\n\n    void accept() {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter matrix order M (3 < M < 10): \");\n        M = sc.nextInt();\n        if (M <= 3 || M >= 10) {\n            System.out.println(\"THE MATRIX SIZE IS OUT OF RANGE.\");\n            System.exit(0);\n        }\n        A = new int[M][M];\n        System.out.println(\"Enter \" + (M * M) + \" elements:\");\n        for (int i = 0; i < M; i++) {\n            for (int j = 0; j < M; j++) {\n                A[i][j] = sc.nextInt();\n            }\n        }\n    }\n\n    void sortBoundary() {\n        int bSize = 4 * M - 4;\n        int[] b = new int[bSize];\n        int k = 0;\n        for (int j = 0; j < M; j++) b[k++] = A[0][j];\n        for (int i = 1; i < M; i++) b[k++] = A[i][M - 1];\n        for (int j = M - 2; j >= 0; j--) b[k++] = A[M - 1][j];\n        for (int i = M - 2; i >= 1; i--) b[k++] = A[i][0];\n\n        for (int i = 0; i < bSize - 1; i++) {\n            for (int j = 0; j < bSize - 1 - i; j++) {\n                if (b[j] > b[j + 1]) {\n                    int t = b[j]; b[j] = b[j + 1]; b[j + 1] = t;\n                }\n            }\n        }\n\n        k = 0;\n        for (int j = 0; j < M; j++) A[0][j] = b[k++];\n        for (int i = 1; i < M; i++) A[i][M - 1] = b[k++];\n        for (int j = M - 2; j >= 0; j--) A[M - 1][j] = b[k++];\n        for (int i = M - 2; i >= 1; i--) A[i][0] = b[k++];\n    }\n\n    void displayAndSum() {\n        int sum = 0;\n        for (int i = 0; i < M; i++) {\n            for (int j = 0; j < M; j++) {\n                System.out.print(A[i][j] + \"\\t\");\n                if (i == 0 || i == M - 1 || j == 0 || j == M - 1) sum += A[i][j];\n            }\n            System.out.println();\n        }\n        System.out.println(\"SUM OF THE OUTER BOUNDARY ELEMENTS = \" + sum);\n    }\n\n    public static void main(String[] args) {\n        BoundarySortMatrix obj = new BoundarySortMatrix();\n        obj.accept();\n        System.out.println(\"ORIGINAL MATRIX:\");\n        obj.displayAndSum();\n        obj.sortBoundary();\n        System.out.println(\"REARRANGED MATRIX:\");\n        obj.displayAndSum();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A` | `int[][]` | Square matrix of order M × M |\n| `M` | `int` | Dimension of square matrix |\n| `b` | `int[]` | 1D array holding boundary elements for sorting |\n| `sum` | `int` | Accumulates sum of outer boundary elements |"
+        },
+        {
+          "q": "Question 8 [Word Vowel Rearrangement Class]\n\nDesign a class `VowelWord` with the following details:\n- **Class name:** `VowelWord`\n- **Data members:** `String str`, `int freq`\n- **Member methods:**\n  - `VowelWord()`: default constructor.\n  - `void readStr()`: reads a sentence in uppercase ending with `.`, `?`, or `!`.\n  - `void freq_vowel()`: counts words beginning and ending with a vowel.\n  - `void display()`: places all words beginning AND ending with a vowel at the front, followed by the remaining words, and prints the original sentence, count, and rearranged sentence.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class VowelWord {\n    String str;\n    int freq;\n\n    VowelWord() {\n        str = \"\";\n        freq = 0;\n    }\n\n    void readStr() {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a sentence (terminated by . ? or !): \");\n        str = sc.nextLine().trim().toUpperCase();\n    }\n\n    boolean isVowel(char ch) {\n        return ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U';\n    }\n\n    void freq_vowel() {\n        char last = str.charAt(str.length() - 1);\n        if (last != '.' && last != '?' && last != '!') {\n            System.out.println(\"INVALID INPUT\");\n            return;\n        }\n        String clean = str.substring(0, str.length() - 1).trim();\n        String[] words = clean.split(\"\\\\s+\");\n        freq = 0;\n        for (String w : words) {\n            if (w.length() > 0 && isVowel(w.charAt(0)) && isVowel(w.charAt(w.length() - 1))) {\n                freq++;\n            }\n        }\n    }\n\n    void display() {\n        String clean = str.substring(0, str.length() - 1).trim();\n        String[] words = clean.split(\"\\\\s+\");\n        StringBuilder front = new StringBuilder();\n        StringBuilder rest = new StringBuilder();\n        for (String w : words) {\n            if (w.length() > 0 && isVowel(w.charAt(0)) && isVowel(w.charAt(w.length() - 1))) {\n                front.append(w).append(\" \");\n            } else {\n                rest.append(w).append(\" \");\n            }\n        }\n        System.out.println(\"ORIGINAL SENTENCE: \" + str);\n        System.out.println(\"NUMBER OF WORDS BEGINNING AND ENDING WITH A VOWEL = \" + freq);\n        System.out.println(\"REARRANGED SENTENCE: \" + (front.toString() + rest.toString()).trim());\n    }\n\n    public static void main(String[] args) {\n        VowelWord obj = new VowelWord();\n        obj.readStr();\n        obj.freq_vowel();\n        obj.display();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `str` | `String` | Stores input sentence in uppercase |\n| `freq` | `int` | Count of words starting and ending with vowel |\n| `words` | `String[]` | Array of extracted words |\n| `front, rest` | `StringBuilder` | Buffers for grouping rearranged words |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: Perimeter & Area]\n\nA superclass `Perimeter` stores `a` (length) and `b` (breadth) of a parallelogram, with `double calculate()` returning `2 * (a + b)` and `void show()` displaying `a`, `b`, and perimeter. Design a subclass `Area` with extra data member `h` (height) and `area` (`double`), constructor calling `super(x, y)`, `void doarea()` setting `area = b * h`, and overridden `void show()` calling `super.show()` and displaying `h` and `area`.",
+          "marks": 5,
+          "answer": "```java\nclass Perimeter {\n    double a, b;\n\n    Perimeter(double x, double y) {\n        a = x;\n        b = y;\n    }\n\n    double calculate() {\n        return 2.0 * (a + b);\n    }\n\n    void show() {\n        System.out.println(\"Length = \" + a + \", Breadth = \" + b);\n        System.out.println(\"Perimeter = \" + calculate());\n    }\n}\n\nclass Area extends Perimeter {\n    double h, area;\n\n    Area(double x, double y, double z) {\n        super(x, y);\n        h = z;\n    }\n\n    void doarea() {\n        area = b * h;\n    }\n\n    @Override\n    void show() {\n        super.show();\n        System.out.println(\"Height = \" + h + \", Area = \" + area);\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `a, b` | `double` | Length and breadth in superclass `Perimeter` |\n| `h, area` | `double` | Height and computed area in subclass `Area` |"
+        },
+        {
+          "q": "Question 10 [Linear Stack Implementation in Java]\n\nA class `Shelf` stores book IDs in a Stack of maximum capacity `100`. Given members `int st[]`, `int cap`, and `int top`, write the Java definitions for `void pushBook(int id)` and `int popBook()` handling overflow (`\"SHELF FULL\"`) and underflow (`-9999`).",
+          "marks": 5,
+          "answer": "```java\nclass Shelf {\n    int[] st;\n    int cap, top;\n\n    Shelf(int n) {\n        cap = n;\n        st = new int[cap];\n        top = -1;\n    }\n\n    void pushBook(int id) {\n        if (top == cap - 1) {\n            System.out.println(\"SHELF FULL\");\n        } else {\n            st[++top] = id;\n        }\n    }\n\n    int popBook() {\n        if (top == -1) {\n            return -9999;\n        }\n        return st[top--];\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `st` | `int[]` | Array implementing book Stack |\n| `cap` | `int` | Maximum stack capacity |\n| `top` | `int` | Index of top book ID (`-1` when empty) |"
+        },
+        {
+          "q": "Question 11 [Binary Tree Traversals & Complexity]\n\nAnswer the following for a Binary Tree:\n(a) Given the expression tree with root `*`, left subtree `(A + B)`, and right subtree `(C - D / E)` where `/` is the right child of `-`, write its **Preorder**, **Inorder**, and **Postorder** traversals.\n(b) State the height of this tree (root at level 0) and list all leaf nodes.",
+          "marks": 5,
+          "answer": "### (a) Binary Tree Traversals [3 Marks]\n- **Preorder (Root, Left, Right):** `* + A B - C / D E`\n- **Inorder (Left, Root, Right):** `A + B * C - D / E`\n- **Postorder (Left, Right, Root):** `A B + C D E / - *`\n\n### (b) Height & Leaf Nodes [2 Marks]\n- **Height (edge count from root `*` to deepest leaf `D` or `E`):** `3` (Path: `* → - → / → D`).\n- **Leaf Nodes:** `A`, `B`, `C`, `D`, `E`."
+        }
+      ]
+    }
+  ]
+}

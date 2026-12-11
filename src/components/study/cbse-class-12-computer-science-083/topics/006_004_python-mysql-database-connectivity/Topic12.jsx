@@ -8,6 +8,7 @@ import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import questions from "./topic12_files/topic12_questions";
 import noteText from "./topic12_files/topic12_note.txt?raw";
+import { MysqlTopicFooter, MysqlTopicNav } from "./mysqlConnectivityShared";
 
 export default function Topic12() {
   return (
@@ -27,6 +28,8 @@ export default function Topic12() {
           Quick Revision Sheets · Method Cheatsheets · Complete Exam Templates. Master this essential CBSE examination topic with verified Python-MySQL scripts, fetch methods, transaction control, and board exam question sets.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={12} />
 
       {/* 2. Teacher Note */}
       <section>
@@ -128,6 +131,8 @@ export default function Topic12() {
           title="Topic 12: Self-Evaluation & CBSE Board Pattern MCQ Challenge"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={12} />
     </div>
   );
 }

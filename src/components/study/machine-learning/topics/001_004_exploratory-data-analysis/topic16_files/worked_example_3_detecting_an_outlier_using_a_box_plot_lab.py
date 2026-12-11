@@ -1,77 +1,31 @@
 """
-=============================================================================
-TOPIC 16: WORKED EXAMPLE 3: DETECTING AN OUTLIER USING A BOX PLOT
-Module: Exploratory Data Analysis (Slug: 001_004_exploratory-data-analysis)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 3: Detecting an outlier using a box plot.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+TOPIC 16: WORKED EXAMPLE 3 — STEP-BY-STEP BOX PLOT OUTLIER PROOF
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic16LabEngine:
-    """
-    Simulation engine for Worked Example 3: Detecting an outlier using a box plot in Exploratory Data Analysis.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+DATA = [28, 15, 62, 22, 19, 12, 24, 25, 16, 21, 18]  # Unsorted raw latencies (ms)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 3: Detecting an outlier using a box plot",
-            "module": "Exploratory Data Analysis",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def linear_quantile(s, q):
+    pos = (len(s) - 1) * q
+    lo, hi = math.floor(pos), math.ceil(pos)
+    return float(s[lo]) if lo == hi else s[lo] + (pos - lo) * (s[hi] - s[lo])
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 16)")
-    print("WORKED EXAMPLE 3: DETECTING AN OUTLIER USING A BOX PLOT")
-    print("Module: Exploratory Data Analysis")
-    print("=" * 80)
-    
-    lab = Topic16LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def step_by_step_proof(raw):
+    s = sorted(raw)
+    print("Step 1 (Sorted):", s)
+    q1 = linear_quantile(s, 0.25)
+    med = linear_quantile(s, 0.50)
+    q3 = linear_quantile(s, 0.75)
+    iqr = q3 - q1
+    mild_lo, mild_hi = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+    ext_lo, ext_hi = q1 - 3.0 * iqr, q3 + 3.0 * iqr
+    inliers = [x for x in s if mild_lo <= x <= mild_hi]
+    outliers = [x for x in s if x < mild_lo or x > mild_hi]
+
+    print(f"Step 2 (Quartiles): Q1={q1:.2f}, Median={med:.2f}, Q3={q3:.2f}, IQR={iqr:.2f}")
+    print(f"Step 3 (1.5x Fences): [{mild_lo:.2f}, {mild_hi:.2f}] | 3.0x Fences: [{ext_lo:.2f}, {ext_hi:.2f}]")
+    print(f"Step 4 (Whiskers): Lower={min(inliers)}, Upper={max(inliers)} | Flagged Outliers={outliers}")
 
 if __name__ == "__main__":
-    run_laboratory()
+    step_by_step_proof(DATA)

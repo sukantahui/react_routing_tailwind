@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-06",
+  "title": "ISC Class XII Sample Paper 6 – Full Adder & Subtractor, Evil/Odious Number, Palindrome Words & Linked List (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 6/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Cardinal SOP form of maxterm list `F(A, B, C) = Π(1, 3, 5, 7)` is:\n(a) `Σ(0, 2, 4, 6)`\n(b) `Σ(1, 3, 5, 7)`\n(c) `Σ(0, 1, 2, 3)`\n(d) `Σ(4, 5, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Σ(0, 2, 4, 6)`**"
+        },
+        {
+          "q": "(ii) In a Circular Queue of capacity `N`, overflow occurs when:\n(a) `rear == N - 1`\n(b) `(rear + 1) % N == front`\n(c) `front == rear`\n(d) `front == -1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(rear + 1) % N == front`**"
+        },
+        {
+          "q": "(iii) Which Binary Tree traversal visits nodes in Left → Right → Root order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Postorder**"
+        },
+        {
+          "q": "(iv) Best-case time complexity of Insertion Sort on an already sorted array of size `n` is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**"
+        },
+        {
+          "q": "(v) How many selection lines are needed for a 16-to-1 Multiplexer?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `4`**"
+        },
+        {
+          "q": "(vi) Which member of a superclass is NOT inherited by its subclass in Java?\n(a) `public` methods\n(b) `protected` fields\n(c) Constructors\n(d) Default methods in same package",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Constructors**"
+        },
+        {
+          "q": "(vii) If `p = true` and `q = false`, then `¬(p ∧ q)` evaluates to:\n(a) `true`\n(b) `false`\n(c) Contingent\n(d) Invalid",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `true`**"
+        },
+        {
+          "q": "(viii) Which pointer field terminates the final node of a Singly Linked List?\n(a) `null`\n(b) `head`\n(c) `-1`\n(d) `this`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `null`**"
+        },
+        {
+          "q": "(ix) A Full Adder requires how many Half Adders and OR gates?\n(a) 1 HA + 1 OR\n(b) 2 HA + 1 OR\n(c) 2 HA + 2 OR\n(d) 3 HA + 1 OR",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 2 HA + 1 OR**"
+        },
+        {
+          "q": "(x) **Assertion (A):** In Java, `super()` must be the last statement inside a subclass constructor.\n**Reason (R):** The superclass state must be initialized before the subclass body executes.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) A is false but R is true** (`super()` must be the **first** statement.)"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(X - Y) ^ Z + W * V` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `X Y - Z ^ W V * +`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..3][0..4]` occupies `8` bytes/element in **Column-Major Order** with Base `2400`. Find `Address(ARR[2][3])`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- Offset = `14`\n- Address = `2400 + 8 × 14 = 2512`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint f(int a, int b) {\n    if (a < b) return a;\n    return f(a - b, b);\n}\n// Call: f(17, 5)\n```",
+          "marks": 2,
+          "answer": "**Output:** `2`\n\n`17 → 12 → 7 → 2` (`17 % 5 = 2`)."
+        },
+        {
+          "q": "(iv) Convert `F(A, B, C) = Π(0, 2, 5, 7)` into Cardinal SOP form.",
+          "marks": 2,
+          "answer": "**Cardinal SOP:** `F(A, B, C) = Σ(1, 3, 4, 6)`"
+        },
+        {
+          "q": "(v) Differentiate between `equals()` and `==` for Java `String` comparison.",
+          "marks": 2,
+          "answer": "- `==` compares **object memory references**.\n- `.equals()` compares **actual character sequence values**."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(1, 3, 5, 7, 12, 13, 14, 15)` using a 4-variable K-Map.\n(b) State the logic gate counts inside a **Full Subtractor** built from two Half Subtractors.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | 0 (0) | **1** (m1) | **1** (m3) | 0 (2) |\n| **A'B (01)** | 0 (4) | **1** (m5) | **1** (m7) | 0 (6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | **1** (m15) | **1** (m14) |\n| **AB' (10)** | 0 (8) | 0 (9) | 0 (11) | 0 (10) |\n\n- **Quad 1** `(m₁, m₃, m₅, m₇)` = `A'D`\n- **Quad 2** `(m₁₂, m₁₃, m₁₄, m₁₅)` = `AB`\n\n**Minimal SOP:** `F(A, B, C, D) = A'D + AB`\n\n### (b) Full Subtractor Circuit [4 Marks]\nRequires **2 Half Subtractors + 1 OR gate** (`Cout_Borrow = B1 + B2`)."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(1, 3, 5, 7, 9, 11, 13, 15)` using a POS K-Map.\n(b) Simplify `(p ∨ q) ∧ (p ∨ ¬q)` using Distributive and Complement laws.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | 1 (0) | **0** (M1) | **0** (M3) | 1 (2) |\n| **P'Q (01)** | 1 (4) | **0** (M5) | **0** (M7) | 1 (6) |\n| **PQ (11)** | 1 (12) | **0** (M13) | **0** (M15) | 1 (14) |\n| **PQ' (10)** | 1 (8) | **0** (M9) | **0** (M11) | 1 (10) |\n\n- **Octet** `(M₁, M₃, M₅, M₇, M₉, M₁₁, M₁₃, M₁₅)` = `S'`\n\n**Minimal POS:** `F(P, Q, R, S) = S'`\n\n### (b) Algebraic Simplification [4 Marks]\n`p ∨ (q ∧ ¬q) = p ∨ False = p`."
+        },
+        {
+          "q": "Question 5 [4-bit Parallel Adder Concept]\n\nExplain how 1 Half Adder and 3 Full Adders are chained to add two 4-bit binary numbers.",
+          "marks": 10,
+          "answer": "LSB stage (`A₀, B₀`) has no `Cin`, so a Half Adder gives `S₀, C₀`. Carry `Cᵢ` ripples sequentially into the `Cin` of the next Full Adder (`A₁B₁C₀`, `A₂B₂C₁`, `A₃B₃C₂`)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Evil & Odious Classifier (`BinParity`)]\n\nAn **Evil** number has even `1`s in binary; an **Odious** number has odd `1`s. Write a recursive method `int countOnes(int n)` and classify `n`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class BinParity {\n    static int countOnes(int n) {\n        if (n == 0) return 0;\n        return (n % 2) + countOnes(n / 2);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int ones = countOnes(n);\n        System.out.println(\"Ones in binary = \" + ones);\n        System.out.println(ones % 2 == 0 ? \"EVIL NUMBER\" : \"ODIOUS NUMBER\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Triangular Matrix Classifier]\n\nInput `A[N][N]` and verify if it is Upper Triangular, Lower Triangular, Diagonal, or None.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class TriangularCheck {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt();\n        int[][] A = new int[N][N];\n        boolean upper = true, lower = true;\n        for (int i = 0; i < N; i++) {\n            for (int j = 0; j < N; j++) {\n                A[i][j] = sc.nextInt();\n                if (i > j && A[i][j] != 0) upper = false;\n                if (i < j && A[i][j] != 0) lower = false;\n            }\n        }\n        if (upper && lower) System.out.println(\"DIAGONAL MATRIX\");\n        else if (upper) System.out.println(\"UPPER TRIANGULAR\");\n        else if (lower) System.out.println(\"LOWER TRIANGULAR\");\n        else System.out.println(\"GENERAL MATRIX\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Word Reverser (`WordFlip`)]\n\nRead a sentence and print a new sentence where each word's letters are reversed while keeping word positions unchanged (e.g. `\"JAVA CODE\"` → `\"AVAJ EDOC\"`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class WordFlip {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().trim().split(\"\\\\s+\");\n        StringBuilder out = new StringBuilder();\n        for (String w : words) {\n            out.append(new StringBuilder(w).reverse()).append(\" \");\n        }\n        System.out.println(out.toString().trim());\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Vehicle` & `Car`]\n\nSuperclass `Vehicle` (`regNo, brand`); subclass `Car` (`fuelType, mileage`) overrides `display()`.",
+          "marks": 5,
+          "answer": "```java\nclass Vehicle {\n    String regNo, brand;\n    Vehicle(String r, String b) { regNo = r; brand = b; }\n    void display() { System.out.println(brand + \" (\" + regNo + \")\"); }\n}\nclass Car extends Vehicle {\n    String fuelType; double mileage;\n    Car(String r, String b, String f, double m) { super(r, b); fuelType = f; mileage = m; }\n    void display() { super.display(); System.out.println(fuelType + \", \" + mileage + \" kmpl\"); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Insert at End of Single Linked List]\n\nWrite `Node insertEnd(Node start, int x)` handling `start == null`.",
+          "marks": 5,
+          "answer": "```java\nNode insertEnd(Node start, int x) {\n    Node temp = new Node(); temp.data = x; temp.link = null;\n    if (start == null) return temp;\n    Node p = start;\n    while (p.link != null) p = p.link;\n    p.link = temp;\n    return start;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Prefix to Infix Evaluation]\n\nEvaluate the prefix expression `+ * 5 3 - 9 4` step-by-step using right-to-left stack scanning.",
+          "marks": 5,
+          "answer": "Scan right-to-left: `4, 9` → `-` gives `9-4 = 5`; `3, 5` → `*` gives `5*3 = 15`; `+` gives `15 + 5 = 20`."
+        }
+      ]
+    }
+  ]
+}

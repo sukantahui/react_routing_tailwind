@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-09",
+  "title": "ISC Class XII Sample Paper 9 – Canonical SOP/POS Conversion, Special Number, Anagram Check & Abstract Class (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 9/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) If `p = true` and `q = false`, then `¬(p ∧ q)` evaluates to:\n(a) `true`\n(b) `false`\n(c) Contingent\n(d) Invalid",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `true`**"
+        },
+        {
+          "q": "(ii) Which pointer field terminates the final node of a Singly Linked List?\n(a) `null`\n(b) `head`\n(c) `-1`\n(d) `this`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `null`**"
+        },
+        {
+          "q": "(iii) A Full Adder requires how many Half Adders and OR gates?\n(a) 1 HA + 1 OR\n(b) 2 HA + 1 OR\n(c) 2 HA + 2 OR\n(d) 3 HA + 1 OR",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 2 HA + 1 OR**"
+        },
+        {
+          "q": "(iv) **Assertion (A):** In Java, `super()` must be the last statement inside a subclass constructor.\n**Reason (R):** The superclass state must be initialized before the subclass body executes.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) A is false but R is true** (`super()` must be the **first** statement.)"
+        },
+        {
+          "q": "(v) Which operator has the highest precedence during Infix-to-Postfix conversion?\n(a) `+`\n(b) `*`\n(c) `^` (Exponentiation)\n(d) `/`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `^` (Exponentiation)**"
+        },
+        {
+          "q": "(vi) How many nodes exist in a Full Binary Tree of height `4` (root at level `0`)?\n(a) `15`\n(b) `16`\n(c) `31`\n(d) `32`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `31`** (`2^(4+1) - 1 = 31`)"
+        },
+        {
+          "q": "(vii) Boolean De Morgan's Law states `(A + B')'` equals:\n(a) `A' · B`\n(b) `A · B'`\n(c) `A' + B`\n(d) `A' · B'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A' · B`**"
+        },
+        {
+          "q": "(viii) Which Boolean law states that `X + (X · Y) = X`?\n(a) Associative Law\n(b) Absorption Law\n(c) Commutative Law\n(d) Involution Law",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Absorption Law**"
+        },
+        {
+          "q": "(ix) **Assertion (A):** Every concrete subclass of an `abstract` class must implement all inherited abstract methods.\n**Reason (R):** Otherwise the subclass itself must be declared `abstract`.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(x) What is the dual of `A · (B + 0) = A`?\n(a) `A + (B · 1) = A`\n(b) `A + (B · 0) = A`\n(c) `A' + (B · 1) = A'`\n(d) `A · (B + 1) = A`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A + (B · 1) = A`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A + B) * C + D ^ E` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B + C * D E ^ +`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..9][0..4]` occupies `4` bytes/element in **Row-Major Order** with Base `3600`. Find `Address(ARR[7][2])`.",
+          "marks": 2,
+          "answer": "**Row-Major Calculation:**\n- Offset = `37`\n- Address = `3600 + 4 × 37 = 3748`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint countEven(int n) {\n    if (n == 0) return 0;\n    int d = n % 10;\n    return (d % 2 == 0 ? 1 : 0) + countEven(n / 10);\n}\n// Call: countEven(48321)\n```",
+          "marks": 2,
+          "answer": "**Output:** `3`\n\nEven digits `4, 8, 2` ⇒ returns `3`."
+        },
+        {
+          "q": "(iv) State Converse and Contrapositive of `\"If n is even, then n² is divisible by 4\"`.",
+          "marks": 2,
+          "answer": "- **Converse:** If `n²` is divisible by 4, then `n` is even.\n- **Contrapositive:** If `n²` is not divisible by 4, then `n` is not even."
+        },
+        {
+          "q": "(v) Differentiate between Best-Case and Worst-Case Time Complexity with Linear Search.",
+          "marks": 2,
+          "answer": "- **Best-case `O(1)`:** Target found at index `0`.\n- **Worst-case `O(n)`:** Target at index `n-1` or absent."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(2, 3, 4, 5, 12, 13, 14, 15)` using a 4-variable K-Map.\n(b) Convert `F(A, B, C) = A + B'·C` into its **Canonical SOP** expression.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | 0 (0) | 0 (1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | **1** (m5) | 0 (7) | 0 (6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | **1** (m15) | **1** (m14) |\n| **AB' (10)** | 0 (8) | 0 (9) | 0 (11) | 0 (10) |\n\n- **Pair** `(m₂, m₃)` = `A'B'C`\n- **Pair** `(m₄, m₅)` = `A'BC'`\n- **Quad** `(m₁₂, m₁₃, m₁₄, m₁₅)` = `AB`\n\n**Minimal SOP:** `F(A, B, C, D) = A'B'C + A'BC' + AB`\n\n### (b) Canonical SOP Conversion [4 Marks]\n`A(B+B')(C+C') + (A+A')B'C` = `Σ(1, 4, 5, 6, 7)`."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 2, 3, 8, 9, 10, 11)` using a POS K-Map.\n(b) Distinguish between `p ⇒ q` and `p ⇔ q`.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | 1 (4) | 1 (5) | 1 (7) | 1 (6) |\n| **PQ (11)** | 1 (12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | **0** (M9) | **0** (M11) | **0** (M10) |\n\n- **Octet** `(M₀, M₁, M₂, M₃, M₈, M₉, M₁₀, M₁₁)` = `Q`\n\n**Minimal POS:** `F(P, Q, R, S) = Q`\n\n### (b) Implication vs Biconditional [4 Marks]\n`p ⇒ q` is false ONLY when `p=T, q=F`. `p ⇔ q` is true ONLY when `p` and `q` share identical truth values."
+        },
+        {
+          "q": "Question 5 [4-to-1 MUX Parity Function]\n\nSynthesize `F(A, B, C) = A ⊕ B ⊕ C = Σ(1, 2, 4, 7)` using a 4:1 MUX (`S₁=A, S₀=B`).",
+          "marks": 10,
+          "answer": "Inputs: `I₀ = C`, `I₁ = C'`, `I₂ = C'`, `I₃ = C`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Special / Krishnamurthy Numbers (`SpecialNum`)]\n\nWrite a Java program with recursive `int fact(int d)` to display all **Special Numbers** between `1` and `100000` (where sum of factorials of digits equals number, e.g., `145`).",
+          "marks": 10,
+          "answer": "```java\npublic class SpecialNum {\n    static int fact(int d) { return (d <= 1) ? 1 : d * fact(d - 1); }\n    public static void main(String[] args) {\n        for (int n = 1; n <= 100000; n++) {\n            int t = n, s = 0;\n            while (t > 0) { s += fact(t % 10); t /= 10; }\n            if (s == n) System.out.print(n + \" \");\n        }\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Matrix Addition & Trace (`MatrixOps`)]\n\nAccept two `M × N` matrices `A` and `B`, store their sum in `C`, and display `C`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class MatrixOps {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt(), N = sc.nextInt();\n        int[][] A = new int[M][N], B = new int[M][N], C = new int[M][N];\n        for (int i = 0; i < M; i++) for (int j = 0; j < N; j++) A[i][j] = sc.nextInt();\n        for (int i = 0; i < M; i++) for (int j = 0; j < N; j++) { B[i][j] = sc.nextInt(); C[i][j] = A[i][j] + B[i][j]; }\n        for (int[] row : C) { for (int x : row) System.out.print(x + \"\\t\"); System.out.println(); }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Anagram Checker (`Anagram`)]\n\nWrite a Java program to check whether two entered words/phrases (ignoring spaces and case) are **Anagrams** (e.g., `\"LISTEN\"` and `\"SILENT\"`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\nimport java.util.Arrays;\n\npublic class Anagram {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        char[] a = sc.nextLine().replaceAll(\"\\\\s+\", \"\").toUpperCase().toCharArray();\n        char[] b = sc.nextLine().replaceAll(\"\\\\s+\", \"\").toUpperCase().toCharArray();\n        Arrays.sort(a); Arrays.sort(b);\n        System.out.println(Arrays.equals(a, b) ? \"ANAGRAMS\" : \"NOT ANAGRAMS\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Abstract Class `Transport` & Subclass `Metro`]\n\nDefine abstract class `Transport` with `abstract double calcFare(int km)` implemented by `Metro` (`base Rs.10 + Rs.2.5/km`).",
+          "marks": 5,
+          "answer": "```java\nabstract class Transport { abstract double calcFare(int km); }\nclass Metro extends Transport {\n    double calcFare(int km) { return 10.0 + 2.5 * km; }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linked List Reverse Traversal (Recursive)]\n\nWrite a recursive method `void printReverse(Node head)` that prints list data from tail to head.",
+          "marks": 5,
+          "answer": "```java\nvoid printReverse(Node head) {\n    if (head == null) return;\n    printReverse(head.link);\n    System.out.print(head.data + \" \");\n}\n```"
+        },
+        {
+          "q": "Question 11 [Time Complexity of Sorting & Stack Ops]\n\nState the worst-case time complexity of Selection Sort, Insertion Sort, and Stack `push()`.",
+          "marks": 5,
+          "answer": "Selection Sort: `O(n²)`; Insertion Sort: `O(n²)`; Stack `push()`: `O(1)`."
+        }
+      ]
+    }
+  ]
+}

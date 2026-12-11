@@ -1,77 +1,24 @@
 """
-=============================================================================
-TOPIC 4: MINIMUM AND MAXIMUM VALUES
-Module: Exploratory Data Analysis (Slug: 001_004_exploratory-data-analysis)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Minimum and maximum values.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+TOPIC 4: MINIMUM AND MAXIMUM VALUES — PURE PYTHON LAB
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 """
+READINGS = [
+    ("Sensor-01", 26.4), ("Sensor-02", 28.1), ("Sensor-03", -999.0),
+    ("Sensor-04", 31.2), ("Sensor-05", 29.8), ("Sensor-06", 27.5),
+]
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def audit_extrema_and_scale(records):
+    valid = [(sid, v) for sid, v in records if 0.0 <= v <= 60.0]
+    faulty = [(sid, v) for sid, v in records if not (0.0 <= v <= 60.0)]
+    min_rec = min(valid, key=lambda x: x[1])
+    max_rec = max(valid, key=lambda x: x[1])
+    lo, hi = min_rec[1], max_rec[1]
+    span = hi - lo
+    scaled = [(sid, round((v - lo) / span, 3)) for sid, v in valid]
 
-class Topic4LabEngine:
-    """
-    Simulation engine for Minimum and maximum values in Exploratory Data Analysis.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Minimum and maximum values",
-            "module": "Exploratory Data Analysis",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("MINIMUM AND MAXIMUM VALUES")
-    print("Module: Exploratory Data Analysis")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+    print(f"Faulty out-of-bounds records: {faulty}")
+    print(f"Valid Min={min_rec} | Valid Max={max_rec} | Span={span:.2f}")
+    print(f"Min-Max Normalized [0..1]   : {scaled}")
 
 if __name__ == "__main__":
-    run_laboratory()
+    audit_extrema_and_scale(READINGS)

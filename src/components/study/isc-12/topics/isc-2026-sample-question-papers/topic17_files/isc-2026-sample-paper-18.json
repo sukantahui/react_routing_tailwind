@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-18",
+  "title": "ISC Class XII Sample Paper 18 – Syllogism & Inference Laws, Pronic/Mobius Number, Matrix Transpose & Tree Traversals (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 18/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) **Assertion (A):** Strings created with `String s = \"JAVA\";` cannot be altered in-place.\n**Reason (R):** `String` objects in Java are immutable.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(ii) Cardinal SOP form of maxterm list `F(A, B, C) = Π(1, 3, 5, 7)` is:\n(a) `Σ(0, 2, 4, 6)`\n(b) `Σ(1, 3, 5, 7)`\n(c) `Σ(0, 1, 2, 3)`\n(d) `Σ(4, 5, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Σ(0, 2, 4, 6)`**"
+        },
+        {
+          "q": "(iii) In a Circular Queue of capacity `N`, overflow occurs when:\n(a) `rear == N - 1`\n(b) `(rear + 1) % N == front`\n(c) `front == rear`\n(d) `front == -1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(rear + 1) % N == front`**"
+        },
+        {
+          "q": "(iv) Which Binary Tree traversal visits nodes in Left → Right → Root order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Postorder**"
+        },
+        {
+          "q": "(v) Best-case time complexity of Insertion Sort on an already sorted array of size `n` is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**"
+        },
+        {
+          "q": "(vi) How many selection lines are needed for a 16-to-1 Multiplexer?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `4`**"
+        },
+        {
+          "q": "(vii) Which member of a superclass is NOT inherited by its subclass in Java?\n(a) `public` methods\n(b) `protected` fields\n(c) Constructors\n(d) Default methods in same package",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Constructors**"
+        },
+        {
+          "q": "(viii) If `p = true` and `q = false`, then `¬(p ∧ q)` evaluates to:\n(a) `true`\n(b) `false`\n(c) Contingent\n(d) Invalid",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `true`**"
+        },
+        {
+          "q": "(ix) Which pointer field terminates the final node of a Singly Linked List?\n(a) `null`\n(b) `head`\n(c) `-1`\n(d) `this`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `null`**"
+        },
+        {
+          "q": "(x) A Full Adder requires how many Half Adders and OR gates?\n(a) 1 HA + 1 OR\n(b) 2 HA + 1 OR\n(c) 2 HA + 2 OR\n(d) 3 HA + 1 OR",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 2 HA + 1 OR**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `A + B * (C - D) / E` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B C D - * E / +`"
+        },
+        {
+          "q": "(ii) Array `ARR[1..8][1..5]` occupies `2` bytes/element in **Column-Major Order** with Base `2600`. Find `Address(ARR[6][4])`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- Offset = `29`\n- Address = `2600 + 2 × 29 = 2658`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint fibSum(int n) {\n    if (n <= 0) return 0;\n    return n + fibSum(n - 2);\n}\n// Call: fibSum(9)\n```",
+          "marks": 2,
+          "answer": "**Output:** `25`\n\n`9 + 7 + 5 + 3 + 1 = 25`."
+        },
+        {
+          "q": "(iv) Write the Dual and Complement of `A + (B · 0) = A`.",
+          "marks": 2,
+          "answer": "- **Dual:** `A · (B + 1) = A`\n- **Complement of LHS:** `A' · (B' + 1) = A'`"
+        },
+        {
+          "q": "(v) Mention two differences between Binary Tree Internal Nodes and External (Leaf) Nodes.",
+          "marks": 2,
+          "answer": "1. Internal nodes have degree `1` or `2`; External nodes have degree `0`.\n2. Root is always internal (if tree has >1 node); leaves sit at paths' ends."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 4, 8, 12, 13, 14, 15)` using a 4-variable K-Map.\n(b) Differentiate between an **Active-LOW** NAND gate and NOR gate.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | 0 (1) | 0 (3) | 0 (2) |\n| **A'B (01)** | **1** (m4) | 0 (5) | 0 (7) | 0 (6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | **1** (m15) | **1** (m14) |\n| **AB' (10)** | **1** (m8) | 0 (9) | 0 (11) | 0 (10) |\n\n- **Quad 1** `(m₀, m₄, m₈, m₁₂)` = `C'D'`\n- **Quad 2** `(m₁₂, m₁₃, m₁₄, m₁₅)` = `AB`\n\n**Minimal SOP:** `F(A, B, C, D) = C'D' + AB`\n\n### (b) Gate Complementarity [4 Marks]\nNAND outputs `0` only when all inputs are `1`; NOR outputs `1` only when all inputs are `0`."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)` using a POS K-Map.\n(b) Define Syllogism with a valid logical deduction example.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | **0** (M7) | **0** (M6) |\n| **PQ (11)** | 1 (12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | **0** (M9) | **0** (M11) | **0** (M10) |\n\n- **Octet 1** `(M₀..M₇)` = `P`\n- **Octet 2** `(M₀..M₃, M₈..M₁₁)` = `Q`\n\n**Minimal POS:** `F(P, Q, R, S) = P · Q`\n\n### (b) Syllogism [4 Marks]\nIf `A ⇒ B` and `B ⇒ C`, then `A ⇒ C`."
+        },
+        {
+          "q": "Question 5 [Binary Subtractor Borrow Proof]\n\nDerive `Bout = A'·B + A'·Bin + B·Bin` from the Full Subtractor truth table.",
+          "marks": 10,
+          "answer": "From minterms `m₁(001), m₂(010), m₃(011), m₇(111)`, K-Map groups yield `A'B + A'Bin + BBin`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Pronic Number (`PronicCheck`)]\n\nA **Pronic Number** is the product of two consecutive integers `k × (k + 1)` (e.g., `6 = 2×3`, `42 = 6×7`). Write a Java program to print all Pronic numbers up to `N`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PronicCheck {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt();\n        for (int k = 0; k * (k + 1) <= N; k++) System.out.print((k * (k + 1)) + \" \");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Identity Matrix Checker (`IdMatrix`)]\n\nAccept `A[N][N]` and check if it is an **Identity Matrix** (`1` on main diagonal, `0` everywhere else).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class IdMatrix {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt(); boolean id = true;\n        for (int i = 0; i < N; i++) {\n            for (int j = 0; j < N; j++) {\n                int x = sc.nextInt();\n                if ((i == j && x != 1) || (i != j && x != 0)) id = false;\n            }\n        }\n        System.out.println(id ? \"IDENTITY MATRIX\" : \"NOT AN IDENTITY MATRIX\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Word Edge Swapper (`EdgeSwap`)]\n\nFor each word in a sentence, swap its first and last letters (leaving 1-letter words intact).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class EdgeSwap {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().trim().split(\"\\\\s+\");\n        for (String w : words) {\n            if (w.length() > 1) w = w.charAt(w.length() - 1) + w.substring(1, w.length() - 1) + w.charAt(0);\n            System.out.print(w + \" \");\n        }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Interface `Printable` & Invoice]\n\nImplement interface `Printable { void printSlip(); }` in class `FeeSlip`.",
+          "marks": 5,
+          "answer": "```java\ninterface Printable { void printSlip(); }\nclass FeeSlip implements Printable {\n    String stu; double fee;\n    FeeSlip(String s, double f) { stu = s; fee = f; }\n    public void printSlip() { System.out.println(stu + \" Fee Paid: Rs. \" + fee); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linked List Count Odd Nodes]\n\nWrite `int countOdd(Node head)` counting nodes storing odd integers.",
+          "marks": 5,
+          "answer": "```java\nint countOdd(Node head) {\n    int c = 0;\n    for (Node p = head; p != null; p = p.link) if (p.data % 2 != 0) c++;\n    return c;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Inorder & Postorder Check]\n\nWrite Inorder and Postorder traversals of a tree with root `M`, left child `A`, and right child `Z`.",
+          "marks": 5,
+          "answer": "**Inorder:** `A M Z`, **Postorder:** `A Z M`."
+        }
+      ]
+    }
+  ]
+}

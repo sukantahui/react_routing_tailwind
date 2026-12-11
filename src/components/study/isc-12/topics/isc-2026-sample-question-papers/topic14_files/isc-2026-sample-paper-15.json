@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-15",
+  "title": "ISC Class XII Sample Paper 15 – Octal-to-Binary & BCD Adder, Goldbach Conjecture, Vowel Rearrange & Deque (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 15/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) A 3-to-8 Binary Decoder converts `3` input lines into how many mutually exclusive output lines?\n(a) `2`\n(b) `3`\n(c) `6`\n(d) `8`",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) `8`**"
+        },
+        {
+          "q": "(ii) Worst-case time complexity of Binary Search on `n` sorted integers is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `O(log n)`**"
+        },
+        {
+          "q": "(iii) Which keyword allows a Java class to realize multiple Interfaces?\n(a) `extends`\n(b) `implements`\n(c) `super`\n(d) `abstract`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `implements`**"
+        },
+        {
+          "q": "(iv) The contrapositive of the implication `P ⇒ Q` is:\n(a) `Q ⇒ P`\n(b) `¬P ⇒ ¬Q`\n(c) `¬Q ⇒ ¬P`\n(d) `P ∧ ¬Q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `¬Q ⇒ ¬P`**"
+        },
+        {
+          "q": "(v) Out-degree of any external (leaf) node in a Binary Tree is always:\n(a) `2`\n(b) `1`\n(c) `0`\n(d) `n`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0`**"
+        },
+        {
+          "q": "(vi) Which universal gate forms an inverter (`A'`) when both inputs are tied together?\n(a) NAND only\n(b) NOR only\n(c) Either NAND or NOR\n(d) XOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Either NAND or NOR**"
+        },
+        {
+          "q": "(vii) **Assertion (A):** Strings created with `String s = \"JAVA\";` cannot be altered in-place.\n**Reason (R):** `String` objects in Java are immutable.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(viii) Cardinal SOP form of maxterm list `F(A, B, C) = Π(1, 3, 5, 7)` is:\n(a) `Σ(0, 2, 4, 6)`\n(b) `Σ(1, 3, 5, 7)`\n(c) `Σ(0, 1, 2, 3)`\n(d) `Σ(4, 5, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Σ(0, 2, 4, 6)`**"
+        },
+        {
+          "q": "(ix) In a Circular Queue of capacity `N`, overflow occurs when:\n(a) `rear == N - 1`\n(b) `(rear + 1) % N == front`\n(c) `front == rear`\n(d) `front == -1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(rear + 1) % N == front`**"
+        },
+        {
+          "q": "(x) Which Binary Tree traversal visits nodes in Left → Right → Root order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Postorder**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(P + Q) ^ R - S * T` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `P Q + R ^ S T * -`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..5][0..3]` occupies `8` bytes/element in **Row-Major Order** with Base `7000`. Find `Address(ARR[4][2])`.",
+          "marks": 2,
+          "answer": "**Row-Major Calculation:**\n- Offset = `18`\n- Address = `7000 + 8 × 18 = 7144`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint sumPow(int b, int e) {\n    if (e == 0) return 1;\n    return b * sumPow(b, e - 1);\n}\n// Call: sumPow(3, 4)\n```",
+          "marks": 2,
+          "answer": "**Output:** `81`\n\n`3⁴ = 81`."
+        },
+        {
+          "q": "(iv) Simplify `(X + Y) · (X + Y')` using Boolean laws.",
+          "marks": 2,
+          "answer": "`X + (Y · Y')` *(Distributive)* = `X + 0` *(Complement)* = `X` *(Identity)*."
+        },
+        {
+          "q": "(v) State one key advantage of a Linked List over an Array and vice versa.",
+          "marks": 2,
+          "answer": "- **Linked List:** Dynamic memory allocation and `O(1)` head/middle insertion.\n- **Array:** `O(1)` direct random index access (`arr[i]`)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(1, 3, 5, 7, 9, 11, 13, 15)` using a 4-variable K-Map.\n(b) Differentiate between Binary-to-Octal conversion and Octal-to-Binary Encoder circuits.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | 0 (0) | **1** (m1) | **1** (m3) | 0 (2) |\n| **A'B (01)** | 0 (4) | **1** (m5) | **1** (m7) | 0 (6) |\n| **AB (11)** | 0 (12) | **1** (m13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | 0 (8) | **1** (m9) | **1** (m11) | 0 (10) |\n\n- **Octet** `(m₁, m₃, m₅, m₇, m₉, m₁₁, m₁₃, m₁₅)` = `D`\n\n**Minimal SOP:** `F(A, B, C, D) = D`\n\n### (b) 8-to-3 Encoder [4 Marks]\n8 active-one inputs `D₀..D₇` yield 3 binary lines via 3 OR gates."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 2, 3, 4, 6, 8, 10)` using a POS K-Map.\n(b) Negate the compound statement `\"It is cold and it is raining\"` using De Morgan's Law.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | **0** (M4) | 1 (5) | 1 (7) | **0** (M6) |\n| **PQ (11)** | 1 (12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | 1 (9) | 1 (11) | **0** (M10) |\n\n- **Quad 1** `(M₀, M₁, M₂, M₃)` = `(P + Q)`\n- **Quad 2** `(M₀, M₂, M₄, M₆)` = `(P + S)`\n- **Quad 3** `(M₀, M₂, M₈, M₁₀)` = `(Q + S)`\n\n**Minimal POS:** `F(P, Q, R, S) = (P + Q) · (P + S) · (Q + S)`\n\n### (b) Negation [4 Marks]\n\"It is not cold **or** it is not raining\" (`¬p ∨ ¬q`)."
+        },
+        {
+          "q": "Question 5 [Full Adder Using NAND Gates / HA]\n\nWrite Boolean formulas for `Sum` and `Cout` of a Full Adder in terms of Half Adder intermediates `(S₁, C₁)`.",
+          "marks": 10,
+          "answer": "`Sum = S₁ ⊕ Cin` and `Cout = C₁ + S₁ · Cin`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Goldbach Range (`GoldbachPairs`)]\n\nAccept even integer `N` (`6 < N < 60`) and display all odd prime pairs `(p, q)` such that `p + q = N`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class GoldbachPairs {\n    static boolean prime(int x) { if (x < 2) return false; for (int i = 2; i * i <= x; i++) if (x % i == 0) return false; return true; }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt();\n        for (int p = 3; p <= N / 2; p += 2) if (prime(p) && prime(N - p)) System.out.println(p + \" + \" + (N - p));\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Row Max & Column Min Table (`RowMaxColMin`)]\n\nRead matrix `A[M][N]`, print the maximum value of each row and minimum value of each column.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class RowMaxColMin {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt(), N = sc.nextInt();\n        int[][] A = new int[M][N];\n        for (int i = 0; i < M; i++) {\n            int rMax = Integer.MIN_VALUE;\n            for (int j = 0; j < N; j++) { A[i][j] = sc.nextInt(); rMax = Math.max(rMax, A[i][j]); }\n            System.out.println(\"Row \" + i + \" Max = \" + rMax);\n        }\n        for (int j = 0; j < N; j++) {\n            int cMin = Integer.MAX_VALUE;\n            for (int i = 0; i < M; i++) cMin = Math.min(cMin, A[i][j]);\n            System.out.println(\"Col \" + j + \" Min = \" + cMin);\n        }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Word Rearranger (`SplitVC`)]\n\nRearrange every word in a sentence so its vowels precede its consonants, keeping word order intact.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SplitVC {\n    static String rearrange(String w) {\n        StringBuilder v = new StringBuilder(), c = new StringBuilder();\n        for (char ch : w.toCharArray()) if (\"AEIOUaeiou\".indexOf(ch) != -1) v.append(ch); else c.append(ch);\n        return v.toString() + c.toString();\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().trim().split(\"\\\\s+\");\n        for (String w : words) System.out.print(rearrange(w) + \" \");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Point` & `Point3D`]\n\nSuperclass `Point` (`x, y`); subclass `Point3D` (`z`) computes Euclidean distance from origin `√(x² + y² + z²)`.",
+          "marks": 5,
+          "answer": "```java\nclass Point { double x, y; Point(double a, double b) { x = a; y = b; } }\nclass Point3D extends Point {\n    double z;\n    Point3D(double a, double b, double c) { super(a, b); z = c; }\n    double distOrigin() { return Math.sqrt(x * x + y * y + z * z); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Deque Front Insertion (`addFront`)]\n\nImplement `void addFront(int x)` checking full overflow condition (`front == 0`).",
+          "marks": 5,
+          "answer": "```java\nvoid addFront(int x) {\n    if (front == 0) System.out.println(\"OVERFLOW AT FRONT\");\n    else if (front == -1) { front = rear = 0; dq[0] = x; }\n    else dq[--front] = x;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Preorder & Postorder Match]\n\nWhich two traversals uniquely reconstruct a Binary Tree?",
+          "marks": 5,
+          "answer": "**Inorder + Preorder** OR **Inorder + Postorder**."
+        }
+      ]
+    }
+  ]
+}

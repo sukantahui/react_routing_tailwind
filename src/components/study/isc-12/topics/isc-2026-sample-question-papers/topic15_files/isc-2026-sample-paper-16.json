@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-16",
+  "title": "ISC Class XII Sample Paper 16 – Multi-Level Gate Networks, Happy Number, Recursive Binary Search & Linked List (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 16/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Which keyword allows a Java class to realize multiple Interfaces?\n(a) `extends`\n(b) `implements`\n(c) `super`\n(d) `abstract`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `implements`**"
+        },
+        {
+          "q": "(ii) The contrapositive of the implication `P ⇒ Q` is:\n(a) `Q ⇒ P`\n(b) `¬P ⇒ ¬Q`\n(c) `¬Q ⇒ ¬P`\n(d) `P ∧ ¬Q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `¬Q ⇒ ¬P`**"
+        },
+        {
+          "q": "(iii) Out-degree of any external (leaf) node in a Binary Tree is always:\n(a) `2`\n(b) `1`\n(c) `0`\n(d) `n`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0`**"
+        },
+        {
+          "q": "(iv) Which universal gate forms an inverter (`A'`) when both inputs are tied together?\n(a) NAND only\n(b) NOR only\n(c) Either NAND or NOR\n(d) XOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Either NAND or NOR**"
+        },
+        {
+          "q": "(v) **Assertion (A):** Strings created with `String s = \"JAVA\";` cannot be altered in-place.\n**Reason (R):** `String` objects in Java are immutable.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(vi) Cardinal SOP form of maxterm list `F(A, B, C) = Π(1, 3, 5, 7)` is:\n(a) `Σ(0, 2, 4, 6)`\n(b) `Σ(1, 3, 5, 7)`\n(c) `Σ(0, 1, 2, 3)`\n(d) `Σ(4, 5, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Σ(0, 2, 4, 6)`**"
+        },
+        {
+          "q": "(vii) In a Circular Queue of capacity `N`, overflow occurs when:\n(a) `rear == N - 1`\n(b) `(rear + 1) % N == front`\n(c) `front == rear`\n(d) `front == -1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(rear + 1) % N == front`**"
+        },
+        {
+          "q": "(viii) Which Binary Tree traversal visits nodes in Left → Right → Root order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Postorder**"
+        },
+        {
+          "q": "(ix) Best-case time complexity of Insertion Sort on an already sorted array of size `n` is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**"
+        },
+        {
+          "q": "(x) How many selection lines are needed for a 16-to-1 Multiplexer?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `4`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A * B + C) - (D + E * F)` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B * C + D E F * + -`"
+        },
+        {
+          "q": "(ii) Array `ARR[1..6][1..5]` occupies `4` bytes/element in **Column-Major Order** with Base `8000`. Find `Address(ARR[4][3])`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- Offset = `15`\n- Address = `8000 + 4 × 15 = 8060`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint countDigitsZero(int n) {\n    if (n == 0) return 0;\n    return (n % 10 == 0 ? 1 : 0) + countDigitsZero(n / 10);\n}\n// Call: countDigitsZero(204050)\n```",
+          "marks": 2,
+          "answer": "**Output:** `3`\n\nCounts three `0` digits inside `204050`."
+        },
+        {
+          "q": "(iv) Convert `F(A, B, C) = Π(0, 2, 5, 7)` into Cardinal SOP form.",
+          "marks": 2,
+          "answer": "**Cardinal SOP:** `F(A, B, C) = Σ(1, 3, 4, 6)`"
+        },
+        {
+          "q": "(v) Differentiate between `equals()` and `==` for Java `String` comparison.",
+          "marks": 2,
+          "answer": "- `==` compares **object memory references**.\n- `.equals()` compares **actual character sequence values**."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 1, 2, 3, 8, 9, 10, 11)` using a 4-variable K-Map.\n(b) Explain propagation delay in ripple-carry adders.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | 0 (4) | 0 (5) | 0 (7) | 0 (6) |\n| **AB (11)** | 0 (12) | 0 (13) | 0 (15) | 0 (14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | **1** (m11) | **1** (m10) |\n\n- **Octet** `(m₀..m₃, m₈..m₁₁)` = `B'`\n\n**Minimal SOP:** `F(A, B, C, D) = B'`\n\n### (b) Ripple Delay [4 Marks]\nEach Full Adder stage waits for `Cout` from the previous stage before settling."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(4, 5, 6, 7, 12, 13, 14, 15)` using a POS K-Map.\n(b) Verify whether `(P ⇒ Q) ∨ (Q ⇒ P)` is a Tautology.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | 1 (0) | 1 (1) | 1 (3) | 1 (2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | **0** (M7) | **0** (M6) |\n| **PQ (11)** | **0** (M12) | **0** (M13) | **0** (M15) | **0** (M14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | 1 (11) | 1 (10) |\n\n- **Octet** `(M₄..M₇, M₁₂..M₁₅)` = `Q'`\n\n**Minimal POS:** `F(P, Q, R, S) = Q'`\n\n### (b) Truth Table Proof [4 Marks]\nFor all 4 combinations of `P, Q`, at least one implication is `1`; hence the OR is always `1` (**Tautology**)."
+        },
+        {
+          "q": "Question 5 [2-Input XNOR Using NAND Gates]\n\nShow how an **XNOR** gate (`A ⊙ B`) can be built from 5 NAND gates.",
+          "marks": 10,
+          "answer": "Build XOR (`A ⊕ B`) using 4 NAND gates, then invert output using 1 tied-input NAND gate (total 5 NAND gates)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Happy Number (`Happy`)]\n\nA **Happy Number** eventually reaches `1` when repeatedly replaced by the sum of squares of its digits (e.g. `19 → 82 → 68 → 100 → 1`). Write class `Happy` with recursive `int sumSq(int x)`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Happy {\n    static int sumSq(int x) { return (x == 0) ? 0 : (x % 10) * (x % 10) + sumSq(x / 10); }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), cur = n;\n        while (cur != 1 && cur != 4) cur = sumSq(cur);\n        System.out.println(cur == 1 ? n + \" IS HAPPY NUMBER\" : n + \" IS NOT HAPPY\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Recursive Binary Search (`BinSearchRec`)]\n\nSort an integer array and implement **recursive** `int search(int[] a, int lo, int hi, int key)`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class BinSearchRec {\n    static int search(int[] a, int lo, int hi, int key) {\n        if (lo > hi) return -1;\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == key) return mid;\n        if (a[mid] < key) return search(a, mid + 1, hi, key);\n        return search(a, lo, mid - 1, key);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] a = {10, 20, 35, 50, 75, 90};\n        int key = sc.nextInt();\n        int idx = search(a, 0, a.length - 1, key);\n        System.out.println(idx >= 0 ? \"Found at index \" + idx : \"Not found\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Replace Specific Word in Sentence (`WordReplace`)]\n\nInput a sentence, a target word to delete/replace, and the replacement word. Print the updated sentence.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class WordReplace {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().trim().split(\"\\\\s+\");\n        String target = sc.next(), repl = sc.next();\n        for (int i = 0; i < words.length; i++) if (words[i].equals(target)) words[i] = repl;\n        System.out.println(String.join(\" \", words));\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Shape2` & `Cube`]\n\nClass `SquareBase` (`side`, `area()`); subclass `Cube` overrides `surfaceArea()` (`6 * side * side`) and computes volume.",
+          "marks": 5,
+          "answer": "```java\nclass SquareBase { double s; SquareBase(double side) { s = side; } double area() { return s * s; } }\nclass Cube extends SquareBase {\n    Cube(double side) { super(side); }\n    double surfaceArea() { return 6 * area(); }\n    double volume() { return s * area(); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linked List Find Max Node Value]\n\nWrite `int maxNode(Node head)` returning the largest element.",
+          "marks": 5,
+          "answer": "```java\nint maxNode(Node head) {\n    if (head == null) return -9999;\n    int mx = head.data;\n    for (Node p = head.link; p != null; p = p.link) if (p.data > mx) mx = p.data;\n    return mx;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Complete vs Skewed Binary Tree Depth]\n\nContrast search complexity in a balanced BST vs a skewed BST.",
+          "marks": 5,
+          "answer": "Balanced BST: `O(log n)`; Skewed BST (degrades into a linked list): `O(n)`."
+        }
+      ]
+    }
+  ]
+}

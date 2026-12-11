@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-13",
+  "title": "ISC Class XII Sample Paper 13 – 4:1 MUX Function Synthesis, Automorphic Number, Word Potential & Circular Queue (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 13/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) **Assertion (A):** Every concrete subclass of an `abstract` class must implement all inherited abstract methods.\n**Reason (R):** Otherwise the subclass itself must be declared `abstract`.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(ii) What is the dual of `A · (B + 0) = A`?\n(a) `A + (B · 1) = A`\n(b) `A + (B · 0) = A`\n(c) `A' + (B · 1) = A'`\n(d) `A · (B + 1) = A`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A + (B · 1) = A`**"
+        },
+        {
+          "q": "(iii) In a 4-variable K-Map, how many adjacent 1-cells form a single Octet?\n(a) `2`\n(b) `4`\n(c) `8`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `8`** (eliminates 3 variables, leaving 1 literal)."
+        },
+        {
+          "q": "(iv) Which linear data structure operates on FIFO (First-In, First-Out)?\n(a) Stack\n(b) Queue\n(c) Binary Tree\n(d) Call Stack",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Queue**"
+        },
+        {
+          "q": "(v) A 3-to-8 Binary Decoder converts `3` input lines into how many mutually exclusive output lines?\n(a) `2`\n(b) `3`\n(c) `6`\n(d) `8`",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) `8`**"
+        },
+        {
+          "q": "(vi) Worst-case time complexity of Binary Search on `n` sorted integers is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `O(log n)`**"
+        },
+        {
+          "q": "(vii) Which keyword allows a Java class to realize multiple Interfaces?\n(a) `extends`\n(b) `implements`\n(c) `super`\n(d) `abstract`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `implements`**"
+        },
+        {
+          "q": "(viii) The contrapositive of the implication `P ⇒ Q` is:\n(a) `Q ⇒ P`\n(b) `¬P ⇒ ¬Q`\n(c) `¬Q ⇒ ¬P`\n(d) `P ∧ ¬Q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `¬Q ⇒ ¬P`**"
+        },
+        {
+          "q": "(ix) Out-degree of any external (leaf) node in a Binary Tree is always:\n(a) `2`\n(b) `1`\n(c) `0`\n(d) `n`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0`**"
+        },
+        {
+          "q": "(x) Which universal gate forms an inverter (`A'`) when both inputs are tied together?\n(a) NAND only\n(b) NOR only\n(c) Either NAND or NOR\n(d) XOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Either NAND or NOR**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `A * B ^ C + D / E` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B C ^ * D E / +`"
+        },
+        {
+          "q": "(ii) Array `ARR[1..8][0..4]` occupies `4` bytes/element in **Row-Major Order** with Base `2200`. Find `Address(ARR[6][3])`.",
+          "marks": 2,
+          "answer": "**Row-Major Calculation:**\n- Offset = `28`\n- Address = `2200 + 4 × 28 = 2312`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint modRec(int x) {\n    if (x <= 1) return x;\n    return x % 2 + 10 * modRec(x / 2);\n}\n// Call: modRec(11)\n```",
+          "marks": 2,
+          "answer": "**Output:** `1011`\n\nConverts `11` to binary decimal integer `1011`."
+        },
+        {
+          "q": "(iv) Write the Dual and Complement of `A + (B · 0) = A`.",
+          "marks": 2,
+          "answer": "- **Dual:** `A · (B + 1) = A`\n- **Complement of LHS:** `A' · (B' + 1) = A'`"
+        },
+        {
+          "q": "(v) Mention two differences between Binary Tree Internal Nodes and External (Leaf) Nodes.",
+          "marks": 2,
+          "answer": "1. Internal nodes have degree `1` or `2`; External nodes have degree `0`.\n2. Root is always internal (if tree has >1 node); leaves sit at paths' ends."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 1, 6, 7, 8, 9, 14, 15)` using a 4-variable K-Map.\n(b) Design an **8-to-1 Multiplexer** using two 4-to-1 MUXes and an OR gate.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | 0 (3) | 0 (2) |\n| **A'B (01)** | 0 (4) | 0 (5) | **1** (m7) | **1** (m6) |\n| **AB (11)** | 0 (12) | 0 (13) | **1** (m15) | **1** (m14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | 0 (11) | 0 (10) |\n\n- **Quad 1** `(m₀, m₁, m₈, m₉)` = `B'C'`\n- **Quad 2** `(m₆, m₇, m₁₄, m₁₅)` = `BC`\n\n**Minimal SOP:** `F(A, B, C, D) = B'C' + BC`\n\n### (b) Cascaded 8:1 MUX [4 Marks]\nConnect `S₁, S₀` to both 4:1 MUXes; invert `S₂` into Enable of MUX-1 (`I₀..I₃`) and `S₂` into MUX-2 (`I₄..I₇`); OR their outputs."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(2, 3, 4, 5, 10, 11, 12, 13)` using a POS K-Map.\n(b) Verify `(P ∨ Q) ∧ ¬P ⇒ Q` (Disjunctive Syllogism).",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | 1 (0) | 1 (1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | 1 (7) | 1 (6) |\n| **PQ (11)** | **0** (M12) | **0** (M13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | **0** (M11) | **0** (M10) |\n\n- **Quad 1** `(M₂, M₃, M₁₀, M₁₁)` = `(Q + R')`\n- **Quad 2** `(M₄, M₅, M₁₂, M₁₃)` = `(Q' + R)`\n\n**Minimal POS:** `F(P, Q, R, S) = (Q + R') · (Q' + R)`\n\n### (b) Disjunctive Syllogism [4 Marks]\nOnly row where `(P ∨ Q) ∧ ¬P` is `1` has `P=0, Q=1`, making `Q=1` — valid Tautology."
+        },
+        {
+          "q": "Question 5 [4-to-1 MUX Realization]\n\nRealize `F(x, y, z) = Σ(0, 2, 3, 7)` using a 4-to-1 MUX with `S₁ = x, S₀ = y`.",
+          "marks": 10,
+          "answer": "Inputs: `I₀(0,1)=z'`, `I₁(2,3)=1`, `I₂(4,5)=0`, `I₃(6,7)=z`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Automorphic Number Range (`Automorphic`)]\n\nAn **Automorphic Number** appears as the trailing digits of its own square (e.g. `5² = 25`, `25² = 625`, `76² = 5776`). Write a Java program to print all Automorphic numbers up to `10000`.",
+          "marks": 10,
+          "answer": "```java\npublic class Automorphic {\n    static boolean isAuto(int n) {\n        long sq = (long) n * n;\n        String sN = String.valueOf(n), sSq = String.valueOf(sq);\n        return sSq.endsWith(sN);\n    }\n    public static void main(String[] args) {\n        for (int i = 1; i <= 10000; i++) if (isAuto(i)) System.out.print(i + \" \");\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Swap Boundary Rows (`SwapRows`)]\n\nAccept `A[M][N]` (`M >= 2`), swap row `0` and row `M - 1`, and display the modified matrix.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SwapRows {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt(), N = sc.nextInt();\n        int[][] A = new int[M][N];\n        for (int i = 0; i < M; i++) for (int j = 0; j < N; j++) A[i][j] = sc.nextInt();\n        int[] tmp = A[0]; A[0] = A[M - 1]; A[M - 1] = tmp;\n        for (int[] row : A) { for (int x : row) System.out.print(x + \"\\t\"); System.out.println(); }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Word Potential Sorter (`Potential`)]\n\nCompute each word's **potential** (`A=1, B=2, ..., Z=26`), display each word's potential, and print words arranged in ascending order of potential.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Potential {\n    static int pot(String w) {\n        int p = 0;\n        for (char c : w.toCharArray()) if (c >= 'A' && c <= 'Z') p += (c - 'A' + 1);\n        return p;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] w = sc.nextLine().trim().toUpperCase().replaceAll(\"[.?!]$\", \"\").split(\"\\\\s+\");\n        for (String x : w) System.out.println(x + \" = \" + pot(x));\n        for (int i = 0; i < w.length - 1; i++)\n            for (int j = 0; j < w.length - 1 - i; j++)\n                if (pot(w[j]) > pot(w[j + 1])) { String t = w[j]; w[j] = w[j + 1]; w[j + 1] = t; }\n        System.out.println(\"Sorted: \" + String.join(\" \", w));\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Box` & `ColoredBox`]\n\nSuperclass `Box` (`l, b, h`, `double vol()`); subclass `ColoredBox` (`String color`, `void show()`).",
+          "marks": 5,
+          "answer": "```java\nclass Box { double l, b, h; Box(double x, double y, double z) { l = x; b = y; h = z; } double vol() { return l * b * h; } }\nclass ColoredBox extends Box {\n    String color;\n    ColoredBox(double x, double y, double z, String c) { super(x, y, z); color = c; }\n    void show() { System.out.println(\"Color: \" + color + \", Volume: \" + vol()); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Circular Queue Dequeue with Reset]\n\nWrite `int removeCQ()` resetting `front = rear = -1` when removing the last element.",
+          "marks": 5,
+          "answer": "```java\nint removeCQ() {\n    if (front == -1) return -999;\n    int val = cq[front];\n    if (front == rear) front = rear = -1;\n    else front = (front + 1) % cap;\n    return val;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Big-O of Recursive Binary Search]\n\nWrite the recurrence relation and Big-O time complexity of Recursive Binary Search.",
+          "marks": 5,
+          "answer": "Recurrence: `T(n) = T(n / 2) + O(1)` ⇒ Complexity: `O(log n)`."
+        }
+      ]
+    }
+  ]
+}

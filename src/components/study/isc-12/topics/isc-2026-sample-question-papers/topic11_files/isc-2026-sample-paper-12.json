@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-12",
+  "title": "ISC Class XII Sample Paper 12 – Gray Code & Parity Gates, Duck/Neon Number, Scalar Matrix & Binary Tree (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 12/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Boolean De Morgan's Law states `(A + B')'` equals:\n(a) `A' · B`\n(b) `A · B'`\n(c) `A' + B`\n(d) `A' · B'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A' · B`**"
+        },
+        {
+          "q": "(ii) Which Boolean law states that `X + (X · Y) = X`?\n(a) Associative Law\n(b) Absorption Law\n(c) Commutative Law\n(d) Involution Law",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Absorption Law**"
+        },
+        {
+          "q": "(iii) **Assertion (A):** Every concrete subclass of an `abstract` class must implement all inherited abstract methods.\n**Reason (R):** Otherwise the subclass itself must be declared `abstract`.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(iv) What is the dual of `A · (B + 0) = A`?\n(a) `A + (B · 1) = A`\n(b) `A + (B · 0) = A`\n(c) `A' + (B · 1) = A'`\n(d) `A · (B + 1) = A`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A + (B · 1) = A`**"
+        },
+        {
+          "q": "(v) In a 4-variable K-Map, how many adjacent 1-cells form a single Octet?\n(a) `2`\n(b) `4`\n(c) `8`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `8`** (eliminates 3 variables, leaving 1 literal)."
+        },
+        {
+          "q": "(vi) Which linear data structure operates on FIFO (First-In, First-Out)?\n(a) Stack\n(b) Queue\n(c) Binary Tree\n(d) Call Stack",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Queue**"
+        },
+        {
+          "q": "(vii) A 3-to-8 Binary Decoder converts `3` input lines into how many mutually exclusive output lines?\n(a) `2`\n(b) `3`\n(c) `6`\n(d) `8`",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) `8`**"
+        },
+        {
+          "q": "(viii) Worst-case time complexity of Binary Search on `n` sorted integers is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `O(log n)`**"
+        },
+        {
+          "q": "(ix) Which keyword allows a Java class to realize multiple Interfaces?\n(a) `extends`\n(b) `implements`\n(c) `super`\n(d) `abstract`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `implements`**"
+        },
+        {
+          "q": "(x) The contrapositive of the implication `P ⇒ Q` is:\n(a) `Q ⇒ P`\n(b) `¬P ⇒ ¬Q`\n(c) `¬Q ⇒ ¬P`\n(d) `P ∧ ¬Q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `¬Q ⇒ ¬P`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A + B * C) ^ (D - E)` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B C * + D E - ^`"
+        },
+        {
+          "q": "(ii) Array `ARR[1..5][1..6]` occupies `8` bytes/element in **Column-Major Order** with Base `6000`. Find `Address(ARR[3][5])`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- Offset = `22`\n- Address = `6000 + 8 × 22 = 6176`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint mystery(int n) {\n    if (n == 0) return 1;\n    return mystery(n - 1) + 3;\n}\n// Call: mystery(4)\n```",
+          "marks": 2,
+          "answer": "**Output:** `13`\n\n`1 + 3 + 3 + 3 + 3 = 13`."
+        },
+        {
+          "q": "(iv) Prove `(A · B) + (A · B') = A` stating each Boolean law.",
+          "marks": 2,
+          "answer": "`A · (B + B')` *(Distributive)* = `A · 1` *(Complement)* = `A` *(Identity)*."
+        },
+        {
+          "q": "(v) State two differences between Abstract Class and Concrete Class.",
+          "marks": 2,
+          "answer": "1. Abstract class cannot be instantiated with `new`; Concrete class can.\n2. Abstract class may contain unimplemented `abstract` methods; Concrete class must define all methods."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 1, 2, 3, 4, 5, 6, 7)` using a 4-variable K-Map.\n(b) Draw/specify XOR gate logic to convert 3-bit Binary `(B₂, B₁, B₀)` to Gray Code `(G₂, G₁, G₀)`.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | **1** (m5) | **1** (m7) | **1** (m6) |\n| **AB (11)** | 0 (12) | 0 (13) | 0 (15) | 0 (14) |\n| **AB' (10)** | 0 (8) | 0 (9) | 0 (11) | 0 (10) |\n\n- **Octet** `(m₀..m₇)` = `A'`\n\n**Minimal SOP:** `F(A, B, C, D) = A'`\n\n### (b) Binary-to-Gray Equations [4 Marks]\n`G₂ = B₂`, `G₁ = B₂ ⊕ B₁`, `G₀ = B₁ ⊕ B₀`."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 4, 5, 10, 11, 14, 15)` using a POS K-Map.\n(b) Define Modus Tollens symbolically.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | 1 (3) | 1 (2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | 1 (7) | 1 (6) |\n| **PQ (11)** | 1 (12) | 1 (13) | **0** (M15) | **0** (M14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | **0** (M11) | **0** (M10) |\n\n- **Quad 1** `(M₀, M₁, M₄, M₅)` = `(P + R)`\n- **Quad 2** `(M₁₀, M₁₁, M₁₄, M₁₅)` = `(P' + R')`\n\n**Minimal POS:** `F(P, Q, R, S) = (P + R) · (P' + R')`\n\n### (b) Modus Tollens [4 Marks]\n`((P ⇒ Q) ∧ ¬Q) ⇒ ¬P`."
+        },
+        {
+          "q": "Question 5 [4-Bit Even Parity Checker]\n\nWrite the XOR Boolean expression for an **Even Parity Checker** over 4 received bits `(A, B, C, P)` and explain its error output `E`.",
+          "marks": 10,
+          "answer": "`E = A ⊕ B ⊕ C ⊕ P`. When received bits contain an even number of `1`s (valid), `E = 0`; odd number of `1`s sets `E = 1` (error detected)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Duck & Neon Checker (`DuckNeon`)]\n\nCheck whether input `N` is a **Neon Number** (`sumDigits(N²) == N`, e.g., `9² = 81, 8+1=9`) and/or a **Duck Number** (contains `'0'` not as a leading digit, e.g., `3204`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class DuckNeon {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        int n = Integer.parseInt(s), sq = n * n, sum = 0;\n        while (sq > 0) { sum += sq % 10; sq /= 10; }\n        boolean isNeon = (sum == n);\n        boolean isDuck = !s.startsWith(\"0\") && s.indexOf('0') != -1;\n        System.out.println(\"Neon: \" + isNeon + \", Duck: \" + isDuck);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Scalar Matrix Validator (`ScalarMat`)]\n\nA square matrix is a **Scalar Matrix** if all main diagonal elements are identical (`k`) and all off-diagonal elements are `0`. Write a Java program to check `A[N][N]`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class ScalarMat {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt();\n        int[][] A = new int[N][N];\n        for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) A[i][j] = sc.nextInt();\n        int d = A[0][0]; boolean scalar = true;\n        for (int i = 0; i < N; i++) {\n            for (int j = 0; j < N; j++) {\n                if (i == j && A[i][j] != d) scalar = false;\n                if (i != j && A[i][j] != 0) scalar = false;\n            }\n        }\n        System.out.println(scalar ? \"SCALAR MATRIX\" : \"NOT A SCALAR MATRIX\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Title Case Normalizer (`TitleCase`)]\n\nRead a sentence with extra spaces, collapse multiple spaces into one, and capitalize the first letter of each word while lowering the rest.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class TitleCase {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().trim().split(\"\\\\s+\");\n        StringBuilder out = new StringBuilder();\n        for (String w : words) {\n            out.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1).toLowerCase()).append(\" \");\n        }\n        System.out.println(out.toString().trim());\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Circle` & `Sphere`]\n\nSuperclass `Circle` (`r`, `area()`); subclass `Sphere` overrides `surfaceArea()` (`4πr²`) and adds `volume()` (`4/3 πr³`).",
+          "marks": 5,
+          "answer": "```java\nclass Circle { double r; Circle(double rad) { r = rad; } double area() { return Math.PI * r * r; } }\nclass Sphere extends Circle {\n    Sphere(double rad) { super(rad); }\n    double surfaceArea() { return 4.0 * area(); }\n    double volume() { return (4.0 / 3.0) * Math.PI * r * r * r; }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Insert After Given Value in Linked List]\n\nWrite `void insertAfter(Node head, int target, int val)` inserting a new node after the first node storing `target`.",
+          "marks": 5,
+          "answer": "```java\nvoid insertAfter(Node head, int target, int val) {\n    Node p = head;\n    while (p != null && p.data != target) p = p.link;\n    if (p != null) {\n        Node n = new Node(); n.data = val; n.link = p.link;\n        p.link = n;\n    }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Height & Maximum Leaf Count]\n\nWhat is the minimum height and maximum height of a Binary Tree having `15` nodes?",
+          "marks": 5,
+          "answer": "- **Minimum height (balanced/complete):** `⌊log₂(15)⌋ = 3` (levels 0..3).\n- **Maximum height (skewed):** `15 - 1 = 14`."
+        }
+      ]
+    }
+  ]
+}

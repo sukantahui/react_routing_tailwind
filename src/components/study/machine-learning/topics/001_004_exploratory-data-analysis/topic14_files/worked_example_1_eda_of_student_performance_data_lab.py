@@ -1,77 +1,39 @@
 """
-=============================================================================
-TOPIC 14: WORKED EXAMPLE 1: EDA OF STUDENT PERFORMANCE DATA
-Module: Exploratory Data Analysis (Slug: 001_004_exploratory-data-analysis)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: EDA of student performance data.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+TOPIC 14: WORKED EXAMPLE 1 — STUDENT PERFORMANCE EDA LAB
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic14LabEngine:
-    """
-    Simulation engine for Worked Example 1: EDA of student performance data in Exploratory Data Analysis.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+RAW_STUDENTS = [
+    {"name": "Mamata", "campus": "Barrackpore", "hrs": 22, "att": 94, "score": 91},
+    {"name": "Mahima", "campus": "Kolkata", "hrs": 19, "att": 90, "score": 86},
+    {"name": "Susmita", "campus": "Ichapur", "hrs": 16, "att": 85, "score": 79},
+    {"name": "Debangshu", "campus": "Salt Lake", "hrs": 9, "att": 68, "score": 61},
+    {"name": "Abhronila", "campus": "Jadavpur", "hrs": 25, "att": 96, "score": 108},  # Typo > 100!
+    {"name": "Swadeep", "campus": "Shyamnagar", "hrs": None, "att": 74, "score": 69},  # Missing hrs!
+    {"name": "Tuhina", "campus": "Barrackpore", "hrs": 14, "att": 81, "score": 76},
+]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: EDA of student performance data",
-            "module": "Exploratory Data Analysis",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def pearson(xs, ys):
+    mx, my = sum(xs)/len(xs), sum(ys)/len(ys)
+    num = sum((x-mx)*(y-my) for x, y in zip(xs, ys))
+    den = math.sqrt(sum((x-mx)**2 for x in xs) * sum((y-my)**2 for y in ys))
+    return num / den if den else 0.0
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 14)")
-    print("WORKED EXAMPLE 1: EDA OF STUDENT PERFORMANCE DATA")
-    print("Module: Exploratory Data Analysis")
-    print("=" * 80)
-    
-    lab = Topic14LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def run_student_eda():
+    valid = []
+    for s in RAW_STUDENTS:
+        if s["hrs"] is None or not (0 <= s["score"] <= 100):
+            print(f"[FLAGGED] {s['name']}: hrs={s['hrs']}, score={s['score']}")
+        else:
+            valid.append(s)
+
+    scores = [s["score"] for s in valid]
+    hrs = [s["hrs"] for s in valid]
+    att = [s["att"] for s in valid]
+    print(f"Clean Cohort N={len(valid)} | Mean Score={sum(scores)/len(scores):.2f}")
+    print(f"Pearson r(Hours, Score)      = {pearson(hrs, scores):+.3f}")
+    print(f"Pearson r(Attendance, Score) = {pearson(att, scores):+.3f}")
 
 if __name__ == "__main__":
-    run_laboratory()
+    run_student_eda()

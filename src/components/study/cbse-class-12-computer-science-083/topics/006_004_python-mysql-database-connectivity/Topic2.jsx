@@ -8,6 +8,7 @@ import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import questions from "./topic2_files/topic2_questions";
 import noteText from "./topic2_files/topic2_note.txt?raw";
+import { MysqlTopicFooter, MysqlTopicNav, TopicExtraExamplesBlock } from "./mysqlConnectivityShared";
 
 export default function Topic2() {
   return (
@@ -27,6 +28,8 @@ export default function Topic2() {
           Connection Object · Host, User, Password & Database · Handshake Protocol. Master this essential CBSE examination topic with verified Python-MySQL scripts, fetch methods, transaction control, and board exam question sets.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={2} />
 
       {/* 2. Teacher Note */}
       <section>
@@ -96,6 +99,8 @@ print("Connection object:", con)`}
         </div>
       </section>
 
+      <TopicExtraExamplesBlock topicIndex={2} />
+
       {/* 5. CBSE Pitfalls & Common Mistakes */}
       <section className="bg-amber-950/30 border border-amber-800/50 rounded-xl p-6 space-y-3">
         <div className="flex items-center space-x-3 text-amber-400">
@@ -132,6 +137,8 @@ print("Connection object:", con)`}
           title="Topic 2: Self-Evaluation & CBSE Board Pattern MCQ Challenge"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={2} />
     </div>
   );
 }

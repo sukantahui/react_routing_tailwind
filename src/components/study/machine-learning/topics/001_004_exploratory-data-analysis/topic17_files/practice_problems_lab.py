@@ -1,77 +1,37 @@
 """
-=============================================================================
-TOPIC 17: PRACTICE PROBLEMS
-Module: Exploratory Data Analysis (Slug: 001_004_exploratory-data-analysis)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Practice Problems.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+TOPIC 17: PRACTICE PROBLEMS & VERIFICATION BENCH — PURE PYTHON LAB
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic17LabEngine:
-    """
-    Simulation engine for Practice Problems in Exploratory Data Analysis.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def verify_practice_problems():
+    # Problem 1: Sample Variance of [2, 4, 6, 8, 10]
+    p1 = [2, 4, 6, 8, 10]
+    mu1 = sum(p1) / len(p1)
+    s2 = sum((x - mu1) ** 2 for x in p1) / (len(p1) - 1)
+    assert math.isclose(s2, 10.0)
+    print(f"Problem 1 Verified: Sample Variance s^2 = {s2:.1f}")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Practice Problems",
-            "module": "Exploratory Data Analysis",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+    # Problem 2: Linear Scaling Y = 2*X + 1000
+    p2 = [2 * x + 1000 for x in p1]
+    s2_scaled = sum((x - (2 * mu1 + 1000)) ** 2 for x in p2) / (len(p2) - 1)
+    assert math.isclose(math.sqrt(s2_scaled), 2 * math.sqrt(s2))
+    print(f"Problem 2 Verified: Scaled Std Dev = {math.sqrt(s2_scaled):.4f} == 2 * OldStd")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 17)")
-    print("PRACTICE PROBLEMS")
-    print("Module: Exploratory Data Analysis")
-    print("=" * 80)
-    
-    lab = Topic17LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+    # Problem 3: Tukey Upper Fence when Q1=40, Q3=68
+    q1, q3 = 40, 68
+    iqr = q3 - q1
+    upper_fence = q3 + 1.5 * iqr
+    assert upper_fence == 110.0
+    print(f"Problem 3 Verified: IQR={iqr}, Upper Fence={upper_fence}")
+
+    # Problem 4: Exact Pearson r on (x, -3*x + 50)
+    xs = [1, 2, 3, 4, 5]
+    ys = [-3 * x + 50 for x in xs]
+    mx, my = sum(xs)/5, sum(ys)/5
+    r = sum((x-mx)*(y-my) for x,y in zip(xs,ys)) / math.sqrt(sum((x-mx)**2 for x in xs)*sum((y-my)**2 for y in ys))
+    assert math.isclose(r, -1.0)
+    print(f"Problem 4 Verified: Exact Negative Linear r = {r:+.2f}")
 
 if __name__ == "__main__":
-    run_laboratory()
+    verify_practice_problems()

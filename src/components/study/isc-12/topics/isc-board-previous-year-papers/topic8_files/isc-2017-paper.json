@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2017-XII-CS-868",
+  "title": "ISC Class XII 2017 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII 2017",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Dual of `A + (B · 0) = A` is:\n(a) `A · (B + 1) = A`\n(b) `A · (B + 0) = A`\n(c) `A' · (B + 1) = A'`\n(d) `A + (B · 1) = A`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A · (B + 1) = A`**"
+        },
+        {
+          "q": "(ii) Which Boolean law simplifies `A · (A + B)` to `A`?\n(a) Commutative\n(b) Absorption\n(c) Involution\n(d) De Morgan's",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Absorption**"
+        },
+        {
+          "q": "(iii) In Propositional Logic, `¬(p ⇒ q)` is equivalent to:\n(a) `p ∧ ¬q`\n(b) `¬p ∧ q`\n(c) `¬p ∨ q`\n(d) `p ∨ q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `p ∧ ¬q`**"
+        },
+        {
+          "q": "(iv) In a 2-to-1 MUX, output `Y` is:\n(a) `S'·I₀ + S·I₁`\n(b) `S·I₀ + S'·I₁`\n(c) `I₀ ⊕ I₁`\n(d) `S · I₀ · I₁`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `S'·I₀ + S·I₁`**"
+        },
+        {
+          "q": "(v) Keyword preventing a Java class from being inherited is:\n(a) `static`\n(b) `final`\n(c) `abstract`\n(d) `private`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `final`**"
+        },
+        {
+          "q": "(vi) Preorder traversal visits nodes in order:\n(a) Left, Root, Right\n(b) Root, Left, Right\n(c) Left, Right, Root\n(d) Right, Left, Root",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Root, Left, Right**"
+        },
+        {
+          "q": "(vii) Maxterms have value:\n(a) `1`\n(b) `0`\n(c) `X`\n(d) Undefined",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `0`**"
+        },
+        {
+          "q": "(viii) In `StringBuffer`, capacity changes dynamically because it is:\n(a) Immutable\n(b) Mutable\n(c) Static\n(d) Final",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Mutable**"
+        },
+        {
+          "q": "(ix) Binary search requires array elements to be:\n(a) Unsorted\n(b) Sorted\n(c) Strings only\n(d) Even length",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Sorted**"
+        },
+        {
+          "q": "(x) Big-O complexity of inserting at the head of a Single Linked List is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `O(1)`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A + B) * (C - D) / E` to **postfix**.",
+          "marks": 2,
+          "answer": "**Postfix Expression:** `A B + C D - * E /`"
+        },
+        {
+          "q": "(ii) `short K[0..9][0..6]` (`2` bytes/element) is in **Column-Major Order** with `Base = 2048`. Compute `Address(K[4][5])`.",
+          "marks": 2,
+          "answer": "**Address:** `2048 + 2 × (4 + 10 × 5) = 2048 + 2 × 54 = 2156`"
+        },
+        {
+          "q": "(iii) Predict output of `fun(10, 4)`:\n```java\nint fun(int a, int b) {\n    if (b == 0) return a;\n    return fun(b, a % b);\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `2` (`GCD(10, 4)` → `fun(4, 2)` → `fun(2, 0)` → `2`)"
+        },
+        {
+          "q": "(iv) Verify `(A + B) · (A' + C) = A·C + A'·B + B·C` algebraically.",
+          "marks": 2,
+          "answer": "`(A + B)(A' + C) = AA' + AC + A'B + BC = 0 + AC + A'B + BC = AC + A'B + BC` (verified!)."
+        },
+        {
+          "q": "(v) Distinguish between Stack Overflow and Stack Underflow.",
+          "marks": 2,
+          "answer": "- **Overflow:** Attempting `push()` when `top == size - 1`.\n- **Underflow:** Attempting `pop()` when `top == -1`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map]\n\n(a) Simplify `F(A, B, C, D) = Σ(1, 3, 4, 5, 6, 7, 9, 11, 13, 15)` via K-Map.\n(b) State the logic diagram for `F`.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [7 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | 0 (0) | **1** (m1) | **1** (m3) | 0 (2) |\n| **A'B (01)** | **1** (m4) | **1** (m5) | **1** (m7) | **1** (m6) |\n| **AB (11)** | 0 (12) | **1** (m13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | 0 (8) | **1** (m9) | **1** (m11) | 0 (10) |\n\n**Minimal SOP:** `F = D + A'B`\n\n### (b) Gate Circuit [3 Marks]\nOne NOT gate on `A`, one AND gate for `A'·B`, one OR gate combining `D` and `A'B`."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 2, 3, 8, 9, 12, 13)` via POS K-Map.\n(b) Prove `((P ⇒ Q) ∧ ¬Q) ⇒ ¬P` is a Tautology.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | 1 (4) | 1 (5) | 1 (7) | 1 (6) |\n| **PQ (11)** | **0** (M12) | **0** (M13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | **0** (M9) | 1 (11) | 1 (10) |\n\n**Minimal POS:** `F = (P + Q) · (P' + R)`\n\n### (b) Modus Tollens Truth Table [4 Marks]\nAll 4 rows evaluate to `1` (True), proving **Modus Tollens** is a Tautology."
+        },
+        {
+          "q": "Question 5 [Decoder Construction & Parity]\n\nExplain how a **3-to-8 Decoder** is constructed using two **2-to-4 Decoders** with an Enable input `E`.",
+          "marks": 10,
+          "answer": "Use MSB input `A` via NOT gate to Enable `E₀ = A'` of the first 2-to-4 decoder (`D₀..D₃`) and directly `E₁ = A` to the second 2-to-4 decoder (`D₄..D₇`), sharing lower inputs `B, C` across both decoders."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Bank Denomination Breakdown]\n\nAccept an amount up to `5` digits and print its currency denomination breakdown using `2000, 500, 100, 50, 20, 10, 5, 2, 1` notes/coins along with the amount in words.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Denomination {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int amt = sc.nextInt();\n        if (amt > 99999 || amt <= 0) { System.out.println(\"INVALID AMOUNT\"); return; }\n        int[] notes = {2000, 500, 100, 50, 20, 10, 5, 2, 1};\n        int totalNotes = 0;\n        for (int note : notes) {\n            int count = amt / note;\n            if (count > 0) {\n                System.out.println(note + \" x \" + count + \" = \" + (note * count));\n                totalNotes += count;\n            }\n            amt %= note;\n        }\n        System.out.println(\"TOTAL NUMBER OF NOTES = \" + totalNotes);\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 7 [Student MCQ OMR Grader (`QuizScorer`)]\n\nAccept `N` participants (`3 < N < 11`), their 5-answer sheets, and a 5-answer Key. Print each participant's score and highest scorer(s).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class QuizScorer {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt();\n        char[][] ans = new char[N][5];\n        for (int i = 0; i < N; i++)\n            for (int j = 0; j < 5; j++) ans[i][j] = sc.next().charAt(0);\n        char[] key = new char[5];\n        for (int j = 0; j < 5; j++) key[j] = sc.next().charAt(0);\n        int max = -1;\n        int[] scores = new int[N];\n        for (int i = 0; i < N; i++) {\n            for (int j = 0; j < 5; j++) if (ans[i][j] == key[j]) scores[i]++;\n            if (scores[i] > max) max = scores[i];\n            System.out.println(\"Participant \" + (i + 1) + \" = \" + scores[i]);\n        }\n        System.out.println(\"Highest Score = \" + max);\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 8 [Caesar Cipher (+13 ROT13)]\n\nWrite a Java program to encrypt an alphabetic message using **ROT13 Caesar Cipher** (`L` in `4..99`), rotating letters by 13 places while leaving punctuation intact.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class CaesarCipher {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        if (s.length() <= 3 || s.length() >= 100) { System.out.println(\"INVALID LENGTH\"); return; }\n        StringBuilder out = new StringBuilder();\n        for (char c : s.toCharArray()) {\n            if (c >= 'A' && c <= 'Z') out.append((char) ('A' + (c - 'A' + 13) % 26));\n            else if (c >= 'a' && c <= 'z') out.append((char) ('a' + (c - 'a' + 13) % 26));\n            else out.append(c);\n        }\n        System.out.println(\"The cipher text is:\\n\" + out);\n        sc.close();\n    }\n}\n```"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Product2` & `Billing`]\n\nDefine interface `Taxable { double rate = 0.05; void computeTax(); }` implemented by class `Invoice`.",
+          "marks": 5,
+          "answer": "```java\ninterface Taxable {\n    double rate = 0.05;\n    void computeTax();\n}\n\nclass Invoice implements Taxable {\n    double amount, tax;\n    Invoice(double a) { amount = a; }\n    public void computeTax() { tax = amount * rate; }\n    void show() { System.out.println(\"Total Payable: \" + (amount + tax)); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Circular Queue Count]\n\nWrite a Java method `int sizeCQ(int front, int rear, int cap)` returning current element count.",
+          "marks": 5,
+          "answer": "```java\nint sizeCQ(int front, int rear, int cap) {\n    if (front == -1) return 0;\n    return (rear - front + cap) % cap + 1;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Inorder to Preorder]\n\nA binary tree has Inorder `B D A G E C H F` and Preorder `A B D C E G F H`. Find its Postorder traversal and leaf nodes.",
+          "marks": 5,
+          "answer": "- **Postorder:** `D B G E H F C A`\n- **Leaf nodes:** `D, G, H`"
+        }
+      ]
+    }
+  ]
+}

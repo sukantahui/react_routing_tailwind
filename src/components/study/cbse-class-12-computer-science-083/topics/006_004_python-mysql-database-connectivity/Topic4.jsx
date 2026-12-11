@@ -8,6 +8,7 @@ import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import questions from "./topic4_files/topic4_questions";
 import noteText from "./topic4_files/topic4_note.txt?raw";
+import { MysqlTopicFooter, MysqlTopicNav, TopicExtraExamplesBlock } from "./mysqlConnectivityShared";
 
 export default function Topic4() {
   return (
@@ -27,6 +28,8 @@ export default function Topic4() {
           Database Workhorse · Query Execution Channel · Result Set Buffer. Master this essential CBSE examination topic with verified Python-MySQL scripts, fetch methods, transaction control, and board exam question sets.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={4} />
 
       {/* 2. Teacher Note */}
       <section>
@@ -98,6 +101,8 @@ con.close()`}
         </div>
       </section>
 
+      <TopicExtraExamplesBlock topicIndex={4} />
+
       {/* 5. CBSE Pitfalls & Common Mistakes */}
       <section className="bg-amber-950/30 border border-amber-800/50 rounded-xl p-6 space-y-3">
         <div className="flex items-center space-x-3 text-amber-400">
@@ -134,6 +139,8 @@ con.close()`}
           title="Topic 4: Self-Evaluation & CBSE Board Pattern MCQ Challenge"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={4} />
     </div>
   );
 }

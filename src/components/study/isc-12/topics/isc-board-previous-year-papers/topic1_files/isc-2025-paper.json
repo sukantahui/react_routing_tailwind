@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2025-XII-CS-868",
+  "title": "ISC Class XII 2025 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII 2025",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) According to Idempotent Law in Boolean Algebra, `A + A` equals:\n(a) `2A`\n(b) `A`\n(c) `1`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `A`**\n\n**Explanation:** Idempotent law states `A + A = A` and `A · A = A`."
+        },
+        {
+          "q": "(ii) **Assertion (A):** A Binary Search Tree (BST) search takes `O(log n)` in the average case.\n**Reason (R):** Each comparison eliminates approximately half of the remaining tree.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**\n\n**Explanation:** In a balanced BST, deciding left or right discards half the subtree at each step, yielding `O(log n)` time."
+        },
+        {
+          "q": "(iii) Which logic gate outputs `1` only when its two inputs are unequal?\n(a) XNOR\n(b) XOR\n(c) NAND\n(d) NOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) XOR**\n\n**Explanation:** `A ⊕ B = A'B + AB'` outputs `1` when inputs differ (`0,1` or `1,0`)."
+        },
+        {
+          "q": "(iv) The inverse of the proposition `(p ∧ ¬q) ⇒ r` is:\n(a) `r ⇒ (p ∧ ¬q)`\n(b) `¬(p ∧ ¬q) ⇒ ¬r`\n(c) `¬r ⇒ ¬(p ∧ ¬q)`\n(d) `(¬p ∨ q) ⇒ r`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `¬(p ∧ ¬q) ⇒ ¬r`**\n\n**Explanation:** The inverse of `X ⇒ Y` negates both antecedent and consequent: `¬X ⇒ ¬Y`."
+        },
+        {
+          "q": "(v) In Java, if class `B` inherits from class `A`, the statement `super.display();` inside `B`:\n(a) Creates a new instance of `A`\n(b) Calls the overridden `display()` method of `A`\n(c) Calls the constructor of `B`\n(d) Causes a compile error",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Calls the overridden `display()` method of `A`**\n\n**Explanation:** `super.methodName()` explicitly accesses the immediate superclass version of an overridden method."
+        },
+        {
+          "q": "(vi) A 3-to-8 Line Decoder uses how many input lines and output lines?\n(a) 3 inputs, 8 outputs\n(b) 8 inputs, 3 outputs\n(c) 2 inputs, 8 outputs\n(d) 3 inputs, 6 outputs",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) 3 inputs, 8 outputs**\n\n**Explanation:** An `n`-to-`2ⁿ` decoder decodes `n = 3` binary inputs into `2³ = 8` distinct output minterm lines."
+        },
+        {
+          "q": "(vii) What is the Cardinal SOP form of `X · Y' · Z` in 3 variables `(X, Y, Z)`?\n(a) `m₂`\n(b) `m₅`\n(c) `m₃`\n(d) `m₆`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `m₅`**\n\n**Explanation:** In minterms, `X=1, Y'=0, Z=1` ⇒ binary `101` = decimal `5`, i.e. `m₅`."
+        },
+        {
+          "q": "(viii) Which exception occurs when `pop()` is invoked on an empty Stack without underflow checking?\n(a) ArrayIndexOutOfBoundsException\n(b) NullPointerException\n(c) ArithmeticException\n(d) ClassCastException",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) ArrayIndexOutOfBoundsException**\n\n**Explanation:** When `top == -1`, indexing `arr[-1]` throws `ArrayIndexOutOfBoundsException`."
+        },
+        {
+          "q": "(ix) If `StringBuffer sb = new StringBuffer(\"ISC\");`, what does `sb.append(25).reverse()` yield?\n(a) `52CSI`\n(b) `CSI25`\n(c) `25ISC`\n(d) `52ISC`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `52CSI`**\n\n**Explanation:** `sb.append(25)` produces `\"ISC25\"`; `.reverse()` mutates it in-place to `\"52CSI\"`."
+        },
+        {
+          "q": "(x) What is the space complexity of recursive calculation of Factorial(n)?\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**\n\n**Explanation:** Because recursion reaches depth `n` before unwinding, `n` stack frames reside on the call stack simultaneously."
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert the following infix expression to **prefix** notation:\n`(A - B / C) * (D * E - F)`",
+          "marks": 2,
+          "answer": "**Prefix Expression:** `* - A / B C - * D E F`\n\n**Step-by-step Derivation:**\n1. Left group `(A - B / C)` → `B / C` = `/ B C` → `A - (/ B C)` = `- A / B C`\n2. Right group `(D * E - F)` → `D * E` = `* D E` → `(* D E) - F` = `- * D E F`\n3. Combine with outer `*`: `* (- A / B C) (- * D E F)` → `* - A / B C - * D E F`"
+        },
+        {
+          "q": "(ii) A matrix `MAT[1..6][1..5]` holds `double` values (`8` bytes each) stored in **Column-Major Order**. Given base address `1500`, compute the address of `MAT[4][3]`.",
+          "marks": 2,
+          "answer": "**Column-Major Address Formula:**\n`Address(MAT[i][j]) = B + W × [(i - Lr) + R × (j - Lc)]`\n- `B = 1500`, `W = 8`, `R = 6 - 1 + 1 = 6`, `i = 4, j = 3, Lr = 1, Lc = 1`\n- Offset = `(4 - 1) + 6 × (3 - 1) = 3 + 12 = 15`\n- Address = `1500 + 8 × 15 = 1620`\n\n**Final Answer:** `1620`"
+        },
+        {
+          "q": "(iii) Find the output of `solve(\"DATA\", 0)` given:\n```java\nString solve(String s, int i) {\n    if (i >= s.length()) return \"\";\n    return solve(s, i + 2) + s.charAt(i);\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `TD`\n\n**Dry Run Trace (`\"DATA\"` has indices D:0, A:1, T:2, A:3):**\n- `solve(\"DATA\", 0)` → `solve(\"DATA\", 2) + 'D'`\n- `solve(\"DATA\", 2)` → `solve(\"DATA\", 4) + 'T'`\n- `solve(\"DATA\", 4)` (`4 >= 4`) → `\"\"`\n- Unwinding: `\"\" + 'T'` = `\"T\"` → `\"T\" + 'D'` = `\"TD\"`."
+        },
+        {
+          "q": "(iv) State whether the compound proposition `(p ⇒ q) ∧ (p ∧ ¬q)` is a tautology, contradiction, or contingency using Boolean/Logic laws.",
+          "marks": 2,
+          "answer": "**Answer: Contradiction**\n\n**Proof:**\n1. Rewrite `p ⇒ q` as `¬p ∨ q`.\n2. Using De Morgan's Law: `¬p ∨ q = ¬(p ∧ ¬q)`.\n3. Expression becomes `¬(p ∧ ¬q) ∧ (p ∧ ¬q)` = `False` *(Complement Law `X ∧ ¬X ≡ 0`)*. Hence it is a **Contradiction**."
+        },
+        {
+          "q": "(v) Mention the number of nodes in a complete Binary Tree of depth `3` (root at level `0`) and state the maximum children any node can have in a binary tree.",
+          "marks": 2,
+          "answer": "1. **Nodes in a Full Binary Tree of depth 3 (levels 0, 1, 2, 3):** `2^(3+1) - 1 = 2⁴ - 1 = 15` nodes.\n2. **Maximum children per node:** At most **2** children (Left child and Right child)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [SOP K-Map & Logic Gate Implementation]\n\n(a) Given `F(A, B, C, D) = Σ(0, 1, 2, 4, 5, 6, 8, 9, 12, 13, 14)`:\n  (i) Minimize `F` using a 4-variable K-Map.\n  (ii) Realize the minimized expression using basic logic gates (AND, OR, NOT).\n\n(b) Design a **Half Subtractor**: write its truth table, Difference (`D`) and Borrow (`Bout`) equations, and draw/describe the circuit.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (SOP Reduction) [5 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | 0 (3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | **1** (m5) | 0 (7) | **1** (m6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | 0 (15) | **1** (m14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | 0 (11) | 0 (10) |\n\n- **Octet** `(m₀, m₁, m₄, m₅, m₈, m₉, m₁₂, m₁₃)` = `C'`\n- **Quad 1** `(m₀, m₂, m₄, m₆)` = `A'D'`\n- **Quad 2** `(m₄, m₆, m₁₂, m₁₄)` = `BD'`\n\n**Simplified SOP:** `F(A, B, C, D) = C' + A'D' + BD'`\n\n### (b) Half Subtractor [5 Marks]\n\n| A | B | Difference (D = A ⊕ B) | Borrow (Bout = A' · B) |\n| :---: | :---: | :---: | :---: |\n| 0 | 0 | 0 | 0 |\n| 0 | 1 | 1 | 1 |\n| 1 | 0 | 1 | 0 |\n| 1 | 1 | 0 | 0 |\n\n- **Circuit:** 1 XOR gate receiving `A, B` produces `D`; 1 NOT gate on `A` combined with `B` in an AND gate produces `Bout = A' · B`."
+        },
+        {
+          "q": "Question 4 [POS K-Map & NAND Realization]\n\n(a) Reduce the POS Boolean expression `F(A, B, C, D) = Π(0, 1, 2, 3, 6, 7, 10, 11, 14, 15)` using a 4-variable K-Map.\n\n(b) Prove algebraically how a **Full Adder** can be constructed using two Half Adders and one OR gate.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (POS Reduction) [5 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **0** (M0) | **0** (M1) | **0** (M3) | **0** (M2) |\n| **A'B (01)** | 1 (4) | 1 (5) | **0** (M7) | **0** (M6) |\n| **AB (11)** | 1 (12) | 1 (13) | **0** (M15) | **0** (M14) |\n| **AB' (10)** | 1 (8) | 1 (9) | **0** (M11) | **0** (M10) |\n\n- **Octet** `(M₂, M₃, M₆, M₇, M₁₀, M₁₁, M₁₄, M₁₅)` = `C'`\n- **Quad** `(M₀, M₁, M₂, M₃)` = `(A + B)`\n\n**Simplified POS:** `F(A, B, C, D) = C' · (A + B)`\n\n### (b) Full Adder from Two Half Adders [5 Marks]\n- **HA-1 (inputs A, B):** `S₁ = A ⊕ B`, `C₁ = A · B`\n- **HA-2 (inputs S₁, Cin):** `Sum = S₁ ⊕ Cin = A ⊕ B ⊕ Cin`; `C₂ = Cin · (A ⊕ B)`\n- **OR Gate:** `Cout = C₁ + C₂ = A·B + Cin·(A'B + AB') = A·B + A'BCin + AB'Cin`\n  Adding `ABCin`: `A·B(1 + Cin) + A'BCin + AB'Cin = A·B + B·Cin + A·Cin` (Verified!)."
+        },
+        {
+          "q": "Question 5 [3-to-8 Decoder & Truth Table Synthesis]\n\n(a) Draw/specify the complete truth table and Boolean output lines of a **3-to-8 Binary Decoder** with an active-HIGH Enable input `E`.\n\n(b) A smart door lock opens (`F = 1`) when a valid 3-bit key `(X, Y, Z)` has an **odd number of 1s** AND `X = 1`, OR when all three bits are `1`. Construct the truth table and write the Canonical SOP expression.",
+          "marks": 10,
+          "answer": "### (a) 3-to-8 Binary Decoder (E = 1) [5 Marks]\nOutputs `D₀..D₇` satisfy `Dᵢ = E · mᵢ`, where `D₀ = E·A'B'C'`, `D₁ = E·A'B'C`, ..., `D₇ = E·A·B·C`. When `E = 0`, all 8 outputs remain `0`.\n\n### (b) Door Lock Truth Table & Canonical SOP [5 Marks]\nValid keys: Odd parity with `X=1` ⇒ `100 (m₄)`, `111 (m₇)`; all bits `1` is also `111 (m₇)`.\n- **Canonical SOP:** `F(X, Y, Z) = Σ(4, 7) = X·Y'·Z' + X·Y·Z`"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Fascinating Number Class]\n\nA **Fascinating Number** is a number of 3 or more digits which, when multiplied by `2` and `3` and concatenated with the original number, contains all digits from `1` to `9` exactly once (e.g. `192`, `192×2=384`, `192×3=576` → `\"192384576\"`). Design a Java class `Fascinating` to input `m` and `n` and display all Fascinating numbers in `[m, n]` along with their count.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Fascinating {\n    boolean isFascinating(int num) {\n        if (num < 100) return false;\n        String concat = \"\" + num + (num * 2) + (num * 3);\n        if (concat.length() != 9) return false;\n        for (char d = '1'; d <= '9'; d++) {\n            int first = concat.indexOf(d);\n            int last = concat.lastIndexOf(d);\n            if (first == -1 || first != last) return false;\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter m and n: \");\n        int m = sc.nextInt(), n = sc.nextInt();\n        Fascinating obj = new Fascinating();\n        int freq = 0;\n        System.out.println(\"THE FASCINATING NUMBERS ARE:\");\n        for (int i = m; i <= n; i++) {\n            if (obj.isFascinating(i)) {\n                System.out.print(i + \" \");\n                freq++;\n            }\n        }\n        System.out.println(\"\\nFREQUENCY = \" + freq);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `m, n` | `int` | Search interval boundaries |\n| `concat` | `String` | Concatenation of `num`, `2*num`, `3*num` |\n| `d` | `char` | Digit character checked from `'1'` to `'9'` |\n| `freq` | `int` | Frequency counter |"
+        },
+        {
+          "q": "Question 7 [Mirror Matrix Class]\n\nWrite a Java program to input a square matrix `A[M][M]` (`2 < M < 20`), display the original matrix, and create/display its **Mirror Image Matrix** (columns reversed from right to left).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class MirrorMatrix {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter M (2 < M < 20): \");\n        int M = sc.nextInt();\n        if (M <= 2 || M >= 20) {\n            System.out.println(\"SIZE OUT OF RANGE\");\n            return;\n        }\n        int[][] A = new int[M][M];\n        int[][] mirror = new int[M][M];\n        System.out.println(\"Enter matrix elements:\");\n        for (int i = 0; i < M; i++) {\n            for (int j = 0; j < M; j++) {\n                A[i][j] = sc.nextInt();\n                mirror[i][M - 1 - j] = A[i][j];\n            }\n        }\n        System.out.println(\"ORIGINAL MATRIX:\");\n        for (int[] row : A) {\n            for (int val : row) System.out.print(val + \"\\t\");\n            System.out.println();\n        }\n        System.out.println(\"MIRROR IMAGE MATRIX:\");\n        for (int[] row : mirror) {\n            for (int val : row) System.out.print(val + \"\\t\");\n            System.out.println();\n        }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `M` | `int` | Square matrix dimension |\n| `A` | `int[][]` | Original M × M matrix |\n| `mirror` | `int[][]` | Horizontally mirrored matrix |\n| `i, j` | `int` | Row and column loop indices |"
+        },
+        {
+          "q": "Question 8 [Snowball String Check Class]\n\nA **Snowball String** is a sentence where each consecutive word has a length strictly `1` greater than the previous word (e.g. `\"I am the best.\"` has lengths `1, 2, 3, 4`). Ignore trailing punctuation `.` or `?` or `!`. Write a Java class `Snowball` to check whether an entered sentence is a Snowball String.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Snowball {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter sentence: \");\n        String s = sc.nextLine().trim();\n        char end = s.charAt(s.length() - 1);\n        if (end != '.' && end != '?' && end != '!') {\n            System.out.println(\"INCORRECT TERMINATING CHARACTER. INVALID INPUT.\");\n            return;\n        }\n        String[] words = s.substring(0, s.length() - 1).trim().split(\"\\\\s+\");\n        boolean isSnowball = true;\n        for (int i = 1; i < words.length; i++) {\n            if (words[i].length() != words[i - 1].length() + 1) {\n                isSnowball = false;\n                break;\n            }\n        }\n        System.out.println(isSnowball ? \"IT IS A SNOWBALL STRING\" : \"IT IS NOT A SNOWBALL STRING\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Input sentence |\n| `end` | `char` | Last punctuation character check |\n| `words` | `String[]` | Extracted words of sentence |\n| `isSnowball` | `boolean` | Flag indicating strict +1 length increment |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: Stock & Purchase]\n\nDefine superclass `Stock` (`item`, `qty`, `rate`, `amt`) with `void display()` and subclass `Purchase` (`pqty`, `prate`) with `void update()` that adds purchased quantity `pqty` to `qty`, updates `rate` if `prate != rate`, recomputes `amt = qty * rate`, and overrides `void display()` showing before/after details.",
+          "marks": 5,
+          "answer": "```java\nclass Stock {\n    String item;\n    int qty;\n    double rate, amt;\n\n    Stock(String i, int q, double r) {\n        item = i; qty = q; rate = r;\n        amt = qty * rate;\n    }\n\n    void display() {\n        System.out.println(\"Item: \" + item + \", Qty: \" + qty + \", Rate: \" + rate + \", Amount: \" + amt);\n    }\n}\n\nclass Purchase extends Stock {\n    int pqty;\n    double prate;\n\n    Purchase(String i, int q, double r, int pq, double pr) {\n        super(i, q, r);\n        pqty = pq;\n        prate = pr;\n    }\n\n    void update() {\n        qty += pqty;\n        if (prate != rate) rate = prate;\n        amt = qty * rate;\n    }\n\n    @Override\n    void display() {\n        System.out.println(\"--- Before Purchase ---\");\n        super.display();\n        update();\n        System.out.println(\"--- After Purchase ---\");\n        super.display();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linear Queue Methods]\n\nClass `Holder` manages integers in a linear Queue `Q[]` of capacity `cap`, with indices `front` and `rear` initialized to `-1`. Implement `void addInt(int v)` and `int removeInt()` with full/empty checks.",
+          "marks": 5,
+          "answer": "```java\nclass Holder {\n    int[] Q;\n    int cap, front, rear;\n\n    Holder(int c) {\n        cap = c;\n        Q = new int[cap];\n        front = -1;\n        rear = -1;\n    }\n\n    void addInt(int v) {\n        if (rear == cap - 1) {\n            System.out.println(\"HOLDER IS FULL\");\n        } else {\n            if (front == -1) front = 0;\n            Q[++rear] = v;\n        }\n    }\n\n    int removeInt() {\n        if (front == -1 || front > rear) {\n            return -999;\n        }\n        int val = Q[front++];\n        if (front > rear) { front = -1; rear = -1; }\n        return val;\n    }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Single Linked List Sum & Node Count]\n\nGiven a Single Linked List node `class Node { int data; Node link; }`, write a Java method `void displayEvenSum(Node start)` that traverses the list and displays all even numbers and their sum, plus total nodes.",
+          "marks": 5,
+          "answer": "```java\nvoid displayEvenSum(Node start) {\n    if (start == null) {\n        System.out.println(\"LIST IS EMPTY\");\n        return;\n    }\n    int sum = 0, count = 0;\n    Node ptr = start;\n    while (ptr != null) {\n        count++;\n        if (ptr.data % 2 == 0) {\n            System.out.print(ptr.data + \" \");\n            sum += ptr.data;\n        }\n        ptr = ptr.link;\n    }\n    System.out.println(\"\\nSum of even nodes = \" + sum + \", Total nodes = \" + count);\n}\n```"
+        }
+      ]
+    }
+  ]
+}

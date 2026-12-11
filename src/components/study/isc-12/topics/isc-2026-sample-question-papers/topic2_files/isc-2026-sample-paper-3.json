@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-03",
+  "title": "ISC Class XII Sample Paper 3 – Propositional Syllogism, Circular Prime, Spiral Matrix & Queue (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 3/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Worst-case time complexity of Binary Search on `n` sorted integers is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `O(log n)`**"
+        },
+        {
+          "q": "(ii) Which keyword allows a Java class to realize multiple Interfaces?\n(a) `extends`\n(b) `implements`\n(c) `super`\n(d) `abstract`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `implements`**"
+        },
+        {
+          "q": "(iii) The contrapositive of the implication `P ⇒ Q` is:\n(a) `Q ⇒ P`\n(b) `¬P ⇒ ¬Q`\n(c) `¬Q ⇒ ¬P`\n(d) `P ∧ ¬Q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `¬Q ⇒ ¬P`**"
+        },
+        {
+          "q": "(iv) Out-degree of any external (leaf) node in a Binary Tree is always:\n(a) `2`\n(b) `1`\n(c) `0`\n(d) `n`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0`**"
+        },
+        {
+          "q": "(v) Which universal gate forms an inverter (`A'`) when both inputs are tied together?\n(a) NAND only\n(b) NOR only\n(c) Either NAND or NOR\n(d) XOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Either NAND or NOR**"
+        },
+        {
+          "q": "(vi) **Assertion (A):** Strings created with `String s = \"JAVA\";` cannot be altered in-place.\n**Reason (R):** `String` objects in Java are immutable.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(vii) Cardinal SOP form of maxterm list `F(A, B, C) = Π(1, 3, 5, 7)` is:\n(a) `Σ(0, 2, 4, 6)`\n(b) `Σ(1, 3, 5, 7)`\n(c) `Σ(0, 1, 2, 3)`\n(d) `Σ(4, 5, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Σ(0, 2, 4, 6)`**"
+        },
+        {
+          "q": "(viii) In a Circular Queue of capacity `N`, overflow occurs when:\n(a) `rear == N - 1`\n(b) `(rear + 1) % N == front`\n(c) `front == rear`\n(d) `front == -1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(rear + 1) % N == front`**"
+        },
+        {
+          "q": "(ix) Which Binary Tree traversal visits nodes in Left → Right → Root order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Postorder**"
+        },
+        {
+          "q": "(x) Best-case time complexity of Insertion Sort on an already sorted array of size `n` is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `A ^ B + C * D - E` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B ^ C D * + E -`"
+        },
+        {
+          "q": "(ii) Array `ARR[-1..4][0..3]` occupies `8` bytes/element in **Row-Major Order** with Base `4000`. Find `Address(ARR[2][2])`.",
+          "marks": 2,
+          "answer": "**Row-Major Calculation:**\n- Offset = `14`\n- Address = `4000 + 8 × 14 = 4112`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint p(int a, int b) {\n    if (b == 1) return a;\n    return a + p(a, b - 1);\n}\n// Call: p(6, 4)\n```",
+          "marks": 2,
+          "answer": "**Output:** `24`\n\n`6 + 6 + 6 + 6 = 24`."
+        },
+        {
+          "q": "(iv) Write the Dual and Complement of `A + (B · 0) = A`.",
+          "marks": 2,
+          "answer": "- **Dual:** `A · (B + 1) = A`\n- **Complement of LHS:** `A' · (B' + 1) = A'`"
+        },
+        {
+          "q": "(v) Mention two differences between Binary Tree Internal Nodes and External (Leaf) Nodes.",
+          "marks": 2,
+          "answer": "1. Internal nodes have degree `1` or `2`; External nodes have degree `0`.\n2. Root is always internal (if tree has >1 node); leaves sit at paths' ends."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 2, 4, 6, 8, 9, 10, 11)` using a 4-variable K-Map.\n(b) Design a **1-to-4 Demultiplexer** Boolean equation set.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | 0 (1) | 0 (3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | 0 (5) | 0 (7) | **1** (m6) |\n| **AB (11)** | 0 (12) | 0 (13) | 0 (15) | 0 (14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | **1** (m11) | **1** (m10) |\n\n- **Quad 1** `(m₀, m₂, m₄, m₆)` = `A'D'`\n- **Quad 2** `(m₈, m₉, m₁₀, m₁₁)` = `AB'`\n- **Quad 3** `(m₀, m₂, m₈, m₁₀)` = `B'D'`\n\n**Minimal SOP:** `F(A, B, C, D) = A'D' + AB' + B'D'`\n\n### (b) 1-to-4 DEMUX [4 Marks]\n`Y₀ = S₁'S₀'D`, `Y₁ = S₁'S₀D`, `Y₂ = S₁S₀'D`, `Y₃ = S₁S₀D`."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 4, 8, 9, 12, 13)` using a POS K-Map.\n(b) State the Hypothetical Syllogism law and represent it symbolically.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | 1 (1) | 1 (3) | 1 (2) |\n| **P'Q (01)** | **0** (M4) | 1 (5) | 1 (7) | 1 (6) |\n| **PQ (11)** | **0** (M12) | **0** (M13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | **0** (M9) | 1 (11) | 1 (10) |\n\n- **Quad 1** `(M₀, M₄, M₈, M₁₂)` = `(R + S)`\n- **Quad 2** `(M₈, M₉, M₁₂, M₁₃)` = `(P' + R)`\n\n**Minimal POS:** `F(P, Q, R, S) = (R + S) · (P' + R)`\n\n### (b) Hypothetical Syllogism [4 Marks]\n`((P ⇒ Q) ∧ (Q ⇒ R)) ⇒ (P ⇒ R)`."
+        },
+        {
+          "q": "Question 5 [Octal-to-Binary Encoder]\n\nDraw the Boolean OR expressions for an 8-to-3 Encoder (`I₀..I₇` → `A, B, C`).",
+          "marks": 10,
+          "answer": "`A = I₄+I₅+I₆+I₇`, `B = I₂+I₃+I₆+I₇`, `C = I₁+I₃+I₅+I₇`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Circular Prime Range Generator (`CircPrimeRange`)]\n\nWrite a Java program to display all **Circular Prime** numbers between `10` and `1000`.",
+          "marks": 10,
+          "answer": "```java\npublic class CircPrimeRange {\n    static boolean prime(int x) {\n        if (x < 2) return false;\n        for (int i = 2; i * i <= x; i++) if (x % i == 0) return false;\n        return true;\n    }\n    static boolean isCirc(int n) {\n        String s = String.valueOf(n);\n        for (int i = 0; i < s.length(); i++) {\n            if (!prime(Integer.parseInt(s))) return false;\n            s = s.substring(1) + s.charAt(0);\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        for (int i = 10; i <= 1000; i++) if (isCirc(i)) System.out.print(i + \" \");\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Spiral Matrix Fill (`SpiralFill`)]\n\nWrite a Java program to fill an `N × N` matrix with numbers `1` to `N²` in **clockwise spiral order** and display it.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SpiralFill {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt(), val = 1;\n        int[][] m = new int[N][N];\n        int t = 0, b = N - 1, l = 0, r = N - 1;\n        while (val <= N * N) {\n            for (int j = l; j <= r; j++) m[t][j] = val++; t++;\n            for (int i = t; i <= b; i++) m[i][r] = val++; r--;\n            for (int j = r; j >= l; j--) m[b][j] = val++; b--;\n            for (int i = b; i >= t; i--) m[i][l] = val++; l++;\n        }\n        for (int[] row : m) {\n            for (int x : row) System.out.print(x + \"\\t\");\n            System.out.println();\n        }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Unique Character Filter (`DedupString`)]\n\nAccept a word/string and produce a new string retaining only the **first occurrence** of every non-space character.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class DedupString {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        StringBuilder out = new StringBuilder();\n        for (char c : s.toCharArray()) {\n            if (c == ' ' || out.indexOf(String.valueOf(c)) == -1) out.append(c);\n        }\n        System.out.println(\"Cleaned: \" + out);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Shape` & `Cylinder`]\n\nAbstract class `Shape` declares `abstract double volume()`; subclass `Cylinder` (`r, h`) overrides `volume()` returning `πr²h`.",
+          "marks": 5,
+          "answer": "```java\nabstract class Shape {\n    abstract double volume();\n}\nclass Cylinder extends Shape {\n    double r, h;\n    Cylinder(double rad, double ht) { r = rad; h = ht; }\n    double volume() { return Math.PI * r * r * h; }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linear Queue Enqueue/Dequeue]\n\nWrite `void enqueue(int v)` and `int dequeue()` for `MyQueue` (`int q[]`, `int f, r, cap`).",
+          "marks": 5,
+          "answer": "```java\nclass MyQueue {\n    int[] q; int f = -1, r = -1, cap;\n    MyQueue(int c) { cap = c; q = new int[cap]; }\n    void enqueue(int v) {\n        if (r == cap - 1) System.out.println(\"FULL\");\n        else { if (f == -1) f = 0; q[++r] = v; }\n    }\n    int dequeue() {\n        if (f == -1 || f > r) return -999;\n        return q[f++];\n    }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Big-O Complexity of Algorithms]\n\nArrange `O(n²)`, `O(1)`, `O(2ⁿ)`, `O(n log n)`, `O(log n)`, `O(n)` in strictly ascending order of asymptotic growth.",
+          "marks": 5,
+          "answer": "`O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)`."
+        }
+      ]
+    }
+  ]
+}

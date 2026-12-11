@@ -600,7 +600,7 @@ const AuthNavBar = ({ setIsLoggedIn }) => {
         {
           to: "/tools/lan-drive-explorer",
           label: "LAN Drive Explorer",
-          desc: "Local network drive & file sharing archive (v1.0.0 .ZIP)",
+          desc: "Download LAN Drive Explorer (.RAR archive) & setup guide",
           icon: "bi-hdd-network-fill",
           tag: "Network Tool",
         },
@@ -700,6 +700,7 @@ const AuthNavBar = ({ setIsLoggedIn }) => {
     { to: "/machine-learning/roadmap", label: "Machine Learning", icon: "bi-cpu", category: "programming", color: "text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/20", badge: "AI / ML", desc: "Supervised, unsupervised, regression, classification & neural models" },
     { to: "/c-language/roadmap", label: "C Programming", icon: "bi-filetype-c", category: "programming", color: "text-blue-400 bg-blue-400/10 border-blue-400/20", desc: "Foundational procedural programming & memory" },
     { to: "/dsa/roadmap", label: "Data Structures & Algorithms (C)", icon: "bi-diagram-3-fill", category: "programming", color: "text-cyan-400 bg-cyan-400/10 border-cyan-400/20", badge: "New / DSA", desc: "Data structures, algorithms & Big-O in C" },
+    { to: "/gate/roadmap", label: "GATE CSE 2027 Question Bank", icon: "bi-award-fill", category: "programming", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20", badge: "GATE CSE", desc: "C Programming priority sets & all GATE CS syllabi (MCQ/MSQ/NAT)" },
     { to: "/java-core/roadmap", label: "Core Java Roadmap", icon: "bi-cpu", category: "programming", color: "text-orange-400 bg-orange-400/10 border-orange-400/20", badge: "Essential", desc: "OOP, Collections, Multithreading & JVM" },
     { to: "/unix/roadmap", label: "UNIX & Shell", icon: "bi-terminal", category: "programming", color: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20", desc: "Linux commands, pipelines & bash scripting" },
     { to: "/computer-architecture/roadmap", label: "Computer Architecture", icon: "bi-motherboard", category: "programming", color: "text-indigo-400 bg-indigo-400/10 border-indigo-400/20", desc: "CPU design, logic gates & memory hierarchies" },

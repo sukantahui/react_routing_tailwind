@@ -8,6 +8,7 @@ import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import questions from "./topic1_files/topic1_questions";
 import noteText from "./topic1_files/topic1_note.txt?raw";
+import { MysqlTopicFooter, MysqlTopicNav, TopicExtraExamplesBlock } from "./mysqlConnectivityShared";
 
 export default function Topic1() {
   return (
@@ -27,6 +28,8 @@ export default function Topic1() {
           Driver Architecture · Pure Python Driver · pip Installation. Master this essential CBSE examination topic with verified Python-MySQL scripts, fetch methods, transaction control, and board exam question sets.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={1} />
 
       {/* 2. Teacher Note */}
       <section>
@@ -91,6 +94,8 @@ print("Connector loaded successfully!")
         </div>
       </section>
 
+      <TopicExtraExamplesBlock topicIndex={1} />
+
       {/* 5. CBSE Pitfalls & Common Mistakes */}
       <section className="bg-amber-950/30 border border-amber-800/50 rounded-xl p-6 space-y-3">
         <div className="flex items-center space-x-3 text-amber-400">
@@ -127,6 +132,8 @@ print("Connector loaded successfully!")
           title="Topic 1: Self-Evaluation & CBSE Board Pattern MCQ Challenge"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={1} />
     </div>
   );
 }

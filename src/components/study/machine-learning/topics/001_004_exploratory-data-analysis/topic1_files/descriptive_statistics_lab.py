@@ -1,77 +1,30 @@
 """
-=============================================================================
-TOPIC 1: DESCRIPTIVE STATISTICS
-Module: Exploratory Data Analysis (Slug: 001_004_exploratory-data-analysis)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Descriptive statistics.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+TOPIC 1: DESCRIPTIVE STATISTICS — PURE PYTHON LAB
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Descriptive statistics in Exploratory Data Analysis.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+ORDER_AMOUNTS_INR = [320, 410, 450, 480, 510, 540, 590, 620, 740, 2450]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Descriptive statistics",
-            "module": "Exploratory Data Analysis",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def percentile(sorted_vals, p):
+    pos = (len(sorted_vals) - 1) * (p / 100.0)
+    lo = math.floor(pos)
+    hi = math.ceil(pos)
+    if lo == hi:
+        return float(sorted_vals[lo])
+    return sorted_vals[lo] + (pos - lo) * (sorted_vals[hi] - sorted_vals[lo])
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("DESCRIPTIVE STATISTICS")
-    print("Module: Exploratory Data Analysis")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def describe(data):
+    s = sorted(data)
+    n = len(s)
+    mu = sum(s) / n
+    var = sum((x - mu) ** 2 for x in s) / (n - 1)
+    std = math.sqrt(var)
+    q1, med, q3 = percentile(s, 25), percentile(s, 50), percentile(s, 75)
+    skew = (sum((x - mu) ** 3 for x in s) / n) / (std ** 3)
+    print(f"Count={n}, Mean=₹{mu:.2f}, Std=₹{std:.2f}")
+    print(f"Min=₹{s[0]}, Q1=₹{q1:.2f}, Median=₹{med:.2f}, Q3=₹{q3:.2f}, Max=₹{s[-1]}")
+    print(f"IQR=₹{q3-q1:.2f}, Sample Skewness={skew:.2f}")
 
 if __name__ == "__main__":
-    run_laboratory()
+    describe(ORDER_AMOUNTS_INR)

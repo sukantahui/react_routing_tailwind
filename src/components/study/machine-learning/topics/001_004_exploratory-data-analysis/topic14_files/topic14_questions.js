@@ -1,279 +1,233 @@
 /**
  * Topic 14: Worked Example 1: EDA of student performance data
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "What is the first concrete inspection step in Student Performance EDA?",
+    "shortAnswer": "Verify row/column shape, data types, missing values per column, duplicate names/IDs, and `[0, 100]` target bounds.",
+    "explanation": "Clean schema avoids propagating clerical errors into linear or tree models.",
+    "hint": "Check schema and bounds first.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df.info(); df.isna().sum(); df.describe()"
   },
   {
     "id": 2,
-    "question": "Question 2 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "How should an impossible score like `108 / 100` be handled once discovered?",
+    "shortAnswer": "Verify against source attendance/exam registers; if unrecoverable, convert `108` to `NaN` rather than leaving corrupted values.",
+    "explanation": "Never silently coerce `108 -> 100` without auditing whether `10` or `98` was typed.",
+    "hint": "Inspect row before correcting or dropping.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df.loc[df['score'] > 100, 'score'] = np.nan"
   },
   {
     "id": 3,
-    "question": "Question 3 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "Why compute both Mean and Median Student Score?",
+    "shortAnswer": "Comparing Mean and Median reveals whether struggling students (`25..40`) pull a left tail below the batch center.",
+    "explanation": "Left-skewed tests show Mean < Median.",
+    "hint": "Compare center metrics for skew.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df['score'].agg(['mean', 'median'])"
   },
   {
     "id": 4,
-    "question": "Question 4 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "Why does separating Attendance into `<75%` vs `>=75%` bands add practical insight?",
+    "shortAnswer": "Turns continuous attendance into actionable academic intervention tiers directly tied to pass rates.",
+    "explanation": "Shows non-linear dropout cliff below mandatory attendance policies.",
+    "hint": "Discretize key policy thresholds.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df['low_att'] = df['att'] < 75"
   },
   {
     "id": 5,
-    "question": "Question 5 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "Why check Commute Distance correlation against Final Marks?",
+    "shortAnswer": "To test domain hypotheses quantitatively — weak `r ≈ -0.18` shows Commute adds negligible linear signal unless paired with study time.",
+    "explanation": "Prunes noisy low-value features cleanly.",
+    "hint": "Compare |r| across candidates.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df.corr(numeric_only=True)['score'].sort_values()"
   },
   {
     "id": 6,
-    "question": "Question 6 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "Why might Student Name or Roll Number NEVER enter model feature matrix `X`?",
+    "shortAnswer": "Identifiers have zero predictive generalization on new future batches and cause severe overfitting.",
+    "explanation": "Exclude primary keys explicitly before splitting.",
+    "hint": "Drop identifiers.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "X = df.drop(columns=['roll_no', 'name', 'score'])"
   },
   {
     "id": 7,
-    "question": "Question 7 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "How do grouped box plots (`x='campus', y='score'`) assist coaching directors?",
+    "shortAnswer": "Immediately compare median performance and score spread across Barrackpore, Kolkata, Ichapur, and Jadavpur batches.",
+    "explanation": "Identifies batches needing extra doubt-clearing labs.",
+    "hint": "Subgroup spread comparison.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "sns.boxplot(data=df, x='campus', y='score')"
   },
   {
     "id": 8,
-    "question": "Question 8 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "What if morning and evening tracks show conflicting `StudyHours vs Score` trends?",
+    "shortAnswer": "Check for Simpson's Paradox by coloring scatter plots with `hue='track'`.",
+    "explanation": "Prevents misreading pooled relationships.",
+    "hint": "Facet or color by track.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "sns.scatterplot(data=df, x='hrs', y='score', hue='track')"
   },
   {
     "id": 9,
-    "question": "Question 9 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
+    "question": "How should missing Study Hours be imputed without data leakage?",
+    "shortAnswer": "Fit `SimpleImputer(strategy='median')` on `X_train` ONLY, then transform `X_test`.",
+    "explanation": "Using global median before splitting leaks test quantiles.",
+    "hint": "Fit imputer strictly on train.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "imp.fit(X_train[['hrs']])"
   },
   {
     "id": 10,
-    "question": "Question 10 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why also add a binary `hrs_was_missing` indicator column?",
+    "shortAnswer": "If students who skipped reporting study hours systematically scored lower (Missing Not At Random), the flag preserves that signal.",
+    "explanation": "Missingness itself can carry predictive power.",
+    "hint": "Missing indicator preserves MNAR signal.",
+    "level": "Intermediate",
+    "codeExample": "df['hrs_missing'] = df['hrs'].isna().astype(int)"
   },
   {
     "id": 11,
-    "question": "Question 11 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What correlation matrix warning arises if `internal_marks` and `lab_marks` have `r = +0.93`?",
+    "shortAnswer": "High predictor multicollinearity; combine into `total_internal` or use Ridge regularization rather than unregularized OLS.",
+    "explanation": "Stabilizes weight interpretation.",
+    "hint": "Merge or regularize >0.85 pairs.",
+    "level": "Intermediate",
+    "codeExample": "# Check predictor-predictor correlations"
   },
   {
     "id": 12,
-    "question": "Question 12 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why plot a residual histogram after fitting a baseline linear regression on Student Score?",
+    "shortAnswer": "Confirms remaining errors are centered around 0 without systematic left/right bias.",
+    "explanation": "Unbiased zero-mean residuals validate linearity.",
+    "hint": "Inspect prediction error shape.",
+    "level": "Intermediate",
+    "codeExample": "plt.hist(y_true - y_pred, bins=10)"
   },
   {
     "id": 13,
-    "question": "Question 13 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does `R² = 0.88` between `StudyHours` and `Score` tell us numerically?",
+    "shortAnswer": "StudyHours alone explains 88% of linear score variability across the clean sample.",
+    "explanation": "Strong single-feature baseline.",
+    "hint": "R² = r² in simple OLS.",
+    "level": "Intermediate",
+    "codeExample": "# 0.94^2 ~= 0.88"
   },
   {
     "id": 14,
-    "question": "Question 14 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do you check class balance if predicting binary `Pass / Fail` (`Score >= 40`)?",
+    "shortAnswer": "Run `df['passed'].value_counts(normalize=True)` before choosing accuracy vs F1-score.",
+    "explanation": "With 95% Pass vs 5% Fail, Accuracy alone misleads.",
+    "hint": "Inspect class percentages first.",
+    "level": "Intermediate",
+    "codeExample": "df['passed'].value_counts(normalize=True)"
   },
   {
     "id": 15,
-    "question": "Question 15 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why could a student with `hrs = 38` (`> 2 * Q3`) still belong in clean data?",
+    "shortAnswer": "Legitimate dedicated rankers exist — verify plausibility (`38 hrs/week <= 168 hrs/week`) rather than blindly deleting valid top achievers.",
+    "explanation": "Always verify physical limits before deleting extremes.",
+    "hint": "Top achievers aren't broken typos.",
+    "level": "Intermediate",
+    "codeExample": "# 38 hrs/wk is physically valid"
   },
   {
     "id": 16,
-    "question": "Question 16 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How can you detect duplicate submissions when a student accidentally registers twice?",
+    "shortAnswer": "Run `df.duplicated(subset=['name', 'campus'])` and retain only unique student IDs.",
+    "explanation": "Deduplication prevents one student appearing in both train and test sets.",
+    "hint": "Deduplicate before splitting.",
+    "level": "Intermediate",
+    "codeExample": "df = df.drop_duplicates(subset=['student_id'])"
   },
   {
     "id": 17,
-    "question": "Question 17 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What happens if `hrs` contains text like `'18 hrs'` mixed with numbers `18`?",
+    "shortAnswer": "Column loads as `object` dtype, hiding it from numeric `.describe()` completely!",
+    "explanation": "Inspect `df.dtypes` and strip units with regex before casting float.",
+    "hint": "Object dtype hides numeric columns.",
+    "level": "Intermediate",
+    "codeExample": "df['hrs'].astype(str).str.extract(r'(\\d+)').astype(float)"
   },
   {
     "id": 18,
-    "question": "Question 18 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why compute `std()` per campus besides overall `std()`?",
+    "shortAnswer": "Overall spread blends between-campus gaps and within-campus consistency.",
+    "explanation": "Separating within vs between group spread clarifies equity across branches.",
+    "hint": "Grouped std shows batch uniformity.",
+    "level": "Intermediate",
+    "codeExample": "df.groupby('campus')['score'].agg(['count', 'mean', 'std'])"
   },
   {
     "id": 19,
-    "question": "Question 19 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "In Student EDA, what creates a ceiling spike at `Score = 100`?",
+    "shortAnswer": "Bounded maximum exam score caps top performers identically at 100, compressing differentiation among toppers.",
+    "explanation": "Note ceiling compression when evaluating regression residuals near 100.",
+    "hint": "Maximum bounded scale effect.",
+    "level": "Advanced",
+    "codeExample": "# Ceiling effects compress variance near 100"
   },
   {
     "id": 20,
-    "question": "Question 20 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does a Pair Plot summarize Student Features concisely?",
+    "shortAnswer": "Displays diagonal score/hours/attendance distributions alongside off-diagonal scatter relationships in one grid.",
+    "explanation": "Instant multivariate screening.",
+    "hint": "Inspect 4 numeric columns together.",
+    "level": "Advanced",
+    "codeExample": "sns.pairplot(df[['hrs','att','internal','score']])"
   },
   {
     "id": 21,
-    "question": "Question 21 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect Spearman correlation alongside Pearson in Student Performance?",
+    "shortAnswer": "If gains plateau near 95 marks (diminishing returns), Spearman `rho` stays higher than Pearson `r`.",
+    "explanation": "Catches ceiling saturation curves.",
+    "hint": "Check Spearman for non-linear plateaus.",
+    "level": "Advanced",
+    "codeExample": "df[['hrs', 'score']].corr(method='spearman')"
   },
   {
     "id": 22,
-    "question": "Question 22 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What would a negative `Hours vs Score` outlier `(hrs=30, score=22)` warrant?",
+    "shortAnswer": "Checking attendance or exam malpractice logs — a student studying 30 hrs yet scoring 22 may have been absent from practicals.",
+    "explanation": "Cross-checking secondary columns explains anomalous points.",
+    "hint": "Investigate multi-column context.",
+    "level": "Advanced",
+    "codeExample": "# Cross-check attendance when hrs high & score low"
   },
   {
     "id": 23,
-    "question": "Question 23 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How should you validate Student Score predictions never exceed `[0, 100]`?",
+    "shortAnswer": "Check `y_pred.min()` / `y_pred.max()` during EDA evaluation and clip model outputs cleanly to `[0, 100]` if needed.",
+    "explanation": "Enforces valid grading bounds.",
+    "hint": "Clip final regression outputs cleanly.",
+    "level": "Advanced",
+    "codeExample": "np.clip(y_pred, 0, 100)"
   },
   {
     "id": 24,
-    "question": "Question 24 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why plot Mock Score vs Final Score colored by Previous Year vs Current Year?",
+    "shortAnswer": "Verifies curriculum drift — shifts in difficulty shift baselines across cohorts.",
+    "explanation": "Guards against temporal dataset drift.",
+    "hint": "Color by cohort year.",
+    "level": "Advanced",
+    "codeExample": "# Check year-over-year stability"
   },
   {
     "id": 25,
-    "question": "Question 25 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 1: EDA of student performance data: What is a critical conceptual principle of Worked Example 1: EDA of student performance data (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 1: EDA of student performance data covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: EDA of student performance data (Exploratory Data Analysis), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: EDA of student performance data operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: EDA of student performance data (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Summarize the single biggest takeaway from Worked Example 1.",
+    "shortAnswer": "Four minutes of structured EDA (fixing `108` typo, imputing missing `hrs` safely, ranking `r`) prevented bad predictions before writing 1 line of ML code.",
+    "explanation": "EDA delivers higher ROI than blind hyperparameter search.",
+    "hint": "# Clean data > Fancy model",
+    "level": "Advanced"
   }
 ];
 

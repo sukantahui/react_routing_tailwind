@@ -1,279 +1,230 @@
 /**
  * Topic 9: Bar chart
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #1)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "What is the primary distinction between a Bar Chart and a Histogram?",
+    "shortAnswer": "Bar charts compare discrete categories separated by spaces; Histograms show continuous numeric intervals touching with no spaces.",
+    "explanation": "Bar categories can be freely sorted; Histogram bin order cannot.",
+    "hint": "Discrete gaps vs touching intervals.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "sns.countplot(data=df, y='campus')"
   },
   {
     "id": 2,
-    "question": "Question 2 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #2)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "Why is the Zero-Baseline Rule mandatory for Bar Charts?",
+    "shortAnswer": "Human perception equates bar length directly to quantity ratio; omitting zero artificially magnifies minor gaps.",
+    "explanation": "Always inspect `ylim(0, ...)` before publishing.",
+    "hint": "Length encodes magnitude from 0.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "ax.set_ylim(0, max_v * 1.15)"
   },
   {
     "id": 3,
-    "question": "Question 3 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #3)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "When should you choose a Horizontal Bar Chart (`barh`) over a Vertical one?",
+    "shortAnswer": "Whenever category names are long strings (e.g., localities, course names) or there are more than ~6–8 categories.",
+    "explanation": "Eliminates awkward vertical or 45-degree text cramping.",
+    "hint": "Clean horizontal label readability.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "plt.barh(names, counts)"
   },
   {
     "id": 4,
-    "question": "Question 4 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #4)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "What is the difference between Seaborn `countplot` and `barplot`?",
+    "shortAnswer": "`countplot` plots raw row counts per category; `barplot` computes an estimator (mean by default) of a numeric column per category.",
+    "explanation": "Use `estimator=np.median` on `barplot` for skewed Rupee metrics!",
+    "hint": "Counts vs numeric aggregations.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "sns.barplot(data=df, x='city', y='price', estimator=np.median)"
   },
   {
     "id": 5,
-    "question": "Question 5 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #5)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "How should nominal categories vs ordinal categories be ordered on a Bar Chart?",
+    "shortAnswer": "Nominal categories sort descending by value (Pareto); ordinal categories preserve natural rank (`Low -> Medium -> High` or `Jan -> Dec`).",
+    "explanation": "Preserves semantic flow where order matters.",
+    "hint": "Sort nominal by height; keep ordinal order.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "order=df['city'].value_counts().index"
   },
   {
     "id": 6,
-    "question": "Question 6 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #6)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "How do you prevent clutter when a categorical column has 50 rare levels?",
+    "shortAnswer": "Keep only the Top 8–10 most frequent levels and aggregate all tiny tail categories into a single `'Other'` bar.",
+    "explanation": "Focuses attention on high-impact categories cleanly.",
+    "hint": "Top-K + Other bucket.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Keep top 10 + Other"
   },
   {
     "id": 7,
-    "question": "Question 7 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #7)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "Why can Mean Bar Charts (`barplot`) be dangerously misleading on skewed subgroups?",
+    "shortAnswer": "A bar chart hides internal variance, bimodality, and outliers inside a flat rectangular height ('dynamite plot fallacy').",
+    "explanation": "Replace or supplement aggregated bars with Box Plots or Violin Plots.",
+    "hint": "Same mean bar can hide wildly different spreads.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Prefer Box/Violin plots for full subgroup spread"
   },
   {
     "id": 8,
-    "question": "Question 8 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #8)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "When use a Grouped Bar Chart vs a Stacked Bar Chart?",
+    "shortAnswer": "Grouped compares subgroup heights side-by-side against 0; Stacked shows grand totals plus composition (though middle segments float without 0 anchor).",
+    "explanation": "Never put >4 hue groups inside one grouped bar cluster.",
+    "hint": "Grouped = direct comparison; Stacked = part-to-whole total.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "sns.countplot(data=df, x='campus', hue='placed')"
   },
   {
     "id": 9,
-    "question": "Question 9 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #9)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
+    "question": "What is a 100% Stacked Bar Chart used for?",
+    "shortAnswer": "Standardizes every category bar to 100% height so relative class proportions can be compared across unequal group counts.",
+    "explanation": "Ideal for comparing `Pass %` vs `Fail %` across differently sized campuses.",
+    "hint": "Proportions only (loses absolute N).",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "pd.crosstab(x, y, normalize='index').plot(kind='bar', stacked=True)"
   },
   {
     "id": 10,
-    "question": "Question 10 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #10)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bar chart (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do you add crisp value annotations above each Matplotlib bar?",
+    "shortAnswer": "Call `ax.bar_label(ax.containers[0], padding=3)` in modern Matplotlib (>=3.4).",
+    "explanation": "Improves precision without forcing readers to eyeball grid ticks.",
+    "hint": "Direct numeric label on bar top.",
+    "level": "Intermediate",
+    "codeExample": "for c in ax.containers: ax.bar_label(c, fmt='%.0f')"
   },
   {
     "id": 11,
-    "question": "Question 11 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #11)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What do the vertical black whiskers on Seaborn `barplot` represent by default?",
+    "shortAnswer": "95% confidence interval (`errorbar=('ci', 95)`) around the estimated group mean (computed via bootstrapping).",
+    "explanation": "Wide bars signal small subgroup N or huge variance.",
+    "hint": "Uncertainty interval around group mean.",
+    "level": "Intermediate",
+    "codeExample": "sns.barplot(..., errorbar='sd')"
   },
   {
     "id": 12,
-    "question": "Question 12 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #12)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why does Bar Width remain uniform across all categories?",
+    "shortAnswer": "Bar charts encode magnitude strictly via bar height/length — varying bar width introduces deceptive 2D area bias.",
+    "explanation": "Keep constant `width=0.6`–`0.8`.",
+    "hint": "Equal width prevents area illusion.",
+    "level": "Intermediate",
+    "codeExample": "plt.bar(cats, vals, width=0.65)"
   },
   {
     "id": 13,
-    "question": "Question 13 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #13)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How can color highlighting improve categorical Bar Charts?",
+    "shortAnswer": "Paint all baseline bars muted slate gray and color only the focal category (e.g., `'Barrackpore'`) in vibrant cyan or indigo.",
+    "explanation": "Directs executive attention instantly without heavy rainbow overload.",
+    "hint": "Pre-attentive accent highlight.",
+    "level": "Intermediate",
+    "codeExample": "colors = ['#38bdf8' if c=='Barrackpore' else '#475569' for c in cats]"
   },
   {
     "id": 14,
-    "question": "Question 14 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #14)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why avoid Pie Charts when comparing 6+ category bars?",
+    "shortAnswer": "Human eyes fail to distinguish slight angular differences across >4 wedges, whereas aligned Bar Charts clarify exact gaps effortlessly.",
+    "explanation": "Bars beat pies for multi-category precision.",
+    "hint": "# Replace >4 slice pie with barh",
+    "level": "Intermediate"
   },
   {
     "id": 15,
-    "question": "Question 15 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #15)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is a Diverging Bar Chart?",
+    "shortAnswer": "Bars extending positively right and negatively left from a centered `0` baseline (e.g., correlation `r` with target, or YoY % profit/loss).",
+    "explanation": "Instantly separates positive and negative drivers.",
+    "hint": "Symmetric positive vs negative comparison.",
+    "level": "Intermediate",
+    "codeExample": "# Ideal for plotting target correlations"
   },
   {
     "id": 16,
-    "question": "Question 16 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #16)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can Bar Charts show missing values explicitly alongside categories?",
+    "shortAnswer": "Yes — fill NaNs temporarily with `'Missing'` before grouping so missing share appears visually as its own bar.",
+    "explanation": "Surfaces data loss immediately.",
+    "hint": "Expose Missing count as explicit bar.",
+    "level": "Intermediate",
+    "codeExample": "df['col'].fillna('Missing').value_counts().plot.bar()"
   },
   {
     "id": 17,
-    "question": "Question 17 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #17)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does it mean if a Grouped Bar Chart has unequal bar widths in Matplotlib?",
+    "shortAnswer": "Often missing subgroup combinations (count=0) caused Matplotlib/Seaborn alignment differences unless categories are explicit `pd.Categorical`.",
+    "explanation": "Convert grouping columns to explicit `Categorical` so zero-count bars stay aligned.",
+    "hint": "Fix missing combinations cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Use pd.Categorical for consistent groups"
   },
   {
     "id": 18,
-    "question": "Question 18 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #18)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does a Pareto Chart combine Bar Chart and Line Chart?",
+    "shortAnswer": "Draws sorted descending bars plus a secondary cumulative percentage curve (`0%–100%`) marking the 80/20 threshold.",
+    "explanation": "Helps defect triage and category pruning.",
+    "hint": "Bars (counts) + Line (cumulative %).",
+    "level": "Intermediate",
+    "codeExample": "# Vital few vs trivial many"
   },
   {
     "id": 19,
-    "question": "Question 19 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #19)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check absolute counts `N` when viewing a 100% Stacked Bar?",
+    "shortAnswer": "A campus with only `N = 2` students shows a 100% full-height bar just like a campus with `N = 500` students.",
+    "explanation": "Always display `(n=...)` inside labels when plotting normalized bars.",
+    "hint": "Small N causes extreme 0%/100% bars.",
+    "level": "Advanced",
+    "codeExample": "# Annotate N per category"
   },
   {
     "id": 20,
-    "question": "Question 20 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #20)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When plotting time months (`Jan..Dec`), should you sort by value height?",
+    "shortAnswer": "No! Temporal/ordinal axes must preserve chronological sequence (`Jan -> Feb -> ... -> Dec`) to reveal seasonality.",
+    "explanation": "Never break natural chronological order.",
+    "hint": "# Keep Jan..Dec fixed order",
+    "level": "Advanced"
   },
   {
     "id": 21,
-    "question": "Question 21 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #21)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do you wrap long text labels cleanly in Python bar charts?",
+    "shortAnswer": "Wrap labels across 2 lines using `textwrap.fill(lbl, 15)` or switch directly to horizontal `barh`.",
+    "explanation": "Keeps typography horizontal and legible.",
+    "hint": "Readable horizontal text beats 90° vertical rotation.",
+    "level": "Advanced",
+    "codeExample": "# Prefer barh over 90° vertical text"
   },
   {
     "id": 22,
-    "question": "Question 22 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #22)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bar chart (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is `Lollipop Chart` as a high data-ink alternative to dense Bar Charts?",
+    "shortAnswer": "Replaces thick rectangular bars with a thin line stem capped by a circle dot (`ax.stem` / `hlines + scatter`).",
+    "explanation": "Eliminates heavy visual ink saturation across 15+ categories.",
+    "hint": "Minimal ink bar alternative.",
+    "level": "Advanced",
+    "codeExample": "# Thin stem + marker dot"
   },
   {
     "id": 23,
-    "question": "Question 23 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #23)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bar chart (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Should you plot negative and positive bars using the same solid color?",
+    "shortAnswer": "Better to distinguish negative losses vs positive gains with clear semantic contrast (e.g. coral vs emerald).",
+    "explanation": "Immediate polarity cues reduce reading effort.",
+    "hint": "# Color-code polarity cleanly",
+    "level": "Advanced"
   },
   {
     "id": 24,
-    "question": "Question 24 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #24)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bar chart (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What happens if you pass unsorted raw IDs `[101, 102, 500]` directly to `plt.bar(x, y)`?",
+    "shortAnswer": "Matplotlib treats `x` numerically and leaves huge empty gaps between `102` and `500` unless cast to `str`!",
+    "explanation": "Cast numeric category IDs to strings before calling `plt.bar`.",
+    "hint": "Strings prevent giant numeric gaps.",
+    "level": "Advanced",
+    "codeExample": "plt.bar([str(i) for i in ids], counts)"
   },
   {
     "id": 25,
-    "question": "Question 25 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #25)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bar chart (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #26)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bar chart (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #27)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bar chart (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #28)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bar chart (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #29)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bar chart (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Bar chart: What is a critical conceptual principle of Bar chart (Concept #30)?",
-    "shortAnswer": "Essential principle of Bar chart covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bar chart (Exploratory Data Analysis), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bar chart operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bar chart (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Give a Barrackpore academy example using a Grouped Bar Chart.",
+    "shortAnswer": "Comparing Pass Rates across Java, Python, and DSA cohorts split by Morning vs Evening batches exposes evening fatigue immediately.",
+    "explanation": "Subgroup hue reveals actionable scheduling insight.",
+    "hint": "# Course x Batch comparison",
+    "level": "Advanced"
   }
 ];
 

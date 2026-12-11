@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-11",
+  "title": "ISC Class XII Sample Paper 11 – Implication & Contrapositive, Prime-Adam, Caesar Cipher & Linked List Ops (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 11/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Which operator has the highest precedence during Infix-to-Postfix conversion?\n(a) `+`\n(b) `*`\n(c) `^` (Exponentiation)\n(d) `/`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `^` (Exponentiation)**"
+        },
+        {
+          "q": "(ii) How many nodes exist in a Full Binary Tree of height `4` (root at level `0`)?\n(a) `15`\n(b) `16`\n(c) `31`\n(d) `32`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `31`** (`2^(4+1) - 1 = 31`)"
+        },
+        {
+          "q": "(iii) Boolean De Morgan's Law states `(A + B')'` equals:\n(a) `A' · B`\n(b) `A · B'`\n(c) `A' + B`\n(d) `A' · B'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A' · B`**"
+        },
+        {
+          "q": "(iv) Which Boolean law states that `X + (X · Y) = X`?\n(a) Associative Law\n(b) Absorption Law\n(c) Commutative Law\n(d) Involution Law",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Absorption Law**"
+        },
+        {
+          "q": "(v) **Assertion (A):** Every concrete subclass of an `abstract` class must implement all inherited abstract methods.\n**Reason (R):** Otherwise the subclass itself must be declared `abstract`.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(vi) What is the dual of `A · (B + 0) = A`?\n(a) `A + (B · 1) = A`\n(b) `A + (B · 0) = A`\n(c) `A' + (B · 1) = A'`\n(d) `A · (B + 1) = A`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A + (B · 1) = A`**"
+        },
+        {
+          "q": "(vii) In a 4-variable K-Map, how many adjacent 1-cells form a single Octet?\n(a) `2`\n(b) `4`\n(c) `8`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `8`** (eliminates 3 variables, leaving 1 literal)."
+        },
+        {
+          "q": "(viii) Which linear data structure operates on FIFO (First-In, First-Out)?\n(a) Stack\n(b) Queue\n(c) Binary Tree\n(d) Call Stack",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Queue**"
+        },
+        {
+          "q": "(ix) A 3-to-8 Binary Decoder converts `3` input lines into how many mutually exclusive output lines?\n(a) `2`\n(b) `3`\n(c) `6`\n(d) `8`",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) `8`**"
+        },
+        {
+          "q": "(x) Worst-case time complexity of Binary Search on `n` sorted integers is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `O(log n)`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A ^ B) * (C + D) - E` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B ^ C D + * E -`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..6][0..4]` occupies `4` bytes/element in **Row-Major Order** with Base `4500`. Find `Address(ARR[5][2])`.",
+          "marks": 2,
+          "answer": "**Row-Major Calculation:**\n- Offset = `27`\n- Address = `4500 + 4 × 27 = 4608`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint s(int n) {\n    if (n == 1) return 1;\n    return n * n + s(n - 1);\n}\n// Call: s(3)\n```",
+          "marks": 2,
+          "answer": "**Output:** `14`\n\n`9 + 4 + 1 = 14`."
+        },
+        {
+          "q": "(iv) Convert `F(A, B, C) = Π(0, 2, 5, 7)` into Cardinal SOP form.",
+          "marks": 2,
+          "answer": "**Cardinal SOP:** `F(A, B, C) = Σ(1, 3, 4, 6)`"
+        },
+        {
+          "q": "(v) Differentiate between `equals()` and `==` for Java `String` comparison.",
+          "marks": 2,
+          "answer": "- `==` compares **object memory references**.\n- `.equals()` compares **actual character sequence values**."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 2, 4, 6, 9, 11, 13, 15)` using a 4-variable K-Map.\n(b) Differentiate between a Multiplexer and a Demultiplexer.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | 0 (1) | 0 (3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | 0 (5) | 0 (7) | **1** (m6) |\n| **AB (11)** | 0 (12) | **1** (m13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | 0 (8) | **1** (m9) | **1** (m11) | 0 (10) |\n\n- **Quad 1** `(m₀, m₂, m₄, m₆)` = `A'D'`\n- **Quad 2** `(m₉, m₁₁, m₁₃, m₁₅)` = `AD`\n\n**Minimal SOP:** `F(A, B, C, D) = A'D' + AD`\n\n### (b) MUX vs DEMUX [4 Marks]\nMUX performs many-to-one data selection (`2ⁿ` inputs → 1 output); DEMUX performs one-to-many distribution (`1` input → `2ⁿ` outputs)."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 2, 3, 10, 11, 14, 15)` using a POS K-Map.\n(b) Express `(P ⇒ Q) ∧ (Q ⇒ R)` when `P=1, Q=0, R=1`.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | 1 (4) | 1 (5) | 1 (7) | 1 (6) |\n| **PQ (11)** | 1 (12) | 1 (13) | **0** (M15) | **0** (M14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | **0** (M11) | **0** (M10) |\n\n- **Quad 1** `(M₀, M₁, M₂, M₃)` = `(P + Q)`\n- **Quad 2** `(M₁₀, M₁₁, M₁₄, M₁₅)` = `(P' + R')`\n\n**Minimal POS:** `F(P, Q, R, S) = (P + Q) · (P' + R')`\n\n### (b) Evaluation [4 Marks]\n`(1 ⇒ 0) ∧ (0 ⇒ 1) = 0 ∧ 1 = 0` (`false`)."
+        },
+        {
+          "q": "Question 5 [4-to-2 Priority Encoder Equations]\n\nGiven inputs `D₀..D₃` (`D₃` highest priority) and valid bit `V`, write equations for outputs `A, B, V`.",
+          "marks": 10,
+          "answer": "`A = D₃ + D₂`, `B = D₃ + D₂'·D₁`, `V = D₀ + D₁ + D₂ + D₃`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Prime-Adam Checker (`PrimeAdamCheck`)]\n\nAccept `m, n` and display all **Prime-Adam** numbers between `m` and `n` (prime numbers where `reverse(n)² == reverse(n²)`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PrimeAdamCheck {\n    static int rev(int x) { int r = 0; while (x > 0) { r = r * 10 + x % 10; x /= 10; } return r; }\n    static boolean prime(int x) { if (x < 2) return false; for (int i = 2; i * i <= x; i++) if (x % i == 0) return false; return true; }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int m = sc.nextInt(), n = sc.nextInt();\n        for (int i = m; i <= n; i++) {\n            int r = rev(i);\n            if (prime(i) && rev(i * i) == r * r) System.out.print(i + \" \");\n        }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Upper & Lower Triangle Sums (`DiagTriangles`)]\n\nRead square matrix `A[N][N]`, print elements strictly above the main diagonal and their sum, plus elements strictly below and their sum.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class DiagTriangles {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt(), up = 0, low = 0;\n        int[][] A = new int[N][N];\n        for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) {\n            A[i][j] = sc.nextInt();\n            if (i < j) up += A[i][j]; else if (i > j) low += A[i][j];\n        }\n        System.out.println(\"Upper Sum = \" + up + \", Lower Sum = \" + low);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Configurable Shift Cipher (`ShiftCipher`)]\n\nRead an uppercase string and integer shift `k` (`1..25`), shift each letter cyclically by `k` places, and display the ciphertext.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class ShiftCipher {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().toUpperCase();\n        int k = sc.nextInt() % 26;\n        StringBuilder out = new StringBuilder();\n        for (char c : s.toCharArray()) {\n            if (c >= 'A' && c <= 'Z') out.append((char)('A' + (c - 'A' + k) % 26));\n            else out.append(c);\n        }\n        System.out.println(\"Ciphertext: \" + out);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Customer` & `Discount`]\n\nSuperclass `Customer` (`name, bill`); subclass `Discount` applies `10%` discount if `bill >= 5000` and displays net bill.",
+          "marks": 5,
+          "answer": "```java\nclass Customer { String name; double bill; Customer(String n, double b) { name = n; bill = b; } }\nclass Discount extends Customer {\n    Discount(String n, double b) { super(n, b); }\n    void showNet() { double net = (bill >= 5000) ? bill * 0.90 : bill; System.out.println(name + \" Payable: Rs. \" + net); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Delete Last Node of Linked List]\n\nWrite `Node deleteLast(Node start)` for a Singly Linked List.",
+          "marks": 5,
+          "answer": "```java\nNode deleteLast(Node start) {\n    if (start == null || start.link == null) return null;\n    Node p = start;\n    while (p.link.link != null) p = p.link;\n    p.link = null;\n    return start;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Preorder & Postorder Check]\n\nGiven Preorder `A B C D` and Inorder `B A D C`, state the root, left child of `A`, and **Postorder** traversal.",
+          "marks": 5,
+          "answer": "Root = `A`; Left child = `B`; Right subtree has `C` (root) and `D` (left child of `C`).\n**Postorder:** `B D C A`."
+        }
+      ]
+    }
+  ]
+}

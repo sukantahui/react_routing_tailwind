@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2020-XII-CS-868",
+  "title": "ISC Class XII 2020 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII 2020",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Which Boolean law is shown by `A + B = B + A`?\n(a) Associative\n(b) Commutative\n(c) Distributive\n(d) Involution",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Commutative**"
+        },
+        {
+          "q": "(ii) What is the dual of `X' · 0 + Y · 1 = Y`?\n(a) `(X' + 1) · (Y + 0) = Y`\n(b) `(X + 1) · (Y + 0) = Y`\n(c) `X' · 1 + Y · 0 = Y`\n(d) `(X' + 0) · (Y + 1) = Y`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(X' + 1) · (Y + 0) = Y`**"
+        },
+        {
+          "q": "(iii) The complement of `(A' + B) · C` is:\n(a) `(A · B') + C'`\n(b) `(A + B') · C'`\n(c) `A' · B + C'`\n(d) `(A · B') · C'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(A · B') + C'`**"
+        },
+        {
+          "q": "(iv) A Binary Tree node having no children is called:\n(a) Internal Node\n(b) Root Node\n(c) Leaf Node\n(d) Subtree",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Leaf Node**"
+        },
+        {
+          "q": "(v) Which keyword forces a class to inherit methods from an Interface?\n(a) `extends`\n(b) `implements`\n(c) `super`\n(d) `abstract`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `implements`**"
+        },
+        {
+          "q": "(vi) `Character.toUpperCase('k')` returns:\n(a) `'K'`\n(b) `'k'`\n(c) `75`\n(d) `true`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'K'`**"
+        },
+        {
+          "q": "(vii) What is the complexity of checking whether a Queue is full using `rear == size - 1`?\n(a) `O(1)`\n(b) `O(n)`\n(c) `O(log n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `O(1)`**"
+        },
+        {
+          "q": "(viii) If `p ⇒ q` is false, then:\n(a) `p` is true and `q` is false\n(b) `p` is false and `q` is true\n(c) both are false\n(d) both are true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `p` is true and `q` is false**"
+        },
+        {
+          "q": "(ix) How many output lines does a 2-to-4 Decoder have?\n(a) `2`\n(b) `4`\n(c) `8`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `4`**"
+        },
+        {
+          "q": "(x) Which algorithm sorts elements by repeatedly swapping adjacent out-of-order elements?\n(a) Selection Sort\n(b) Bubble Sort\n(c) Insertion Sort\n(d) Merge Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Bubble Sort**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert the infix expression `A + B * C / (D - E)` to **postfix**.",
+          "marks": 2,
+          "answer": "**Postfix Expression:** `A B C * D E - / +`"
+        },
+        {
+          "q": "(ii) Integer array `A[0..9][0..9]` occupies `4` bytes per element in **Row-Major Order** with `Base = 1500`. Find `Address(A[5][3])`.",
+          "marks": 2,
+          "answer": "**Address:** `1500 + 4 × (5 × 10 + 3) = 1500 + 4 × 53 = 1712`"
+        },
+        {
+          "q": "(iii) Predict output of `perform(345)`:\n```java\nint perform(int n) {\n    if (n < 10) return n;\n    return (n % 10) + perform(n / 10);\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `12` (`5 + 4 + 3`)"
+        },
+        {
+          "q": "(iv) State whether `P ∨ ¬(P ∧ Q)` is a Tautology using Boolean identities.",
+          "marks": 2,
+          "answer": "`P ∨ ¬(P ∧ Q) = P ∨ (¬P ∨ ¬Q) = (P ∨ ¬P) ∨ ¬Q = 1 ∨ ¬Q = 1` (**Tautology**)."
+        },
+        {
+          "q": "(v) Mention two differences between **Recursion** and **Iteration**.",
+          "marks": 2,
+          "answer": "1. Recursion uses method self-calls on the call stack (`O(depth)` space); Iteration uses loops (`O(1)` extra space).\n2. Infinite recursion causes `StackOverflowError`; infinite iteration hangs."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map]\n\n(a) Reduce `F(A, B, C, D) = Σ(0, 1, 2, 5, 7, 8, 9, 10, 13, 15)` using a K-Map.\n(b) Explain Universal Property of NAND gates for NOT, AND, OR.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | 0 (3) | **1** (m2) |\n| **A'B (01)** | 0 (4) | **1** (m5) | **1** (m7) | 0 (6) |\n| **AB (11)** | 0 (12) | **1** (m13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | 0 (11) | **1** (m10) |\n\n- **Quad 1** `(0,1,8,9)` = `B'C'`\n- **Quad 2** `(0,2,8,10)` = `B'D'`\n- **Quad 3** `(5,7,13,15)` = `BD`\n**Result:** `F = B'C' + B'D' + BD`\n\n### (b) Universal NAND Gates [4 Marks]\n- NOT: `(A·A)'`; AND: `((A·B)')'`; OR: `((A·A)'·(B·B)')'`."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map]\n\n(a) Simplify `F(P, Q, R, S) = Π(2, 3, 4, 5, 6, 7, 10, 11, 14, 15)` using a K-Map in POS form.\n(b) Verify if `(A ⇒ B)` and `(¬B ⇒ ¬A)` are equivalent using a truth table.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | 1 (0) | 1 (1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | **0** (M7) | **0** (M6) |\n| **PQ (11)** | 1 (12) | 1 (13) | **0** (M15) | **0** (M14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | **0** (M11) | **0** (M10) |\n\n- **Octet** `(2,3,6,7,10,11,14,15)` = `R'`\n- **Quad** `(4,5,6,7)` = `(P + Q')`\n**Minimal POS:** `F = R' · (P + Q')`\n\n### (b) Implication & Contrapositive [4 Marks]\nFor all 4 truth combinations of `(A, B)`, both evaluate to `1, 1, 0, 1`, proving equivalence."
+        },
+        {
+          "q": "Question 5 [Decimal-to-BCD Encoder & Comparator]\n\n(a) Draw/specify Boolean expressions for a **Decimal-to-BCD (10-to-4) Encoder** (`D₁..D₉` → `A, B, C, D`).\n(b) Differentiate between Combinational and Sequential circuits.",
+          "marks": 10,
+          "answer": "### (a) Decimal-to-BCD Equations [6 Marks]\n- `A (MSB) = D₈ + D₉`\n- `B = D₄ + D₅ + D₆ + D₇`\n- `C = D₂ + D₃ + D₆ + D₇`\n- `D (LSB) = D₁ + D₃ + D₅ + D₇ + D₉`\n\n### (b) Combinational vs Sequential [4 Marks]\nCombinational output depends solely on current inputs (no memory); Sequential output depends on current inputs AND stored state (flip-flops/clock)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Composite Magic Number Range]\n\nA **Composite Magic** number is composite (more than 2 factors) and has repeated digit sum equal to `1` (e.g., `10`, `28 → 2+8=10 → 1+0=1`). Write a Java program `CompositeMagic` to print all Composite Magic numbers in `[m, n]`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class CompositeMagic {\n    static boolean isComposite(int n) {\n        if (n < 4) return false;\n        for (int i = 2; i * i <= n; i++) if (n % i == 0) return true;\n        return false;\n    }\n    static boolean isMagic(int n) {\n        while (n > 9) {\n            int s = 0;\n            while (n > 0) { s += n % 10; n /= 10; }\n            n = s;\n        }\n        return n == 1;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int m = sc.nextInt(), n = sc.nextInt(), count = 0;\n        for (int i = m; i <= n; i++) {\n            if (isComposite(i) && isMagic(i)) { System.out.print(i + \" \"); count++; }\n        }\n        System.out.println(\"\\nFREQUENCY = \" + count);\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 7 [Octal Matrix to Decimal Converter]\n\nDeclare matrix `A[M][N]` (`1 < M < 10`, `2 <= N <= 5`) storing octal digits (`0..7`). Display each row followed by its decimal equivalent.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class OctalMatrix {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt(), N = sc.nextInt();\n        int[][] A = new int[M][N];\n        for (int i = 0; i < M; i++) {\n            for (int j = 0; j < N; j++) A[i][j] = sc.nextInt();\n        }\n        System.out.println(\"FILLED MATRIX\\tDECIMAL EQUIVALENT\");\n        for (int i = 0; i < M; i++) {\n            int dec = 0;\n            for (int j = 0; j < N; j++) {\n                System.out.print(A[i][j] + \" \");\n                dec = dec * 8 + A[i][j];\n            }\n            System.out.println(\"\\t\" + dec);\n        }\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 8 [Sentence Palindrome Conversion (`Convert`)]\n\nWrite class `Convert` that reads a sentence ending with `.` `?` or `!`, converts any non-palindromic word into a palindrome by appending its reverse (minus overlapping trailing duplicate characters), and displays original and converted sentences.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Convert {\n    static String makePal(String w) {\n        String rev = new StringBuilder(w).reverse().toString();\n        if (w.equals(rev)) return w;\n        int i = w.length() - 1;\n        while (i > 0 && w.charAt(i) == w.charAt(i - 1)) i--;\n        String add = new StringBuilder(w.substring(0, i)).reverse().toString();\n        return w + add;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().trim().toUpperCase();\n        String clean = s.substring(0, s.length() - 1).trim();\n        String[] words = clean.split(\"\\\\s+\");\n        StringBuilder out = new StringBuilder();\n        for (String w : words) out.append(makePal(w)).append(\" \");\n        System.out.println(\"CONVERTED SENTENCE: \" + out.toString().trim());\n        sc.close();\n    }\n}\n```"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Product` & `Sales`]\n\nSuperclass `Product` (`name, code, amount`); subclass `Sales` (`day, tax, totamt`) computes `tax = 12.4% of amount`, adds 2.5% fine if `day > 30`, and displays all fields.",
+          "marks": 5,
+          "answer": "```java\nclass Product {\n    String name;\n    int code;\n    double amount;\n    Product(String n, int c, double p) { name = n; code = c; amount = p; }\n    void show() { System.out.println(name + \" (\" + code + \"): Rs. \" + amount); }\n}\n\nclass Sales extends Product {\n    int day;\n    double tax, totamt;\n    Sales(String n, int c, double p, int d) { super(n, c, p); day = d; }\n    void compute() {\n        tax = 0.124 * amount;\n        double fine = (day > 30) ? 0.025 * amount : 0.0;\n        totamt = amount + tax + fine;\n    }\n    void show() { super.show(); System.out.println(\"Tax: \" + tax + \", Total: \" + totamt); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Queue of Strings (`QueueStr`)]\n\nWrite `void enqueue(String item)` and `String dequeue()` for a linear Queue `q[cap]`.",
+          "marks": 5,
+          "answer": "```java\nclass QueueStr {\n    String[] q;\n    int cap, front = 0, rear = -1;\n    QueueStr(int c) { cap = c; q = new String[cap]; }\n    void enqueue(String item) {\n        if (rear == cap - 1) System.out.println(\"QUEUE FULL\");\n        else q[++rear] = item;\n    }\n    String dequeue() {\n        if (front > rear) return \"EMPTY\";\n        return q[front++];\n    }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Preorder & Postorder]\n\nFor a tree with root `F`, left subtree `(B -> A, D -> C, E)` and right subtree `(G -> right I -> left H)`, write its **Inorder**, **Preorder**, and **Postorder** traversals.",
+          "marks": 5,
+          "answer": "- **Preorder:** `F B A D C E G I H`\n- **Inorder:** `A B C D E F G H I`\n- **Postorder:** `A C E D B H I G F`"
+        }
+      ]
+    }
+  ]
+}

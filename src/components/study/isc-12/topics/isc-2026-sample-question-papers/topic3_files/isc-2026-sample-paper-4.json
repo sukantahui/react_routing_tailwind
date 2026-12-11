@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-04",
+  "title": "ISC Class XII Sample Paper 4 – Multiplexer Synthesis, Kaprekar Number, Matrix Rotation & Circular Queue (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 4/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) The contrapositive of the implication `P ⇒ Q` is:\n(a) `Q ⇒ P`\n(b) `¬P ⇒ ¬Q`\n(c) `¬Q ⇒ ¬P`\n(d) `P ∧ ¬Q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `¬Q ⇒ ¬P`**"
+        },
+        {
+          "q": "(ii) Out-degree of any external (leaf) node in a Binary Tree is always:\n(a) `2`\n(b) `1`\n(c) `0`\n(d) `n`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0`**"
+        },
+        {
+          "q": "(iii) Which universal gate forms an inverter (`A'`) when both inputs are tied together?\n(a) NAND only\n(b) NOR only\n(c) Either NAND or NOR\n(d) XOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Either NAND or NOR**"
+        },
+        {
+          "q": "(iv) **Assertion (A):** Strings created with `String s = \"JAVA\";` cannot be altered in-place.\n**Reason (R):** `String` objects in Java are immutable.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(v) Cardinal SOP form of maxterm list `F(A, B, C) = Π(1, 3, 5, 7)` is:\n(a) `Σ(0, 2, 4, 6)`\n(b) `Σ(1, 3, 5, 7)`\n(c) `Σ(0, 1, 2, 3)`\n(d) `Σ(4, 5, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Σ(0, 2, 4, 6)`**"
+        },
+        {
+          "q": "(vi) In a Circular Queue of capacity `N`, overflow occurs when:\n(a) `rear == N - 1`\n(b) `(rear + 1) % N == front`\n(c) `front == rear`\n(d) `front == -1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(rear + 1) % N == front`**"
+        },
+        {
+          "q": "(vii) Which Binary Tree traversal visits nodes in Left → Right → Root order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Postorder**"
+        },
+        {
+          "q": "(viii) Best-case time complexity of Insertion Sort on an already sorted array of size `n` is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**"
+        },
+        {
+          "q": "(ix) How many selection lines are needed for a 16-to-1 Multiplexer?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `4`**"
+        },
+        {
+          "q": "(x) Which member of a superclass is NOT inherited by its subclass in Java?\n(a) `public` methods\n(b) `protected` fields\n(c) Constructors\n(d) Default methods in same package",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Constructors**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `A + (B * C - D) / E` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B C * D - E / +`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..5][0..7]` occupies `4` bytes/element in **Column-Major Order** with Base `3200`. Find `Address(ARR[3][6])`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- Offset = `39`\n- Address = `3200 + 4 × 39 = 3356`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint digits(int n) {\n    if (n == 0) return 0;\n    return 1 + digits(n / 10);\n}\n// Call: digits(90421)\n```",
+          "marks": 2,
+          "answer": "**Output:** `5`\n\nCounts 5 decimal digits: `90421 → 9042 → 904 → 90 → 9 → 0`."
+        },
+        {
+          "q": "(iv) State Converse and Contrapositive of `\"If n is even, then n² is divisible by 4\"`.",
+          "marks": 2,
+          "answer": "- **Converse:** If `n²` is divisible by 4, then `n` is even.\n- **Contrapositive:** If `n²` is not divisible by 4, then `n` is not even."
+        },
+        {
+          "q": "(v) Differentiate between Best-Case and Worst-Case Time Complexity with Linear Search.",
+          "marks": 2,
+          "answer": "- **Best-case `O(1)`:** Target found at index `0`.\n- **Worst-case `O(n)`:** Target at index `n-1` or absent."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(2, 3, 6, 7, 12, 13, 14, 15)` using a 4-variable K-Map.\n(b) Define a **Priority Encoder** and state why priority matters when two inputs are simultaneously `1`.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | 0 (0) | 0 (1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | 0 (4) | 0 (5) | **1** (m7) | **1** (m6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | **1** (m15) | **1** (m14) |\n| **AB' (10)** | 0 (8) | 0 (9) | 0 (11) | 0 (10) |\n\n- **Quad 1** `(m₂, m₃, m₆, m₇)` = `A'C`\n- **Quad 2** `(m₁₂, m₁₃, m₁₄, m₁₅)` = `AB`\n\n**Minimal SOP:** `F(A, B, C, D) = A'C + AB`\n\n### (b) Priority Encoder [4 Marks]\nWhen multiple inputs are active simultaneously, the input with highest assigned index dominates the binary code output."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 4, 5, 6, 7, 14, 15)` using a POS K-Map.\n(b) Check whether `P ∨ ¬P` is a Tautology or Contradiction.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | 1 (3) | 1 (2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | **0** (M7) | **0** (M6) |\n| **PQ (11)** | 1 (12) | 1 (13) | **0** (M15) | **0** (M14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | 1 (11) | 1 (10) |\n\n- **Quad 1** `(M₀, M₁, M₄, M₅)` = `(P + R)`\n- **Quad 2** `(M₆, M₇, M₁₄, M₁₅)` = `(Q' + R')`\n\n**Minimal POS:** `F(P, Q, R, S) = (P + R) · (Q' + R')`\n\n### (b) Law of Excluded Middle [4 Marks]\n`P ∨ ¬P ≡ 1` (True for both `P=0` and `P=1`), hence a **Tautology**."
+        },
+        {
+          "q": "Question 5 [4:1 MUX Majority Function]\n\nImplement the 3-input **Majority Function** `F(A, B, C) = Σ(3, 5, 6, 7)` using a 4-to-1 Multiplexer with select lines `A, B`.",
+          "marks": 10,
+          "answer": "Data inputs: `I₀(0,1)=0`, `I₁(2,3)=C`, `I₂(4,5)=C`, `I₃(6,7)=1`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Kaprekar Number (`Kaprekar`)]\n\nA **Kaprekar Number** has square `n²` whose right `d` digits (`d = digits(n)`) plus left remaining digits sum to `n` (e.g., `45² = 2025 → 20 + 25 = 45`). Print all Kaprekar numbers in `[p, q]`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Kaprekar {\n    static boolean isKaprekar(int n) {\n        long sq = (long) n * n;\n        int d = String.valueOf(n).length();\n        long pow = (long) Math.pow(10, d);\n        long right = sq % pow;\n        long left = sq / pow;\n        return (left + right) == n && right > 0;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int p = sc.nextInt(), q = sc.nextInt(), cnt = 0;\n        for (int i = p; i <= q; i++) {\n            if (isKaprekar(i)) { System.out.print(i + \" \"); cnt++; }\n        }\n        System.out.println(\"\\nFREQUENCY = \" + cnt);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [90° Anti-Clockwise Rotation]\n\nInput an `M × M` matrix (`2 < M < 10`), rotate it **90° counter-clockwise**, and print it.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class RotateAnti90 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt();\n        int[][] A = new int[M][M], R = new int[M][M];\n        for (int i = 0; i < M; i++)\n            for (int j = 0; j < M; j++) A[i][j] = sc.nextInt();\n        for (int i = 0; i < M; i++)\n            for (int j = 0; j < M; j++) R[M - 1 - j][i] = A[i][j];\n        for (int[] row : R) {\n            for (int v : row) System.out.print(v + \"\\t\");\n            System.out.println();\n        }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Vowel Next-Consonant Cipher]\n\nReplace every vowel in an uppercase sentence with the next alphabet letter (`A→B`, `E→F`, `I→J`, `O→P`, `U→V`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class ShiftVowels {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().toUpperCase();\n        StringBuilder res = new StringBuilder();\n        for (char c : s.toCharArray()) {\n            if (\"AEIOU\".indexOf(c) != -1) res.append((char)(c + 1));\n            else res.append(c);\n        }\n        System.out.println(\"Result: \" + res);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Library` & `Compute`]\n\nSuperclass `Library` (`name, author, p` price); subclass `Compute` (`d` days late, `f` fine = Rs.2/3/5 slab) calculates net amount `0.02*p*d + f`.",
+          "marks": 5,
+          "answer": "```java\nclass Library {\n    String name, author; double p;\n    Library(String n, String a, double pr) { name = n; author = a; p = pr; }\n    void show() { System.out.println(name + \" by \" + author + \" Rs.\" + p); }\n}\nclass Compute extends Library {\n    int d; double f;\n    Compute(String n, String a, double pr, int days) { super(n, a, pr); d = days; }\n    void fine() {\n        int extra = Math.max(0, d - 7);\n        if (extra <= 5) f = extra * 2;\n        else if (extra <= 10) f = 10 + (extra - 5) * 3;\n        else f = 25 + (extra - 10) * 5;\n    }\n    void display() { super.show(); System.out.println(\"Total: \" + (0.02 * p * d + f)); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Circular Queue Wrap-Around]\n\nWrite `boolean isFull()` and `boolean isEmpty()` for a Circular Queue `cq[N]`.",
+          "marks": 5,
+          "answer": "```java\nboolean isEmpty() { return front == -1; }\nboolean isFull() { return (rear + 1) % N == front; }\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Preorder & Inorder Reconstruction]\n\nDraw/specify the root and children of a tree with Inorder `B A C` and Preorder `A B C`, plus its height.",
+          "marks": 5,
+          "answer": "Root = `A`, Left child = `B`, Right child = `C`, Height = `1`."
+        }
+      ]
+    }
+  ]
+}

@@ -291,6 +291,10 @@ const ROUTES = {
   CBSE_CLASS_12_CS_083_ROADMAP: '/cbse-class-12-computer-science-083/roadmap',
   CBSE_CLASS_12_CS_083_MODULE: '/cbse-class-12-computer-science-083/module/:slug',
   CBSE_CLASS_12_CS_083_TOPIC: '/cbse-class-12-computer-science-083/topic/:moduleSlug/:topicIndex',
+
+  GATE_ROADMAP: '/gate/roadmap',
+  GATE_MODULE: '/gate/module/:slug',
+  GATE_TOPIC: '/gate/topic/:moduleSlug/:topicIndex',
 };
 
 // --------------------------------------------------------------
@@ -641,6 +645,15 @@ const STUDY_TRACKS = [
     loadRoadmap: () => import('../components/study/cbse-class-12-computer-science-083/cbse-class-12-computer-science-083-roadmap.json'),
     getTopics: () => import.meta.glob('../components/study/cbse-class-12-computer-science-083/topics/*/Topic*.jsx'),
     topicBasePath: '../components/study/cbse-class-12-computer-science-083/topics',
+  },
+  {
+    key: 'gate',
+    roadmapRoute: ROUTES.GATE_ROADMAP,
+    moduleRoute: ROUTES.GATE_MODULE,
+    topicRoute: ROUTES.GATE_TOPIC,
+    loadRoadmap: () => import('../components/study/GATE/gate-roadmap.json'),
+    getTopics: () => import.meta.glob('../components/study/GATE/topics/*/Topic*.jsx'),
+    topicBasePath: '../components/study/GATE/topics',
   },
 ];
 

@@ -8,6 +8,7 @@ import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import { samplePaperSets } from "./topic14_files/sample_paper_sets";
 import { questions } from "./topic14_files/topic14_questions";
 import noteText from "./topic14_files/topic14_note.txt?raw";
+import { MysqlTopicFooter, MysqlTopicNav } from "./mysqlConnectivityShared";
 
 export default function Topic14() {
   const [activeSetId, setActiveSetId] = useState(1);
@@ -64,6 +65,8 @@ export default function Topic14() {
           Python-MySQL Database Connectivity: mysql.connector, Cursor & Dynamic CRUD. Complete each timed 45-minute examination paper under rigorous exam conditions with collapsible CBSE model marking schemes.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={14} />
 
       {/* 2. Master Teacher Guidance */}
       <section className="bg-gradient-to-r from-sky-950/60 via-indigo-950/40 to-slate-900 border border-sky-800/50 rounded-xl p-6">
@@ -260,6 +263,8 @@ export default function Topic14() {
           title="Python-MySQL Connectivity Examination Strategy & Marking Nuances"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={14} />
     </div>
   );
 }

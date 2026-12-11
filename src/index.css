@@ -9,8 +9,10 @@ html {
 /* Deep Obsidian Dark Theme */
 body {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  color: #f1f5f9; /* slate-100 */
-  background-color: #030712; /* gray-950 */
+  color: #f1f5f9;
+  /* slate-100 */
+  background-color: #030712;
+  /* gray-950 */
   line-height: 1.6;
   overflow-x: clip;
 }
@@ -91,6 +93,15 @@ body {
   color: #38bdf8;
 }
 
+/* Prevent Prism theme operator background box inside code blocks */
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  background: transparent !important;
+}
+
 /* Soothing Dark Theme for SweetAlert2 */
 .swal2-container {
   backdrop-filter: blur(8px) !important;
@@ -126,6 +137,7 @@ div:where(.swal2-container) .swal2-close:hover {
    Print Media Global Overrides: Pure White Sheet, Zero Offsets, Hide Navbars
    ========================================================================= */
 @media print {
+
   html,
   body {
     background: #ffffff !important;
@@ -136,8 +148,9 @@ div:where(.swal2-container) .swal2-close:hover {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+
   #root,
-  #root > div,
+  #root>div,
   main {
     background: #ffffff !important;
     background-color: #ffffff !important;
@@ -145,6 +158,7 @@ div:where(.swal2-container) .swal2-close:hover {
     padding: 0 !important;
     min-height: 0 !important;
   }
+
   .no-print,
   .print\:hidden,
   header,
@@ -164,4 +178,4 @@ div:where(.swal2-container) .swal2-close:hover {
     top: -9999px !important;
     left: -9999px !important;
   }
-}
+}

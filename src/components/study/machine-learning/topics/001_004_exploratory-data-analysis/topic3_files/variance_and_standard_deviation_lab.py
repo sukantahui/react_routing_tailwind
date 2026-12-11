@@ -1,77 +1,24 @@
 """
-=============================================================================
-TOPIC 3: VARIANCE AND STANDARD DEVIATION
-Module: Exploratory Data Analysis (Slug: 001_004_exploratory-data-analysis)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Variance and standard deviation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+TOPIC 3: VARIANCE AND STANDARD DEVIATION — PURE PYTHON LAB
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Variance and standard deviation in Exploratory Data Analysis.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+BATCH_A = [70, 71, 72, 72, 73, 74]
+BATCH_B = [42, 58, 72, 72, 86, 102]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Variance and standard deviation",
-            "module": "Exploratory Data Analysis",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("VARIANCE AND STANDARD DEVIATION")
-    print("Module: Exploratory Data Analysis")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def analyze_dispersion(label, values):
+    n = len(values)
+    mu = sum(values) / n
+    ss = sum((x - mu) ** 2 for x in values)
+    pop_var = ss / n
+    sample_var = ss / (n - 1)
+    pop_std = math.sqrt(pop_var)
+    sample_std = math.sqrt(sample_var)
+    z_last = (values[-1] - mu) / sample_std
+    print(f"[{label}] Mean={mu:.2f} | PopVar={pop_var:.2f} | SampleVar(N-1)={sample_var:.2f}")
+    print(f"          PopStd={pop_std:.2f} | SampleStd={sample_std:.2f} | Z(last)={z_last:+.2f}")
 
 if __name__ == "__main__":
-    run_laboratory()
+    analyze_dispersion("Batch A (Consistent)", BATCH_A)
+    analyze_dispersion("Batch B (Dispersed) ", BATCH_B)

@@ -1109,6 +1109,179 @@
           "badge": "Expression Conversion Master"
         }
       ]
+    },
+    {
+      "segmentId": "sample-and-previous-year-questions",
+      "title": "Section E – Sample and Previous Year Questions",
+      "level": "Board Examination Scope",
+      "summary": "Complete ISC Class XII Computer Science (Paper 1 – Theory, 70 Marks) examination preparation bank featuring 10 years of solved ISC Board question papers (2026 – 2016) and 20 full-length solved model sample papers aligned with the 2026 ISC Question Pattern.",
+      "allocatedHours": 90,
+      "modules": [
+        {
+          "moduleId": "isc-board-previous-year-papers",
+          "slug": "isc-board-previous-year-papers",
+          "title": "10 Years ISC Board Question Papers with Answers (2026 – 2016)",
+          "level": "Board Examination Scope",
+          "estimatedHours": 30,
+          "tags": [
+            "previous-year-questions",
+            "isc-class-12",
+            "board-papers",
+            "cisce",
+            "solved-papers",
+            "2016-2026"
+          ],
+          "topics": [
+            "ISC 2026 Computer Science Board Examination (Solved Paper)",
+            "ISC 2025 Computer Science Board Examination (Solved Paper)",
+            "ISC 2024 Computer Science Board Examination (Solved Paper)",
+            "ISC 2023 Computer Science Board Examination (Solved Paper)",
+            "ISC 2022 Computer Science Board Examination (Solved Paper)",
+            "ISC 2020 Computer Science Board Examination (Solved Paper)",
+            "ISC 2019 Computer Science Board Examination (Solved Paper)",
+            "ISC 2018 Computer Science Board Examination (Solved Paper)",
+            "ISC 2017 Computer Science Board Examination (Solved Paper)",
+            "ISC 2016 Computer Science Board Examination (Solved Paper)"
+          ],
+          "learningOutcomes": [
+            "Solve authentic 10-year CISCE ISC Class XII Computer Science (868) theory papers under 3-hour board conditions",
+            "Master Part I compulsory 20 marks covering MCQs, Assertion-Reason, Infix-to-Postfix/Prefix, 2D array address calculation, and recursive output tracing",
+            "Perfect Part II Section A (4-variable SOP/POS K-Maps, Logic Circuits, Combinational Hardware, Propositional Logic)",
+            "Write full-credit Java programs with Variable Description Tables in Section B and Inheritance/Data Structures/Binary Tree solutions in Section C"
+          ],
+          "prerequisites": [
+            "Boolean Algebra, Propositional Logic & Computer Hardware",
+            "Java Programming, Recursion, Arrays & Strings",
+            "Inheritance, Stack, Queue, Linked List & Binary Tree"
+          ],
+          "difficulty": "Board Level",
+          "difficultyIndex": 9,
+          "summary": "Ten full-length solved ISC Class XII Computer Science Paper 1 (Theory – 70 Marks) board examinations spanning 2026 down to 2016 (noting CISCE cancelled 2021 regular written exams). Includes complete marking-scheme answers, step-by-step K-Maps, dry-run traces, Java programs, Variable Description Tables, and printable A4 Question Paper & Answer Key views.",
+          "miniProjects": [
+            "10-Year ISC Board Examination Timed Mock Portfolio"
+          ],
+          "exercises": {
+            "mcq": 100,
+            "shortAnswer": 50,
+            "longAnswer": 60,
+            "coding": 40
+          },
+          "assessment": {
+            "type": "10 Full 70-Mark ISC Board Past Paper Evaluations",
+            "passScore": 80
+          },
+          "previousModule": "expression-conversion",
+          "nextModule": "isc-2026-sample-question-papers",
+          "teachingFlow": [
+            "Review Part I time budget (max 35 minutes for Questions 1 & 2)",
+            "Verify Boolean SOP/POS K-Map Gray-code ordering (00, 01, 11, 10)",
+            "Practice Section B Java programs by hand with complete Variable Description Tables",
+            "Cross-check Section C inheritance super calls and linked list / tree traversals"
+          ],
+          "commonMistakes": [
+            "Incorrect Gray-code column/row headers in 4-variable K-Maps (10 swapped with 11)",
+            "Omitting Variable Description Tables (VDT) in Section B & C Java programs",
+            "Confusing Row-Major vs Column-Major base address indexing offsets (i - Lr vs i - 0)",
+            "Missing overflow/underflow boundary checks in Stack/Queue/Deque methods"
+          ],
+          "examTips": [
+            "Use the 15-minute reading period to select the cleanest 2 out of 3 questions in Sections A, B, and C",
+            "Show step-by-step operator stacks for Infix-to-Postfix/Prefix and recursive call trees for output questions",
+            "Always verify simplified K-Map expressions against at least two minterms/maxterms"
+          ],
+          "realLifeApplications": [
+            "Digital circuit synthesis and logic minimization",
+            "Object-oriented software architecture and algorithmic data structures"
+          ],
+          "badge": "ISC 10-Year PYQ Master"
+        },
+        {
+          "moduleId": "isc-2026-sample-question-papers",
+          "slug": "isc-2026-sample-question-papers",
+          "title": "20 Sample Question Papers with Answers (2026 ISC Pattern)",
+          "level": "Board Examination Scope",
+          "estimatedHours": 60,
+          "tags": [
+            "sample-papers",
+            "isc-2026-pattern",
+            "isc-class-12",
+            "model-papers",
+            "cisce",
+            "mock-tests"
+          ],
+          "topics": [
+            "ISC Class XII Sample Paper 1 – Boolean Laws, Numbers, Matrix Boundary & Inheritance (2026 Pattern)",
+            "ISC Class XII Sample Paper 2 – Assertion-Reason, Disarium/Emirp, Saddle Point & Stack (2026 Pattern)",
+            "ISC Class XII Sample Paper 3 – Propositional Syllogism, Circular Prime, Spiral Matrix & Queue (2026 Pattern)",
+            "ISC Class XII Sample Paper 4 – Multiplexer Synthesis, Kaprekar, Matrix Rotation & Circular Queue (2026 Pattern)",
+            "ISC Class XII Sample Paper 5 – 3-to-8 Decoder, Fascinating Number, Mirror Matrix & Deque (2026 Pattern)",
+            "ISC Class XII Sample Paper 6 – Full Adder & Subtractor, Evil/Odious Number, Palindrome Words & Linked List (2026 Pattern)",
+            "ISC Class XII Sample Paper 7 – Encoder & DEMUX, Composite Magic, Word Sorting & Binary Tree (2026 Pattern)",
+            "ISC Class XII Sample Paper 8 – NAND/NOR Universal Realization, Smith Number, Insertion Sort & Interface (2026 Pattern)",
+            "ISC Class XII Sample Paper 9 – Canonical SOP/POS Conversion, Special Number, Anagram Check & Abstract Class (2026 Pattern)",
+            "ISC Class XII Sample Paper 10 – Majority Logic Circuit, Harshad Number, Symmetric Matrix & Stack Push/Pop (2026 Pattern)",
+            "ISC Class XII Sample Paper 11 – Implication & Contrapositive, Prime-Adam, Caesar Cipher & Linked List Ops (2026 Pattern)",
+            "ISC Class XII Sample Paper 12 – Gray Code & Parity Gates, Duck/Neon Number, Scalar Matrix & Binary Tree (2026 Pattern)",
+            "ISC Class XII Sample Paper 13 – 4:1 MUX Function Synthesis, Automorphic Number, Word Potential & Circular Queue (2026 Pattern)",
+            "ISC Class XII Sample Paper 14 – Truth Table & Equivalence, Twisted Prime, Upper/Lower Triangular & Inheritance (2026 Pattern)",
+            "ISC Class XII Sample Paper 15 – Octal-to-Binary & BCD Adder, Goldbach Conjecture, Vowel Rearrange & Deque (2026 Pattern)",
+            "ISC Class XII Sample Paper 16 – Multi-Level Gate Networks, Happy Number, Recursive Binary Search & Linked List (2026 Pattern)",
+            "ISC Class XII Sample Paper 17 – K-Map Don't Care / Redundant Groups, Keith/Bouncy Number, Recursive Power/GCD & Stack (2026 Pattern)",
+            "ISC Class XII Sample Paper 18 – Syllogism & Inference Laws, Mobius/Pronic Number, Matrix Transposition & Tree Traversals (2026 Pattern)",
+            "ISC Class XII Sample Paper 19 – Decoder-DEMUX Equivalence, Armstrong Range, Snowball/Pangram String & Queue (2026 Pattern)",
+            "ISC Class XII Sample Paper 20 – Pre-Board Full Syllabus Grand Mock Examination (2026 Pattern)"
+          ],
+          "learningOutcomes": [
+            "Master the latest 2026 ISC Computer Science Paper 1 blueprint (Part I 20 Marks + Part II Sections A, B, C 50 Marks)",
+            "Solve 200 Part I MCQs / Assertion-Reason questions and 100 2-mark numerical/dry-run/expression conversion questions",
+            "Write 60 complete Section B Java programs across OOP classes, 1D/2D matrices, Strings, Sorting, Searching & Recursion with Variable Description Tables",
+            "Gain total fluency in Section C Inheritance, Stack/Queue/Deque/Linked List code, Binary Tree traversals, and Big-O complexity"
+          ],
+          "prerequisites": [
+            "isc-board-previous-year-papers"
+          ],
+          "difficulty": "Board Level",
+          "difficultyIndex": 10,
+          "summary": "Twenty complete 70-mark ISC Class XII Computer Science (868) Sample Question Papers modeled on the 2026 CISCE Question Pattern. Each paper provides Part I Q1 (10×1 MCQs/Assertion-Reason), Part I Q2 (5×2 Short Evaluation), Part II Section A (3×10 Boolean/K-Map/Hardware/Logic), Section B (3×10 Java Programming + VDT), and Section C (3×5 Inheritance/DS/Binary Tree/Big-O) with full solutions and A4 printable sheets.",
+          "miniProjects": [
+            "20-Paper 2026 ISC Board Pattern Pre-Board Test Series"
+          ],
+          "exercises": {
+            "mcq": 200,
+            "shortAnswer": 100,
+            "longAnswer": 120,
+            "coding": 80
+          },
+          "assessment": {
+            "type": "20 Complete 70-Mark 2026-Pattern ISC Mock Examinations",
+            "passScore": 85
+          },
+          "previousModule": "isc-board-previous-year-papers",
+          "nextModule": null,
+          "teachingFlow": [
+            "Complete Sample Papers 1–5 to reinforce fundamentals of Boolean Algebra, Numbers & Arrays",
+            "Complete Sample Papers 6–10 focusing on Strings, Combinational Hardware & Linear Data Structures",
+            "Complete Sample Papers 11–15 for Recursion, Ciphers, Sorting & Linked List/Tree mastery",
+            "Attempt Sample Papers 16–20 under strict 3-hour exam simulation timing"
+          ],
+          "commonMistakes": [
+            "Attempting all 3 questions in Sections A/B/C instead of optimizing the best 2 per section",
+            "Writing `class` methods without respecting CISCE method signatures and variable names",
+            "Skipping base-case validation in recursive Java methods",
+            "Incorrect operator precedence (`^`, `*`, `/`, `+`, `-`) during Prefix/Postfix conversion"
+          ],
+          "examTips": [
+            "Practice every Variable Description Table with Variable Name, Data Type, and Purpose columns",
+            "In K-Map solutions, circle Octets (8) before Quads (4) and Quads before Pairs (2) to guarantee minimal terms",
+            "Write brief step-by-step comments or trace tables for Part I Question 2 dry runs"
+          ],
+          "realLifeApplications": [
+            "CISCE ISC Class XII Board Examination readiness",
+            "Algorithmic problem solving and clean Java OOP engineering"
+          ],
+          "badge": "ISC 2026 Pattern Grandmaster"
+        }
+      ]
     }
   ]
 }

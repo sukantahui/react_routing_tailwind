@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2023-XII-CS-868",
+  "title": "ISC Class XII 2023 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII 2023",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Which Boolean gate is equivalent to a bubbled-input AND gate?\n(a) NAND\n(b) NOR\n(c) OR\n(d) XOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) NOR**\n\n**Explanation:** By De Morgan's Law, `A' · B' = (A + B)'`, which is NOR."
+        },
+        {
+          "q": "(ii) What is the dual of `(X · 1) + (Y + 0) = X + Y`?\n(a) `(X + 0) · (Y · 1) = X · Y`\n(b) `(X' + 0) · (Y · 1) = X · Y`\n(c) `(X + 1) · (Y + 0) = X · Y`\n(d) `(X · 0) + (Y · 1) = X`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(X + 0) · (Y · 1) = X · Y`**\n\n**Explanation:** Interchange `+ ↔ ·` and `0 ↔ 1`."
+        },
+        {
+          "q": "(iii) In Java, an abstract class:\n(a) Cannot have concrete methods\n(b) Cannot be instantiated directly with `new`\n(c) Must not contain constructors\n(d) Cannot have subclasses",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Cannot be instantiated directly with `new`**\n\n**Explanation:** Abstract classes serve as incomplete base blueprints extended by concrete subclasses."
+        },
+        {
+          "q": "(iv) For `p = 1, q = 0`, evaluate `(p ⇔ q) ∧ ¬q`:\n(a) `1`\n(b) `0`\n(c) Undefined\n(d) `p`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `0`**\n\n**Explanation:** `1 ⇔ 0` is `0`, and `0 ∧ 1 = 0`."
+        },
+        {
+          "q": "(v) Which traversal of a Binary Search Tree yields its keys in ascending sorted order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Inorder**\n\n**Explanation:** Inorder visits Left → Root → Right, sorting a BST in ascending order."
+        },
+        {
+          "q": "(vi) A 4-bit Binary Adder requires:\n(a) 4 Half Adders\n(b) 1 Half Adder and 3 Full Adders\n(c) 2 Half Adders and 2 Full Adders\n(d) 4 Encoders",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 1 Half Adder and 3 Full Adders**\n\n**Explanation:** LSB needs no carry-in (Half Adder), while upper 3 stages require Full Adders."
+        },
+        {
+          "q": "(vii) Time complexity of pushing and popping an element on an array-based Stack is:\n(a) `O(n)`\n(b) `O(log n)`\n(c) `O(1)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(1)`**\n\n**Explanation:** Both operations directly access `arr[top]` without looping."
+        },
+        {
+          "q": "(viii) If `String x = \"COMPUTER\";`, what does `x.substring(3, 6).length()` return?\n(a) `3`\n(b) `4`\n(c) `2`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `3`**\n\n**Explanation:** `\"PUT\"` has length `6 - 3 = 3`."
+        },
+        {
+          "q": "(ix) Which principle applies to a Queue?\n(a) LIFO\n(b) FIFO\n(c) FILO\n(d) Random Access",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) FIFO**\n\n**Explanation:** First-In, First-Out."
+        },
+        {
+          "q": "(x) **Assertion (A):** Recursion uses more memory than an equivalent iterative loop.\n**Reason (R):** Each recursive call allocates a new stack frame.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert the infix expression `(X + Y * Z) ^ W - U` to **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix Expression:** `X Y Z * + W ^ U -`\n\n**Steps:** Inside parentheses `*` precedes `+` → `X Y Z * +`; then `^ W` → `X Y Z * + W ^`; finally `- U` → `X Y Z * + W ^ U -`."
+        },
+        {
+          "q": "(ii) Integer array `M[0..7][0..5]` has `4`-byte elements stored in **Column-Major Order**. With base address `2500`, compute the address of `M[5][4]`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- `R = 8`, `W = 4`, `B = 2500`\n- Offset = `(5 - 0) + 8 × (4 - 0) = 5 + 32 = 37`\n- Address = `2500 + 4 × 37 = 2648`"
+        },
+        {
+          "q": "(iii) Trace `f(14)`:\n```java\nvoid f(int n) {\n    if (n <= 1) { System.out.print(n); return; }\n    f(n / 2);\n    System.out.print(n % 2);\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `1110`\n\n**Explanation:** Prints binary representation of `14` (`14/2→7/2→3/2→1`): `1`, then `3%2=1`, `7%2=1`, `14%2=0` → `1110`."
+        },
+        {
+          "q": "(iv) Convert `F(A, B, C) = Π(1, 3, 4, 6)` into its equivalent Cardinal **SOP** form and algebraic sum-of-minterms.",
+          "marks": 2,
+          "answer": "**Cardinal SOP:** `F(A, B, C) = Σ(0, 2, 5, 7)`\n**Algebraic SOP:** `A'B'C' + A'BC' + AB'C + ABC`"
+        },
+        {
+          "q": "(v) Differentiate between **Method Overloading** and **Method Overriding** in Java.",
+          "marks": 2,
+          "answer": "1. **Overloading:** Same method name, **different parameter list** within the same class (compile-time polymorphism).\n2. **Overriding:** Same method name and **identical signature** in a subclass (runtime polymorphism)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & OR/AND Circuit]\n\n(a) Reduce `F(A, B, C, D) = Σ(0, 1, 3, 5, 7, 8, 9, 11, 13, 15)` using a 4-variable K-Map and state the logic gates needed.\n(b) Differentiate between Encoder and Multiplexer on 3 parameters.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | 0 (2) |\n| **A'B (01)** | 0 (4) | **1** (m5) | **1** (m7) | 0 (6) |\n| **AB (11)** | 0 (12) | **1** (m13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | **1** (m11) | 0 (10) |\n\n- **Octet** `(m₁, m₃, m₅, m₇, m₉, m₁₁, m₁₃, m₁₅)` = `D`\n- **Quad** `(m₀, m₁, m₈, m₉)` = `B'C'`\n\n**Minimal SOP:** `F(A, B, C, D) = D + B'C'`\n\n### (b) Encoder vs Multiplexer [4 Marks]\n1. **Select Lines:** Encoder has **no select lines**; MUX uses `n` select lines to choose among `2ⁿ` inputs.\n2. **Function:** Encoder compresses `2ⁿ` active lines into an `n`-bit binary code; MUX selects 1 input line and forwards its data.\n3. **Gate Structure:** Encoder primarily uses OR gates; MUX uses AND + OR gates."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Logic Equivalence]\n\n(a) Reduce `F(P, Q, R, S) = Π(0, 1, 4, 5, 10, 11, 14, 15)` using a 4-variable K-Map in POS form.\n(b) Construct the truth table to check whether `(P ⇔ Q)` is equivalent to `(P ⇒ Q) ∧ (Q ⇒ P)`.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (POS) [5 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | 1 (3) | 1 (2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | 1 (7) | 1 (6) |\n| **PQ (11)** | 1 (12) | 1 (13) | **0** (M15) | **0** (M14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | **0** (M11) | **0** (M10) |\n\n- **Quad 1** `(M₀, M₁, M₄, M₅)` = `(P + R)`\n- **Quad 2** `(M₁₀, M₁₁, M₁₄, M₁₅)` = `(P' + R')`\n\n**Minimal POS:** `F(P, Q, R, S) = (P + R) · (P' + R')`\n\n### (b) Biconditional Equivalence Proof [5 Marks]\n\n| P | Q | P⇔Q | P⇒Q | Q⇒P | (P⇒Q)∧(Q⇒P) |\n| :---: | :---: | :---: | :---: | :---: | :---: |\n| 0 | 0 | **1** | 1 | 1 | **1** |\n| 0 | 1 | **0** | 1 | 0 | **0** |\n| 1 | 0 | **0** | 0 | 1 | **0** |\n| 1 | 1 | **1** | 1 | 1 | **1** |\n\nColumns `P ⇔ Q` and `(P ⇒ Q) ∧ (Q ⇒ P)` are identical across all rows; hence proved."
+        },
+        {
+          "q": "Question 5 [8-to-1 Multiplexer Realization]\n\n(a) Implement `F(a, b, c, d) = Σ(0, 1, 3, 4, 8, 9, 15)` using an **8-to-1 Multiplexer** with selection lines `a, b, c` and input `d`.\n(b) State how a Decoder with an Enable input operates as a Demultiplexer.",
+          "marks": 10,
+          "answer": "### (a) 8-to-1 MUX Implementation [6 Marks]\nPair minterms by `abc` (`d=0` even vs `d=1` odd):\n- `I₀ (0,1)`: both 0 and 1 in Σ ⇒ **`1`**\n- `I₁ (2,3)`: only 3 (`d=1`) in Σ ⇒ **`d`**\n- `I₂ (4,5)`: only 4 (`d=0`) in Σ ⇒ **`d'`**\n- `I₃ (6,7)`: neither ⇒ **`0`**\n- `I₄ (8,9)`: both ⇒ **`1`**\n- `I₅ (10,11)`: neither ⇒ **`0`**\n- `I₆ (12,13)`: neither ⇒ **`0`**\n- `I₇ (14,15)`: only 15 (`d=1`) ⇒ **`d`**\n\n### (b) Decoder as Demultiplexer [4 Marks]\nTreat the decoder's **Enable (`E`)** pin as the single serial **Data Input (`Din`)**, and treat the decoder's `n` address lines as the **Select Lines**; only the addressed output line mirrors `Din` while all others remain `0`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Emirp Number Check (Recursive)]\n\nAn **Emirp Number** is a number which is prime backwards and forwards (e.g., `13` and `31`, `17` and `71`). Write class `Emirp` (`int n, int rev, int f`) with recursive `int isprime(int x)` and `void isEmirp()`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Emirp {\n    int n, rev, f;\n\n    Emirp(int nn) {\n        n = nn;\n        rev = 0;\n        f = 2;\n    }\n\n    int isprime(int x) {\n        if (x < 2) return 0;\n        if (f > x / 2) return 1;\n        if (x % f == 0) return 0;\n        f++;\n        return isprime(x);\n    }\n\n    void isEmirp() {\n        int t = n;\n        while (t > 0) { rev = rev * 10 + t % 10; t /= 10; }\n        f = 2;\n        int p1 = isprime(n);\n        f = 2;\n        int p2 = isprime(rev);\n        if (p1 == 1 && p2 == 1 && n != rev)\n            System.out.println(n + \" is an Emirp Number.\");\n        else\n            System.out.println(n + \" is NOT an Emirp Number.\");\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter n: \");\n        Emirp obj = new Emirp(sc.nextInt());\n        obj.isEmirp();\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `n` | `int` | Original number |\n| `rev` | `int` | Reversed digits of `n` |\n| `f` | `int` | Divisor tested recursively from `2` |"
+        },
+        {
+          "q": "Question 7 [Spiral Traversal of Matrix]\n\nWrite a Java program to input a matrix of order `M × N` and display all elements in **clockwise spiral order**.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SpiralMatrix {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter M and N: \");\n        int M = sc.nextInt(), N = sc.nextInt();\n        int[][] mat = new int[M][N];\n        System.out.println(\"Enter elements:\");\n        for (int i = 0; i < M; i++)\n            for (int j = 0; j < N; j++) mat[i][j] = sc.nextInt();\n\n        int top = 0, bottom = M - 1, left = 0, right = N - 1;\n        System.out.println(\"SPIRAL TRAVERSAL:\");\n        while (top <= bottom && left <= right) {\n            for (int j = left; j <= right; j++) System.out.print(mat[top][j] + \" \");\n            top++;\n            for (int i = top; i <= bottom; i++) System.out.print(mat[i][right] + \" \");\n            right--;\n            if (top <= bottom) {\n                for (int j = right; j >= left; j--) System.out.print(mat[bottom][j] + \" \");\n                bottom--;\n            }\n            if (left <= right) {\n                for (int i = bottom; i >= top; i--) System.out.print(mat[i][left] + \" \");\n                left++;\n            }\n        }\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 8 [Word Rearrangement by Vowels & Consonants]\n\nDesign a class `Rearrange` (`String wrd, String newwrd`) to move all vowels of a word to the beginning (preserving order), followed by all consonants, and print both words.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Rearrange {\n    String wrd, newwrd;\n\n    Rearrange() { wrd = newwrd = \"\"; }\n\n    void readword() {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter uppercase word: \");\n        wrd = sc.next().toUpperCase();\n    }\n\n    void arrange() {\n        String vowels = \"\", cons = \"\";\n        for (int i = 0; i < wrd.length(); i++) {\n            char c = wrd.charAt(i);\n            if (\"AEIOU\".indexOf(c) != -1) vowels += c;\n            else cons += c;\n        }\n        newwrd = vowels + cons;\n    }\n\n    void display() {\n        System.out.println(\"Original Word: \" + wrd);\n        System.out.println(\"Rearranged Word: \" + newwrd);\n    }\n\n    public static void main(String[] args) {\n        Rearrange r = new Rearrange();\n        r.readword(); r.arrange(); r.display();\n    }\n}\n```"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: Worker & Wages]\n\nSuperclass `Worker` (`name, basic`) displays details. Subclass `Wages` (`hrs, rate, wage`) calls `super(nm, b)`, calculates `overtime()` (`hrs * rate`), sets `wage = basic + overtime()`, and displays total wages.",
+          "marks": 5,
+          "answer": "```java\nclass Worker {\n    String name;\n    double basic;\n    Worker(String n, double b) { name = n; basic = b; }\n    void display() { System.out.println(\"Name: \" + name + \", Basic Pay: \" + basic); }\n}\n\nclass Wages extends Worker {\n    int hrs;\n    double rate, wage;\n    Wages(String n, double b, int h, double r) { super(n, b); hrs = h; rate = r; }\n    double overtime() { return hrs * rate; }\n    void display() {\n        super.display();\n        wage = basic + overtime();\n        System.out.println(\"Overtime: \" + overtime() + \", Total Wage: \" + wage);\n    }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Circular Queue Enqueue/Dequeue]\n\nImplement `void insertCQ(int item)` and `int deleteCQ()` for Circular Queue `cq[cap]` initialized with `front = -1, rear = -1`.",
+          "marks": 5,
+          "answer": "```java\nclass CirQueue {\n    int[] cq;\n    int cap, front = -1, rear = -1;\n    CirQueue(int n) { cap = n; cq = new int[cap]; }\n\n    void insertCQ(int item) {\n        if ((rear + 1) % cap == front) { System.out.println(\"CIRCULAR QUEUE FULL\"); return; }\n        if (front == -1) front = rear = 0;\n        else rear = (rear + 1) % cap;\n        cq[rear] = item;\n    }\n\n    int deleteCQ() {\n        if (front == -1) return -999;\n        int x = cq[front];\n        if (front == rear) front = rear = -1;\n        else front = (front + 1) % cap;\n        return x;\n    }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Linked List Traversal & Complexity]\n\n(a) Write a Java method `int countOccurrences(Node head, int key)` to count how many nodes contain `key`.\n(b) State the worst-case time complexity of searching a Single Linked List vs a sorted Array using Binary Search.",
+          "marks": 5,
+          "answer": "```java\nint countOccurrences(Node head, int key) {\n    int cnt = 0;\n    Node cur = head;\n    while (cur != null) {\n        if (cur.data == key) cnt++;\n        cur = cur.link;\n    }\n    return cnt;\n}\n```\n- **Single Linked List linear search:** `O(n)`.\n- **Sorted Array Binary Search:** `O(log n)`."
+        }
+      ]
+    }
+  ]
+}

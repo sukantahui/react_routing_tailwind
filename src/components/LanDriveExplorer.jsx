@@ -28,14 +28,14 @@ export default function LanDriveExplorer() {
   const [activeFaq, setActiveFaq] = useState(null);
 
   const downloadUrl =
-    "https://codeload.github.com/sukantahui/LAN-Drive-Explorer/zip/refs/tags/Version-1.0.0";
+    "https://github.com/sukantahui/LAN-Drive-Explorer/releases/latest/download/LAN_Drive_Explorer.rar";
   const releaseUrl =
-    "https://github.com/sukantahui/LAN-Drive-Explorer/releases/tag/Version-1.0.0";
+    "https://github.com/sukantahui/LAN-Drive-Explorer/releases/latest";
   const repoUrl = "https://github.com/sukantahui/LAN-Drive-Explorer";
 
   useEffect(() => {
     document.title =
-      "LAN Drive Explorer v1.0.0 | Local Network Drive & File Sharing Utility";
+      "LAN Drive Explorer | Local Network Drive & File Sharing Utility (.RAR)";
     window.scrollTo(0, 0);
   }, []);
 
@@ -68,9 +68,9 @@ export default function LanDriveExplorer() {
     },
     {
       icon: <FileArchive className="w-6 h-6 text-amber-400" />,
-      title: "Tagged Version-1.0.0 Package (.zip)",
-      desc: "Clean packaged source/distribution archive straight from GitHub release tag Version-1.0.0 — easy to inspect, extract, and deploy.",
-      badge: "ZIP Release",
+      title: "Compressed Release Package (.RAR)",
+      desc: "Clean packaged LAN_Drive_Explorer.rar release archive from GitHub Latest Release — helps avoid raw .exe download blocks and extracts cleanly.",
+      badge: "RAR Archive",
     },
     {
       icon: <ShieldCheck className="w-6 h-6 text-purple-400" />,
@@ -86,41 +86,49 @@ export default function LanDriveExplorer() {
     },
     {
       icon: <Laptop className="w-6 h-6 text-cyan-400" />,
-      title: "GitHub Open Tag Reference",
-      desc: "Versioned via immutable Git tag Version-1.0.0 so labs and students always download the exact verified build.",
-      badge: "v1.0.0",
+      title: "Always-Latest Permanent Release Link",
+      desc: "Points directly to GitHub releases/latest/download/LAN_Drive_Explorer.rar so the link never expires and always fetches your newest version.",
+      badge: "Permanent URL",
     },
   ];
 
   const steps = [
     {
       step: "01",
-      title: "Download ZIP Archive",
-      desc: "Click Download to save LAN-Drive-Explorer (Version-1.0.0) directly from the official GitHub release archive.",
+      title: "Download RAR Archive",
+      desc: "Click Download to save LAN_Drive_Explorer.rar directly from the permanent GitHub Latest Release URL.",
       icon: <Download className="w-5 h-5 text-sky-400" />,
     },
     {
       step: "02",
-      title: "Extract Folder Contents",
-      desc: "Right-click the downloaded .zip file → Extract All to a folder on your PC or lab workstation.",
+      title: "Extract the Folder",
+      desc: "Right-click LAN_Drive_Explorer.rar → Extract Here (Windows 11 natively extracts .rar, or use WinRAR / 7-Zip).",
       icon: <FileArchive className="w-5 h-5 text-indigo-400" />,
     },
     {
       step: "03",
-      title: "Explore Local Network Drives",
-      desc: "Launch the application / script on machines sharing the same LAN/Wi-Fi subnet and transfer files effortlessly.",
+      title: "Run & Explore LAN Drives",
+      desc: "Launch the extracted executable on lab machines sharing the same Wi-Fi/LAN subnet and transfer files cleanly.",
       icon: <Network className="w-5 h-5 text-emerald-400" />,
     },
   ];
 
   const faqs = [
     {
-      q: "Why does the download provide a .zip file from codeload.github.com?",
-      a: "codeload.github.com is GitHub's official archive CDN serving immutable tagged releases (Version-1.0.0). Downloading the ZIP gives you the complete packaged folder ready to extract offline.",
+      q: "Why does the download provide LAN_Drive_Explorer.rar instead of a raw .exe?",
+      a: "Packaging the release in a .rar archive avoids browser smart-block restrictions on raw executable links, keeps all helper assets together, and uses a permanent GitHub releases/latest URL that never expires.",
+    },
+    {
+      q: "How do I extract LAN_Drive_Explorer.rar on Windows?",
+      a: "Windows 11 supports .rar extraction natively via right-click -> Extract All. On Windows 10, install free 7-Zip or WinRAR and choose 'Extract to LAN_Drive_Explorer\\'.",
+    },
+    {
+      q: "What if Windows Defender SmartScreen asks for confirmation when running the extracted app?",
+      a: "On the blue 'Windows protected your PC' prompt for unsigned academic software, click 'More info' and then 'Run anyway'.",
     },
     {
       q: "Does LAN Drive Explorer require active internet after downloading?",
-      a: "No! Once downloaded and extracted, LAN Drive Explorer operates over your local Wi-Fi router or Ethernet switch without needing internet access.",
+      a: "No! Once downloaded and extracted, LAN Drive Explorer operates offline over your local Wi-Fi router or Ethernet switch without needing internet access.",
     },
     {
       q: "Why use LAN transfer instead of USB drives in classrooms?",
@@ -174,7 +182,7 @@ export default function LanDriveExplorer() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-sm"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Local Network Utility • Tag Version-1.0.0</span>
+              <span>Local Network Utility • Permanent Latest Release</span>
             </motion.div>
 
             <motion.h1
@@ -207,12 +215,12 @@ export default function LanDriveExplorer() {
             >
               <Info className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold text-white">Desktop Utility Archive: </span>
-                Downloads the tagged release{" "}
+                <span className="font-semibold text-white">Desktop Utility Download: </span>
+                Downloads the latest packaged{" "}
                 <code className="text-emerald-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700 text-xs">
-                  Version-1.0.0 (.zip)
+                  LAN_Drive_Explorer.rar
                 </code>{" "}
-                directly from GitHub. Extract the archive locally before running on your LAN.
+                from the permanent GitHub release endpoint. Extract and launch on your Windows LAN workstation.
               </div>
             </motion.div>
 
@@ -225,14 +233,14 @@ export default function LanDriveExplorer() {
             >
               <a
                 href={downloadUrl}
-                download="LAN-Drive-Explorer-Version-1.0.0.zip"
+                download="LAN_Drive_Explorer.rar"
                 onClick={handleDownloadClick}
                 className="group relative inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-emerald-500 via-teal-600 to-cyan-600 hover:from-emerald-400 hover:via-teal-500 hover:to-cyan-500 shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 transform hover:scale-[1.02] active:scale-95 transition-all duration-200"
               >
                 <Download className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-y-0.5 transition-transform" />
-                <span>Download LAN Drive Explorer (.zip)</span>
+                <span>Download LAN Drive Explorer (.rar)</span>
                 <span className="hidden sm:inline-flex px-2 py-0.5 rounded-lg text-xs font-semibold bg-white/20 border border-white/30 text-white">
-                  v1.0.0
+                  Latest
                 </span>
               </a>
 
@@ -289,6 +297,25 @@ export default function LanDriveExplorer() {
                 100% Free &amp; Open Access
               </span>
             </div>
+
+            {/* WINDOWS SMARTSCREEN & BROWSER WARNING HELP CARD */}
+            <div className="w-full max-w-2xl rounded-2xl bg-amber-950/30 border border-amber-500/40 p-4 sm:p-5 text-left space-y-2">
+              <div className="flex items-center gap-2 text-amber-300 font-bold text-xs sm:text-sm">
+                <ShieldCheck className="w-4 h-4 flex-shrink-0" />
+                <span>Seeing a Windows SmartScreen or Browser Download Warning?</span>
+              </div>
+              <p className="text-xs text-amber-100/90 leading-relaxed">
+                Extract <code className="text-amber-300 font-mono">LAN_Drive_Explorer.rar</code> first using Windows 11 Extract All, WinRAR, or 7-Zip. Because the included executable is a free academic tool without a paid commercial certificate, Windows SmartScreen may still ask once when first launched:
+              </p>
+              <ul className="text-xs text-slate-200 space-y-1 list-disc list-inside">
+                <li>
+                  <strong>Edge / Chrome warning:</strong> Click the <strong>&hellip; (More actions)</strong> menu next to the download → <strong>Keep</strong> → <strong>Keep anyway</strong>.
+                </li>
+                <li>
+                  <strong>Windows blue popup (&ldquo;Windows protected your PC&rdquo;):</strong> Click <strong>More info</strong> → <strong>Run anyway</strong>.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -297,7 +324,7 @@ export default function LanDriveExplorer() {
           <div className="text-center space-y-1.5">
             <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-2">
               <Sliders className="w-5 h-5 text-emerald-400" />
-              <span>How to Extract &amp; Use LAN Drive Explorer</span>
+              <span>How to Run &amp; Use LAN Drive Explorer</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-400">
               Ready inside your lab or local Wi-Fi network in 3 simple steps.
@@ -367,15 +394,15 @@ export default function LanDriveExplorer() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs sm:text-sm">
             <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 space-y-1">
               <span className="text-slate-500 uppercase tracking-wider text-[10px] font-semibold">
-                Tag Version
+                Release Channel
               </span>
-              <p className="font-bold text-white">Version-1.0.0</p>
+              <p className="font-bold text-white">Latest Permanent Release</p>
             </div>
             <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 space-y-1">
               <span className="text-slate-500 uppercase tracking-wider text-[10px] font-semibold">
                 Distribution Format
               </span>
-              <p className="font-bold text-white">ZIP Archive (GitHub Codeload)</p>
+              <p className="font-bold text-white">RAR Archive (LAN_Drive_Explorer.rar)</p>
             </div>
             <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 space-y-1">
               <span className="text-slate-500 uppercase tracking-wider text-[10px] font-semibold">

@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2024-XII-CS-868",
+  "title": "ISC Class XII 2024 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII 2024",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Which law states `A + (B · C) = (A + B) · (A + C)`?\n(a) Associative Law\n(b) Distributive Law\n(c) Absorption Law\n(d) Commutative Law",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Distributive Law**\n\n**Explanation:** OR distributes over AND in Boolean Algebra."
+        },
+        {
+          "q": "(ii) If `p = true` and `q = false`, what is the truth value of `(p ⇒ q) ⇔ (¬q ⇒ ¬p)`?\n(a) `true`\n(b) `false`\n(c) Contingent\n(d) Undefined",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `true`**\n\n**Explanation:** An implication and its contrapositive are always logically equivalent, so their biconditional is a tautology (`true`)."
+        },
+        {
+          "q": "(iii) Which universal gate requires ONLY **2 gates** to implement a basic NOT operation when inputs are tied together?\n(a) NAND only\n(b) NOR only\n(c) Either NAND or NOR (1 gate each)\n(d) XOR gate",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Either NAND or NOR (1 gate each)**\n\n**Explanation:** Tying both inputs of a single NAND `(A·A)' = A'` or single NOR `(A+A)' = A'` realizes NOT."
+        },
+        {
+          "q": "(iv) **Assertion (A):** Static methods can access non-static instance variables directly.\n**Reason (R):** Static methods belong to the class rather than any object instance.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) A is false but R is true**\n\n**Explanation:** Because static methods belong to the class (`R` is true), they do NOT have a `this` reference and cannot directly access instance fields (`A` is false)."
+        },
+        {
+          "q": "(v) In Java, what is the base class of all classes if no `extends` clause is written?\n(a) `java.lang.Class`\n(b) `java.lang.System`\n(c) `java.lang.Object`\n(d) `java.lang.String`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `java.lang.Object`**\n\n**Explanation:** Every Java class implicitly extends `java.lang.Object`."
+        },
+        {
+          "q": "(vi) The degree of a **leaf node** in a Binary Tree is always:\n(a) `2`\n(b) `1`\n(c) `0`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0`**\n\n**Explanation:** A leaf node has no children, so its out-degree is `0`."
+        },
+        {
+          "q": "(vii) A Deque (Double-Ended Queue) allows insertion and deletion at:\n(a) Rear only\n(b) Front only\n(c) Both Front and Rear\n(d) Middle nodes only",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Both Front and Rear**\n\n**Explanation:** Deque supports operations at both ends (`addFront`, `addRear`, `deleteFront`, `deleteRear`)."
+        },
+        {
+          "q": "(viii) In Big-O analysis, what is the complexity of nested loops `for(i=0;i<n;i++) for(j=0;j<i;j++)`?\n(a) `O(n)`\n(b) `O(n log n)`\n(c) `O(n²)`\n(d) `O(2ⁿ)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n²)`**\n\n**Explanation:** Total iterations = `0 + 1 + ... + (n-1) = n(n-1)/2 = O(n²)`."
+        },
+        {
+          "q": "(ix) What is the canonical POS representation of `Σ(0, 2, 5, 7)` for 3 variables?\n(a) `Π(1, 3, 4, 6)`\n(b) `Π(0, 2, 5, 7)`\n(c) `Π(1, 4, 5, 6)`\n(d) `Π(2, 3, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Π(1, 3, 4, 6)`**\n\n**Explanation:** The maxterm indices are the complement in `{0..7}` of the minterm indices `{0, 2, 5, 7}`."
+        },
+        {
+          "q": "(x) Which sorting algorithm inserts each element directly into its proper position within an already-sorted prefix?\n(a) Selection Sort\n(b) Insertion Sort\n(c) Quick Sort\n(d) Radix Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Insertion Sort**\n\n**Explanation:** Insertion sort shifts larger elements right and inserts the key into the sorted left sub-array."
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert the postfix expression `P Q R + * S T / -` into its equivalent **infix** expression.",
+          "marks": 2,
+          "answer": "**Infix Expression:** `P * (Q + R) - S / T`\n\n**Trace:**\n1. Scan `P, Q, R` → Stack: `[P, Q, R]`\n2. `+` → `(Q + R)`\n3. `*` → `(P * (Q + R))`\n4. `S, T` and `/` → `(S / T)`\n5. `-` → `P * (Q + R) - S / T`"
+        },
+        {
+          "q": "(ii) Each element of array `D[-2..5][1..6]` occupies `2` bytes. Given `Base(D) = 4200` and **Row-Major Order**, find the address of `D[3][4]`.",
+          "marks": 2,
+          "answer": "**Row-Major Calculation:**\n- Rows `R = 5 - (-2) + 1 = 8`; Columns `C = 6 - 1 + 1 = 6`\n- Offset = `(3 - (-2)) × 6 + (4 - 1) = 5 × 6 + 3 = 33`\n- Address = `4200 + 2 × 33 = 4266`"
+        },
+        {
+          "q": "(iii) Determine the output of `rec(5, 3)`:\n```java\nint rec(int a, int b) {\n    if (b == 0) return 1;\n    if (b % 2 == 0) return rec(a * a, b / 2);\n    return a * rec(a, b - 1);\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `125`\n\n**Dry Run Trace:**\n- `rec(5, 3)` (`b=3` odd) → `5 * rec(5, 2)`\n- `rec(5, 2)` (`b=2` even) → `rec(25, 1)`\n- `rec(25, 1)` (`b=1` odd) → `25 * rec(25, 0)` = `25 * 1 = 25`\n- Returns `5 * 25 = 125` (`5³`)."
+        },
+        {
+          "q": "(iv) Write the **Converse**, **Inverse**, and **Contrapositive** of: \"If the sky is clear, then I will travel.\"",
+          "marks": 2,
+          "answer": "- **Converse:** If I will travel, then the sky is clear.\n- **Inverse:** If the sky is not clear, then I will not travel.\n- **Contrapositive:** If I will not travel, then the sky is not clear."
+        },
+        {
+          "q": "(v) Simplify `(A + B) · (A' + C) · (B + C)` using Consensus Theorem.",
+          "marks": 2,
+          "answer": "**Simplified Answer:** `(A + B) · (A' + C)`\n\n**Explanation:** By the Consensus Theorem in POS form, `(A + B)(A' + C)(B + C) = (A + B)(A' + C)` because `(B + C)` is the redundant consensus clause."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware Encoder]\n\n(a) Reduce `F(A, B, C, D) = Σ(0, 2, 4, 5, 8, 10, 12, 13, 15)` using a 4-variable K-Map.\n(b) Design an **8-to-3 Line Octal-to-Binary Encoder** with its truth table and Boolean output equations (`X, Y, Z`).",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (SOP) [5 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | 0 (1) | 0 (3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | **1** (m5) | 0 (7) | 0 (6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | **1** (m8) | 0 (9) | 0 (11) | **1** (m10) |\n\n- **Quad 1** `(m₀, m₂, m₈, m₁₀)` = `B'D'`\n- **Quad 2** `(m₄, m₅, m₁₂, m₁₃)` = `BC'`\n- **Pair** `(m₁₃, m₁₅)` = `ABD`\n\n**Minimal SOP:** `F(A, B, C, D) = B'D' + BC' + ABD`\n\n### (b) 8-to-3 Octal-to-Binary Encoder [5 Marks]\nInputs `D₀..D₇` (active one at a time), outputs `X (MSB), Y, Z (LSB)`:\n- `X = D₄ + D₅ + D₆ + D₇`\n- `Y = D₂ + D₃ + D₆ + D₇`\n- `Z = D₁ + D₃ + D₅ + D₇`\nCircuit uses three 4-input OR gates."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Syllogism]\n\n(a) Minimize `F(P, Q, R, S) = Π(2, 3, 6, 7, 8, 9, 10, 11)` using a 4-variable K-Map in POS form.\n(b) Check validity of the argument: `((P ⇒ Q) ∧ (Q ⇒ R)) ⇒ (P ⇒ R)` using Boolean / Propositional laws.",
+          "marks": 10,
+          "answer": "### (a) 4-Variable K-Map (POS) [5 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | 1 (0) | 1 (1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | 1 (4) | 1 (5) | **0** (M7) | **0** (M6) |\n| **PQ (11)** | 1 (12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | **0** (M9) | **0** (M11) | **0** (M10) |\n\n- **Quad 1** `(M₂, M₃, M₆, M₇)` = `(P + R')`\n- **Quad 2** `(M₈, M₉, M₁₀, M₁₁)` = `(P' + Q)`\n\n**Minimal POS:** `F(P, Q, R, S) = (P + R') · (P' + Q)`\n\n### (b) Hypothetical Syllogism Proof [5 Marks]\nRewrite implications: `(¬P ∨ Q) ∧ (¬Q ∨ R) ⇒ (¬P ∨ R)`. By Resolution / Truth Table over all 8 combinations of `P, Q, R`, whenever both premises `P ⇒ Q` and `Q ⇒ R` hold, `P ⇒ R` must hold (always `1`). Thus it is a valid Tautology."
+        },
+        {
+          "q": "Question 5 [Half Adder Using NAND & XOR Applications]\n\n(a) Derive and draw/explain how a **Half Adder** is implemented using ONLY NAND gates (minimum 5 NAND gates).\n(b) What is a **Comparator / Parity Gate**? Write the truth table for a 3-input odd-parity generator `P(A, B, C)`.",
+          "marks": 10,
+          "answer": "### (a) Half Adder using 5 NAND Gates [5 Marks]\n- Gate 1: `T₁ = (A · B)'` (also gives `Carry' `, inverted by Gate 5 to produce `Carry = A · B`)\n- Gate 2: `T₂ = (A · T₁)'`\n- Gate 3: `T₃ = (B · T₁)'`\n- Gate 4: `Sum = (T₂ · T₃)' = A ⊕ B`\n- Gate 5: `Carry = (T₁ · T₁)' = A · B`\n\n### (b) 3-Input Odd Parity Generator [5 Marks]\nOutput `P = A ⊕ B ⊕ C` equals `1` whenever input has an even number of 1s (to make total 1s including `P` odd) OR `Σ(0, 3, 5, 6)` depending on convention (odd parity bit `P = (A ⊕ B ⊕ C)'` for odd total ones, or `A ⊕ B ⊕ C` for odd-input detection)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Disarium Number Checker]\n\nA **Disarium Number** is a number in which the sum of its digits powered with their respective positions (1-based from left) equals the number itself (e.g. `135 = 1¹ + 3² + 5³ = 1 + 9 + 125 = 135`). Design class `Disarium` (`int num`, `int size`) with constructor, `void countDigit()`, `int sumofDigits(int n, int p)` **(recursive)**, and `void check()`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Disarium {\n    int num, size;\n\n    Disarium(int nn) {\n        num = nn;\n        size = 0;\n    }\n\n    void countDigit() {\n        int temp = num;\n        size = 0;\n        while (temp > 0) { size++; temp /= 10; }\n    }\n\n    int sumofDigits(int n, int p) {\n        if (n == 0) return 0;\n        return (int) Math.pow(n % 10, p) + sumofDigits(n / 10, p - 1);\n    }\n\n    void check() {\n        countDigit();\n        if (sumofDigits(num, size) == num)\n            System.out.println(num + \" is a Disarium Number.\");\n        else\n            System.out.println(num + \" is NOT a Disarium Number.\");\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter number: \");\n        Disarium obj = new Disarium(sc.nextInt());\n        obj.check();\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `num` | `int` | Stores number to be tested |\n| `size` | `int` | Total digit count |\n| `p` | `int` | Current digit positional power in recursion |"
+        },
+        {
+          "q": "Question 7 [Clockwise 90° Matrix Rotation]\n\nWrite a Java program to input a square matrix `A[M][M]` (`2 < M < 10`), rotate it by **90° clockwise**, display the rotated matrix, and compute the sum of its **four corner elements**.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class RotateMatrix90 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter order M (3..9): \");\n        int M = sc.nextInt();\n        if (M <= 2 || M >= 10) {\n            System.out.println(\"SIZE OUT OF RANGE\");\n            return;\n        }\n        int[][] A = new int[M][M];\n        int[][] R = new int[M][M];\n        for (int i = 0; i < M; i++) {\n            for (int j = 0; j < M; j++) {\n                A[i][j] = sc.nextInt();\n                R[j][M - 1 - i] = A[i][j];\n            }\n        }\n        System.out.println(\"MATRIX AFTER ROTATION:\");\n        for (int[] row : R) {\n            for (int x : row) System.out.print(x + \"\\t\");\n            System.out.println();\n        }\n        int corners = R[0][0] + R[0][M - 1] + R[M - 1][0] + R[M - 1][M - 1];\n        System.out.println(\"Sum of corner elements = \" + corners);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `M` | `int` | Square matrix dimension |\n| `A, R` | `int[][]` | Original and rotated matrices |\n| `corners` | `int` | Sum of the 4 corner cells |"
+        },
+        {
+          "q": "Question 8 [Word Character Frequency & Sorting]\n\nDesign a class `SwapSort` (`String wrd`, `int len`, `String swapwrd`, `String sortwrd`) with constructor, `void readword()`, `void swapchar()` (swaps first and last characters), `void sortword()` (sorts letters alphabetically), and `void display()`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SwapSort {\n    String wrd, swapwrd, sortwrd;\n    int len;\n\n    SwapSort() {\n        wrd = swapwrd = sortwrd = \"\";\n        len = 0;\n    }\n\n    void readword() {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a word: \");\n        wrd = sc.next().toUpperCase();\n        len = wrd.length();\n    }\n\n    void swapchar() {\n        if (len <= 1) swapwrd = wrd;\n        else swapwrd = wrd.charAt(len - 1) + wrd.substring(1, len - 1) + wrd.charAt(0);\n    }\n\n    void sortword() {\n        char[] ch = wrd.toCharArray();\n        for (int i = 0; i < len - 1; i++) {\n            for (int j = 0; j < len - 1 - i; j++) {\n                if (ch[j] > ch[j + 1]) {\n                    char t = ch[j]; ch[j] = ch[j + 1]; ch[j + 1] = t;\n                }\n            }\n        }\n        sortwrd = new String(ch);\n    }\n\n    void display() {\n        System.out.println(\"Original Word: \" + wrd);\n        System.out.println(\"Swapped Word:  \" + swapwrd);\n        System.out.println(\"Sorted Word:   \" + sortwrd);\n    }\n\n    public static void main(String[] args) {\n        SwapSort obj = new SwapSort();\n        obj.readword();\n        obj.swapchar();\n        obj.sortword();\n        obj.display();\n    }\n}\n```"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: Detail & Bill]\n\nSuperclass `Detail` (`name`, `address`, `telno`, `rent`) displays customer details via `void show()`. Subclass `Bill` (`n` calls, `amt`) overrides `void show()` and defines `void cal()` with slab charges: `1-100`: rent only; `101-200`: `+ 0.60/call`; `201-300`: `+ 0.80/call`; `>300`: `+ 1.00/call`. Implement both classes.",
+          "marks": 5,
+          "answer": "```java\nclass Detail {\n    String name, address;\n    long telno;\n    double rent;\n\n    Detail(String nm, String ad, long t, double r) {\n        name = nm; address = ad; telno = t; rent = r;\n    }\n\n    void show() {\n        System.out.println(name + \" | \" + address + \" | Tel: \" + telno + \" | Rent: \" + rent);\n    }\n}\n\nclass Bill extends Detail {\n    int n;\n    double amt;\n\n    Bill(String nm, String ad, long t, double r, int calls) {\n        super(nm, ad, t, r);\n        n = calls;\n        amt = 0.0;\n    }\n\n    void cal() {\n        if (n <= 100) amt = rent;\n        else if (n <= 200) amt = rent + (n - 100) * 0.60;\n        else if (n <= 300) amt = rent + 100 * 0.60 + (n - 200) * 0.80;\n        else amt = rent + 100 * 0.60 + 100 * 0.80 + (n - 300) * 1.00;\n    }\n\n    @Override\n    void show() {\n        super.show();\n        System.out.println(\"Calls: \" + n + \", Total Bill: Rs. \" + amt);\n    }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Deque Operations in Java]\n\nClass `CardDeck` implements a double-ended queue `dd[50]` with `front` and `rear` (`0`-based). Write methods `void addFront(int v)` and `int popFront()` with overflow/underflow checks.",
+          "marks": 5,
+          "answer": "```java\nclass CardDeck {\n    int[] dd;\n    int size, front, rear;\n\n    CardDeck(int n) {\n        size = n;\n        dd = new int[size];\n        front = -1; rear = -1;\n    }\n\n    void addFront(int v) {\n        if (front == 0) {\n            System.out.println(\"OVERFLOW FROM FRONT\");\n        } else if (front == -1) {\n            front = rear = 0;\n            dd[front] = v;\n        } else {\n            dd[--front] = v;\n        }\n    }\n\n    int popFront() {\n        if (front == -1) return -999;\n        int val = dd[front];\n        if (front == rear) { front = rear = -1; }\n        else { front++; }\n        return val;\n    }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree & Big-O Complexity]\n\n(a) Differentiate between a **Strictly Binary Tree** and a **Complete Binary Tree**.\n(b) Write the **Postorder** traversal of a tree whose Preorder is `A B D E C F` and Inorder is `D B E A F C`.",
+          "marks": 5,
+          "answer": "### (a) Strictly vs Complete Binary Tree [2 Marks]\n- **Strictly Binary Tree:** Every non-leaf node has **exact 2 children** (0 or 2 children per node).\n- **Complete Binary Tree:** Every level except possibly the last is completely filled, and all nodes in the last level are as far left as possible.\n\n### (b) Postorder Traversal [3 Marks]\nRoot = `A`; Left Inorder = `D B E` (`B` root, `D` left, `E` right); Right Inorder = `F C` (`C` root, `F` left).\n- **Postorder:** `D E B F C A`"
+        }
+      ]
+    }
+  ]
+}

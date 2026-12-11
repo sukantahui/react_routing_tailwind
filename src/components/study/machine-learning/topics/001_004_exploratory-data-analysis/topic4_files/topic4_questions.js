@@ -1,279 +1,232 @@
 /**
  * Topic 4: Minimum and maximum values
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #1)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "What do Minimum and Maximum values represent mathematically?",
+    "shortAnswer": "The smallest order statistic x_(1) and largest order statistic x_(N) observed in a numeric array.",
+    "explanation": "They define the closed empirical interval [min, max] spanning every valid observation.",
+    "hint": "First and last items after sorting.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df[col].min(), df[col].max()"
   },
   {
     "id": 2,
-    "question": "Question 2 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #2)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "Why are min and max the fastest initial sanity check in EDA?",
+    "shortAnswer": "Impossible values (e.g. negative age, 150% score, date in year 2099) jump out immediately from just two numbers.",
+    "explanation": "One glance at min/max prevents corrupted records from silently training models.",
+    "hint": "Verify physical possibility of extremes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "assert (df['pct'] >= 0).all() and (df['pct'] <= 100).all()"
   },
   {
     "id": 3,
-    "question": "Question 3 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #3)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "What do Pandas `idxmin()` and `idxmax()` return compared to `.min()` and `.max()`?",
+    "shortAnswer": "`idxmin()`/`idxmax()` return the row index label where the extreme occurred; `.min()`/`.max()` return the extreme value itself.",
+    "explanation": "Lets analysts pull up the exact record (`df.loc[df['fee'].idxmax()]`) for root-cause inspection.",
+    "hint": "Value vs Index position.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df.loc[df['price'].idxmax()]"
   },
   {
     "id": 4,
-    "question": "Question 4 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #4)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "How does Min-Max Scaling map values onto `[0, 1]`?",
+    "shortAnswer": "Subtracts training min and divides by `(train_max - train_min)`.",
+    "explanation": "Neural networks often expect pixel or bounded inputs scaled cleanly to `[0, 1]`.",
+    "hint": "Linear shift + range division.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "MinMaxScaler().fit_transform(X_train)"
   },
   {
     "id": 5,
-    "question": "Question 5 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #5)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "Why can Min-Max Scaling ruin features that contain even one extreme outlier?",
+    "shortAnswer": "A single 100x outlier expands the denominator 100-fold, squashing 99% of normal points into `[0.00, 0.01]`.",
+    "explanation": "Tree splits survive, but linear/KNN/SVM models lose sensitivity across normal variation.",
+    "hint": "One outlier crushes everyone else.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Inspect histogram before MinMaxScaler"
   },
   {
     "id": 6,
-    "question": "Question 6 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #6)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "How does `MinMaxScaler(feature_range=(-1, 1))` work?",
+    "shortAnswer": "Maps train min to `-1` and train max to `+1`, often matching zero-centered activation functions like `tanh`.",
+    "explanation": "Useful in symmetric neural inputs.",
+    "hint": "Rescales [0, 1] output to [a, b].",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "MinMaxScaler(feature_range=(-1, 1))"
   },
   {
     "id": 7,
-    "question": "Question 7 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #7)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "What happens if test data contains values outside `[train_min, train_max]`?",
+    "shortAnswer": "Transformed test values fall below `0` or above `1` unless `clip=True` is set.",
+    "explanation": "Never re-fit MinMaxScaler on test data just to force [0, 1]!",
+    "hint": "Out-of-range test values > 1 are normal.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "MinMaxScaler(clip=True)"
   },
   {
     "id": 8,
-    "question": "Question 8 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #8)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "What causes a `ZeroDivisionError` or constant zero column in Min-Max normalization?",
+    "shortAnswer": "When `min == max` (zero variance constant column), denominator `max - min` equals zero.",
+    "explanation": "Scikit-learn avoids NaN by setting divisor to 1, yielding all zeros; better to drop constant features.",
+    "hint": "Check max > min first.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "if x.max() == x.min(): drop_col"
   },
   {
     "id": 9,
-    "question": "Question 9 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #9)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
+    "question": "How do Range and Midrange relate directly to Min and Max?",
+    "shortAnswer": "`Range = max - min`, and `Midrange = (min + max) / 2`.",
+    "explanation": "Both inherit extreme vulnerability to even one extreme point.",
+    "hint": "Two numbers determine both formulas.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# midrange = 0.5 * (x.min() + x.max())"
   },
   {
     "id": 10,
-    "question": "Question 10 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #10)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Winsorization relative to Min/Max clipping?",
+    "shortAnswer": "Replacing extreme values beyond lower/upper percentiles (e.g. P1 and P99) with those exact percentile thresholds.",
+    "explanation": "Clips runaway maxima without dropping whole rows from small datasets.",
+    "hint": "Soft cap vs deletion.",
+    "level": "Intermediate",
+    "codeExample": "df['x'].clip(lower=q01, upper=q99)"
   },
   {
     "id": 11,
-    "question": "Question 11 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #11)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How can string sorting trick `.min()` and `.max()` if a numeric column was loaded as object/string?",
+    "shortAnswer": "Lexicographic string comparison treats `'9'` > `'100'` because `'9' > '1'`!",
+    "explanation": "Always verify `dtype` is int64/float64 before inspecting min/max.",
+    "hint": "Strings compare left-to-right character codes.",
+    "level": "Intermediate",
+    "codeExample": "pd.to_numeric(df['col'], errors='coerce')"
   },
   {
     "id": 12,
-    "question": "Question 12 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #12)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do min and max apply to `datetime` columns in EDA?",
+    "shortAnswer": "They reveal exact start/end timeline bounds and expose unsorted chronological leaks or future dates.",
+    "explanation": "Essential before making time-based train/val splits.",
+    "hint": "Check earliest and latest event date.",
+    "level": "Intermediate",
+    "codeExample": "df['timestamp'].agg(['min', 'max'])"
   },
   {
     "id": 13,
-    "question": "Question 13 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #13)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why use `np.nanmin` / `np.nanmax` instead of `np.min` / `np.max` in NumPy?",
+    "shortAnswer": "`np.min` returns `nan` if even a single NaN exists in the array; `np.nanmin` ignores NaNs cleanly.",
+    "explanation": "Prevents silent NaN collapse across NumPy metrics.",
+    "hint": "Use nan-safe NumPy reductions.",
+    "level": "Intermediate",
+    "codeExample": "np.nanmin(arr), np.nanmax(arr)"
   },
   {
     "id": 14,
-    "question": "Question 14 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #14)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "In image ML (CNN), what are typical Min and Max pixel bounds before and after scaling?",
+    "shortAnswer": "Raw 8-bit images have `min = 0, max = 255`; dividing by `255.0` normalizes pixels to `[0.0, 1.0]`.",
+    "explanation": "Standard image preprocessing relies on known bounded extrema `[0, 255]`.",
+    "hint": "Divide uint8 images by 255.0.",
+    "level": "Intermediate",
+    "codeExample": "X_img = X_raw.astype('float32') / 255.0"
   },
   {
     "id": 15,
-    "question": "Question 15 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #15)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why does Tree-based modeling (Random Forest/XGBoost) ignore Min-Max monotonic scaling?",
+    "shortAnswer": "Decision trees only evaluate threshold inequalities (`x <= t`), which preserve rank ordering under monotonic transforms.",
+    "explanation": "However, checking domain min/max for invalid negative/overflow values remains critical even for trees.",
+    "hint": "Thresholds care about order, not scale.",
+    "level": "Intermediate",
+    "codeExample": "# Trees still break on sentinel -999"
   },
   {
     "id": 16,
-    "question": "Question 16 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #16)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do you find per-group min and max (e.g., cheapest and costliest flat per Kolkata locality)?",
+    "shortAnswer": "Use `df.groupby('locality')['price'].agg(['min', 'max'])`.",
+    "explanation": "Exposes subgroup boundary errors masked by global aggregates.",
+    "hint": "Groupby aggregates reveal local extrema.",
+    "level": "Intermediate",
+    "codeExample": "df.groupby('locality')['price'].agg(['min', 'max'])"
   },
   {
     "id": 17,
-    "question": "Question 17 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #17)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is the time complexity of finding Min and Max together in a linear pass?",
+    "shortAnswer": "`O(N)` — a single scan comparing current min and max takes no sorting overhead (`O(N log N)`).",
+    "explanation": "Much faster than full sorting when only extrema are needed.",
+    "hint": "Linear scan vs O(N log N) sort.",
+    "level": "Intermediate",
+    "codeExample": "# Built-in min()/max() are O(N)"
   },
   {
     "id": 18,
-    "question": "Question 18 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #18)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do `quantile(0.01)` and `quantile(0.99)` complement raw Min and Max?",
+    "shortAnswer": "Comparing Min vs P1 and Max vs P99 immediately shows whether an extreme is an isolated outlier or part of a smooth tail.",
+    "explanation": "Huge gap between P99 and Max signals single extreme anomalies.",
+    "hint": "Gap between 99% and 100% flags spikes.",
+    "level": "Intermediate",
+    "codeExample": "df['x'].quantile([0, 0.01, 0.99, 1.0])"
   },
   {
     "id": 19,
-    "question": "Question 19 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #19)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check Min and Max of model predictions (`y_pred`) beside actual target bounds?",
+    "shortAnswer": "Detects linear regression extrapolating impossible negative counts or >100% probabilities.",
+    "explanation": "Ensures model outputs obey real domain bounds.",
+    "hint": "Verify y_pred stays realistic.",
+    "level": "Advanced",
+    "codeExample": "print(y_pred.min(), y_pred.max())"
   },
   {
     "id": 20,
-    "question": "Question 20 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #20)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can Minimum and Maximum exist on nominal categories?",
+    "shortAnswer": "No — nominal categories ('Red', 'Green', 'Blue') have no mathematical magnitude ordering.",
+    "explanation": "Alphabetical min/max on strings only checks ASCII order, not statistical extrema.",
+    "hint": "Ordinal or Numeric only.",
+    "level": "Advanced",
+    "codeExample": "# Skip numeric extrema on nominal cols"
   },
   {
     "id": 21,
-    "question": "Question 21 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #21)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does `min == 0` paired with positive median often signal in transaction counts?",
+    "shortAnswer": "Presence of inactive zero-spend users alongside active buyers.",
+    "explanation": "Consider separate zero-activity flag features.",
+    "hint": "Inspect exact zero share `(x == 0).mean()`.",
+    "level": "Advanced",
+    "codeExample": "(df['orders'] == 0).sum()"
   },
   {
     "id": 22,
-    "question": "Question 22 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #22)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How can you detect sentinel max codes like `999999` or `999`?",
+    "shortAnswer": "Compare `max` with 99th percentile and check exact digit-pattern counts via `value_counts()`.",
+    "explanation": "Hospital and survey datasets commonly encode 'Not Recorded' as `99` or `999`.",
+    "hint": "Repeated nines indicate legacy placeholder codes.",
+    "level": "Advanced",
+    "codeExample": "df[df['age'] >= 120].value_counts()"
   },
   {
     "id": 23,
-    "question": "Question 23 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #23)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When converting features to Min-Max `[0, 1]`, what happens to negative values?",
+    "shortAnswer": "They map smoothly toward `0` as long as `x >= train_min` (e.g. `train_min = -20` maps `-20` to `0.0`).",
+    "explanation": "Shifts origin to `train_min`.",
+    "hint": "# (-10 - (-20)) / (20 - (-20)) = 0.25",
+    "level": "Advanced"
   },
   {
     "id": 24,
-    "question": "Question 24 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #24)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why is `StandardScaler` often preferred over `MinMaxScaler` for general tabular ML?",
+    "shortAnswer": "StandardScaler does not rely strictly on the 2 outermost extreme points (min & max), making it slightly less brittle than MinMaxScaler.",
+    "explanation": "Or use `RobustScaler` when strong outliers exist.",
+    "hint": "Min & Max are 0%-breakdown extrema.",
+    "level": "Advanced",
+    "codeExample": "# MinMaxScaler is 0% breakdown on 2 bounds"
   },
   {
     "id": 25,
-    "question": "Question 25 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #25)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #26)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #27)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #28)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #29)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Minimum and maximum values: What is a critical conceptual principle of Minimum and maximum values (Concept #30)?",
-    "shortAnswer": "Essential principle of Minimum and maximum values covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Minimum and maximum values (Exploratory Data Analysis), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Minimum and maximum values operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Minimum and maximum values (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Give a West Bengal agriculture/retail example of catching a corrupted Maximum.",
+    "shortAnswer": "Checking paddy yield per acre (`min=12, max=4200`) reveals one farmer row entered kg instead of quintals (100 kg).",
+    "explanation": "Catching unit mixups saves 100x target distortion.",
+    "hint": "# Validate min/max against expected units",
+    "level": "Advanced"
   }
 ];
 

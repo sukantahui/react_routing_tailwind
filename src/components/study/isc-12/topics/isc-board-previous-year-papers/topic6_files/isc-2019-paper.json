@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2019-XII-CS-868",
+  "title": "ISC Class XII 2019 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII 2019",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Dual of `X + X' = 1` is:\n(a) `X · X' = 0`\n(b) `X · X = X`\n(c) `X + 0 = X`\n(d) `X' · 1 = 0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `X · X' = 0`**"
+        },
+        {
+          "q": "(ii) Involution Law states:\n(a) `(A')' = A`\n(b) `A + A' = 1`\n(c) `A · A' = 0`\n(d) `A + 1 = 1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(A')' = A`**"
+        },
+        {
+          "q": "(iii) Which circuit converts a binary number into `2ⁿ` single active output lines?\n(a) Encoder\n(b) Decoder\n(c) Multiplexer\n(d) Adder",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Decoder**"
+        },
+        {
+          "q": "(iv) The contrapositive of `p ⇒ ¬q` is:\n(a) `q ⇒ ¬p`\n(b) `¬q ⇒ p`\n(c) `¬p ⇒ q`\n(d) `p ⇒ q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `q ⇒ ¬p`**"
+        },
+        {
+          "q": "(v) In Java, multiple inheritance of classes is:\n(a) Allowed with `extends A, B`\n(b) Disallowed; achieved via Interfaces\n(c) Mandatory\n(d) Automatic",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Disallowed; achieved via Interfaces**"
+        },
+        {
+          "q": "(vi) `\"COMPUTATION\".lastIndexOf('T')` returns:\n(a) `4`\n(b) `5`\n(c) `7`\n(d) `6`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `7`** (`C:0, O:1, M:2, P:3, U:4, T:5, A:6, T:7` — last `'T'` is at index `7`.)"
+        },
+        {
+          "q": "(vii) Worst-case time complexity of Linear Search is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**"
+        },
+        {
+          "q": "(viii) A node in a Linked List must contain at least:\n(a) Two pointers\n(b) Data and a reference to next node\n(c) Array index\n(d) Hash key",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Data and a reference to next node**"
+        },
+        {
+          "q": "(ix) Which gate gives output `1` when both inputs are identical (`0,0` or `1,1`)?\n(a) XOR\n(b) XNOR\n(c) NAND\n(d) NOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) XNOR**"
+        },
+        {
+          "q": "(x) If `int a[] = {2, 4, 6, 8};`, `a.length` is:\n(a) `3`\n(b) `4`\n(c) `5`\n(d) `8`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `4`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A + B ^ C) * (D + E / F)` to **postfix**.",
+          "marks": 2,
+          "answer": "**Postfix Expression:** `A B C ^ + D E F / + *`"
+        },
+        {
+          "q": "(ii) Integer array `ARR[-4..1][-3..4]` has `4`-byte elements in **Column-Major Order** with `Base = 1310`. Compute `Address(ARR[-2][3])`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- Rows `R = 1 - (-4) + 1 = 6`\n- Offset = `(-2 - (-4)) + 6 × (3 - (-3)) = 2 + 36 = 38`\n- Address = `1310 + 4 × 38 = 1462`"
+        },
+        {
+          "q": "(iii) Find output of `check(6)`:\n```java\nint check(int n) {\n    if (n <= 1) return 1;\n    return n + check(n - 2);\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `13`\n\n**Trace:** `check(6) = 6 + check(4) = 6 + 4 + check(2) = 6 + 4 + 2 + check(0) = 6 + 4 + 2 + 1 = 13`."
+        },
+        {
+          "q": "(iv) Reduce `F = A·B' + A'·B' + A'·B` using Boolean Algebra.",
+          "marks": 2,
+          "answer": "`F = B'(A + A') + A'B = B' + A'B = (B' + A')(B' + B) = A' + B'`"
+        },
+        {
+          "q": "(v) State two applications of a Stack.",
+          "marks": 2,
+          "answer": "1. Expression conversion/evaluation (Infix to Postfix).\n2. Managing function/recursion call frames and Undo history."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map]\n\n(a) Simplify `F(A, B, C, D) = Σ(0, 1, 2, 3, 4, 6, 8, 9, 12, 13)` via K-Map.\n(b) Design a 2-input XOR gate using only NAND gates (4 gates).",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | 0 (5) | 0 (7) | **1** (m6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | 0 (15) | 0 (14) |\n| **AB' (10)** | **1** (m8) | **1** (m9) | 0 (11) | 0 (10) |\n\n**Minimal SOP:** `F(A, B, C, D) = A'B' + A'D' + AC'`\n\n### (b) XOR with 4 NAND Gates [4 Marks]\n`T₁ = (A·B)'`, `T₂ = (A·T₁)'`, `T₃ = (B·T₁)'`, `Y = (T₂·T₃)' = A ⊕ B`."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map]\n\n(a) Simplify `F(P, Q, R, S) = Π(0, 1, 4, 5, 6, 7, 12, 13, 14, 15)` using a K-Map in POS form.\n(b) Differentiate between Converse and Inverse with an example.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | 1 (3) | 1 (2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | **0** (M7) | **0** (M6) |\n| **PQ (11)** | **0** (M12) | **0** (M13) | **0** (M15) | **0** (M14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | 1 (11) | 1 (10) |\n\n**Minimal POS:** `F = Q' · (P + R)`\n\n### (b) Converse vs Inverse [4 Marks]\nFor `p ⇒ q`, **Converse** swaps terms (`q ⇒ p`) while **Inverse** negates both (`¬p ⇒ ¬q`)."
+        },
+        {
+          "q": "Question 5 [Binary Subtractor & Majority Circuit]\n\nA committee of 3 members `(A, B, C)` approves a proposal (`F = 1`) if at least two members vote YES (`1`).\n(a) Construct the truth table and Canonical SOP.\n(b) Reduce `F` algebraically and draw the simplified logic circuit.",
+          "marks": 10,
+          "answer": "### (a) Truth Table & Canonical SOP [5 Marks]\nMinterms with >= 2 ones: `m₃ (011), m₅ (101), m₆ (110), m₇ (111)` → `Σ(3, 5, 6, 7)`.\n\n### (b) Simplified Expression [5 Marks]\n`F = A'BC + AB'C + ABC' + ABC = BC + AC + AB`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Calendar Day-Number to Date Converter]\n\nWrite a Java program that accepts a day number `N` (`1 <= N <= 366`) and a 4-digit year, and outputs the corresponding Date (handling leap years properly).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class DayToDate {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int dayNum = sc.nextInt(), year = sc.nextInt();\n        boolean leap = (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);\n        int[] days = {0, 31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};\n        String[] months = {\"\", \"JANUARY\", \"FEBRUARY\", \"MARCH\", \"APRIL\", \"MAY\", \"JUNE\", \"JULY\", \"AUGUST\", \"SEPTEMBER\", \"OCTOBER\", \"NOVEMBER\", \"DECEMBER\"};\n        int m = 1;\n        while (dayNum > days[m]) { dayNum -= days[m]; m++; }\n        System.out.println(dayNum + \" \" + months[m] + \", \" + year);\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 7 [Sort Inner Elements of Matrix (`MatRev` / `InnerSort`)]\n\nInput `A[M][M]` (`3 < M < 10`), sort all **non-boundary (inner)** elements in ascending order, and compute principal diagonal sum.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\nimport java.util.Arrays;\n\npublic class InnerMatrixSort {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt();\n        int[][] A = new int[M][M];\n        int[] inner = new int[(M - 2) * (M - 2)];\n        int k = 0, diag = 0;\n        for (int i = 0; i < M; i++) {\n            for (int j = 0; j < M; j++) {\n                A[i][j] = sc.nextInt();\n                if (i > 0 && i < M - 1 && j > 0 && j < M - 1) inner[k++] = A[i][j];\n            }\n        }\n        Arrays.sort(inner);\n        k = 0;\n        for (int i = 1; i < M - 1; i++)\n            for (int j = 1; j < M - 1; j++) A[i][j] = inner[k++];\n        for (int i = 0; i < M; i++) diag += A[i][i];\n        System.out.println(\"Principal diagonal sum = \" + diag);\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 8 [Double Letter Word Frequency (`DoubleLetter`)]\n\nWrite a Java program to input an uppercase sentence and count how many words contain consecutive duplicate letters (e.g. `RABBIT`, `APPLE`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class DoubleLetterCount {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().trim().toUpperCase().replaceAll(\"[.?!]$\", \"\");\n        String[] words = s.split(\"\\\\s+\");\n        int cnt = 0;\n        for (String w : words) {\n            boolean found = false;\n            for (int i = 0; i < w.length() - 1; i++) {\n                if (w.charAt(i) == w.charAt(i + 1)) { found = true; break; }\n            }\n            if (found) { System.out.println(w); cnt++; }\n        }\n        System.out.println(\"Count of words with consecutive identical letters = \" + cnt);\n        sc.close();\n    }\n}\n```"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Record` & `Rank`]\n\nSuperclass `Record` stores parallel arrays `name[50]` and `rnk[50]` with `void readvalues()` and `void display()`. Subclass `Rank` adds `int index` and `void highest()` to locate the lowest rank number (`topper`) and override `display()`.",
+          "marks": 5,
+          "answer": "```java\nclass Record {\n    String[] name = new String[50];\n    int[] rnk = new int[50];\n    void display() {\n        for (int i = 0; i < 50; i++) System.out.println(name[i] + \" - \" + rnk[i]);\n    }\n}\n\nclass Rank extends Record {\n    int index = 0;\n    void highest() {\n        for (int i = 1; i < 50; i++) if (rnk[i] < rnk[index]) index = i;\n    }\n    void display() {\n        super.display();\n        System.out.println(\"Top Ranker: \" + name[index] + \" (Rank \" + rnk[index] + \")\");\n    }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Deque Add Rear & Delete Rear]\n\nWrite `void pushRear(int v)` and `int popRear()` for Deque `dq[lim]`.",
+          "marks": 5,
+          "answer": "```java\nvoid pushRear(int v) {\n    if (rear == lim - 1) System.out.println(\"OVERFLOW AT REAR\");\n    else {\n        if (front == -1) front = 0;\n        dq[++rear] = v;\n    }\n}\n\nint popRear() {\n    if (rear == -1) return -9999;\n    int val = dq[rear--];\n    if (rear < front) { front = rear = -1; }\n    return val;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Big-O Complexity Analysis]\n\nCompare best-case and worst-case time complexities of Bubble Sort, Selection Sort, and Binary Search.",
+          "marks": 5,
+          "answer": "| Algorithm | Best Case | Worst Case |\n| :--- | :--- | :--- |\n| Bubble Sort (optimized) | `O(n)` | `O(n²)` |\n| Selection Sort | `O(n²)` | `O(n²)` |\n| Binary Search | `O(1)` | `O(log n)` |"
+        }
+      ]
+    }
+  ]
+}

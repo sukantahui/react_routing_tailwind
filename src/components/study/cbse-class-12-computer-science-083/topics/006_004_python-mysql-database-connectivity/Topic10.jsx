@@ -8,6 +8,7 @@ import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import questions from "./topic10_files/topic10_questions";
 import noteText from "./topic10_files/topic10_note.txt?raw";
+import { MysqlTopicFooter, MysqlTopicNav, TopicExtraExamplesBlock } from "./mysqlConnectivityShared";
 
 export default function Topic10() {
   return (
@@ -27,6 +28,8 @@ export default function Topic10() {
           Graceful Recovery · Database Error Codes · Safe Resource Cleanup. Master this essential CBSE examination topic with verified Python-MySQL scripts, fetch methods, transaction control, and board exam question sets.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={10} />
 
       {/* 2. Teacher Note */}
       <section>
@@ -53,7 +56,10 @@ export default function Topic10() {
           
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-slate-300">Catching Database Errors: 'except mysql.connector.Error as err: print(f"Error: {err}")'</span>
+            <span className="text-sm text-slate-300">
+              Catching Database Errors:{" "}
+              <code>{`except mysql.connector.Error as err: print(f"Error: {err}")`}</code>
+            </span>
           </div>
           <div className="bg-slate-900/80 border border-slate-700/80 rounded-lg p-4 flex items-start space-x-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
@@ -105,6 +111,8 @@ finally:
         </div>
       </section>
 
+      <TopicExtraExamplesBlock topicIndex={10} />
+
       {/* 5. CBSE Pitfalls & Common Mistakes */}
       <section className="bg-amber-950/30 border border-amber-800/50 rounded-xl p-6 space-y-3">
         <div className="flex items-center space-x-3 text-amber-400">
@@ -141,6 +149,8 @@ finally:
           title="Topic 10: Self-Evaluation & CBSE Board Pattern MCQ Challenge"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={10} />
     </div>
   );
 }

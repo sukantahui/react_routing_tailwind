@@ -8,6 +8,7 @@ import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import questions from "./topic8_files/topic8_questions";
 import noteText from "./topic8_files/topic8_note.txt?raw";
+import { MysqlTopicFooter, MysqlTopicNav, TopicExtraExamplesBlock } from "./mysqlConnectivityShared";
 
 export default function Topic8() {
   return (
@@ -27,6 +28,8 @@ export default function Topic8() {
           Transaction Durability · ACID Properties · The Infamous Missing Commit. Master this essential CBSE examination topic with verified Python-MySQL scripts, fetch methods, transaction control, and board exam question sets.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={8} />
 
       {/* 2. Teacher Note */}
       <section>
@@ -101,6 +104,8 @@ con.close()`}
         </div>
       </section>
 
+      <TopicExtraExamplesBlock topicIndex={8} />
+
       {/* 5. CBSE Pitfalls & Common Mistakes */}
       <section className="bg-amber-950/30 border border-amber-800/50 rounded-xl p-6 space-y-3">
         <div className="flex items-center space-x-3 text-amber-400">
@@ -137,6 +142,8 @@ con.close()`}
           title="Topic 8: Self-Evaluation & CBSE Board Pattern MCQ Challenge"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={8} />
     </div>
   );
 }

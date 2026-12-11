@@ -1,299 +1,208 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EdaTopicShell from "../../eda/EdaTopicShell";
 import labCode from "./topic4_files/minimum_and_maximum_values_lab.py?raw";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import questions from "./topic4_files/topic4_questions.js";
 
-const Topic4 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Exploratory Data Analysis • Topic 4
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Minimum and maximum values
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Minimum and maximum values within the comprehensive framework of Exploratory Data Analysis. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Minimum and maximum values
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Exploratory Data Analysis, minimum and maximum values establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Minimum and maximum values Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented minimum and maximum values models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed minimum and maximum values pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied minimum and maximum values algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered minimum and maximum values classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Minimum and maximum values
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Minimum and maximum values
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="minimum_and_maximum_values_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Minimum and maximum values — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Minimum and maximum values"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 4 Note"
-          downloadFileName="topic4_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Minimum and maximum values in Exploratory Data Analysis is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 4,
+  "title": "Minimum and maximum values",
+  "badgeCategory": "Bounds & Normalization",
+  "heroSummary": "Minimum and Maximum extrema define the observed domain support `[min(X), max(X)]` of a dataset — serving simultaneously as the fastest domain-sanity validation guard, outlier indicator, and basis for Min-Max `[0, 1]` scaling.",
+  "kpis": [
+    {
+      "label": "Domain Support",
+      "value": "[min(X), max(X)]",
+      "sub": "Observed extrema"
+    },
+    {
+      "label": "Sanity Check",
+      "value": "Physical Bounds",
+      "sub": "Age >= 0, Pct <= 100"
+    },
+    {
+      "label": "Min-Max Scale",
+      "value": "(x - min)/(max - min)",
+      "sub": "Maps to [0, 1]"
+    },
+    {
+      "label": "Vulnerability",
+      "value": "Single Extreme Point",
+      "sub": "0% Robustness"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Are Min and Max?",
+      "body": "Order statistics x_(1) and x_(N): the smallest and largest values present in a numeric or ordered sequence."
+    },
+    {
+      "heading": "Why Inspect Bounds Early?",
+      "body": "Impossible extrema like age = -5, test score = 140/100, or salary = ₹99,99,99,999 reveal data corruption immediately."
+    },
+    {
+      "heading": "How Are Extrema Used in ML?",
+      "body": "They guide boundary validation, clipping/Winsorization rules, and MinMaxScaler transformations mapping features to [0, 1]."
+    },
+    {
+      "heading": "When Are Min/Max Fragile?",
+      "body": "When test instances arrive outside training [min, max] or when a single typo stretches MinMaxScaler and crushes valid values into [0.00, 0.01]."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🌉",
+      "title": "Howrah Bridge Clearance Signs",
+      "text": "Height and weight limit signs verify whether any vehicle violates physical capacity before crossing."
+    },
+    {
+      "icon": "🌡️",
+      "title": "Daily Weather Station High/Low",
+      "text": "Kolkata records daily Min 19°C and Max 34°C; reading -40°C immediately signals a broken sensor rather than snow."
+    },
+    {
+      "icon": "📏",
+      "title": "Elastic Ruler Stretching",
+      "text": "Min-Max scaling stretches 0..1 to span the lowest and highest points—so one rogue typo shrinks every valid student mark into a tiny corner."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Technique",
+      "Relies On",
+      "Maps Output To",
+      "Behaviour Under One 100x Outlier"
+    ],
+    "rows": [
+      [
+        "Domain Bound Audit",
+        "min(X), max(X)",
+        "Pass / Flag list",
+        "Immediately flags corrupted value"
+      ],
+      [
+        "MinMaxScaler",
+        "(x - min)/(max - min)",
+        "[0, 1] on train",
+        "Catastrophic compression of normal points"
+      ],
+      [
+        "Winsorization / Clipping",
+        "P1 / P99 quantiles",
+        "[P1, P99] capped",
+        "Preserves order while bounding extremes"
+      ],
+      [
+        "RobustScaler",
+        "Median & IQR",
+        "Centered around 0",
+        "Largely unaffected by min/max spikes"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Order Statistics",
+      "definition": "Values obtained by sorting a dataset ascending: x_(1) is Min and x_(N) is Max.",
+      "relevance": "Foundation of quantiles, range, and rank-based metrics."
+    },
+    {
+      "term": "Min-Max Normalization",
+      "definition": "Rescaling every feature linearly via (x - min) / (max - min) to bound training values in [0, 1].",
+      "relevance": "Popular for neural network pixels [0, 255] -> [0, 1], dangerous if outliers exist."
+    },
+    {
+      "term": "Out-of-Bounds Inference",
+      "definition": "Unseen test samples exceeding training max or falling below training min, pushing MinMaxScaler outside [0, 1].",
+      "relevance": "Requires clipping or checking boundary assumptions."
+    },
+    {
+      "term": "Winsorization",
+      "definition": "Capping values below low percentile (e.g. 1st) and above high percentile (e.g. 99th) to those thresholds.",
+      "relevance": "Tames extreme max/min artifacts without deleting records."
+    }
+  ],
+  "studioMode": "spread_dispersion",
+  "formulas": [
+    {
+      "name": "Min-Max Feature Scaling",
+      "equation": "x_scaled = (x - X_train_min) / (X_train_max - X_train_min)",
+      "notes": "Fit ONLY on X_train! If X_train_max == X_train_min, denominator becomes 0."
+    },
+    {
+      "name": "Argmin & Argmax Tracking",
+      "equation": "i_min = argmin_i(x_i)   |   i_max = argmax_i(x_i)",
+      "notes": "Identifies exact row records (e.g. which student or sensor generated the extreme reading)."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Sensor Telemetry",
+      "title": "Catching 9999 Thermometer Glitches",
+      "detail": "Inspecting min=-999 and max=9999 exposed placeholder fault codes mixed into temperature logs before hourly forecasting."
+    },
+    {
+      "location": "Barrackpore Exam Portal",
+      "title": "Detecting Percentage Entry Overflow",
+      "detail": "Max=870 revealed students accidentally typed raw 870/1000 marks instead of 87.0 percentage."
+    }
+  ],
+  "pitfalls": [
+    "Using MinMaxScaler before checking for outliers — one extreme spike squashes 99% of data into 0.00–0.02.",
+    "Fitting MinMaxScaler on combined train+test min/max (leaking test extrema).",
+    "Assuming test data cannot exceed `[train_min, train_max]` in live production."
+  ],
+  "bestPractices": [
+    "Assert physical/business constraints (`assert min >= 0`, `assert max <= 100`) directly inside EDA tests.",
+    "Inspect `idxmin()` and `idxmax()` rows individually to distinguish errors from valid rare highs.",
+    "Prefer quantile clipping (P1/P99) or RobustScaler when min/max show extreme tails."
+  ],
+  "hintPrompt": "Why can `MinMaxScaler.transform(X_test)` legitimately output 1.25 or -0.10 on unseen data even though training outputs lie strictly inside [0, 1]?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Training feature `area` spans [600, 2400]. A test villa measures 3000 sq.ft. What does MinMaxScaler return?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1.33 (values > train max exceed 1.0)"
+        },
+        {
+          "label": "B",
+          "text": "Automatically clipped to 1.0 by default"
+        }
+      ],
+      "correct": "A",
+      "explanation": "(3000 - 600) / (2400 - 600) = 2400 / 1800 = 1.333 unless clip=True is specified."
+    },
+    {
+      "id": 2,
+      "scenario": "What happens in Min-Max scaling if `col.min() == col.max()`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Denominator is zero (constant column carries zero signal)"
+        },
+        {
+          "label": "B",
+          "text": "Column automatically scales to 0.5"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Constant features must be removed before division by (max - min)."
+    }
+  ],
+  "labFileName": "minimum_and_maximum_values_lab.py",
+  "teacherNote": "Before scaling anything, print `min` and `max`! A negative age or a 9999 placeholder takes two seconds to spot with `.min()` and `.max()` and saves hours of debugging nonsensical models. — Sukanta Hui"
 };
 
-export default Topic4;
+export default function Topic4() {
+  return (
+    <EdaTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

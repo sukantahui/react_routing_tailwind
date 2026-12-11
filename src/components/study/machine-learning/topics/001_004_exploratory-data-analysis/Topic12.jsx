@@ -1,299 +1,208 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EdaTopicShell from "../../eda/EdaTopicShell";
 import labCode from "./topic12_files/interpreting_patterns_and_relationships_lab.py?raw";
 import noteText from "./topic12_files/topic12_note.txt?raw";
 import questions from "./topic12_files/topic12_questions.js";
 
-const Topic12 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Exploratory Data Analysis • Topic 12
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Interpreting patterns and relationships
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Interpreting patterns and relationships within the comprehensive framework of Exploratory Data Analysis. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Interpreting patterns and relationships
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Exploratory Data Analysis, interpreting patterns and relationships establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Interpreting patterns and relationships Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented interpreting patterns and relationships models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed interpreting patterns and relationships pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied interpreting patterns and relationships algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered interpreting patterns and relationships classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Interpreting patterns and relationships
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Interpreting patterns and relationships
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="interpreting_patterns_and_relationships_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Interpreting patterns and relationships — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Interpreting patterns and relationships"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 12 Note"
-          downloadFileName="topic12_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Interpreting patterns and relationships in Exploratory Data Analysis is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 12,
+  "title": "Interpreting patterns and relationships",
+  "badgeCategory": "Signal Discovery & Synthesis",
+  "heroSummary": "Distinguish true predictive signal from noise by evaluating relationships across four dimensions (Direction, Form, Strength, Outliers) while hunting down hidden subgroups, non-linear curves, Simpson's Paradox, and confounding drivers.",
+  "kpis": [
+    {
+      "label": "4-Part Read",
+      "value": "Dir · Form · Strength · Dev",
+      "sub": "Scatter checklist"
+    },
+    {
+      "label": "Non-Linear Cue",
+      "value": "Curved Residuals / r ≈ 0",
+      "sub": "Needs polynomial/tree"
+    },
+    {
+      "label": "Simpson Trap",
+      "value": "Aggregate Reverses Subgroup",
+      "sub": "Hue faceting exposes"
+    },
+    {
+      "label": "Confounder Check",
+      "value": "Z -> X and Z -> Y",
+      "sub": "Never confuse with cause"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Does Pattern Interpretation Involve?",
+      "body": "Synthesizing univariate shapes, bivariate plots, and grouped statistics to explain WHY variables move together and which model family fits best."
+    },
+    {
+      "heading": "Why Can Aggregate Patterns Reverse?",
+      "body": "Simpson's Paradox happens when an ignored confounding category (e.g. Campus Difficulty or Flat Locality) reverses the apparent aggregate trend inside every subgroup!"
+    },
+    {
+      "heading": "How to Read Any Bivariate Plot?",
+      "body": "Assess Direction (positive/negative), Form (linear, exponential, parabolic, step), Strength (tightness around curve), and Unusual Deviations."
+    },
+    {
+      "heading": "When Do Relationships Signal Feature Engineering?",
+      "body": "Curved trends motivate polynomial/log terms; fanned variance suggests target log transform; separated diagonal bands motivate interaction terms (`X1 * X2`)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🌀",
+      "title": "Simpson's Paradox in Batch Admissions",
+      "text": "Combining Easy vs Hard test batches can make overall attendance look weakly correlated with marks even when attendance strongly raises scores inside BOTH batches!"
+    },
+    {
+      "icon": "🌡️",
+      "title": "Hidden Thermometer Confounder",
+      "text": "Cooler AC electricity bills correlate with ice cream sales in Salt Lake — not because ice cream melts ACs, but because May heat drives both."
+    },
+    {
+      "icon": "🔍",
+      "title": "Layered Subgroup Detective",
+      "text": "Always color scatter plots by categorical features (`hue`) so hidden subgroup stripes never Masquerade as noisy scatter."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Observed Pattern",
+      "Hidden Mechanism",
+      "Wrong Interpretation",
+      "Correct EDA Conclusion"
+    ],
+    "rows": [
+      [
+        "Curved parabola (U)",
+        "Non-linear optimum / saturation",
+        "r = 0 => useless feature!",
+        "Add squared feature or use Decision Trees"
+      ],
+      [
+        "Positive overall, negative inside groups",
+        "Simpson's Paradox via confounder",
+        "Trust aggregate correlation blindly",
+        "Condition/include confounding category in model"
+      ],
+      [
+        "Flat horizontal band at top/bottom",
+        "Ceiling/floor censoring or quantization",
+        "Continuous unconstrained growth",
+        "Treat boundary cap carefully"
+      ],
+      [
+        "Two diverging rays from origin",
+        "Multiplicative interaction (`X1 * X2`)",
+        "Pure additive linear effect",
+        "Create explicit interaction term `X1 * X2`"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Simpson's Paradox",
+      "definition": "A trend appearing across multiple separate subgroups disappears or completely reverses when subgroups are pooled together.",
+      "relevance": "One of the deadliest statistical traps in tabular business analytics."
+    },
+    {
+      "term": "Interaction Effect",
+      "definition": "When the effect of feature X₁ on Y depends directly on the value of another feature X₂ (non-parallel subgroup slopes).",
+      "relevance": "Requires `X1 * X2` product features for Linear Models or Tree splits."
+    },
+    {
+      "term": "Saturation / Diminishing Returns",
+      "definition": "Curved relationship where increasing X initially lifts Y steeply, then flattens out past a threshold.",
+      "relevance": "Modeled cleanly using `log(X)` or `sqrt(X)` rather than raw straight lines."
+    },
+    {
+      "term": "Stratification / Conditioning",
+      "definition": "Holding a confounding variable fixed (`groupby` / `hue` / `FacetGrid`) to inspect clean within-group trends.",
+      "relevance": "Isolates genuine direct effects cleanly."
+    }
+  ],
+  "studioMode": "correlation_scatter",
+  "formulas": [
+    {
+      "name": "Diminishing Returns Transform",
+      "equation": "y_hat = b0 + b1 * log(1 + x)   (when curve flattens right)",
+      "notes": "Linearizes saturating phenomena such as ad spend vs clicks or study hours past burnout."
+    },
+    {
+      "name": "Interaction Feature Model",
+      "equation": "y_hat = b0 + b1*x1 + b2*x2 + b3*(x1 * x2)",
+      "notes": "Captures diverging slopes between subgroups (e.g. Area slope in Barrackpore vs Salt Lake!)."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata vs Barrackpore Real Estate Slopes",
+      "title": "Unequal Price-per-SqFt Interactions",
+      "detail": "Scatter colored by locality revealed steeper slope (₹9,500/sqft) in Salt Lake vs gentler slope (₹4,200/sqft) in Barrackpore — justifying `area * locality` interaction features."
+    },
+    {
+      "location": "Shyamnagar Coaching Attendance Study",
+      "title": "Resolving Simpson's Paradox Across Tracks",
+      "detail": "Overall pooled attendance showed flat correlation until splitting Beginner vs Olympiad batches exposed strong positive slopes within both."
+    }
+  ],
+  "pitfalls": [
+    "Seeing `r = 0` or a weak aggregate correlation and dropping a strong non-linear or confounded feature prematurely.",
+    "Drawing causal policy recommendations ('increase X to boost Y') without verifying confounding variables.",
+    "Ignoring interaction divergence (`hue` subgroups crossing slopes) and fitting one global slope."
+  ],
+  "bestPractices": [
+    "Describe every scatter using Direction + Form + Strength + Outliers.",
+    "Check suspected flat features against `groupby` / `hue` subgroup faceting for Simpson's Paradox.",
+    "Use `log(X)` or quadratic features when curved scatter bends appear cleanly."
+  ],
+  "hintPrompt": "How can every individual department at a university show higher female acceptance rates, yet overall pooled university data show lower female acceptance? (Simpson's Paradox!)",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Inside Group A slope = +2.5 and inside Group B slope = +2.1, yet pooled data has slope = -0.8. What phenomenon occurred?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Simpson's Paradox caused by subgroup offset/size imbalance"
+        },
+        {
+          "label": "B",
+          "text": "Software floating-point rounding error"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Group baseline shifts combined with unequal subgroup sizes reverse aggregate slope."
+    },
+    {
+      "id": 2,
+      "scenario": "Scatter of `Ad_Spend` vs `Conversions` rises fast from ₹1k–₹10k, then flattens cleanly past ₹20k. Which feature transform helps linear models?",
+      "options": [
+        {
+          "label": "A",
+          "text": "log1p(Ad_Spend)"
+        },
+        {
+          "label": "B",
+          "text": "Multiply by -1"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Logarithmic transformation turns diminishing-returns curves into straight linear slopes."
+    }
+  ],
+  "labFileName": "interpreting_patterns_and_relationships_lab.py",
+  "teacherNote": "If a single scatter plot ever looks weirdly flat or contradictory (`r ≈ 0` or negative), ALWAYS color the dots by subgroup (`hue`) and fit separate curves! Simpson's Paradox and U-curves fool careless analysts every week. — Sukanta Hui"
 };
 
-export default Topic12;
+export default function Topic12() {
+  return (
+    <EdaTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

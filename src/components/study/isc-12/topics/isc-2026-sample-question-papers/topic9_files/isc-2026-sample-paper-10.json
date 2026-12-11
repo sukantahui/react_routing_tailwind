@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-10",
+  "title": "ISC Class XII Sample Paper 10 – Majority Logic Circuit, Harshad Number, Symmetric Matrix & Stack Push/Pop (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 10/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) A Full Adder requires how many Half Adders and OR gates?\n(a) 1 HA + 1 OR\n(b) 2 HA + 1 OR\n(c) 2 HA + 2 OR\n(d) 3 HA + 1 OR",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 2 HA + 1 OR**"
+        },
+        {
+          "q": "(ii) **Assertion (A):** In Java, `super()` must be the last statement inside a subclass constructor.\n**Reason (R):** The superclass state must be initialized before the subclass body executes.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) A is false but R is true** (`super()` must be the **first** statement.)"
+        },
+        {
+          "q": "(iii) Which operator has the highest precedence during Infix-to-Postfix conversion?\n(a) `+`\n(b) `*`\n(c) `^` (Exponentiation)\n(d) `/`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `^` (Exponentiation)**"
+        },
+        {
+          "q": "(iv) How many nodes exist in a Full Binary Tree of height `4` (root at level `0`)?\n(a) `15`\n(b) `16`\n(c) `31`\n(d) `32`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `31`** (`2^(4+1) - 1 = 31`)"
+        },
+        {
+          "q": "(v) Boolean De Morgan's Law states `(A + B')'` equals:\n(a) `A' · B`\n(b) `A · B'`\n(c) `A' + B`\n(d) `A' · B'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A' · B`**"
+        },
+        {
+          "q": "(vi) Which Boolean law states that `X + (X · Y) = X`?\n(a) Associative Law\n(b) Absorption Law\n(c) Commutative Law\n(d) Involution Law",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Absorption Law**"
+        },
+        {
+          "q": "(vii) **Assertion (A):** Every concrete subclass of an `abstract` class must implement all inherited abstract methods.\n**Reason (R):** Otherwise the subclass itself must be declared `abstract`.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(viii) What is the dual of `A · (B + 0) = A`?\n(a) `A + (B · 1) = A`\n(b) `A + (B · 0) = A`\n(c) `A' + (B · 1) = A'`\n(d) `A · (B + 1) = A`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A + (B · 1) = A`**"
+        },
+        {
+          "q": "(ix) In a 4-variable K-Map, how many adjacent 1-cells form a single Octet?\n(a) `2`\n(b) `4`\n(c) `8`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `8`** (eliminates 3 variables, leaving 1 literal)."
+        },
+        {
+          "q": "(x) Which linear data structure operates on FIFO (First-In, First-Out)?\n(a) Stack\n(b) Queue\n(c) Binary Tree\n(d) Call Stack",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Queue**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A - B / C) ^ (D + E)` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B C / - D E + ^`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..4][0..3]` occupies `4` bytes/element in **Column-Major Order** with Base `2000`. Find `Address(ARR[2][3])`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- Offset = `17`\n- Address = `2000 + 4 × 17 = 2068`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint pow2(int p) {\n    if (p == 0) return 1;\n    int half = pow2(p / 2);\n    return (p % 2 == 0) ? half * half : 2 * half * half;\n}\n// Call: pow2(6)\n```",
+          "marks": 2,
+          "answer": "**Output:** `64`\n\n`pow2(6) → half=pow2(3)=8 → 8*8 = 64`."
+        },
+        {
+          "q": "(iv) Simplify `(X + Y) · (X + Y')` using Boolean laws.",
+          "marks": 2,
+          "answer": "`X + (Y · Y')` *(Distributive)* = `X + 0` *(Complement)* = `X` *(Identity)*."
+        },
+        {
+          "q": "(v) State one key advantage of a Linked List over an Array and vice versa.",
+          "marks": 2,
+          "answer": "- **Linked List:** Dynamic memory allocation and `O(1)` head/middle insertion.\n- **Array:** `O(1)` direct random index access (`arr[i]`)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(3, 5, 6, 7, 11, 13, 14, 15)` using a 4-variable K-Map.\n(b) State the logic function for a 4-input **Odd Function** using XOR gates.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | 0 (0) | 0 (1) | **1** (m3) | 0 (2) |\n| **A'B (01)** | 0 (4) | **1** (m5) | **1** (m7) | **1** (m6) |\n| **AB (11)** | 0 (12) | **1** (m13) | **1** (m15) | **1** (m14) |\n| **AB' (10)** | 0 (8) | 0 (9) | **1** (m11) | 0 (10) |\n\n- **Quad 1** `(m₃, m₇, m₁₁, m₁₅)` = `CD`\n- **Quad 2** `(m₅, m₇, m₁₃, m₁₅)` = `BD`\n- **Quad 3** `(m₆, m₇, m₁₄, m₁₅)` = `BC`\n\n**Minimal SOP:** `F(A, B, C, D) = CD + BD + BC`\n\n### (b) 4-Input XOR Odd Parity [4 Marks]\n`F = A ⊕ B ⊕ C ⊕ D` using 3 cascaded 2-input XOR gates."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 2, 4, 8, 9, 10, 12)` using a POS K-Map.\n(b) Prove `(P ⇒ Q) ∧ (P ⇒ ¬Q) ≡ ¬P` using propositional identities.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | 1 (3) | **0** (M2) |\n| **P'Q (01)** | **0** (M4) | 1 (5) | 1 (7) | 1 (6) |\n| **PQ (11)** | **0** (M12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | **0** (M9) | 1 (11) | **0** (M10) |\n\n- **Quad 1** `(M₀, M₁, M₈, M₉)` = `(Q + R)`\n- **Quad 2** `(M₀, M₂, M₈, M₁₀)` = `(Q + S)`\n- **Quad 3** `(M₀, M₄, M₈, M₁₂)` = `(R + S)`\n\n**Minimal POS:** `F(P, Q, R, S) = (Q + R) · (Q + S) · (R + S)`\n\n### (b) Proof [4 Marks]\n`(¬P ∨ Q) ∧ (¬P ∨ ¬Q) = ¬P ∨ (Q ∧ ¬Q) = ¬P ∨ 0 = ¬P`."
+        },
+        {
+          "q": "Question 5 [4-Variable Majority Voter Circuit]\n\nFour committee members `(A, B, C, D)` vote `1` to pass a resolution ONLY when at least 3 members vote `1`. Derive its Canonical SOP and minimal expression.",
+          "marks": 10,
+          "answer": "Minterms with weight `>= 3` are `Σ(7, 11, 13, 14, 15)`.\nSimplified SOP: `BCD + ACD + ABD + ABC` (four 3-input AND gates into one 4-input OR gate)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Harshad / Niven Number (`HarshadNum`)]\n\nA **Harshad Number** is divisible by the sum of its digits (e.g., `18 / (1+8) = 2`). Accept `m` and `n` and print all Harshad numbers in `[m, n]`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class HarshadNum {\n    static boolean isHarshad(int x) {\n        int t = x, s = 0;\n        while (t > 0) { s += t % 10; t /= 10; }\n        return s > 0 && x % s == 0;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int m = sc.nextInt(), n = sc.nextInt();\n        for (int i = m; i <= n; i++) if (isHarshad(i)) System.out.print(i + \" \");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Skew-Symmetric vs Symmetric Matrix]\n\nWrite a Java program to check whether matrix `A[N][N]` is **Symmetric** (`A[i][j] == A[j][i]`) or **Skew-Symmetric** (`A[i][j] == -A[j][i]`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SkewOrSym {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt();\n        int[][] A = new int[N][N];\n        boolean sym = true, skew = true;\n        for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) A[i][j] = sc.nextInt();\n        for (int i = 0; i < N; i++) {\n            for (int j = 0; j < N; j++) {\n                if (A[i][j] != A[j][i]) sym = false;\n                if (A[i][j] != -A[j][i]) skew = false;\n            }\n        }\n        System.out.println(sym ? \"SYMMETRIC\" : (skew ? \"SKEW-SYMMETRIC\" : \"NEITHER\"));\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Toggle Case & Symbol Counter (`ToggleStr`)]\n\nRead a line of text, flip every uppercase letter to lowercase and vice versa, and count digits and punctuation characters.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class ToggleStr {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        StringBuilder out = new StringBuilder();\n        int digits = 0, punc = 0;\n        for (char c : s.toCharArray()) {\n            if (Character.isUpperCase(c)) out.append(Character.toLowerCase(c));\n            else if (Character.isLowerCase(c)) out.append(Character.toUpperCase(c));\n            else { out.append(c); if (Character.isDigit(c)) digits++; else if (c != ' ') punc++; }\n        }\n        System.out.println(\"Toggled: \" + out + \"\\nDigits: \" + digits + \", Symbols: \" + punc);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Person` & `Student`]\n\nSuperclass `Person` (`name, age`); subclass `Student` (`rollNo, marks`) displays grade (`>=80: A`, else `B`).",
+          "marks": 5,
+          "answer": "```java\nclass Person { String name; int age; Person(String n, int a) { name = n; age = a; } }\nclass Student extends Person {\n    int roll; double marks;\n    Student(String n, int a, int r, double m) { super(n, a); roll = r; marks = m; }\n    void show() { System.out.println(name + \" Roll \" + roll + \" Grade: \" + (marks >= 80 ? \"A\" : \"B\")); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [String Stack Push & Pop]\n\nWrite `void pushWord(String w)` and `String popWord()` for `WordStack`.",
+          "marks": 5,
+          "answer": "```java\nclass WordStack {\n    String[] st; int top = -1, cap;\n    WordStack(int c) { cap = c; st = new String[cap]; }\n    void pushWord(String w) { if (top < cap - 1) st[++top] = w; }\n    String popWord() { return (top == -1) ? \"EMPTY\" : st[top--]; }\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Preorder Expression Evaluation]\n\nList the steps to evaluate Postfix expression `6 2 3 + - 3 8 2 / + *` using a Stack.",
+          "marks": 5,
+          "answer": "`2+3=5` → `6-5=1`; `8/2=4` → `3+4=7`; `1 * 7 = 7`."
+        }
+      ]
+    }
+  ]
+}

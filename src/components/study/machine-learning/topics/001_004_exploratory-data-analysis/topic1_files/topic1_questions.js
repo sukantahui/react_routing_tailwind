@@ -1,279 +1,234 @@
 /**
  * Topic 1: Descriptive statistics
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #1)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "What are the four main pillars of descriptive statistics in EDA?",
+    "shortAnswer": "Central tendency (location), dispersion (spread), relative position (quantiles), and shape (skewness and kurtosis).",
+    "explanation": "Together they provide a complete quantitative profile before fitting algorithms.",
+    "hint": "Think: Center, Spread, Position, Shape.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df.describe(include='all')"
   },
   {
     "id": 2,
-    "question": "Question 2 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #2)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "What differentiates descriptive statistics from inferential statistics?",
+    "shortAnswer": "Descriptive stats summarize observed sample data; inferential stats generalize from samples to populations with uncertainty bounds.",
+    "explanation": "EDA primarily uses descriptive summaries to inspect data quality and distributions.",
+    "hint": "Describe what you have vs infer what you didn't measure.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df['score'].mean(), df['score'].std()"
   },
   {
     "id": 3,
-    "question": "Question 3 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #3)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "What values appear in Tukey's 5-Number Summary?",
+    "shortAnswer": "Minimum, First Quartile (Q1), Median (Q2), Third Quartile (Q3), and Maximum.",
+    "explanation": "These five order statistics remain informative even for skewed datasets.",
+    "hint": "Same 5 milestones used to build a box plot.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "np.percentile(x, [0, 25, 50, 75, 100])"
   },
   {
     "id": 4,
-    "question": "Question 4 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #4)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "Why is the count row in df.describe() essential?",
+    "shortAnswer": "Unequal column counts immediately expose missing values across features.",
+    "explanation": "If rows = 1000 but age count = 780, 220 missing records exist.",
+    "hint": "Always compare count against len(df).",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "len(df) - df.count()"
   },
   {
     "id": 5,
-    "question": "Question 5 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #5)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "When does Mean > Median indicate positive (right) skewness?",
+    "shortAnswer": "When a tail of large extreme values pulls the arithmetic mean higher while median stays near bulk observations.",
+    "explanation": "Household incomes and real estate prices (₹) are classically right-skewed.",
+    "hint": "Extreme highs drag the balance point right.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df['price'].skew() > 0"
   },
   {
     "id": 6,
-    "question": "Question 6 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #6)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "What does Negative (Left) Skewness look like?",
+    "shortAnswer": "A long tail extending toward small values, pulling Mean < Median.",
+    "explanation": "Easy exams where most students score 80–95 and a few score 20–30 exhibit left skewness.",
+    "hint": "Low outliers drag Mean below Median.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Left tail => Mean < Median"
   },
   {
     "id": 7,
-    "question": "Question 7 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #7)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "How do you compute Sample Skewness in Python/Pandas?",
+    "shortAnswer": "Using `df[col].skew()`, which computes adjusted Fisher-Pearson standardized third moment.",
+    "explanation": "Values within [-0.5, +0.5] are roughly symmetric; |skew| > 1 indicates strong asymmetry.",
+    "hint": "Inspect third central moment divided by std³.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df['salary'].skew()"
   },
   {
     "id": 8,
-    "question": "Question 8 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #8)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "What does Kurtosis describe about a dataset?",
+    "shortAnswer": "Tail extremity and propensity to produce rare extreme observations relative to a normal curve.",
+    "explanation": "High excess kurtosis (> 0, leptokurtic) warns of heavy tails and frequent outliers.",
+    "hint": "Think tail weight and extreme spikes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df['returns'].kurt()"
   },
   {
     "id": 9,
-    "question": "Question 9 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #9)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
+    "question": "Why shouldn't you inspect Mean/Std on categorical ID codes like Pincode?",
+    "shortAnswer": "Arithmetic on ZIP/pincode integers (e.g., 700121 vs 700122) is meaningless because codes lack numeric magnitude.",
+    "explanation": "Cast identifier codes to string/category dtype during EDA.",
+    "hint": "Never average nominal codes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df['pincode'] = df['pincode'].astype(str)"
   },
   {
     "id": 10,
-    "question": "Question 10 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #10)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does `df.describe(include='object')` return?",
+    "shortAnswer": "Count, unique count (`nunique`), top most frequent category, and its frequency (`freq`).",
+    "explanation": "Helps spot dominant classes, typos, and high-cardinality text columns.",
+    "hint": "Text summary uses mode/frequency rather than mean.",
+    "level": "Intermediate",
+    "codeExample": "df.describe(include=['object', 'category'])"
   },
   {
     "id": 11,
-    "question": "Question 11 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #11)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is the Empirical Rule (68-95-99.7) for roughly Normal data?",
+    "shortAnswer": "About 68% fall within μ ± 1σ, 95% within μ ± 2σ, and 99.7% within μ ± 3σ.",
+    "explanation": "Provides a quick mental check for extreme values when histograms appear bell-shaped.",
+    "hint": "Applies only to symmetric unimodal normal curves.",
+    "level": "Intermediate",
+    "codeExample": "# 95% inside [mean-2*std, mean+2*std]"
   },
   {
     "id": 12,
-    "question": "Question 12 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #12)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When is Median + IQR strictly preferred over Mean + Std?",
+    "shortAnswer": "Whenever data is strongly skewed or contains measurement outliers.",
+    "explanation": "Order-based quantiles resist distortion from corrupted values or luxury spikes.",
+    "hint": "IQR ignores the outer 50% extremes.",
+    "level": "Intermediate",
+    "codeExample": "q1, q3 = np.percentile(x, [25, 75])"
   },
   {
     "id": 13,
-    "question": "Question 13 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #13)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is a Trimmed Mean?",
+    "shortAnswer": "Mean calculated after discarding the lowest and highest p% of sorted observations.",
+    "explanation": "Combines stability of median with statistical efficiency of mean.",
+    "hint": "Trim 5-10% extremes from both tails.",
+    "level": "Intermediate",
+    "codeExample": "from scipy.stats import trim_mean"
   },
   {
     "id": 14,
-    "question": "Question 14 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #14)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check `25%`, `50%`, and `75%` spacing in `.describe()`?",
+    "shortAnswer": "Unequal distances `(75% - 50%)` vs `(50% - 25%)` reveal asymmetry directly inside the table.",
+    "explanation": "Much wider upper quartile gap flags right-skewness instantly.",
+    "hint": "Compare Q3-Q2 with Q2-Q1.",
+    "level": "Intermediate",
+    "codeExample": "# Q3-Q2 >> Q2-Q1 => Right skew"
   },
   {
     "id": 15,
-    "question": "Question 15 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #15)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does a coefficient of variation (CV = std / mean) measure?",
+    "shortAnswer": "Relative dispersion expressed as a dimensionless ratio or percentage of the mean.",
+    "explanation": "Lets you compare variability between Rupee prices (₹) and square-foot areas.",
+    "hint": "Ratio makes different units comparable.",
+    "level": "Intermediate",
+    "codeExample": "cv = df[col].std() / df[col].mean()"
   },
   {
     "id": 16,
-    "question": "Question 16 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #16)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do missing NaNs affect `.mean()` in Pandas vs NumPy?",
+    "shortAnswer": "Pandas skips NaNs by default (`skipna=True`); `np.mean()` returns `nan` unless `np.nanmean()` is used.",
+    "explanation": "Watch out for silent NaN propagation in NumPy statistics.",
+    "hint": "Use nan-aware functions.",
+    "level": "Intermediate",
+    "codeExample": "np.nanmean(arr), df[col].mean()"
   },
   {
     "id": 17,
-    "question": "Question 17 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #17)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does a constant feature look like in `.describe()`?",
+    "shortAnswer": "`std = 0`, `min == 25% == 50% == 75% == max`, and `nunique = 1`.",
+    "explanation": "Zero-variance features add zero predictive signal and should be dropped.",
+    "hint": "Check std == 0 columns.",
+    "level": "Intermediate",
+    "codeExample": "df.columns[df.nunique() <= 1]"
   },
   {
     "id": 18,
-    "question": "Question 18 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #18)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why compute Mean Absolute Deviation (MAD) in descriptive EDA?",
+    "shortAnswer": "MAD averages |x_i - center| linearly without squaring deviations, reducing outlier sensitivity.",
+    "explanation": "Squared deviations amplify 10x spikes by 100x in variance.",
+    "hint": "Absolute distance instead of squared distance.",
+    "level": "Intermediate",
+    "codeExample": "np.mean(np.abs(x - np.median(x)))"
   },
   {
     "id": 19,
-    "question": "Question 19 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #19)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do quantiles divide an ordered dataset?",
+    "shortAnswer": "Into equal probability chunks (quartiles = 4 parts, deciles = 10 parts, percentiles = 100 parts).",
+    "explanation": "Percentiles translate raw scores into relative standing across cohorts.",
+    "hint": "50th percentile is always the Median.",
+    "level": "Advanced",
+    "codeExample": "df.quantile([0.1, 0.5, 0.9])"
   },
   {
     "id": 20,
-    "question": "Question 20 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #20)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can two distinct datasets produce identical Mean and Standard Deviation?",
+    "shortAnswer": "Yes — e.g., a uniform dataset and a bimodal U-shaped dataset can match exact mean and std.",
+    "explanation": "Never stop EDA at summary numbers; inspect visual histograms.",
+    "hint": "Numerics compress; histograms reveal peaks.",
+    "level": "Advanced",
+    "codeExample": "# Always pair .describe() with plots"
   },
   {
     "id": 21,
-    "question": "Question 21 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #21)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why inspect `.value_counts(normalize=True)` on categorical columns?",
+    "shortAnswer": "Displays exact class proportions so minority classes (< 5%) don't go unnoticed.",
+    "explanation": "Rare categories often cause train/test mismatch unless handled carefully.",
+    "hint": "Normalize turns counts into percentages.",
+    "level": "Advanced",
+    "codeExample": "df['city'].value_counts(normalize=True)"
   },
   {
     "id": 22,
-    "question": "Question 22 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #22)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does it mean if min and 25th percentile are both 0 in an e-commerce dataset?",
+    "shortAnswer": "Zero-inflation: at least 25% of users made zero purchases.",
+    "explanation": "Zero-inflated continuous targets often benefit from hurdle models or binary activity flags.",
+    "hint": "Spot floor spikes at 0.",
+    "level": "Advanced",
+    "codeExample": "(df['spend'] == 0).mean()"
   },
   {
     "id": 23,
-    "question": "Question 23 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #23)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do you summarize datetime columns in descriptive EDA?",
+    "shortAnswer": "Minimum timestamp, maximum timestamp, date span range, and missing timestamp counts.",
+    "explanation": "Exposes unsorted chronological partitions or accidental future timestamps.",
+    "hint": "Treat dates as ordered timelines.",
+    "level": "Advanced",
+    "codeExample": "df['date'].min(), df['date'].max()"
   },
   {
     "id": 24,
-    "question": "Question 24 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #24)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why check domain units when reviewing descriptive stats?",
+    "shortAnswer": "Because mixed units (e.g. meters vs centimeters) produce wildly inflated std and impossible maxima.",
+    "explanation": "Validating min/max against physical domain bounds catches unit mixing rapidly.",
+    "hint": "Ask: Is max physically possible?",
+    "level": "Advanced",
+    "codeExample": "# Verify physical domain sanity"
   },
   {
     "id": 25,
-    "question": "Question 25 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #25)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #26)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #27)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #28)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #29)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Descriptive statistics: What is a critical conceptual principle of Descriptive statistics (Concept #30)?",
-    "shortAnswer": "Essential principle of Descriptive statistics covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Descriptive statistics (Exploratory Data Analysis), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Descriptive statistics operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Descriptive statistics (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do descriptive summaries connect to feature scaling later?",
+    "shortAnswer": "Mean/Std drive StandardScaler (`z = (x-μ)/σ`), while Min/Max drive MinMaxScaler, and Median/IQR drive RobustScaler.",
+    "explanation": "Your EDA findings directly dictate which scaler preserves signal without distortion.",
+    "hint": "Skew + outliers -> RobustScaler.",
+    "level": "Advanced",
+    "codeExample": "# StandardScaler vs RobustScaler"
   }
 ];
 

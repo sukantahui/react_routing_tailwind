@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2018-XII-CS-868",
+  "title": "ISC Class XII 2018 Computer Science (Paper 1 – Theory) Board Examination (Solved Paper)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Council for the Indian School Certificate Examinations (CISCE) – ISC Class XII 2018",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Absorption Law `(A · B) + A` reduces to:\n(a) `A`\n(b) `B`\n(c) `A + B`\n(d) `A · B`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `A`**"
+        },
+        {
+          "q": "(ii) Complement of `(X · Y') + Z` is:\n(a) `(X' + Y) · Z'`\n(b) `(X' + Y') · Z'`\n(c) `(X + Y') + Z'`\n(d) `X' · Y · Z'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(X' + Y) · Z'`**"
+        },
+        {
+          "q": "(iii) Which circuit compresses `2ⁿ` lines into `n` lines?\n(a) Decoder\n(b) Encoder\n(c) Demultiplexer\n(d) Full Adder",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Encoder**"
+        },
+        {
+          "q": "(iv) An Abstract method in Java:\n(a) Must have a body\n(b) Ends with `;` and has no body\n(c) Must be `private`\n(d) Must be `final`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Ends with `;` and has no body**"
+        },
+        {
+          "q": "(v) Maximum nodes at level `k` (root at level 0) in a Binary Tree is:\n(a) `2^k`\n(b) `2^(k+1)`\n(c) `2k`\n(d) `k²`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2^k`**"
+        },
+        {
+          "q": "(vi) Postfix equivalent of `A + B * C` is:\n(a) `A B + C *`\n(b) `A B C * +`\n(c) `+ A * B C`\n(d) `A * B + C`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `A B C * +`**"
+        },
+        {
+          "q": "(vii) `\"ISC2018\".substring(3)` returns:\n(a) `\"2018\"`\n(b) `\"C2018\"`\n(c) `\"201\"`\n(d) `\"018\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"2018\"`**"
+        },
+        {
+          "q": "(viii) If `p = true, q = true`, then `¬p ⇔ ¬q` evaluates to:\n(a) `false`\n(b) `true`\n(c) Null\n(d) Undefined",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `true`**"
+        },
+        {
+          "q": "(ix) Which data structure is required to evaluate postfix expressions?\n(a) Queue\n(b) Stack\n(c) Tree\n(d) Graph",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Stack**"
+        },
+        {
+          "q": "(x) Time complexity of `O(1)` means:\n(a) Linear time\n(b) Constant time\n(c) Exponential time\n(d) Quadratic time",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Constant time**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A - B) / (C + D * E)` to **prefix**.",
+          "marks": 2,
+          "answer": "**Prefix Expression:** `/ - A B + C * D E`"
+        },
+        {
+          "q": "(ii) `double T[1..10][1..8]` (`8` bytes each) is in **Row-Major Order** with `Base = 3000`. Find `Address(T[7][5])`.",
+          "marks": 2,
+          "answer": "**Address:** `3000 + 8 × [(7 - 1) × 8 + (5 - 1)] = 3000 + 8 × 52 = 3416`"
+        },
+        {
+          "q": "(iii) Trace `calc(4, 2)`:\n```java\nint calc(int x, int y) {\n    if (y == 0) return x;\n    return calc(x + 2, y - 1);\n}\n```",
+          "marks": 2,
+          "answer": "**Output:** `8` (`calc(4,2) → calc(6,1) → calc(8,0) → 8`)"
+        },
+        {
+          "q": "(iv) State the Converse and Contrapositive of: `\"If x > 0, then x² > 0\"`.",
+          "marks": 2,
+          "answer": "- **Converse:** `If x² > 0, then x > 0`.\n- **Contrapositive:** `If x² <= 0, then x <= 0`."
+        },
+        {
+          "q": "(v) Mention two differences between Binary Tree and Linked List.",
+          "marks": 2,
+          "answer": "1. Binary Tree is **non-linear (hierarchical)**; Linked List is **linear**.\n2. Tree nodes have up to 2 children (`left, right`); Singly Linked List nodes have 1 pointer (`next`)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 1, 2, 3, 5, 7, 13, 15)` via K-Map.\n(b) Explain a Full Subtractor with truth table.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | 0 (4) | **1** (m5) | **1** (m7) | 0 (6) |\n| **AB (11)** | 0 (12) | **1** (m13) | **1** (m15) | 0 (14) |\n| **AB' (10)** | 0 (8) | 0 (9) | 0 (11) | 0 (10) |\n\n**Minimal SOP:** `F = A'B' + A'D + BD`\n\n### (b) Full Subtractor [4 Marks]\n`Diff = A ⊕ B ⊕ Bin`, `Bout = A'B + A'Bin + BBin`."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 2, 8, 9, 10, 11)` via POS K-Map.\n(b) Verify `(P ∧ Q) ⇒ P` is a Tautology.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | 1 (1) | 1 (3) | **0** (M2) |\n| **P'Q (01)** | 1 (4) | 1 (5) | 1 (7) | 1 (6) |\n| **PQ (11)** | 1 (12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | **0** (M8) | **0** (M9) | **0** (M11) | **0** (M10) |\n\n**Minimal POS:** `F = (P' + Q) · (Q + S)`\n\n### (b) Proof [4 Marks]\nWhenever `P ∧ Q` is True, `P` must be True (`1`); hence `(P ∧ Q) ⇒ P` evaluates to `1` in all 4 rows."
+        },
+        {
+          "q": "Question 5 [4-to-2 Encoder & Logic Gate Redundancy]\n\n(a) Design a **4-to-2 Line Binary Encoder**.\n(b) State why XOR and XNOR are not Universal gates.",
+          "marks": 10,
+          "answer": "### (a) 4-to-2 Encoder [6 Marks]\nInputs `D₀..D₃`, outputs `Y₁ = D₂ + D₃`, `Y₀ = D₁ + D₃`.\n\n### (b) Why XOR/XNOR aren't Universal [4 Marks]\nThey preserve linearity / cannot synthesize basic AND/OR functions independently."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Goldbach Conjecture (`Goldbach`)]\n\nA **Goldbach Number** is a positive even integer `N` (`9 < N < 50`) expressible as the sum of two odd primes. Write a Java program to input `N` and print all unique odd prime pairs summing to `N`.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Goldbach {\n    static boolean isPrime(int x) {\n        if (x < 2) return false;\n        for (int i = 2; i * i <= x; i++) if (x % i == 0) return false;\n        return true;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt();\n        if (N <= 9 || N >= 50 || N % 2 != 0) { System.out.println(\"INVALID INPUT\"); return; }\n        System.out.println(\"PRIME PAIRS ARE:\");\n        for (int p = 3; p <= N / 2; p += 2) {\n            int q = N - p;\n            if (isPrime(p) && isPrime(q)) System.out.println(p + \", \" + q);\n        }\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 7 [Sort Each Row of Matrix (`RowSort`)]\n\nWrite a Java program to accept `A[M][N]`, display it, sort each row in ascending order, and print the sorted matrix.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class RowSort {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt(), N = sc.nextInt();\n        int[][] A = new int[M][N];\n        for (int i = 0; i < M; i++)\n            for (int j = 0; j < N; j++) A[i][j] = sc.nextInt();\n        for (int i = 0; i < M; i++) {\n            for (int pass = 0; pass < N - 1; pass++)\n                for (int j = 0; j < N - 1 - pass; j++)\n                    if (A[i][j] > A[i][j + 1]) { int t = A[i][j]; A[i][j] = A[i][j + 1]; A[i][j + 1] = t; }\n        }\n        for (int[] row : A) {\n            for (int x : row) System.out.print(x + \"\\t\");\n            System.out.println();\n        }\n        sc.close();\n    }\n}\n```"
+        },
+        {
+          "q": "Question 8 [Vertical Banner Word Printer]\n\nInput `N` team names (`2 < N < 9`) and print them **vertically column-by-column**.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class VerticalBanner {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = Integer.parseInt(sc.nextLine().trim());\n        String[] teams = new String[N];\n        int maxLen = 0;\n        for (int i = 0; i < N; i++) {\n            teams[i] = sc.nextLine();\n            if (teams[i].length() > maxLen) maxLen = teams[i].length();\n        }\n        for (int r = 0; r < maxLen; r++) {\n            for (int c = 0; c < N; c++) {\n                System.out.print((r < teams[c].length() ? teams[c].charAt(r) : ' ') + \"\\t\");\n            }\n            System.out.println();\n        }\n        sc.close();\n    }\n}\n```"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Number` & `Series`]\n\nSuperclass `Number` (`int n`, `int factorial(int k)`); subclass `Series` (`int sum`) calculates `1! + 2! + ... + n!` via `calsum()` and displays both.",
+          "marks": 5,
+          "answer": "```java\nclass Number {\n    int n;\n    Number(int nn) { n = nn; }\n    int factorial(int a) {\n        int f = 1;\n        for (int i = 1; i <= a; i++) f *= i;\n        return f;\n    }\n    void display() { System.out.println(\"n = \" + n); }\n}\n\nclass Series extends Number {\n    int sum = 0;\n    Series(int nn) { super(nn); }\n    void calsum() { for (int i = 1; i <= n; i++) sum += factorial(i); }\n    void display() { super.display(); System.out.println(\"Series Sum = \" + sum); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linked List Node Insertion at Beginning]\n\nWrite `Node insertFront(Node start, int val)` for a Single Linked List.",
+          "marks": 5,
+          "answer": "```java\nNode insertFront(Node start, int val) {\n    Node temp = new Node();\n    temp.data = val;\n    temp.link = start;\n    return temp;\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Size & Height Calculation]\n\nFor a complete Binary Tree having `31` nodes, determine: (a) Height (root at level 0) (b) Total leaf nodes (c) Total internal nodes.",
+          "marks": 5,
+          "answer": "- **(a) Height:** `4` (`2^(4+1) - 1 = 31`)\n- **(b) Leaf nodes:** `2⁴ = 16`\n- **(c) Internal nodes:** `31 - 16 = 15`"
+        }
+      ]
+    }
+  ]
+}

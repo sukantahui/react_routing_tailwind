@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-19",
+  "title": "ISC Class XII Sample Paper 19 – Decoder-DEMUX Equivalence, Armstrong Range, Pangram String & Queue (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 19/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) In a Circular Queue of capacity `N`, overflow occurs when:\n(a) `rear == N - 1`\n(b) `(rear + 1) % N == front`\n(c) `front == rear`\n(d) `front == -1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `(rear + 1) % N == front`**"
+        },
+        {
+          "q": "(ii) Which Binary Tree traversal visits nodes in Left → Right → Root order?\n(a) Preorder\n(b) Inorder\n(c) Postorder\n(d) Level-order",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Postorder**"
+        },
+        {
+          "q": "(iii) Best-case time complexity of Insertion Sort on an already sorted array of size `n` is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `O(n)`**"
+        },
+        {
+          "q": "(iv) How many selection lines are needed for a 16-to-1 Multiplexer?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `4`**"
+        },
+        {
+          "q": "(v) Which member of a superclass is NOT inherited by its subclass in Java?\n(a) `public` methods\n(b) `protected` fields\n(c) Constructors\n(d) Default methods in same package",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Constructors**"
+        },
+        {
+          "q": "(vi) If `p = true` and `q = false`, then `¬(p ∧ q)` evaluates to:\n(a) `true`\n(b) `false`\n(c) Contingent\n(d) Invalid",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `true`**"
+        },
+        {
+          "q": "(vii) Which pointer field terminates the final node of a Singly Linked List?\n(a) `null`\n(b) `head`\n(c) `-1`\n(d) `this`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `null`**"
+        },
+        {
+          "q": "(viii) A Full Adder requires how many Half Adders and OR gates?\n(a) 1 HA + 1 OR\n(b) 2 HA + 1 OR\n(c) 2 HA + 2 OR\n(d) 3 HA + 1 OR",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) 2 HA + 1 OR**"
+        },
+        {
+          "q": "(ix) **Assertion (A):** In Java, `super()` must be the last statement inside a subclass constructor.\n**Reason (R):** The superclass state must be initialized before the subclass body executes.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) A is false but R is true** (`super()` must be the **first** statement.)"
+        },
+        {
+          "q": "(x) Which operator has the highest precedence during Infix-to-Postfix conversion?\n(a) `+`\n(b) `*`\n(c) `^` (Exponentiation)\n(d) `/`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `^` (Exponentiation)**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A + B ^ C) * D - E` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B C ^ + D * E -`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..7][0..3]` occupies `4` bytes/element in **Row-Major Order** with Base `3000`. Find `Address(ARR[5][2])`.",
+          "marks": 2,
+          "answer": "**Row-Major Calculation:**\n- Offset = `22`\n- Address = `3000 + 4 × 22 = 3088`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint prod(int a, int b) {\n    if (b == 0) return 0;\n    return a + prod(a, b - 1);\n}\n// Call: prod(7, 5)\n```",
+          "marks": 2,
+          "answer": "**Output:** `35`\n\nAdds `7` five times → `35`."
+        },
+        {
+          "q": "(iv) State Converse and Contrapositive of `\"If n is even, then n² is divisible by 4\"`.",
+          "marks": 2,
+          "answer": "- **Converse:** If `n²` is divisible by 4, then `n` is even.\n- **Contrapositive:** If `n²` is not divisible by 4, then `n` is not even."
+        },
+        {
+          "q": "(v) Differentiate between Best-Case and Worst-Case Time Complexity with Linear Search.",
+          "marks": 2,
+          "answer": "- **Best-case `O(1)`:** Target found at index `0`.\n- **Worst-case `O(n)`:** Target at index `n-1` or absent."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 1, 2, 3, 4, 5, 12, 13)` using a 4-variable K-Map.\n(b) Show how an **Enable** line converts a 2-to-4 Decoder into a 1-to-4 Demultiplexer.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | **1** (m1) | **1** (m3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | **1** (m5) | 0 (7) | 0 (6) |\n| **AB (11)** | **1** (m12) | **1** (m13) | 0 (15) | 0 (14) |\n| **AB' (10)** | 0 (8) | 0 (9) | 0 (11) | 0 (10) |\n\n- **Quad 1** `(m₀, m₁, m₂, m₃)` = `A'B'`\n- **Quad 2** `(m₄, m₅, m₁₂, m₁₃)` = `BC'`\n\n**Minimal SOP:** `F(A, B, C, D) = A'B' + BC'`\n\n### (b) Decoder as DEMUX [4 Marks]\nConnect serial input `Din` to Enable (`E`); the decoded minterm line passes `Din` directly."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(4, 5, 7, 12, 13, 15)` using a POS K-Map.\n(b) Simplify `(p ⇒ q) ∧ (¬p ⇒ q)`.",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | 1 (0) | 1 (1) | 1 (3) | 1 (2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | **0** (M7) | 1 (6) |\n| **PQ (11)** | **0** (M12) | **0** (M13) | **0** (M15) | 1 (14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | 1 (11) | 1 (10) |\n\n- **Quad 1** `(M₄, M₅, M₁₂, M₁₃)` = `(Q' + R)`\n- **Quad 2** `(M₅, M₇, M₁₃, M₁₅)` = `(Q' + S')`\n\n**Minimal POS:** `F(P, Q, R, S) = (Q' + R) · (Q' + S')`\n\n### (b) Proof [4 Marks]\n`(¬p ∨ q) ∧ (p ∨ q) = (¬p ∧ p) ∨ q = 0 ∨ q = q`."
+        },
+        {
+          "q": "Question 5 [Majority Voter Circuit with Gates]\n\nDraw equations and logic gates for a 3-input Majority Voter (`F = 1` when >= 2 inputs are `1`).",
+          "marks": 10,
+          "answer": "`F = A·B + B·C + A·C` (3 AND gates + 1 OR gate)."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Narcissistic Armstrong Number (`ArmstrongN`)]\n\nCheck if `N` (of `d` digits) equals the sum of its digits each raised to the `d`-th power (e.g. `153`, `1634`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class ArmstrongN {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), d = String.valueOf(n).length(), temp = n, sum = 0;\n        while (temp > 0) { sum += (int) Math.pow(temp % 10, d); temp /= 10; }\n        System.out.println(sum == n ? n + \" IS AN ARMSTRONG NUMBER\" : \"NOT ARMSTRONG\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Sort Main Diagonal (`SortDiag`)]\n\nAccept `A[N][N]`, sort ONLY the principal diagonal elements in descending order, and display the updated matrix.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SortDiag {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int N = sc.nextInt();\n        int[][] A = new int[N][N];\n        for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) A[i][j] = sc.nextInt();\n        for (int i = 0; i < N - 1; i++)\n            for (int j = 0; j < N - 1 - i; j++)\n                if (A[j][j] < A[j + 1][j + 1]) { int t = A[j][j]; A[j][j] = A[j + 1][j + 1]; A[j + 1][j + 1] = t; }\n        for (int[] row : A) { for (int x : row) System.out.print(x + \"\\t\"); System.out.println(); }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Pangram Checker (`Pangram`)]\n\nA **Pangram** contains every alphabet `A..Z` at least once. Write a Java program to check whether an entered sentence is a Pangram and list any missing letters.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class Pangram {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine().toUpperCase();\n        StringBuilder missing = new StringBuilder();\n        for (char c = 'A'; c <= 'Z'; c++) if (s.indexOf(c) == -1) missing.append(c).append(\" \");\n        System.out.println(missing.length() == 0 ? \"IT IS A PANGRAM\" : \"Missing letters: \" + missing);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Device` & `Laptop`]\n\nSuperclass `Device` (`brand, price`); subclass `Laptop` (`ramGB`, overridden `display()`).",
+          "marks": 5,
+          "answer": "```java\nclass Device { String brand; double price; Device(String b, double p) { brand = b; price = p; } void show() { System.out.println(brand + \" Rs.\" + price); } }\nclass Laptop extends Device {\n    int ramGB;\n    Laptop(String b, double p, int r) { super(b, p); ramGB = r; }\n    void show() { super.show(); System.out.println(\"RAM: \" + ramGB + \" GB\"); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linear Queue Overflow vs Circular Wrap]\n\nWrite the enqueue check distinguishing linear queue overflow vs circular queue wrap.",
+          "marks": 5,
+          "answer": "```java\nLinear overflow: `if (rear == cap - 1)` even if `front > 0` leaves wasted empty slots. Circular overflow: `if ((rear + 1) % cap == front)` utilizes all slots until truly full.\n```"
+        },
+        {
+          "q": "Question 11 [Prefix Expression Evaluation]\n\nEvaluate `- * 8 4 / 12 3` step by step.",
+          "marks": 5,
+          "answer": "`12 / 3 = 4`; `8 * 4 = 32`; `32 - 4 = 28`."
+        }
+      ]
+    }
+  ]
+}

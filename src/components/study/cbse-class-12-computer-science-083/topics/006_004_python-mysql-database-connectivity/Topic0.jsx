@@ -8,6 +8,12 @@ import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import questions from "./topic0_files/topic0_questions";
 import noteText from "./topic0_files/topic0_note.txt?raw";
+import {
+  CbseExamplesGallery,
+  LivePythonMysqlSimulator,
+  MysqlTopicFooter,
+  MysqlTopicNav,
+} from "./mysqlConnectivityShared";
 
 export default function Topic0() {
   return (
@@ -27,6 +33,11 @@ export default function Topic0() {
           Two-Tier Architecture · Front-End vs Back-End · Persistent Data Storage. Master this essential CBSE examination topic with verified Python-MySQL scripts, fetch methods, transaction control, and board exam question sets.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={0} />
+
+      {/* INTERACTIVE CBSE PYTHON-MYSQL SIMULATOR */}
+      <LivePythonMysqlSimulator />
 
       {/* 2. Teacher Note */}
       <section>
@@ -81,13 +92,19 @@ export default function Topic0() {
         </p>
         <div className="bg-slate-950 border border-slate-800 rounded-lg p-4 overflow-x-auto">
           <pre className="text-emerald-400 font-mono text-sm leading-relaxed">
-{`# Conceptual Two-Tier Data Flow:
-# [ User / Terminal ] <---> [ Python Application Layer ] <---> [ MySQL Database Server ]
-# Input: RollNo, Marks       Validates & Builds Query           Executes SQL, Stores in B-Tree
-# Displays Formatted Table   Fetches Tuples via Cursor          Returns Recordset via TCP/IP`}
+{`# Official CBSE Class XII 5-Step Python-MySQL Connectivity Pattern:
+import mysql.connector as mc                                         # Step 1: Import connector
+con = mc.connect(host="localhost", user="root", password="tiger", database="SchoolDB")  # Step 2: Connect
+cur = con.cursor()                                                   # Step 3: Create Cursor
+cur.execute("SELECT RollNo, SName, Marks FROM STUDENT;")             # Step 4: Execute SQL
+print(cur.fetchall())                                                #         & Fetch / commit()
+cur.close(); con.close()                                             # Step 5: Close resources`}
           </pre>
         </div>
       </section>
+
+      {/* 12 WORKED CBSE CLASS XII EXAMPLES GALLERY */}
+      <CbseExamplesGallery />
 
       {/* 5. CBSE Pitfalls & Common Mistakes */}
       <section className="bg-amber-950/30 border border-amber-800/50 rounded-xl p-6 space-y-3">
@@ -125,6 +142,8 @@ export default function Topic0() {
           title="Topic 0: Self-Evaluation & CBSE Board Pattern MCQ Challenge"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={0} />
     </div>
   );
 }

@@ -31,6 +31,9 @@ const Study = () => {
           <li className="hover:text-sky-400 transition duration-200 cursor-pointer">
             <Link to="/cbse-class-12-computer-science-083/roadmap">CBSE Class XII Computer Science (083)</Link>
           </li>
+          <li className="hover:text-cyan-400 transition duration-200 cursor-pointer">
+            <Link to="/gate/roadmap">GATE CSE 2027 – Question Bank &amp; Roadmap</Link>
+          </li>
         </ul>
       </div>
     </div>

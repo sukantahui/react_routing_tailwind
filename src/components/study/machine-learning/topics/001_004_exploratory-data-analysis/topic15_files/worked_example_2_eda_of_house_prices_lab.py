@@ -1,77 +1,34 @@
 """
-=============================================================================
-TOPIC 15: WORKED EXAMPLE 2: EDA OF HOUSE PRICES
-Module: Exploratory Data Analysis (Slug: 001_004_exploratory-data-analysis)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 2: EDA of house prices.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+TOPIC 15: WORKED EXAMPLE 2 — HOUSE PRICES EDA (KOLKATA/BARRACKPORE)
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic15LabEngine:
-    """
-    Simulation engine for Worked Example 2: EDA of house prices in Exploratory Data Analysis.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+PROPERTIES = [
+    {"loc": "Barrackpore", "area": 950,  "price_l": 40.0},
+    {"loc": "Ichapur",     "area": 1050, "price_l": 45.0},
+    {"loc": "Shyamnagar",  "area": 1220, "price_l": 54.0},
+    {"loc": "Jadavpur",    "area": 1480, "price_l": 88.0},
+    {"loc": "Salt Lake",   "area": 1820, "price_l": 132.0},
+    {"loc": "Ballygunge",  "area": 3600, "price_l": 395.0},  # Luxury right-tail villa
+]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 2: EDA of house prices",
-            "module": "Exploratory Data Analysis",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 15)")
-    print("WORKED EXAMPLE 2: EDA OF HOUSE PRICES")
-    print("Module: Exploratory Data Analysis")
-    print("=" * 80)
-    
-    lab = Topic15LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def stats(vals):
+    n = len(vals)
+    mu = sum(vals) / n
+    s = sorted(vals)
+    med = s[n//2] if n % 2 else (s[n//2 - 1] + s[n//2]) / 2.0
+    std = math.sqrt(sum((x - mu) ** 2 for x in vals) / (n - 1))
+    skew = (sum((x - mu) ** 3 for x in vals) / n) / (std ** 3)
+    return mu, med, skew
 
 if __name__ == "__main__":
-    run_laboratory()
+    raw_p = [p["price_l"] for p in PROPERTIES]
+    log_p = [math.log1p(x) for x in raw_p]
+    mu_r, med_r, sk_r = stats(raw_p)
+    mu_l, med_l, sk_l = stats(log_p)
+    print(f"Raw ₹ Lakhs -> Mean=₹{mu_r:.2f}L | Median=₹{med_r:.2f}L | Skew={sk_r:+.2f}")
+    print(f"log1p(Price)-> Mean={mu_l:.2f}  | Median={med_l:.2f}  | Skew={sk_l:+.2f} (Normalized!)")
+    for p in PROPERTIES:
+        rate = (p["price_l"] * 100000) / p["area"]
+        print(f"  {p['loc']:12s}: Area={p['area']:4d} sqft | ₹{p['price_l']:5.1f}L | ₹{rate:7.0f}/sqft")

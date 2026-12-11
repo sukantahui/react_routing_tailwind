@@ -1,279 +1,232 @@
 /**
  * Topic 6: Correlation
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
     "id": 1,
-    "question": "Question 1 on Correlation: What is a critical conceptual principle of Correlation (Concept #1)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "What does Pearson's correlation coefficient `r` measure?",
+    "shortAnswer": "The strength and direction of a strictly linear relationship between two quantitative variables on `[-1, +1]`.",
+    "explanation": "`r = +1` indicates a perfect upward line, `-1` a perfect downward line, and `0` zero linear trend.",
+    "hint": "Normalized linear slope strength.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df['hours'].corr(df['score'])"
   },
   {
     "id": 2,
-    "question": "Question 2 on Correlation: What is a critical conceptual principle of Correlation (Concept #2)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "Why divide Covariance by `s_x * s_y` to get Pearson `r`?",
+    "shortAnswer": "Raw Covariance depends on variable scales (₹ vs meters); dividing by standard deviations makes `r` scale-free and bounded in `[-1, +1]`.",
+    "explanation": "Changing units from ₹ Lakhs to Rupees leaves Pearson `r` identical.",
+    "hint": "Removes measurement unit bias.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "r = cov / (sx * sy)"
   },
   {
     "id": 3,
-    "question": "Question 3 on Correlation: What is a critical conceptual principle of Correlation (Concept #3)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "Why does `r = 0` NOT guarantee statistical independence?",
+    "shortAnswer": "Pearson `r` detects only linear relationships; symmetric U-curves like `y = x²` centered at 0 yield `r = 0`.",
+    "explanation": "Always check scatter plots alongside correlation matrices.",
+    "hint": "Zero linear trend ≠ no pattern.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# (x, x^2) on [-3..3] -> r = 0"
   },
   {
     "id": 4,
-    "question": "Question 4 on Correlation: What is a critical conceptual principle of Correlation (Concept #4)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "When is Spearman's Rank Correlation (`method='spearman'`) preferred over Pearson?",
+    "shortAnswer": "When variables follow a monotonic non-linear curve (e.g., exponential growth) or contain tail outliers.",
+    "explanation": "Spearman converts values to ranks before running Pearson, neutralizing extreme magnitudes.",
+    "hint": "Monotonic rank association.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "df.corr(method='spearman')"
   },
   {
     "id": 5,
-    "question": "Question 5 on Correlation: What is a critical conceptual principle of Correlation (Concept #5)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "Explain 'Correlation does not imply Causation' with a real example.",
+    "shortAnswer": "Ice cream sales and sunburns correlate strongly because a confounding factor (summer temperature) drives both.",
+    "explanation": "Neither variable directly causes the other; correlation captures co-occurrence alone.",
+    "hint": "Beware unobserved confounders.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Confounder Z -> X and Y"
   },
   {
     "id": 6,
-    "question": "Question 6 on Correlation: What is a critical conceptual principle of Correlation (Concept #6)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "What is Multicollinearity and how do you spot it during EDA?",
+    "shortAnswer": "When two or more predictor features are tightly correlated (`|r| > 0.85`), creating redundant information.",
+    "explanation": "Causes wildly swinging coefficients in Linear/Logistic Regression.",
+    "hint": "Inspect off-diagonal cells of feature heatmap.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "corr_matrix = X.corr()"
   },
   {
     "id": 7,
-    "question": "Question 7 on Correlation: What is a critical conceptual principle of Correlation (Concept #7)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "How does positive linear scaling (`a*X + b` with `a > 0`) affect Pearson `r`?",
+    "shortAnswer": "Leaves `r` completely unchanged; multiplying by negative `a < 0` flips the sign of `r`.",
+    "explanation": "Adding offsets or scaling currencies preserves correlation magnitude.",
+    "hint": "Invariant to positive affine transforms.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# corr(2*X + 5, Y) == corr(X, Y)"
   },
   {
     "id": 8,
-    "question": "Question 8 on Correlation: What is a critical conceptual principle of Correlation (Concept #8)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "How sensitive is Pearson `r` to a single distant outlier?",
+    "shortAnswer": "Extremely sensitive — a lone high-leverage outlier can manufacture `r > 0.9` from uncorrelated scatter noise or crush a true correlation to zero.",
+    "explanation": "Check scatter plots for isolated corner leverage points.",
+    "hint": "Single corner point hijacks r.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Compare r with & without outlier"
   },
   {
     "id": 9,
-    "question": "Question 9 on Correlation: What is a critical conceptual principle of Correlation (Concept #9)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
+    "question": "In Simple Linear Regression, how does `R²` relate to Pearson `r`?",
+    "shortAnswer": "`R² = r²` — squaring correlation yields the exact proportion of target variance explained by the single predictor.",
+    "explanation": "So `r = 0.70` gives `R² = 0.49` (49% variance explained).",
+    "hint": "Square Pearson r for R².",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "r2 = r ** 2"
   },
   {
     "id": 10,
-    "question": "Question 10 on Correlation: What is a critical conceptual principle of Correlation (Concept #10)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Correlation (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What threshold roughly distinguishes Strong vs Weak linear correlation?",
+    "shortAnswer": "Rough heuristics: `|r| >= 0.7` strong, `0.3–0.7` moderate, `< 0.3` weak (always interpret within domain context).",
+    "explanation": "In noisy social science, `r = 0.35` may be valuable; in physics `0.99` is expected.",
+    "hint": "Context determines threshold.",
+    "level": "Intermediate",
+    "codeExample": "# Inspect scatter visually"
   },
   {
     "id": 11,
-    "question": "Question 11 on Correlation: What is a critical conceptual principle of Correlation (Concept #11)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can you compute Pearson correlation on nominal string labels directly?",
+    "shortAnswer": "No — nominal categories ('Kolkata', 'Ichapur') lack numeric magnitude; use Cramér's V or ANOVA/chi-square instead.",
+    "explanation": "Don't feed arbitrary label-encoded integers `0, 1, 2` into Pearson `r`!",
+    "hint": "Cramér's V or point-biserial for categorical.",
+    "level": "Intermediate",
+    "codeExample": "# Nominal cols need Cramér's V"
   },
   {
     "id": 12,
-    "question": "Question 12 on Correlation: What is a critical conceptual principle of Correlation (Concept #12)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Point-Biserial Correlation?",
+    "shortAnswer": "Mathematically identical to Pearson `r` computed between one continuous feature and one binary `{0, 1}` target.",
+    "explanation": "Useful in binary classification EDA to rank numeric predictors.",
+    "hint": "Continuous vs Binary {0,1}.",
+    "level": "Intermediate",
+    "codeExample": "scipy.stats.pointbiserialr(x, y_bin)"
   },
   {
     "id": 13,
-    "question": "Question 13 on Correlation: What is a critical conceptual principle of Correlation (Concept #13)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why is the main diagonal of a correlation matrix always `1.0`?",
+    "shortAnswer": "Every variable correlates perfectly with itself (`Cov(X, X) / (s_x * s_x) = 1.0`).",
+    "explanation": "And the matrix is symmetric because `r(X, Y) == r(Y, X)`.",
+    "hint": "Self-correlation equals 1.",
+    "level": "Intermediate",
+    "codeExample": "np.diag(df.corr())"
   },
   {
     "id": 14,
-    "question": "Question 14 on Correlation: What is a critical conceptual principle of Correlation (Concept #14)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Why do tree models (Random Forest / XGBoost) tolerate multicollinearity better than Linear Regression?",
+    "shortAnswer": "Trees split along single thresholds without inverting `(X^T X)`, though redundant features dilute split importance.",
+    "explanation": "Correlation pruning still improves interpretability and training speed.",
+    "hint": "Linear matrix inversion suffers most.",
+    "level": "Intermediate",
+    "codeExample": "# Linear models suffer VIF inflation"
   },
   {
     "id": 15,
-    "question": "Question 15 on Correlation: What is a critical conceptual principle of Correlation (Concept #15)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Anscombe's Quartet lesson for Correlation?",
+    "shortAnswer": "Four visually different scatter datasets all share identical `r = +0.816`.",
+    "explanation": "Summary statistics never substitute for plotting.",
+    "hint": "Plot first, trust numbers second.",
+    "level": "Intermediate",
+    "codeExample": "# Anscombe 1973 benchmark"
   },
   {
     "id": 16,
-    "question": "Question 16 on Correlation: What is a critical conceptual principle of Correlation (Concept #16)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Partial Correlation intuition?",
+    "shortAnswer": "Correlation remaining between `X` and `Y` after statistically removing the linear influence of confounder `Z`.",
+    "explanation": "Distinguishes direct links from indirect mediator links.",
+    "hint": "Control for confounding third variable.",
+    "level": "Intermediate",
+    "codeExample": "# Remove shared confounder Z"
   },
   {
     "id": 17,
-    "question": "Question 17 on Correlation: What is a critical conceptual principle of Correlation (Concept #17)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do Missing NaNs behave inside `df.corr()`?",
+    "shortAnswer": "Pandas computes pairwise correlation across valid overlapping non-null pairs per column pair.",
+    "explanation": "Small valid pair overlaps (`min_periods`) can produce noisy spurious `±1.0` spikes.",
+    "hint": "Pass min_periods guard.",
+    "level": "Intermediate",
+    "codeExample": "df.corr(min_periods=30)"
   },
   {
     "id": 18,
-    "question": "Question 18 on Correlation: What is a critical conceptual principle of Correlation (Concept #18)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does `Kendall's tau` compare to Spearman's `rho`?",
+    "shortAnswer": "Both measure monotonic rank association; Kendall's tau uses concordant vs discordant pairs and works better on small samples with ties.",
+    "explanation": "Both resist skewed outliers.",
+    "hint": "Pairwise rank concordance.",
+    "level": "Intermediate",
+    "codeExample": "df.corr(method='kendall')"
   },
   {
     "id": 19,
-    "question": "Question 19 on Correlation: What is a critical conceptual principle of Correlation (Concept #19)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What does `r(feature, target) ≈ +0.995` often signal in business ML?",
+    "shortAnswer": "Check immediately for Target Leakage — a post-event proxy might be hiding inside the predictors!",
+    "explanation": "Unless predicting deterministic physics formulas, 0.995 correlation warrants audit.",
+    "hint": "Suspect leakage when r approaches 1.",
+    "level": "Advanced",
+    "codeExample": "# Inspect top correlations with y"
   },
   {
     "id": 20,
-    "question": "Question 20 on Correlation: What is a critical conceptual principle of Correlation (Concept #20)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "What is Spurious Correlation across Time Series?",
+    "shortAnswer": "Two unrelated non-stationary trending series (e.g., global GDP and local rainfall over 20 years) appear correlated just because both trend upward.",
+    "explanation": "Differencing series (`x_t - x_{t-1}`) tests true co-movement rather than shared time trend.",
+    "hint": "Detrend time series before correlating.",
+    "level": "Advanced",
+    "codeExample": "df.diff().corr()"
   },
   {
     "id": 21,
-    "question": "Question 21 on Correlation: What is a critical conceptual principle of Correlation (Concept #21)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How does dropping correlated features affect Variance Inflation Factor (VIF)?",
+    "shortAnswer": "Removing one of a tightly correlated pair reduces VIF from >10 back toward 1, stabilizing parameter estimates.",
+    "explanation": "Checks multi-variable collinearity beyond simple 2D pairs.",
+    "hint": "VIF = 1 / (1 - R²_j).",
+    "level": "Advanced",
+    "codeExample": "# Drop 1 from each >0.85 pair"
   },
   {
     "id": 22,
-    "question": "Question 22 on Correlation: What is a critical conceptual principle of Correlation (Concept #22)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Correlation (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "When two predictors have `r(X1, X2) = +0.92`, which one should you keep?",
+    "shortAnswer": "Keep the cleaner feature with higher correlation to target `y`, fewer missing values, or easier domain interpretability.",
+    "explanation": "Domain clarity beats arbitrary removal.",
+    "hint": "# Keep cleaner predictor",
+    "level": "Advanced"
   },
   {
     "id": 23,
-    "question": "Question 23 on Correlation: What is a critical conceptual principle of Correlation (Concept #23)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Correlation (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Can non-linear feature engineering (`x^2`, `log(x)`) boost a weak Pearson `r`?",
+    "shortAnswer": "Yes — transforming `x` or `y` linearizes monotonic or quadratic relationships so linear models capture them.",
+    "explanation": "Always inspect curved scatter plots for transform clues.",
+    "hint": "Log/poly transforms linearize curves.",
+    "level": "Advanced",
+    "codeExample": "np.log1p(df['price']).corr(df['area'])"
   },
   {
     "id": 24,
-    "question": "Question 24 on Correlation: What is a critical conceptual principle of Correlation (Concept #24)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Correlation (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "How do correlation heatmaps order or cluster features cleanly?",
+    "shortAnswer": "Using seaborn `heatmap(corr, annot=True, cmap='coolwarm', center=0)` or `clustermap` to group correlated blocks.",
+    "explanation": "Symmetry allows masking the upper triangle (`np.triu`) for clean presentation.",
+    "hint": "Mask upper triangle to avoid clutter.",
+    "level": "Advanced",
+    "codeExample": "sns.heatmap(corr, mask=np.triu(np.ones_like(corr, dtype=bool)))"
   },
   {
     "id": 25,
-    "question": "Question 25 on Correlation: What is a critical conceptual principle of Correlation (Concept #25)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Correlation (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Correlation: What is a critical conceptual principle of Correlation (Concept #26)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Correlation (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Correlation: What is a critical conceptual principle of Correlation (Concept #27)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Correlation (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Correlation: What is a critical conceptual principle of Correlation (Concept #28)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Correlation (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Correlation: What is a critical conceptual principle of Correlation (Concept #29)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Correlation (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Correlation: What is a critical conceptual principle of Correlation (Concept #30)?",
-    "shortAnswer": "Essential principle of Correlation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Correlation (Exploratory Data Analysis), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Correlation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Correlation (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "question": "Give a Barrackpore student analytics example of Correlation EDA.",
+    "shortAnswer": "Analyzing 120 learners shows Weekly Lab Hours correlates `r = +0.84` with Final Marks, whereas Commute Distance shows `r = -0.18`.",
+    "explanation": "Feature selection prioritizes lab hours over commute time.",
+    "hint": "# +0.84 signal vs -0.18 weak signal",
+    "level": "Advanced"
   }
 ];
 

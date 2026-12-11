@@ -8,6 +8,7 @@ import FAQTemplate from "../../../../../common/FAQTemplate";
 import PlainTextPrint from "../../../../../common/PlainTextPrint";
 import questions from "./topic13_files/topic13_questions";
 import noteText from "./topic13_files/topic13_note.txt?raw";
+import { MysqlTopicFooter, MysqlTopicNav } from "./mysqlConnectivityShared";
 
 export default function Topic13() {
   return (
@@ -27,6 +28,8 @@ export default function Topic13() {
           Interactive Code Simulator · Board Level Output Prediction · Real-World Exercises. Master this essential CBSE examination topic with verified Python-MySQL scripts, fetch methods, transaction control, and board exam question sets.
         </p>
       </header>
+
+      <MysqlTopicNav currentIndex={13} />
 
       {/* 2. Teacher Note */}
       <section>
@@ -133,6 +136,8 @@ def display_it_employees():
           title="Topic 13: Self-Evaluation & CBSE Board Pattern MCQ Challenge"
         />
       </section>
+
+      <MysqlTopicFooter currentIndex={13} />
     </div>
   );
 }

@@ -2,10 +2,14 @@
   RewriteEngine On
   RewriteBase /
 
-  # If the requested file or folder exists, serve it
+  # Do not rewrite backend API requests
+  RewriteCond %{REQUEST_URI} ^/cnat_api [NC]
+  RewriteRule ^ - [L]
+
+  # If the requested file or folder exists, serve it directly
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
 
-  # Otherwise, always serve index.html
-  RewriteRule . /index.html [L]
+  # Otherwise, rewrite all SPA routes to index.html
+  RewriteRule ^ /index.html [L]
 </IfModule>

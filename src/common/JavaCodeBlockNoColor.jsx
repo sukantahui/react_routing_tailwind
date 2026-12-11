@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import Prism from "prismjs";
 
-// Use a grayscale theme
-import "prismjs/themes/prism.css"; // classic black & white
+// Theme (matches dark editor without injecting light-theme operator highlights)
+import "prismjs/themes/prism-tomorrow.css";
 import "prismjs/components/prism-java";
 
 export default function JavaCodeBlockNoColor({

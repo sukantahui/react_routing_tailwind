@@ -1,0 +1,183 @@
+{
+  "paperId": "ISC-2026-SP-14",
+  "title": "ISC Class XII Sample Paper 14 – Truth Table & Equivalence, Twisted Prime, Triangular Matrix & Inheritance (2026 Pattern)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete ISC Class XII Computer Science (Subject Code 868) Syllabus",
+  "instructions": [
+    "You are allowed an additional 15 minutes for only reading the question paper. You must NOT start writing during this time.",
+    "Answer all questions in Part I (compulsory) and six questions from Part II, choosing two questions from Section A, two from Section B and two from Section C.",
+    "All working, including rough work, should be done on the same sheet as, and adjacent to, the rest of the answer.",
+    "Every Java program in Section B and Section C should be clearly written using mnemonic variable names, comments, and a complete Variable Description Table (VDT).",
+    "The intended marks for questions or parts of questions are given in brackets [ ]."
+  ],
+  "source": "Coder & AccoTax – 2026 ISC Class XII Model Examination Series (Sample 14/20)",
+  "sourceUrl": "https://cisce.org/",
+  "sections": [
+    {
+      "section": "Part I – Question 1",
+      "type": "Multiple Choice & Objective Questions (Compulsory)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 10,
+      "description": "Choose the correct option for each sub-question. All parts are compulsory. (10 × 1 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) In a 4-variable K-Map, how many adjacent 1-cells form a single Octet?\n(a) `2`\n(b) `4`\n(c) `8`\n(d) `16`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `8`** (eliminates 3 variables, leaving 1 literal)."
+        },
+        {
+          "q": "(ii) Which linear data structure operates on FIFO (First-In, First-Out)?\n(a) Stack\n(b) Queue\n(c) Binary Tree\n(d) Call Stack",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Queue**"
+        },
+        {
+          "q": "(iii) A 3-to-8 Binary Decoder converts `3` input lines into how many mutually exclusive output lines?\n(a) `2`\n(b) `3`\n(c) `6`\n(d) `8`",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) `8`**"
+        },
+        {
+          "q": "(iv) Worst-case time complexity of Binary Search on `n` sorted integers is:\n(a) `O(1)`\n(b) `O(log n)`\n(c) `O(n)`\n(d) `O(n²)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `O(log n)`**"
+        },
+        {
+          "q": "(v) Which keyword allows a Java class to realize multiple Interfaces?\n(a) `extends`\n(b) `implements`\n(c) `super`\n(d) `abstract`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `implements`**"
+        },
+        {
+          "q": "(vi) The contrapositive of the implication `P ⇒ Q` is:\n(a) `Q ⇒ P`\n(b) `¬P ⇒ ¬Q`\n(c) `¬Q ⇒ ¬P`\n(d) `P ∧ ¬Q`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `¬Q ⇒ ¬P`**"
+        },
+        {
+          "q": "(vii) Out-degree of any external (leaf) node in a Binary Tree is always:\n(a) `2`\n(b) `1`\n(c) `0`\n(d) `n`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `0`**"
+        },
+        {
+          "q": "(viii) Which universal gate forms an inverter (`A'`) when both inputs are tied together?\n(a) NAND only\n(b) NOR only\n(c) Either NAND or NOR\n(d) XOR",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Either NAND or NOR**"
+        },
+        {
+          "q": "(ix) **Assertion (A):** Strings created with `String s = \"JAVA\";` cannot be altered in-place.\n**Reason (R):** `String` objects in Java are immutable.\n(a) Both A and R are true and R is the correct explanation of A\n(b) Both A and R are true but R is not the correct explanation of A\n(c) A is true but R is false\n(d) A is false but R is true",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Both A and R are true and R is the correct explanation of A**"
+        },
+        {
+          "q": "(x) Cardinal SOP form of maxterm list `F(A, B, C) = Π(1, 3, 5, 7)` is:\n(a) `Σ(0, 2, 4, 6)`\n(b) `Σ(1, 3, 5, 7)`\n(c) `Σ(0, 1, 2, 3)`\n(d) `Σ(4, 5, 6, 7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Σ(0, 2, 4, 6)`**"
+        }
+      ]
+    },
+    {
+      "section": "Part I – Question 2",
+      "type": "Short Answer & Evaluation Questions (Compulsory)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer all five questions briefly showing steps/working. (5 × 2 = 10 Marks)",
+      "questions": [
+        {
+          "q": "(i) Convert infix `(A + B) * (C - D / E)` into **postfix** notation.",
+          "marks": 2,
+          "answer": "**Postfix:** `A B + C D E / - *`"
+        },
+        {
+          "q": "(ii) Array `ARR[0..7][0..4]` occupies `4` bytes/element in **Column-Major Order** with Base `1400`. Find `Address(ARR[5][2])`.",
+          "marks": 2,
+          "answer": "**Column-Major Calculation:**\n- Offset = `21`\n- Address = `1400 + 4 × 21 = 1484`"
+        },
+        {
+          "q": "(iii) Predict output:\n```java\nint sumOdd(int n) {\n    if (n <= 0) return 0;\n    return (n % 2 == 1 ? n : 0) + sumOdd(n - 1);\n}\n// Call: sumOdd(7)\n```",
+          "marks": 2,
+          "answer": "**Output:** `16`\n\n`7 + 5 + 3 + 1 = 16`."
+        },
+        {
+          "q": "(iv) State Converse and Contrapositive of `\"If n is even, then n² is divisible by 4\"`.",
+          "marks": 2,
+          "answer": "- **Converse:** If `n²` is divisible by 4, then `n` is even.\n- **Contrapositive:** If `n²` is not divisible by 4, then `n` is not even."
+        },
+        {
+          "q": "(v) Differentiate between Best-Case and Worst-Case Time Complexity with Linear Search.",
+          "marks": 2,
+          "answer": "- **Best-case `O(1)`:** Target found at index `0`.\n- **Worst-case `O(n)`:** Target at index `n-1` or absent."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section A",
+      "type": "Boolean Algebra, K-Map, Logic & Hardware (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q3, Q4, and Q5. Show K-Map tables, Boolean laws, and logic circuit diagrams clearly. (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 3 [4-Variable SOP K-Map & Hardware]\n\n(a) Minimize `F(A, B, C, D) = Σ(0, 2, 4, 6, 8, 10, 12, 14)` using a 4-variable K-Map.\n(b) Draw a logic gate diagram for a **Half Adder** and label inputs/outputs.",
+          "marks": 10,
+          "answer": "### (a) K-Map (SOP) [6 Marks]\n\n| AB \\ CD | C'D' (00) | C'D (01) | CD (11) | CD' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **A'B' (00)** | **1** (m0) | 0 (1) | 0 (3) | **1** (m2) |\n| **A'B (01)** | **1** (m4) | 0 (5) | 0 (7) | **1** (m6) |\n| **AB (11)** | **1** (m12) | 0 (13) | 0 (15) | **1** (m14) |\n| **AB' (10)** | **1** (m8) | 0 (9) | 0 (11) | **1** (m10) |\n\n- **Octet** `(m₀, m₂, m₄, m₆, m₈, m₁₀, m₁₂, m₁₄)` = `D'`\n\n**Minimal SOP:** `F(A, B, C, D) = D'`\n\n### (b) Half Adder Circuit [4 Marks]\nInputs `A, B` feed 1 XOR gate (`Sum = A ⊕ B`) and 1 AND gate (`Carry = A · B`)."
+        },
+        {
+          "q": "Question 4 [4-Variable POS K-Map & Propositional Logic]\n\n(a) Minimize `F(P, Q, R, S) = Π(0, 1, 2, 3, 4, 5, 6, 7)` using a POS K-Map.\n(b) Construct the truth table to prove `A ∨ (A ∧ B) ≡ A` (Absorption Law).",
+          "marks": 10,
+          "answer": "### (a) K-Map (POS) [6 Marks]\n\n| PQ \\ RS | R'S' (00) | R'S (01) | RS (11) | RS' (10) |\n| :--- | :---: | :---: | :---: | :---: |\n| **P'Q' (00)** | **0** (M0) | **0** (M1) | **0** (M3) | **0** (M2) |\n| **P'Q (01)** | **0** (M4) | **0** (M5) | **0** (M7) | **0** (M6) |\n| **PQ (11)** | 1 (12) | 1 (13) | 1 (15) | 1 (14) |\n| **PQ' (10)** | 1 (8) | 1 (9) | 1 (11) | 1 (10) |\n\n- **Octet** `(M₀..M₇)` = `P`\n\n**Minimal POS:** `F(P, Q, R, S) = P`\n\n### (b) Proof [4 Marks]\nFor `A=0`, `0 ∨ 0 = 0 = A`; for `A=1`, `1 ∨ (1 ∧ B) = 1 = A`."
+        },
+        {
+          "q": "Question 5 [Decoder Active Output Selection]\n\nIn a 3-to-8 Decoder (`A, B, C`), which output line (`D₀..D₇`) becomes `1` when `(A, B, C) = (1, 0, 1)` and why?",
+          "marks": 10,
+          "answer": "`D₅` becomes `1` because `(101)₂ = 5` and `D₅ = A · B' · C = 1 · 1 · 1 = 1`."
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section B",
+      "type": "Java Programming & Algorithm Design (Attempt Any Two)",
+      "marksPerQuestion": 10,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q6, Q7, and Q8. Each program must include class definition, methods, main() method, and a Variable Description Table (VDT). (2 × 10 = 20 Marks)",
+      "questions": [
+        {
+          "q": "Question 6 [Twisted Prime Checker (`TwistedPrime`)]\n\nAccept an integer `N` and determine if both `N` and its reversed digits are prime numbers (e.g., `13` and `31`, `79` and `97`).",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class TwistedPrime {\n    static boolean prime(int x) { if (x < 2) return false; for (int i = 2; i * i <= x; i++) if (x % i == 0) return false; return true; }\n    static int rev(int x) { int r = 0; while (x > 0) { r = r * 10 + x % 10; x /= 10; } return r; }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println((prime(n) && prime(rev(n))) ? \"TWISTED PRIME\" : \"NOT TWISTED PRIME\");\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `sc` | `Scanner` | Reads user console input |\n| `n / num` | `int` | Stores target number under test |\n| `ok / count` | `boolean / int` | Validates condition and tracks output results |"
+        },
+        {
+          "q": "Question 7 [Matrix Transpose & Zero Upper Check]\n\nInput `A[M][N]` (`int`), compute its transpose `T[N][M]`, and display both.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class MatTranspose {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int M = sc.nextInt(), N = sc.nextInt();\n        int[][] A = new int[M][N];\n        for (int i = 0; i < M; i++) for (int j = 0; j < N; j++) A[i][j] = sc.nextInt();\n        System.out.println(\"TRANSPOSE:\");\n        for (int j = 0; j < N; j++) {\n            for (int i = 0; i < M; i++) System.out.print(A[i][j] + \"\\t\");\n            System.out.println();\n        }\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `A / arr` | `int[][] / String[]` | Stores matrix or array records |\n| `i, j` | `int` | Row and column loop indices |\n| `M, N` | `int` | Array/Matrix dimensions |"
+        },
+        {
+          "q": "Question 8 [Consonant Word Filter]\n\nRead an uppercase sentence, print all words starting with a consonant (`B-Z` except vowels), and display their total frequency.",
+          "marks": 10,
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class ConsWords {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().trim().toUpperCase().replaceAll(\"[.?!]$\", \"\").split(\"\\\\s+\");\n        int cnt = 0;\n        for (String w : words) {\n            char c = w.charAt(0);\n            if (c >= 'A' && c <= 'Z' && \"AEIOU\".indexOf(c) == -1) { System.out.print(w + \" \"); cnt++; }\n        }\n        System.out.println(\"\\nCount = \" + cnt);\n        sc.close();\n    }\n}\n```\n\n### Variable Description Table (VDT)\n| Variable Name | Data Type | Purpose |\n| :--- | :--- | :--- |\n| `s` | `String` | Stores user input text |\n| `words` | `String[]` | Stores words split by whitespace |\n| `out / res` | `StringBuilder` | Builds processed output string |"
+        }
+      ]
+    },
+    {
+      "section": "Part II – Section C",
+      "type": "Inheritance, Data Structures & Complexity (Attempt Any Two)",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Answer any two questions from Q9, Q10, and Q11 covering Inheritance/Interfaces, Stack/Queue/Linked List methods, Binary Trees, and Big-O complexity. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Question 9 [Inheritance: `Teacher` & `HOD`]\n\nSuperclass `Teacher` (`name, subject`); subclass `HOD` (`department`) overrides `display()`.",
+          "marks": 5,
+          "answer": "```java\nclass TeacherBase { String name, subject; TeacherBase(String n, String s) { name = n; subject = s; } void display() { System.out.println(name + \" - \" + subject); } }\nclass HOD extends TeacherBase {\n    String dept;\n    HOD(String n, String s, String d) { super(n, s); dept = d; }\n    void display() { super.display(); System.out.println(\"HOD Dept: \" + dept); }\n}\n```"
+        },
+        {
+          "q": "Question 10 [Linear Queue Display Method]\n\nWrite `void showQueue()` displaying active elements from `front` to `rear`.",
+          "marks": 5,
+          "answer": "```java\nvoid showQueue(int[] q, int front, int rear) {\n    if (front == -1 || front > rear) { System.out.println(\"QUEUE EMPTY\"); return; }\n    for (int i = front; i <= rear; i++) System.out.print(q[i] + \" \");\n}\n```"
+        },
+        {
+          "q": "Question 11 [Binary Tree Node Degree Sum Property]\n\nIn a tree with `10` vertices, how many edges exist?",
+          "marks": 5,
+          "answer": "A tree with `n` vertices always has `n - 1` edges ⇒ `10 - 1 = 9` edges."
+        }
+      ]
+    }
+  ]
+}
