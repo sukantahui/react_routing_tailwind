@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-06",
+  "title": "ICSE Class IX Test Paper 6 — Mixed Expressions, Switch Shapes, Power Loops & Multipliers",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. What is the data type of the expression `5 + 3.5f + 2L` in Java?\n(a) `int`\n(b) `long`\n(c) `float`\n(d) `double`",
+          "answer": "**Correct Answer: (c) `float`**\n\n**Explanation:** Under Java binary numeric promotion, `int` (`5`) and `long` (`2L`) promote to `float` when combined with `float` (`3.5f`).",
+          "hint": "No double is present; float is highest precision here.",
+          "marks": 1
+        },
+        {
+          "q": "2. Which escape sequence moves the cursor to the next horizontal tab stop?\n(a) `\\n`\n(b) `\\t`\n(c) `\\b`\n(d) `\\r`",
+          "answer": "**Correct Answer: (b) `\\t`**\n\n**Explanation:** `\\t` inserts a horizontal tab, while `\\n` inserts a newline.",
+          "hint": "First letter of Tab.",
+          "marks": 1
+        },
+        {
+          "q": "3. If `int a = 5;`, what is printed by `System.out.println(a > 5 ? \"Hi\" : \"Bye\");`?\n(a) `Hi`\n(b) `Bye`\n(c) `true`\n(d) Error",
+          "answer": "**Correct Answer: (b) `Bye`**\n\n**Explanation:** `5 > 5` is `false`, so the false branch `\"Bye\"` is selected.",
+          "hint": "5 is not strictly greater than 5.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the initial value of a local variable declared as `int count;` inside `main()` before assignment?\n(a) `0`\n(b) `null`\n(c) Uninitialized (compile error if read)\n(d) `-1`",
+          "answer": "**Correct Answer: (c) Uninitialized (compile error if read)**\n\n**Explanation:** Java does NOT give default values to local variables inside methods; reading them before assignment causes a compilation error.",
+          "hint": "Local variables have no default value.",
+          "marks": 1
+        },
+        {
+          "q": "5. Which loop executes while condition holds AND checks it before every pass?\n(a) `do-while`\n(b) `while`\n(c) `switch`\n(d) `if-else`",
+          "answer": "**Correct Answer: (b) `while`**\n\n**Explanation:** `while` is an entry-controlled loop that checks the boolean condition before entering each iteration.",
+          "hint": "Checks at entry.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Find the output:\n```java\nint x = 3, y = 2;\ndouble z = x / y + (double) x / y;\nSystem.out.println(z);\n```",
+          "answer": "**Output:** `2.5`\n\n**Explanation:** `x / y` is `3 / 2 = 1` (integer division). `(double) x / y` casts `x` to `3.0`, so `3.0 / 2 = 1.5`. Total: `1 + 1.5 = 2.5`.",
+          "hint": "1 + 1.5.",
+          "marks": 2
+        },
+        {
+          "q": "2. Rewrite the following loop using `for` loop:\n```java\nint num = 100;\nwhile (num >= 20) {\n    System.out.print(num + \" \");\n    num -= 20;\n}\n```",
+          "answer": "**Equivalent `for` Loop:**\n```java\nfor (int num = 100; num >= 20; num -= 20) {\n    System.out.print(num + \" \");\n}\n```",
+          "hint": "Place initialization, condition, and update inside for( ; ; ).",
+          "marks": 2
+        },
+        {
+          "q": "3. Predict the output of:\n```java\nint a = 1;\nswitch (a + 1) {\n    case 1: System.out.print(\"P\"); break;\n    case 2: System.out.print(\"Q\"); break;\n    case 3: System.out.print(\"R\"); break;\n    default: System.out.print(\"S\");\n}\n```",
+          "answer": "**Output:** `Q`\n\n**Explanation:** `a + 1` evaluates to `1 + 1 = 2`, matching `case 2`, printing `Q`, and breaking out.",
+          "hint": "Evaluate switch expression a + 1.",
+          "marks": 2
+        },
+        {
+          "q": "4. Find the output of the loop:\n```java\nint p = 1;\nfor (int i = 1; i <= 4; i++) {\n    p = p * i;\n}\nSystem.out.println(p);\n```",
+          "answer": "**Output:** `24`\n\n**Dry Run:** `1 * 1 = 1` -> `1 * 2 = 2` -> `2 * 3 = 6` -> `6 * 4 = 24` (`4!`).",
+          "hint": "Computes 4 factorial.",
+          "marks": 2
+        },
+        {
+          "q": "5. Explain why `short s = 5; s = s + 2;` gives a compilation error while `s += 2;` compiles cleanly.",
+          "answer": "**Explanation:** In `s + 2`, Java promotes `short s` to `int`, so `s + 2` has type `int`, which cannot be assigned back to `short` without an explicit cast (`s = (short)(s + 2);`). The compound assignment operator `s += 2;` implicitly inserts the cast `(short)(s + 2)`.",
+          "hint": "Arithmetic promotion vs compound assignment auto-cast.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a menu-driven Java program using `switch` to calculate the area of a:\n1. Circle (`πr²`, use `Math.PI * r * r`)\n2. Square (`side * side`)\n3. Right-angled Triangle (`0.5 * base * height`)",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class AreaSwitch {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"1. Circle  2. Square  3. Right Triangle\");\n        System.out.print(\"Choose option (1-3): \");\n        int ch = sc.nextInt();\n\n        switch (ch) {\n            case 1:\n                System.out.print(\"Enter radius: \");\n                double r = sc.nextDouble();\n                System.out.println(\"Area of Circle = \" + (Math.PI * r * r));\n                break;\n            case 2:\n                System.out.print(\"Enter side: \");\n                double s = sc.nextDouble();\n                System.out.println(\"Area of Square = \" + (s * s));\n                break;\n            case 3:\n                System.out.print(\"Enter base and height: \");\n                double b = sc.nextDouble();\n                double h = sc.nextDouble();\n                System.out.println(\"Area of Triangle = \" + (0.5 * b * h));\n                break;\n            default:\n                System.out.println(\"Invalid Option\");\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Input respective dimensions inside each case.",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program to input base `x` and non-negative integer exponent `n` and compute `x^n` using a loop (**without using `Math.pow()`**).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PowerLoop {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter base x: \");\n        double x = sc.nextDouble();\n        System.out.print(\"Enter non-negative integer exponent n: \");\n        int n = sc.nextInt();\n\n        if (n < 0) {\n            System.out.println(\"Exponent must be non-negative.\");\n        } else {\n            double result = 1.0;\n            for (int i = 1; i <= n; i++) {\n                result *= x;\n            }\n            System.out.println(x + \" ^ \" + n + \" = \" + result);\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Multiply result by x exactly n times (handles n = 0 naturally -> 1.0).",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

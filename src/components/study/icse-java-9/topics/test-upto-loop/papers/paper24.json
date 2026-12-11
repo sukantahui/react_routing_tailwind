@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-24",
+  "title": "ICSE Class IX Test Paper 24 — Pre-Term Revision IV: Numeric Promotion, Cyber Cafe Slabs & Tech/Happy Check",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. In `(byte b1 = 10; byte b2 = 20;)` what is the data type of `(b1 + b2)`?\n(a) `byte`\n(b) `short`\n(c) `int`\n(d) `long`",
+          "answer": "**Correct Answer: (c) `int`**\n\n**Explanation:** In Java, arithmetic on `byte`, `short`, and `char` operands promotes them automatically to `int`!",
+          "hint": "Small integer arithmetic promotes to int.",
+          "marks": 1
+        },
+        {
+          "q": "2. What is the output of `System.out.println(\"5 + 2 = \" + 5 + 2);`?\n(a) `5 + 2 = 7`\n(b) `5 + 2 = 52`\n(c) `7 = 52`\n(d) Compile error",
+          "answer": "**Correct Answer: (b) `5 + 2 = 52`**\n\n**Explanation:** Since a `String` appears on the left, both `+ 5` and `+ 2` act as string concatenation.",
+          "hint": "Need parentheses (5 + 2) for arithmetic.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which operator has LOWER precedence than relational (`<`, `>`) operators?\n(a) `*`\n(b) `++`\n(c) `&&`\n(d) `%`",
+          "answer": "**Correct Answer: (c) `&&`**\n\n**Explanation:** Relational comparisons finish before `&&` combines their boolean outcomes.",
+          "hint": "Compare x > 0 && x < 10.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is printed if `int n = 10;` executes `do { n -= 3; } while (n > 5); System.out.print(n);`?\n(a) `7`\n(b) `4`\n(c) `1`\n(d) `10`",
+          "answer": "**Correct Answer: (b) `4`**\n\n**Explanation:** Pass 1: `n` becomes `7` (`7 > 5` true); Pass 2: `n` becomes `4` (`4 > 5` false -> stops).",
+          "hint": "10 -> 7 -> 4.",
+          "marks": 1
+        },
+        {
+          "q": "5. A variable declared inside the body of a `while` loop can be accessed:\n(a) Throughout the whole program\n(b) Anywhere inside `main()`\n(c) Only inside that `while` block\n(d) Only before the loop",
+          "answer": "**Correct Answer: (c) Only inside that `while` block**\n\n**Explanation:** Java variables follow block scope `{ ... }`.",
+          "hint": "Block-level scope.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output:\n```java\nint x = 100;\nfor (int i = 1; i <= 3; i++) {\n    x = x / 2;\n    if (x < 30) break;\n}\nSystem.out.println(x);\n```",
+          "answer": "**Output:** `25`\n\n**Dry Run:** `i=1`: `x = 50` (`<30` false); `i=2`: `x = 25` (`<30` true -> `break`).",
+          "hint": "Stops right after 25.",
+          "marks": 2
+        },
+        {
+          "q": "2. Rewrite using nested `if-else`:\n```java\nString tag = (x > 0) ? ((x % 2 == 0) ? \"PE\" : \"PO\") : \"NP\";\n```",
+          "answer": "```java\nString tag;\nif (x > 0) {\n    if (x % 2 == 0)\n        tag = \"PE\";\n    else\n        tag = \"PO\";\n} else {\n    tag = \"NP\";\n}\n```",
+          "hint": "Two-level if-else.",
+          "marks": 2
+        },
+        {
+          "q": "3. Trace the output:\n```java\nint a = 0;\nfor (int i = 1; i <= 5; i += 2) {\n    for (int j = 1; j <= i; j += 2) {\n        a++;\n    }\n}\nSystem.out.println(a);\n```",
+          "answer": "**Output:** `6`\n\n**Dry Run:** `i=1` -> `j=1` (1); `i=3` -> `j=1,3` (2); `i=5` -> `j=1,3,5` (3). Total `a = 1 + 2 + 3 = 6`.",
+          "hint": "1 + 2 + 3.",
+          "marks": 2
+        },
+        {
+          "q": "4. Explain what is wrong with `float avg = (5 + 6) / 2;` if the exact average `5.5` is expected, and fix it.",
+          "answer": "**Issue:** `(5 + 6) / 2` divides `11` by `2` using **integer division**, producing `5`, which becomes `5.0f` instead of `5.5f`.\n**Fix:** Divide by `2.0f`: `float avg = (5 + 6) / 2.0f;` (or `5.5f`).",
+          "hint": "Make divisor a float literal 2.0f.",
+          "marks": 2
+        },
+        {
+          "q": "5. State the difference between `nextInt()` and `nextDouble()` of the `Scanner` class.",
+          "answer": "**`nextInt()`:** Reads the next token from input as a whole 32-bit `int` (throws `InputMismatchException` if decimal/text entered).\n**`nextDouble()`:** Reads an integer or floating-point decimal token as a 64-bit `double`.",
+          "hint": "Whole integer vs decimal double input.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to check whether a **4-digit** integer is a **Tech Number** (a number with an even number of digits that, when split into two equal halves, satisfies `(leftHalf + rightHalf)² == n`, e.g., `3025`: `(30 + 25)² = 55² = 3025`).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class TechNumber4Digit {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a 4-digit integer: \");\n        int n = sc.nextInt();\n\n        if (n >= 1000 && n <= 9999) {\n            int firstHalf = n / 100;\n            int secondHalf = n % 100;\n            int sum = firstHalf + secondHalf;\n            if (sum * sum == n)\n                System.out.println(n + \" is a Tech Number!\");\n            else\n                System.out.println(n + \" is NOT a Tech Number.\");\n        } else {\n            System.out.println(\"Please enter a valid 4-digit integer.\");\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Divide by 100 for left two digits and % 100 for right two digits.",
+          "marks": 5
+        },
+        {
+          "q": "A cyber cafe charges browsing time `mins` (in minutes):\n- Up to `60 mins`: `Rs. 20` (minimum charge)\n- Next `60 mins` (`61–120`): `Rs. 0.50 / min` extra\n- Beyond `120 mins`: `Rs. 0.75 / min` extra\nWrite a Java program to input `mins` and display the exact bill.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class CyberCafeBill {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter browsing time in minutes: \");\n        int mins = sc.nextInt();\n\n        if (mins <= 0) {\n            System.out.println(\"Invalid minutes.\");\n        } else {\n            double bill;\n            if (mins <= 60) {\n                bill = 20.0;\n            } else if (mins <= 120) {\n                bill = 20.0 + (mins - 60) * 0.50;\n            } else {\n                bill = 20.0 + (60 * 0.50) + (mins - 120) * 0.75;\n            }\n            System.out.println(\"Total Cyber Cafe Bill = Rs. \" + bill);\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Base Rs. 20 covers first 60 minutes.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

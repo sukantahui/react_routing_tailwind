@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-28",
+  "title": "ICSE Class IX Test Paper 28 — Challenge III: Ternary Chains, Loop Jumps, Courier switch & Prime Factors",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. Which of the following stores the largest decimal precision?\n(a) `float`\n(b) `long`\n(c) `double`\n(d) `short`",
+          "answer": "**Correct Answer: (c) `double`**\n\n**Explanation:** `double` offers ~15–16 decimal digits of precision.",
+          "hint": "64-bit IEEE 754.",
+          "marks": 1
+        },
+        {
+          "q": "2. What is the output of `System.out.println(2 + 3 * 4 / 2 - 1);`?\n(a) `9`\n(b) `7`\n(c) `5`\n(d) `1`",
+          "answer": "**Correct Answer: (b) `7`**\n\n**Explanation:** `3 * 4 = 12`, `12 / 2 = 6`, `2 + 6 - 1 = 7`.",
+          "hint": "2 + 6 - 1.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which statement is INVALID inside a `switch (char ch)` block?\n(a) `case 'x':`\n(b) `case 120:`\n(c) `case ch == 'x':`\n(d) `default:`",
+          "answer": "**Correct Answer: (c) `case ch == 'x':`**\n\n**Explanation:** `case` labels take constant values, never boolean expressions.",
+          "hint": "Boolean condition is invalid in a char case label.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is printed by:\n```java\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) break;\n    System.out.print(i);\n}\n``` \n(a) `135`\n(b) `1`\n(c) `12`\n(d) `24`",
+          "answer": "**Correct Answer: (b) `1`**\n\n**Explanation:** Prints `1`; on `i = 2`, `2 % 2 == 0` triggers `break` and exits immediately.",
+          "hint": "break exits at i = 2.",
+          "marks": 1
+        },
+        {
+          "q": "5. If `int a = 5;`, what does `System.out.print(a == 5);` display?\n(a) `5`\n(b) `1`\n(c) `true`\n(d) `a == 5`",
+          "answer": "**Correct Answer: (c) `true`**\n\n**Explanation:** Equality check evaluates to boolean `true`.",
+          "hint": "Boolean literal.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output:\n```java\nint a = 1, b = 2, c = 3;\nint r = (a > b) ? a : ((b > c) ? b : c);\nSystem.out.println(r);\n```",
+          "answer": "**Output:** `3`\n\n**Explanation:** `1 > 2` false -> evaluates `2 > 3` (false) -> selects `c = 3` (largest of 3 numbers).",
+          "hint": "Finds maximum of a, b, c.",
+          "marks": 2
+        },
+        {
+          "q": "2. Convert the `while` loop into a `do-while` loop:\n```java\nint i = 2;\nwhile (i <= 8) {\n    System.out.print(i + \" \");\n    i += 2;\n}\n```",
+          "answer": "```java\nint i = 2;\ndo {\n    System.out.print(i + \" \");\n    i += 2;\n} while (i <= 8);\n```",
+          "hint": "Prints 2 4 6 8.",
+          "marks": 2
+        },
+        {
+          "q": "3. Trace the output:\n```java\nint count = 0;\nfor (int i = 10; i <= 30; i += 5) {\n    if (i == 20) continue;\n    count += i;\n}\nSystem.out.println(count);\n```",
+          "answer": "**Output:** `80`\n\n**Dry Run:** `10 + 15 + (skip 20) + 25 + 30 = 80`.",
+          "hint": "10 + 15 + 25 + 30.",
+          "marks": 2
+        },
+        {
+          "q": "4. Spot the bug in:\n```java\nchar ch = 'a';\nif (ch >= 'A' || ch <= 'Z') {\n    System.out.println(\"Uppercase!\");\n}\n```",
+          "answer": "**Bug:** Using `||` instead of `&&` makes `(ch >= 'A' || ch <= 'Z')` true for EVERY character (since `'a' >= 'A'` is `true`!).\n**Fix:** Change `||` to `&&`: `if (ch >= 'A' && ch <= 'Z')`.",
+          "hint": "Ranges require &&, not ||.",
+          "marks": 2
+        },
+        {
+          "q": "5. List the four integer primitive types in Java in increasing order of bit size.",
+          "answer": "**Order:** `byte` (8 bits / 1 byte) → `short` (16 bits / 2 bytes) → `int` (32 bits / 4 bytes) → `long` (64 bits / 8 bytes).",
+          "hint": "1, 2, 4, 8 bytes.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to input a positive integer `n` (`n > 1`) and print all its **prime factors** using a `for` / `while` loop. (Example: `36` -> `2 2 3 3` or unique factors `2 3` — clearly print repeated prime factorization `2 × 2 × 3 × 3`).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PrimeFactors {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter an integer (> 1): \");\n        int n = sc.nextInt();\n\n        if (n <= 1) {\n            System.out.println(\"No prime factors.\");\n        } else {\n            int temp = n;\n            System.out.print(\"Prime factors of \" + n + \": \");\n            for (int d = 2; d <= temp; d++) {\n                while (temp % d == 0) {\n                    System.out.print(d + \" \");\n                    temp /= d;\n                }\n            }\n            System.out.println();\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Divide out each factor d completely with while (temp % d == 0).",
+          "marks": 5
+        },
+        {
+          "q": "An international shipping app prices deliveries using region code (`1` = Asia `Rs. 400/kg`, `2` = Europe `Rs. 750/kg`, `3` = Americas `Rs. 900/kg`) and parcel weight `w` (`kg`). If `w > 10 kg`, apply a `12%` bulk freight discount. Write a Java program using `switch` + `if`.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class InternationalCourier {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"Regions: 1. Asia  2. Europe  3. Americas\");\n        System.out.print(\"Enter region code: \");\n        int region = sc.nextInt();\n        System.out.print(\"Enter parcel weight (kg): \");\n        double w = sc.nextDouble();\n\n        double rate;\n        switch (region) {\n            case 1: rate = 400.0; break;\n            case 2: rate = 750.0; break;\n            case 3: rate = 900.0; break;\n            default:\n                System.out.println(\"Invalid region code.\");\n                sc.close();\n                return;\n        }\n\n        double total = w * rate;\n        if (w > 10.0) {\n            total *= 0.88;\n            System.out.println(\"12% Bulk Freight Discount applied!\");\n        }\n        System.out.println(\"Total Shipping Charge = Rs. \" + total);\n        sc.close();\n    }\n}\n```",
+          "hint": "Use switch for rate per kg, then check w > 10 for 12% discount.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

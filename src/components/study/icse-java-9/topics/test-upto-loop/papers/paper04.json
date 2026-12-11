@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-04",
+  "title": "ICSE Class IX Test Paper 4 — ASCII char Casting, else-if Slabs, switch Fall-Through & do-while",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. What is the ASCII value range for lowercase English letters `'a'` to `'z'`?\n(a) 65 to 90\n(b) 48 to 57\n(c) 97 to 122\n(d) 90 to 115",
+          "answer": "**Correct Answer: (c) 97 to 122**\n\n**Explanation:** `'A'`–`'Z'` is `65`–`90`, `'0'`–`'9'` is `48`–`57`, and `'a'`–`'z'` is `97`–`122`.",
+          "hint": "a is 97, add 25 for z.",
+          "marks": 1
+        },
+        {
+          "q": "2. Which conversion happens automatically without a cast operator?\n(a) `double` to `int`\n(b) `int` to `byte`\n(c) `char` to `int`\n(d) `long` to `short`",
+          "answer": "**Correct Answer: (c) `char` to `int`**\n\n**Explanation:** `char` (16-bit unsigned) implicitly widens to `int` (32-bit signed). The others are narrowing conversions.",
+          "hint": "From smaller range to int.",
+          "marks": 1
+        },
+        {
+          "q": "3. In a `switch` statement, where is `default` allowed to appear?\n(a) Only at the end\n(b) Only at the beginning\n(c) Anywhere inside the switch block\n(d) Only if there are 3 or more cases",
+          "answer": "**Correct Answer: (c) Anywhere inside the switch block**\n\n**Explanation:** Although customarily placed at the bottom, `default:` can legally be placed anywhere inside the `switch` block (just remember `break` if not last).",
+          "hint": "Java places no positional restriction on default.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the output of `System.out.println(Math.pow(2, 3) + Math.sqrt(16));`?\n(a) `12`\n(b) `12.0`\n(c) `10.0`\n(d) `14.0`",
+          "answer": "**Correct Answer: (b) `12.0`**\n\n**Explanation:** Both `Math.pow(2, 3)` (`8.0`) and `Math.sqrt(16)` (`4.0`) return `double` values. `8.0 + 4.0 = 12.0`.",
+          "hint": "Math methods return double.",
+          "marks": 1
+        },
+        {
+          "q": "5. Which statement about `do-while` syntax in Java is TRUE?\n(a) No semicolon after `while(condition)`\n(b) Requires a semicolon `;` after `while(condition)`\n(c) Condition is tested at the top\n(d) Cannot use `break` inside it",
+          "answer": "**Correct Answer: (b) Requires a semicolon `;` after `while(condition)`**\n\n**Explanation:** `do { ... } while (cond);` MUST end with a semicolon after the closing parenthesis.",
+          "hint": "Look at the end of do { } while (...);",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output of the `switch` with fall-through:\n```java\nchar grade = 'B';\nswitch (grade) {\n    case 'A': System.out.print(\"Excel \");\n    case 'B': System.out.print(\"Good \");\n    case 'C': System.out.print(\"Pass \"); break;\n    default: System.out.print(\"Retry\");\n}\n```",
+          "answer": "**Output:** `Good Pass `\n\n**Explanation:** Case `'B'` matches and prints `\"Good \"`. Since there is no `break` after case `'B'`, execution falls through into case `'C'` printing `\"Pass \"`, then hits `break`.",
+          "hint": "Trace from matching case 'B' until break.",
+          "marks": 2
+        },
+        {
+          "q": "2. Convert the following `while` loop into a `do-while` loop and state what changes if `n = 0` initially:\n```java\nint i = 1;\nwhile (i <= n) {\n    System.out.println(i);\n    i++;\n}\n```",
+          "answer": "**`do-while` Form:**\n```java\nint i = 1;\ndo {\n    System.out.println(i);\n    i++;\n} while (i <= n);\n```\n**Difference when `n = 0`:** The original `while` loop prints nothing (`0` runs), whereas `do-while` executes once and prints `1` before checking `2 <= 0`.",
+          "hint": "do-while runs at least once regardless of condition.",
+          "marks": 2
+        },
+        {
+          "q": "3. Give the output:\n```java\nchar c = 'd';\nchar u = (char) (c - 32);\nSystem.out.println(c + \" -> \" + u);\n```",
+          "answer": "**Output:** `d -> D`\n\n**Explanation:** `'d'` is ASCII `100`. `100 - 32 = 68`, which is the ASCII code of `'D'`.",
+          "hint": "Difference between lowercase and uppercase ASCII letters is 32.",
+          "marks": 2
+        },
+        {
+          "q": "4. Find the output:\n```java\nint x = 15, y = 20;\nif (x > 10)\n    if (y > 25)\n        System.out.println(\"One\");\n    else\n        System.out.println(\"Two\");\n```",
+          "answer": "**Output:** `Two`\n\n**Explanation:** By the dangling-else rule in Java, `else` always pairs with the **nearest unmatched `if`** (`if (y > 25)`). Since `15 > 10` is true and `20 > 25` is false, `\"Two\"` is printed.",
+          "hint": "Dangling else binds to inner if(y > 25).",
+          "marks": 2
+        },
+        {
+          "q": "5. Write a Java expression to test whether a character variable `ch` is an **uppercase vowel**.",
+          "answer": "**Java Boolean Expression:**\n```java\n(ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')\n```",
+          "hint": "Compare ch against A, E, I, O, U using logical OR (||).",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "A courier service charges parcels based on weight `w` (in kg) using an `if-else-if` ladder:\n- First `5 kg`: `Rs. 100` (flat)\n- Next `5 kg` (`> 5` and `<= 10`): `Rs. 15` per extra kg\n- Above `10 kg`: `Rs. 25` per extra kg beyond 10 kg\nWrite a Java program to input weight `w` and display the total courier charge.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class CourierCharges {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter parcel weight (kg): \");\n        double w = sc.nextDouble();\n        double bill;\n\n        if (w <= 0) {\n            System.out.println(\"Invalid weight.\");\n            sc.close();\n            return;\n        } else if (w <= 5) {\n            bill = 100.0;\n        } else if (w <= 10) {\n            bill = 100.0 + (w - 5) * 15.0;\n        } else {\n            bill = 100.0 + (5 * 15.0) + (w - 10) * 25.0;\n        }\n\n        System.out.println(\"Total Courier Charge = Rs. \" + bill);\n        sc.close();\n    }\n}\n```",
+          "hint": "Slab calculation builds cumulatively on previous slabs.",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program using a `do-while` loop to keep accepting integers from the user until the user enters `0`, and then display the **count of positive numbers**, **count of negative numbers**, and **overall sum**.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SentinelStats {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n, posCount = 0, negCount = 0, sum = 0;\n\n        do {\n            System.out.print(\"Enter integer (0 to stop): \");\n            n = sc.nextInt();\n            if (n > 0) {\n                posCount++;\n                sum += n;\n            } else if (n < 0) {\n                negCount++;\n                sum += n;\n            }\n        } while (n != 0);\n\n        System.out.println(\"Positive count = \" + posCount);\n        System.out.println(\"Negative count = \" + negCount);\n        System.out.println(\"Total sum = \" + sum);\n        sc.close();\n    }\n}\n```",
+          "hint": "Use do-while (n != 0) and do not count 0 as positive or negative.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

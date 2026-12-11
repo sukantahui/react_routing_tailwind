@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-18",
+  "title": "ICSE Class IX Test Paper 18 — Postfix Assignment Nuances, Movie Ticket Slabs & Pronic Number",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. What is the output of `int x = 5; x = x++; System.out.println(x);`?\n(a) `6`\n(b) `5`\n(c) `7`\n(d) Compile error",
+          "answer": "**Correct Answer: (b) `5`**\n\n**Explanation:** `x++` saves old value `5`, increments `x` to `6`, and then assignment `x = ...` overwrites `x` back with `5`!",
+          "hint": "Classic Java postfix self-assignment trap.",
+          "marks": 1
+        },
+        {
+          "q": "2. Which type can store `3.141592653589793` without losing 15 digits of precision?\n(a) `float`\n(b) `int`\n(c) `double`\n(d) `long`",
+          "answer": "**Correct Answer: (c) `double`**\n\n**Explanation:** `double` provides ~15 decimal digits of precision (`float` provides ~7).",
+          "hint": "64-bit floating point.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which keyword jumps back to the condition check of a `while` loop?\n(a) `break`\n(b) `continue`\n(c) `switch`\n(d) `goto`",
+          "answer": "**Correct Answer: (b) `continue`**\n\n**Explanation:** `continue` immediately jumps to the `while` condition check (or `for` update).",
+          "hint": "Also watch for infinite loops if update was placed after continue!",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the output of `System.out.println('A' == 65);`?\n(a) `false`\n(b) `true`\n(c) `65`\n(d) Compile error",
+          "answer": "**Correct Answer: (b) `true`**\n\n**Explanation:** Java promotes `char 'A'` to `int` (`65`), and `65 == 65` evaluates to `true`.",
+          "hint": "Char widens to ASCII int during comparison.",
+          "marks": 1
+        },
+        {
+          "q": "5. What will `for (int i = 5; i >= 1; i--) System.out.print(i);` print?\n(a) `12345`\n(b) `5432`\n(c) `54321`\n(d) `543210`",
+          "answer": "**Correct Answer: (c) `54321`**\n\n**Explanation:** Counts backwards from `5` down to `1` inclusive.",
+          "hint": "Condition is i >= 1.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output:\n```java\nint a = 10;\nif (a > 5)\n    if (a < 8)\n        System.out.print(\"X\");\n    else\n        System.out.print(\"Y\");\nelse\n    System.out.print(\"Z\");\n```",
+          "answer": "**Output:** `Y`\n\n**Explanation:** `10 > 5` is `true`, enters outer `if`. Inner `10 < 8` is `false`, so inner `else` prints `\"Y\"`.",
+          "hint": "Both if statements have matching else clauses.",
+          "marks": 2
+        },
+        {
+          "q": "2. Rewrite the `for` loop as a `do-while` loop:\n```java\nfor (int k = 10; k <= 30; k += 10) {\n    System.out.println(k);\n}\n```",
+          "answer": "```java\nint k = 10;\ndo {\n    System.out.println(k);\n    k += 10;\n} while (k <= 30);\n```",
+          "hint": "10 <= 30 holds on start, so do-while matches.",
+          "marks": 2
+        },
+        {
+          "q": "3. Find the output of:\n```java\nint sum = 0;\nfor (int i = 1; i <= 4; i++) {\n    sum += (i * (i + 1));\n}\nSystem.out.println(sum);\n```",
+          "answer": "**Output:** `40`\n\n**Dry Run:** `1*2 + 2*3 + 3*4 + 4*5 = 2 + 6 + 12 + 20 = 40`.",
+          "hint": "2 + 6 + 12 + 20.",
+          "marks": 2
+        },
+        {
+          "q": "4. Correct the two errors in this snippet:\n```java\nint grade = 2;\nswitch (grade) {\n    case 1: System.out.println(\"Gold\"); break\n    case 2: System.out.println(\"Silver\"); break;\n    default System.out.println(\"Bronze\");\n}\n```",
+          "answer": "**Errors & Fixes:**\n1. Missing semicolon after `break` in `case 1` -> `break;`.\n2. Missing colon after `default` -> `default:`.",
+          "hint": "Check punctuation on break and default.",
+          "marks": 2
+        },
+        {
+          "q": "5. Define **type coercion** and contrast it briefly with explicit type casting.",
+          "answer": "**Type Coercion (Implicit Promotion):** Automatic conversion by Java during mixed-mode arithmetic or assignment from narrower to wider type (e.g., `int + double -> double`).\n**Explicit Casting:** Manual `(targetType)` syntax written by the programmer to convert incompatible or narrower types (e.g., `(int) 4.9`).",
+          "hint": "Automatic promotion vs programmer-specified (type).",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to check whether a given integer `n` is a **Pronic Number** (product of two consecutive integers: `n = k * (k + 1)`, e.g., `6 = 2 * 3`, `12 = 3 * 4`, `42 = 6 * 7`).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PronicNumber {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a non-negative integer: \");\n        int n = sc.nextInt();\n\n        boolean isPronic = false;\n        for (int k = 0; k * (k + 1) <= n; k++) {\n            if (k * (k + 1) == n) {\n                isPronic = true;\n                System.out.println(n + \" = \" + k + \" * \" + (k + 1) + \" (Pronic Number)\");\n                break;\n            }\n        }\n\n        if (!isPronic)\n            System.out.println(n + \" is NOT a Pronic Number.\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Loop k from 0 upward until k*(k+1) > n.",
+          "marks": 5
+        },
+        {
+          "q": "A multiplex sells movie tickets at base price `Rs. 250` per ticket (`qty` tickets). Discounts apply on total bill before tax:\n- `1–2` tickets: `0%` discount\n- `3–5` tickets: `10%` discount\n- `6` or more tickets: `20%` discount\nThen add `18% GST` on the discounted amount. Write a Java program to input `qty` and display ticket total, discount, GST, and final amount.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class MovieTickets {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter number of tickets: \");\n        int qty = sc.nextInt();\n\n        if (qty <= 0) {\n            System.out.println(\"Invalid ticket quantity.\");\n            sc.close();\n            return;\n        }\n\n        double baseTotal = qty * 250.0;\n        double discRate = (qty >= 6) ? 0.20 : (qty >= 3) ? 0.10 : 0.0;\n        double discount = baseTotal * discRate;\n        double afterDisc = baseTotal - discount;\n        double gst = afterDisc * 0.18;\n        double net = afterDisc + gst;\n\n        System.out.println(\"Base Amount = Rs. \" + baseTotal);\n        System.out.println(\"Discount = Rs. \" + discount);\n        System.out.println(\"GST (18%) = Rs. \" + gst);\n        System.out.println(\"Final Payable = Rs. \" + net);\n        sc.close();\n    }\n}\n```",
+          "hint": "Compute GST on the discounted price, not base price.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

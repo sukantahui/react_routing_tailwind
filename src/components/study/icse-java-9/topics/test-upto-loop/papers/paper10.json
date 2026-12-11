@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-10",
+  "title": "ICSE Class IX Test Paper 10 — Narrowing Cast Pitfalls, Quadratic Nature, Seasonal switch & Armstrong Check",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. What happens when you assign `byte b = 130;` without a cast in Java?\n(a) `b` stores `130`\n(b) `b` wraps to `-126`\n(c) Compile-time error (`possible lossy conversion from int to byte`)\n(d) Runtime exception",
+          "answer": "**Correct Answer: (c) Compile-time error (`possible lossy conversion from int to byte`)**\n\n**Explanation:** `130` is outside `byte` range (`-128..127`), so Java rejects direct assignment without an explicit `(byte)` cast.",
+          "hint": "Wrap-around happens with an explicit cast (byte)130, not direct assignment.",
+          "marks": 1
+        },
+        {
+          "q": "2. In `ax^2 + bx + c = 0`, what is the Java expression for discriminant `D = b^2 - 4ac`?\n(a) `b * 2 - 4 * a * c`\n(b) `(b * b) - (4 * a * c)`\n(c) `b^2 - 4ac`\n(d) `Math.sqrt(b*b - 4*a*c)`",
+          "answer": "**Correct Answer: (b) `(b * b) - (4 * a * c)`**\n\n**Explanation:** In Java `^` is bitwise XOR, not exponentiation; multiplication requires explicit `*`.",
+          "hint": "Java uses * for multiplication and ^ is NOT power.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which `switch` statement selector compiles validly in Java?\n(a) `boolean ok`\n(b) `float rate`\n(c) `long id`\n(d) `byte level`",
+          "answer": "**Correct Answer: (d) `byte level`**\n\n**Explanation:** `byte`, `short`, `int`, `char`, `String` (and enums) are permitted in `switch`; `boolean`, `float`, `double`, and `long` are not.",
+          "hint": "byte widens implicitly to int.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the output of `System.out.println(1 + 2 * 3 - 4 / 2);`?\n(a) `2`\n(b) `5`\n(c) `3`\n(d) `7`",
+          "answer": "**Correct Answer: (b) `5`**\n\n**Explanation:** Precedence runs `*` and `/` first: `1 + 6 - 2 = 5`.",
+          "hint": "1 + 6 - 2.",
+          "marks": 1
+        },
+        {
+          "q": "5. How many iterations does `for (int i = 10; i < 10; i++)` perform?\n(a) 0\n(b) 1\n(c) 9\n(d) 10",
+          "answer": "**Correct Answer: (a) 0**\n\n**Explanation:** `10 < 10` is `false` on entry, so the body never runs.",
+          "hint": "Condition tested before first iteration.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output:\n```java\nint a = 3;\nfor (int i = 1; i <= 4; i++) {\n    a += i;\n    if (i == 3) break;\n}\nSystem.out.println(a);\n```",
+          "answer": "**Output:** `9`\n\n**Dry Run:**\n- `i=1`: `a = 3 + 1 = 4`\n- `i=2`: `a = 4 + 2 = 6`\n- `i=3`: `a = 6 + 3 = 9`, then `break` stops the loop.",
+          "hint": "a is updated BEFORE checking if (i == 3) break.",
+          "marks": 2
+        },
+        {
+          "q": "2. Write an `if-else-if` ladder that takes integer `month` (`1–12`) and prints `\"Winter\"` (`12, 1, 2`), `\"Spring/Summer\"` (`3–6`), `\"Monsoon\"` (`7–9`), or `\"Autumn\"` (`10–11`).",
+          "answer": "```java\nif (month == 12 || month == 1 || month == 2)\n    System.out.println(\"Winter\");\nelse if (month >= 3 && month <= 6)\n    System.out.println(\"Spring/Summer\");\nelse if (month >= 7 && month <= 9)\n    System.out.println(\"Monsoon\");\nelse if (month >= 10 && month <= 11)\n    System.out.println(\"Autumn\");\nelse\n    System.out.println(\"Invalid Month\");\n```",
+          "hint": "Validate out-of-range months in final else.",
+          "marks": 2
+        },
+        {
+          "q": "3. Evaluate the expression step by step when `p = 4, q = 5`:\n```java\nint z = p++ * 2 + --q * 3;\n```",
+          "answer": "**Answer:** `z = 20` (with `p = 5, q = 4`)\n\n**Explanation:** `p++` yields `4` (`4 * 2 = 8`), `p` becomes `5`. `--q` decrements `q` to `4` (`4 * 3 = 12`). Total `z = 8 + 12 = 20`.",
+          "hint": "8 + 12.",
+          "marks": 2
+        },
+        {
+          "q": "4. Find the output of:\n```java\nint i = 1, s = 0;\ndo {\n    s += i;\n    i += 2;\n} while (i <= 7);\nSystem.out.println(s);\n```",
+          "answer": "**Output:** `16`\n\n**Dry Run:** Adds odd values `1 + 3 + 5 + 7 = 16`. When `i` becomes `9`, `9 <= 7` is false.",
+          "hint": "Sum of first 4 odd numbers.",
+          "marks": 2
+        },
+        {
+          "q": "5. Differentiate between `break` inside a `switch` and `break` inside a `for` loop.",
+          "answer": "**1. Inside `switch`:** Exits the `switch` block immediately to stop fall-through into lower cases (does not terminate an enclosing loop unless placed in the loop outside `switch`).\n**2. Inside `for` loop:** Immediately terminates the enclosing loop and transfers control to the statement right after the loop.",
+          "hint": "Each break exits only its innermost switch or loop.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to input coefficients `a, b, c` (`a != 0`) of a quadratic equation `ax² + bx + c = 0`, compute the discriminant `d = b² - 4ac`, and display whether roots are:\n- **Real and Distinct** (also print both roots)\n- **Real and Equal** (print the equal root)\n- **Imaginary / No Real Roots**",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class QuadraticNature {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter coefficients a, b, c: \");\n        double a = sc.nextDouble();\n        double b = sc.nextDouble();\n        double c = sc.nextDouble();\n\n        if (a == 0) {\n            System.out.println(\"Not a quadratic equation (a cannot be 0).\");\n        } else {\n            double d = b * b - 4 * a * c;\n            if (d > 0) {\n                double r1 = (-b + Math.sqrt(d)) / (2 * a);\n                double r2 = (-b - Math.sqrt(d)) / (2 * a);\n                System.out.println(\"Real and Distinct Roots: \" + r1 + \", \" + r2);\n            } else if (d == 0) {\n                double r = -b / (2 * a);\n                System.out.println(\"Real and Equal Roots: \" + r);\n            } else {\n                System.out.println(\"Imaginary Roots (No Real Roots).\");\n            }\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Branch on d > 0, d == 0, else (d < 0).",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program to check whether a given 3-digit positive integer `n` is an **Armstrong number** (sum of cubes of its digits equals the number itself, e.g., `153 = 1³ + 5³ + 3³`).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class ArmstrongCheck {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a 3-digit integer: \");\n        int n = sc.nextInt();\n\n        int temp = n, sum = 0;\n        while (temp > 0) {\n            int d = temp % 10;\n            sum += (d * d * d);\n            temp /= 10;\n        }\n\n        if (sum == n)\n            System.out.println(n + \" is an Armstrong Number.\");\n        else\n            System.out.println(n + \" is NOT an Armstrong Number.\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Add d*d*d for each digit and compare against original n.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

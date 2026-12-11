@@ -224,6 +224,54 @@
           ]
         }
       ]
+    },
+    {
+      "segmentId": "question-paper",
+      "title": "Question Paper",
+      "level": "Assessment (25 Marks Each)",
+      "modules": [
+        {
+          "moduleId": "test-upto-loop",
+          "slug": "test-upto-loop",
+          "title": "Test Upto Loop (Data Types, if, switch & Loops — 30 Papers)",
+          "level": "Assessment",
+          "difficulty": "Beginner to Intermediate",
+          "estimatedHours": 25,
+          "summary": "30 complete 25-mark ICSE Class IX Java test papers covering Values & Data Types, Type Casting, Operators, if-else, switch-case, and for / while / do-while loops with step-by-step solutions revealable on demand.",
+          "topics": [
+            "Test Paper 1 — Fundamentals of Data Types, if-else, switch & Counting Loops",
+            "Test Paper 2 — Primitive Ranges, Type Conversion, Nested if & Summation Loops",
+            "Test Paper 3 — Operators Precedence, Ternary vs if, Menu switch & while Loops",
+            "Test Paper 4 — ASCII char Casting, else-if Slabs, switch Fall-Through & do-while",
+            "Test Paper 5 — Unary ++/--, Dangling else, break/continue & Digit Loops",
+            "Test Paper 6 — Mixed Expressions, Switch Shapes, Power Loops & Multipliers",
+            "Test Paper 7 — Floating Precision vs int Division, Electricity Slabs & Prime Checking",
+            "Test Paper 8 — Short-Circuit Logic, Character/Vowel switch & Fibonacci Series",
+            "Test Paper 9 — Escape Sequences, Income/Bonus Slabs, Grade switch & Digit Loops",
+            "Test Paper 10 — Narrowing Cast Pitfalls, Quadratic Nature, Seasonal switch & Armstrong Check",
+            "Test Paper 11 — Default Values, Discount Slabs, Banking Menu switch & Alternating Series",
+            "Test Paper 12 — Compound Operators, Library Fine, Unit Converter switch & Perfect Number",
+            "Test Paper 13 — Logical vs Bitwise Hints, Parking Tariff, Unit Switch & Spy/Neon Check",
+            "Test Paper 14 — Character Arithmetic, Speed Fines, Vending switch & Niven Number",
+            "Test Paper 15 — Overflow Wrap-Around, Insurance Premium, Shape Switch & HCF/LCM Loops",
+            "Test Paper 16 — Semicolon Traps, Nested if Grading & Special (Krishnamurthy) Number",
+            "Test Paper 17 — Switch Constraints, Weight Slabs, Ternary Nesting & Duck Number Check",
+            "Test Paper 18 — Postfix Assignment Nuances, Movie Ticket Slabs & Pronic Number",
+            "Test Paper 19 — Modulo Rules, Railway Fare Slabs & Twin Prime Verification",
+            "Test Paper 20 — Entry vs Exit Loop Contrast, BMI Slabs & Composite/Fibonacci Mix",
+            "Test Paper 21 — Pre-Term Revision I: Data Types, Menu Geometry & Alternating Series",
+            "Test Paper 22 — Pre-Term Revision II: Type Compatibility, Hotel Slabs & Dudeney Number",
+            "Test Paper 23 — Pre-Term Revision III: Increment Chains, Train Class switch & Factorial Series",
+            "Test Paper 24 — Pre-Term Revision IV: Numeric Promotion, Cyber Cafe Slabs & Tech/Happy Check",
+            "Test Paper 25 — Pre-Term Revision V: De Morgan Logic, Recharge switch & Digit Frequency",
+            "Test Paper 26 — Challenge I: Precision Tracing, Utility Bill & Decimal-to-Binary Loop",
+            "Test Paper 27 — Challenge II: Fall-Through Traces, Scholarship Rules & Magic Number",
+            "Test Paper 28 — Challenge III: Ternary Chains, Loop Jumps, Courier switch & Prime Factors",
+            "Test Paper 29 — Challenge IV: Signed Overflow, Tax Slabs & Alternating Odd-Fraction Series",
+            "Test Paper 30 — Grand Mock Test: Complete Up-to-Loops ICSE Class IX Assessment"
+          ]
+        }
+      ]
     }
   ]
 }

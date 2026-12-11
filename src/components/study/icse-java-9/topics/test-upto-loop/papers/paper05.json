@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-05",
+  "title": "ICSE Class IX Test Paper 5 — Unary ++/--, Dangling else, break/continue & Digit Loops",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. Which of these is a reference (non-primitive) data type in Java?\n(a) `double`\n(b) `boolean`\n(c) `String`\n(d) `char`",
+          "answer": "**Correct Answer: (c) `String`**\n\n**Explanation:** `String` is a class in `java.lang`, making it a non-primitive / reference type. The 8 primitive types are `byte, short, int, long, float, double, char, boolean`.",
+          "hint": "Starts with a capital letter (it is a class).",
+          "marks": 1
+        },
+        {
+          "q": "2. What is the result of `boolean b = (5 > 3) && (10 < 5);`?\n(a) `true`\n(b) `false`\n(c) `1`\n(d) Compile error",
+          "answer": "**Correct Answer: (b) `false`**\n\n**Explanation:** `5 > 3` is `true`, `10 < 5` is `false`. Logical AND (`true && false`) evaluates to `false`.",
+          "hint": "&& requires both sides to be true.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which keyword skips the remaining statements of the current loop iteration and proceeds to the next iteration?\n(a) `break`\n(b) `return`\n(c) `continue`\n(d) `skip`",
+          "answer": "**Correct Answer: (c) `continue`**\n\n**Explanation:** `continue` skips the rest of the current loop pass and jumps to the loop update/condition step.",
+          "hint": "Jumps to next iteration without exiting loop.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the size of `double` in Java?\n(a) 2 bytes\n(b) 4 bytes\n(c) 8 bytes\n(d) 16 bytes",
+          "answer": "**Correct Answer: (c) 8 bytes**\n\n**Explanation:** `float` uses 4 bytes (32-bit IEEE 754) while `double` uses 8 bytes (64-bit IEEE 754).",
+          "hint": "Double precision = 64 bits.",
+          "marks": 1
+        },
+        {
+          "q": "5. How many times will `\"ICSE\"` be printed?\n```java\nint i = 5;\nwhile (i <= 10) {\n    if (i == 8) break;\n    System.out.println(\"ICSE\");\n    i++;\n}\n``` \n(a) 2 times\n(b) 3 times\n(c) 4 times\n(d) 6 times",
+          "answer": "**Correct Answer: (b) 3 times**\n\n**Explanation:** Prints for `i = 5, 6, 7`. When `i` becomes `8`, `break` immediately terminates the loop before printing.",
+          "hint": "Count i values before i == 8.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Evaluate `k` step by step:\n```java\nint m = 7, n = 2;\nint k = m++ * --n + m % 3;\nSystem.out.println(\"k=\" + k + \", m=\" + m + \", n=\" + n);\n```",
+          "answer": "**Output:** `k=9, m=8, n=1`\n\n**Dry Run:**\n- `m++` gives `7`, `m` becomes `8`.\n- `--n` decrements `n` to `1`, gives `1`.\n- `7 * 1 = 7`.\n- `m % 3 = 8 % 3 = 2`.\n- `k = 7 + 2 = 9`.",
+          "hint": "7 * 1 + 8 % 3.",
+          "marks": 2
+        },
+        {
+          "q": "2. Rewrite the following `switch` block using `else-if` statements:\n```java\nswitch (dir) {\n    case 'N': System.out.println(\"North\"); break;\n    case 'S': System.out.println(\"South\"); break;\n    default:  System.out.println(\"East/West\");\n}\n```",
+          "answer": "**Equivalent `else-if` Ladder:**\n```java\nif (dir == 'N') {\n    System.out.println(\"North\");\n} else if (dir == 'S') {\n    System.out.println(\"South\");\n} else {\n    System.out.println(\"East/West\");\n}\n```",
+          "hint": "Match each case using ==.",
+          "marks": 2
+        },
+        {
+          "q": "3. Trace the output:\n```java\nint x = 1, y = 10;\nwhile (x < y) {\n    System.out.print(x + \":\" + y + \" \");\n    x += 2;\n    y -= 2;\n}\n```",
+          "answer": "**Output:** `1:10 3:8 5:6 `\n\n**Dry Run:**\n- Pass 1 (`1<10`): prints `1:10 `, `x=3, y=8`\n- Pass 2 (`3<8`): prints `3:8 `, `x=5, y=6`\n- Pass 3 (`5<6`): prints `5:6 `, `x=7, y=4` -> `7<4` false.",
+          "hint": "x increases by 2, y decreases by 2 each step.",
+          "marks": 2
+        },
+        {
+          "q": "4. What is the difference between `=` and `==` in Java? Give an example where using `=` inside `if(...)` fails to compile.",
+          "answer": "**Difference:** `=` is the **assignment operator** (`a = 5;`), whereas `==` is the **equality comparison operator** returning `boolean` (`a == 5`).\n**Compile Error Example:** `if (a = 5)` fails to compile when `a` is an `int`, because `a = 5` evaluates to an `int` (not `boolean`) whereas `if` requires a `boolean` condition.",
+          "hint": "if conditions in Java strictly require boolean values.",
+          "marks": 2
+        },
+        {
+          "q": "5. Write a single Java statement using the ternary operator to compute `absDiff` as the positive difference `|p - q|` between two integers `p` and `q`.",
+          "answer": "```java\nint absDiff = (p >= q) ? (p - q) : (q - p);\n```",
+          "hint": "Subtract smaller from larger.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to input three sides `a, b, c` of a triangle, verify whether they form a **valid triangle**, and if valid, classify it as **Equilateral**, **Isosceles**, or **Scalene**.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class TriangleCheck {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter three sides a, b, c: \");\n        double a = sc.nextDouble();\n        double b = sc.nextDouble();\n        double c = sc.nextDouble();\n\n        if (a > 0 && b > 0 && c > 0 && (a + b > c) && (b + c > a) && (a + c > b)) {\n            if (a == b && b == c) {\n                System.out.println(\"Equilateral Triangle\");\n            } else if (a == b || b == c || a == c) {\n                System.out.println(\"Isosceles Triangle\");\n            } else {\n                System.out.println(\"Scalene Triangle\");\n            }\n        } else {\n            System.out.println(\"Invalid Triangle\");\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Triangle Inequality: sum of any two sides > third side.",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program to input a non-negative integer `N` (`0 <= N <= 20`) and display its **factorial** (`N!`) using a `for` loop, handling negative inputs safely with an `if` statement.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class FactorialProgram {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a non-negative integer N (<= 20): \");\n        int n = sc.nextInt();\n\n        if (n < 0) {\n            System.out.println(\"Factorial is undefined for negative numbers.\");\n        } else {\n            long fact = 1L;\n            for (int i = 1; i <= n; i++) {\n                fact *= i;\n            }\n            System.out.println(n + \"! = \" + fact);\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Initialize long fact = 1L and multiply by i from 1 to n.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

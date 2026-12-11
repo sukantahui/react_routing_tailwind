@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-29",
+  "title": "ICSE Class IX Test Paper 29 — Challenge IV: Signed Overflow, Tax Slabs & Alternating Odd-Fraction Series",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. What is the result of `short s = (short) 32768;`?\n(a) `32768`\n(b) `0`\n(c) `-32768`\n(d) `-1`",
+          "answer": "**Correct Answer: (c) `-32768`**\n\n**Explanation:** Maximum signed `short` is `32767`; casting `32768` wraps around to `-32768`.",
+          "hint": "32767 + 1 wraps to minimum 16-bit signed value.",
+          "marks": 1
+        },
+        {
+          "q": "2. What is printed by `System.out.println((double) 5 / 2 + 1);`?\n(a) `3.0`\n(b) `3.5`\n(c) `3`\n(d) `4.5`",
+          "answer": "**Correct Answer: (b) `3.5`**\n\n**Explanation:** `(double) 5 / 2 = 2.5`; `2.5 + 1 = 3.5`.",
+          "hint": "2.5 + 1.",
+          "marks": 1
+        },
+        {
+          "q": "3. In `if-else`, when should curly braces `{ }` ALWAYS be used?\n(a) Never needed\n(b) Whenever a branch contains two or more statements\n(c) Only on `else`\n(d) Only with `int` variables",
+          "answer": "**Correct Answer: (b) Whenever a branch contains two or more statements**\n\n**Explanation:** Without `{ }`, only the first statement belongs to `if`/`else`. (Best practice: use braces consistently!).",
+          "hint": "Multi-statement block.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the output of `int i = 0; while (++i <= 3) System.out.print(i);`?\n(a) `012`\n(b) `123`\n(c) `1234`\n(d) `0123`",
+          "answer": "**Correct Answer: (b) `123`**\n\n**Explanation:** Prefix `++i` updates first: checks `1<=3` (prints `1`), `2<=3` (prints `2`), `3<=3` (prints `3`), then `4<=3` (false).",
+          "hint": "++i increments before checking <= 3.",
+          "marks": 1
+        },
+        {
+          "q": "5. Which jump statement immediately ends the current `switch` case?\n(a) `continue`\n(b) `break`\n(c) `skip`\n(d) `default`",
+          "answer": "**Correct Answer: (b) `break`**\n\n**Explanation:** `break` stops fall-through out of `switch`.",
+          "hint": "Prevents falling through.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Evaluate `v` step by step (`int a = 9, b = 4;`):\n```java\nint v = a-- - --b + b++;\nSystem.out.println(v + \" \" + a + \" \" + b);\n```",
+          "answer": "**Output:** `9 8 4`\n\n**Dry Run:** `a--` uses `9` (`a=8`). `--b` sets `b=3` (`3`). `b++` uses `3` (`b=4`). So `v = 9 - 3 + 3 = 9`.",
+          "hint": "9 - 3 + 3.",
+          "marks": 2
+        },
+        {
+          "q": "2. Convert the following `for` loop to `do-while`:\n```java\nfor (int x = 1; x <= 16; x *= 2) {\n    System.out.print(x + \" \");\n}\n```",
+          "answer": "```java\nint x = 1;\ndo {\n    System.out.print(x + \" \");\n    x *= 2;\n} while (x <= 16);\n```",
+          "hint": "Prints 1 2 4 8 16.",
+          "marks": 2
+        },
+        {
+          "q": "3. Trace the `switch` output:\n```java\nint x = 10;\nswitch (x % 4) {\n    case 0: System.out.print(\"A\"); break;\n    case 1: System.out.print(\"B\"); break;\n    case 2: System.out.print(\"C\"); break;\n    default: System.out.print(\"D\");\n}\n```",
+          "answer": "**Output:** `C`\n\n**Explanation:** `10 % 4 = 2`, matching `case 2`.",
+          "hint": "Compute 10 % 4.",
+          "marks": 2
+        },
+        {
+          "q": "4. Find the output:\n```java\nint sum = 0;\nfor (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) continue;\n    if (i > 7) break;\n    sum += i;\n}\nSystem.out.println(sum);\n```",
+          "answer": "**Output:** `16`\n\n**Dry Run:** Odd values up to `7`: `1 + 3 + 5 + 7 = 16`; at `i = 9`, `9 > 7` breaks.",
+          "hint": "1 + 3 + 5 + 7.",
+          "marks": 2
+        },
+        {
+          "q": "5. Explain why `boolean` cannot be cast to `int` in Java (unlike C/C++).",
+          "answer": "**Answer:** Java is strictly strongly typed: `boolean` (`true`/`false`) is completely distinct from numeric types (`0`/`1`), so neither implicit conversion nor `(int) true` casting is allowed by the compiler.",
+          "hint": "Java enforces strict separation between boolean and numeric types.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to compute annual income tax for taxable income `inc`:\n- Up to `Rs. 2,50,000`: `Nil`\n- `Rs. 2,50,001` to `Rs. 5,00,000`: `5%` on amount exceeding `2,50,000`\n- `Rs. 5,00,001` to `Rs. 10,00,000`: `Rs. 12,500 + 20%` on amount exceeding `5,00,000`\n- Above `Rs. 10,00,000`: `Rs. 1,12,500 + 30%` on amount exceeding `10,00,000`\nDisplay calculated tax clearly.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class IncomeTaxSlab {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter annual taxable income (Rs.): \");\n        double inc = sc.nextDouble();\n        double tax = 0.0;\n\n        if (inc <= 250000) {\n            tax = 0.0;\n        } else if (inc <= 500000) {\n            tax = (inc - 250000) * 0.05;\n        } else if (inc <= 1000000) {\n            tax = 12500 + (inc - 500000) * 0.20;\n        } else {\n            tax = 112500 + (inc - 1000000) * 0.30;\n        }\n\n        System.out.println(\"Total Income Tax Payable = Rs. \" + tax);\n        sc.close();\n    }\n}\n```",
+          "hint": "Marginal tax computes percentage only on excess above the slab threshold.",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program to compute the sum of the series up to `n` terms:\n`S = 1/1 - 1/3 + 1/5 - 1/7 + ...` (first `n` terms of odd reciprocals with alternating signs).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class OddReciprocalSeries {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter number of terms n: \");\n        int n = sc.nextInt();\n\n        double sum = 0.0;\n        int denom = 1;\n        for (int i = 1; i <= n; i++) {\n            if (i % 2 == 1)\n                sum += 1.0 / denom;\n            else\n                sum -= 1.0 / denom;\n            denom += 2;\n        }\n        System.out.println(\"Series Sum = \" + sum);\n        sc.close();\n    }\n}\n```",
+          "hint": "Denominator steps by +2 (1, 3, 5, 7...) while sign alternates per term index i.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

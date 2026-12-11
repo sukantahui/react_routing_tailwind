@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-21",
+  "title": "ICSE Class IX Test Paper 21 — Pre-Term Revision I: Data Types, Menu Geometry & Alternating Series",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. Which conversion may result in loss of precision?\n(a) `byte` to `int`\n(b) `int` to `double`\n(c) `double` to `int`\n(d) `short` to `long`",
+          "answer": "**Correct Answer: (c) `double` to `int`**\n\n**Explanation:** Narrowing from `double` to `int` drops the fractional part and may overflow if outside `int` range.",
+          "hint": "Floating-point -> integer truncates decimals.",
+          "marks": 1
+        },
+        {
+          "q": "2. What is the result of `System.out.println(9 / 2 * 2.0);`?\n(a) `9.0`\n(b) `8.0`\n(c) `8`\n(d) `4.5`",
+          "answer": "**Correct Answer: (b) `8.0`**\n\n**Explanation:** Left-to-right: `9 / 2 = 4` (both `int`), then `4 * 2.0 = 8.0`.",
+          "hint": "9 / 2 evaluates as integer division first.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which statement allows multi-way branching ONLY on equality against discrete constants?\n(a) `else-if` ladder\n(b) `switch`\n(c) `while`\n(d) Nested `if`",
+          "answer": "**Correct Answer: (b) `switch`**\n\n**Explanation:** `switch` tests exact equality with compile-time constants (`int`, `char`, `byte`, `short`, `String`).",
+          "hint": "Discrete case constants.",
+          "marks": 1
+        },
+        {
+          "q": "4. What will `int a = 3, b = 3; if (a++ == 3 && ++b == 4) System.out.print(\"OK\");` do?\n(a) Prints `OK`\n(b) Prints nothing\n(c) Compile error\n(d) Infinite loop",
+          "answer": "**Correct Answer: (a) Prints `OK`**\n\n**Explanation:** `a++ == 3` tests `3 == 3` (`true`), then `a=4`; `++b == 4` increments `b` to `4` and tests `4 == 4` (`true`).",
+          "hint": "Both comparisons succeed.",
+          "marks": 1
+        },
+        {
+          "q": "5. How many times does `for (int i = 1; i <= 1; i++)` execute?\n(a) `0`\n(b) `1`\n(c) `2`\n(d) Infinite",
+          "answer": "**Correct Answer: (b) `1`**\n\n**Explanation:** `1 <= 1` is `true`; after one pass `i` becomes `2` and `2 <= 1` is `false`.",
+          "hint": "Single pass at i = 1.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output:\n```java\nint x = 12, y = 5;\nSystem.out.println((x % y) + \" \" + (y % x));\n```",
+          "answer": "**Output:** `2 5`\n\n**Explanation:** `12 % 5 = 2` and `5 % 12 = 5`.",
+          "hint": "5 divided by 12 leaves remainder 5.",
+          "marks": 2
+        },
+        {
+          "q": "2. Convert the `switch` block into an `else-if` ladder:\n```java\nswitch (code) {\n    case 'R': msg = \"Stop\"; break;\n    case 'Y': msg = \"Ready\"; break;\n    case 'G': msg = \"Go\"; break;\n    default:  msg = \"Signal Fault\";\n}\n```",
+          "answer": "```java\nif (code == 'R') msg = \"Stop\";\nelse if (code == 'Y') msg = \"Ready\";\nelse if (code == 'G') msg = \"Go\";\nelse msg = \"Signal Fault\";\n```",
+          "hint": "Traffic light rule conversion.",
+          "marks": 2
+        },
+        {
+          "q": "3. Trace the output:\n```java\nint p = 2;\nfor (int i = 1; i <= 4; i++) {\n    System.out.print(p + \" \");\n    p = p * 2 + 1;\n}\n```",
+          "answer": "**Output:** `2 5 11 23 `\n\n**Dry Run:** `2` -> `2*2+1=5` -> `5*2+1=11` -> `11*2+1=23`.",
+          "hint": "Next value = double + 1.",
+          "marks": 2
+        },
+        {
+          "q": "4. Find why this code does not compile:\n```java\nfinal int X = 10;\nint n = 10;\nswitch (n) {\n    case X: System.out.print(\"Ten\"); break;\n    case 10: System.out.print(\"Also Ten\");\n}\n```",
+          "answer": "**Error:** Compilation fails with **`duplicate case label`** because `final int X = 10` is a compile-time constant `10`, colliding with `case 10:`.",
+          "hint": "X and 10 represent the same constant value.",
+          "marks": 2
+        },
+        {
+          "q": "5. State two advantages of using `switch` over a long `else-if` ladder when testing a single variable against integer/char constants.",
+          "answer": "**1. Readability:** Cleaner, structured layout when checking many discrete constant values.\n**2. Performance / Clarity:** Avoids repeating the variable comparison in every branch and allows controlled fall-through for shared cases.",
+          "hint": "Cleaner syntax + shared case grouping.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a **menu-driven** Java program using `switch` to find the **perimeter/circumference** of a:\n1. Circle (`2 * Math.PI * r`)\n2. Rectangle (`2 * (length + breadth)`)\n3. Equilateral Triangle (`3 * side`)\nRepeat the menu until the user selects Option `4` (Exit) using a `do-while` loop!",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class PerimeterMenu {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int ch;\n        do {\n            System.out.println(\"\\n1. Circle  2. Rectangle  3. Equilateral Triangle  4. Exit\");\n            System.out.print(\"Enter choice: \");\n            ch = sc.nextInt();\n            switch (ch) {\n                case 1:\n                    System.out.print(\"Enter radius: \");\n                    double r = sc.nextDouble();\n                    System.out.println(\"Circumference = \" + (2 * Math.PI * r));\n                    break;\n                case 2:\n                    System.out.print(\"Enter length & breadth: \");\n                    double l = sc.nextDouble(), b = sc.nextDouble();\n                    System.out.println(\"Perimeter = \" + (2 * (l + b)));\n                    break;\n                case 3:\n                    System.out.print(\"Enter side: \");\n                    double s = sc.nextDouble();\n                    System.out.println(\"Perimeter = \" + (3 * s));\n                    break;\n                case 4:\n                    System.out.println(\"Exiting...\");\n                    break;\n                default:\n                    System.out.println(\"Invalid Option!\");\n            }\n        } while (ch != 4);\n        sc.close();\n    }\n}\n```",
+          "hint": "Wrap the switch inside do { ... } while (ch != 4);.",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program to input `x` and `n` and compute the sum of the power series:\n`S = x/1 - x²/2 + x³/3 - x⁴/4 + ... ± xⁿ/n` using a loop.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class AltPowerSeries {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter x and n: \");\n        double x = sc.nextDouble();\n        int n = sc.nextInt();\n\n        double sum = 0.0, num = 1.0;\n        for (int i = 1; i <= n; i++) {\n            num *= x;\n            if (i % 2 == 1)\n                sum += num / i;\n            else\n                sum -= num / i;\n        }\n        System.out.println(\"Series Sum = \" + sum);\n        sc.close();\n    }\n}\n```",
+          "hint": "Accumulate x^i incrementally with num *= x inside the loop.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

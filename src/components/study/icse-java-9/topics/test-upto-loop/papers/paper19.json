@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-19",
+  "title": "ICSE Class IX Test Paper 19 — Modulo Rules, Railway Fare Slabs & Twin Prime Verification",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. What is the output of `System.out.println(-17 % 5);`?\n(a) `3`\n(b) `-3`\n(c) `-2`\n(d) `2`",
+          "answer": "**Correct Answer: (c) `-2`**\n\n**Explanation:** `17 % 5 = 2`; Java preserves the dividend's sign (`-`), giving `-2`.",
+          "hint": "Dividend is negative (-17).",
+          "marks": 1
+        },
+        {
+          "q": "2. Which primitive type cannot hold decimal values?\n(a) `float`\n(b) `double`\n(c) `long`\n(d) None of these",
+          "answer": "**Correct Answer: (c) `long`**\n\n**Explanation:** `long` stores whole integers (`64`-bit); only `float` and `double` store fractional values.",
+          "hint": "long is an integer type.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which statement is valid in Java?\n(a) `int x = true;`\n(b) `boolean ok = (5 == 5);`\n(c) `char c = \"A\";`\n(d) `float f = 1.2;`",
+          "answer": "**Correct Answer: (b) `boolean ok = (5 == 5);`**\n\n**Explanation:** `(5 == 5)` evaluates to `true`, which assigns cleanly to `boolean ok`.",
+          "hint": "Relational operators produce booleans.",
+          "marks": 1
+        },
+        {
+          "q": "4. If `switch` has NO `default` case and no `case` matches, what happens?\n(a) Compile error\n(b) Runtime exception\n(c) Skips the entire switch block silently\n(d) Executes the first case",
+          "answer": "**Correct Answer: (c) Skips the entire switch block silently**\n\n**Explanation:** `default` is optional in `switch`.",
+          "hint": "default is optional.",
+          "marks": 1
+        },
+        {
+          "q": "5. How many numbers are printed by `for (int i = 2; i < 10; i += 2) System.out.print(i);`?\n(a) 3\n(b) 4\n(c) 5\n(d) 8",
+          "answer": "**Correct Answer: (b) 4**\n\n**Explanation:** Prints `2, 4, 6, 8` (`4` numbers; stops before `10`).",
+          "hint": "Strict < 10.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Evaluate `x` step by step (`int a = 3, b = 4;`):\n```java\nint x = ++a + b++ * --a;\nSystem.out.println(x);\n```",
+          "answer": "**Output:** `16` (final `a = 3, b = 5`)\n\n**Dry Run:** `++a` makes `a=4` (`4`); `b++` uses `4` (`b=5`); `--a` makes `a=3` (`3`). Multiplication first: `4 * 3 = 12`, then `4 + 12 = 16`.",
+          "hint": "4 + (4 * 3).",
+          "marks": 2
+        },
+        {
+          "q": "2. Write an `if-else` block that assigns `char grade` using `int marks`: `>=90` -> `'A'`, `>=75` -> `'B'`, `>=50` -> `'C'`, else `'F'`.",
+          "answer": "```java\nchar grade;\nif (marks >= 90) grade = 'A';\nelse if (marks >= 75) grade = 'B';\nelse if (marks >= 50) grade = 'C';\nelse grade = 'F';\n```",
+          "hint": "Descending threshold order prevents lower brackets from catching high scores.",
+          "marks": 2
+        },
+        {
+          "q": "3. Predict the output:\n```java\nint n = 1;\nwhile (n <= 5) {\n    System.out.print((n * n) + \" \");\n    n++;\n}\n```",
+          "answer": "**Output:** `1 4 9 16 25 `\n\n**Explanation:** Prints squares of `1` through `5`.",
+          "hint": "Perfect squares from 1 to 5.",
+          "marks": 2
+        },
+        {
+          "q": "4. Find the output and why:\n```java\nchar c = '1';\nswitch (c) {\n    case 49: System.out.println(\"Matched 49\"); break;\n    default: System.out.println(\"Other\");\n}\n```",
+          "answer": "**Output:** `Matched 49`\n\n**Explanation:** ASCII value of `'1'` is `49`, so `case 49:` matches `char c = '1'`!",
+          "hint": "ASCII('1') is 49.",
+          "marks": 2
+        },
+        {
+          "q": "5. Distinguish between `System.out.print()` and `System.out.println()`.",
+          "answer": "**1. `System.out.print()`:** Displays the output and keeps the cursor on the **same line**.\n**2. `System.out.println()`:** Displays the output and appends a **newline**, moving the cursor to the beginning of the next line.",
+          "hint": "Same line vs new line.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to input two positive integers `p` and `q` and check whether they are **Twin Primes** (both `p` and `q` are prime AND `|p - q| == 2`, e.g., `(3, 5)`, `(11, 13)`, `(17, 19)`).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class TwinPrime {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter two integers p and q: \");\n        int p = sc.nextInt();\n        int q = sc.nextInt();\n\n        boolean primeP = p > 1, primeQ = q > 1;\n        for (int i = 2; i * i <= p && primeP; i++) {\n            if (p % i == 0) primeP = false;\n        }\n        for (int i = 2; i * i <= q && primeQ; i++) {\n            if (q % i == 0) primeQ = false;\n        }\n\n        if (primeP && primeQ && Math.abs(p - q) == 2)\n            System.out.println(\"(\" + p + \", \" + q + \") are Twin Primes.\");\n        else\n            System.out.println(\"(\" + p + \", \" + q + \") are NOT Twin Primes.\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Verify primality of both p and q AND Math.abs(p - q) == 2.",
+          "marks": 5
+        },
+        {
+          "q": "A railway reservation counter prices distance `d` (in km) by travel class (`'A'` = AC, `'S'` = Sleeper):\n- **Sleeper (`'S'`)**: up to `200 km` -> `Rs. 1.50/km`; beyond `200 km` -> `Rs. 1.20/km` for extra km\n- **AC (`'A'`)**: up to `200 km` -> `Rs. 3.50/km`; beyond `200 km` -> `Rs. 3.00/km` for extra km\nWrite a Java program using `switch` and `if-else` to compute and display the ticket fare.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class RailwayFare {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter class (S = Sleeper, A = AC): \");\n        char cls = Character.toUpperCase(sc.next().charAt(0));\n        System.out.print(\"Enter distance (km): \");\n        int d = sc.nextInt();\n\n        double fare = 0;\n        if (d <= 0) {\n            System.out.println(\"Invalid distance.\");\n            sc.close();\n            return;\n        }\n\n        switch (cls) {\n            case 'S':\n                fare = (d <= 200) ? d * 1.5 : (200 * 1.5 + (d - 200) * 1.2);\n                System.out.println(\"Sleeper Fare = Rs. \" + fare);\n                break;\n            case 'A':\n                fare = (d <= 200) ? d * 3.5 : (200 * 3.5 + (d - 200) * 3.0);\n                System.out.println(\"AC Fare = Rs. \" + fare);\n                break;\n            default:\n                System.out.println(\"Invalid class code.\");\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Switch on travel class, then apply 200 km tiered fare calculation.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

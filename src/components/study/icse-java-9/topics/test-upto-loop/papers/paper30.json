@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-30",
+  "title": "ICSE Class IX Test Paper 30 — Grand Mock Test: Complete Up-to-Loops ICSE Class IX Assessment",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. Which list contains ONLY valid Java primitive data types?\n(a) `int, float, String, boolean`\n(b) `byte, short, char, double`\n(c) `int, char, bool, long`\n(d) `byte, float, real, int`",
+          "answer": "**Correct Answer: (b) `byte, short, char, double`**\n\n**Explanation:** `String` is non-primitive, `bool` and `real` do not exist in Java (`boolean` and `float`/`double`).",
+          "hint": "Exclude String, bool, real.",
+          "marks": 1
+        },
+        {
+          "q": "2. What is the output of `System.out.println((char)('a' + 2) + \"\" + (char)('Z' - 1));`?\n(a) `cY`\n(b) `bY`\n(c) `197`\n(d) `CY`",
+          "answer": "**Correct Answer: (a) `cY`**\n\n**Explanation:** `'a' + 2 = 'c'`, `'Z' - 1 = 'Y'`. Concatenating with `\"\"` produces `\"cY\"`.",
+          "hint": "Note empty string \"\" prevents numeric addition of chars.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which statement about `switch` in Java is FALSE?\n(a) Multiple `case` labels can share one body\n(b) `break` stops fall-through\n(c) `case` values can be `double` literals\n(d) `default` is optional",
+          "answer": "**Correct Answer: (c) `case` values can be `double` literals**\n\n**Explanation:** Floating-point types (`float`, `double`) are strictly forbidden in `switch`.",
+          "hint": "Floating-point is disallowed in switch.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the value of `x` after `int x = 10; if (x++ == 10 && x++ == 12) x += 5;`?\n(a) `11`\n(b) `12`\n(c) `17`\n(d) `15`",
+          "answer": "**Correct Answer: (b) `12`**\n\n**Explanation:** First `x++ == 10` compares `10 == 10` (`true`), increments `x` to `11`. Second `x++ == 12` compares `11 == 12` (`false`), increments `x` to `12`. The `if` body does NOT run, so `x` stays `12`!",
+          "hint": "Trace both increments even though overall && fails.",
+          "marks": 1
+        },
+        {
+          "q": "5. Which loop construct guarantees the loop body executes at least once?\n(a) `for`\n(b) `while`\n(c) `do-while`\n(d) `if`",
+          "answer": "**Correct Answer: (c) `do-while`**\n\n**Explanation:** Exit condition is evaluated after the body runs.",
+          "hint": "Exit-controlled.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output:\n```java\nint a = 5, b = 2, c = 8;\nint m = (a > b && a > c) ? a : (b > c ? b : c);\nSystem.out.println(m);\n```",
+          "answer": "**Output:** `8`\n\n**Explanation:** Computes the maximum of `(5, 2, 8)` using nested ternary + `&&`, outputting `8`.",
+          "hint": "Maximum of 5, 2, 8.",
+          "marks": 2
+        },
+        {
+          "q": "2. Rewrite the following `switch` using an `else-if` ladder:\n```java\nswitch (op) {\n    case 1: System.out.println(\"Square: \" + (n * n)); break;\n    case 2: System.out.println(\"Cube: \" + (n * n * n)); break;\n    default: System.out.println(\"Invalid\");\n}\n```",
+          "answer": "```java\nif (op == 1)\n    System.out.println(\"Square: \" + (n * n));\nelse if (op == 2)\n    System.out.println(\"Cube: \" + (n * n * n));\nelse\n    System.out.println(\"Invalid\");\n```",
+          "hint": "Exact equality conditions with else if.",
+          "marks": 2
+        },
+        {
+          "q": "3. Trace the output and loop count:\n```java\nint s = 0, i = 1;\nwhile (i <= 10) {\n    s += i;\n    i += 3;\n}\nSystem.out.println(\"Sum=\" + s + \", i=\" + i);\n```",
+          "answer": "**Output:** `Sum=22, i=13` (**4** iterations)\n\n**Dry Run:** `i` visits `1, 4, 7, 10` (`1 + 4 + 7 + 10 = 22`), then increments to `13` and stops.",
+          "hint": "1 + 4 + 7 + 10.",
+          "marks": 2
+        },
+        {
+          "q": "4. Find two errors in:\n```java\nbyte b = 100;\nint x = b * 2.5;\nif x > 100 System.out.print(\"High\");\n```",
+          "answer": "**Errors:**\n1. `b * 2.5` is a `double`, so assigning to `int x` without cast `(int)(b * 2.5)` fails.\n2. Missing parentheses around `if` condition -> `if (x > 100)`.",
+          "hint": "Check double->int assignment and missing ( ) on if.",
+          "marks": 2
+        },
+        {
+          "q": "5. State the difference between `break` and `continue` with a concise dry-run contrast.",
+          "answer": "**`break`:** Terminates the loop completely (e.g., for `i = 1..5`, `if (i == 3) break;` outputs `1 2`).\n**`continue`:** Skips only the current pass and moves to the next iteration (e.g., `if (i == 3) continue;` outputs `1 2 4 5`).",
+          "hint": "Full loop exit vs single-pass skip.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a menu-driven Java program using `switch` inside a `do-while` loop offering three options:\n1. Check whether an integer `n` is an **Automorphic Number** (its square `n²` ends with the same digits as `n`, e.g., `25² = 625`, ends with `25`; `76² = 5776`)\n2. Display the sum of digits of `n`\n3. Exit",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class GrandMenuTest {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int ch;\n        do {\n            System.out.println(\"\\n1. Automorphic Check  2. Sum of Digits  3. Exit\");\n            System.out.print(\"Enter choice: \");\n            ch = sc.nextInt();\n            if (ch == 1 || ch == 2) {\n                System.out.print(\"Enter positive integer n: \");\n                int n = sc.nextInt();\n                switch (ch) {\n                    case 1:\n                        long sq = (long) n * n;\n                        int temp = n;\n                        boolean match = true;\n                        while (temp > 0) {\n                            if (temp % 10 != sq % 10) {\n                                match = false;\n                                break;\n                            }\n                            temp /= 10;\n                            sq /= 10;\n                        }\n                        System.out.println(match ? (n + \" is Automorphic.\") : (n + \" is NOT Automorphic.\"));\n                        break;\n                    case 2:\n                        int t = Math.abs(n), sum = 0;\n                        while (t > 0) {\n                            sum += t % 10;\n                            t /= 10;\n                        }\n                        System.out.println(\"Sum of digits = \" + sum);\n                        break;\n                }\n            } else if (ch != 3) {\n                System.out.println(\"Invalid Option.\");\n            }\n        } while (ch != 3);\n        System.out.println(\"Program Terminated.\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Compare trailing digits of temp and sq in lockstep while temp > 0.",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program to input `n` and compute the cumulative triangular sum series:\n`S = (1) + (1 + 2) + (1 + 2 + 3) + ... + (1 + 2 + ... + n)` using a loop.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class CumulativeTriangularSeries {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter integer n: \");\n        int n = sc.nextInt();\n\n        int totalSum = 0, runningTerm = 0;\n        for (int i = 1; i <= n; i++) {\n            runningTerm += i;\n            totalSum += runningTerm;\n        }\n\n        System.out.println(\"Total Series Sum = \" + totalSum);\n        sc.close();\n    }\n}\n```",
+          "hint": "Maintain runningTerm += i and accumulate totalSum += runningTerm.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

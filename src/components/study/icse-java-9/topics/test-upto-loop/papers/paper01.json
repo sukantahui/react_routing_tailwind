@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-01",
+  "title": "ICSE Class IX Test Paper 1 — Fundamentals of Data Types, if-else, switch & Counting Loops",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. Which primitive data type in Java occupies 2 bytes and stores an unsigned 16-bit Unicode character?\n(a) byte\n(b) short\n(c) char\n(d) int",
+          "answer": "**Correct Answer: (c) char**\n\n**Explanation:** In Java, `char` takes 2 bytes (16 bits) and stores unsigned Unicode values from `0` to `65535`. Both `short` (signed, -32768 to 32767) and `char` use 2 bytes, but only `char` is unsigned Unicode.",
+          "hint": "Stores Unicode symbols like 'A', '9', '@'.",
+          "marks": 1
+        },
+        {
+          "q": "2. What is the result of the expression `(double)(5 / 2)` in Java?\n(a) 2.5\n(b) 2.0\n(c) 2\n(d) 3.0",
+          "answer": "**Correct Answer: (b) 2.0**\n\n**Explanation:** Parentheses around `(5 / 2)` execute integer division first (`5 / 2 = 2`), and then `(double)` converts integer `2` to `2.0`.",
+          "hint": "Division happens inside the parentheses before the cast.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which keyword exits immediately from a `switch` block or enclosing loop?\n(a) continue\n(b) exit\n(c) break\n(d) stop",
+          "answer": "**Correct Answer: (c) break**\n\n**Explanation:** `break` terminates the enclosing `switch` statement (preventing fall-through) or exits a `for`/`while`/`do-while` loop immediately.",
+          "hint": "Prevents case fall-through.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the default value of a `boolean` instance variable in a Java class?\n(a) true\n(b) false\n(c) 0\n(d) null",
+          "answer": "**Correct Answer: (b) false**\n\n**Explanation:** The default value of a `boolean` field is `false`. Note that `0` and `1` are integers in Java and cannot replace booleans.",
+          "hint": "Boolean has only two literals: true and false.",
+          "marks": 1
+        },
+        {
+          "q": "5. How many times will the following loop execute?\n```java\nfor (int k = 10; k >= 2; k -= 2)\n    System.out.print(k + \" \");\n``` \n(a) 4 times\n(b) 5 times\n(c) 6 times\n(d) 8 times",
+          "answer": "**Correct Answer: (b) 5 times**\n\n**Explanation:** The values of `k` are `10, 8, 6, 4, 2`. When `k` becomes `0`, `0 >= 2` is false and the loop ends. Total = 5 iterations.",
+          "hint": "List values of k starting from 10 decreasing by 2.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output:\n```java\nint a = 5, b = 3;\nint c = ++a + b++ + a;\nSystem.out.println(a + \" \" + b + \" \" + c);\n```",
+          "answer": "**Output:** `6 4 15`\n\n**Dry Run:**\n- `++a` increments `a` to `6`, evaluates to `6`.\n- `b++` evaluates to `3`, then `b` becomes `4`.\n- `a` evaluates to `6`.\n- `c = 6 + 3 + 6 = 15`. Final values: `a = 6, b = 4, c = 15`.",
+          "hint": "Evaluate left-to-right updating variables immediately.",
+          "marks": 2
+        },
+        {
+          "q": "2. Convert the following `if-else-if` ladder into an equivalent `switch` statement:\n```java\nif (code == 1)\n    System.out.println(\"Starter\");\nelse if (code == 2)\n    System.out.println(\"Main\");\nelse\n    System.out.println(\"Dessert\");\n```",
+          "answer": "**Converted `switch` Statement:**\n```java\nswitch (code) {\n    case 1:\n        System.out.println(\"Starter\");\n        break;\n    case 2:\n        System.out.println(\"Main\");\n        break;\n    default:\n        System.out.println(\"Dessert\");\n}\n```",
+          "hint": "Use case 1, case 2, break statements, and default.",
+          "marks": 2
+        },
+        {
+          "q": "3. Find the output of the following `for` loop:\n```java\nint sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0)\n        continue;\n    sum += i;\n}\nSystem.out.println(\"Sum = \" + sum);\n```",
+          "answer": "**Output:** `Sum = 9`\n\n**Dry Run:** Even numbers `2` and `4` trigger `continue` and are skipped. Only odd numbers `1, 3, 5` are added: `1 + 3 + 5 = 9`.",
+          "hint": "continue skips adding when i is even.",
+          "marks": 2
+        },
+        {
+          "q": "4. Identify two errors in the code snippet below and rewrite it correctly:\n```java\ndouble choice = 1.0;\nswitch (choice) {\n    case 1.0: System.out.print(\"One\"); break;\n    defult: System.out.print(\"Other\");\n}\n```",
+          "answer": "**Errors:**\n1. `double` cannot be used as a `switch` selector (only `byte`, `short`, `int`, `char`, `String` are allowed).\n2. `defult` is misspelled (`default`).\n\n**Corrected Code:**\n```java\nint choice = 1;\nswitch (choice) {\n    case 1: System.out.print(\"One\"); break;\n    default: System.out.print(\"Other\");\n}\n```",
+          "hint": "Check switch selector data type and default spelling.",
+          "marks": 2
+        },
+        {
+          "q": "5. Distinguish between implicit type conversion (widening) and explicit type casting (narrowing) with one example each.",
+          "answer": "**1. Implicit Conversion (Widening):** Done automatically by the Java compiler when converting a smaller data type to a larger compatible type without data loss. Example: `int x = 15; double y = x;` (`15.0`).\n**2. Explicit Type Casting (Narrowing):** Forced manually by the programmer using `(type)` when converting a larger type to a smaller one; may lose precision. Example: `double d = 9.85; int n = (int) d;` (`9`).",
+          "hint": "Widening is automatic (int -> double); narrowing uses (type).",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to input an integer `n` and print whether it is:\n- Positive Even\n- Positive Odd\n- Negative Even\n- Negative Odd\n- Zero (using nested `if-else`).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class NumberClassify {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter an integer: \");\n        int n = sc.nextInt();\n\n        if (n == 0) {\n            System.out.println(\"Zero\");\n        } else if (n > 0) {\n            if (n % 2 == 0)\n                System.out.println(\"Positive Even\");\n            else\n                System.out.println(\"Positive Odd\");\n        } else {\n            if (n % 2 == 0)\n                System.out.println(\"Negative Even\");\n            else\n                System.out.println(\"Negative Odd\");\n        }\n        sc.close();\n    }\n}\n```",
+          "hint": "Check n == 0 first, then branch on n > 0 vs else, and check n % 2 == 0 inside.",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program using a loop to input an integer `N` and find the **sum of its even digits** and **product of its odd digits** separately. (Example: For `2534`, even digits sum = `2 + 4 = 6`, odd digits product = `5 * 3 = 15`).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class DigitEvenOdd {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a positive integer: \");\n        int n = sc.nextInt();\n\n        int evenSum = 0;\n        int oddProd = 1;\n        boolean hasOdd = false;\n        int temp = Math.abs(n);\n\n        while (temp > 0) {\n            int d = temp % 10;\n            if (d % 2 == 0) {\n                evenSum += d;\n            } else {\n                oddProd *= d;\n                hasOdd = true;\n            }\n            temp /= 10;\n        }\n\n        System.out.println(\"Sum of even digits = \" + evenSum);\n        System.out.println(\"Product of odd digits = \" + (hasOdd ? oddProd : 0));\n        sc.close();\n    }\n}\n```",
+          "hint": "Extract digits with % 10 and shrink number with /= 10 in a while loop.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

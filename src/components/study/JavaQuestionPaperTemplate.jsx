@@ -7,9 +7,34 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
   const [openAnswers, setOpenAnswers] = useState({});
   const [isPrintingWithAnswers, setIsPrintingWithAnswers] = useState(false);
 
+  useEffect(() => {
+    setOpenAnswers({});
+  }, [data?.paperId]);
+
   const toggleAnswer = (sectionIdx, qIdx) => {
     const key = `${sectionIdx}-${qIdx}`;
     setOpenAnswers(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const totalQCount = (data?.sections || []).reduce((acc, s) => acc + (s.questions?.length || 0), 0);
+  const openCount = (data?.sections || []).reduce(
+    (acc, s, sIdx) => acc + (s.questions || []).filter((_, qIdx) => openAnswers[`${sIdx}-${qIdx}`]).length,
+    0
+  );
+  const allAnswersOpen = totalQCount > 0 && openCount === totalQCount;
+
+  const toggleAllAnswers = () => {
+    if (allAnswersOpen) {
+      setOpenAnswers({});
+    } else {
+      const next = {};
+      (data?.sections || []).forEach((s, sIdx) => {
+        (s.questions || []).forEach((_, qIdx) => {
+          next[`${sIdx}-${qIdx}`] = true;
+        });
+      });
+      setOpenAnswers(next);
+    }
   };
 
   // Sanitize LaTeX math commands to clean Unicode symbols
@@ -618,8 +643,17 @@ const JavaQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDetai
 
   return (
     <div className="max-w-4xl mx-auto p-6 bg-gray-900 shadow-lg rounded-xl text-gray-100 print:bg-white print:text-black print:p-4">
-      {/* Print Buttons */}
-      <div className="flex justify-end mb-4 no-print gap-2">
+      {/* Print & Answer Visibility Buttons */}
+      <div className="flex flex-wrap justify-end mb-4 no-print gap-2">
+        {isLoggedIn && (
+          <button
+            onClick={toggleAllAnswers}
+            className="flex items-center gap-2 px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-sm rounded-lg transition-colors shadow-md cursor-pointer"
+            title="Show or hide all answers for this paper"
+          >
+            {allAnswersOpen ? "Hide All Answers" : "Show All Answers"}
+          </button>
+        )}
         <button
           onClick={handlePrintQuestionPaper}
           className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded-lg transition-colors shadow-md"

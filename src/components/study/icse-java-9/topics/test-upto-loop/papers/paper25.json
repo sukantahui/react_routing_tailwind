@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-25",
+  "title": "ICSE Class IX Test Paper 25 — Pre-Term Revision V: De Morgan Logic, Recharge switch & Digit Frequency",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. By De Morgan's law, `!(a > 5 && b < 10)` is equivalent to:\n(a) `a <= 5 && b >= 10`\n(b) `a <= 5 || b >= 10`\n(c) `a < 5 || b > 10`\n(d) `a >= 5 || b <= 10`",
+          "answer": "**Correct Answer: (b) `a <= 5 || b >= 10`**\n\n**Explanation:** Negating `&&` flips to `||`, and flips `>` to `<=`, `<` to `>=`.",
+          "hint": "!(A && B) = !A || !B.",
+          "marks": 1
+        },
+        {
+          "q": "2. Which primitive type holds single-precision IEEE 754 floating point?\n(a) `double`\n(b) `float`\n(c) `long`\n(d) `short`",
+          "answer": "**Correct Answer: (b) `float`**\n\n**Explanation:** `float` is 32-bit single-precision; `double` is 64-bit double-precision.",
+          "hint": "32-bit floating-point.",
+          "marks": 1
+        },
+        {
+          "q": "3. What is printed by `int x = 1; while (x < 4) { x += 2; } System.out.print(x);`?\n(a) `3`\n(b) `4`\n(c) `5`\n(d) `1`",
+          "answer": "**Correct Answer: (c) `5`**\n\n**Explanation:** `1 -> 3` (`3 < 4` true) -> `5` (`5 < 4` false) -> stops and prints `5`.",
+          "hint": "Loop stops only after x crosses 4.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the value of `(int) '9' - '0'`?\n(a) `9`\n(b) `57`\n(c) `0`\n(d) `48`",
+          "answer": "**Correct Answer: (a) `9`**\n\n**Explanation:** `57 - 48 = 9`. Common trick to convert a digit character to its integer value.",
+          "hint": "ASCII difference from '0'.",
+          "marks": 1
+        },
+        {
+          "q": "5. In `switch (choice)`, which case handles all unmatched inputs?\n(a) `else:`\n(b) `other:`\n(c) `default:`\n(d) `fallback:`",
+          "answer": "**Correct Answer: (c) `default:`**\n\n**Explanation:** `default:` acts like the final `else` in a `switch` statement.",
+          "hint": "Standard Java keyword.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Predict the output:\n```java\nint x = 10, y = 20;\nint z = (x > y) ? x++ : y--;\nSystem.out.println(x + \" \" + y + \" \" + z);\n```",
+          "answer": "**Output:** `10 19 20`\n\n**Explanation:** `10 > 20` is false, so ONLY `y--` runs (`x++` is NOT evaluated!). `y--` returns `20` to `z`, then decrements `y` to `19`.",
+          "hint": "Ternary evaluates ONLY the chosen branch.",
+          "marks": 2
+        },
+        {
+          "q": "2. Rewrite the `switch` block with an `if-else-if` ladder:\n```java\nswitch (plan) {\n    case 199: data = \"1.5 GB/day\"; break;\n    case 299: data = \"2 GB/day\"; break;\n    default:  data = \"Custom\";\n}\n```",
+          "answer": "```java\nif (plan == 199) data = \"1.5 GB/day\";\nelse if (plan == 299) data = \"2 GB/day\";\nelse data = \"Custom\";\n```",
+          "hint": "Simple equality checks.",
+          "marks": 2
+        },
+        {
+          "q": "3. Trace the loop:\n```java\nint n = 40702, c = 0;\nwhile (n > 0) {\n    if (n % 10 == 0) c++;\n    n /= 10;\n}\nSystem.out.println(c);\n```",
+          "answer": "**Output:** `2`\n\n**Explanation:** Counts how many `0` digits exist in `40702` (`2` zeros).",
+          "hint": "Counts occurrences of digit 0.",
+          "marks": 2
+        },
+        {
+          "q": "4. Spot the compile error:\n```java\nlong id = 5;\nswitch (id) {\n    case 5: System.out.println(\"Valid\");\n}\n```",
+          "answer": "**Error:** `switch` does NOT accept `long` selectors (`incompatible types: possible lossy conversion from long to int`).\n**Fix:** Declare `int id = 5;` (or cast if small).",
+          "hint": "long is disallowed in switch.",
+          "marks": 2
+        },
+        {
+          "q": "5. Write a Java expression to check if `int n` is divisible by BOTH `3` and `7`, OR ends with digit `5`.",
+          "answer": "```java\n((n % 3 == 0 && n % 7 == 0) || Math.abs(n) % 10 == 5)\n```",
+          "hint": "Parenthesize && inside || for clarity.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to input a positive integer `n` and a target digit `d` (`0–9`), and using a `while` loop count **how many times digit `d` appears** in `n`, as well as the sum of all OTHER digits (`!= d`).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class DigitFrequency {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter a positive integer n: \");\n        int n = sc.nextInt();\n        System.out.print(\"Enter target digit d (0-9): \");\n        int target = sc.nextInt();\n\n        int temp = Math.abs(n), count = 0, otherSum = 0;\n        if (temp == 0 && target == 0) {\n            count = 1;\n        } else {\n            while (temp > 0) {\n                int d = temp % 10;\n                if (d == target)\n                    count++;\n                else\n                    otherSum += d;\n                temp /= 10;\n            }\n        }\n\n        System.out.println(\"Frequency of \" + target + \" = \" + count);\n        System.out.println(\"Sum of other digits = \" + otherSum);\n        sc.close();\n    }\n}\n```",
+          "hint": "Extract digits with % 10; branch on d == target.",
+          "marks": 5
+        },
+        {
+          "q": "Write a menu-driven mobile recharge program using `switch`:\n- Pack `'A'` (`Rs. 239`): `1.5 GB/day`, `28 days`\n- Pack `'B'` (`Rs. 479`): `1.5 GB/day`, `56 days`\n- Pack `'C'` (`Rs. 719`): `2.0 GB/day`, `84 days`\nInput pack letter and quantity of SIMs, add `18% GST`, and print itemized invoice.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class MobileRecharge {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Choose pack (A / B / C): \");\n        char p = Character.toUpperCase(sc.next().charAt(0));\n        System.out.print(\"Number of connections: \");\n        int qty = sc.nextInt();\n\n        double base = 0;\n        String desc = \"\";\n        switch (p) {\n            case 'A': base = 239; desc = \"1.5 GB/day (28 days)\"; break;\n            case 'B': base = 479; desc = \"1.5 GB/day (56 days)\"; break;\n            case 'C': base = 719; desc = \"2.0 GB/day (84 days)\"; break;\n            default:\n                System.out.println(\"Invalid pack selected.\");\n                sc.close();\n                return;\n        }\n\n        double sub = base * qty;\n        double gst = sub * 0.18;\n        System.out.println(\"Plan: \" + desc);\n        System.out.println(\"Subtotal: Rs. \" + sub + \", GST (18%): Rs. \" + gst);\n        System.out.println(\"Grand Total: Rs. \" + (sub + gst));\n        sc.close();\n    }\n}\n```",
+          "hint": "Store pack price and description inside switch.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}

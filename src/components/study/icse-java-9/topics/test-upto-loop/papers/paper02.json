@@ -1,0 +1,114 @@
+{
+  "paperId": "ICSE-IX-UTL-02",
+  "title": "ICSE Class IX Test Paper 2 — Primitive Ranges, Type Conversion, Nested if & Summation Loops",
+  "duration": "45 Minutes",
+  "totalMarks": 25,
+  "prerequisites": "Values & Data Types, Operators, Scanner Input, if-else, switch-case, for / while / do-while loops",
+  "instructions": [
+    "All questions are compulsory (Total Marks: 25).",
+    "Section A Part I carries 5 marks (5 × 1), Section A Part II carries 10 marks (5 × 2), and Section B carries 10 marks (2 × 5).",
+    "Show clear dry-run / working for output questions.",
+    "Write complete Java programs in Section B with meaningful variable names and comments."
+  ],
+  "sections": [
+    {
+      "section": "A (Part I)",
+      "type": "Multiple Choice Questions [Compulsory]",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Select the correct option for each question.",
+      "questions": [
+        {
+          "q": "1. What is the valid range of values for a signed `byte` data type in Java?\n(a) 0 to 255\n(b) -128 to +127\n(c) -127 to +128\n(d) -32768 to +32767",
+          "answer": "**Correct Answer: (b) -128 to +127**\n\n**Explanation:** A `byte` is 8 bits signed using 2's complement, giving a range from `-2^7` (-128) to `2^7 - 1` (+127).",
+          "hint": "Range of n-bit signed integer is -2^(n-1) to 2^(n-1) - 1.",
+          "marks": 1
+        },
+        {
+          "q": "2. Which literal requires the suffix `L` or `l` when it exceeds the 32-bit `int` range?\n(a) float\n(b) double\n(c) long\n(d) short",
+          "answer": "**Correct Answer: (c) long**\n\n**Explanation:** Whole number literals default to `int`. Appending `L` (e.g., `3000000000L`) designates a 64-bit `long` literal.",
+          "hint": "64-bit integer suffix.",
+          "marks": 1
+        },
+        {
+          "q": "3. Which operator has the highest precedence among the following?\n(a) `&&`\n(b) `==`\n(c) `+`\n(d) `++` (postfix/prefix)",
+          "answer": "**Correct Answer: (d) `++`**\n\n**Explanation:** Unary operators (`++`, `--`, `!`) have higher precedence than arithmetic (`+`), relational (`==`), and logical (`&&`).",
+          "hint": "Unary > Arithmetic > Relational > Logical.",
+          "marks": 1
+        },
+        {
+          "q": "4. What is the output of `System.out.println((int) 'A' + 5);`?\n(a) A5\n(b) F\n(c) 70\n(d) 655",
+          "answer": "**Correct Answer: (c) 70**\n\n**Explanation:** `(int) 'A'` is its ASCII/Unicode value `65`. Adding `5` gives `70`.",
+          "hint": "ASCII code of 'A' is 65.",
+          "marks": 1
+        },
+        {
+          "q": "5. Which loop guarantees execution of its body at least once even if the condition is initially false?\n(a) for loop\n(b) while loop\n(c) do-while loop\n(d) enhanced for loop",
+          "answer": "**Correct Answer: (c) do-while loop**\n\n**Explanation:** `do-while` is an exit-controlled loop: it executes the body first and tests the condition at the bottom.",
+          "hint": "Exit-controlled loop.",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "section": "A (Part II)",
+      "type": "Output Tracing, Conversion & Short Questions [Compulsory]",
+      "marksPerQuestion": 2,
+      "totalQuestions": 5,
+      "description": "Answer briefly with clear Java expressions or dry-run steps.",
+      "questions": [
+        {
+          "q": "1. Evaluate the value of `y` given `int x = 4;`:\n```java\nint y = x++ + ++x + --x;\n```",
+          "answer": "**Answer:** `y = 15` (with final `x = 5`)\n\n**Dry Run:**\n- `x++`: uses `4`, then `x` becomes `5`.\n- `++x`: increments `x` to `6`, uses `6`.\n- `--x`: decrements `x` to `5`, uses `5`.\n- `y = 4 + 6 + 5 = 15`.",
+          "hint": "4 + 6 + 5.",
+          "marks": 2
+        },
+        {
+          "q": "2. Rewrite the following `for` loop as an equivalent `while` loop:\n```java\nfor (int i = 20; i >= 5; i -= 3) {\n    System.out.print(i + \" \");\n}\n```",
+          "answer": "**Equivalent `while` loop:**\n```java\nint i = 20;\nwhile (i >= 5) {\n    System.out.print(i + \" \");\n    i -= 3;\n}\n```",
+          "hint": "Move initialization before while and update at the end of the body.",
+          "marks": 2
+        },
+        {
+          "q": "3. Predict the output of the code snippet:\n```java\nint a = 12, b = 15, c = 10;\nString r = (a > b) ? ((a > c) ? \"A\" : \"C\") : ((b > c) ? \"B\" : \"C\");\nSystem.out.println(r);\n```",
+          "answer": "**Output:** `B`\n\n**Explanation:** `a > b` (`12 > 15`) is false, so control enters the second branch `(b > c) ? \"B\" : \"C\"`. Since `15 > 10` is true, it yields `\"B\"`.",
+          "hint": "Nested ternary finds the largest of a, b, c.",
+          "marks": 2
+        },
+        {
+          "q": "4. Find the output and number of times the loop runs:\n```java\nint p = 1;\nwhile (p < 20) {\n    p = p * 2;\n    System.out.print(p + \" \");\n}\n```",
+          "answer": "**Output:** `2 4 8 16 32 `\n**Iterations:** `5 times`\n\n**Dry Run:** `1 -> 2` (1), `2 -> 4` (2), `4 -> 8` (3), `8 -> 16` (4), `16 -> 32` (5). Then `32 < 20` is false.",
+          "hint": "Notice p is doubled BEFORE printing!",
+          "marks": 2
+        },
+        {
+          "q": "5. State why floating-point constants like `3.5f` require the `f` suffix in Java when assigning to a `float` variable.",
+          "answer": "**Answer:** In Java, decimal literals such as `3.5` default to `double` (64-bit). Assigning a `double` directly to a 32-bit `float` variable causes a possible lossy conversion compile-time error unless suffixed with `f`/`F` (`float x = 3.5f;`) or explicitly cast `(float) 3.5`.",
+          "hint": "Decimal literals default to double.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Java Programming Problems [Attempt All]",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Write complete compilable Java programs (BlueJ / Scanner style).",
+      "questions": [
+        {
+          "q": "Write a Java program to input three integers and display the **second largest** number without using arrays or sorting functions (use `if-else` logic).",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class SecondLargest {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter three integers: \");\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int c = sc.nextInt();\n\n        int second;\n        if ((a >= b && a <= c) || (a >= c && a <= b)) {\n            second = a;\n        } else if ((b >= a && b <= c) || (b >= c && b <= a)) {\n            second = b;\n        } else {\n            second = c;\n        }\n\n        System.out.println(\"Second largest = \" + second);\n        sc.close();\n    }\n}\n```",
+          "hint": "Check which number lies between the other two.",
+          "marks": 5
+        },
+        {
+          "q": "Write a Java program to input `n` and compute the sum of the series:\n`S = 1/1 + 1/2 + 1/3 + ... + 1/n` using a `for` loop.",
+          "answer": "```java\nimport java.util.Scanner;\n\npublic class HarmonicSeries {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter value of n: \");\n        int n = sc.nextInt();\n\n        double sum = 0.0;\n        for (int i = 1; i <= n; i++) {\n            sum += 1.0 / i;\n        }\n\n        System.out.println(\"Sum of series = \" + sum);\n        sc.close();\n    }\n}\n```",
+          "hint": "Use 1.0 / i so Java performs floating-point division instead of integer division.",
+          "marks": 5
+        }
+      ]
+    }
+  ]
+}
