@@ -1,299 +1,218 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import SlrTopicShell from "../../slr/SlrTopicShell";
 import labCode from "./topic10_files/fitting_a_regression_line_lab.py?raw";
 import noteText from "./topic10_files/topic10_note.txt?raw";
 import questions from "./topic10_files/topic10_questions.js";
 
-const Topic10 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Simple Linear Regression • Topic 10
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Fitting a regression line
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Fitting a regression line within the comprehensive framework of Simple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Fitting a regression line
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Simple Linear Regression, fitting a regression line establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Fitting a regression line Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented fitting a regression line models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed fitting a regression line pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied fitting a regression line algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered fitting a regression line classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Fitting a regression line
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Fitting a regression line
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="fitting_a_regression_line_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Fitting a regression line — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Fitting a regression line"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 10 Note"
-          downloadFileName="topic10_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Fitting a regression line in Simple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 10,
+  "title": "Fitting a regression line",
+  "badgeCategory": "Workflow • Analytical & Iterative Fitting",
+  "heroSummary": "Fitting a regression line is the end-to-end engineering workflow: inspect & clean data, compute centered sums (S_xx, S_xy) or run Gradient Descent, solve (b0, b1), validate via residuals and held-out test metrics, and record the final model.",
+  "kpis": [
+    {
+      "label": "S_xx Sum",
+      "value": "Σ(x_i - x̄)²",
+      "sub": "Predictor spread"
+    },
+    {
+      "label": "S_xy Sum",
+      "value": "Σ(x_i - x̄)(y_i - ȳ)",
+      "sub": "Cross-deviation"
+    },
+    {
+      "label": "Closed Complexity",
+      "value": "O(n)",
+      "sub": "Single-pass SLR calculation"
+    },
+    {
+      "label": "Alternative",
+      "value": "Gradient Descent",
+      "sub": "Iterative update rule"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Does 'Fitting' Mean?",
+      "body": "Fitting solves for optimal numerical parameters (b0, b1) from observed training pairs {(x_i, y_i)}, turning an abstract equation Y = β0 + β1·X + ε into a concrete predictor ŷ = b0 + b1·X."
+    },
+    {
+      "heading": "Why Learn Both Closed-Form and Gradient Descent Fitting?",
+      "body": "Closed-form S_xy / S_xx gives exact O(n) precision in one step for Simple Linear Regression, while Gradient Descent generalizes cleanly to huge streaming datasets and deep architectures where Normal Equations grow costly."
+    },
+    {
+      "heading": "How Do You Execute Step-by-Step Pen-and-Paper Fitting?",
+      "body": "1) Compute x̄ and ȳ. 2) Form columns (x - x̄), (y - ȳ), (x - x̄)², and (x - x̄)(y - ȳ). 3) Sum columns to get S_xx and S_xy. 4) Divide b1 = S_xy / S_xx. 5) Solve b0 = ȳ - b1·x̄. 6) Verify at centroid."
+    },
+    {
+      "heading": "When Must Fitting Happen Strictly on Training Data Only?",
+      "body": "Always fit (b0, b1) exclusively using training rows; never let validation/test targets influence slope calculation, or test metrics become artificially optimistic."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🛠️",
+      "title": "Tailoring Before Wearing",
+      "text": "Training/fitting measures the customer (training rows) and cuts the pattern (b0, b1). Test evaluation checks how well that finished suit fits a new occasion."
+    },
+    {
+      "icon": "⛰️",
+      "title": "Helicopter Drop vs Hiking Downhill",
+      "text": "Closed-form OLS lands by helicopter straight onto the valley floor (b0*, b1*); Gradient Descent hikes step-by-step down the steepest slope until flat."
+    },
+    {
+      "icon": "🧮",
+      "title": "Five-Column Exam Ledger",
+      "text": "In college exams, computing x̄ and ȳ first keeps deviation numbers small and clean, slashing arithmetic mistakes compared to giant raw x² sums."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Fitting Method",
+      "Runtime / Behavior",
+      "Feature Scaling Needed?",
+      "Best When"
+    ],
+    "rows": [
+      [
+        "Centered Analytical OLS (S_xy/S_xx)",
+        "Exact in 1 pass O(n)",
+        "No — scale invariant",
+        "Always preferred for SLR!"
+      ],
+      [
+        "Raw Normal Sums (Σxy, Σx²)",
+        "Exact in 1 pass O(n)",
+        "Sensitive if large offsets",
+        "Pen-and-paper when means aren't round"
+      ],
+      [
+        "Batch Gradient Descent",
+        "Iterative O(k·n)",
+        "Yes — standardize X for fast convergence",
+        "Streaming / huge high-dim datasets"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Centered Sums (S_xx, S_xy, S_yy)",
+      "definition": "Sums of squares and cross-products around sample means (x̄, ȳ).",
+      "relevance": "Yields slope b1 = S_xy / S_xx, R² = S_xy² / (S_xx · S_yy), and SSE = S_yy - b1·S_xy."
+    },
+    {
+      "term": "Gradient Descent Update",
+      "definition": "Iterative adjustment b ← b - α·∇MSE stepping downhill along loss surface.",
+      "relevance": "Foundational optimization engine connecting SLR directly to Neural Networks."
+    },
+    {
+      "term": "Learning Rate (α)",
+      "definition": "Step-size multiplier in Gradient Descent.",
+      "relevance": "Too small creeps slowly; too large overshoots the bowl walls and diverges!"
+    },
+    {
+      "term": "Train/Test Split Discipline",
+      "definition": "Separating data into fit set (learn b0, b1) and hold-out test set (score error honestly).",
+      "relevance": "Prevents memorization bias and confirms true generalization."
+    }
+  ],
+  "studioMode": "slope_intercept_ols",
+  "formulas": [
+    {
+      "name": "Five-Line Complete SLR Fitting Recipe",
+      "equation": "x̄=Σx/n, ȳ=Σy/n  |  b1 = S_xy / S_xx  |  b0 = ȳ - b1·x̄",
+      "notes": "Single-pass Welford/two-pass deviation implementation takes microseconds even on 100,000 rows."
+    },
+    {
+      "name": "Gradient Descent Partial Updates (MSE)",
+      "equation": "b0 ← b0 + α·(2/n)Σ(y_i - ŷ_i)  |  b1 ← b1 + α·(2/n)Σx_i(y_i - ŷ_i)",
+      "notes": "Notice signs: subtracting negative gradient adds +α·(2/n)Σx_i·e_i."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Howrah Engineering Lab",
+      "title": "Reconciling Gradient Descent with Exact Normal Solution",
+      "detail": "Swadeep standardized predictors (z = (x - x̄)/s_x) before running Gradient Descent for 300 epochs and observed (b0, b1) converge to 6 decimal places of the exact closed-form S_xy/S_xx answer."
+    },
+    {
+      "location": "Barrackpore Tuition Center",
+      "title": "Train/Test Verification on Monthly Fees & Study Hours",
+      "detail": "Fitting on 12 cohorts and evaluating on 4 held-out students kept RMSE within 0.4 marks between train (3.1) and test (3.5), proving zero overfitting."
+    }
+  ],
+  "pitfalls": [
+    "Using raw Gradient Descent on unstandardized X ∈ [1000, 2000] with α = 0.01, causing immediate numerical overflow (NaN)!",
+    "Computing S_xx wrongly as (Σ(x - x̄))² (which is ALWAYS 0!) instead of Σ((x - x̄)²).",
+    "Fitting parameters across the combined dataset before splitting out test data."
+  ],
+  "bestPractices": [
+    "Use S_xy / S_xx centered analytical OLS as your default SLR fitter in Python/NumPy.",
+    "If implementing Gradient Descent for learning or huge multi-feature scale, ALWAYS z-standardize X first.",
+    "Double-check intermediate exam arithmetic using Σ(x - x̄) = 0 and Σ(y - ȳ) = 0 before computing products."
+  ],
+  "hintPrompt": "A student writes `sxx = sum(x - mx for x in xs) ** 2` in Python instead of `sum((x - mx) ** 2 for x in xs)`. What value does `sxx` return, and why does Python immediately throw ZeroDivisionError?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You are fitting ŷ = b0 + b1·x by hand for 5 points whose means are exact integers: x̄ = 4, ȳ = 20. Which tabular approach reduces arithmetic mistakes most?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Compute deviations (x - 4) and (y - 20) first, verifying both deviation columns sum to 0 before squaring"
+        },
+        {
+          "label": "B",
+          "text": "Multiply raw x² and xy directly without checking sums"
+        },
+        {
+          "label": "C",
+          "text": "Guess slope arbitrarily and skip calculating x̄"
+        },
+        {
+          "label": "D",
+          "text": "Drop two points to get 3 points"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Deviation-centered tables yield tiny integers and include built-in checksums Σ(x - x̄) = 0 and Σ(y - ȳ) = 0."
+    },
+    {
+      "id": 2,
+      "scenario": "Why did Batch Gradient Descent explode to NaN on X = [1500, 1800, 2200] when learning rate α = 0.001?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Large unscaled x_i² makes gradient steps proportional to x² (~4,000,000), overshooting stability bounds"
+        },
+        {
+          "label": "B",
+          "text": "Gradient Descent cannot fit positive slopes"
+        },
+        {
+          "label": "C",
+          "text": "Intercept b0 must be frozen at zero"
+        },
+        {
+          "label": "D",
+          "text": "3 data points cannot run gradient updates"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Standardizing X so Var(X)=1 keeps Hessian curvature well-conditioned so moderate α like 0.05 converges smoothly."
+    }
+  ],
+  "labFileName": "fitting_a_regression_line_lab.py",
+  "teacherNote": "Comparing closed-form OLS against standardized Gradient Descent in Python lets students appreciate both classical statistics AND deep-learning optimization inside a single 40-line script."
 };
 
-export default Topic10;
+export default function Topic10() {
+  return (
+    <SlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

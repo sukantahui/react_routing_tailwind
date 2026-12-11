@@ -1,77 +1,24 @@
 """
-=============================================================================
-TOPIC 18: SHORT QUESTIONS
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Short Questions.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 18: Simple Linear Regression Master Quiz & Summary Verifier
+Verifies key SLR numerical identities covered across Topics 0-17 in pure Python.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic18LabEngine:
-    """
-    Simulation engine for Short Questions in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+xs = [1, 2, 3, 4, 5, 6]
+ys = [4, 7, 9, 12, 14, 17]
+n = len(xs)
+mx, my = sum(xs)/n, sum(ys)/n
+sxx = sum((x-mx)**2 for x in xs)
+syy = sum((y-my)**2 for y in ys)
+sxy = sum((x-mx)*(y-my) for x, y in zip(xs, ys))
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Short Questions",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+b1 = sxy / sxx
+b0 = my - b1 * mx
+sse = syy - b1 * sxy
+r2 = 1.0 - sse / syy
+se_res = math.sqrt(sse / (n - 2))
+se_b1 = se_res / math.sqrt(sxx)
+t_stat = b1 / se_b1
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 18)")
-    print("SHORT QUESTIONS")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic18LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Master Verification Summary -> y_hat = {b0:.3f} + {b1:.3f}x")
+print(f"R^2 = {r2:.5f} | F = {r2/(1-r2)*(n-2):.2f} == t^2 = {t_stat**2:.2f}")

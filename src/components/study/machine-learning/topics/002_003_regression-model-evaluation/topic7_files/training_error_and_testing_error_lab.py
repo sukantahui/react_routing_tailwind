@@ -1,77 +1,47 @@
 """
-=============================================================================
-TOPIC 7: TRAINING ERROR AND TESTING ERROR
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Training error and testing error.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 7: Training Error vs Testing Error — Polynomial Underfit / Sweet-Spot / Overfit Demo
+Fits degree d = 1, 2, 5, 7 polynomials on noisy quadratic data and contrasts Train vs Held-out Test RMSE.
 """
-
 import math
 import random
-from typing import List, Tuple, Dict, Any
 
-class Topic7LabEngine:
-    """
-    Simulation engine for Training error and testing error in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+random.seed(21)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Training error and testing error",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def fit_poly_eval(x_tr, y_tr, x_te, y_te, deg):
+    n = len(x_tr)
+    X_tr = [[x ** p for p in range(deg + 1)] for x in x_tr]
+    k = deg + 1
+    XtX = [[sum(X_tr[i][r]*X_tr[i][c] for i in range(n)) for c in range(k)] for r in range(k)]
+    # Tiny tiny jitter 1e-10 purely for numeric inverse safety at high deg on small grid
+    for d in range(k):
+        XtX[d][d] += 1e-10
+    Xty = [sum(X_tr[i][r]*y_tr[i] for i in range(n)) for r in range(k)]
+    aug = [XtX[r][:] + [Xty[r]] for r in range(k)]
+    for col in range(k):
+        piv = max(range(col, k), key=lambda r: abs(aug[r][col]))
+        aug[col], aug[piv] = aug[piv], aug[col]
+        div = aug[col][col]
+        for j in range(col, k + 1):
+            aug[col][j] /= div
+        for r in range(k):
+            if r != col:
+                fac = aug[r][col]
+                for j in range(col, k + 1):
+                    aug[r][j] -= fac * aug[col][j]
+    w = [aug[r][k] for r in range(k)]
+    pred_fn = lambda xv: sum(w[p] * (xv ** p) for p in range(k))
+    tr_rmse = math.sqrt(sum((y - pred_fn(x))**2 for x, y in zip(x_tr, y_tr)) / n)
+    te_rmse = math.sqrt(sum((y - pred_fn(x))**2 for x, y in zip(x_te, y_te)) / len(x_te))
+    return tr_rmse, te_rmse
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 7)")
-    print("TRAINING ERROR AND TESTING ERROR")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic7LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# True curved function: y = 5 + 2*x + 0.8*x^2 + Gaussian noise
+x_train = [-3.0, -2.2, -1.5, -0.6, 0.2, 1.0, 1.8, 2.5, 3.0]
+y_train = [5 + 2*x + 0.8*x*x + random.gauss(0, 1.2) for x in x_train]
+x_test  = [-2.6, -1.8, -1.0, -0.2, 0.6, 1.4, 2.1, 2.8]
+y_test  = [5 + 2*x + 0.8*x*x + random.gauss(0, 1.2) for x in x_test]
 
-if __name__ == "__main__":
-    run_laboratory()
+print("Truth = Quadratic (deg=2) | n_train = 9 points:")
+for d in [1, 2, 5, 7]:
+    tr, te = fit_poly_eval(x_train, y_train, x_test, y_test, d)
+    status = "UNDERFIT" if d == 1 else ("SWEET SPOT!" if d == 2 else "OVERFIT!")
+    print(f"  Degree d={d} | Train_RMSE = {tr:5.2f} | Test_RMSE = {te:6.2f} | [{status}]")

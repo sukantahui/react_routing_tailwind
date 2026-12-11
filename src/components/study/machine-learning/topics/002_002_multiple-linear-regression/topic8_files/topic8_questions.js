@@ -1,279 +1,159 @@
 /**
  * Topic 8: Feature selection in regression
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #1)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q1",
+    "question": "Why is plain R² unreliable when comparing an MLR model with 2 predictors against one with 12 predictors?",
+    "answer": "Training R² mathematically never decreases when features are added — even completely useless random noise raises R² slightly.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #2)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q2",
+    "question": "Write the formula for Adjusted R².",
+    "answer": "Adj_R² = 1 - [ (1 - R²) · (n - 1) / (n - p - 1) ].",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #3)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q3",
+    "question": "Under what mathematical condition does Adjusted R² rise upon adding 1 new feature?",
+    "answer": "Adjusted R² rises ONLY if the new feature's t-statistic satisfies |t| > 1 (i.e. t² = partial F > 1).",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #4)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q4",
+    "question": "Can Adjusted R² ever be negative while R² is positive?",
+    "answer": "Yes — if R² is tiny and p is large relative to n, Adjusted R² can turn negative.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #5)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q5",
+    "question": "Define Forward Selection vs Backward Elimination.",
+    "answer": "Forward starts empty (0 features) adding the best remaining candidate one-by-one; Backward starts full dropping the weakest non-significant feature iteratively.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #6)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q6",
+    "question": "How does Lasso (L1 regularization) perform automatic feature selection?",
+    "answer": "Its L1 penalty λ·Σ|b_j| forces weak/redundant feature coefficients all the way down to exact zero.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #7)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q7",
+    "question": "Compare AIC and BIC goals: want lower or higher values?",
+    "answer": "Lower values win for both AIC and BIC.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #8)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q8",
+    "question": "Which penalizes excessive features more strictly for n >= 8: AIC or BIC?",
+    "answer": "BIC (ln(n) per parameter vs AIC's constant 2).",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #9)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q9",
+    "question": "Why is K-Fold Cross-Validation RMSE preferred over training metrics for feature selection?",
+    "answer": "It measures prediction error directly on unseen validation folds where random noise columns actively hurt performance.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #10)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q10",
+    "question": "How many subsets exist in exhaustive All-Subsets selection across p features?",
+    "answer": "2^p possible feature subsets (growing exponentially intractable past p ≈ 25–30).",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #11)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q11",
+    "question": "Why is Filter feature selection (ranking each X_j individually by Pearson |r(X_j, Y)|) sometimes wrong?",
+    "answer": "It misses suppressor variables or combinations that correlate strongly with Y ONLY after controlling for X₁, and fails to skip duplicate collinear twins!",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #12)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q12",
+    "question": "Compare Forward Selection vs Backward Elimination when a pair of variables act as mutual suppressors.",
+    "answer": "Forward gets stuck never picking either suppressor first, whereas Backward sees both together from step 1 and preserves them properly!",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #13)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q13",
+    "question": "Why does running `Backward Elimination` fail outright if p >= n?",
+    "answer": "You cannot fit the initial full OLS matrix when p + 1 >= n (singular system!); use Forward, Lasso, or Ridge instead.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #14)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q14",
+    "question": "What is Recursive Feature Elimination (RFE)?",
+    "answer": "A wrapper method that repeatedly fits the estimator, drops the lowest-importance weight(s), and refits until reaching target feature count k.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #15)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q15",
+    "question": "Why must `Stepwise Selection` or `RFE` be wrapped INSIDE cross-validation folds rather than run once before CV?",
+    "answer": "Selecting features using the full dataset leaks validation-fold noise correlation into subset choices, producing overly optimistic CV RMSE.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #16)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q16",
+    "question": "Explain why Ridge (L2) does NOT set coefficients to exact zero like Lasso (L1).",
+    "answer": "Ridge's smooth quadratic constraint shrinks tiny coefficients close to 0 smoothly without sharp corners at coordinate axes.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #17)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q17",
+    "question": "Why should raw features ALWAYS be standardized before running Lasso or Ridge selection?",
+    "answer": "Without uniform z-scales, L1/L2 penalties punish variables with tiny unit ranges (and huge raw slopes) disproportionately differently from large-scale columns.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #18)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q18",
+    "question": "If Adjusted R² reaches maximum at p = 3, could BIC select p = 2 instead?",
+    "answer": "Yes — Adjusted R² accepts any feature with |t| > 1, whereas BIC demands roughly |t| > sqrt(ln n) (more conservative).",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #19)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q19",
+    "question": "Why should automated p-value feature selection NEVER be treated as proving discarded features are biologically/economically 'useless'?",
+    "answer": "Discarded collinear twins may be equally causal — random noise in small samples decides which twin survives stepwise cutting.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #20)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q20",
+    "question": "Contrast Mallows' C_p against Adjusted R².",
+    "answer": "C_p = (SSE_p / σ̂²_full) - n + 2(p + 1) targets unbiased prediction error; good parsimonious models satisfy C_p ≈ p + 1.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #21)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q21",
+    "question": "Prove Mallows' C_p equivalence to AIC under known full-model error variance σ².",
+    "answer": "Both penalize SSE by +2·k·σ², sharing identical model ranking asymptotics (efficient for predictive accuracy rather than consistent truth selection).",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #22)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q22",
+    "question": "Contrast Asymptotic Consistency of BIC vs Asymptotic Efficiency of AIC / Leave-One-Out CV.",
+    "answer": "As n → ∞, BIC recovers the exact sparse true feature subset with probability → 1 (if truth is finite-dim), whereas AIC/LOOCV minimize out-of-sample MSE cleanly when infinite small effects exist.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #23)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q23",
+    "question": "Explain Elastic Net (`α·L1 + (1-α)·L2`) on strongly correlated groups of features.",
+    "answer": "Combines Lasso's sparsity with Ridge's grouping stability so strongly correlated useful twins survive together cleanly rather than picking 1 arbitrarily.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #24)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q24",
+    "question": "Why do post-selection p-values from standard OLS `.summary()` after Stepwise selection invalidate classical t-tables?",
+    "answer": "Data-snooping maximizes extreme sample t-stats by searching candidate sets, violating fixed-design t-distribution assumptions (requires sample splitting or selective inference).",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #25)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #26)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #27)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #28)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #29)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Feature selection in regression: What is a critical conceptual principle of Feature selection in regression (Concept #30)?",
-    "shortAnswer": "Essential principle of Feature selection in regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature selection in regression (Multiple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature selection in regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature selection in regression (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t8-q25",
+    "question": "Show mathematically why Adj_R² increases on adding 1 feature iff partial F_{1, n-p-2} > 1.",
+    "answer": "Let MSE_full = SSE_full / (n-p-2) and MSE_red = SSE_red / (n-p-1). Adj_R² increases iff MSE_full < MSE_red, which rearranges algebraically to (SSE_red - SSE_full)/MSE_full > 1 i.e. F > 1!",
+    "level": "Advanced"
   }
 ];
 

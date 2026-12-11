@@ -1,279 +1,159 @@
 /**
  * Topic 6: Regression line
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Regression line: What is a critical conceptual principle of Regression line (Concept #1)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q1",
+    "question": "What is another common name for the regression line?",
+    "answer": "The 'line of best fit' (specifically in the least-squares vertical-distance sense).",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Regression line: What is a critical conceptual principle of Regression line (Concept #2)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q2",
+    "question": "Does the regression line have to pass through any observed data point?",
+    "answer": "No — it does not need to touch a single actual sample point, though it MUST pass through the mean point (x̄, ȳ).",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Regression line: What is a critical conceptual principle of Regression line (Concept #3)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q3",
+    "question": "Why is vertical distance (y - ŷ) minimized instead of horizontal distance?",
+    "answer": "Because our goal is to predict Y accurately given known input X, so prediction error occurs along Y.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Regression line: What is a critical conceptual principle of Regression line (Concept #4)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q4",
+    "question": "What is the geometric centroid of a bivariate dataset?",
+    "answer": "The point (x̄, ȳ) formed by the sample mean of X and sample mean of Y.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Regression line: What is a critical conceptual principle of Regression line (Concept #5)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q5",
+    "question": "Why is drawing a line visually with a transparent ruler inferior to OLS?",
+    "answer": "Visual rulers judge roughly without balancing exact squared distances across every point, yielding higher SSE and subjective bias.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Regression line: What is a critical conceptual principle of Regression line (Concept #6)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q6",
+    "question": "What happens to the regression line if every data point lies perfectly on a line?",
+    "answer": "Residuals e_i are all 0, SSE = 0, and R² = 1.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Regression line: What is a critical conceptual principle of Regression line (Concept #7)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q7",
+    "question": "What does Anscombe's Quartet teach about regression lines?",
+    "answer": "Always plot the data! Completely different scatter shapes (curved, clustered, outlier-skewed) can generate identical regression equations.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Regression line: What is a critical conceptual principle of Regression line (Concept #8)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q8",
+    "question": "Can two datasets have the exact same regression line but very different prediction accuracy?",
+    "answer": "Yes — if one dataset clusters tightly around the line (low σ²) and another scatters widely around the same line (high σ²).",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Regression line: What is a critical conceptual principle of Regression line (Concept #9)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q9",
+    "question": "How can you write the regression line using point-slope form?",
+    "answer": "ŷ - ȳ = b1 · (x - x̄).",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Regression line: What is a critical conceptual principle of Regression line (Concept #10)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression line (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q10",
+    "question": "Why should you avoid extending the drawn regression line well beyond min(X) and max(X) on plots?",
+    "answer": "Extending beyond the data range visually implies linearity holds everywhere (extrapolation hazard).",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Regression line: What is a critical conceptual principle of Regression line (Concept #11)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q11",
+    "question": "Prove that ANY line passing through (x̄, ȳ) satisfies Σ(y_i - ŷ_i) = 0.",
+    "answer": "For any slope s, if ŷ_i = ȳ + s(x_i - x̄), then Σ(y_i - ŷ_i) = Σ(y_i - ȳ) - s·Σ(x_i - x̄) = 0 - 0 = 0.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Regression line: What is a critical conceptual principle of Regression line (Concept #12)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q12",
+    "question": "If any line through (x̄, ȳ) gives Σe_i = 0, why didn't OLS minimize Σe_i?",
+    "answer": "Because positive and negative errors cancel to 0 for infinite slopes! Squaring errors (Σe_i²) prevents cancellation and yields a unique slope.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Regression line: What is a critical conceptual principle of Regression line (Concept #13)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q13",
+    "question": "Explain the spring analogy for the line of best fit.",
+    "answer": "Vertical springs connecting points to the line carry energy proportional to e_i²; equilibrium minimizes total energy when net force Σe_i = 0 and net torque Σx_i·e_i = 0.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Regression line: What is a critical conceptual principle of Regression line (Concept #14)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q14",
+    "question": "Contrast OLS regression line against L1 / Median Regression (minimizing Σ|y_i - ŷ_i|).",
+    "answer": "OLS minimizes squared error (sensitive to outliers, unique closed form); L1 minimizes absolute error (robust to outliers, solved via linear programming, not always unique).",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Regression line: What is a critical conceptual principle of Regression line (Concept #15)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q15",
+    "question": "How does a single extreme outlier at the far right edge affect the regression line?",
+    "answer": "Because leverage grows with (x_i - x̄)², an outlier with large |x_i - x̄| acts like a heavy weight pulling the line's tilt toward itself.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Regression line: What is a critical conceptual principle of Regression line (Concept #16)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q16",
+    "question": "How does an outlier near x̄ affect slope vs intercept?",
+    "answer": "Near the pivot x̄, an outlier exerts almost zero torque on slope b1, shifting primarily intercept b0 slightly toward itself.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Regression line: What is a critical conceptual principle of Regression line (Concept #17)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q17",
+    "question": "When does the regression line lie completely horizontally?",
+    "answer": "Whenever covariance Cov(X, Y) = 0 (meaning r = 0 and b1 = 0), yielding ŷ = ȳ.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Regression line: What is a critical conceptual principle of Regression line (Concept #18)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q18",
+    "question": "Why is the regression line always strictly flatter than the naive SD line y - ȳ = sign(r)(s_y/s_x)(x - x̄)?",
+    "answer": "Because b1 = r · (s_y/s_x) and |r| <= 1, attenuating extreme predictions toward the average ('regression effect').",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Regression line: What is a critical conceptual principle of Regression line (Concept #19)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q19",
+    "question": "Does rotating the coordinate axes change the OLS regression line?",
+    "answer": "Yes — because vertical error depends on the chosen Y direction, OLS is NOT rotation invariant.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Regression line: What is a critical conceptual principle of Regression line (Concept #20)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q20",
+    "question": "How wide is the typical vertical scatter envelope relative to residual standard error s_e?",
+    "answer": "Under approximate normality, roughly 95% of observed points fall within ±2·s_e vertically around the regression line.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Regression line: What is a critical conceptual principle of Regression line (Concept #21)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q21",
+    "question": "Express the fitted line vector ŷ geometrically as an orthogonal projection in ℝ^n.",
+    "answer": "ŷ = H·y, where H = X(X^T X)^{-1} X^T is the Hat (projection) matrix projecting vector y orthogonally onto span{1, x}.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Regression line: What is a critical conceptual principle of Regression line (Concept #22)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression line (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q22",
+    "question": "Compute the trace of the projection (hat) matrix for Simple Linear Regression.",
+    "answer": "Trace(H) = rank(X) = 2 (intercept column + slope column), matching the 2 degrees of freedom consumed.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Regression line: What is a critical conceptual principle of Regression line (Concept #23)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression line (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q23",
+    "question": "Why do leverage scores h_ii = 1/n + (x_i - x̄)² / Σ(x_j - x̄)² measure pull on the regression line?",
+    "answer": "Because ∂ŷ_i / ∂y_i = h_ii — points far from x̄ pull their own fitted point strongly.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Regression line: What is a critical conceptual principle of Regression line (Concept #24)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression line (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q24",
+    "question": "Compare Total Least Squares (orthogonal distance line) vs OLS line.",
+    "answer": "OLS minimizes vertical distances in Y; TLS minimizes perpendicular distances using SVD/PCA, matching neither Y-on-X nor X-on-Y unless r = ±1.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Regression line: What is a critical conceptual principle of Regression line (Concept #25)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression line (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Regression line: What is a critical conceptual principle of Regression line (Concept #26)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression line (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Regression line: What is a critical conceptual principle of Regression line (Concept #27)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression line (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Regression line: What is a critical conceptual principle of Regression line (Concept #28)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression line (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Regression line: What is a critical conceptual principle of Regression line (Concept #29)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression line (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Regression line: What is a critical conceptual principle of Regression line (Concept #30)?",
-    "shortAnswer": "Essential principle of Regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression line (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression line (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t6-q25",
+    "question": "Why is the OLS line flatter than the Principal Component axis (PCA PC1)?",
+    "answer": "PCA minimizes orthogonal distance evenly; OLS shrinks vertical projections toward ȳ by multiplying slope by |r| <= 1.",
+    "level": "Advanced"
   }
 ];
 

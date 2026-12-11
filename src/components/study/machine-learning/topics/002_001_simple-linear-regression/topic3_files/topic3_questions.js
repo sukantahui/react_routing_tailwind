@@ -1,279 +1,159 @@
 /**
  * Topic 3: Simple linear regression model
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #1)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q1",
+    "question": "Write the population equation of the Simple Linear Regression model.",
+    "answer": "Y = β0 + β1·X + ε, where β0 is intercept, β1 is slope, and ε is random error.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #2)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q2",
+    "question": "How many independent predictors does Simple Linear Regression contain?",
+    "answer": "Strictly one independent scalar predictor X.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #3)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q3",
+    "question": "What is the difference between β1 and b1 (or β̂1)?",
+    "answer": "β1 is the fixed true population slope (usually unknown), while b1 is its sample-based estimate computed from observed data.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #4)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q4",
+    "question": "List the four LINE assumptions of SLR.",
+    "answer": "Linearity, Independence of errors, Normality of errors, and Equal variance (homoscedasticity).",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #5)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q5",
+    "question": "Why does the theoretical model include ε while the prediction equation ŷ = b0 + b1·X omits it?",
+    "answer": "Because future random noise ε has expected value 0 and cannot be known in advance, so we forecast the expected trend ŷ.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #6)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q6",
+    "question": "Why is Simple Linear Regression called a 'parametric' model?",
+    "answer": "Because regardless of dataset size, its hypothesis function is summarized completely by a fixed finite number of parameters (2: β0 and β1).",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #7)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q7",
+    "question": "What does 'linear' in linear regression refer to?",
+    "answer": "Linearity in the parameters β0 and β1 — not necessarily linearity in raw untransformed input variables.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #8)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q8",
+    "question": "Is Y = β0 + β1·(X²) + ε still linear regression?",
+    "answer": "Yes! Defining Z = X² yields Y = β0 + β1·Z + ε, which remains linear in β0 and β1.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #9)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q9",
+    "question": "Is Y = β0 + sin(β1·X) + ε a linear regression model?",
+    "answer": "No, because parameter β1 sits nonlinearly inside sine.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #10)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q10",
+    "question": "What does E[ε_i] = 0 mean intuitively?",
+    "answer": "Noise pushes some points up and others down, but on average random deviations cancel out without systematic bias.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #11)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q11",
+    "question": "What does the Gauss-Markov Theorem guarantee for OLS?",
+    "answer": "Under Linearity, Zero Conditional Mean, Independence, and Homoscedasticity, OLS estimates (b0, b1) have the smallest variance among all Linear Unbiased Estimators (BLUE).",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #12)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q12",
+    "question": "Which LINE assumptions are needed just for unbiased point estimates vs confidence intervals?",
+    "answer": "Linearity and E[ε|X]=0 suffice for unbiasedness; Independence and Homoscedasticity give BLUE and accurate SEs; Normality enables exact small-sample t-tests and prediction intervals.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #13)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q13",
+    "question": "Why does sampling a wider range of X values sharpen the slope estimate b1?",
+    "answer": "Because Var(b1) = σ² / Σ(x_i - x̄)² — spreading X increases the denominator Σ(x_i - x̄)², reducing slope estimation variance.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #14)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q14",
+    "question": "Distinguish between error term ε_i and residual e_i.",
+    "answer": "ε_i = y_i - (β0 + β1·x_i) is unobservable population noise; e_i = y_i - (b0 + b1·x_i) is the observed residual relative to the fitted sample line.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #15)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q15",
+    "question": "What happens when observations are collected over daily time and consecutive days correlate?",
+    "answer": "The Independence assumption fails (autocorrelation), causing standard errors to understate true uncertainty.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #16)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q16",
+    "question": "Explain homoscedasticity vs heteroscedasticity with a salary example.",
+    "answer": "Homoscedasticity means salary spread is roughly ±₹1L at both 2 and 10 years experience; heteroscedasticity means senior engineers vary far more widely (±₹8L) than freshers.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #17)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q17",
+    "question": "Does SLR assume X itself must follow a Normal distribution?",
+    "answer": "No! Normality applies to the conditional errors ε = Y - E[Y|X], NOT to the marginal distribution of predictor X.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #18)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q18",
+    "question": "Can SLR have 0 residuals when n = 2 distinct points?",
+    "answer": "Yes — two distinct points uniquely determine a line with zero degrees of freedom for error (SSE = 0).",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #19)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q19",
+    "question": "Why do we need at least n >= 3 points to estimate noise variance σ²?",
+    "answer": "Fitting 2 parameters (b0, b1) uses 2 degrees of freedom; residual variance s² = SSE / (n - 2) divides by n - 2.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #20)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q20",
+    "question": "Why is β0 often unreliable outside observed data?",
+    "answer": "Intercept β0 evaluates the model at X = 0, which may lie far outside sampled reality (e.g., a 0 sq ft apartment).",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #21)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q21",
+    "question": "State formally what 'Unbiased Estimator' means for b1.",
+    "answer": "Across repeated random samples of fixed X, E[b1] = β1 — the average estimate equals the true population slope.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #22)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q22",
+    "question": "Why is SSE/(n-2) unbiased for σ² rather than SSE/n?",
+    "answer": "Estimating two sample constraints b0 and b1 absorbs two degrees of freedom, shrinking Σe_i² slightly relative to Σε_i².",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #23)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q23",
+    "question": "Under finite variance without Gaussian errors, how do large-sample t-tests survive?",
+    "answer": "By the Central Limit Theorem, standardized OLS slope estimates converge asymptotically to Normality as n grows.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #24)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q24",
+    "question": "Contrast E[ε | X] = 0 (mean independence) against Cov(X, ε) = 0.",
+    "answer": "E[ε|X]=0 guarantees no linear or nonlinear omitted signal leaks into ε across X; Cov(X,ε)=0 only rules out linear correlation.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #25)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #26)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #27)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #28)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #29)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Simple linear regression model: What is a critical conceptual principle of Simple linear regression model (Concept #30)?",
-    "shortAnswer": "Essential principle of Simple linear regression model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Simple linear regression model (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Simple linear regression model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Simple linear regression model (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t3-q25",
+    "question": "What occurs if σ² = 0 across the entire population?",
+    "answer": "Every point obeys Y = β0 + β1·X deterministically, giving Var(b1) = 0 and R² = 1.",
+    "level": "Advanced"
   }
 ];
 

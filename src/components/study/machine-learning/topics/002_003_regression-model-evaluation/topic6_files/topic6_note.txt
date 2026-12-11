@@ -1,48 +1,15 @@
-=============================================================================
-CODER & ACCOTAX ACADEMIC STUDY NOTES
-Course: Introduction to Machine Learning (Subject Code: BCAC701B)
-Module: Regression Model Evaluation
-Topic 6: Residual analysis
-Author: Sukanta Hui | Barrackpore, West Bengal, India
-=============================================================================
+TOPIC 6 — RESIDUAL ANALYSIS (BCAC701B)
+Author: Sukanta Hui | Coder & AccoTax, Barrackpore
 
-1. THEORETICAL FOUNDATION & CONCEPTS
------------------------------------------------------------------------------
-Topic: Residual analysis
-Module Scope: Regression Model Evaluation
+1. GOLDEN RULE OF DIAGNOSTIC PLOTTING
+   ALWAYS plot residuals e_i against FITTED ŷ_i (Cov(ŷ, e) = 0).
+   NEVER plot residuals against ACTUAL y_i (Cov(y, e) = SSE/n > 0 tilts falsely!).
 
-Core Conceptual Formulation:
-- Detailed examination of Residual analysis within the Regression Model Evaluation framework.
-- Mathematical formulation, algorithmic mechanics, and optimization equations.
-- In-depth understanding of loss surfaces, bias-variance trade-offs, and empirical convergence.
+2. FOUR CLASSIC RESIDUAL PATTERNS
+   - Random Uniform Band around 0 -> Healthy linear model!
+   - Smooth U / Inverted-U Arc  -> Nonlinearity (add X² or ln X)
+   - Widening Funnel / Cone     -> Heteroscedasticity (try ln Y or WLS)
+   - Cyclic Waves over Time     -> Autocorrelation (DW << 2 -> add lags/seasonality)
 
------------------------------------------------------------------------------
-2. MATHEMATICAL FORMULATION & ALGORITHMS
------------------------------------------------------------------------------
-- Input Feature Matrix: X in R^(N x d)
-- Optimization Function: min_w (1/N) * sum_{i=1}^N Loss(h(x_i), y_i) + lambda * Omega(w)
-- Continuous evaluation of empirical error gradients and hyperparameter tuning.
-
------------------------------------------------------------------------------
-3. REAL-WORLD REGIONAL INDUSTRIAL CASE STUDIES
------------------------------------------------------------------------------
-Case 1: Academic Learning Analytics at Barrackpore Institute (Mamata & Mahima)
-Case 2: Commercial Real Estate & Financial Valuation in Kolkata & Salt Lake (Debangshu)
-Case 3: Retail Customer Intelligence & Segmentation in Ichapur (Susmita)
-Case 4: Clinical Diagnostic Perception at Jadavpur Medical Research Hub (Abhronila)
-
------------------------------------------------------------------------------
-4. COMMON PITFALLS & INDUSTRY BEST PRACTICES
------------------------------------------------------------------------------
-- Common Pitfall: Premature overfitting on training data without validation cross-checks.
-- Common Pitfall: Failing to scale input features prior to gradient descent optimization.
-- Best Practice: Always establish a simple baseline benchmark before training complex models.
-- Best Practice: Rigorously audit test splits to prevent subtle data leakage.
-
------------------------------------------------------------------------------
-5. INSTRUCTOR CHECKLIST & REVISION NOTES (SUKANTA HUI)
------------------------------------------------------------------------------
-[ ] Master the foundational definitions, formulas, and terminology of Residual analysis.
-[ ] Understand the step-by-step algorithmic pipeline and optimization updates.
-[ ] Relate theoretical principles to regional industrial case studies and applications.
-=============================================================================
+3. STANDARDIZED RESIDUAL OUTLIERS
+   r_i = e_i / [ s_e · sqrt(1 - h_ii) ]. Flag |r_i| > 3 and check Cook's Distance!

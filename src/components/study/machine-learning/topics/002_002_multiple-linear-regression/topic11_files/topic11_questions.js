@@ -1,279 +1,159 @@
 /**
  * Topic 11: Worked Example 3: Student marks using study hours and attendance
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q1",
+    "question": "In Marks_hat = b0 + 5.2·Hours + 0.48·Attendance%, how many marks does 1 extra weekly hour add holding attendance constant?",
+    "answer": "+5.2 marks on average.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q2",
+    "question": "Why is raw comparison '5.2 > 0.48, so hours are 10.8× stronger' misleading?",
+    "answer": "Hours and percentage points use completely different numeric scales; compare standardized β* instead.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q3",
+    "question": "Predict marks if b0 = -2.0, b1 = 5.2, b2 = 0.48 for Hours = 6 and Attendance = 85%.",
+    "answer": "-2.0 + 5.2(6) + 0.48(85) = -2.0 + 31.2 + 40.8 = 70.0 marks.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q4",
+    "question": "What does a positive residual (+3.5 marks) tell an academic mentor?",
+    "answer": "The student scored 3.5 marks higher than expected for their study hours and attendance (strong exam strategy/prior fluency).",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q5",
+    "question": "Why is intercept b0 evaluated at (0 hrs, 0% attendance) not physically informative?",
+    "answer": "0% attendance violates exam eligibility and sits far below sampled 72%–96% attendance.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q6",
+    "question": "How can centering transform Marks = b0 + b1·Hours + b2·Attendance% into a friendly baseline?",
+    "answer": "Fit against `(Hours - 6)` and `(Attendance - 85)` so new intercept b0* equals exact expected score for a typical (6 hr, 85%) student!",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q7",
+    "question": "What happens when extrapolating `(12 hrs, 98%)` past 100 marks?",
+    "answer": "Linear plane predicts > 100, requiring an explicit ceiling/extrapolation warning.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q8",
+    "question": "If Attendance is converted from % (0..100) to decimal proportion (0..1), how does b2 change?",
+    "answer": "b2 multiplies by 100 while R², predictions, and standardized β*₂ stay completely unchanged.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q9",
+    "question": "How many residual degrees of freedom exist on 7 students with 2 predictors and intercept?",
+    "answer": "7 - 2 - 1 = 4 df.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q10",
+    "question": "Does adding Attendance alongside Study Hours beat Study Hours alone if Attendance adds genuine signal?",
+    "answer": "Yes — Adjusted R² rises and cohort RMSE decreases.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q11",
+    "question": "Suppose High-Attendance students also tend to study more hours at home (r ≈ 0.90). What happens to SE(b1) and SE(b2)?",
+    "answer": "VIF = 1 / (1 - 0.81) ≈ 5.26 widens standard errors roughly 2.3× compared to uncorrelated variables.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q12",
+    "question": "If you fit `Hours × Attendance` interaction and get b3 > 0, interpret its pedagogical meaning.",
+    "answer": "Lectures make self-study hours yield extra return per hour (synergistic learning boost).",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q13",
+    "question": "Could residual variance shrink near the 95–100 cap (ceiling compression)?",
+    "answer": "Yes — top performers have little vertical room above the plane while mid-scorers vary more freely.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q14",
+    "question": "What happens if one student logs 9 hours/week passively scrolling notes while another solves mocks actively?",
+    "answer": "Unmeasured study-quality differences remain inside residuals ε.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q15",
+    "question": "If a model is fit across 7 students cleanly, why can't you pile in 5 extra covariates (Sleep, Commute, Coffee, PhoneTime, ScreenSize)?",
+    "answer": "Because n - p - 1 drops to 7 - 7 - 1 = -1 (impossible/overdetermined memorization with zero residual degrees of freedom!).",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q16",
+    "question": "How does `equi-score trade-off` -b2 / b1 work intuitively?",
+    "answer": "Shows approximately how much extra home study compensates for missed attendance inside safe bounds.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q17",
+    "question": "Why must test scores from an easy Term-1 paper and harder Term-2 paper NOT be pooled without a `Term` dummy?",
+    "answer": "Baseline exam difficulty shifts vertical offset; omitting `Term_Dummy` inflates residual spread.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q18",
+    "question": "If a low-attendance high-cramming student queries `(9.5 hrs, 40%)`, what catches the danger automatically?",
+    "answer": "Leverage h_new >> h_max flags Hidden Joint Extrapolation cleanly.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q19",
+    "question": "How do you validate that adding Attendance genuinely improved predictions rather than chasing 7-point luck?",
+    "answer": "Evaluate Leave-One-Out Cross-Validation (LOOCV) RMSE comparing `Hours` alone vs `Hours + Attendance`.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q20",
+    "question": "Does adding +10 grace marks for class participation affect b1 or b2?",
+    "answer": "Grace flat bonus shifts only intercept b0 up by +10; partial slopes b1 and b2 stay identical.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q21",
+    "question": "Compute exact LOOCV PRESS statistic quickly from `e_i / (1 - h_ii)` across the 7-student cohort.",
+    "answer": "Uses Hat matrix diagonal h_ii from a single OLS fit to test genuine predictive improvement on small academic cohorts.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q22",
+    "question": "Explain how Tobit censored regression treats 100/100 scores when bright students hit the paper ceiling.",
+    "answer": "Models latent ability Y* above 100 through right-censored normal likelihood instead of letting capped observations flatten slopes.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q23",
+    "question": "Contrast Omitted Variable Bias if `Prior_GPA` drives both Attendance and Marks positively.",
+    "answer": "Leaving out Prior_GPA inflates both b1 and b2 slightly upward compared to true causal learning effect.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q24",
+    "question": "Why might Fractional Logit `E[Marks/100] = sigmoid(Xβ)` outperform linear OLS near 0 and 100 boundaries?",
+    "answer": "Smooth S-curve respects strict (0, 1) probability/score bounds without manual post-hoc clipping.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 3: Student marks using study hours and attendance: What is a critical conceptual principle of Worked Example 3: Student marks using study hours and attendance (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Student marks using study hours and attendance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Student marks using study hours and attendance (Multiple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Student marks using study hours and attendance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Student marks using study hours and attendance (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t11-q25",
+    "question": "In multilevel school cohorts (different batches/instructors), why do mixed models fit batch-varying intercepts?",
+    "answer": "Captures systematic grading/batch baseline shifts cleanly while pooling shared Effort & Attendance slopes across batches.",
+    "level": "Advanced"
   }
 ];
 

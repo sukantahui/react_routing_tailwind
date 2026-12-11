@@ -1,77 +1,25 @@
 """
-=============================================================================
-TOPIC 12: WORKED EXAMPLE 3: MANUAL RMSE CALCULATION
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 3: Manual RMSE calculation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 12: Worked Example 3 — Manual RMSE Calculation & Common Mistake Traps
+Verifies RMSE = sqrt(8.40) = 2.898 marks, checks RMSE >= MAE, and highlights sqrt(SSE)/n trap.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic12LabEngine:
-    """
-    Simulation engine for Worked Example 3: Manual RMSE calculation in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+actual = [62.0, 74.0, 68.0, 85.0, 91.0]
+pred   = [60.0, 77.0, 65.0, 89.0, 89.0]
+n = len(actual)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 3: Manual RMSE calculation",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+errs = [y - yp for y, yp in zip(actual, pred)]
+mae  = sum(abs(e) for e in errs) / n
+sse  = sum(e * e for e in errs)
+mse  = sse / n
+rmse = math.sqrt(mse)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 12)")
-    print("WORKED EXAMPLE 3: MANUAL RMSE CALCULATION")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic12LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+wrong_sqrt_first = math.sqrt(sse) / n
+wrong_forget_div = math.sqrt(sse)
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Correct Chain -> SSE={sse:.1f} -> MSE={mse:.2f} -> RMSE=sqrt({mse:.2f}) = {rmse:.4f} marks")
+print(f"Sanity Audit  -> RMSE ({rmse:.2f}) >= MAE ({mae:.2f})? {rmse >= mae} | Ratio = {rmse/mae:.3f}x")
+print()
+print("Classic Student Traps Avoided:")
+print(f"  Trap 1 (sqrt(SSE)/n): {wrong_sqrt_first:.2f} <-- Caught immediately because {wrong_sqrt_first:.2f} < MAE ({mae:.2f})!")
+print(f"  Trap 2 (forgot / n) : {wrong_sqrt_first*n:.2f} (= sqrt(SSE) {wrong_forget_div:.2f}, forgot to average!)")

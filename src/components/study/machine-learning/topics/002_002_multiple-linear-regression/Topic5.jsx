@@ -1,299 +1,218 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MlrTopicShell from "../../mlr/MlrTopicShell";
 import labCode from "./topic5_files/training_a_multiple_regression_model_lab.py?raw";
 import noteText from "./topic5_files/topic5_note.txt?raw";
 import questions from "./topic5_files/topic5_questions.js";
 
-const Topic5 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Multiple Linear Regression • Topic 5
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Training a multiple regression model
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Training a multiple regression model within the comprehensive framework of Multiple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Training a multiple regression model
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Multiple Linear Regression, training a multiple regression model establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Training a multiple regression model Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented training a multiple regression model models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed training a multiple regression model pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied training a multiple regression model algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered training a multiple regression model classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Training a multiple regression model
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Training a multiple regression model
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="training_a_multiple_regression_model_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Training a multiple regression model — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Training a multiple regression model"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 5 Note"
-          downloadFileName="topic5_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Training a multiple regression model in Multiple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 5,
+  "title": "Training a multiple regression model",
+  "badgeCategory": "Estimation • Exact Solvers vs Gradient Descent",
+  "heroSummary": "Training an MLR model estimates vector β̂ across p features from training rows using either direct linear-algebra solvers (Normal Equations / QR / SVD in O(np² + p³)) or iterative Batch/SGD Gradient Descent (O(k·np)) paired with feature scaling and strict train/test leakage guards.",
+  "kpis": [
+    {
+      "label": "Direct Complexity",
+      "value": "O(np² + p³)",
+      "sub": "Closed-form QR / Cholesky"
+    },
+    {
+      "label": "GD Complexity",
+      "value": "O(k · n · p)",
+      "sub": "Scales well when p > 10,000"
+    },
+    {
+      "label": "Scaling Rule",
+      "value": "Fit Scaler on Train",
+      "sub": "Never fit on test data!"
+    },
+    {
+      "label": "NumPy / Sklearn",
+      "value": "SVD (`lstsq`)",
+      "sub": "Handles near-collinear X safely"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Happens During Multiple Regression Training?",
+      "body": "Training takes cleaned matrix X_train and target y_train, computes optimal parameters (b0, b1..bp) minimizing MSE_train, and freezes those parameters without touching X_test or y_test."
+    },
+    {
+      "heading": "Why Does Direct Solving Beat Gradient Descent for Small p, Yet Lose for Massive p?",
+      "body": "Solving (X^T X)^{-1} costs O(p³) operations. For p = 10 features, 10³ = 1,000 ops takes microseconds exactly. For p = 50,000 text features, 50,000³ = 1.25×10¹⁴ flops crashes RAM — where Gradient Descent O(k·np) wins effortlessly!"
+    },
+    {
+      "heading": "How Does Feature Standardization Supercharge Gradient Descent?",
+      "body": "Without scaling, X₁ ∈ [500..2000] vs X₂ ∈ [1..5] stretches the MSE cost surface into an ultra-narrow trench causing zig-zagging divergence. Z-scaling (`z_j = (x_j - μ_j) / σ_j`) makes contour lines round so GD drops straight to minimum!"
+    },
+    {
+      "heading": "When Do Pipeline Guards Stop Data Leakage?",
+      "body": "Wrap imputation, one-hot encoding, standardization, and LinearRegression inside one training pipeline: fit statistics ONLY on `train` fold, then `transform()` validation/test folds."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🏔️",
+      "title": "Round Bowl vs Narrow Canyon (Feature Scaling)",
+      "text": "Think of walking down into a smooth circular crater (scaled features) vs descending a mile-wide canyon 1 foot across (unscaled SqFt vs Bedrooms) — scaling turns endless zig-zagging into a straight downhill stroll."
+    },
+    {
+      "icon": "🚁",
+      "title": "Precision Helicopter (SVD) vs Trail Runner (SGD)",
+      "text": "Exact SVD drops directly onto the unique solution in 1 step when features are under a few thousand; Gradient Descent scales to millions of features."
+    },
+    {
+      "icon": "🔒",
+      "title": "Sealed Exam Envelope (Train/Test Separation)",
+      "text": "Computing feature means across the whole dataset BEFORE splitting peeks into test exam questions; scaler parameters must belong strictly to training records."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Solver Method",
+      "Exactness & Runtime",
+      "Requires Feature Scaling?",
+      "Best Choice When"
+    ],
+    "rows": [
+      [
+        "Normal Eqns (X^T X)^{-1} X^T y",
+        "Exact, O(np² + p³)",
+        "No mathematically, yes numerically for extreme scales",
+        "Small/medium p (< 2,000), invertible columns"
+      ],
+      [
+        "QR / SVD (`np.linalg.lstsq`)",
+        "Exact & numerically superior, O(np²)",
+        "Optional (very stable)",
+        "Default sklearn/SciPy production OLS"
+      ],
+      [
+        "Batch / Mini-batch Gradient Descent",
+        "Approximate (converges arbitrarily close), O(k·np)",
+        "Yes — essential for fast convergence!",
+        "Huge n and huge p (> 10,000 features)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Condition Number κ(X)",
+      "definition": "Ratio of largest to smallest singular value measuring column stretch and near-collinearity.",
+      "relevance": "High κ slows Gradient Descent drastically and forces SVD/QR over naive X^T X inversion."
+    },
+    {
+      "term": "Z-Score Pipeline (`StandardScaler`)",
+      "definition": "Computing training μ_j and σ_j per predictor column and mapping z = (x - μ_j) / σ_j.",
+      "relevance": "Unifies gradient magnitudes across mixed-scale predictors like SqFt and BHK."
+    },
+    {
+      "term": "Vectorized Gradient Update",
+      "definition": "β ← β + (2α/n) · X^T (y - Xβ) simultaneously updating ALL p+1 parameters in one loop step.",
+      "relevance": "Clean vectorized rule bridging classical statistics to neural net training loops."
+    },
+    {
+      "term": "Zero Test Leakage",
+      "definition": "Strictly keeping X_test / y_test unseen during imputation, dummy dictionary creation, scaling, and OLS fitting.",
+      "relevance": "Maintains honest out-of-sample RMSE benchmarking."
+    }
+  ],
+  "studioMode": "training_prediction_matrix",
+  "formulas": [
+    {
+      "name": "Vectorized MSE Gradient wrt Parameter Vector β",
+      "equation": "∇_β MSE(β) = -(2 / n) · X^T (y - X·β)",
+      "notes": "Updating β ← β - α·∇_β MSE steps directly down the convex hyperplane error surface."
+    },
+    {
+      "name": "Scaling Recovery Back to Raw Units",
+      "equation": "b_j = w_j / σ_j   |   b0 = w0 - Σ_{j=1..p} (w_j · μ_j / σ_j)",
+      "notes": "Lets you train fast on scaled z_j columns and publish user-friendly raw-unit equations!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata PropTech Model Pipeline",
+      "title": "Preventing Divergence on Unscaled SqFt + BHK + Age",
+      "detail": "Debangshu observed raw Gradient Descent overflow on unscaled `[1250 sqft, 3 BHK, 5 yrs]` at α = 0.01. Adding training-only z-scaling allowed α = 0.1 to match exact Gaussian-elimination coefficients cleanly in 120 epochs."
+    },
+    {
+      "location": "Durgapur Industrial Sensor Forecast",
+      "title": "Chasing Down Subtle Scaler Data Leakage",
+      "detail": "Computing mean/SD before train-test split subtly understated test error on volatile sensor peaks; fitting scaler solely on 80% training splits produced true deployable RMSE."
+    }
+  ],
+  "pitfalls": [
+    "Calling `scaler.fit_transform(X_all)` BEFORE `train_test_split` — classic data leakage.",
+    "Passing unscaled raw features `[Area=1500, BHK=3]` to `Gradient Descent` with standard learning rates like 0.01.",
+    "Inverting `X^T X` directly via naive formulas when duplicate columns exist instead of rank-safe SVD / QR."
+  ],
+  "bestPractices": [
+    "Fit all preprocessors (`Imputer`, `OneHotEncoder`, `StandardScaler`) exclusively inside `X_train`.",
+    "Use `LinearRegression()` (LAPACK `dgelsd` SVD) whenever n, p fit cleanly in RAM; move to `SGDRegressor` for massive streaming scale.",
+    "Log both Train RMSE and Held-out Test RMSE (or K-fold CV RMSE) after every fit."
+  ],
+  "hintPrompt": "Notice direct Normal Equations cost O(np² + p³). If you double dataset rows n (10k -> 20k) at fixed p=5 vs double features p (5k -> 10k) at fixed n=10k, which explodes runtime far faster?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Why does `sklearn.linear_model.LinearRegression` solve OLS via SVD (`scipy.linalg.lstsq`) under the hood instead of literally inverting (X^T X)^{-1}?",
+      "options": [
+        {
+          "label": "A",
+          "text": "SVD avoids squaring condition number κ → κ² and degrades gracefully when columns correlate closely"
+        },
+        {
+          "label": "B",
+          "text": "SVD ignores intercept terms"
+        },
+        {
+          "label": "C",
+          "text": "Because Normal Equations require tuning learning rate α"
+        },
+        {
+          "label": "D",
+          "text": "Inverting X^T X yields L1 regression"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Forming X^T X squares ill-conditioning and blows up precision loss on near-collinear columns; SVD stays stable at κ."
+    },
+    {
+      "id": 2,
+      "scenario": "Which workflow order prevents feature-scaling data leakage properly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Split Train/Test first -> fit Scaler on Train -> transform Train & Test -> fit MLR on Train -> score Test"
+        },
+        {
+          "label": "B",
+          "text": "Scale entire dataset -> Split Train/Test -> fit MLR -> score Test"
+        },
+        {
+          "label": "C",
+          "text": "Fit MLR on all data -> check RMSE on Test slice"
+        },
+        {
+          "label": "D",
+          "text": "Scale only Test features"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Every statistic (mean, SD, dummies, weights) must originate strictly from training splits."
+    }
+  ],
+  "labFileName": "training_a_multiple_regression_model_lab.py",
+  "teacherNote": "Have students run `training_a_multiple_regression_model_lab.py` watching vectorized Gradient Descent converge epoch-by-epoch straight onto the exact Gaussian-elimination parameter vector!"
 };
 
-export default Topic5;
+export default function Topic5() {
+  return (
+    <MlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

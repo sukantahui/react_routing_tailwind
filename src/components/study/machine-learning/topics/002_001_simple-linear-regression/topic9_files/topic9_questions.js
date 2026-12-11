@@ -1,279 +1,159 @@
 /**
  * Topic 9: Residuals and prediction errors
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #1)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q1",
+    "question": "Write the formula and sign rule for a residual e_i.",
+    "answer": "e_i = y_i - ŷ_i (Actual observed value minus model-predicted value).",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #2)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q2",
+    "question": "If predicted salary is ₹5.4L and actual salary is ₹6.0L, what is the residual?",
+    "answer": "e_i = 6.0 - 5.4 = +0.6 Lakhs (under-prediction).",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #3)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q3",
+    "question": "What does the sum of all residuals Σe_i always equal in OLS regression with an intercept?",
+    "answer": "Exactly 0 (up to tiny floating-point rounding like 1e-15).",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #4)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q4",
+    "question": "Why is RMSE often preferred over MSE for stakeholder reporting?",
+    "answer": "MSE is in squared units (₹² or marks²), whereas RMSE = sqrt(MSE) brings error back into original target units (₹ or marks).",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #5)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q5",
+    "question": "State the ANOVA identity linking TSS, SSR, and SSE.",
+    "answer": "TSS = SSR + SSE (Total variation = Regression-explained variation + Residual unexplained variation).",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #6)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q6",
+    "question": "Define R² in Simple Linear Regression.",
+    "answer": "R² = 1 - SSE/TSS = SSR/TSS, representing the proportion of variance in Y explained by linear dependence on X.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #7)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q7",
+    "question": "In Simple Linear Regression with an intercept, how does R² relate to Pearson correlation r?",
+    "answer": "R² equals r² exactly.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #8)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q8",
+    "question": "What should a healthy Residuals vs Fitted Values plot look like?",
+    "answer": "A random, featureless horizontal cloud centered around 0 with uniform vertical spread.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #9)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q9",
+    "question": "What problem does a distinct U-shape in a residual plot reveal?",
+    "answer": "Non-linearity — the straight line failed to capture curved trends like X² or log(X).",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #10)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q10",
+    "question": "What problem does a megaphone or funnel pattern in residuals indicate?",
+    "answer": "Heteroscedasticity — residual error spread grows or shrinks across fitted values.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #11)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q11",
+    "question": "Why does Residual Standard Error divide SSE by (n - 2) instead of n?",
+    "answer": "Fitting intercept b0 and slope b1 consumes 2 degrees of freedom; dividing by (n - 2) gives an unbiased estimator s_e² for noise variance σ².",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #12)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q12",
+    "question": "Compare RMSE vs MAE when a dataset contains one sudden outlier.",
+    "answer": "RMSE amplifies the outlier quadratically before taking the root, becoming noticeably larger than MAE.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #13)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q13",
+    "question": "Can R² ever be negative in regression?",
+    "answer": "On training data with an OLS intercept, 0 <= R² <= 1 always. On an unseen TEST set (or without an intercept), R² = 1 - SSE_test/TSS_test can drop below 0 if predictions perform worse than guessing ȳ!",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #14)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q14",
+    "question": "Prove quickly why Σŷ_i·e_i = 0.",
+    "answer": "Σ(b0 + b1·x_i)e_i = b0·Σe_i + b1·Σx_i·e_i = 0 + 0 = 0 by the two Normal Equations.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #15)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q15",
+    "question": "How do standardized residuals help spot individual anomalies?",
+    "answer": "Dividing e_i by s_e·sqrt(1 - h_ii) rescales residuals into z-scores; magnitudes |r_i| > 3 strongly signal outliers.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #16)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q16",
+    "question": "Why do residuals near extreme X endpoints actually have SMALLER variance Var(e_i) = σ²(1 - h_ii)?",
+    "answer": "Because high-leverage points pull the fitted line closer to themselves, hiding some of their true population noise ε_i!",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #17)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q17",
+    "question": "How does a Normal Q-Q plot evaluate residuals?",
+    "answer": "It plots sorted standardized residuals against theoretical Normal quantiles; deviations from the 45° diagonal reveal skewness or heavy tails.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #18)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q18",
+    "question": "What does the Durbin-Watson statistic test on residuals?",
+    "answer": "Autocorrelation (lag-1 correlation between e_t and e_{t-1}), crucial when data arrives in time order.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #19)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q19",
+    "question": "If SSE = 0 across n = 50 points, what are RMSE, R², and residual correlation?",
+    "answer": "SSE = 0 implies RMSE = 0, R² = 1, and every residual e_i = 0.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #20)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q20",
+    "question": "Why shouldn't you use residuals e_i directly to confirm non-zero variance in small samples without (1 - h_ii)?",
+    "answer": "Because raw residuals are correlated across rows and heteroscedastic even when true noise ε is independent and homoscedastic!",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #21)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q21",
+    "question": "Express the residual vector e in terms of Hat projection matrix H = X(X^T X)^{-1} X^T.",
+    "answer": "e = (I - H)·y = (I - H)·ε, an orthogonal projection onto the (n - 2)-dimensional orthogonal complement of span{1, x}.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #22)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q22",
+    "question": "Show why Studentized (externally deleted) residuals follow an exact t_{n-3} distribution under Normal noise.",
+    "answer": "Predicting y_i using a model fitted WITHOUT row i leaves y_i independent of (b0_{(-i)}, b1_{(-i)}), enabling exact t-distribution calibration.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #23)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q23",
+    "question": "Explain Cook's Distance D_i conceptually.",
+    "answer": "Cook's Distance combines a row's residual size and its leverage h_ii to quantify how much the ENTIRE vector of fitted values changes if row i is deleted.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #24)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q24",
+    "question": "Prove TSS = SSR + SSE algebraically from orthogonality.",
+    "answer": "Σ(y_i - ȳ)² = Σ[(y_i - ŷ_i) + (ŷ_i - ȳ)]² = SSE + SSR + 2Σe_i(ŷ_i - ȳ); cross-term vanishes because Σe_i·ŷ_i = 0 and ȳ·Σe_i = 0.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #25)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #26)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #27)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #28)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #29)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Residuals and prediction errors: What is a critical conceptual principle of Residuals and prediction errors (Concept #30)?",
-    "shortAnswer": "Essential principle of Residuals and prediction errors covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Residuals and prediction errors (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Residuals and prediction errors operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Residuals and prediction errors (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t9-q25",
+    "question": "Suppose Cov(X, ε) ≠ 0 due to an omitted confounder, yet OLS reports Σx_i·e_i = 0! Explain this paradox.",
+    "answer": "OLS enforces Σx_i·e_i = 0 ALGEBRAICALLY on residuals e_i by tilting slope b1, absorbing omitted correlation into biased b1 even while true Cov(X, ε) ≠ 0!",
+    "level": "Advanced"
   }
 ];
 

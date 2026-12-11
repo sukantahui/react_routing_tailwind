@@ -1,77 +1,27 @@
 """
-=============================================================================
-TOPIC 0: NEED FOR MODEL EVALUATION
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Need for model evaluation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 0: Need for Model Evaluation — Dummy Baseline vs Fitted Model Benchmark
+Demonstrates how evaluation verifies genuine error reduction relative to constant mean/median baselines.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Need for model evaluation in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+actuals = [42.0, 47.5, 53.5, 59.0, 69.0, 73.5, 84.5, 90.0]
+fitted  = [41.35, 47.25, 53.61, 60.13, 69.21, 73.75, 83.90, 89.80]
+n = len(actuals)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Need for model evaluation",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+mean_y = sum(actuals) / n
+sorted_y = sorted(actuals)
+median_y = 0.5 * (sorted_y[n // 2 - 1] + sorted_y[n // 2])
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("NEED FOR MODEL EVALUATION")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def metrics(y_true, y_pred):
+    errs = [a - p for a, p in zip(y_true, y_pred)]
+    mae = sum(abs(e) for e in errs) / len(errs)
+    mse = sum(e * e for e in errs) / len(errs)
+    return mae, mse, math.sqrt(mse)
 
-if __name__ == "__main__":
-    run_laboratory()
+d_mae, d_mse, d_rmse = metrics(actuals, [mean_y] * n)
+m_mae, m_mse, m_rmse = metrics(actuals, fitted)
+skill_r2 = 1.0 - m_mse / d_mse
+
+print(f"Naive Mean Dummy (y_bar = Rs {mean_y:.2f}L): MAE={d_mae:.2f}L | RMSE={d_rmse:.2f}L")
+print(f"Evaluated MLR Model                   : MAE={m_mae:.2f}L | RMSE={m_rmse:.2f}L")
+print(f"Error Reduction (Skill Score = R^2)   : {skill_r2 * 100:.2f}% MSE reduced!")

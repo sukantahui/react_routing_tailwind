@@ -1,279 +1,159 @@
 /**
  * Topic 3: Feature coefficients
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #1)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q1",
+    "question": "What is a partial regression coefficient b_j?",
+    "answer": "The estimated change in Y associated with +1 unit in predictor X_j while holding every other feature in the model constant.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #2)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q2",
+    "question": "How does b_j in MLR differ from simple slope b1 in SLR?",
+    "answer": "SLR b1 captures total association including shared overlap with omitted features; MLR b_j captures net association after subtracting overlap with remaining features.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #3)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q3",
+    "question": "Write the formula for standardized beta coefficient β*_j from raw b_j.",
+    "answer": "β*_j = b_j · (s_{X_j} / s_Y).",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #4)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q4",
+    "question": "Why is comparing raw magnitudes |b₁| vs |b₂| misleading when comparing Area (sq ft) and Bathrooms (count)?",
+    "answer": "1 sq ft and 1 bathroom live on completely different numeric scales; unit changes shrink or bloat raw slopes inversely.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #5)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q5",
+    "question": "If Area is converted from sq ft to 100-sq-ft units inside MLR, what happens to its partial slope b₁ and standardized β*₁?",
+    "answer": "Raw b₁ multiplies by 100, while standardized β*₁ and model R² remain completely untouched.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #6)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q6",
+    "question": "When do MLR partial coefficients equal their individual standalone SLR slopes identically?",
+    "answer": "When all predictors are strictly uncorrelated (orthogonal, Cov(X_i, X_j) = 0 for i ≠ j).",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #7)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q7",
+    "question": "What does β*_j = 0.78 tell an analyst cleanly?",
+    "answer": "A +1 standard deviation increase in X_j (with other predictors held fixed) is associated with a +0.78 standard deviation rise in Y.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #8)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q8",
+    "question": "Can a predictor have a strong positive correlation with Y individually yet drop near b_j ≈ 0 inside MLR?",
+    "answer": "Yes — whenever the predictor is merely an indirect proxy for another stronger driver already included in the model.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #9)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q9",
+    "question": "How many partial slopes exist in an MLR model with intercept b0 and 7 predictors?",
+    "answer": "7 partial slopes (b₁ through b₇).",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #10)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q10",
+    "question": "In Python, which attribute stores fitted feature coefficients after `LinearRegression().fit(X, y)`?",
+    "answer": "`model.coef_` stores the array `[b1, b2, ..., bp]` while `model.intercept_` stores `b0`.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #11)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q11",
+    "question": "Explain the Frisch-Waugh-Lovell Theorem in 3 plain steps.",
+    "answer": "Regress Y on all other X's (get residual y_tilde); regress X_j on all other X's (get residual x_j_tilde); then regress y_tilde on x_j_tilde to recover exact b_j!",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #12)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q12",
+    "question": "Why can adding a confounder X₂ cause feature X₁'s coefficient to flip sign cleanly from positive to negative?",
+    "answer": "Positive omitted bias masked the true negative partial effect of X₁ when X₂ was missing (classic confounding / Simpson-style shift).",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #13)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q13",
+    "question": "Examine Var(b_j) = σ² / [S_jj · (1 - R_j²)]. What happens to precision of b_j as overlap R_j² rises toward 1?",
+    "answer": "Denominator shrinks toward 0, exploding Var(b_j) and SE(b_j) sharply!",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #14)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q14",
+    "question": "Why should you NOT interpret standardized β* across binary dummy variables {0, 1} carelessly?",
+    "answer": "A '1 standard deviation shift in Is_Metro' mixes continuous SD scaling onto an arbitrary 0/1 group proportion; keep raw rupee difference for dummies!",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #15)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q15",
+    "question": "If you double every value in target Y (e.g., INR to 50-paisa units), what happens to all b0, b1..bp and standardized β*?",
+    "answer": "Raw b0 and all b_j double, while unitless standardized β*_j and t-statistics remain completely invariant!",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #16)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q16",
+    "question": "Suppose Ice Cream Sales + Temperature predict Drowning jointly. Which coefficient stays positive and which drops near zero?",
+    "answer": "Temperature keeps a positive partial coefficient while Ice Cream Sales collapses toward zero once heat is controlled!",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #17)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q17",
+    "question": "Can adding a completely unrelated feature X₃ slightly alter b₁ and b₂ in finite noisy samples?",
+    "answer": "Yes — finite random samples almost always carry tiny accidental sample correlation r(X₁, X₃) ≠ 0, nudging slopes slightly.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #18)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q18",
+    "question": "What happens to coefficient t-stat `t_j = b_j / SE(b_j)` if predictor X_j is multiplied by 1,000?",
+    "answer": "Both b_j and SE(b_j) divide by 1,000, leaving the t-statistic and p-value completely unchanged!",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #19)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q19",
+    "question": "How does Elastic Net / Ridge shrinkage affect raw unscaled coefficients unevenly if predictors aren't z-scaled first?",
+    "answer": "Penalties like λ·Σb_j² punish large-numeric slopes (e.g. Bathrooms) far more severely than tiny-numeric slopes (e.g. SqFt) unless features are scaled first!",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #20)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q20",
+    "question": "What is a 'suppressor variable' in multiple regression?",
+    "answer": "A variable correlated closely with irrelevant noise inside X₁ whose inclusion boosts b₁ magnitude and cleans R² by subtracting noise variance.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #21)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q21",
+    "question": "Express FWL analytically using projection annihilator matrix M_Z = I - Z(Z^T Z)^{-1} Z^T.",
+    "answer": "b₁ = (x₁^T M_Z x₁)^{-1} (x₁^T M_Z y), isolating X₁ variation orthogonal to columns of Z.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #22)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q22",
+    "question": "Show how omitted-variable bias formula extends to vector form when true model is Y = X₁β₁ + X₂β₂ + ε and X₂ is dropped.",
+    "answer": "E[β̂₁] = β₁ + (X₁^T X₁)^{-1} X₁^T X₂ · β₂.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #23)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q23",
+    "question": "Contrast Semi-Partial Correlation sr_j² against Partial R²_j.",
+    "answer": "Semi-partial sr_j² = unique ΔR² drop when removing X_j relative to total TSS; Partial R²_j = ΔSSE / SSE_reduced relative to remaining unexplained error.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #24)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q24",
+    "question": "How do Shapley / LMG variance decompositions allocate R² fairly across correlated features?",
+    "answer": "By averaging each predictor's incremental ΔR² contribution across all p! possible entry orderings.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #25)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #26)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #27)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #28)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #29)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Feature coefficients: What is a critical conceptual principle of Feature coefficients (Concept #30)?",
-    "shortAnswer": "Essential principle of Feature coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Feature coefficients (Multiple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Feature coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Feature coefficients (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t3-q25",
+    "question": "When computing gradient-based feature importance vs β*, why can highly collinear pairs divide importance arbitrarily?",
+    "answer": "Any split along X₁ ≈ X₂ leaves hyperplane predictions nearly identical, allowing opposing weights +50 and -49.5 without hurting SSE.",
+    "level": "Advanced"
   }
 ];
 

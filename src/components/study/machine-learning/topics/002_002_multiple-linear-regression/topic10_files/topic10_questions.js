@@ -1,279 +1,159 @@
 /**
  * Topic 10: Worked Example 2: Sales using multiple advertising channels
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q1",
+    "question": "Why is Multiple Regression standard in Marketing Mix Modeling?",
+    "answer": "Brands run multiple ad channels concurrently, requiring simultaneous separation of each channel's isolated revenue contribution.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q2",
+    "question": "In Sales(₹L) = 2.0 + 0.18·YT(₹k) + 0.30·Insta(₹k), what does intercept 2.0 mean?",
+    "answer": "Estimated organic baseline store sales (~₹2.0L/month) generated at zero ad spend on both platforms.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q3",
+    "question": "How can a channel look strongly profitable in SLR yet near zero inside MLR?",
+    "answer": "Omitted variable bias: the weak channel rode along during high-spend campaigns of stronger channels.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q4",
+    "question": "Predict monthly sales for ₹40k YouTube + ₹25k Instagram if Sales_hat = 2.0 + 0.18·YT + 0.30·Insta.",
+    "answer": "2.0 + 0.18(40) + 0.30(25) = 2.0 + 7.2 + 7.5 = ₹16.7 Lakhs.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q5",
+    "question": "What does ROAS stand for when both Sales and Spend convert to ₹?",
+    "answer": "Return On Ad Spend (incremental rupees returned per ₹1 ad spend).",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q6",
+    "question": "If 2-channel Adj R² matches or beats 3-channel Adj R², what does that suggest about the dropped channel?",
+    "answer": "The dropped 3rd channel added negligible unique explanatory lift relative to its extra degree of freedom.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q7",
+    "question": "Can an ad regression ever justify negative spending (`-₹10k Print`)?",
+    "answer": "No — negative campaign spend is physically impossible; enforce non-negative domain limits.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q8",
+    "question": "If gross profit margin is 25%, how much gross sales lift must ₹1 of ad spend produce just to break even?",
+    "answer": "₹1 / 0.25 = ₹4.00 gross sales per ₹1 ad spend (ROAS > 4.0).",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q9",
+    "question": "Does keeping identical units (₹ Thousands) across all X_j channels let you compare raw partial slopes directly?",
+    "answer": "Yes — all raw b_j carry identical units (₹ Lakhs per ₹1k spent), enabling instant channel comparison.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q10",
+    "question": "Why is extrapolating ₹200k Instagram spend risky when historical spend only reached ₹36k?",
+    "answer": "Audience frequency saturation causes diminishing returns beyond sampled upper limits.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q11",
+    "question": "What happens to individual SE(b_j) if a store always strictly binds Print_Spend = 0.5 · YT_Spend every month?",
+    "answer": "Exact collinearity crashes matrix inversion (`det = 0`) because variation between channels never existed!",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q12",
+    "question": "How would you test statistically whether cross-platform synergy exists between YouTube and Instagram?",
+    "answer": "Add interaction column `YT × Insta` and inspect its partial t-statistic and Adjusted R² improvement.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q13",
+    "question": "If residual errors fluctuate cyclically upward every October (Durga Puja) across channels, how do you prevent Puja credit spilling into ad slopes?",
+    "answer": "Include a seasonal dummy `Is_Puja_Month` inside X so seasonal demand absorbs October baseline cleanly.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q14",
+    "question": "Why is square-root or log channel spending (`sqrt(Insta)`) often used in production MMM instead of purely linear spend?",
+    "answer": "Captures realistic diminishing marginal returns smoothly as channel budgets grow large.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q15",
+    "question": "Suppose shifting ₹10k from Channel A (b_A = 0.15) to Channel B (b_B = 0.29) happens INSIDE historical budget ranges. Check expected sales gain.",
+    "answer": "+10 × (0.29 - 0.15) = +₹1.40 Lakhs.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q16",
+    "question": "Could shifting 100% of budget into Channel B while setting Channel A = ₹0 cause a prediction hazard?",
+    "answer": "Yes — Hidden Extrapolation if zero-spend corners were never historically tested, plus losing cross-channel synergy.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q17",
+    "question": "How does negative correlation between two alternating campaigns affect VIF vs positive correlation?",
+    "answer": "Only correlation SQUARED R_j² drives VIF = 1/(1 - R_j²), so r = -0.95 inflates variance just as severely as r = +0.95!",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q18",
+    "question": "If Print's true coefficient is +0.01 with SE = 0.08, could Print still be mildly helpful or harmful?",
+    "answer": "95% CI [-0.17, +0.19] spans zero broadly; evidence is inconclusive without dedicated holdout tests breaking collinearity.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q19",
+    "question": "Why is lagged ad spend (`YT_last_month`) sometimes added as a column in monthly sales regressions?",
+    "answer": "Video awareness lingers across weeks ('adstock carryover'), shaping next month's conversions.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q20",
+    "question": "How do randomized geo-lift experiments validate MMM findings safely?",
+    "answer": "Turning off Print strictly in half of matched towns tests causal drop free of historical correlation.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q21",
+    "question": "Express the optimal budget allocation condition between concave channels f₁(x₁) and f₂(x₂) subject to x₁ + x₂ = B.",
+    "answer": "Equimarginal principle: allocate until marginal returns equalize (∂Sales/∂x₁ = ∂Sales/∂x₂) where curves flatten cleanly.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q22",
+    "question": "How does non-negative Ridge or Bayesian prior regression stabilize ad channel coefficients under multicollinearity?",
+    "answer": "Enforcing positivity priors/bounds prevents absurd negative marketing slopes caused solely by overlapping spend noise.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q23",
+    "question": "If advertising budgets follow management rule `Budget_t = 0.1 · Forecast_Sales_t`, what statistical problem violates Gauss-Markov exogeneity?",
+    "answer": "Simultaneity / reverse causality (Cov(X, ε) ≠ 0) biases OLS channel slopes upward.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q24",
+    "question": "Contrast standard OLS errors vs Newey-West HAC standard errors on monthly marketing regressions.",
+    "answer": "Monthly time rows often exhibit autocorrelation across festive carryover lags; HAC errors adjust standard errors cleanly for time dependence.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 2: Sales using multiple advertising channels: What is a critical conceptual principle of Worked Example 2: Sales using multiple advertising channels (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Sales using multiple advertising channels covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Sales using multiple advertising channels (Multiple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Sales using multiple advertising channels operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Sales using multiple advertising channels (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t10-q25",
+    "question": "Show how FWL explains why Print dropped from +0.55 to ~0.01.",
+    "answer": "After partialling out digital spend from both Sales and Print, residual Print noise holds near zero correlation with leftover residual Sales.",
+    "level": "Advanced"
   }
 ];
 

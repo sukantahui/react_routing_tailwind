@@ -1,279 +1,159 @@
 /**
  * Topic 4: Interpreting coefficients
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #1)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q1",
+    "question": "What does 'Ceteris Paribus' mean when explaining a regression weight b_j?",
+    "answer": "Holding all other predictors included in the regression equation fixed/constant.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #2)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q2",
+    "question": "Why is Ceteris Paribus essential for interpreting MLR slopes accurately?",
+    "answer": "Without isolating other predictors, you cannot separate which factor contributed which rupee or mark shift.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #3)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q3",
+    "question": "What do individual t-tests check in an MLR summary table?",
+    "answer": "Whether each individual true coefficient β_j differs from zero GIVEN all other predictors remain in the model (H0: β_j = 0).",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #4)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q4",
+    "question": "What does the Global F-statistic test?",
+    "answer": "Joint null hypothesis H0: β1 = β2 = ... = β_p = 0 (that the entire feature set has zero predictive value).",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #5)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q5",
+    "question": "How many degrees of freedom apply to individual slope t-tests in MLR?",
+    "answer": "df = n - p - 1.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #6)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q6",
+    "question": "How do you interpret a dummy indicator coefficient `Is_Corner_Plot = +₹4.2L`?",
+    "answer": "Comparing plots of equal size and zone, corner plots sell on average for ₹4.2L more than non-corner reference plots.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #7)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q7",
+    "question": "Can a regression intercept b0 safely be interpreted literally when all predictors could never equal zero simultaneously?",
+    "answer": "No — whenever (0, 0, ..., 0) falls outside observed domain reality, treat b0 strictly as an algebraic baseline offset.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #8)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q8",
+    "question": "How can you make b0 physically meaningful in an MLR dataset like Flat Price?",
+    "answer": "Center numeric features around typical values (e.g., Area - 1000, BHK - 2) so b0 estimates a typical 1000 sq ft 2BHK price.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #9)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q9",
+    "question": "In Salary = b0 + b1·Exp + b2·Is_MTech + b3·(Exp · Is_MTech), what equals the yearly raise slope for M.Tech holders?",
+    "answer": "b1 + b3.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #10)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q10",
+    "question": "Does holding all included X constant also control for variables you NEVER measured in your dataset?",
+    "answer": "No — unmeasured confounders still bias coefficients if they correlate with included predictors.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #11)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q11",
+    "question": "Why can Global F show extreme significance (p < 0.0001) while individual t-stats for X₁ and X₂ both read p > 0.25?",
+    "answer": "Strong collinearity makes neither X₁ nor X₂ uniquely indispensable on its own even though together they strongly explain Y!",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #12)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q12",
+    "question": "Write the exact formula connecting Global F to R², n, and p.",
+    "answer": "F = [R² / p] / [(1 - R²) / (n - p - 1)].",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #13)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q13",
+    "question": "If Y = 20 + 6·X - 0.5·X², find the exact marginal rate of change ∂ŷ/∂X at X = 4 vs X = 8.",
+    "answer": "Derivative is 6 - X: at X=4 slope = +2.0; at X=8 slope = -2.0 (inverted U peak at X=6!).",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #14)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q14",
+    "question": "Why does dropping one variable from an MLR model change both the values AND p-values of remaining coefficients?",
+    "answer": "Unless predictors are orthogonal, removing X₂ changes SE and shifts remaining slopes to absorb partial correlation.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #15)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q15",
+    "question": "How does Type III (partial) sum of squares relate to t² in MLR?",
+    "answer": "Squaring individual partial t-statistic t_j² equals the partial F-test comparing the full model against omitting just feature j.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #16)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q16",
+    "question": "When interpreting log-target MLR `ln(Price) = b0 + b1·Area_100 + b2·BHK`, how do b1 and b2 behave?",
+    "answer": "Approximately multiplicative: each extra bedroom raises price by ~100·(e^{b2} - 1)% rather than a fixed flat rupee increment!",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #17)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q17",
+    "question": "Why is saying 'Variable X_j is statistically insignificant (p = 0.40), so X_j has NO correlation with Y' dangerous?",
+    "answer": "X_j might correlate strongly with Y, yet appear redundant in the t-test solely because another included feature overlaps with it.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #18)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q18",
+    "question": "Suppose p = 1. Compare Global F with individual t-statistic t₁.",
+    "answer": "Specifically when p = 1, F_{1, n-2} = t₁² identically — they produce the exact same p-value!",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #19)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q19",
+    "question": "What happens to SE(b_j) when residual spread s_e drops after adding a great feature X₃?",
+    "answer": "Lower s_e shrinks SE(b_j) for existing predictors (unless X₃ overlaps heavily with X_j), sharpening t-statistics!",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #20)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q20",
+    "question": "How do Confidence Intervals for individual coefficients β_j compute?",
+    "answer": "b_j ± t_{α/2, n-p-1} · SE(b_j).",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #21)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q21",
+    "question": "When testing multiple correlated hypotheses simultaneously (say dropping 3 zone dummies together), why use a Partial F-test instead of 3 separate t-tests?",
+    "answer": "Separate t-tests miss joint significance across correlated dummy comparisons and inflate familywise Type I error rate.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #22)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q22",
+    "question": "Express the covariance between two estimated partial slopes Cov(b_i, b_j).",
+    "answer": "Entry (i, j) of σ² · (X^T X)^{-1}; positively correlated predictors X_i, X_j produce NEGATIVE Cov(b_i, b_j)!",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #23)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q23",
+    "question": "Explain why Cov(b₁, b₂) < 0 whenever Cor(X₁, X₂) > 0.",
+    "answer": "When two predictors share credit, sampling fluctuations that accidentally push b₁ slightly too high force compensating downward error in b₂.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #24)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q24",
+    "question": "Using Bonferroni or Holm adjustment across p = 20 exploratory t-tests, why adjust α?",
+    "answer": "Testing 20 random noise predictors at α = 0.05 produces 1 false discovery on average by pure chance!",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #25)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #26)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #27)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #28)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #29)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Interpreting coefficients: What is a critical conceptual principle of Interpreting coefficients (Concept #30)?",
-    "shortAnswer": "Essential principle of Interpreting coefficients covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Interpreting coefficients (Multiple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Interpreting coefficients operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Interpreting coefficients (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mlr-t4-q25",
+    "question": "In mixed-effect or clustered classroom marks (20 students per school), why do naive OLS SE(b_j) overstate t-stats?",
+    "answer": "Intra-cluster residual correlation violates error independence, underestimating true sampling variance unless cluster-robust SEs are used.",
+    "level": "Advanced"
   }
 ];
 

@@ -1,77 +1,28 @@
 """
-=============================================================================
-TOPIC 3: SIMPLE LINEAR REGRESSION MODEL
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Simple linear regression model.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 3: Simple Linear Regression Population vs Sample Estimation
+Simulates drawing two independent samples from a known population truth (beta0=25, beta1=7.5).
 """
-
-import math
 import random
-from typing import List, Tuple, Dict, Any
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Simple linear regression model in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+random.seed(42)
+TRUE_B0, TRUE_B1, NOISE_SD = 25.0, 7.5, 4.0
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Simple linear regression model",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def fit_slr(xs, ys):
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    sxx = sum((x - mx) ** 2 for x in xs)
+    b1 = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx
+    b0 = my - b1 * mx
+    return b0, b1
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("SIMPLE LINEAR REGRESSION MODEL")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def draw_sample(x_grid):
+    ys = [TRUE_B0 + TRUE_B1 * x + random.gauss(0.0, NOISE_SD) for x in x_grid]
+    return fit_slr(x_grid, ys)
 
-if __name__ == "__main__":
-    run_laboratory()
+narrow_x = [4.5, 4.8, 5.0, 5.1, 5.2, 5.4, 5.5]
+wide_x = [1.0, 2.5, 4.0, 5.5, 7.0, 8.5, 10.0]
+
+print(f"Population Truth: beta0 = {TRUE_B0}, beta1 = {TRUE_B1}")
+print()
+for label, grid in [("Narrow X spread", narrow_x), ("Wide X spread", wide_x)]:
+    slopes = [draw_sample(grid)[1] for _ in range(5)]
+    print(f"{label:<16} -> 5 sample slope estimates b1: {[round(s, 2) for s in slopes]}")

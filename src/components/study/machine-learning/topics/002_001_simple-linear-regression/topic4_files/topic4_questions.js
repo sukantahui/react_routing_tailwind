@@ -1,279 +1,159 @@
 /**
  * Topic 4: Regression equation
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #1)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q1",
+    "question": "What does the hat symbol in ŷ = b0 + b1·x signify?",
+    "answer": "It indicates a model-predicted (estimated) expectation rather than an observed actual measurement y.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #2)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q2",
+    "question": "Write the algebraic link between sample means (x̄, ȳ) and the regression equation.",
+    "answer": "ȳ = b0 + b1·x̄, meaning the point (x̄, ȳ) always lies directly on the fitted regression line.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #3)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q3",
+    "question": "In ŷ = a + b·x, which letter stands for slope and which for intercept?",
+    "answer": "a is the intercept (value when x=0) and b is the slope (rate of change per unit x).",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #4)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q4",
+    "question": "Why is the raw formula b1 = [nΣxy - (Σx)(Σy)] / [nΣx² - (Σx)²] popular in written exams?",
+    "answer": "You can compute all four required totals (Σx, Σy, Σx², Σxy) systematically in a neat 4-column table.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #5)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q5",
+    "question": "Compute b0 if x̄ = 6, ȳ = 40, and b1 = 4.5.",
+    "answer": "b0 = 40 - 4.5 × 6 = 40 - 27 = 13.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #6)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q6",
+    "question": "Why are the normal equations called 'normal'?",
+    "answer": "Because the residual vector (y - ŷ) is geometrically orthogonal ('normal', 90°) to the predictor vector x and constant vector 1.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #7)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q7",
+    "question": "Does changing symbol names from (b0, b1) to (θ0, θ1) change predictions?",
+    "answer": "No — symbol letters are purely notational; the computed line and numbers remain identical.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #8)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q8",
+    "question": "Can b0 ever be negative even when all Y values are positive?",
+    "answer": "Yes! For example, if data starts at X=500 sq ft, projecting backward to X=0 can produce a mathematically negative intercept b0.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #9)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q9",
+    "question": "What happens to the fitted equation if b1 = 0?",
+    "answer": "The equation collapses to ŷ = b0 = ȳ, a horizontal line ignoring X.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #10)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression equation (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q10",
+    "question": "How do you derive the regression equation from SSE = Σ(y_i - b0 - b1·x_i)²?",
+    "answer": "Take partial derivatives with respect to b0 and b1, set both to zero, and solve the resulting linear system.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #11)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q11",
+    "question": "Why is deviation-form Σ(x - x̄)² safer in floating-point software than raw Σx² - (Σx)²/n?",
+    "answer": "When X values are large with small spread (e.g., years 2020..2025), subtracting two huge numbers Σx² and (Σx)²/n loses significant precision (catastrophic cancellation).",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #12)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q12",
+    "question": "Prove quickly from the first Normal Equation Σy = nb0 + b1Σx that the sum of residuals is zero.",
+    "answer": "Rearranging gives Σ(y_i - b0 - b1·x_i) = Σe_i = 0 directly!",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #13)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q13",
+    "question": "What does the second Normal Equation Σx_i·e_i = 0 imply geometrically?",
+    "answer": "Residuals carry zero correlation with input predictor X; no remaining linear signal in X was left behind.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #14)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q14",
+    "question": "When is regression through the origin (ŷ = b1·x, setting b0 = 0) justified?",
+    "answer": "Only when physical/economic theory demands y = 0 at x = 0 AND data near zero confirms linearity without fixed bias.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #15)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q15",
+    "question": "What goes wrong if you omit b0 arbitrarily when the data actually has non-zero intercept?",
+    "answer": "Σe_i no longer sums to zero, R² formulas break, and the forced origin tilts b1 away from the true local rate of change.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #16)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q16",
+    "question": "If every Y value increases by +50, how does the regression equation change?",
+    "answer": "b0 increases by +50 while slope b1 stays completely unchanged.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #17)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q17",
+    "question": "If every X value increases by +10, how do b1 and b0 change?",
+    "answer": "Slope b1 stays unchanged, while intercept b0 shifts by -10 · b1 to preserve predictions.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #18)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q18",
+    "question": "If Y changes from ₹ to thousands of ₹ (dividing Y by 1000), what happens to b0 and b1?",
+    "answer": "Both b0 and b1 are divided by 1000.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #19)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q19",
+    "question": "Check consistency: given ŷ = 12 + 3x with Σx = 50 and n = 10, what must Σy equal?",
+    "answer": "x̄ = 5, so ȳ = 12 + 3(5) = 27, giving Σy = 10 × 27 = 270.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #20)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q20",
+    "question": "How does standardization (z-scoring X and Y) simplify the regression equation?",
+    "answer": "Means become 0 so b0 = 0, and standardized slope equals Pearson correlation r: z_y_hat = r · z_x.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #21)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q21",
+    "question": "Express the closed-form normal equations in matrix notation for SLR.",
+    "answer": "β̂ = (X^T X)^{-1} X^T y where X has two columns [1, x_i], producing identical (b0, b1).",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #22)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression equation (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q22",
+    "question": "Why is the matrix X^T X strictly positive-definite (invertible) whenever X has at least two distinct values?",
+    "answer": "Because determinant det(X^T X) = n·Σ(x_i - x̄)² > 0 as long as Var(X) > 0.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #23)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression equation (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q23",
+    "question": "Using the Hessian matrix of SSE(b0, b1), confirm that the Normal Equations give a global minimum rather than a saddle point.",
+    "answer": "The Hessian is 2·(X^T X), which is positive definite whenever Var(X) > 0, proving strict convexity and a unique global minimum.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #24)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression equation (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q24",
+    "question": "Contrast centered predictor equation ŷ = ȳ + b1(x - x̄) with raw ŷ = b0 + b1·x.",
+    "answer": "Centering orthogonalizes intercept and slope estimates so Cov(ȳ, b1) = 0.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #25)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression equation (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #26)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression equation (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #27)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression equation (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #28)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression equation (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #29)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression equation (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Regression equation: What is a critical conceptual principle of Regression equation (Concept #30)?",
-    "shortAnswer": "Essential principle of Regression equation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression equation (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression equation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression equation (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t4-q25",
+    "question": "Derive how Pearson r relates to slope b1 via standard deviations.",
+    "answer": "b1 = r · (s_y / s_x), showing slope equals standardized correlation scaled by target-to-predictor dispersion ratio.",
+    "level": "Advanced"
   }
 ];
 

@@ -1,77 +1,36 @@
 """
-=============================================================================
-TOPIC 8: R-SQUARED (BASIC IDEA)
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for R-squared (basic idea).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 8: R-Squared (R^2) — ANOVA Partition, Cor(Y, Y_hat)^2 & Negative Test R^2 Demo
+Verifies train R^2 = SSR/TSS = Cor(y, yhat)^2 and shows how bad out-of-sample extrapolation gives R^2 < 0.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic8LabEngine:
-    """
-    Simulation engine for R-squared (basic idea) in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def r2_score_manual(y_true, y_pred):
+    my = sum(y_true) / len(y_true)
+    tss = sum((y - my) ** 2 for y in y_true)
+    sse = sum((y - yp) ** 2 for y, yp in zip(y_true, y_pred))
+    return 1.0 - sse / tss, sse, tss
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "R-squared (basic idea)",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# 1. Clean Training OLS verification
+xs = [1, 2, 3, 4, 5, 6]
+ys = [12, 18, 25, 31, 36, 44]
+n = len(xs)
+mx, my = sum(xs)/n, sum(ys)/n
+b1 = sum((x-mx)*(y-my) for x,y in zip(xs, ys)) / sum((x-mx)**2 for x in xs)
+b0 = my - b1*mx
+yhat_tr = [b0 + b1*x for x in xs]
+r2_tr, sse_tr, tss_tr = r2_score_manual(ys, yhat_tr)
+ssr_tr = sum((yh - my)**2 for yh in yhat_tr)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("R-SQUARED (BASIC IDEA)")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Cor(y, yhat)^2 check
+sy = math.sqrt(tss_tr)
+syh = math.sqrt(sum((yh - my)**2 for yh in yhat_tr))
+cor_y_yh = sum((y-my)*(yh-my) for y, yh in zip(ys, yhat_tr)) / (sy * syh)
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Train R^2 = {r2_tr:.5f} == SSR/TSS = {ssr_tr/tss_tr:.5f} == Cor(y, yhat)^2 = {cor_y_yh**2:.5f}")
+
+# 2. Out-of-sample failure giving NEGATIVE Test R^2 (extrapolation into flat saturated plateau!)
+test_x = [20, 22, 24, 26]
+test_y = [50.0, 51.0, 49.5, 50.5]  # True output leveled off near 50!
+bad_preds = [b0 + b1*x for x in test_x]  # Extrapolates wildly up to ~130..165!
+r2_te, sse_te, tss_te = r2_score_manual(test_y, bad_preds)
+print(f"Extrapolated Test SSE={sse_te:,.1f} >> Test TSS={tss_te:.1f} -> Test R^2 = {r2_te:.2f} (NEGATIVE!)")

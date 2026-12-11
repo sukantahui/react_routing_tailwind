@@ -1,279 +1,159 @@
 /**
  * Topic 3: Mean Squared Error (MSE)
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #1)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q1",
+    "question": "Write the exact formula for Mean Squared Error (MSE).",
+    "answer": "MSE = (1/n) · Σ_{i=1..n} (y_i - ŷ_i)².",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #2)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q2",
+    "question": "What are the physical units of MSE if Y is measured in Marks (0–100)?",
+    "answer": "Squared marks (marks²).",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #3)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q3",
+    "question": "Compute MSE for errors [2, -3, 1, 0].",
+    "answer": "(4 + 9 + 1 + 0) / 4 = 14 / 4 = 3.5.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #4)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q4",
+    "question": "What single constant number minimizes MSE across a target sample Y?",
+    "answer": "Sample Mean ȳ.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #5)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q5",
+    "question": "Why is MSE smooth and easy to differentiate compared to MAE?",
+    "answer": "Quadratic e² lacks any sharp V-corner at 0, having smooth derivative 2e everywhere.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #6)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q6",
+    "question": "How does MSE react if one residual doubles in size?",
+    "answer": "Its contribution to MSE quadruples (2² = 4×).",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #7)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q7",
+    "question": "What happens to MSE when target values Y and predictions ŷ both multiply by 10?",
+    "answer": "MSE multiplies by 10² = 100.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #8)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q8",
+    "question": "How does MSE relate directly to Residual Sum of Squares SSE?",
+    "answer": "MSE = SSE / n.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #9)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q9",
+    "question": "Why do executives often find MSE hard to interpret directly?",
+    "answer": "Squared units like '₹² Lakhs squared' hold no natural physical intuition until square-rooted into RMSE.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #10)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q10",
+    "question": "Does MSE distinguish between under-prediction (+5) and over-prediction (-5)?",
+    "answer": "No — both square identically to +25.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #11)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q11",
+    "question": "Prove MSE = MeanBias² + Variance(errors).",
+    "answer": "Since (1/n)Σ(e_i - ē)² = (1/n)Σe_i² - ē², rearranging gives (1/n)Σe_i² = ē² + Var(e) identically.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #12)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q12",
+    "question": "Why is training MSE (SSE/n) slightly optimistic compared to unbiased noise variance s_e² = SSE/(n - p - 1)?",
+    "answer": "Because fitting (p+1) parameters shrinks sample residuals slightly compared to true population noise.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #13)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q13",
+    "question": "Suppose Model A has MSE = 16 and Var(Y) = 16. What is R²?",
+    "answer": "R² = 1 - MSE / Var(Y) = 1 - 16/16 = 0 (no better than guessing constant mean ȳ!).",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #14)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q14",
+    "question": "If you optimize MSE on skewed salaries, what conditional statistic does the line estimate?",
+    "answer": "Conditional Mean E[Y | X], which sits pulled above the Conditional Median on right-skewed income.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #15)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q15",
+    "question": "How quickly can you spot if ONE outlier corrupted MSE?",
+    "answer": "Compare max(e_i²)/n vs MSE, or compare RMSE vs MAE (`RMSE >> MAE` signals outlier dominance).",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #16)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q16",
+    "question": "Does shifting every actual and predicted value by +1,000 change MSE?",
+    "answer": "No — differences (y - ŷ) cancel shifts completely, keeping MSE unchanged.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #17)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q17",
+    "question": "In scikit-learn, why does `cross_val_score` accept `scoring='neg_mean_squared_error'`?",
+    "answer": "Negated MSE makes larger numbers closer to 0 mean better fit uniformly across CV pipelines.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #18)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q18",
+    "question": "Why does normalizing MSE by Var(Y) recover `1 - R²`?",
+    "answer": "MSE / Var(Y) = (SSE/n) / (TSS/n) = SSE / TSS = 1 - R² cleanly.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #19)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q19",
+    "question": "If 9 residuals equal 0 and 1 residual equals 20 in n = 10 rows, compute MSE vs MAE.",
+    "answer": "MSE = 400/10 = 40.0; MAE = 20/10 = 2.0.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #20)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q20",
+    "question": "When is penalizing big errors quadratically via MSE actually desired by domain owners?",
+    "answer": "When safety, engineering tolerances, or SLA penalties make big individual errors drastically worse than steady tiny jitter.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #21)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q21",
+    "question": "Show how MSE connects directly to Normal Maximum Likelihood under ε ~ N(0, σ²).",
+    "answer": "Log-likelihood is -(n/2)ln(2πσ²) - (1/2σ²)Σ(y_i - ŷ_i)², so maximizing likelihood equates strictly to minimizing MSE.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #22)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q22",
+    "question": "In Bias-Variance analysis across K-Fold subsets, how does Variance(ŷ) contribute directly to expected Test MSE?",
+    "answer": "Even an unbiased estimator fluctuates across random training draws, inflating E[MSE_test] by Var(ŷ(x)).",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #23)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q23",
+    "question": "Why might Weighted MSE `Σ w_i (y_i - ŷ_i)²` beat equal-weight MSE when forecasting city retail revenue?",
+    "answer": "Weighting stores by store volume or setting w_i = 1/σ_i² cures heteroscedastic variance distortion.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #24)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q24",
+    "question": "Compare Stein's Paradox / James-Stein Shrinkage insight wrt MSE vs OLS when p >= 3.",
+    "answer": "Under pure MSE evaluation for p >= 3, shrinking OLS slightly toward zero (e.g. light Ridge) strictly lowers total expected prediction MSE!",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #25)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #26)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #27)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #28)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #29)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Mean Squared Error (MSE): What is a critical conceptual principle of Mean Squared Error (MSE) (Concept #30)?",
-    "shortAnswer": "Essential principle of Mean Squared Error (MSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Squared Error (MSE) (Regression Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Squared Error (MSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Squared Error (MSE) (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q25",
+    "question": "Show how Brier Score in binary probability evaluation is mathematically identical to MSE.",
+    "answer": "Brier Score = (1/n)Σ(y_true∈{0,1} - p_hat)² — literal Mean Squared Error over probability forecasts!",
+    "level": "Advanced"
   }
 ];
 

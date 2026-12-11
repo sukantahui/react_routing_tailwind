@@ -1,299 +1,224 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MlrTopicShell from "../../mlr/MlrTopicShell";
 import labCode from "./topic7_files/multicollinearity_basic_idea_lab.py?raw";
 import noteText from "./topic7_files/topic7_note.txt?raw";
 import questions from "./topic7_files/topic7_questions.js";
 
-const Topic7 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Multiple Linear Regression • Topic 7
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Multicollinearity (basic idea)
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Multicollinearity (basic idea) within the comprehensive framework of Multiple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Multicollinearity (basic idea)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Multiple Linear Regression, multicollinearity (basic idea) establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Multicollinearity (basic idea) Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented multicollinearity (basic idea) models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed multicollinearity (basic idea) pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied multicollinearity (basic idea) algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered multicollinearity (basic idea) classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Multicollinearity (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Multicollinearity (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="multicollinearity_basic_idea_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Multicollinearity (basic idea) — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Multicollinearity (basic idea)"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 7 Note"
-          downloadFileName="topic7_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Multicollinearity (basic idea) in Multiple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 7,
+  "title": "Multicollinearity (basic idea)",
+  "badgeCategory": "Diagnostics • Predictor Overlap & VIF",
+  "heroSummary": "Multicollinearity happens when two or more predictors move tightly together (or one is nearly predictable from the others). While overall R² and combined predictions stay intact, individual coefficients swing wildly, signs can flip unpredictably, and standard errors blow up.",
+  "kpis": [
+    {
+      "label": "VIF Formula",
+      "value": "1 / (1 - R_j²)",
+      "sub": "Variance Inflation Factor"
+    },
+    {
+      "label": "Warning Cutoff",
+      "value": "VIF > 5 or 10",
+      "sub": "Indicates overlapping X's"
+    },
+    {
+      "label": "SE Inflation",
+      "value": "sqrt(VIF)",
+      "sub": "Widens confidence intervals"
+    },
+    {
+      "label": "Prediction Effect",
+      "value": "Still Accurate!",
+      "sub": "Only individual b_j destabilizes"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Multicollinearity?",
+      "body": "Multicollinearity is strong linear correlation AMONG independent predictors X₁, X₂, ..., X_p themselves (not correlation with Y!). Exact collinearity (r = ±1, e.g., Area_sqft and Area_sqm) makes X^T X singular; high collinearity (r = 0.96) makes coefficients unstable."
+    },
+    {
+      "heading": "Why Does Multicollinearity Break Interpretation Yet Spare Predictions?",
+      "body": "Imagine X₁ ≈ X₂: weights (b₁=+50, b₂=-49) and (b₁=-20, b₂=+21) both add up to b₁+b₂ = +1, yielding almost identical predictions ŷ along X₁ ≈ X₂! OLS cannot divide credit cleanly between redundant partners."
+    },
+    {
+      "heading": "How Do You Detect Multicollinearity Formally?",
+      "body": "1) Pairwise correlation matrix can miss 3-way overlap! Always compute VIF_j = 1 / (1 - R_j²) by regressing each feature X_j against all remaining predictors. VIF > 5 flags moderate overlap; VIF > 10 confirms severe multicollinearity."
+    },
+    {
+      "heading": "When Should You Fix vs Ignore Multicollinearity?",
+      "body": "If your goal is causal/business interpretation of individual weights b_j, drop redundant clones, combine them (e.g., PCA or sum), or apply Ridge Regression. If you only predict inside the same correlation manifold (excepting polynomials X+X²), predictions remain unbiased!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "Rowing",
+      "title": "Twin Oarsmen Pulling in Lockstep",
+      "text": "Two rowers (X₁, X₂) always pull with identical force every stroke: spectators see the boat speed ahead cleanly (high R²), yet cannot tell which single oarsman supplied 80% vs 20% of thrust!"
+    },
+    {
+      "icon": "🔍",
+      "title": "Zoom Lens Tolerance (1 - R_j²)",
+      "text": "Tolerance = 1 - R_j² is the leftover unique variance X_j owns alone. If tolerance drops to 0.05 (5%), VIF = 1/0.05 = 20 inflates variance 20-fold!"
+    },
+    {
+      "icon": "⚖️",
+      "title": "Opposing Weights Tug-of-War",
+      "text": "Redundant partners often absorb giant opposite signs (+18 and -17) that cancel back cleanly to +1 inside the training corridor."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Metric / Symptom",
+      "Healthy Orthogonality",
+      "Severe Multicollinearity"
+    ],
+    "rows": [
+      [
+        "R_j² (X_j regressed on other X's)",
+        "Near 0.00 (0–0.50)",
+        "0.90 to 0.99+"
+      ],
+      [
+        "VIF_j = 1 / (1 - R_j²)",
+        "1.0 to 2.0",
+        ">= 10.0 (Tolerance <= 0.10)"
+      ],
+      [
+        "Coefficient Stability (leave 1 row out)",
+        "Very steady",
+        "Flips wildly / swings signs"
+      ],
+      [
+        "Global F-Test vs Individual t-Tests",
+        "Matches cleanly",
+        "Huge Global F yet individual t_j look insignificant!"
+      ],
+      [
+        "In-Distribution Forecast ŷ",
+        "Accurate",
+        "Often STILL accurate (if joint hull holds!)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Variance Inflation Factor (VIF)",
+      "definition": "Factor 1 / (1 - R_j²) by which Var(b_j) increases compared to perfectly uncorrelated predictors.",
+      "relevance": "Industry-standard diagnostic capturing multi-way linear dependencies beyond simple 2×2 correlations."
+    },
+    {
+      "term": "Tolerance",
+      "definition": "Reciprocal of VIF equal to (1 - R_j²), measuring fraction of X_j variance unshared with other predictors.",
+      "relevance": "Tolerance < 0.10 corresponds directly to VIF > 10."
+    },
+    {
+      "term": "Structural vs Data-Induced Collinearity",
+      "definition": "Structural = created by researcher engineering (X and X², or uncentered X₁·X₂); Data-induced = real natural correlation (Area and Bedrooms).",
+      "relevance": "Mean-centering removes structural polynomial collinearity immediately, whereas natural overlap requires Ridge or domain selection."
+    },
+    {
+      "term": "Ridge Penalty Fix (L2)",
+      "definition": "Adding λI to X^T X via (X^T X + λI)^{-1} X^T y shrinks exploding opposing collinear weights back to stability.",
+      "relevance": "Classic mathematical cure when you refuse to drop useful features."
+    }
+  ],
+  "studioMode": "multicollinearity_vif",
+  "formulas": [
+    {
+      "name": "Variance Inflation Factor & Tolerance",
+      "equation": "VIF_j = 1 / (1 - R_j²) = 1 / Tolerance_j",
+      "notes": "Where R_j² is R² from auxiliary regression of X_j onto all other features X_{-j}."
+    },
+    {
+      "name": "Exact SE Inflation Formula",
+      "equation": "SE(b_j) = [ s_e / sqrt(S_jj) ] · sqrt(VIF_j)",
+      "notes": "A VIF of 25 makes standard error 5× wider — turning t = 6.0 down into t = 1.2!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Flat Feature Engineering Mistake",
+      "title": "Including Carpet Area, Built-Up Area & Tile Count Together",
+      "detail": "Built-Up Area ran almost exactly 1.25 × Carpet Area (+ tiny balcony jitter). Together, VIF jumped above 48, turning individual sq-ft coefficients absurd (+₹9,500 vs -₹3,800) until Built-Up was replaced with `Balcony_Area`."
+    },
+    {
+      "location": "Barrackpore Tuition Study",
+      "title": "Total Weekly Study vs Theory + Practical Study Hours",
+      "detail": "Putting `Total_Hours = Theory + Practical` alongside both components caused exact singular X^T X; keeping ONLY Theory and Practical cured the matrix singularity cleanly."
+    }
+  ],
+  "pitfalls": [
+    "Checking ONLY a 2×2 pairwise correlation matrix: 3 predictors (X₁ + X₂ ≈ X₃) can exhibit zero extreme pairs yet VIF = 500!",
+    "Assuming multicollinearity reduces model R² or makes in-distribution predictions garbage (it inflates slope *uncertainty*, not bias or R²!).",
+    "Adding `Total = PartA + PartB` alongside both parts inside the same feature list."
+  ],
+  "bestPractices": [
+    "Compute VIF_j for EVERY numeric predictor — inspect any feature crossing VIF > 5–10.",
+    "Center continuous predictors (`X - x̄`) before building polynomial terms `X²` or interactions `X₁·X₂` to slash structural VIF.",
+    "Resolve severe collinearity by removing redundant derivatives, engineering composite indices/ratios, PCA, or Ridge Regression."
+  ],
+  "hintPrompt": "Suppose an analyst runs `Y ~ X1 + X2` where Cor(X₁, X₂) = 0.98. Look at the ANOVA table: Global F = 180 (p < 0.0001) yet individual t₁ = 0.85 and t₂ = 0.90! Explain clearly why this seeming contradiction occurs.",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Regressing predictor X₃ against all remaining predictors yields R₃² = 0.90. Compute VIF₃ and the SE inflation factor:",
+      "options": [
+        {
+          "label": "A",
+          "text": "VIF₃ = 10.0; SE(b₃) widens by sqrt(10) ≈ 3.16×"
+        },
+        {
+          "label": "B",
+          "text": "VIF₃ = 1.11; SE shrinks"
+        },
+        {
+          "label": "C",
+          "text": "VIF₃ = 9.0; SE widens 9×"
+        },
+        {
+          "label": "D",
+          "text": "VIF₃ = 0.10"
+        }
+      ],
+      "correct": "A",
+      "explanation": "VIF₃ = 1 / (1 - 0.90) = 1 / 0.10 = 10.0, multiplying standard error by sqrt(10) ≈ 3.16."
+    },
+    {
+      "id": 2,
+      "scenario": "Which symptom is MOST characteristic of strong multicollinearity in an otherwise valid regression dataset?",
+      "options": [
+        {
+          "label": "A",
+          "text": "High R² and strong Global F-test paired with large SEs, small individual t-stats, and unstable flipping signs"
+        },
+        {
+          "label": "B",
+          "text": "Negative training R²"
+        },
+        {
+          "label": "C",
+          "text": "Residuals summing to 50"
+        },
+        {
+          "label": "D",
+          "text": "In-sample predictions diverging from actual targets everywhere"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Combined fit stays solid along the collinear ridge while individual weight division becomes wildly ambiguous."
+    }
+  ],
+  "labFileName": "multicollinearity_basic_idea_lab.py",
+  "teacherNote": "Demo `multicollinearity_basic_idea_lab.py` comparing orthogonal predictors vs r = 0.995 correlated twins: students witness `R²` stay at 0.99 while individual slopes swing +14 and -12 instantaneously!"
 };
 
-export default Topic7;
+export default function Topic7() {
+  return (
+    <MlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

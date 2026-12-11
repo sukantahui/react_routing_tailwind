@@ -1,77 +1,44 @@
 """
-=============================================================================
-TOPIC 15: WORKED EXAMPLE 4: MARKS PREDICTION FROM STUDY HOURS
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 4: Marks prediction from study hours.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 15: Worked Example 4 — Marks Prediction from Study Hours
+Full Barrackpore student table, ceiling-cap audit x_ceiling=(100-b0)/b1, and residual feedback.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic15LabEngine:
-    """
-    Simulation engine for Worked Example 4: Marks prediction from study hours in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+cohort = [
+    ("Debangshu", 1.5, 37.0),
+    ("Swadeep",   3.0, 45.0),
+    ("Mamata",    4.5, 57.0),
+    ("Susmita",   6.0, 68.0),
+    ("Abhronila", 7.5, 76.0),
+    ("Tuhina",    9.0, 88.0),
+    ("Mahima",   10.5, 96.0),
+]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 4: Marks prediction from study hours",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+xs = [row[1] for row in cohort]
+ys = [row[2] for row in cohort]
+n = len(cohort)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 15)")
-    print("WORKED EXAMPLE 4: MARKS PREDICTION FROM STUDY HOURS")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic15LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+mx, my = sum(xs) / n, sum(ys) / n
+sxx = sum((x - mx) ** 2 for x in xs)
+syy = sum((y - my) ** 2 for y in ys)
+sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
 
-if __name__ == "__main__":
-    run_laboratory()
+b1 = sxy / sxx
+b0 = my - b1 * mx
+x_ceil = (100.0 - b0) / b1
+
+sse = 0.0
+print(f"Fitted: Marks = {b0:.2f} + {b1:.2f} * Weekly_Hours | Ceiling (100 marks) crossed at {x_ceil:.2f} hrs/wk")
+print()
+for name, x, y in cohort:
+    yh = b0 + b1 * x
+    e = y - yh
+    sse += e * e
+    print(f"  {name:<10} | Hrs={x:4.1f} | Actual={y:5.1f} | Pred={yh:5.2f} | Residual={e:+5.2f}")
+
+rmse = math.sqrt(sse / n)
+r2 = 1.0 - sse / syy
+print()
+print(f"RMSE = {rmse:.2f} marks | R^2 = {r2:.4f}")
+raw_13 = b0 + b1 * 13.0
+print(f"Extrapolation Check (13 hrs/wk): raw={raw_13:.2f} marks -> EXCEEDS 100 CAP! Warning issued.")

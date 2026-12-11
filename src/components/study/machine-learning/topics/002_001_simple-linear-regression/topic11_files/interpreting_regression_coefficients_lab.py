@@ -1,77 +1,33 @@
 """
-=============================================================================
-TOPIC 11: INTERPRETING REGRESSION COEFFICIENTS
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Interpreting regression coefficients.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 11: Interpreting Regression Coefficients — SE(b1), t-Stat, Elasticity & Spurious Confounder Demo
+Computes full statistical table AND illustrates a lurking summer-heat confounder.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic11LabEngine:
-    """
-    Simulation engine for Interpreting regression coefficients in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def full_slr_summary(xs, ys, name_x="X", name_y="Y"):
+    n = len(xs)
+    mx, my = sum(xs) / n, sum(ys) / n
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    b1 = sxy / sxx
+    b0 = my - b1 * mx
+    sse = sum((y - (b0 + b1 * x)) ** 2 for x, y in zip(xs, ys))
+    se_res = math.sqrt(sse / (n - 2))
+    se_b1 = se_res / math.sqrt(sxx)
+    t_b1 = b1 / se_b1
+    r2 = 1.0 - sse / syy
+    elast = b1 * (mx / my)
+    print(f"[{name_y} ~ {name_x}] b0={b0:.3f}, b1={b1:.4f} (SE={se_b1:.4f}, t={t_b1:.2f}), R2={r2:.4f}, Elasticity@mean={elast:.3f}")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Interpreting regression coefficients",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Meaningful economic relation: Ad Spend (Rs Thousands) -> Sales (Rs Thousands)
+ads_k = [10, 15, 20, 25, 30, 35, 40]
+sales_k = [85, 108, 129, 154, 172, 198, 221]
+full_slr_summary(ads_k, sales_k, "AdSpend_k", "Sales_k")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 11)")
-    print("INTERPRETING REGRESSION COEFFICIENTS")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic11LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+# Confounded relation: Ice cream sales vs AC failures both driven by Summer Temp Z
+temps_c = [24, 28, 32, 36, 39, 41]
+ice_cream = [120 + 18 * (t - 20) for t in temps_c]
+ac_calls = [15 + 3.5 * (t - 20) for t in temps_c]
+full_slr_summary(ice_cream, ac_calls, "IceCreamCups", "AC_Repairs")
+print("Notice perfect R2=1.0000 above, yet ice cream obviously does NOT break air conditioners!")

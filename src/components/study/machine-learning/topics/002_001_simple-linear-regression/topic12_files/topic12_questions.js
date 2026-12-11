@@ -1,279 +1,159 @@
 /**
  * Topic 12: Worked Example 1: Salary prediction from experience
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q1",
+    "question": "In Salary = b0 + b1·Experience, what does slope b1 represent in Indian IT hiring?",
+    "answer": "The expected average annual salary increment (in ₹ Lakhs/year) associated with each additional year of experience.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q2",
+    "question": "Why is Experience plotted on the horizontal X-axis and Salary on the vertical Y-axis?",
+    "answer": "Experience is the known predictor (X) observed beforehand, while Salary is the dependent target (Y) being estimated.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q3",
+    "question": "Compute predicted CTC for 5 years if CTC_hat = 2.56 + 0.79 × Exp.",
+    "answer": "2.56 + 0.79(5) = 2.56 + 3.95 = ₹6.51 Lakhs.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q4",
+    "question": "If CTC increases from ₹4L to ₹10L over 8 years, estimate average slope roughly before checking exact OLS.",
+    "answer": "(10 - 4) / 8 ≈ ₹0.75 Lakhs/year — a useful quick sanity check on OLS output!",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q5",
+    "question": "What does a positive residual (+₹0.8L) mean for a particular developer?",
+    "answer": "Their actual package sits ₹0.8 Lakhs above the regression benchmark for peers with the same experience.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q6",
+    "question": "Is predicting Salary for Exp = 0.5 years safe or minor extrapolation if training data spans 1 to 10 years?",
+    "answer": "Minor edge extrapolation below min(X)=1; valid only cautiously near 1 year since fresher internships differ structurally.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q7",
+    "question": "Why can't one salary equation fitted in 2018 be deployed blindly in 2026?",
+    "answer": "Inflation, hiring booms, and remote benchmarks shift baseline intercept b0 and slope b1 over time (concept drift).",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q8",
+    "question": "How does converting Y from ₹ Lakhs to Monthly ₹ change slope b1 and R²?",
+    "answer": "Slope multiplies by 100,000 / 12 ≈ 8,333.33 ₹/month per year, while R² stays completely unchanged.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q9",
+    "question": "What happens to residuals when we add ₹1.0L retention bonus to every single developer?",
+    "answer": "b0 shifts up by +₹1.0L, b1 stays unchanged, and every residual e_i remains identical.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q10",
+    "question": "When evaluating salary error on 8 developers, why is RMSE helpful?",
+    "answer": "RMSE reports typical model error directly in ₹ Lakhs (e.g., ±₹0.09L), understandable immediately by HR.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q11",
+    "question": "Why does variance around the regression salary line often widen noticeably after 10 years of experience?",
+    "answer": "Because senior pay splits widely between individual contributors, engineering managers, and equity-heavy architects (heteroscedasticity).",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q12",
+    "question": "Why would log(Salary) sometimes beat linear Salary over a 0–25 year career span?",
+    "answer": "Raises frequently compound by percentage (~8–12% yearly) rather than constant flat rupee steps, creating upward curvature.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q13",
+    "question": "If two candidates have 5 years of experience and one works in Barrackpore while another works in Bengaluru, why might OLS on experience alone show large residuals?",
+    "answer": "Location cost-of-living and company tier are omitted predictors absorbed into residual error ε.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q14",
+    "question": "How does a single Principal Engineer outlier (10 yrs, ₹42L) distort an 8-person team's SLR line?",
+    "answer": "At the far right edge (high leverage), ₹42L yanks slope b1 sharply upward, over-predicting mid-level 5–7 year staff!",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q15",
+    "question": "Suppose S_xx = 64.875 and S_xy = 51.30. Compute exact b1 without rounding intermediate values.",
+    "answer": "b1 = 51.30 / 64.875 = 0.790751... ≈ 0.7908 ₹L/year.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q16",
+    "question": "If residual sum Σe_i came out to +₹0.85L during manual exam calculation, what should you immediately check?",
+    "answer": "An arithmetic error! Every exact OLS fit with intercept MUST yield Σe_i = 0 (up to rounding).",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q17",
+    "question": "What happens if an intern accidentally includes 'Monthly Tax Deducted' inside predictors X when predicting Annual CTC?",
+    "answer": "Severe target leakage — tax depends directly on current salary rather than prior credentials.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q18",
+    "question": "Contrast a 95% CI for average 6-year salary against a 95% PI for Abhronila's individual 6-year offer.",
+    "answer": "The average cohort CI is tight around the mean benchmark; Abhronila's individual PI is wider to absorb skill/interview variability.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q19",
+    "question": "In Python, why is `b1 = sxy / sxx` faster and exact compared to gradient descent on 8 salary points?",
+    "answer": "Closed-form avoids iteration and learning-rate tuning while returning machine-precision exact optima.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q20",
+    "question": "How does R² = 0.996 interpret physically in the clean Sector V table?",
+    "answer": "99.6% of cross-developer variation in CTC inside this small clean cohort is linearly explained by Experience.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q21",
+    "question": "If Experience X is measured roughly (rounded to nearest 2 years), what happens to estimated increment slope b1?",
+    "answer": "Classical measurement error in X induces attenuation bias, pulling estimated b1 slightly toward zero.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q22",
+    "question": "Show how WLS handles widening senior salary variance σ_i² ∝ Exp_i².",
+    "answer": "Weighting each observation by w_i = 1 / Exp_i² prevents erratic senior packages from dominating slope estimation.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q23",
+    "question": "Compute Studentized influence diagnostics conceptually if a fresher typo reads ₹34L instead of ₹3.4L.",
+    "answer": "Both high residual and boundary leverage spike Cook's Distance D_i well above 1, flagging row 1 automatically.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q24",
+    "question": "Explain why regressing Experience on Salary gives a flatter implied relationship after inverting than regressing Salary on Experience unless |r|=1.",
+    "answer": "Regression toward the mean tilts OLS Y-on-X and OLS X-on-Y differently whenever residual variance > 0.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 1: Salary prediction from experience: What is a critical conceptual principle of Worked Example 1: Salary prediction from experience (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Salary prediction from experience covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Salary prediction from experience (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Salary prediction from experience operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Salary prediction from experience (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t12-q25",
+    "question": "How would you extend this SLR model cleanly to capture diminishing experience returns beyond year 12 without abandoning linear OLS?",
+    "answer": "Add a quadratic term Exp² or linear spline knot at 10 years (Multiple Linear Regression linear in parameters).",
+    "level": "Advanced"
   }
 ];
 

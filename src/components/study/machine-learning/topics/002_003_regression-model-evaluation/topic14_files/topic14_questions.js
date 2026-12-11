@@ -1,279 +1,159 @@
 /**
  * Topic 14: Numerical Exercises
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #1)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q1",
+    "question": "Compute MAE, MSE, and RMSE for error vector [-3, +1, +5, -3].",
+    "answer": "MAE = 12/4 = 3.0; MSE = (9+1+25+9)/4 = 44/4 = 11.0; RMSE = sqrt(11) ≈ 3.317.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #2)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q2",
+    "question": "Compute Test R² if Test TSS = 400 and Test SSE = 480.",
+    "answer": "R² = 1 - 480 / 400 = -0.20.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #3)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q3",
+    "question": "Compute Adjusted R² given n = 21, p = 4, and R² = 0.84.",
+    "answer": "1 - (0.16 × 20) / 16 = 1 - 0.20 = 0.80.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #4)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q4",
+    "question": "What strictly bounds RMSE relative to MAE and the largest single absolute error?",
+    "answer": "MAE <= RMSE <= max_i |e_i|.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #5)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q5",
+    "question": "Can Adjusted R² ever be higher than plain R² for p >= 1?",
+    "answer": "No! Because (n - 1) > (n - p - 1), the subtracted residual ratio inflates slightly, guaranteeing Adj R² <= R² always.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #6)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q6",
+    "question": "Find Model R² quickly given Model MSE = 12 and target population variance Var(Y) = 60.",
+    "answer": "R² = 1 - 12 / 60 = 1 - 0.20 = 0.80.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #7)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q7",
+    "question": "Batch 1 (n=10) has MSE = 6, Batch 2 (n=20) has MSE = 12. Compute pooled overall MSE.",
+    "answer": "(10×6 + 20×12) / 30 = 300 / 30 = 10.0.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #8)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q8",
+    "question": "Why is taking `(2.0 + 4.0)/2 = 3.0` wrong when pooling Batch 1 (`n=10, RMSE=2`) and Batch 2 (`n=30, RMSE=4`)?",
+    "answer": "Unequal batch sizes AND non-linear square root require pooling SSE first: sqrt((40 + 480)/40) = sqrt(13) ≈ 3.61!",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #9)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q9",
+    "question": "Given predictions [20, 30, 40] and actuals [22, 27, 45], compute Mean Signed Bias (MBE).",
+    "answer": "(+2 - 3 + 5) / 3 = +4 / 3 ≈ +1.33 (slight under-prediction overall).",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #10)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q10",
+    "question": "Check consistency: given `RMSE = 4.0` and `MAE = 5.0` on a drill, identify the bug.",
+    "answer": "Impossible since RMSE >= MAE must always hold.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #11)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q11",
+    "question": "Given Model A gets MAE = 4.0, RMSE = 4.0 on 4 rows, what are its exact error magnitudes?",
+    "answer": "All 4 errors equal ±4 (`|e_i| = 4` identically everywhere so Var(|e|) = 0).",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #12)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q12",
+    "question": "Suppose Model B gets MAE = 4.0 and RMSE = 8.0 on n = 4 rows. Can that happen? Construct an example!",
+    "answer": "Max bound sqrt(4)·4 = 8.0! Put all sum 16 onto ONE single row: e = [16, 0, 0, 0] -> MAE = 4.0, MSE = 256/4 = 64 -> RMSE = 8.0 exact!",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #13)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q13",
+    "question": "Verify `RMSE² - MAE² = Var(|e|)` on `[16, 0, 0, 0]`.",
+    "answer": "64 - 16 = 48; variance of [16, 0, 0, 0] around mean 4 is (144 + 16 + 16 + 16)/4 = 192/4 = 48 exact!",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #14)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q14",
+    "question": "Given n = 16, p = 3, and Adj R² = 0.70, recover plain R² backwards.",
+    "answer": "(1 - Adj) = 0.30 = (1 - R²)(15/12) -> 1 - R² = 0.30 × (12/15) = 0.24 -> R² = 0.76!",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #15)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q15",
+    "question": "Suppose y = [0, 10, 20] and yhat = [2, 12, 16]. Compute MAE, MSE, RMSE, WAPE, and R² cleanly.",
+    "answer": "Errors = [-2, -2, +4]; MAE = 8/3 = 2.67; MSE = 24/3 = 8.0; RMSE = 2.83; WAPE = 8/30 = 26.7%; TSS = 200 -> R² = 1 - 24/200 = 0.88.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #16)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q16",
+    "question": "Why did MAPE fail completely on that exact vector `y = [0, 10, 20]` while WAPE worked cleanly?",
+    "answer": "Row 1 has actual target y_1 = 0 causing division by zero in MAPE, whereas WAPE divides total error 8 by total volume 30.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #17)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q17",
+    "question": "If an evaluation dataset shifts upward by MBE = +3 while maintaining identical error variance `Var(e) = 16`, compute exact RMSE.",
+    "answer": "MSE = 3² + 16 = 25 -> RMSE = sqrt(25) = 5.0.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #18)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q18",
+    "question": "Using exact `MSE = MBE² + Var(e)` check: can lowering systematic bias alone from +3 to 0 drop RMSE from 5.0 to 4.0?",
+    "answer": "Yes! Removing constant offset bias drops MSE from 25 down to 16 -> RMSE shrinks 5.0 -> 4.0 instantly!",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #19)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q19",
+    "question": "What happens to R² if you evaluate predictions `ŷ = 2·y` (exact double actual)?",
+    "answer": "Wait: TSS = Σ(y - ȳ)² while SSE = Σ(y - 2y)² = Σy² >= TSS -> R² drops <= 0 even though Cor(y, ŷ) = +1.0!",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #20)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q20",
+    "question": "Prove quickly why `r2_score` catches `ŷ = 2·y` cleanly while `Cor(y, ŷ)²` misses it.",
+    "answer": "Pearson r ignores constant multipliers/offsets (`Cor(y, 2y) = 1`), whereas `1 - SSE/TSS` scores actual numeric distance accurately.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #21)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q21",
+    "question": "Express Adjusted R² directly as a weighted linear shift from R²: `Adj_R² = R² - [p / (n - p - 1)] · (1 - R²)`.",
+    "answer": "Immediate algebraic identity showing the exact complexity deduction subtracted from R²!",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #22)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q22",
+    "question": "Compute exact `Mallows C_p` when SSE_p = 90 (`p = 3, n = 24`) and unbiased full-model error variance σ̂² = 4.0.",
+    "answer": "C_p = (90 / 4.0) - 24 + 2(3 + 1) = 22.5 - 24 + 8 = 6.5 (slightly above p+1=4).",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #23)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q23",
+    "question": "If 4 predictions have `WAPE = 10%` and total actual sum `Σy_i = 500`, recover total absolute error and MAE immediately.",
+    "answer": "Σ|e_i| = 0.10 × 500 = 50 -> MAE = 50 / 4 = 12.5 units.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #24)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q24",
+    "question": "Given F-statistic = 24 on SLR (p = 1) across n = 22 observations, recover R² and Adj R² fast.",
+    "answer": "R² = 24 / (24 + 20) = 24/44 ≈ 0.5455; Adj R² = 1 - (20/44)(21/20) = 1 - 21/44 ≈ 0.5227.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #25)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #26)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #27)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #28)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #29)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #30)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Regression Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q25",
+    "question": "Show why sample-weighted MSE on heteroscedastic residuals matches Chi-Square deviance when divided by σ_i².",
+    "answer": "Σ(e_i / σ_i)² averages to ~1 per unit variance observation under well-calibrated uncertainty models.",
+    "level": "Advanced"
   }
 ];
 

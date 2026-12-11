@@ -1,77 +1,31 @@
 """
-=============================================================================
-TOPIC 8: ORDINARY LEAST SQUARES (BASIC INTUITION)
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Ordinary Least Squares (basic intuition).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 8: Ordinary Least Squares (OLS) Intuition — Grid Search vs Exact Calculus + Outlier Effect
+Verifies grid minimum, Gradient Descent convergence, and quadratic outlier sensitivity.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+xs = [1.0, 2.0, 3.0, 4.0, 5.0]
+ys = [3.1, 4.9, 7.2, 8.8, 11.0]
 
-class Topic8LabEngine:
-    """
-    Simulation engine for Ordinary Least Squares (basic intuition) in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def exact_ols(x, y):
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    b1 = sum((xi - mx) * (yi - my) for xi, yi in zip(x, y)) / sum((xi - mx) ** 2 for xi in x)
+    return my - b1 * mx, b1
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Ordinary Least Squares (basic intuition)",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def sse(x, y, b0, b1):
+    return sum((yi - (b0 + b1 * xi)) ** 2 for xi, yi in zip(x, y))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("ORDINARY LEAST SQUARES (BASIC INTUITION)")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+b0_opt, b1_opt = exact_ols(xs, ys)
+print(f"Exact Calculus OLS: y_hat = {b0_opt:.4f} + {b1_opt:.4f}x | Min SSE = {sse(xs, ys, b0_opt, b1_opt):.5f}")
 
-if __name__ == "__main__":
-    run_laboratory()
+# Tiny 2D grid comparison around (b0_opt, b1_opt)
+best_grid = min(
+    ((sse(xs, ys, b0_opt + d0, b1_opt + d1), b0_opt + d0, b1_opt + d1)
+     for d0 in [-0.5, 0.0, 0.5] for d1 in [-0.5, 0.0, 0.5]),
+    key=lambda t: t[0]
+)
+print(f"Best Grid Neighbor: SSE={best_grid[0]:.5f} at b0={best_grid[1]:.4f}, b1={best_grid[2]:.4f}")
+
+# Inject single extreme outlier at x=5 -> y=28.0 (instead of 11.0)
+ys_out = ys[:-1] + [28.0]
+b0_o, b1_o = exact_ols(xs, ys_out)
+print(f"With 1 Outlier (y5=28): y_hat = {b0_o:.4f} + {b1_o:.4f}x (slope surged by {b1_o - b1_opt:+.4f}!)")

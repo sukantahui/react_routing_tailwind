@@ -1,279 +1,159 @@
 /**
  * Topic 7: Training error and testing error
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #1)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q1",
+    "question": "Define Training Error vs Testing Error.",
+    "answer": "Training error evaluates predictions on the exact observations used to fit model weights; Testing error evaluates predictions on separate unseen data excluded from training.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #2)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q2",
+    "question": "Why is Training Error unreliable by itself as a final deployment metric?",
+    "answer": "Models with excess flexibility can memorize sample noise, achieving tiny training error while failing badly on real unseen inputs.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #3)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q3",
+    "question": "What shape does Testing Error typically trace as model complexity increases smoothly from underfit to overfit?",
+    "answer": "A U-shaped curve (falling sharply through the sweet spot, then rising back up once memorization begins).",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #4)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q4",
+    "question": "How do Train and Test errors behave together when a model UNDERFITS?",
+    "answer": "Both Training error and Testing error stay unacceptably high.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #5)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q5",
+    "question": "How do Train and Test errors behave together when a model OVERFITS?",
+    "answer": "Training error drops very low (even near 0) while Testing error jumps noticeably higher (`Test >> Train`).",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #6)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q6",
+    "question": "What is the 'Generalization Gap'?",
+    "answer": "The excess error `Test Error - Train Error` measuring how much performance drops on new unseen records.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #7)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q7",
+    "question": "Why should hyperparameter tuning NOT repeatedly evaluate directly against the final Test Set?",
+    "answer": "Repeated tuning on test errors leaks test quirks into design choices — use a Validation split or K-Fold CV instead.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #8)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q8",
+    "question": "What happens to training MSE on OLS regression if you add 5 pure random noise columns?",
+    "answer": "Training MSE stays identical or edges slightly LOWER, while Testing MSE typically worsens.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #9)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q9",
+    "question": "Name two remedies for Underfitting vs two remedies for Overfitting.",
+    "answer": "Underfitting: add informative predictors / polynomial or non-linear curves. Overfitting: remove noisy predictors / gather more training rows / apply Ridge or Lasso.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #10)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q10",
+    "question": "What typical ratio splits data cleanly when using a single Train/Test split?",
+    "answer": "Common choices include 80/20 or 70/30 splits (with K-Fold CV preferred on smaller tabular sets).",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #11)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q11",
+    "question": "Why is K-Fold Cross-Validation usually better than a single random 80/20 split on n = 40 observations?",
+    "answer": "A single 8-row test split fluctuates wildly depending on which 8 rows landed there; 5-Fold or 10-Fold CV averages validation across all rows cleanly.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #12)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q12",
+    "question": "When fitting a degree-8 polynomial on n = 9 training points, why does Train RMSE hit ~0 while Test RMSE explodes?",
+    "answer": "9 coefficients pass exactly through 9 noisy dots (0 bias on train dots), forcing extreme Runge oscillations everywhere between dots!",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #13)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q13",
+    "question": "Explain why standard random `train_test_split` causes data leakage on daily stock or sales series.",
+    "answer": "Random shuffling allows future days (e.g. Wednesday) inside training data to help predict earlier Tuesday test rows!",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #14)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q14",
+    "question": "How does `TimeSeriesSplit` evaluate sequential datasets honestly?",
+    "answer": "Expanding or sliding chronological windows always train strictly on past observations `[1..t]` and test strictly on future `[t+1..t+h]`.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #15)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q15",
+    "question": "Can Test Error ever be slightly *lower* than Train Error in rare small samples?",
+    "answer": "Yes — purely by lucky random sampling if the small test slice happened to lack hard noisy cases present in training rows.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #16)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q16",
+    "question": "If you fit `StandardScaler` on all data before splitting Train and Test, which error biases optimistically?",
+    "answer": "Testing error becomes slightly artificially optimistic due to leaked test feature means/SDs.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #17)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q17",
+    "question": "What happens to the Training vs Testing curves as training sample size `n` increases dramatically at fixed complexity `p`?",
+    "answer": "Training error inches slightly UPWARD toward true noise σ² (harder to memorize huge n with fixed p) while Testing error drops steadily DOWNWARD toward σ², closing the gap!",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #18)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q18",
+    "question": "Look at Learning Curves (plotting error vs dataset size `n`): what pattern shows your Underfitting model wouldn't improve much from buying 10× more rows?",
+    "answer": "Train and Validation curves plateau flatly together at a high error floor well above desired tolerance!",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #19)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q19",
+    "question": "What Learning Curve pattern confirms collecting 5× more data WILL meaningfully cut Test Error?",
+    "answer": "Train error stays very low while Validation error sits noticeably higher and continues trending downward as `n` grows.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #20)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q20",
+    "question": "If an evaluation dataset has duplicate rows present BOTH in Train and Test splits, what happens to Test Error?",
+    "answer": "Severe target leakage gives fake zero-error hits on duplicated test instances! Deduplicate BEFORE splitting.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #21)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q21",
+    "question": "State Efron's In-Sample Optimism identity for fixed-X linear OLS regression with p features.",
+    "answer": "E[Err_in] - E[Train_MSE] = 2 · ((p + 1) / n) · σ², showing optimism grows linearly with degrees of freedom (p + 1).",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #22)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q22",
+    "question": "Contrast Leave-One-Out CV (`n`-fold) against 5-Fold CV in Bias-Variance of the validation estimate itself.",
+    "answer": "LOOCV has nearly zero split-size bias (trains on n-1 rows) yet higher variance across correlated nearly-identical training folds; 5/10-Fold often gives smoother selection.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #23)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q23",
+    "question": "When groups of rows belong to the same patient or housing building (`Building_ID`), why must `GroupKFold` replace plain K-Fold?",
+    "answer": "Plain K-Fold splits apartments of the same building across Train and Test, memorizing building quirks rather than testing generalization to unseen buildings.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #24)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q24",
+    "question": "Explain 'Double Descent' phenomenon when `p` pushes past interpolation threshold `p ≈ n` in modern overparameterized linear models.",
+    "answer": "Classical test error spikes violently at p = n (exact interpolation of noise), then surprisingly descends back down via minimum-norm SVD/Ridge inductive smoothness for p >> n!",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #25)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #26)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #27)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #28)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #29)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Training error and testing error: What is a critical conceptual principle of Training error and testing error (Concept #30)?",
-    "shortAnswer": "Essential principle of Training error and testing error covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Training error and testing error (Regression Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Training error and testing error operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Training error and testing error (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t7-q25",
+    "question": "Show how `AIC = Train_MSE + 2·(p+1)/n · σ̂²` literally estimates expected out-of-sample error cleanly from training error alone.",
+    "answer": "Adds back exact linear Efron optimism correction 2·df·σ²/n onto training error.",
+    "level": "Advanced"
   }
 ];
 

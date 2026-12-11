@@ -1,77 +1,27 @@
 """
-=============================================================================
-TOPIC 2: MEAN ABSOLUTE ERROR (MAE)
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Mean Absolute Error (MAE).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 2: Mean Absolute Error (MAE) — Median Optimality & Linear Outlier Resistance
+Proves sample median beats mean strictly for MAE, and contrasts linear MAE growth vs quadratic MSE.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def mae(y_true, y_pred):
+    return sum(abs(y - yp) for y, yp in zip(y_true, y_pred)) / len(y_true)
 
-class Topic2LabEngine:
-    """
-    Simulation engine for Mean Absolute Error (MAE) in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def mse(y_true, y_pred):
+    return sum((y - yp) ** 2 for y, yp in zip(y_true, y_pred)) / len(y_true)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Mean Absolute Error (MAE)",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+skewed_prices = [32.0, 35.0, 38.0, 41.0, 250.0]  # 4 normal flats + 1 luxury penthouse
+n = len(skewed_prices)
+mean_c = sum(skewed_prices) / n
+median_c = sorted(skewed_prices)[n // 2]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 2)")
-    print("MEAN ABSOLUTE ERROR (MAE)")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic2LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+print(f"Skewed Data: {skewed_prices}")
+print(f"Constant MEAN   = {mean_c:.1f}L -> MAE = {mae(skewed_prices, [mean_c]*n):.2f}L | MSE = {mse(skewed_prices, [mean_c]*n):.1f}")
+print(f"Constant MEDIAN = {median_c:.1f}L -> MAE = {mae(skewed_prices, [median_c]*n):.2f}L (WINS MAE!) | MSE = {mse(skewed_prices, [median_c]*n):.1f}")
+print()
 
-if __name__ == "__main__":
-    run_laboratory()
+# Linear shift verification on 10-point batch
+errs = [2.0] * 10
+mae_base = sum(errs) / 10.0
+errs_spike = [2.0] * 9 + [102.0]  # +100 added to last row
+mae_spike = sum(errs_spike) / 10.0
+print(f"Adding +100 to 1 out of 10 errors -> MAE jumps strictly by +{(mae_spike - mae_base):.2f} (= 100 / 10)!")

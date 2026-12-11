@@ -1,279 +1,159 @@
 /**
  * Topic 17: Practice Problems
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #1)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q1",
+    "question": "Why is Distance = b0 + b1·(Speed²) still solved cleanly using Simple Linear Regression?",
+    "answer": "Because defining Z = Speed² gives Distance = b0 + b1·Z, which remains strictly linear in parameters (b0, b1).",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #2)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q2",
+    "question": "What clue tells you to transform X before fitting rather than keeping raw X?",
+    "answer": "A distinct smooth U-shaped or curved pattern in the Residuals vs Fitted Values plot.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #3)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q3",
+    "question": "What is a Leave-One-Out check in practice problems?",
+    "answer": "Removing one extreme observation temporarily and refitting OLS to see whether slope b1 stays stable or swings wildly.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #4)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q4",
+    "question": "When should you inspect but NOT blindly delete an extreme point?",
+    "answer": "Always! Never delete valid extreme observations merely to boost R² — verify whether it is a data-entry typo or genuine rare behavior.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #5)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q5",
+    "question": "Why must test metrics (Test RMSE) be computed strictly using (b0, b1) learned from training data only?",
+    "answer": "Using test points during slope fitting leaks ground truth and produces falsely low error estimates.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #6)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q6",
+    "question": "Suppose Train RMSE = 2.1 marks and Test RMSE = 2.4 marks. What does that indicate?",
+    "answer": "Strong generalization — no overfitting, and consistent noise scale on unseen data.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #7)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q7",
+    "question": "If Test R² turns negative on a wild held-out dataset, what happened?",
+    "answer": "Predictions performed worse than simply guessing the test set's average ȳ — typically due to domain shift, outliers, or heavy extrapolation.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #8)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q8",
+    "question": "How can you linearize an exponential growth rule Y = A · e^{k·X} for SLR?",
+    "answer": "Take natural log on both sides: ln(Y) = ln(A) + k·X, fitting b0 = ln(A) and b1 = k via standard OLS.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #9)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q9",
+    "question": "How can you linearize a power law Y = c · X^p for SLR?",
+    "answer": "Take log on both sides: ln(Y) = ln(c) + p · ln(X), fitting log(Y) against log(X).",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #10)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q10",
+    "question": "Once you predict ln(Y_hat) in a log-transformed regression, how do you convert back to Rupees/Units?",
+    "answer": "Exponentiate via e^{ln(Y_hat)} (noting Jensen's inequality smearing factor if estimating mean rather than median).",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #11)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q11",
+    "question": "Compare dropping a corrupted row (12 yrs, ₹1.8L typo) vs modeling without investigating why it happened.",
+    "answer": "Investigation preserves valid anomalies (like unpaid founders drawing ₹1.8L token pay!) while catching genuine typing errors.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #12)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q12",
+    "question": "Why can adding polynomial X² alongside X improve curve fit ONLY if you move to Multiple Linear Regression?",
+    "answer": "Using BOTH X and X² requires 3 parameters (b0, b1, b2), moving from Simple to Multiple Regression, whereas using just X² stays inside SLR.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #13)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q13",
+    "question": "When fitting a power law via ln(Y) ~ ln(X), what error distribution does OLS implicitly assume in original space?",
+    "answer": "Multiplicative log-normal noise Y = c·X^p · e^ε rather than additive Y = f(X) + ε.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #14)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q14",
+    "question": "Explain why comparing R² of y ~ x against R² of ln(y) ~ ln(x) directly is invalid.",
+    "answer": "Their denominators TSS differ completely (variance of Y vs variance of ln(Y))! Compare RMSE back in original Y units instead.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #15)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q15",
+    "question": "In Challenge 2, why did one outlier at X=12 reverse a positive slope into a near-flat slope?",
+    "answer": "Far from x̄ = 4.7, leverage (12 - 4.7)² exerted massive rotational torque on the OLS seesaw.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #16)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q16",
+    "question": "Suppose two features both look useful (Study Hours AND Mock Tests). How do you know SLR reached its limit?",
+    "answer": "When residuals from Marks ~ StudyHours correlate strongly (say r = 0.75) with MockTests, signaling omitted feature value.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #17)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q17",
+    "question": "What quick transformation helps when residuals expand linearly with ŷ (trumpet shape)?",
+    "answer": "Try Y' = sqrt(Y) or ln(Y) to stabilize variance across fitted tiers.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #18)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q18",
+    "question": "If you fit Y = b0 + b1·X1 on Training Fold 1–4 and test on Fold 5, what technique are you practicing?",
+    "answer": "5-Fold Cross-Validation, estimating generalization variability across multiple unseen holdouts.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #19)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q19",
+    "question": "Why does Simple Linear Regression rarely suffer from high-variance overfitting on decent n >= 20?",
+    "answer": "With only 2 parameters (df = 2), its hypothesis class is very low-capacity; underfitting curvature is far more common than overfitting noise.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #20)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q20",
+    "question": "What happens when zero values exist in Y or X before trying `math.log()`?",
+    "answer": "log(0) is undefined (-∞)! Use `log1p(x) = ln(1 + x)` or square-root transforms instead.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #21)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q21",
+    "question": "Explain Jensen's Inequality E[e^ε] > e^{E[ε]} = 1 when back-transforming ln(Y) forecasts.",
+    "answer": "Exponentiating ln(Y_hat) predicts conditional MEDIAN rather than MEAN; multiplying by Duan's smearing factor (1/n)Σe^{e_i} recovers unbiased mean forecasts!",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #22)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q22",
+    "question": "Contrast Box-Cox power transformation λ search against ad-hoc log/sqrt trial.",
+    "answer": "Box-Cox maximizes profile log-likelihood over λ in (y^λ - 1)/λ to identify variance-stabilizing normality systematically.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #23)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q23",
+    "question": "Under leave-one-out CV (LOOCV) for OLS, why don't you actually need to refit n separate regressions?",
+    "answer": "Hat matrix shortcut gives LOO residual directly in O(n) from a SINGLE fit: e_{i,(-i)} = e_i / (1 - h_{ii})!",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #24)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q24",
+    "question": "Derive PRESS statistic = Σ [e_i / (1 - h_{ii})]² and why minimizing PRESS selects better predictive models than R².",
+    "answer": "PRESS equals exact Leave-One-Out SSE, penalizing over-parameterization and high-leverage memorization directly.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #25)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #26)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #27)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #28)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #29)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Practice Problems: What is a critical conceptual principle of Practice Problems (Concept #30)?",
-    "shortAnswer": "Essential principle of Practice Problems covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Practice Problems (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Practice Problems operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Practice Problems (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t17-q25",
+    "question": "When comparing Polynomial degree-1 (SLR) vs degree-2 on small n=10, why can degree-9 hit R²=1.00 yet explode on test data?",
+    "answer": "A 9-degree polynomial interpolates all 10 points with zero residual bias yet oscillates violently between points (Runge overfitting), whereas 2-param SLR stays stable.",
+    "level": "Advanced"
   }
 ];
 

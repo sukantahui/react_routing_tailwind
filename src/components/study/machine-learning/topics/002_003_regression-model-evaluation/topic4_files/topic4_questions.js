@@ -1,279 +1,159 @@
 /**
  * Topic 4: Root Mean Squared Error (RMSE)
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #1)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q1",
+    "question": "Write the mathematical formula for Root Mean Squared Error (RMSE).",
+    "answer": "RMSE = sqrt( (1/n) · Σ_{i=1..n} (y_i - ŷ_i)² ).",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #2)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q2",
+    "question": "Compute RMSE when errors across 4 points are [2, -2, 4, -4].",
+    "answer": "Squares = [4, 4, 16, 16]; Mean = 40/4 = 10; RMSE = sqrt(10) ≈ 3.162.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #3)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q3",
+    "question": "Why is RMSE generally preferred over MSE when speaking with business clients?",
+    "answer": "RMSE restores the exact measurement units of target Y (e.g., ₹ Lakhs) instead of confusing squared units ((₹ Lakhs)²).",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #4)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q4",
+    "question": "Can RMSE ever be smaller than MAE on the same predictions?",
+    "answer": "Never — mathematically MAE <= RMSE always.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #5)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q5",
+    "question": "When does RMSE equal MAE identically?",
+    "answer": "Only when every absolute residual |y_i - ŷ_i| takes the exact same numerical magnitude.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #6)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q6",
+    "question": "When does RMSE approach its upper bound sqrt(n) · MAE?",
+    "answer": "When one single observation contains ALL the error while the other (n - 1) observations have zero error.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #7)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q7",
+    "question": "Why do ~68% of unseen Normal-noise observations fall within ±1 RMSE of the forecast?",
+    "answer": "Because for zero-bias Gaussian errors, RMSE equals the estimated residual standard deviation.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #8)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q8",
+    "question": "If a housing model improves MSE from 16 to 9, what happens to RMSE?",
+    "answer": "RMSE drops from sqrt(16) = 4.0 to sqrt(9) = 3.0.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #9)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q9",
+    "question": "In Python scikit-learn >= 1.4, which helper computes RMSE directly?",
+    "answer": "`root_mean_squared_error(y_true, y_pred)`.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #10)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q10",
+    "question": "Wait — what mistake occurs if someone takes the square root BEFORE averaging?",
+    "answer": "Taking sqrt(e_i²) turns errors into |e_i|, computing MAE instead of RMSE!",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #11)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q11",
+    "question": "Prove quickly from variance formula why RMSE >= MAE.",
+    "answer": "Var(|e_i|) = (1/n)Σ|e_i|² - [(1/n)Σ|e_i|]² = RMSE² - MAE² >= 0, proving RMSE² >= MAE².",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #12)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q12",
+    "question": "For ideal Gaussian errors N(0, σ²), approximately what ratio should RMSE / MAE hover near?",
+    "answer": "sqrt(π / 2) ≈ 1.253.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #13)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q13",
+    "question": "If you observe MAE = ₹1.2L and RMSE = ₹4.8L on a test split, what immediate diagnosis follows?",
+    "answer": "Ratio = 4.0× (> 1.25) screams that extreme outlier predictions exist and need row-level inspection!",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #14)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q14",
+    "question": "Contrast RMSE (÷ n) with Residual Standard Error s_e (÷ n - p - 1).",
+    "answer": "RMSE measures empirical average root error across n rows; s_e adjusts training SSE by degrees of freedom (n - p - 1) for unbiased noise σ estimation.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #15)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q15",
+    "question": "On a held-out test set of 30 houses using a 5-feature model, should Test RMSE divide by 30 or 24?",
+    "answer": "Always 30! Out-of-sample rows consumed zero training degrees of freedom.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #16)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q16",
+    "question": "If model parameters minimize MSE on training rows, do those exact same parameters minimize RMSE?",
+    "answer": "Yes! Because sqrt(u) is strictly increasing for u >= 0, argmin MSE == argmin RMSE identically.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #17)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q17",
+    "question": "What is Normalized RMSE (NRMSE)?",
+    "answer": "RMSE divided by target range (max - min) or mean ȳ to express typical error as a dimensionless fraction.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #18)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q18",
+    "question": "How does Root Mean Squared Log Error (RMSLE) behave differently on under-prediction vs over-prediction?",
+    "answer": "Penalizes under-predictions (e.g., predicting 50 on actual 100) slightly harder than symmetric over-predictions of identical rupee size, and stays scale-relative via ln(1+y).",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #19)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q19",
+    "question": "When is minimizing RMSE equivalent to minimizing Standard Deviation of test residuals?",
+    "answer": "When test Mean Bias Error (MBE) equals zero; otherwise RMSE = sqrt(MBE² + SD(e)²).",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #20)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q20",
+    "question": "If target currency converts from ₹ to USD (dividing Y by 84), how does RMSE change?",
+    "answer": "RMSE divides cleanly by 84.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #21)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q21",
+    "question": "Show why max(RMSE / MAE) across n non-zero points equals sqrt(n).",
+    "answer": "With e = [M, 0, ..., 0], MAE = M/n and RMSE = sqrt(M²/n) = M/sqrt(n) = sqrt(n) · MAE.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #22)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q22",
+    "question": "Under Student-t heavy-tailed errors with df = 3, why does sample RMSE fluctuate far more wildly across bootstrap resamples than MAE?",
+    "answer": "Higher fourth-moment kurtosis inflates variance of sample variance estimates compared to robust first-moment absolute values.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #23)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q23",
+    "question": "Contrast RMSE sensitivity against Continuous Ranked Probability Score (CRPS) for probabilistic forecasts.",
+    "answer": "RMSE judges only the mean point forecast ŷ, whereas CRPS evaluates the entire predicted cumulative distribution F(y).",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #24)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q24",
+    "question": "Explain why optimizing RMSE in Gradient Boosting uses second-order Newton steps trivially (g_i = ŷ - y, h_i = 1).",
+    "answer": "Constant unit Hessian h_i = 1 makes L2 Newton tree updates extraordinarily fast compared to L1 subgradients.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #25)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #26)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #27)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #28)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #29)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Root Mean Squared Error (RMSE): What is a critical conceptual principle of Root Mean Squared Error (RMSE) (Concept #30)?",
-    "shortAnswer": "Essential principle of Root Mean Squared Error (RMSE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Root Mean Squared Error (RMSE) (Regression Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Root Mean Squared Error (RMSE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Root Mean Squared Error (RMSE) (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t4-q25",
+    "question": "If a model predicts E[ln(Y)] cleanly on log scale, why shouldn't you exponentiate and claim RMSE on original ₹ equals exp(RMSE_log)?",
+    "answer": "Exponentiating log-error transforms gives a multiplicative geometric factor rather than additive rupee RMSE; compute RMSE directly on back-transformed forecasts.",
+    "level": "Advanced"
   }
 ];
 

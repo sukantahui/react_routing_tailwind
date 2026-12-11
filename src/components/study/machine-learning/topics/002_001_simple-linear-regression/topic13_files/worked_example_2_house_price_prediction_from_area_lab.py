@@ -1,77 +1,32 @@
 """
-=============================================================================
-TOPIC 13: WORKED EXAMPLE 2: HOUSE PRICE PREDICTION FROM AREA
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 2: House price prediction from area.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 13: Worked Example 2 — House Price Prediction from Area (sq ft -> INR Lakhs)
+Computes OLS parameters, rate per sq ft, residual valuation gaps, and 100-sq-ft rescaling.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic13LabEngine:
-    """
-    Simulation engine for Worked Example 2: House price prediction from area in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+areas = [650.0, 800.0, 950.0, 1100.0, 1250.0, 1450.0, 1600.0, 1850.0, 2100.0]
+prices_l = [34.5, 43.2, 52.0, 60.1, 69.0, 79.8, 87.5, 102.4, 116.5]
+n = len(areas)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 2: House price prediction from area",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+mx, my = sum(areas) / n, sum(prices_l) / n
+sxx = sum((x - mx) ** 2 for x in areas)
+syy = sum((y - my) ** 2 for y in prices_l)
+sxy = sum((x - mx) * (y - my) for x, y in zip(areas, prices_l))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 13)")
-    print("WORKED EXAMPLE 2: HOUSE PRICE PREDICTION FROM AREA")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic13LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+b1 = sxy / sxx
+b0 = my - b1 * mx
+sse = sum((y - (b0 + b1 * x)) ** 2 for x, y in zip(areas, prices_l))
+rmse = math.sqrt(sse / n)
+r2 = 1.0 - sse / syy
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Fitted: Price(Rs L) = {b0:.3f} + {b1:.5f} * Area(sq ft)")
+print(f"Marginal Market Rate: Rs {b1 * 100000:,.0f} per sq ft | R^2={r2:.5f} | RMSE=Rs {rmse:.3f}L")
+print()
+for a, p in zip(areas, prices_l):
+    pred = b0 + b1 * a
+    gap = p - pred
+    tag = "Undervalued" if gap < -0.5 else ("Premium" if gap > 0.5 else "Fair")
+    print(f"Area={a:6.0f} sqft | Ask={p:6.1f}L | Fair={pred:6.2f}L | Gap={gap:+6.2f}L ({tag})")
+
+print()
+print(f"Prediction for 1,350 sq ft flat (INTERPOLATION): Rs {b0 + b1 * 1350:.2f} Lakhs")

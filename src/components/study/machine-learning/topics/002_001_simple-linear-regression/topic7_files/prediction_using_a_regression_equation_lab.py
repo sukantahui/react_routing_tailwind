@@ -1,77 +1,31 @@
 """
-=============================================================================
-TOPIC 7: PREDICTION USING A REGRESSION EQUATION
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Prediction using a regression equation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 7: Prediction, Interpolation, Extrapolation & Interval Widths
+Demonstrates safe prediction checks, SE(mean CI) vs SE(single PI), and boundary flags.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic7LabEngine:
-    """
-    Simulation engine for Prediction using a regression equation in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+hours = [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
+marks = [41.0, 49.0, 55.0, 63.0, 70.0, 77.0, 83.0, 90.0]
+n = len(hours)
+mx, my = sum(hours) / n, sum(marks) / n
+sxx = sum((x - mx) ** 2 for x in hours)
+b1 = sum((x - mx) * (y - my) for x, y in zip(hours, marks)) / sxx
+b0 = my - b1 * mx
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Prediction using a regression equation",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+sse = sum((y - (b0 + b1 * x)) ** 2 for x, y in zip(hours, marks))
+se_res = math.sqrt(sse / (n - 2))
+x_min, x_max = min(hours), max(hours)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 7)")
-    print("PREDICTION USING A REGRESSION EQUATION")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic7LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def predict_with_audit(x_new):
+    y_hat = b0 + b1 * x_new
+    zone = "INTERPOLATION" if x_min <= x_new <= x_max else "EXTRAPOLATION WARNING"
+    se_mean = se_res * math.sqrt(1.0 / n + ((x_new - mx) ** 2) / sxx)
+    se_ind = se_res * math.sqrt(1.0 + 1.0 / n + ((x_new - mx) ** 2) / sxx)
+    return y_hat, zone, se_mean, se_ind
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Fitted Rule: Marks = {b0:.2f} + {b1:.2f}*Hours | Range=[{x_min}, {x_max}] | s_e={se_res:.2f}")
+print()
+for h in [5.5, 8.5, 14.0]:
+    yh, z, sem, sei = predict_with_audit(h)
+    note = " (>100 impossible!)" if yh > 100 else ""
+    print(f"Hours={h:4.1f} -> Pred={yh:6.2f}{note} | SE(mean)={sem:.2f} | SE(single)={sei:.2f} | [{z}]")

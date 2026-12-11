@@ -1,77 +1,39 @@
 """
-=============================================================================
-TOPIC 13: SHORT QUESTIONS
-Module: Multiple Linear Regression (Slug: 002_002_multiple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Short Questions.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 13: Multiple Linear Regression Master Quiz & Numerical Verifier
+Verifies exact 3x3 OLS solve, Adjusted R^2, Global F, and centroid property across sample MLR data.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic13LabEngine:
-    """
-    Simulation engine for Short Questions in Multiple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+X = [
+    [1.0, 2.0, 70.0], [1.0, 4.0, 78.0], [1.0, 6.0, 86.0],
+    [1.0, 7.0, 90.0], [1.0, 9.0, 94.0],
+]
+y = [48.0, 61.0, 74.0, 81.0, 93.0]
+n, k = len(X), 3
+p = k - 1
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Short Questions",
-            "module": "Multiple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+XtX = [[sum(X[i][r]*X[i][c] for i in range(n)) for c in range(k)] for r in range(k)]
+Xty = [sum(X[i][r]*y[i] for i in range(n)) for r in range(k)]
+aug = [XtX[r][:] + [Xty[r]] for r in range(k)]
+for col in range(k):
+    piv = max(range(col, k), key=lambda r: abs(aug[r][col]))
+    aug[col], aug[piv] = aug[piv], aug[col]
+    div = aug[col][col]
+    for j in range(col, k + 1):
+        aug[col][j] /= div
+    for r in range(k):
+        if r != col:
+            fac = aug[r][col]
+            for j in range(col, k + 1):
+                aug[r][j] -= fac * aug[col][j]
+beta = [aug[r][k] for r in range(k)]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 13)")
-    print("SHORT QUESTIONS")
-    print("Module: Multiple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic13LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+my = sum(y)/n
+tss = sum((v-my)**2 for v in y)
+sse = sum((y[i] - sum(X[i][j]*beta[j] for j in range(k)))**2 for i in range(n))
+r2 = 1.0 - sse/tss
+adj_r2 = 1.0 - ((1.0 - r2)*(n - 1))/(n - p - 1)
+f_stat = (r2 / p) / ((1.0 - r2) / (n - p - 1))
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Master MLR Verify -> Marks = {beta[0]:.3f} + {beta[1]:.3f}*Hours + {beta[2]:.3f}*Attend%")
+print(f"R^2={r2:.5f} | Adj_R^2={adj_r2:.5f} | Global F({p},{n-p-1})={f_stat:.2f}")

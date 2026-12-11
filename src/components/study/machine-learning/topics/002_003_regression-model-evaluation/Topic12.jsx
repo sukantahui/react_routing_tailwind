@@ -1,299 +1,214 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EvalTopicShell from "../../eval/EvalTopicShell";
 import labCode from "./topic12_files/worked_example_3_manual_rmse_calculation_lab.py?raw";
 import noteText from "./topic12_files/topic12_note.txt?raw";
 import questions from "./topic12_files/topic12_questions.js";
 
-const Topic12 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Regression Model Evaluation • Topic 12
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 3: Manual RMSE calculation
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 3: Manual RMSE calculation within the comprehensive framework of Regression Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 3: Manual RMSE calculation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Regression Model Evaluation, worked example 3: manual rmse calculation establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 3: Manual RMSE calculation Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 3: manual rmse calculation models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 3: manual rmse calculation pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 3: manual rmse calculation algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 3: manual rmse calculation classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 3: Manual RMSE calculation
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 3: Manual RMSE calculation
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_3_manual_rmse_calculation_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 3: Manual RMSE calculation — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 3: Manual RMSE calculation"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 12 Note"
-          downloadFileName="topic12_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 3: Manual RMSE calculation in Regression Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 12,
+  "title": "Worked Example 3: Manual RMSE calculation",
+  "badgeCategory": "Worked Calculation 3 • Root Recovery Back to Target Units",
+  "heroSummary": "Completing the manual arithmetic chain from Example 1 & 2 (`MAE = 2.80 marks`, `MSE = 8.40 marks²`): taking the square root of MSE restores exact target units (`RMSE = sqrt(8.40) ≈ 2.90 marks`), verifying `MAE <= RMSE`, estimating ±2·RMSE bands, and computing RMSE/MAE outlier diagnostics.",
+  "kpis": [
+    {
+      "label": "MSE Input",
+      "value": "8.40 marks²",
+      "sub": "From Example 2 (42/5)"
+    },
+    {
+      "label": "Square Root",
+      "value": "sqrt(8.40)",
+      "sub": "Exact evaluation step"
+    },
+    {
+      "label": "Final RMSE",
+      "value": "2.90 marks",
+      "sub": "Units restored to marks!"
+    },
+    {
+      "label": "Sanity Check",
+      "value": "2.90 >= 2.80",
+      "sub": "RMSE >= MAE verified!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Does Worked Example 3 Complete?",
+      "body": "Taking MSE = 42 / 5 = 8.40 marks² from Worked Example 2 and applying one final step — `RMSE = sqrt(8.40) ≈ 2.898 ≈ 2.90 marks` — restores natural human-readable marks while keeping L2 quadratic sensitivity."
+    },
+    {
+      "heading": "Why Must You Always Check `RMSE >= MAE` After Solving?",
+      "body": "Here `MAE = 2.80` and `RMSE = 2.90` cleanly satisfy `MAE <= RMSE`! Had an arithmetic error output `2.40`, comparing immediately against Example 1's MAE (`2.80`) would have flagged the mistake instantaneously."
+    },
+    {
+      "heading": "How Do You Estimate `sqrt(8.40)` Quickly Without a Calculator in Exams?",
+      "body": "Spot nearby squares: `2.8² = 7.84` and `2.9² = 8.41`! Since 8.40 sits one hundredth shy of 8.41 (`2.9²`), `sqrt(8.40)` sits immediately at `~2.898 ≈ 2.90`!"
+    },
+    {
+      "heading": "When Does `RMSE / MAE ≈ 1.035` Tell You About Error Consistency?",
+      "body": "Because `2.90 / 2.80 = 1.035` sits very close to `1.00`, we immediately conclude all 5 students' prediction errors are remarkably consistent (`[2, 3, 3, 4, 2]`) with zero extreme runaway spikes."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🔄",
+      "title": "Full Round-Trip Back to Marks",
+      "text": "MSE squared marks into marks² so errors wouldn't cancel and big errors stood out; RMSE takes the square root to hand stakeholders back plain marks!"
+    },
+    {
+      "icon": "🧭",
+      "title": "Mental Anchor Squares (2.9² = 8.41)",
+      "text": "Knowing 29² = 841 tells you instantly inside an exam hall that sqrt(8.40) = 2.898!"
+    },
+    {
+      "icon": "🔔",
+      "title": "±2·RMSE Typical Safety Range (±5.8 Marks)",
+      "text": "Gives teachers an instant practical confidence margin around individual forecasts."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Worked Step",
+      "Exact Arithmetic",
+      "Result & Units"
+    ],
+    "rows": [
+      [
+        "Step 1: Residuals (e = y - ŷ)",
+        "62-60, 74-77, 68-65, 85-89, 91-89",
+        "[+2, -3, +3, -4, +2] marks"
+      ],
+      [
+        "Step 2: Square Each Error (e²)",
+        "4, 9, 9, 16, 4",
+        "All >= 0 marks²"
+      ],
+      [
+        "Step 3: Mean Squared Error",
+        "SSE / n = 42 / 5",
+        "8.40 marks²"
+      ],
+      [
+        "Step 4: Square Root (RMSE)",
+        "sqrt(8.40) ≈ 2.89827",
+        "2.90 marks (units restored!)"
+      ],
+      [
+        "Step 5: Sanity Checks",
+        "RMSE (2.90) >= MAE (2.80); Ratio 1.035",
+        "Consistent spread, valid calculation!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Mental Square Bracket Verification",
+      "definition": "Using nearby perfect squares (e.g. 2.8² = 7.84, 2.9² = 8.41) to confirm √MSE digits.",
+      "relevance": "Prevents silly decimal-shift errors like writing sqrt(8.40) = 0.29 or 29.0!"
+    },
+    {
+      "term": "Empirical 95% Forecast Span (±2·RMSE)",
+      "definition": "Rough rule estimating ~95% prediction spread when residuals are unbiased and bell-shaped.",
+      "relevance": "Here ±2(2.90) = ±5.80 marks around predicted scores."
+    },
+    {
+      "term": "Residual SE Comparison (s_e)",
+      "definition": "sqrt(42 / 3) = sqrt(14) ≈ 3.74 marks if those 5 rows had been SLR training points.",
+      "relevance": "Shows how small-sample df adjustment stretches uncertainty slightly."
+    },
+    {
+      "term": "Precision vs Rounding Hygiene",
+      "definition": "Never round MSE to 8 before taking sqrt(8) = 2.83! Keep full exact fraction 42/5 = 8.40 inside sqrt.",
+      "relevance": "Preserves exact rounding to 2.90 marks."
+    }
+  ],
+  "studioMode": "worked_eval_cases",
+  "formulas": [
+    {
+      "name": "Manual Chain Summary (Examples 1 -> 2 -> 3)",
+      "equation": "RMSE = sqrt( SSE / n ) = sqrt( 42 / 5 ) = sqrt(8.40) = 2.898 ≈ 2.90 marks",
+      "notes": "Check: RMSE² - MAE² = 8.40 - 2.80² = 8.40 - 7.84 = 0.56 == Var(|e|)!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Tuition Performance Report",
+      "title": "Translating MSE = 8.40 Back to Actionable Parent Report",
+      "detail": "Reporting 'typical mark deviation ±2.90 marks (roughly ±5.8 marks for 95% confidence)' gave parents clear reassurance backed by exact arithmetic."
+    }
+  ],
+  "pitfalls": [
+    "Writing `sqrt(e_i²)` per row and averaging (`2.80` -> accidentally computes MAE instead of RMSE!).",
+    "Taking square root of SSE directly (`sqrt(42) = 6.48`) while forgetting to divide by n first!",
+    "Leaving units as `marks²` even after taking the square root."
+  ],
+  "bestPractices": [
+    "Divide SSE by n FIRST, THEN take the square root last.",
+    "Always cross-verify `RMSE >= MAE` and mentally square your answer (`2.90² = 8.41 ≈ 8.40`).",
+    "Report RMSE alongside MAE and R² in clean units."
+  ],
+  "hintPrompt": "A student divides 42 by 5 to get 8.40, then accidentally multiplies `sqrt(42) / 5 = 1.30`. Notice immediately how comparing against `MAE = 2.80` catches `1.30 < 2.80` as impossible!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "If SSE = 72 across n = 8 houses (prices in ₹ Lakhs), compute MSE and RMSE accurately:",
+      "options": [
+        {
+          "label": "A",
+          "text": "MSE = 9.00 (₹L)², RMSE = ₹3.00 Lakhs"
+        },
+        {
+          "label": "B",
+          "text": "MSE = 9.00 ₹L, RMSE = ₹8.49 Lakhs"
+        },
+        {
+          "label": "C",
+          "text": "MSE = 12.00 (₹L)², RMSE = ₹3.46 Lakhs"
+        },
+        {
+          "label": "D",
+          "text": "MSE = 3.00 (₹L)², RMSE = ₹9.00 Lakhs"
+        }
+      ],
+      "correct": "A",
+      "explanation": "72 / 8 = 9.00 (₹L)² -> sqrt(9.00) = ₹3.00 Lakhs."
+    },
+    {
+      "id": 2,
+      "scenario": "Which mistake makes an incorrect student calculation drop strictly BELOW MAE (`1.30 < 2.80`)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Taking sqrt(SSE) first and dividing by n instead of dividing by n BEFORE taking the square root"
+        },
+        {
+          "label": "B",
+          "text": "Squaring negative residuals properly"
+        },
+        {
+          "label": "C",
+          "text": "Computing absolute values first"
+        },
+        {
+          "label": "D",
+          "text": "Adding an intercept"
+        }
+      ],
+      "correct": "A",
+      "explanation": "sqrt(SSE) / n shrinks erroneously by extra factor 1/sqrt(n) compared to true sqrt(SSE / n)!"
+    }
+  ],
+  "labFileName": "worked_example_3_manual_rmse_calculation_lab.py",
+  "teacherNote": "Catching the `sqrt(SSE) / n` blunder via the simple `RMSE >= MAE` inequality check is an instant lifesaver for pen-and-paper engineering exams!"
 };
 
-export default Topic12;
+export default function Topic12() {
+  return (
+    <EvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

@@ -1,299 +1,219 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EvalTopicShell from "../../eval/EvalTopicShell";
 import labCode from "./topic4_files/root_mean_squared_error_rmse_lab.py?raw";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import questions from "./topic4_files/topic4_questions.js";
 
-const Topic4 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Regression Model Evaluation • Topic 4
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Root Mean Squared Error (RMSE)
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Root Mean Squared Error (RMSE) within the comprehensive framework of Regression Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Root Mean Squared Error (RMSE)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Regression Model Evaluation, root mean squared error (rmse) establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Root Mean Squared Error (RMSE) Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented root mean squared error (rmse) models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed root mean squared error (rmse) pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied root mean squared error (rmse) algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered root mean squared error (rmse) classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Root Mean Squared Error (RMSE)
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Root Mean Squared Error (RMSE)
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="root_mean_squared_error_rmse_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Root Mean Squared Error (RMSE) — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Root Mean Squared Error (RMSE)"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 4 Note"
-          downloadFileName="topic4_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Root Mean Squared Error (RMSE) in Regression Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 4,
+  "title": "Root Mean Squared Error (RMSE)",
+  "badgeCategory": "L2 Scale-Restored • Standard Error Metric",
+  "heroSummary": "Root Mean Squared Error (RMSE = sqrt(MSE)) takes the square root of Mean Squared Error so predictions regain exact target units (₹ Lakhs, marks, °C) while preserving MSE's heavy sensitivity to large errors and acting as the sample standard deviation of prediction errors.",
+  "kpis": [
+    {
+      "label": "Formula",
+      "value": "sqrt( (1/n)Σe_i² )",
+      "sub": "Square root of MSE"
+    },
+    {
+      "label": "Units",
+      "value": "Original Y Units",
+      "sub": "Fixes MSE squared units!"
+    },
+    {
+      "label": "Bounds vs MAE",
+      "value": "MAE ≤ RMSE",
+      "sub": "Never smaller than MAE"
+    },
+    {
+      "label": "Gaussian Rule",
+      "value": "~68% inside ±RMSE",
+      "sub": "~95% within ±2·RMSE"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Root Mean Squared Error (RMSE)?",
+      "body": "RMSE equals the square root of the average squared residual: sqrt((1/n)Σ(y_i - ŷ_i)²). It restores the exact physical unit of target Y while retaining quadratic weighting of big mistakes before taking the final root."
+    },
+    {
+      "heading": "Why Is RMSE Often Called the 'Standard Deviation of Residuals'?",
+      "body": "When predictions are unbiased (ē = 0), sqrt((1/n)Σe_i²) literally equals the sample standard deviation of forecast errors — meaning for approximately Normal errors, ~68% of unseen outcomes lie within ±1 RMSE and ~95% within ±2 RMSE!"
+    },
+    {
+      "heading": "How Does RMSE Always Compare Against MAE?",
+      "body": "Mathematically MAE <= RMSE <= sqrt(n) · MAE holds for every dataset! Equal errors give RMSE = MAE; spreading error variance pushes RMSE upward above MAE in direct proportion to spread/outliers."
+    },
+    {
+      "heading": "When Should You Report RMSE?",
+      "body": "RMSE is the standard flagship headline error metric across regression papers, Kaggle regression leaderboards, and financial/operational forecasting whenever big errors matter more than tiny ones and target units need clarity."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "📏",
+      "title": "Taking the Square Root of Room Area Back to Width",
+      "text": "MSE measured square area (₹²); RMSE takes the square root straight back to side length (₹), letting buyers grasp typical error immediately."
+    },
+    {
+      "icon": "🔔",
+      "title": "Bell-Curve Empirical Band (±2 RMSE)",
+      "text": "When RMSE = ₹2.0 Lakhs on normal pricing noise, roughly 95 out of 100 comparable Kolkata flats clear within ±₹4.0 Lakhs of your model's line!"
+    },
+    {
+      "icon": "⚖️",
+      "title": "RMSE ≥ MAE Always (Spread Detector)",
+      "text": "Think of RMSE as MAE plus a spread penalty: `RMSE² = MAE² + Var(|e|)`. Greater variance among error sizes stretches RMSE further above MAE!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Comparison",
+      "RMSE",
+      "Residual Standard Error (RSE / s_e)"
+    ],
+    "rows": [
+      [
+        "Denominator",
+        "Divides SSE by  n  (total evaluated points)",
+        "Divides SSE by  n - p - 1  (degrees of freedom)"
+      ],
+      [
+        "Role",
+        "Out-of-sample / general prediction metric",
+        "Unbiased noise σ estimate on training data for t-tests"
+      ],
+      [
+        "As n grows large",
+        "Converges identically to s_e",
+        "Converges identically to RMSE"
+      ],
+      [
+        "Test Set Rule",
+        "ALWAYS divide by n_test (RMSE)!",
+        "Never divide test SSE by n_test - p - 1!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "RMSE vs RSE Denominator Difference",
+      "definition": "RMSE uses n; Residual Standard Error (s_e) uses (n - p - 1) on training data.",
+      "relevance": "Key distinction frequently checked in exams and Python statsmodels vs sklearn outputs."
+    },
+    {
+      "term": "Error Dispersion Identity",
+      "definition": "RMSE² = MAE² + Var(|e_i|) directly showing why uniform errors give RMSE = MAE while spiky errors widen the gap.",
+      "relevance": "Inspecting RMSE / MAE ratio immediately exposes whether a few big blunders exist."
+    },
+    {
+      "term": "Normalized RMSE (NRMSE)",
+      "definition": "RMSE / ȳ  or  RMSE / (y_max - y_min).",
+      "relevance": "Allows unitless benchmarking across models forecasting vastly different scale targets."
+    },
+    {
+      "term": "RMSLE (Root Mean Squared Log Error)",
+      "definition": "sqrt((1/n)Σ[ln(1 + ŷ_i) - ln(1 + y_i)]²) measuring relative percentage scale error cleanly without breaking on zeros.",
+      "relevance": "Popular variant for skewed positive counts and exponential pricing tiers."
+    }
+  ],
+  "studioMode": "metric_comparison",
+  "formulas": [
+    {
+      "name": "Root Mean Squared Error Formula",
+      "equation": "RMSE = sqrt( (1 / n) · Σ_{i=1..n} (y_i - ŷ_i)² )",
+      "notes": "Carries original units of Y; minimizes identically where MSE minimizes because sqrt(·) is strictly monotone."
+    },
+    {
+      "name": "Exact Gap Identity Connecting RMSE & MAE",
+      "equation": "RMSE² - MAE² = (1/n) · Σ ( |e_i| - MAE )²  ≥  0",
+      "notes": "Proves rigorously both RMSE >= MAE everywhere AND equality holds strictly iff every |e_i| is identical!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "New Town Realty Desk",
+      "title": "Turning RMSE = ₹1.8L Into Buyer ±2·RMSE Bands",
+      "detail": "Checking residuals confirmed near-Normal spread with RMSE = ₹1.8L; agents reliably framed normal 1,200 sq ft quotes as '₹62.0L ± ₹3.6L (~95% range)' cleanly."
+    },
+    {
+      "location": "Barrackpore Exam Batch",
+      "title": "Spotting One Absentee Outlier via RMSE / MAE Ratio",
+      "detail": "Routine Cohort A scored MAE = 1.9, RMSE = 2.2 (ratio 1.16× normal); Cohort B scored MAE = 1.9, RMSE = 6.8 (ratio 3.58× -> flagged one missing exam sheet immediately!)."
+    }
+  ],
+  "pitfalls": [
+    "Thinking RMSE = (1/n)Σ sqrt(e_i²) — wait: sqrt(e_i²) = |e_i|, which would just revert to MAE! You MUST average FIRST, THEN take the square root!",
+    "Computing Residual Standard Error (`n - p - 1`) on a held-out TEST set instead of dividing test SSE by `n_test`!",
+    "Assuming 100% of observations stay inside ±1 RMSE (only ~68% sit within ±1 SD for Normal errors)."
+  ],
+  "bestPractices": [
+    "Remember the exact order: Subtract -> Square -> Mean -> Root (RMSE).",
+    "Always compute BOTH RMSE and MAE: under Normal noise, RMSE / MAE hovers near sqrt(π/2) ≈ 1.253! Ratios > 1.6 warn of heavy outlier tails.",
+    "On held-out test splits, use `root_mean_squared_error(y_test, y_pred)` cleanly (dividing by n_test)."
+  ],
+  "hintPrompt": "For standard Normal errors ε ~ N(0, σ²), E[|ε|] = σ·sqrt(2/π) ≈ 0.798·σ while E[RMSE] ≈ σ. What steady theoretical ratio RMSE / MAE (~1.25) indicates clean bell-shaped residuals?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "What is the exact sequence of steps to compute RMSE from actuals and predictions?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Find errors -> Square each error -> Take Mean (divide by n) -> Take Square Root at the very end"
+        },
+        {
+          "label": "B",
+          "text": "Find errors -> Take Square Root of each -> Average them"
+        },
+        {
+          "label": "C",
+          "text": "Sum raw errors -> Square total -> Divide by n"
+        },
+        {
+          "label": "D",
+          "text": "Divide by n - 2 after taking square root"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Averaging squares BEFORE taking the final square root preserves L2 sensitivity while restoring original units."
+    },
+    {
+      "id": 2,
+      "scenario": "A student reports `MAE = 6.5` and `RMSE = 5.2` on the exact same test batch. Spot the arithmetic bug immediately:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Mathematically impossible! RMSE MUST ALWAYS be greater than or equal to MAE"
+        },
+        {
+          "label": "B",
+          "text": "Only possible when R² is negative"
+        },
+        {
+          "label": "C",
+          "text": "Means errors are all zero"
+        },
+        {
+          "label": "D",
+          "text": "Valid whenever outliers are absent"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Because RMSE² - MAE² = Var(|e_i|) >= 0, RMSE can never drop strictly below MAE."
+    }
+  ],
+  "labFileName": "root_mean_squared_error_rmse_lab.py",
+  "teacherNote": "Share the Normal-noise rule of thumb `RMSE / MAE ≈ 1.253` (`sqrt(pi/2)`): checking that single ratio in Python lets students diagnose heavy-tailed outliers without even opening a plot!"
 };
 
-export default Topic4;
+export default function Topic4() {
+  return (
+    <EvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

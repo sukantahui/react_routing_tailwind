@@ -1,77 +1,23 @@
 """
-=============================================================================
-TOPIC 3: MEAN SQUARED ERROR (MSE)
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Mean Squared Error (MSE).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 3: Mean Squared Error (MSE) — Smooth Convexity, Bias²+Var Identity & Typo Hijack
+Verifies MSE = Bias^2 + ErrorVar and demonstrates how one single typo hijacks >95% of total MSE.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def compute_mse(y_true, y_pred):
+    errs = [a - p for a, p in zip(y_true, y_pred)]
+    n = len(errs)
+    mse_val = sum(e * e for e in errs) / n
+    mbe = sum(errs) / n
+    err_var = sum((e - mbe) ** 2 for e in errs) / n
+    return mse_val, mbe, err_var
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Mean Squared Error (MSE) in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+actual = [40.0, 45.0, 52.0, 58.0, 65.0, 70.0]
+pred   = [42.0, 44.0, 50.0, 61.0, 63.0, 68.0]  # mild ±1..3L misses
+mse_clean, mbe, ev = compute_mse(actual, pred)
+print(f"Clean Batch -> MSE={mse_clean:.3f} (Bias^2 + Var = {mbe**2 + ev:.3f} exact match!)")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Mean Squared Error (MSE)",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("MEAN SQUARED ERROR (MSE)")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+# Inject one decimal typo on row 6: actual typed 700 instead of 70!
+actual_typo = actual[:-1] + [700.0]
+mse_typo, _, _ = compute_mse(actual_typo, pred)
+row6_share = ((700.0 - 68.0) ** 2 / 6.0) / mse_typo * 100.0
+print(f"Typo Batch  -> MSE exploded from {mse_clean:.2f} to {mse_typo:,.1f} ({row6_share:.2f}% from row 6 alone!)")

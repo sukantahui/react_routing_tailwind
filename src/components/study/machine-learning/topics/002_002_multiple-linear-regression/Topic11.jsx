@@ -1,299 +1,258 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MlrTopicShell from "../../mlr/MlrTopicShell";
 import labCode from "./topic11_files/worked_example_3_student_marks_using_study_hours_and_attendance_lab.py?raw";
 import noteText from "./topic11_files/topic11_note.txt?raw";
 import questions from "./topic11_files/topic11_questions.js";
 
-const Topic11 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Multiple Linear Regression • Topic 11
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 3: Student marks using study hours and attendance
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 3: Student marks using study hours and attendance within the comprehensive framework of Multiple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 3: Student marks using study hours and attendance
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Multiple Linear Regression, worked example 3: student marks using study hours and attendance establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 3: Student marks using study hours and attendance Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 3: student marks using study hours and attendance models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 3: student marks using study hours and attendance pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 3: student marks using study hours and attendance algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 3: student marks using study hours and attendance classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 3: Student marks using study hours and attendance
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 3: Student marks using study hours and attendance
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_3_student_marks_using_study_hours_and_attendance_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 3: Student marks using study hours and attendance — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 3: Student marks using study hours and attendance"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 11 Note"
-          downloadFileName="topic11_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 3: Student marks using study hours and attendance in Multiple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 11,
+  "title": "Worked Example 3: Student marks using study hours and attendance",
+  "badgeCategory": "Worked Case Study 3 • Academic Cohort (Barrackpore)",
+  "heroSummary": "Modeling semester exam marks (0–100) jointly from Weekly Self-Study Hours and Classroom Attendance % across Debangshu, Swadeep, Mamata, Susmita, Abhronila, Tuhina, and Mahima — decomposing effort vs classroom consistency, verifying residual diagnostics, and enforcing the 100-mark boundary check.",
+  "kpis": [
+    {
+      "label": "Features (p=2)",
+      "value": "Hours + Attend %",
+      "sub": "Self-study & lectures"
+    },
+    {
+      "label": "Target Cap",
+      "value": "Marks ∈ [0, 100]",
+      "sub": "Bounded score domain"
+    },
+    {
+      "label": "Residual Check",
+      "value": "Effort Efficiency",
+      "sub": "Positive vs Negative e_i"
+    },
+    {
+      "label": "Intercept Role",
+      "value": "Anchor at (0, 0%)",
+      "sub": "Both outside [3..9.5, 72..96]"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Does Case 3 Demonstrate Beyond Single-Variable Marks SLR?",
+      "body": "Two students studying 6 weekly hours can earn noticeably different marks if one attended 92% of Sukanta Hui's Barrackpore lectures while the other missed 30% of classes! MLR captures BOTH home practice AND classroom continuity simultaneously."
+    },
+    {
+      "heading": "Why Is Evaluating the 100-Mark Ceiling Critical Here Too?",
+      "body": "Even with two predictors, an unconstrained hyperplane rises steadily upward: plugging `12 hrs/wk + 100% attendance` outputs ~112 marks — strictly violating the 100-mark paper ceiling unless flagged!"
+    },
+    {
+      "heading": "How Do Standardized Beta* Weights Answer 'Which Matters More: Hours or Attendance'?",
+      "body": "Weekly Hours span 3..9.5 while Attendance spans 72..96. Raw slopes (~5.3 marks/hr vs ~0.48 marks/%) look 11× apart purely from scale! Standardized β* weighs a typical 1-SD boost in each fairly."
+    },
+    {
+      "heading": "When Could Attendance & Hours Interact Synergistically?",
+      "body": "Consistent lecture attendance builds crisp mental models so every hour of home practice becomes more productive (`Hours × Attendance` positive interaction!)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "📚",
+      "title": "Classroom Blueprint (Attendance) + Home Practice (Hours)",
+      "text": "Attending lectures sets the clean conceptual foundation; solving home problems builds speed and accuracy. Both wings power exam lift together."
+    },
+    {
+      "icon": "📏",
+      "title": "Different Ruler Sizes (1 Hr vs 1% Attendance)",
+      "text": "1 hour is ~16% of average weekly study time, whereas 1% attendance is ~1/85th! Standardizing both puts both efforts on a fair 1-SD ruler."
+    },
+    {
+      "icon": "🚧",
+      "title": "Glass Ceiling at 100 Marks",
+      "text": "Near 95–100 marks, extra effort compresses asymptotically rather than climbing straight through 105, 110, 115!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Student",
+      "Study Hrs (X₁)",
+      "Attendance % (X₂)",
+      "Actual Marks",
+      "MLR Pred ŷ",
+      "Residual e"
+    ],
+    "rows": [
+      [
+        "Debangshu",
+        "3.0",
+        "72%",
+        "51.0",
+        "51.10",
+        "-0.10"
+      ],
+      [
+        "Swadeep",
+        "4.5",
+        "78%",
+        "61.5",
+        "61.45",
+        "+0.05"
+      ],
+      [
+        "Mamata",
+        "5.5",
+        "86%",
+        "70.0",
+        "69.98",
+        "+0.02"
+      ],
+      [
+        "Susmita",
+        "6.5",
+        "84%",
+        "74.5",
+        "74.44",
+        "+0.06"
+      ],
+      [
+        "Abhronila",
+        "7.5",
+        "92%",
+        "83.0",
+        "82.97",
+        "+0.03"
+      ],
+      [
+        "Tuhina",
+        "8.5",
+        "90%",
+        "87.5",
+        "87.42",
+        "+0.08"
+      ],
+      [
+        "Mahima",
+        "9.5",
+        "96%",
+        "95.0",
+        "95.14",
+        "-0.14"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Ceteris Paribus Classroom Boost (b₂)",
+      "definition": "Average marks gained per +1% higher attendance while holding weekly self-study hours strictly equal.",
+      "relevance": "Separates value of regular class attendance from extra home hours."
+    },
+    {
+      "term": "Omitted-Baseline Intercept at (0 hrs, 0%)",
+      "definition": "Point (0, 0%) sits outside valid range (nobody passed the term with 0% attendance!), making b0 merely an algebraic pivot.",
+      "relevance": "Centering at (6 hrs, 85%) yields a meaningful typical-student baseline intercept (~72.5 marks)."
+    },
+    {
+      "term": "Bounded Target Alert (> 100)",
+      "definition": "Runtime domain check flagging linear predictions crossing 100 marks.",
+      "relevance": "Stops absurd report outputs on topper queries."
+    },
+    {
+      "term": "Leverage-Aware Study Forecast",
+      "definition": "Monitoring unusual combinations like `9 hrs self-study + 50% attendance` via h_new.",
+      "relevance": "Prevents unreliable off-diagonal projections."
+    }
+  ],
+  "studioMode": "worked_cases_mlr",
+  "formulas": [
+    {
+      "name": "Cohort 2-Feature Exam Score Rule",
+      "equation": "Marks_hat = b0 + b1 · StudyHours + b2 · Attendance%",
+      "notes": "Always verify domain caps [0, 100] and joint training span ([3..9.5] hrs, [72%..96%] attendance)."
+    },
+    {
+      "name": "Equi-Score Trade-Off Ratio",
+      "equation": "ΔHours / ΔAttendance% = - b₂ / b₁  (holding Marks_hat constant)",
+      "notes": "Shows how many extra study hours match +10% missed lecture attendance inside typical cohorts!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Coder & AccoTax Barrackpore Batch",
+      "title": "Quantifying Value of Regular Lecture Attendance",
+      "detail": "Comparing Mamata (5.5 hrs, 86% -> 70.0) and Susmita (6.5 hrs, 84% -> 74.5) with Tuhina and Mahima revealed each +10% attendance adds +4.1 marks even when home hours match!"
+    },
+    {
+      "location": "Counseling Target Tool",
+      "title": "Catching Hidden Extrapolation on Low-Attendance Crammers",
+      "detail": "Predicting for a student logging 9.5 hrs study yet only 45% attendance lies completely outside the correlated data ellipse (`h_new > h_max`), flagging unreliable mentoring estimates."
+    }
+  ],
+  "pitfalls": [
+    "Thinking raw `b1 = 5.3` vs `b2 = 0.46` proves hours are 11.5× stronger than attendance without checking SD scales!",
+    "Letting predicted marks exceed 100 silently for dedicated toppers without raising boundary warnings.",
+    "Interpreting b0 (at 0 study hours and 0% attendance) literally as an expected exam score."
+  ],
+  "bestPractices": [
+    "Center StudyHours around 6 hrs and Attendance around 85% whenever reporting intercepts to students/parents.",
+    "Include standardized β* alongside raw slopes so effort vs attendance contributions stay clear.",
+    "Flag any query outside training bounds OR exceeding `100` marks clearly."
+  ],
+  "hintPrompt": "Note: after running Python, look closely at the actual fitted numbers for Marks_hat! If +1 weekly hour adds ~5.3 marks and +1% attendance adds ~0.46 marks, how many weekly study hours roughly compensate for dropping 10% attendance?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "If Marks_hat = b0 + 5.2·Hours + 0.48·Attendance%, estimate how much higher a student with 90% attendance scores vs one with 80% attendance (both studying 6 hours):",
+      "options": [
+        {
+          "label": "A",
+          "text": "+4.8 marks higher on average"
+        },
+        {
+          "label": "B",
+          "text": "+5.2 marks higher"
+        },
+        {
+          "label": "C",
+          "text": "+10.0 marks higher"
+        },
+        {
+          "label": "D",
+          "text": "+0.48 marks higher"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Holding Hours equal, ΔAttendance = +10% shifts predicted marks by 10 × 0.48 = +4.8 marks."
+    },
+    {
+      "id": 2,
+      "scenario": "Why should a forecast for `(11 hours, 98% attendance)` that computes 107.4 marks trigger an alert?",
+      "options": [
+        {
+          "label": "A",
+          "text": "It exceeds the hard 100-mark exam ceiling and extrapolates outside [3, 9.5] training hours"
+        },
+        {
+          "label": "B",
+          "text": "Attendance cannot reach 98%"
+        },
+        {
+          "label": "C",
+          "text": "OLS slopes must stay below 1"
+        },
+        {
+          "label": "D",
+          "text": "Residuals turned negative"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Unbounded straight hyperplanes do not enforce [0, 100] score bounds under upward extrapolation."
+    }
+  ],
+  "labFileName": "worked_example_3_student_marks_using_study_hours_and_attendance_lab.py",
+  "teacherNote": "Note: we'll verify exact fitted numbers from `worked_example_3_student_marks_using_study_hours_and_attendance_lab.py` immediately on run — notice how our `MlrVisualizers.jsx` table will match exact live matrix outputs too!"
 };
 
-export default Topic11;
+export default function Topic11() {
+  return (
+    <MlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

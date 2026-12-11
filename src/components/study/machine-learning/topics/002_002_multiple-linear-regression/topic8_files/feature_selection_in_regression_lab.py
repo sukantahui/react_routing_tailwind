@@ -1,77 +1,55 @@
 """
-=============================================================================
-TOPIC 8: FEATURE SELECTION IN REGRESSION
-Module: Multiple Linear Regression (Slug: 002_002_multiple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Feature selection in regression.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 8: Feature Selection — R^2 Trap vs Adjusted R^2, AIC, BIC & Test RMSE
+Demonstrates adding useless random predictors inflating plain R^2 while harming Adj R^2, BIC, and Test RMSE.
 """
-
 import math
 import random
-from typing import List, Tuple, Dict, Any
 
-class Topic8LabEngine:
-    """
-    Simulation engine for Feature selection in regression in Multiple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+random.seed(7)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Feature selection in regression",
-            "module": "Multiple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def fit_mlr_eval(X_tr, y_tr, X_te, y_te):
+    n, k = len(X_tr), len(X_tr[0])
+    p = k - 1
+    XtX = [[sum(X_tr[i][r]*X_tr[i][c] for i in range(n)) for c in range(k)] for r in range(k)]
+    Xty = [sum(X_tr[i][r]*y_tr[i] for i in range(n)) for r in range(k)]
+    aug = [XtX[r][:] + [Xty[r]] for r in range(k)]
+    for col in range(k):
+        piv = max(range(col, k), key=lambda r: abs(aug[r][col]))
+        aug[col], aug[piv] = aug[piv], aug[col]
+        div = aug[col][col]
+        for j in range(col, k + 1):
+            aug[col][j] /= div
+        for r in range(k):
+            if r != col:
+                fac = aug[r][col]
+                for j in range(col, k + 1):
+                    aug[r][j] -= fac * aug[col][j]
+    beta = [aug[r][k] for r in range(k)]
+    my = sum(y_tr) / n
+    tss = sum((v - my) ** 2 for v in y_tr)
+    sse = sum((y_tr[i] - sum(X_tr[i][j]*beta[j] for j in range(k)))**2 for i in range(n))
+    r2 = 1.0 - sse / tss
+    adj_r2 = 1.0 - ((1.0 - r2) * (n - 1)) / (n - p - 1)
+    bic = n * math.log(sse / n) + math.log(n) * k
+    test_sse = sum((y_te[i] - sum(X_te[i][j]*beta[j] for j in range(k)))**2 for i in range(len(X_te)))
+    test_rmse = math.sqrt(test_sse / len(X_te))
+    return p, r2, adj_r2, bic, test_rmse
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("FEATURE SELECTION IN REGRESSION")
-    print("Module: Multiple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# True relationship uses ONLY x1 and x2; x3..x5 are pure independent noise!
+def gen_rows(m):
+    rows = []
+    for _ in range(m):
+        x1, x2 = random.uniform(1, 10), random.uniform(1, 5)
+        n3, n4, n5 = random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1)
+        y = 10.0 + 3.0*x1 + 4.0*x2 + random.gauss(0, 1.5)
+        rows.append(([1.0, x1, x2, n3, n4, n5], y))
+    return rows
 
-if __name__ == "__main__":
-    run_laboratory()
+tr_rows, te_rows = gen_rows(20), gen_rows(30)
+print("Model Subset Comparison (Truth = X1 + X2 only; X3..X5 are pure random noise):")
+print()
+for p_cnt, label in [(1, "Underfit (X1 only)"), (2, "Exact True (X1+X2)"), (4, "+2 Noise Cols"), (5, "+3 Noise Cols")]:
+    Xtr = [r[0][:p_cnt+1] for r in tr_rows]
+    Xte = [r[0][:p_cnt+1] for r in te_rows]
+    p, r2, adj, bic, trmse = fit_mlr_eval(Xtr, [r[1] for r in tr_rows], Xte, [r[1] for r in te_rows])
+    print(f"{label:<21} | p={p} | R2={r2:.4f} | Adj_R2={adj:.4f} | BIC={bic:6.2f} | Test_RMSE={trmse:.3f}")

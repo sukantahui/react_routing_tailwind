@@ -1,77 +1,28 @@
 """
-=============================================================================
-TOPIC 6: REGRESSION LINE
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Regression line.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 6: The Regression Line — Spring Energy & Uniqueness Verification
+Verifies (x_bar, y_bar) anchor, sum(e)=0, sum(x*e)=0, and SSE minimum vs perturbed slopes.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+xs = [1, 2, 3, 4, 5, 6, 7, 8]
+ys = [3.2, 4.9, 6.1, 8.4, 9.8, 12.1, 13.7, 16.0]
 
-class Topic6LabEngine:
-    """
-    Simulation engine for Regression line in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+b1 = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+b0 = my - b1 * mx
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Regression line",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def compute_sse(intercept, slope):
+    return sum((y - (intercept + slope * x)) ** 2 for x, y in zip(xs, ys))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 6)")
-    print("REGRESSION LINE")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic6LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+res = [y - (b0 + b1 * x) for x, y in zip(xs, ys)]
+print(f"OLS Line: y_hat = {b0:.4f} + {b1:.4f} * x")
+print(f"Centroid check: y_hat({mx}) = {b0 + b1 * mx:.4f} == y_bar = {my:.4f}")
+print(f"Sum of residuals      = {sum(res):.2e}")
+print(f"Torque sum sum(x * e) = {sum(x * e for x, e in zip(xs, res)):.2e}")
+print()
 
-if __name__ == "__main__":
-    run_laboratory()
+print("Perturbing slope around OLS while pivoting through centroid (x_bar, y_bar):")
+for delta in [-0.4, -0.2, 0.0, +0.2, +0.4]:
+    s_try = b1 + delta
+    i_try = my - s_try * mx
+    tag = "<-- UNIQUE MINIMUM" if delta == 0.0 else ""
+    print(f"  slope={s_try:.4f} | SSE={compute_sse(i_try, s_try):.5f} {tag}")

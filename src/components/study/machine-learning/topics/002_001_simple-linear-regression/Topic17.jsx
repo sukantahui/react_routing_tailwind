@@ -1,299 +1,219 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import SlrTopicShell from "../../slr/SlrTopicShell";
 import labCode from "./topic17_files/practice_problems_lab.py?raw";
 import noteText from "./topic17_files/topic17_note.txt?raw";
 import questions from "./topic17_files/topic17_questions.js";
 
-const Topic17 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Simple Linear Regression • Topic 17
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Practice Problems
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Practice Problems within the comprehensive framework of Simple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Practice Problems
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Simple Linear Regression, practice problems establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Practice Problems Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented practice problems models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed practice problems pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied practice problems algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered practice problems classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Practice Problems
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Practice Problems
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="practice_problems_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Practice Problems — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Practice Problems"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 17 Note"
-          downloadFileName="topic17_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Practice Problems in Simple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 17,
+  "title": "Practice Problems",
+  "badgeCategory": "Challenge Sets • Multi-Scenario Verification",
+  "heroSummary": "Capstone self-practice workbook mixing real West Bengal domain challenges: debugging broken fits, checking residual heteroscedasticity, transforming curved data via log/sqrt predictors, and cross-checking 5 multi-concept problems in Python.",
+  "kpis": [
+    {
+      "label": "Problem Sets",
+      "value": "5 Challenges",
+      "sub": "Diagnostic + Transform + Debug"
+    },
+    {
+      "label": "Skills Tested",
+      "value": "End-to-End",
+      "sub": "Modeling -> Audit -> Fix"
+    },
+    {
+      "label": "Linearization",
+      "value": "log(X) / X²",
+      "sub": "Linear in parameters trick"
+    },
+    {
+      "label": "Readiness Goal",
+      "value": "Exam + Project",
+      "sub": "Bridge into Topic 18 Quiz"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Distinguishes Practice Problems from Numerical Drills?",
+      "body": "Practice problems combine calculation WITH judgment calls: spotting when an outlier ruined an OLS slope, choosing between y ~ x and y ~ ln(x), checking train-vs-test RMSE, and catching conceptual paradoxes."
+    },
+    {
+      "heading": "Why Is Linearizing Curved Data an Essential Skill?",
+      "body": "Often real data bends gently (like electricity use vs AC tonnage or stopping distance vs speed²). Applying z = x² or z = ln(x) lets Simple Linear Regression solve curved physics and economics accurately!"
+    },
+    {
+      "heading": "How Do You Audit a Colleague's Suspect Regression Output?",
+      "body": "Check 5 vital signs: (1) Σe_i = 0, (2) centroid match, (3) test R² vs train R², (4) scatter + residual shape, and (5) high-leverage point sensitivity (`with` vs `without` suspect row)."
+    },
+    {
+      "heading": "When Should You Switch from SLR to Multiple Linear Regression?",
+      "body": "Whenever residuals correlate strongly with an obvious missing second factor (e.g., Flat Price residuals correlate with Floor Number or Metro Distance) and train/test RMSE stays unacceptably wide."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🔧",
+      "title": "Diagnostic Garage Checklist",
+      "text": "Mechanics never stop at reading dashboard warning lights (R²); they open the hood (residuals, leverage sensitivity, non-linear transforms) to fix root causes."
+    },
+    {
+      "icon": "👓",
+      "title": "Feature Lens Transform (X² or ln X)",
+      "text": "Wearing logarithmic or quadratic glasses bends a curved hill into a straight ramp that Simple Linear Regression climbs cleanly!"
+    },
+    {
+      "icon": "🛡️",
+      "title": "Leave-One-Out Robustness Check",
+      "text": "Dropping one extreme point and seeing the slope flip from +2.5 to -0.8 warns immediately that your trend rested on one fragile observation."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Challenge Scenario",
+      "Symptom Observed",
+      "Correct Remedy"
+    ],
+    "rows": [
+      [
+        "Braking Distance vs Speed",
+        "Residuals curve strongly in U-shape on y ~ x",
+        "Transform predictor: fit Distance ~ Speed² (physics v²!)"
+      ],
+      [
+        "Single Typo Data Entry",
+        "One extreme corner row inflates slope 3×",
+        "Run leave-one-out check; audit source log & fix/clean typo"
+      ],
+      [
+        "Negative Extrapolated Bill",
+        "Model trained on 200–800 kWh predicts -₹40 at 10 kWh",
+        "Restrict to interpolation range or verify tariff intercept"
+      ],
+      [
+        "Negative Test R²",
+        "Model fits training points well but bombs test split",
+        "Spot overfitting / regime shift or missing key predictors"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Linearization (Basis Transform)",
+      "definition": "Transforming predictor X → g(X) (like X², sqrt(X), ln(X)) before fitting y = b0 + b1·g(X).",
+      "relevance": "Retains exact closed-form SLR machinery while modeling smooth curves."
+    },
+    {
+      "term": "Leave-One-Out Sensitivity Check",
+      "definition": "Refitting (b0, b1) after omitting one suspicious extreme point to gauge stability.",
+      "relevance": "Core safeguard against misleading high-leverage correlations."
+    },
+    {
+      "term": "Out-of-Sample Test R²",
+      "definition": "1 - SSE_test / Σ(y_test - ȳ_train)² (or ȳ_test) on held-out unseen records.",
+      "relevance": "Can turn negative when linear trend breaks down out of sample."
+    },
+    {
+      "term": "Bridge to Multiple Regression",
+      "definition": "Extending ŷ = b0 + b1·X1 to ŷ = b0 + b1·X1 + b2·X2 + ... when one predictor leaves structured residual variance.",
+      "relevance": "Natural next module (`002_002_multiple-linear-regression`) after mastering SLR."
+    }
+  ],
+  "studioMode": "numerical_practice_slr",
+  "formulas": [
+    {
+      "name": "Physics-Informed Quadratic Basis in SLR",
+      "equation": "ŷ = b0 + b1 · (X²)     [still strictly 2-parameter linear in (b0, b1)!]",
+      "notes": "Slashes braking-distance SSE dramatically compared to raw Distance ~ Speed."
+    },
+    {
+      "name": "Percentage / Power Law Linearization",
+      "equation": "ln(Y) = b0 + b1 · ln(X)   =>   Y ≈ e^{b0} · X^{b1}",
+      "notes": "Lets straight-line OLS estimate power laws cleanly in log-log coordinates!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Howrah Highway Safety Lab",
+      "title": "Linearizing Braking Distance (Speed²) in SLR",
+      "detail": "At speeds 20–100 km/h, straight Distance ~ Speed left clear U-residuals (RMSE 5.8 m). Fitting Distance ~ Speed² dropped RMSE under 0.6 m using identical 2-parameter OLS!"
+    },
+    {
+      "location": "Barrackpore Tuition Performance Challenge",
+      "title": "Leave-One-Out Audit on Suspected Data Corruption",
+      "detail": "Removing one corrupted row (Exp=15 yrs, Salary=₹2.1L instead of ₹12.1L) flipped a near-flat broken slope back to true ₹0.82L/year market progression."
+    }
+  ],
+  "pitfalls": [
+    "Thinking 'Simple Linear Regression can ONLY ever model straight X vs Y plots' and missing trivial g(X) transforms like X² or ln(X).",
+    "Automatically deleting every unusual point without verifying whether it is a data-entry typo vs a genuine high-value observation.",
+    "Evaluating model RMSE on transformed ln(Y) directly against raw-₹ RMSE without back-transforming!"
+  ],
+  "bestPractices": [
+    "Test physics/domain transforms (X², sqrt(X), ln(X)) whenever residual plots show smooth monotone curves.",
+    "Run leave-one-out checks on extreme max(X)/min(X) boundary observations.",
+    "Always inspect out-of-sample test RMSE alongside training metrics before certifying any model."
+  ],
+  "hintPrompt": "Suppose kinetic braking distance follows E_k = ½mv² ∝ Speed². Why does fitting Distance = b0 + b1·(Speed²) STILL count as Linear Regression while cutting U-shaped residuals to nearly zero?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You fit y ~ x on curved physical data and observe negative residuals at x=50 and positive residuals at x=20 and x=100 (U-shape). Which SLR fix works without leaving linear regression?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Transform predictor z = x² (or ln x depending on curve direction) and fit y ~ z"
+        },
+        {
+          "label": "B",
+          "text": "Lower the learning rate of Gradient Descent"
+        },
+        {
+          "label": "C",
+          "text": "Drop the intercept b0"
+        },
+        {
+          "label": "D",
+          "text": "Double sample weight on middle points"
+        }
+      ],
+      "correct": "A",
+      "explanation": "A U-shaped residual against X indicates missing curvature; replacing or adding basis transforms linearizes the curve cleanly."
+    },
+    {
+      "id": 2,
+      "scenario": "Leaving out ONE observation caused slope b1 to jump from +0.15 to +0.92. What did you just uncover?",
+      "options": [
+        {
+          "label": "A",
+          "text": "That single point is a high-leverage influential point (likely outlier or regime shift) dominating the fit"
+        },
+        {
+          "label": "B",
+          "text": "OLS formulas break on even sample sizes"
+        },
+        {
+          "label": "C",
+          "text": "R² must have exceeded 1.0"
+        },
+        {
+          "label": "D",
+          "text": "The residual sum wasn't zero"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Wild parameter swings when removing a single row reveal high-Cook's-Distance leverage dominance needing domain inspection."
+    }
+  ],
+  "labFileName": "practice_problems_lab.py",
+  "teacherNote": "Challenge students to complete all 5 practice scenarios in `practice_problems_lab.py` before unlocking the 180-question Topic 18 Master Quiz!"
 };
 
-export default Topic17;
+export default function Topic17() {
+  return (
+    <SlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

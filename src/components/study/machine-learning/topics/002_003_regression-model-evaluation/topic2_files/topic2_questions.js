@@ -1,279 +1,159 @@
 /**
  * Topic 2: Mean Absolute Error (MAE)
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #1)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q1",
+    "question": "Write the mathematical formula for Mean Absolute Error (MAE).",
+    "answer": "MAE = (1/n) · Σ_{i=1..n} |y_i - ŷ_i|.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #2)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q2",
+    "question": "What units does MAE carry relative to target variable Y?",
+    "answer": "Identical original units as Y (e.g., ₹ Lakhs if Y is ₹ Lakhs).",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #3)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q3",
+    "question": "Compute MAE for residuals [-4, +2, -6, +4].",
+    "answer": "(4 + 2 + 6 + 4) / 4 = 16 / 4 = 4.0.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #4)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q4",
+    "question": "What constant number minimizes MAE over a vector y?",
+    "answer": "The sample median of y.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #5)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q5",
+    "question": "Why is MAE considered robust to outliers compared to MSE?",
+    "answer": "Outliers grow only linearly (1×) inside |e_i| instead of quadratically (e_i²).",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #6)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q6",
+    "question": "Is MAE ever negative?",
+    "answer": "Never — absolute values |e_i| >= 0 ensure MAE >= 0 strictly.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #7)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q7",
+    "question": "When equals MAE zero?",
+    "answer": "Only when every prediction matches its actual target identically (y_i = ŷ_i for all i).",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #8)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q8",
+    "question": "Which error distribution favors quoting MAE as primary metric?",
+    "answer": "Data with sporadic extreme corrupted outliers or heavy skewness where typical median accuracy matters most.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #9)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q9",
+    "question": "Compare MAE of predictions [10, 20] vs actuals [12, 16].",
+    "answer": "(|12-10| + |16-20|) / 2 = (2 + 4) / 2 = 3.0.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #10)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q10",
+    "question": "What is MedAE (Median Absolute Error)?",
+    "answer": "Taking median(|y_i - ŷ_i|) instead of mean(|y_i - ŷ_i|), offering even stronger breakdown resistance up to 50% outlier corruption.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #11)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q11",
+    "question": "If you inject +50 extra error onto ONE single observation in a 25-row dataset, by how much does MAE increase?",
+    "answer": "Exactly +50 / 25 = +2.0 units.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #12)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q12",
+    "question": "Why is standard OLS regression NOT directly solved by calculus to minimize MAE?",
+    "answer": "|y - b0 - b1x| has a sharp non-differentiable corner at zero residual, precluding simple linear Normal Equations.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #13)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q13",
+    "question": "When Model A has errors [3, 3, 3, 3] and Model B has [0, 0, 0, 12], what does MAE say about both?",
+    "answer": "Both achieve identical MAE = 3.0 even though Model B hid one giant 12-unit blunder!",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #14)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q14",
+    "question": "Why is `neg_mean_absolute_error` named negatively inside scikit-learn GridSearchCV?",
+    "answer": "Sklearn maximizer conventions turn error losses negative so higher scores consistently win across all metrics.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #15)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q15",
+    "question": "Suppose an analyst optimizes training L1 loss while forecasting right-skewed house prices. What conditional statistic does L1 predict?",
+    "answer": "Conditional Median (50th percentile) rather than conditional Mean E[Y|X] — generally sitting slightly below mean price!",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #16)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q16",
+    "question": "Can MAE ever exceed RMSE on any non-empty real dataset?",
+    "answer": "Mathematically impossible! By Cauchy-Schwarz / Jensen's inequality, MAE <= RMSE always.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #17)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q17",
+    "question": "When does MAE equal RMSE strictly?",
+    "answer": "When and only when all absolute errors |e_i| take the exact same constant magnitude (e.g., all equal 3 or all equal 0).",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #18)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q18",
+    "question": "How does Huber loss solve L1's training smoothness difficulty while retaining outlier protection?",
+    "answer": "Uses smooth quadratic ½e² inside |e| <= δ and switches to linear MAE-style slope δ beyond |e| > δ.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #19)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q19",
+    "question": "What happens to MAE if you add +₹5,000 cleanly to BOTH actual Y and predicted ŷ?",
+    "answer": "Difference (y - ŷ) stays completely unchanged, so MAE stays identical (shift-invariant).",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #20)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q20",
+    "question": "What happens to MAE if every Y and ŷ multiplies by 100 (₹ to paisa)?",
+    "answer": "MAE multiplies linearly by 100.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #21)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q21",
+    "question": "Prove via subgradient optimality why median(y) minimizes Σ|y_i - c|.",
+    "answer": "Setting 0 ∈ ∂Σ|y_i - c| requires balanced count #{y_i > c} - #{y_i < c} = 0, placing c right at the 50th percentile median.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #22)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q22",
+    "question": "Contrast L1 (Quantile 0.5) regression against OLS under Laplace double-exponential errors ε ~ Laplace(0, b).",
+    "answer": "Just as Gaussian noise makes OLS equal MLE, Laplace errors make L1/MAE regression equal exact Maximum Likelihood Estimation!",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #23)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q23",
+    "question": "Derive the strict upper bound linking RMSE and MAE on sample size n.",
+    "answer": "By Cauchy-Schwarz: Σ|e_i|·1 <= sqrt(n · Σe_i²) => MAE <= RMSE <= sqrt(n) · MAE (max ratio sqrt(n) occurs when 1 single row carries all error!).",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #24)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q24",
+    "question": "Explain Log-Cosh loss ln(cosh(e)) as an infinitely smooth C^∞ alternative to MAE.",
+    "answer": "Approaches ½e² for small e and |e| - ln(2) for large e, remaining twice-differentiable everywhere for Hessian optimization.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #25)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #26)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #27)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #28)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #29)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Mean Absolute Error (MAE): What is a critical conceptual principle of Mean Absolute Error (MAE) (Concept #30)?",
-    "shortAnswer": "Essential principle of Mean Absolute Error (MAE) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Mean Absolute Error (MAE) (Regression Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Mean Absolute Error (MAE) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Mean Absolute Error (MAE) (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t2-q25",
+    "question": "Why might minimizing MAE directly produce non-unique parameter vectors in small discrete datasets?",
+    "answer": "L1 optimization solves a linear program whose optimal edge can align flatly across multiple parameter pairs yielding identical Σ|e_i|.",
+    "level": "Advanced"
   }
 ];
 

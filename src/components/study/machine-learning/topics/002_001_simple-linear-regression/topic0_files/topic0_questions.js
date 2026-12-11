@@ -1,279 +1,159 @@
 /**
  * Topic 0: Meaning of regression
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #1)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q1",
+    "question": "What does the term 'regression' mean in supervised machine learning?",
+    "answer": "Regression is a supervised learning task that estimates a mathematical relationship between input variables X and a continuous numerical target Y to predict 'how much' rather than 'which category'.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #2)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q2",
+    "question": "Who coined the statistical term 'regression' and in what context?",
+    "answer": "Francis Galton introduced it in 1886 while analyzing how tall or short parents tend to have children whose heights move closer to the overall population average ('regression toward the mean').",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #3)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q3",
+    "question": "Why is regression called a supervised learning method?",
+    "answer": "Training examples contain both input features X and known numerical target labels Y, allowing the algorithm to learn from observed ground truth errors.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #4)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q4",
+    "question": "Give three everyday Indian real-world examples suited for regression.",
+    "answer": "Predicting monthly household electricity bills in ₹ from unit consumption, predicting flat prices in Kolkata from square footage, and estimating marks from weekly study hours.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #5)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q5",
+    "question": "What does E[Y | X = x] signify in regression?",
+    "answer": "It stands for the conditional expected value (average) of output Y across all instances sharing the exact input value X = x.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #6)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q6",
+    "question": "In Y = f(X) + ε, what do f(X) and ε represent?",
+    "answer": "f(X) is the systematic learnable relationship connecting X to Y, while ε is random error capturing unobserved influences and measurement noise.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #7)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q7",
+    "question": "Can regression predict non-negative prices or counts?",
+    "answer": "Yes, prices in ₹, salaries in lakhs, rainfall in mm, and response latency in ms are continuous quantities modeled by regression.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #8)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q8",
+    "question": "Does predicting a single constant sample mean count as useful regression?",
+    "answer": "Predicting ȳ is the zero-predictor baseline model; genuine regression uses X to improve accuracy significantly beyond ȳ.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #9)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q9",
+    "question": "Why shouldn't Roll Number or Aadhaar ID be predicted with regression?",
+    "answer": "IDs are arbitrary categorical identifiers lacking meaningful numerical distance or ordering; adding two Roll Numbers has no physical meaning.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #10)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q10",
+    "question": "What distinguishes exploratory correlation from regression?",
+    "answer": "Correlation measures symmetric linear strength with a unitless number r, whereas regression builds a directional equation X → Y in real measurement units for forecasting.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #11)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q11",
+    "question": "How does regression reduce uncertainty compared to guessing ȳ?",
+    "answer": "By partitioning total squared deviation TSS = Σ(y_i - ȳ)² into explained trend variation SSR and smaller unexplained residual variation SSE = Σ(y_i - ŷ_i)².",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #12)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q12",
+    "question": "Why do two identical X values rarely yield identical Y outcomes in practice?",
+    "answer": "Omitted covariates (for example, sleep quality or exam difficulty alongside study hours) create the stochastic spread captured by ε.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #13)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q13",
+    "question": "Does a successful regression model automatically prove X causes Y?",
+    "answer": "No. Regression captures statistical association from observational data; causal inference requires controlled experiments or formal causal identification assumptions.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #14)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q14",
+    "question": "What happens to regression forecasts if f(X) completely ignores an important driver?",
+    "answer": "That omitted driver's effect spills into the residual ε, raising prediction error and potentially biasing estimated trends if it correlates with X.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #15)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q15",
+    "question": "Why is continuous scale preservation crucial for regression targets?",
+    "answer": "Distances between predictions (e.g. ₹50,000 vs ₹52,000 vs ₹80,000) directly determine error severity, unlike nominal categories.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #16)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q16",
+    "question": "When does regression overlap with time-series forecasting?",
+    "answer": "When predictors include lagged past values or time index t to forecast future continuous values like daily sales or temperature.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #17)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q17",
+    "question": "What makes regression parametric in Simple Linear Regression?",
+    "answer": "It summarizes the entire infinite input-output mapping using a fixed small vector of parameters (just intercept β0 and slope β1).",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #18)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q18",
+    "question": "How do we evaluate whether regression actually learned something useful?",
+    "answer": "We compare model error (SSE, RMSE, MAE) against the constant mean baseline and compute R², verifying meaningful out-of-sample error reduction.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #19)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q19",
+    "question": "Can discrete integer counts like 'number of daily orders' ever use linear regression?",
+    "answer": "When counts are large and spread widely, linear regression can serve as a first approximation, though count models (Poisson) enforce non-negativity.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #20)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q20",
+    "question": "Why is visualization the recommended step immediately before fitting regression?",
+    "answer": "A scatter plot reveals curve shapes, outliers, clusters, or flat noise immediately, preventing blind fitting of straight lines to non-linear data.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #21)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q21",
+    "question": "Under squared-error loss L(y, ŷ) = (y - ŷ)², what theoretical function minimizes expected risk?",
+    "answer": "By calculus of variations, E[(Y - g(X))²] is minimized uniquely by the conditional expectation g*(x) = E[Y | X = x].",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #22)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q22",
+    "question": "How does heteroscedastic noise (Var(ε | X) varying with X) affect basic regression?",
+    "answer": "Point predictions from OLS remain unbiased if E[ε|X]=0, but standard errors shrink/inflate unevenly, distorting confidence intervals.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #23)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q23",
+    "question": "Explain the irreducible error limit in regression modeling.",
+    "answer": "Even the oracle function f(X) cannot predict pure randomness ε; hence expected MSE has a strict lower bound equal to Var(ε).",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #24)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q24",
+    "question": "Contrast generative conditional density estimation against discriminative regression.",
+    "answer": "Regression directly models E[Y | X] without modeling the marginal input density P(X), making it sample-efficient for prediction.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #25)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #26)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #27)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #28)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #29)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Meaning of regression: What is a critical conceptual principle of Meaning of regression (Concept #30)?",
-    "shortAnswer": "Essential principle of Meaning of regression covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of regression (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of regression operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of regression (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t0-q25",
+    "question": "Why might Galton's regression toward the mean fool a business manager evaluating employee bonuses?",
+    "answer": "Top performers often have a mix of skill and positive luck ε; next quarter their luck reverts toward zero even without policy changes.",
+    "level": "Advanced"
   }
 ];
 

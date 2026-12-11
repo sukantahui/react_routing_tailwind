@@ -1,299 +1,219 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import SlrTopicShell from "../../slr/SlrTopicShell";
 import labCode from "./topic16_files/numerical_exercises_lab.py?raw";
 import noteText from "./topic16_files/topic16_note.txt?raw";
 import questions from "./topic16_files/topic16_questions.js";
 
-const Topic16 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Simple Linear Regression • Topic 16
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Numerical Exercises
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Numerical Exercises within the comprehensive framework of Simple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Numerical Exercises
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Simple Linear Regression, numerical exercises establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Numerical Exercises Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented numerical exercises models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed numerical exercises pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied numerical exercises algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered numerical exercises classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Numerical Exercises
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Numerical Exercises
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="numerical_exercises_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Numerical Exercises — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Numerical Exercises"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 16 Note"
-          downloadFileName="topic16_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Numerical Exercises in Simple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 16,
+  "title": "Numerical Exercises",
+  "badgeCategory": "Exam Drills • Guided Closed-Form Sets",
+  "heroSummary": "Structured pen-and-paper exam drills with complete intermediate totals (x̄, ȳ, S_xx, S_xy, S_yy, b1, b0, SSE, R²). Covers direct 5-point tables, summary-statistic recovery problems, and dual-line (Y on X & X on Y) university problems.",
+  "kpis": [
+    {
+      "label": "Exercise Types",
+      "value": "3 Core Patterns",
+      "sub": "Raw Table / Summary / Dual-Line"
+    },
+    {
+      "label": "Formula Checksum",
+      "value": "Σ(x-x̄) = 0",
+      "sub": "Self-audit mid-table"
+    },
+    {
+      "label": "Shortcut SSE",
+      "value": "S_yy - b1·S_xy",
+      "sub": "Instant error calculation"
+    },
+    {
+      "label": "Exam Identity",
+      "value": "b_yx · b_xy = r²",
+      "sub": "Dual regression recovery"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Are the Classic University SLR Numerical Types?",
+      "body": "Type 1: Given 5–7 raw (x, y) pairs, find ŷ = b0 + b1x, R², and prediction. Type 2: Given only summary stats (n, Σx, Σy, Σx², Σy², Σxy or means & SDs & r), recover equations. Type 3: Given BOTH regression lines numerically, recover x̄, ȳ, and r!"
+    },
+    {
+      "heading": "Why Does Practicing Type 2 and Type 3 Problems Guarantee Exam Mastery?",
+      "body": "Recognizing instantly that TWO regression lines intersect at (x̄, ȳ) AND that multiplying their slopes yields r² lets you crack tricky university questions in 60 seconds flat!"
+    },
+    {
+      "heading": "How Do You Prevent Arithmetic Errors Under Timed Exam Pressure?",
+      "body": "Verify four rapid invariants before writing the final answer: (1) Σ(x - x̄) = 0, (2) b0 + b1·x̄ = ȳ, (3) sign(b1) = sign(r), and (4) 0 <= b_yx · b_xy <= 1!"
+    },
+    {
+      "heading": "When Do You Pick Which Slope Formula?",
+      "body": "Use Deviation form (S_xy / S_xx) when x̄ and ȳ are clean integers or halves; use Raw-Sum form [nΣxy - ΣxΣy] / [nΣx² - (Σx)²] when means are messy decimals or when raw sums are handed to you."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🧩",
+      "title": "Solving Two Intersecting Tracks",
+      "text": "Given the line of Y on X AND the line of X on Y, solving them as simultaneous equations reveals their exact crossing hub: (x̄, ȳ)!"
+    },
+    {
+      "icon": "🛡️",
+      "title": "Three Instant Sanity Guardrails",
+      "text": "If b_yx · b_xy > 1 (say 1.2 × 0.9 = 1.08), you caught your swapped-slope error BEFORE submitting the paper!"
+    },
+    {
+      "icon": "⚡",
+      "title": "One-Line SSE Shortcut",
+      "text": "Instead of computing all residuals one by one when pressed for time, SSE = S_yy - b1·S_xy recovers residual sum in a single subtraction."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Exam Question Pattern",
+      "Given Inputs",
+      "Fastest Solution Formula"
+    ],
+    "rows": [
+      [
+        "Pattern A (Raw Pairs, round means)",
+        "(x_i, y_i) list",
+        "Deviation table S_xy / S_xx; check Σ(x-x̄)=0"
+      ],
+      [
+        "Pattern B (Summary Totals)",
+        "n, Σx, Σy, Σx², Σxy",
+        "b1 = [nΣxy - ΣxΣy] / [nΣx² - (Σx)²]"
+      ],
+      [
+        "Pattern C (Means, SDs & r)",
+        "x̄, ȳ, s_x, s_y, r",
+        "b1 = r·(s_y/s_x), b0 = ȳ - b1·x̄"
+      ],
+      [
+        "Pattern D (Two Lines Given)",
+        "8x - 10y + 66 = 0, 40x - 18y = 214",
+        "Solve simultaneously for (x̄, ȳ); match slopes so |b_yx·b_xy| <= 1!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Dual-Line Slope Check (b_yx · b_xy <= 1)",
+      "definition": "Product of Y-on-X slope and X-on-Y slope must lie inside [0, 1] because it equals r².",
+      "relevance": "Determines unambiguously which equation is Y-on-X vs X-on-Y in Pattern D problems!"
+    },
+    {
+      "term": "Shortcut Sum of Squares (S_xx, S_xy, S_yy)",
+      "definition": "S_xx = Σx² - (Σx)²/n, S_xy = Σxy - (Σx)(Σy)/n, S_yy = Σy² - (Σy)²/n.",
+      "relevance": "Turns raw summary totals cleanly into exact centered sums."
+    },
+    {
+      "term": "Geometric Mean of Slopes (±sqrt(b_yx · b_xy))",
+      "definition": "Recovers Pearson correlation r, taking the shared sign of the slopes.",
+      "relevance": "Classic 4-mark university shortcut formula."
+    },
+    {
+      "term": "Degrees-of-Freedom Noise Estimator",
+      "definition": "Residual variance s_e² = SSE / (n - 2).",
+      "relevance": "Always verify whether a question asks for MSE (÷ n) or s_e² (÷ n - 2)."
+    }
+  ],
+  "studioMode": "numerical_practice_slr",
+  "formulas": [
+    {
+      "name": "Summary Statistics → Slope & Intercept",
+      "equation": "b1 = [nΣxy - ΣxΣy] / [nΣx² - (Σx)²]   |   r² = (b1·S_xy) / S_yy",
+      "notes": "Notice SSR = b1 · S_xy, giving R² = b1 · S_xy / S_yy immediately!"
+    },
+    {
+      "name": "Identifying Line of Y on X vs X on Y",
+      "equation": "Check trial slopes: ONLY the assignment satisfying 0 ≤ b_yx · b_xy ≤ 1 is valid!",
+      "notes": "Because r² cannot exceed 1, swapped assignment gives product > 1 and exposes itself immediately."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Calcutta / MAKAUT University Exam Drill",
+      "title": "Solving Classic Dual-Line Equations: 8x - 10y + 66 = 0 & 40x - 18y = 214",
+      "detail": "Assuming Eq1 is Y-on-X (b_yx = 0.8) and Eq2 is X-on-Y (b_xy = 18/40 = 0.45): product = 0.8 × 0.45 = 0.36 <= 1 (VALID -> r = +0.6!). Solving simultaneously gives x̄ = 13, ȳ = 17."
+    },
+    {
+      "location": "Coder & AccoTax Timed Quiz Drill",
+      "title": "Verifying Hand Tables with Python Solver",
+      "detail": "Students solve Exercises 1–4 manually in notebooks first, then execute `numerical_exercises_lab.py` to check every intermediate sum (Σx, Σy, S_xx, S_xy, b0, b1, R², r)."
+    }
+  ],
+  "pitfalls": [
+    "Choosing r = +0.6 vs -0.6 blindly after taking sqrt(b_yx · b_xy) — r MUST match the sign of the slopes!",
+    "Rearranging 'ax + by + c = 0' carelessly into y = mx + k with wrong negative sign before dividing.",
+    "Forgetting that guessing wrong assignment in Dual-Line questions produces b_yx · b_xy > 1 (e.g. 1.25 × 2.22 = 2.78 impossible!)."
+  ],
+  "bestPractices": [
+    "Re-arrange linear equations slowly: for Y-on-X isolate y cleanly on LHS; for X-on-Y isolate x cleanly on LHS.",
+    "Test b_yx · b_xy <= 1 BEFORE taking the square root for correlation r.",
+    "Keep exact fractions (like 18/40 = 0.45) until final reporting to avoid compounding decimal truncation errors."
+  ],
+  "hintPrompt": "Two regression lines are y = 2 + 0.5x and x = 4 + 0.72y. What are r and the means (x̄, ȳ)? Quick check: is 0.5 × 0.72 <= 1?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "If b_yx = -0.8 and b_xy = -0.45 for a dataset, what is Pearson correlation r?",
+      "options": [
+        {
+          "label": "A",
+          "text": "-0.60"
+        },
+        {
+          "label": "B",
+          "text": "+0.60"
+        },
+        {
+          "label": "C",
+          "text": "-0.36"
+        },
+        {
+          "label": "D",
+          "text": "+0.36"
+        }
+      ],
+      "correct": "A",
+      "explanation": "r² = (-0.8)(-0.45) = 0.36 -> |r| = 0.60; since both slopes are negative, r MUST be -0.60."
+    },
+    {
+      "id": 2,
+      "scenario": "Given summary stats n = 10, Σx = 50, Σy = 120, S_xx = 80, S_xy = 200, S_yy = 625. Find b1, b0, and R².",
+      "options": [
+        {
+          "label": "A",
+          "text": "b1 = 2.5, b0 = -0.5, R² = 0.80"
+        },
+        {
+          "label": "B",
+          "text": "b1 = 0.4, b0 = 10.0, R² = 0.80"
+        },
+        {
+          "label": "C",
+          "text": "b1 = 2.5, b0 = +0.5, R² = 0.64"
+        },
+        {
+          "label": "D",
+          "text": "b1 = 2.5, b0 = -0.5, R² = 0.90"
+        }
+      ],
+      "correct": "A",
+      "explanation": "b1 = 200/80 = 2.5; x̄=5, ȳ=12 so b0 = 12 - 2.5(5) = -0.5; R² = S_xy²/(S_xx·S_yy) = 40000/50000 = 0.80."
+    }
+  ],
+  "labFileName": "numerical_exercises_lab.py",
+  "teacherNote": "The Dual-Line MAKAUT / Calcutta University pattern (`8x - 10y + 66 = 0` & `40x - 18y = 214`) appears in exam papers year after year; include Python verification for all four numerical patterns in class."
 };
 
-export default Topic16;
+export default function Topic16() {
+  return (
+    <SlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

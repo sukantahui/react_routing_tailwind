@@ -1,77 +1,62 @@
 """
-=============================================================================
-TOPIC 5: TRAINING A MULTIPLE REGRESSION MODEL
-Module: Multiple Linear Regression (Slug: 002_002_multiple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Training a multiple regression model.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 5: Training Multiple Regression — Scaled Vectorized Gradient Descent vs Exact Direct Solve
+Demonstrates proper train/test split, train-only z-scaling, GD convergence, and unscaling.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic5LabEngine:
-    """
-    Simulation engine for Training a multiple regression model in Multiple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def solve_sys(A, b):
+    m = len(b)
+    aug = [row[:] + [b[i]] for i, row in enumerate(A)]
+    for col in range(m):
+        piv = max(range(col, m), key=lambda r: abs(aug[r][col]))
+        aug[col], aug[piv] = aug[piv], aug[col]
+        div = aug[col][col]
+        for j in range(col, m + 1):
+            aug[col][j] /= div
+        for r in range(m):
+            if r != col:
+                fac = aug[r][col]
+                for j in range(col, m + 1):
+                    aug[r][j] -= fac * aug[col][j]
+    return [aug[i][m] for i in range(m)]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Training a multiple regression model",
-            "module": "Multiple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Data: (Area_sqft, Bedrooms, Age_yrs) -> Price_Lakhs
+train = [
+    (850,  2, 8, 40.0), (980,  2, 4, 48.0), (1180, 3, 5, 58.0),
+    (1380, 3, 2, 70.0), (1550, 4, 6, 78.5), (1750, 4, 1, 91.5),
+]
+test = [(1100, 2, 3, 54.5), (1450, 3, 4, 72.0)]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("TRAINING A MULTIPLE REGRESSION MODEL")
-    print("Module: Multiple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# 1. Exact Direct Solve on Train
+X_tr = [[1.0, r[0], r[1], r[2]] for r in train]
+y_tr = [r[3] for r in train]
+n, k = len(X_tr), 4
+XtX = [[sum(X_tr[i][r] * X_tr[i][c] for i in range(n)) for c in range(k)] for r in range(k)]
+Xty = [sum(X_tr[i][r] * y_tr[i] for i in range(n)) for r in range(k)]
+b_exact = solve_sys(XtX, Xty)
 
-if __name__ == "__main__":
-    run_laboratory()
+# 2. Train-Only Z-Score Standardization + Vectorized Batch Gradient Descent
+means = [sum(r[j] for r in train) / n for j in range(3)]
+stds  = [math.sqrt(sum((r[j] - means[j]) ** 2 for r in train) / n) for j in range(3)]
+
+Z_tr = [[1.0] + [(r[j] - means[j]) / stds[j] for j in range(3)] for r in train]
+w = [0.0] * k
+lr = 0.15
+for epoch in range(4000):
+    preds = [sum(Z_tr[i][j] * w[j] for j in range(k)) for i in range(n)]
+    errs = [y_tr[i] - preds[i] for i in range(n)]
+    for j in range(k):
+        grad_neg = (2.0 / n) * sum(errs[i] * Z_tr[i][j] for i in range(n))
+        w[j] += lr * grad_neg
+
+# Unscale w back to raw units b_gd
+b_gd_slopes = [w[j + 1] / stds[j] for j in range(3)]
+b_gd_0 = w[0] - sum(b_gd_slopes[j] * means[j] for j in range(3))
+b_gd = [b_gd_0] + b_gd_slopes
+
+print("Exact Direct Weights:", [round(v, 4) for v in b_exact])
+print("Scaled GD Weights   :", [round(v, 4) for v in b_gd])
+
+# Evaluate on held-out test set safely
+test_errs = [r[3] - (b_exact[0] + b_exact[1]*r[0] + b_exact[2]*r[1] + b_exact[3]*r[2]) for r in test]
+print(f"Held-Out Test RMSE  : Rs {math.sqrt(sum(e*e for e in test_errs)/len(test)):.3f} Lakhs")

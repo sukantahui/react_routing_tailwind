@@ -1,77 +1,31 @@
 """
-=============================================================================
-TOPIC 2: DEPENDENT AND INDEPENDENT VARIABLES
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Dependent and independent variables.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 2: Dependent (Y) vs Independent (X) Variable Asymmetry
+Demonstrates why Line of Y on X differs from Line of X on Y and verifies b_yx * b_xy = r^2.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def ols_slope_intercept(indep, dep):
+    mx = sum(indep) / len(indep)
+    my = sum(dep) / len(dep)
+    sxx = sum((v - mx) ** 2 for v in indep)
+    sxy = sum((xi - mx) * (yi - my) for xi, yi in zip(indep, dep))
+    slope = sxy / sxx
+    intercept = my - slope * mx
+    return intercept, slope
 
-class Topic2LabEngine:
-    """
-    Simulation engine for Dependent and independent variables in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Experience (Years) vs Salary (INR Lakhs)
+exp_x = [1, 2, 3, 4, 5, 6, 7]
+sal_y = [3.4, 4.1, 4.4, 5.5, 5.9, 7.1, 7.6]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Dependent and independent variables",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+b0_yx, b1_yx = ols_slope_intercept(exp_x, sal_y)  # Y on X
+b0_xy, b1_xy = ols_slope_intercept(sal_y, exp_x)  # X on Y
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 2)")
-    print("DEPENDENT AND INDEPENDENT VARIABLES")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic2LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+mx, my = sum(exp_x) / len(exp_x), sum(sal_y) / len(sal_y)
+sxy = sum((x - mx) * (y - my) for x, y in zip(exp_x, sal_y))
+sxx = sum((x - mx) ** 2 for x in exp_x)
+syy = sum((y - my) ** 2 for y in sal_y)
+r_sq = (sxy ** 2) / (sxx * syy)
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Line of Y on X: Salary = {b0_yx:.3f} + {b1_yx:.4f} * Exp")
+print(f"Naive inversion of Y-on-X: Exp = {-b0_yx/b1_yx:.3f} + {1/b1_yx:.4f} * Salary")
+print(f"True OLS Line of X on Y: Exp = {b0_xy:.3f} + {b1_xy:.4f} * Salary")
+print(f"Identity verification: b_yx * b_xy = {b1_yx * b1_xy:.6f} == r^2 = {r_sq:.6f}")

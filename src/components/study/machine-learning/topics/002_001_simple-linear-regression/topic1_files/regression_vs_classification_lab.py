@@ -1,77 +1,28 @@
 """
-=============================================================================
-TOPIC 1: REGRESSION VS CLASSIFICATION
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Regression vs classification.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 1: Regression vs Classification Comparison in Pure Python
+Fits a continuous salary rule AND contrasts it against a classification threshold rule.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def ols_fit(x, y):
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    b1 = sum((xi - mx) * (yi - my) for xi, yi in zip(x, y)) / sum((xi - mx) ** 2 for xi in x)
+    return my - b1 * mx, b1
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Regression vs classification in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Campus coding test score -> Starting package (INR Lakhs) & Tier label
+scores = [52, 58, 63, 70, 76, 82, 88, 93]
+ctc_lakhs = [3.1, 3.5, 3.9, 4.6, 5.2, 5.8, 6.5, 7.1]
+high_tier = [1 if c >= 5.0 else 0 for c in ctc_lakhs]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Regression vs classification",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+b0, b1 = ols_fit(scores, ctc_lakhs)
+reg_preds = [b0 + b1 * s for s in scores]
+rmse = (sum((y - yp) ** 2 for y, yp in zip(ctc_lakhs, reg_preds)) / len(scores)) ** 0.5
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("REGRESSION VS CLASSIFICATION")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Classification via derived threshold on continuous forecast
+cls_preds = [1 if yp >= 5.0 else 0 for yp in reg_preds]
+acc = sum(1 for a, p in zip(high_tier, cls_preds) if a == p) / len(scores)
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Regression Task -> CTC_Lakhs = {b0:.2f} + {b1:.4f}*Score | RMSE = Rs {rmse:.3f}L")
+print(f"Classification Task -> High Tier (>=5L) Accuracy = {acc*100:.1f}%")
+print()
+for s, c, rp, lbl, cp in zip(scores, ctc_lakhs, reg_preds, high_tier, cls_preds):
+    print(f"Score={s} | Actual CTC={c:.1f}L | Pred CTC={rp:.2f}L | ActualTier={lbl} | PredTier={cp}")

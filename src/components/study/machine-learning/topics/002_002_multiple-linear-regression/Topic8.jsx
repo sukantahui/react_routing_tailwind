@@ -1,299 +1,224 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MlrTopicShell from "../../mlr/MlrTopicShell";
 import labCode from "./topic8_files/feature_selection_in_regression_lab.py?raw";
 import noteText from "./topic8_files/topic8_note.txt?raw";
 import questions from "./topic8_files/topic8_questions.js";
 
-const Topic8 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Multiple Linear Regression • Topic 8
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Feature selection in regression
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Feature selection in regression within the comprehensive framework of Multiple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Feature selection in regression
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Multiple Linear Regression, feature selection in regression establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Feature selection in regression Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented feature selection in regression models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed feature selection in regression pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied feature selection in regression algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered feature selection in regression classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Feature selection in regression
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Feature selection in regression
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="feature_selection_in_regression_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Feature selection in regression — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Feature selection in regression"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 8 Note"
-          downloadFileName="topic8_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Feature selection in regression in Multiple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 8,
+  "title": "Feature selection in regression",
+  "badgeCategory": "Parsimony • Adjusted R², AIC/BIC & Regularization",
+  "heroSummary": "Plain training R² never goes down — throwing even random coin tosses into OLS increases R² artificially! Feature selection protects generalization by choosing the leanest feature subset using Adjusted R², AIC/BIC, Cross-Validation, Stepwise search, or Lasso sparsity.",
+  "kpis": [
+    {
+      "label": "Plain R² Flaw",
+      "value": "Monotonic Up!",
+      "sub": "Always rises on useless noise"
+    },
+    {
+      "label": "Adjusted R²",
+      "value": "Penalizes p",
+      "sub": "Drops if added gain < chance"
+    },
+    {
+      "label": "Info Criteria",
+      "value": "AIC / BIC",
+      "sub": "Lower score = leaner fit"
+    },
+    {
+      "label": "Embedded Method",
+      "value": "Lasso (L1)",
+      "sub": "Shrinks noisy slopes to 0"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Feature Selection in Regression?",
+      "body": "Choosing the optimal subset of informative predictors out of p candidates so you keep genuine signal, discard redundant noise, prevent overfitting, and keep models interpretable."
+    },
+    {
+      "heading": "Why Does Plain R² Fool Beginners Into Bloated Models?",
+      "body": "Recall R² = 1 - SSE / TSS. Because OLS minimizes SSE, adding a random noise column X_junk can only make SSE stay equal or edge slightly lower by accidental correlation! Adjusted R² corrects this via dividing SSE/(n - p - 1), rising ONLY if partial t² > 1."
+    },
+    {
+      "heading": "How Do Filter, Wrapper, and Embedded Families Differ?",
+      "body": "Filter checks marginal stats (r, mutual info) pre-model; Wrapper (Forward/Backward/RFE) evaluates subsets directly with CV/AIC/BIC; Embedded (Lasso L1) performs automatic selection inside objective minimization."
+    },
+    {
+      "heading": "When Should Domain Knowledge Override Pure Automated Stepwise?",
+      "body": "Automated Forward/Backward stepwise p-value hunting inflates false positives on noisy splits. Always prioritize domain causal validity, validate final subsets with K-Fold Test RMSE or BIC, and never blindly drop needed confounders."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🎒",
+      "title": "Trekker's Backpack Weight Check (Adjusted R²)",
+      "text": "Plain R² gives points for EVERY item you pack — even heavy useless bricks. Adjusted R² weighs usefulness vs carrying cost `(n - p - 1)`, rewarding packing ONLY tools that earn their weight!"
+    },
+    {
+      "icon": "🧹",
+      "title": "Forward Building vs Backward Pruning",
+      "text": "Forward Selection starts empty and adds the strongest helper step by step; Backward Elimination starts packed with everything and removes the weakest redundant item one at a time."
+    },
+    {
+      "icon": "✂️",
+      "title": "Lasso's Diamond Scissors (L1 Penalty)",
+      "text": "Unlike smooth Ridge that keeps tiny non-zero weights on junk columns, Lasso's sharp diamond penalty snips weak feature coefficients straight to exact 0.0!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Criterion / Method",
+      "Formula / Mechanism",
+      "Goal / Rule"
+    ],
+    "rows": [
+      [
+        "Adjusted R²",
+        "1 - [ (1 - R²)(n - 1) / (n - p - 1) ]",
+        "MAXIMIZE (rises only when added feature t² > 1)"
+      ],
+      [
+        "AIC (Akaike)",
+        "n · ln(SSE / n) + 2(p + 1)",
+        "MINIMIZE (milder penalty -> favors prediction)"
+      ],
+      [
+        "BIC (Bayesian)",
+        "n · ln(SSE / n) + ln(n)·(p + 1)",
+        "MINIMIZE (stricter when n >= 8 -> favors sparser truth)"
+      ],
+      [
+        "Out-of-Sample CV RMSE",
+        "Mean RMSE across K validation folds",
+        "MINIMIZE (direct empirical generalization test)"
+      ],
+      [
+        "Lasso (L1 Regression)",
+        "min SSE + λ·Σ|b_j|",
+        "Zeros redundant/weak slopes automatically"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Adjusted R² (R²_adj)",
+      "definition": "1 - [SSE/(n-p-1)] / [TSS/(n-1)], penalizing extra parameters against degrees of freedom.",
+      "relevance": "Can actually turn LOWER (even negative!) if noisy predictors waste degrees of freedom without cutting SSE meaningfully."
+    },
+    {
+      "term": "Forward Stepwise Selection",
+      "definition": "Greedy wrapper starting at 0 features, iteratively adding whichever candidate drops SSE / raises Adjusted R² most.",
+      "relevance": "Fast O(p²) alternative to checking all 2^p subsets when p is moderately large."
+    },
+    {
+      "term": "Backward Elimination",
+      "definition": "Starting with full feature matrix (requires n > p + 1) and dropping the single variable with highest p-value / smallest t² iteratively.",
+      "relevance": "Better than Forward when two suppressor predictors need each other initially to reveal value."
+    },
+    {
+      "term": "BIC vs AIC Penalty",
+      "definition": "BIC scales penalty by ln(n) while AIC uses fixed factor 2 per parameter.",
+      "relevance": "Since ln(n) > 2 for all n >= 8, BIC always prefers simpler, fewer-feature models than AIC."
+    }
+  ],
+  "studioMode": "feature_selection_adjr2",
+  "formulas": [
+    {
+      "name": "Adjusted R² Exact Formula",
+      "equation": "Adj_R² = 1 - ( (1 - R²) · (n - 1) ) / (n - p - 1)",
+      "notes": "Notice ratio: Adj_R² improves upon adding one feature X_{p+1} IF AND ONLY IF its partial F (or t²) exceeds 1.0!"
+    },
+    {
+      "name": "AIC & BIC Information Criteria (OLS Gaussian Form)",
+      "equation": "AIC = n·ln(SSE/n) + 2k   |   BIC = n·ln(SSE/n) + ln(n)·k   (k = p + 1)",
+      "notes": "Lower value wins; balances goodness-of-fit log-likelihood against model complexity penalty."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Housing Feature Audit",
+      "title": "Catching Fake Lift from 'House_Pin_Last_Digit'",
+      "detail": "Adding useless random noise raised training R² from 0.9945 to 0.9949, fooling plain metrics; Adjusted R² immediately dropped from 0.9934 down to 0.9921 and Test RMSE worsened, confirming noise rejection."
+    },
+    {
+      "location": "Haldia Retail Analytics",
+      "title": "Forward Selection Picking 2 True Ad Drivers Out of 6 Candidates",
+      "detail": "Cross-validated AIC/BIC halted cleanly right after selecting `YouTube_Spend` and `Insta_Spend`, ignoring noisy weather/day-of-week junk columns."
+    }
+  ],
+  "pitfalls": [
+    "Using plain training R² to declare a 20-feature model 'better' than a clean 3-feature model.",
+    "Trusting naive stepwise p-values (`p < 0.05`) AFTER running selection on the same training data (post-selection p-values look artificially tiny!).",
+    "Running Filter Pearson-r pre-screening blindly and throwing away a variable whose value only appears nonlinearly or after controlling for X₁."
+  ],
+  "bestPractices": [
+    "Always compare candidate models via **Test / K-Fold CV RMSE**, **Adjusted R²**, or **BIC** — never training R² alone.",
+    "If using automated selection (Stepwise / RFE / Lasso), run it INSIDE each cross-validation fold so selection itself does not leak validation info!",
+    "Keep essential domain control variables fixed cleanly even if sample fluctuations put p ≈ 0.08."
+  ],
+  "hintPrompt": "You have n = 15 samples. Adding random feature X₄ bumps R² from 0.900 to 0.904 (tiny +0.004 gain!). Compute Adjusted R² for p=3 vs p=4 quickly — does Adjusted R² rise or fall?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "With n = 20 samples, adding random predictor X₄ pushes raw R² up slightly from 0.900 (at p=3) to 0.902 (at p=4). Compare Adjusted R² cleanly:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Adj R² drops (from 0.8812 at p=3 down to 0.8759 at p=4), exposing X₄ as useless noise!"
+        },
+        {
+          "label": "B",
+          "text": "Adj R² also rises strictly whenever R² rises"
+        },
+        {
+          "label": "C",
+          "text": "Adj R² equals 0.902"
+        },
+        {
+          "label": "D",
+          "text": "BIC drops sharply"
+        }
+      ],
+      "correct": "A",
+      "explanation": "At p=3: 1 - 0.10(19)/16 = 0.88125. At p=4: 1 - 0.098(19)/15 = 0.87587 — Adjusted R² drops cleanly!"
+    },
+    {
+      "id": 2,
+      "scenario": "Between AIC and BIC on a dataset of n = 500 observations, which penalizes extra noisy features more heavily?",
+      "options": [
+        {
+          "label": "A",
+          "text": "BIC, because its per-parameter penalty ln(500) ≈ 6.21 vastly exceeds AIC's fixed 2"
+        },
+        {
+          "label": "B",
+          "text": "AIC always penalizes more heavily"
+        },
+        {
+          "label": "C",
+          "text": "Both penalize identically"
+        },
+        {
+          "label": "D",
+          "text": "Neither includes parameter count p"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Since ln(n) > 2 whenever n >= 8, BIC consistently favors sparser models than AIC."
+    }
+  ],
+  "labFileName": "feature_selection_in_regression_lab.py",
+  "teacherNote": "Run `feature_selection_in_regression_lab.py` showing `R²` inch upward from adding random garbage while `Adjusted R²`, `BIC`, and `Test RMSE` all ring alarm bells immediately."
 };
 
-export default Topic8;
+export default function Topic8() {
+  return (
+    <MlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

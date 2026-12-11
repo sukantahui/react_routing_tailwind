@@ -1,77 +1,22 @@
 """
-=============================================================================
-TOPIC 1: PREDICTION ERROR
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Prediction error.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 1: Prediction Error — Signed Cancellation Illusion & Bias-Variance Decomposition
+Demonstrates zero Mean Signed Error hiding massive errors, plus test-set drift bias detection.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Prediction error in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+actuals = [100.0, 200.0, 150.0, 250.0]
+terrible_preds = [20.0, 280.0, 70.0, 330.0]  # Off by ±80 every single row!
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Prediction error",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+signed_errs = [a - p for a, p in zip(actuals, terrible_preds)]
+mbe = sum(signed_errs) / len(signed_errs)
+mae = sum(abs(e) for e in signed_errs) / len(signed_errs)
+rmse = math.sqrt(sum(e * e for e in signed_errs) / len(signed_errs))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("PREDICTION ERROR")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+print("Signed Errors:", signed_errs)
+print(f"Mean Signed Bias (MBE) = {mbe:.2f}  <-- CANCELLED ILLUSION!")
+print(f"Actual Error Magnitude : MAE = {mae:.2f} | RMSE = {rmse:.2f}")
+print()
 
-if __name__ == "__main__":
-    run_laboratory()
+# Test-set shift example (e.g. sudden +25 market inflation unseen in training)
+test_errs_shifted = [22.0, 28.0, 24.0, 26.0]
+print(f"Shifted Test Set MBE   = +{sum(test_errs_shifted)/len(test_errs_shifted):.2f} (Systematic Under-Prediction!)")

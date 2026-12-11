@@ -1,279 +1,159 @@
 /**
  * Topic 2: Dependent and independent variables
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #1)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q1",
+    "question": "What is the independent variable in Simple Linear Regression?",
+    "answer": "It is the input feature X (predictor/explanatory variable) plotted on the horizontal axis that we use to forecast the outcome.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #2)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q2",
+    "question": "What is the dependent variable?",
+    "answer": "It is the continuous target outcome Y plotted on the vertical axis whose expected value depends on changes in X.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #3)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q3",
+    "question": "Give two alternative names for X and two for Y.",
+    "answer": "X is also called predictor/feature (or regressor); Y is also called response/target (or regressand).",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #4)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q4",
+    "question": "In 'Predict delivery time from distance covered', which is X and which is Y?",
+    "answer": "Distance covered is Independent (X), and Delivery time is Dependent (Y).",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #5)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q5",
+    "question": "On a standard 2D scatter plot, which axis holds the dependent variable Y?",
+    "answer": "The vertical axis (ordinate).",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #6)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q6",
+    "question": "Does simple linear regression allow more than one independent variable X?",
+    "answer": "No — by definition 'Simple' linear regression has exactly one independent variable X; two or more predictors enter Multiple Linear Regression.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #7)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q7",
+    "question": "At what special point do the lines of Y on X and X on Y always cross?",
+    "answer": "Both OLS lines always intersect at the sample mean centroid (x̄, ȳ).",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #8)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q8",
+    "question": "What is the geometric meaning of b_yx · b_xy?",
+    "answer": "It equals the coefficient of determination r² between X and Y.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #9)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q9",
+    "question": "Why is X called 'explanatory' in statistics?",
+    "answer": "Because variations in X help explain observed variations in the dependent response Y.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #10)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q10",
+    "question": "What happens to a predicted Y if X is completely unrelated to it?",
+    "answer": "The slope approaches zero, so predicted Y stays close to the constant mean ȳ regardless of X.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #11)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q11",
+    "question": "Why can't you just invert y = b0 + b1·x to get the optimal predictor of X from Y?",
+    "answer": "Because OLS of Y on X minimizes vertical squared errors in Y, whereas optimal OLS of X on Y minimizes horizontal squared errors in X.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #12)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q12",
+    "question": "When do the line of Y on X and algebraic inverse of X on Y coincide exactly?",
+    "answer": "Only when |r| = 1, meaning all data points fall on a perfect straight line with zero residual error.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #13)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q13",
+    "question": "Explain target leakage in choosing an independent variable.",
+    "answer": "Target leakage happens when X includes future or outcome-derived measurements not actually available when predicting Y in deployment.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #14)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q14",
+    "question": "If Y is measured in ₹ and X in sq ft, what are the units of b_yx and b_xy?",
+    "answer": "b_yx has units ₹/sq ft, while b_xy has units sq ft/₹.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #15)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q15",
+    "question": "Does the sign (+ or -) of slope b_yx ever differ from the sign of b_xy?",
+    "answer": "Never — both share the sign of sample covariance Cov(X, Y), because Var(X) and Var(Y) are strictly non-negative.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #16)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q16",
+    "question": "What happens to OLS if Var(X) = 0 (all X values are identical)?",
+    "answer": "The slope formula divides by Σ(x_i - x̄)² = 0, making the slope undefined because you cannot fit a line over a single vertical stack.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #17)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q17",
+    "question": "In an experiment (like fertilizer dosage vs crop yield), how does X behave differently from passive surveys?",
+    "answer": "Experimenters deliberately control X, helping isolate causal responses rather than purely observational correlation.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #18)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q18",
+    "question": "If we swap X and Y axes, does Pearson correlation r change?",
+    "answer": "No, correlation r is symmetric between X and Y, unlike regression slopes b_yx and b_xy.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #19)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q19",
+    "question": "What is an exogenous vs endogenous distinction in plain regression language?",
+    "answer": "Independent predictors determined outside the system are exogenous (X), while outcomes determined inside the modeled system are endogenous (Y).",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #20)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q20",
+    "question": "How does errors-in-variables (measurement noise inside X) affect the slope?",
+    "answer": "Random noise inside independent predictor X attenuates (shrinks) the estimated OLS slope toward zero ('attenuation bias').",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #21)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q21",
+    "question": "Derive the relationship between angle between the two regression lines and correlation r.",
+    "answer": "Both lines pass through (x̄, ȳ); as |r|→1 their slopes become reciprocals (zero angle), while as r→0 they approach perpendicularity (Y=ȳ horizontal vs X=x̄ vertical).",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #22)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q22",
+    "question": "Under the classic Gauss-Markov setup, why is X treated as fixed or conditioned upon?",
+    "answer": "Treating X as conditioned ensures residuals ε have E[ε|X]=0 and prevents X-error covariance from biasing OLS estimates.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #23)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q23",
+    "question": "Compare Total Least Squares (Orthogonal Regression) against OLS of Y on X.",
+    "answer": "OLS minimizes vertical distances assuming X is noise-free; Total Least Squares minimizes perpendicular distances assuming both X and Y suffer measurement error.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #24)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q24",
+    "question": "What happens if a researcher uses sample mean-imputed X in regression?",
+    "answer": "Variance of X shrinks artificially and attenuation/bias can alter slope estimates relative to complete observations.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #25)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #26)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #27)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #28)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #29)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Dependent and independent variables: What is a critical conceptual principle of Dependent and independent variables (Concept #30)?",
-    "shortAnswer": "Essential principle of Dependent and independent variables covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Dependent and independent variables (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Dependent and independent variables operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Dependent and independent variables (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t2-q25",
+    "question": "If r = 0.6 and b_yx = 1.2, compute b_xy analytically.",
+    "answer": "Since b_yx · b_xy = r², b_xy = 0.6² / 1.2 = 0.36 / 1.2 = 0.30.",
+    "level": "Advanced"
   }
 ];
 

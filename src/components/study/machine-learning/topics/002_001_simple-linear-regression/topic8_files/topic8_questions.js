@@ -1,279 +1,159 @@
 /**
  * Topic 8: Ordinary Least Squares (basic intuition)
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #1)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q1",
+    "question": "What does OLS stand for?",
+    "answer": "Ordinary Least Squares.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #2)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q2",
+    "question": "What exact mathematical quantity does OLS minimize?",
+    "answer": "The Sum of Squared vertical residuals: SSE = Σ(y_i - ŷ_i)².",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #3)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q3",
+    "question": "Why can't we minimize Σ(y_i - ŷ_i) without squaring?",
+    "answer": "Positive errors above the line cancel negative errors below the line, allowing completely absurd lines to sum to zero.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #4)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q4",
+    "question": "Does OLS give the exact same parameters whether minimizing SSE or MSE = SSE/n?",
+    "answer": "Yes, because sample size n is a positive constant dividing every candidate equally.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #5)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q5",
+    "question": "Who famously pioneered Least Squares in the early 1800s?",
+    "answer": "Adrien-Marie Legendre (1805 publication) and Carl Friedrich Gauss (1809 astronomical orbit proofs).",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #6)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q6",
+    "question": "In OLS geometry, do the squares have sides equal to vertical distance or perpendicular distance?",
+    "answer": "Vertical distance (parallel to the Y-axis).",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #7)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q7",
+    "question": "Why is the OLS objective surface guaranteed not to have misleading local minima?",
+    "answer": "Because SSE(b0, b1) is a strictly convex quadratic paraboloid bowl with a single global minimum.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #8)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q8",
+    "question": "Compare error penalty of residual e=2 vs residual e=6 in OLS.",
+    "answer": "e=2 contributes 4, while e=6 contributes 36 — nine times larger penalty for three times the error.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #9)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q9",
+    "question": "Does OLS ever require tuning a learning rate or random seed?",
+    "answer": "No — closed-form Normal Equations compute exact deterministic (b0, b1) in a single pass.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #10)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q10",
+    "question": "Why can one badly recorded outlier distort an OLS line?",
+    "answer": "Squaring large residuals assigns extreme penalty weight to outliers, dragging the line toward them.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #11)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q11",
+    "question": "Compare OLS (L2) vs Least Absolute Deviations (L1) loss when data has heavy typos.",
+    "answer": "L1 penalizes errors linearly |e_i| so median outliers barely budge the slope, whereas L2 squares them and tilts noticeably.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #12)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q12",
+    "question": "How does Gradient Descent interact with OLS?",
+    "answer": "Iterative Gradient Descent takes steps opposite ∇MSE = (-2/n Σe_i, -2/n Σx_i·e_i) and converges to the exact same closed-form OLS minimum.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #13)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q13",
+    "question": "Why is L1 regression harder to solve analytically than OLS?",
+    "answer": "Function |u| lacks a derivative at u = 0, precluding smooth calculus Normal Equations and sometimes yielding non-unique median lines.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #14)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q14",
+    "question": "What does BLUE stand for in the Gauss-Markov Theorem?",
+    "answer": "Best (minimum variance) Linear Unbiased Estimator.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #15)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q15",
+    "question": "Does Gauss-Markov optimality require residuals ε to be Normally distributed?",
+    "answer": "No! Normality is NOT required for OLS to be BLUE; Linearity, Zero conditional mean, Uncorrelated errors, and Homoscedasticity suffice.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #16)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q16",
+    "question": "Under what probabilistic assumption does OLS coincide with Maximum Likelihood Estimation (MLE)?",
+    "answer": "When errors ε_i are independent and identically distributed Normal N(0, σ²).",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #17)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q17",
+    "question": "Contrast Weighted Least Squares (WLS) against Ordinary Least Squares.",
+    "answer": "OLS assigns weight 1 to every row; WLS multiplies each e_i² by weight w_i (often 1/σ_i²) to handle heteroscedastic unequal noise variance.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #18)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q18",
+    "question": "Suppose an unscaled predictor has x ∈ [100000, 100050]. Why might Gradient Descent struggle on OLS while closed-form succeeds?",
+    "answer": "Huge aspect ratio stretches the convex bowl into an elongated narrow valley causing GD oscillations unless X is standardized, whereas centered Normal Equations solve it directly.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #19)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q19",
+    "question": "What happens to OLS if two points share identical X and Y vs identical X across ALL rows?",
+    "answer": "As long as at least two points have distinct X values, OLS works; if ALL X values are identical, the convex bowl becomes a flat trough with infinite slopes.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #20)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q20",
+    "question": "Can OLS produce predictions violating physical positivity (e.g., -₹500 price)?",
+    "answer": "Yes, because unconstrained linear lines extend across ℝ unless constrained or log-transformed.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #21)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q21",
+    "question": "Write the Hessian matrix H of SSE(b0, b1) and show why eigenvalues guarantee convexity.",
+    "answer": "H = 2·[[n, Σx_i], [Σx_i, Σx_i²]] = 2·X^T X. Its trace > 0 and det = 4·n·S_xx > 0 whenever Var(X) > 0, confirming both eigenvalues are strictly positive.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #22)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q22",
+    "question": "Explain Huber loss as a smooth bridge between OLS (L2) and L1.",
+    "answer": "Huber behaves quadratically like ½e² for small |e| <= δ (preserving smooth convergence) and linearly like δ(|e| - δ/2) for large outliers.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #23)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q23",
+    "question": "How does Ridge Regression (L2 regularization) alter the OLS objective?",
+    "answer": "It minimizes Σe_i² + λ·b1², intentionally trading tiny bias for reduced slope variance (shrinking b1 slightly toward zero).",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #24)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q24",
+    "question": "Show why GLS (Generalized Least Squares) beats OLS when errors are correlated or heteroscedastic.",
+    "answer": "OLS treats Cov(ε) = σ²I; when Cov(ε) = σ²Ω ≠ σ²I, transforming via Ω^{-1/2} restores spherical noise and strictly lowers estimator variance.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #25)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #26)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #27)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #28)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #29)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Ordinary Least Squares (basic intuition): What is a critical conceptual principle of Ordinary Least Squares (basic intuition) (Concept #30)?",
-    "shortAnswer": "Essential principle of Ordinary Least Squares (basic intuition) covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Ordinary Least Squares (basic intuition) (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Ordinary Least Squares (basic intuition) operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Ordinary Least Squares (basic intuition) (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t8-q25",
+    "question": "If gradient vector [-2Σe_i, -2Σx_i·e_i] is non-zero at your current line, which direction should you adjust b0 and b1?",
+    "answer": "Decrease parameters in the negative gradient direction: Δb0 ∝ +Σe_i and Δb1 ∝ +Σx_i·e_i.",
+    "level": "Advanced"
   }
 ];
 

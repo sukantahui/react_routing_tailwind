@@ -1,77 +1,28 @@
 """
-=============================================================================
-TOPIC 4: ROOT MEAN SQUARED ERROR (RMSE)
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Root Mean Squared Error (RMSE).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 4: Root Mean Squared Error (RMSE) — Identity Proof RMSE^2 - MAE^2 = Var(|e|)
+Proves RMSE >= MAE algebraically and verifies the ~1.253 Gaussian ratio vs spiky outliers.
 """
-
 import math
 import random
-from typing import List, Tuple, Dict, Any
 
-class Topic4LabEngine:
-    """
-    Simulation engine for Root Mean Squared Error (RMSE) in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+random.seed(11)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Root Mean Squared Error (RMSE)",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def summarize(errs, label):
+    n = len(errs)
+    abs_e = [abs(e) for e in errs]
+    mae = sum(abs_e) / n
+    mse = sum(e * e for e in errs) / n
+    rmse = math.sqrt(mse)
+    var_abs = sum((a - mae) ** 2 for a in abs_e) / n
+    print(f"{label:<22} | MAE={mae:5.2f} | RMSE={rmse:5.2f} | Ratio={rmse/mae:4.2f}x | Proof: RMSE^2-MAE^2={rmse**2-mae**2:6.2f} == Var(|e|)={var_abs:6.2f}")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("ROOT MEAN SQUARED ERROR (RMSE)")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# 1. Constant equal errors -> RMSE == MAE strictly (ratio 1.00)
+summarize([3.0, -3.0, 3.0, -3.0, 3.0, -3.0], "Uniform ±3 errors")
 
-if __name__ == "__main__":
-    run_laboratory()
+# 2. Normal Gaussian noise (n=2000) -> Ratio ~ sqrt(pi/2) = 1.253!
+gauss_errs = [random.gauss(0.0, 4.0) for _ in range(2000)]
+summarize(gauss_errs, "Gaussian N(0, 4^2)")
+
+# 3. Normal + 1 large spike -> Ratio jumps high!
+spike_errs = [1.5] * 19 + [35.0]
+summarize(spike_errs, "19 small + 1 spike")

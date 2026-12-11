@@ -1,48 +1,15 @@
-=============================================================================
-CODER & ACCOTAX ACADEMIC STUDY NOTES
-Course: Introduction to Machine Learning (Subject Code: BCAC701B)
-Module: Simple Linear Regression
-Topic 14: Worked Example 3: Sales prediction from advertising expenditure
-Author: Sukanta Hui | Barrackpore, West Bengal, India
-=============================================================================
+TOPIC 14 — WORKED EXAMPLE 3: SALES PREDICTION FROM AD SPEND (BCAC701B)
+Author: Sukanta Hui | Coder & AccoTax, Barrackpore
 
-1. THEORETICAL FOUNDATION & CONCEPTS
------------------------------------------------------------------------------
-Topic: Worked Example 3: Sales prediction from advertising expenditure
-Module Scope: Simple Linear Regression
+1. FORMULATION & MEANINGFUL INTERCEPT
+   Sales(₹L) = b0 + b1 · AdSpend(₹k)
+   Here b0 IS physically meaningful: baseline organic sales when ad spend = ₹0.
 
-Core Conceptual Formulation:
-- Detailed examination of Worked Example 3: Sales prediction from advertising expenditure within the Simple Linear Regression framework.
-- Mathematical formulation, algorithmic mechanics, and optimization equations.
-- In-depth understanding of loss surfaces, bias-variance trade-offs, and empirical convergence.
+2. UNIT-CLEAN ROAS CALCULATION
+   Because Y is ₹ Lakhs (10^5) and X is ₹ Thousands (10^3):
+   Same-unit ROAS = b1 × (10^5 / 10^3) = 100 · b1.
 
------------------------------------------------------------------------------
-2. MATHEMATICAL FORMULATION & ALGORITHMS
------------------------------------------------------------------------------
-- Input Feature Matrix: X in R^(N x d)
-- Optimization Function: min_w (1/N) * sum_{i=1}^N Loss(h(x_i), y_i) + lambda * Omega(w)
-- Continuous evaluation of empirical error gradients and hyperparameter tuning.
-
------------------------------------------------------------------------------
-3. REAL-WORLD REGIONAL INDUSTRIAL CASE STUDIES
------------------------------------------------------------------------------
-Case 1: Academic Learning Analytics at Barrackpore Institute (Mamata & Mahima)
-Case 2: Commercial Real Estate & Financial Valuation in Kolkata & Salt Lake (Debangshu)
-Case 3: Retail Customer Intelligence & Segmentation in Ichapur (Susmita)
-Case 4: Clinical Diagnostic Perception at Jadavpur Medical Research Hub (Abhronila)
-
------------------------------------------------------------------------------
-4. COMMON PITFALLS & INDUSTRY BEST PRACTICES
------------------------------------------------------------------------------
-- Common Pitfall: Premature overfitting on training data without validation cross-checks.
-- Common Pitfall: Failing to scale input features prior to gradient descent optimization.
-- Best Practice: Always establish a simple baseline benchmark before training complex models.
-- Best Practice: Rigorously audit test splits to prevent subtle data leakage.
-
------------------------------------------------------------------------------
-5. INSTRUCTOR CHECKLIST & REVISION NOTES (SUKANTA HUI)
------------------------------------------------------------------------------
-[ ] Master the foundational definitions, formulas, and terminology of Worked Example 3: Sales prediction from advertising expenditure.
-[ ] Understand the step-by-step algorithmic pipeline and optimization updates.
-[ ] Relate theoretical principles to regional industrial case studies and applications.
-=============================================================================
+3. BUSINESS CAUTION
+   - Remember Margin: ROAS = 3.0 loses money if gross margin is under 33.3%!
+   - Diminishing Returns: Straight lines eventually over-predict at extreme budgets.
+   - Seasonality: Do not credit Durga Puja / Diwali demand surges solely to ads.

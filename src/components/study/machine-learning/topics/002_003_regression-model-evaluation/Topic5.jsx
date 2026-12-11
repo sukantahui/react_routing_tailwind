@@ -1,299 +1,236 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EvalTopicShell from "../../eval/EvalTopicShell";
 import labCode from "./topic5_files/comparison_of_mae_mse_and_rmse_lab.py?raw";
 import noteText from "./topic5_files/topic5_note.txt?raw";
 import questions from "./topic5_files/topic5_questions.js";
 
-const Topic5 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Regression Model Evaluation • Topic 5
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Comparison of MAE, MSE and RMSE
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Comparison of MAE, MSE and RMSE within the comprehensive framework of Regression Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Comparison of MAE, MSE and RMSE
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Regression Model Evaluation, comparison of mae, mse and rmse establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Comparison of MAE, MSE and RMSE Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented comparison of mae, mse and rmse models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed comparison of mae, mse and rmse pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied comparison of mae, mse and rmse algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered comparison of mae, mse and rmse classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Comparison of MAE, MSE and RMSE
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Comparison of MAE, MSE and RMSE
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="comparison_of_mae_mse_and_rmse_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Comparison of MAE, MSE and RMSE — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Comparison of MAE, MSE and RMSE"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 5 Note"
-          downloadFileName="topic5_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Comparison of MAE, MSE and RMSE in Regression Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 5,
+  "title": "Comparison of MAE, MSE and RMSE",
+  "badgeCategory": "Trade-Off Matrix • L1 vs L2 Behavior",
+  "heroSummary": "MAE, MSE, and RMSE can actually DISAGREE on which of two competing models wins! Model A can beat Model B on RMSE while losing to Model B on MAE — understanding penalty scaling, outlier breakdown, smoothness, and unit hygiene resolves the paradox cleanly.",
+  "kpis": [
+    {
+      "label": "Scale Units",
+      "value": "MAE & RMSE = Y",
+      "sub": "MSE = Y² (squared)"
+    },
+    {
+      "label": "Outlier Weight",
+      "value": "MAE (1×) < MSE (k²)",
+      "sub": "RMSE preserves L2 priority"
+    },
+    {
+      "label": "Gradient Smoothness",
+      "value": "MSE Smooth",
+      "sub": "MAE has zero-kink"
+    },
+    {
+      "label": "Winner Paradox",
+      "value": "Can Disagree!",
+      "sub": "Steady vs 1 giant miss"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Separates MAE, MSE, and RMSE Fundamentally?",
+      "body": "MAE applies linear L1 penalty (|e|), averaging errors democratically regardless of size. MSE and RMSE apply quadratic L2 penalty (e²), amplifying big blunders heavily — differing only in whether the final number stays squared (MSE) or takes the square root back to target units (RMSE)."
+    },
+    {
+      "heading": "Why Can Two Models Swap Winners Between MAE and RMSE?",
+      "body": "Model B gets 9 predictions almost dead-on (±0.5) and misses Row 10 by 12 units -> MAE = 1.65, RMSE = 3.82! Model A misses all 10 steadily by ±2.5 -> MAE = 2.50, RMSE = 2.50! MAE crowns Model B; RMSE crowns Model A!"
+    },
+    {
+      "heading": "How Do Outliers Affect Gradients & Breakdown Point?",
+      "body": "In L1/MAE optimization, every outlier exerts bounded pull ±1 regardless of distance (just like Median). In L2/MSE, gradient -2e grows linearly to infinity as outlier distance grows, letting one typo hijack slopes."
+    },
+    {
+      "heading": "When Do You Pair Multiple Metrics Together?",
+      "body": "Never trust a single metric blindly! Always print BOTH MAE and RMSE side-by-side: matching behavior signals balanced residuals, whereas `RMSE >> 1.5·MAE` points straight to outlier spikes."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "⚖️",
+      "title": "One Giant Pothole vs Ten Tiny Pebbles",
+      "text": "MAE treats ten 2cm pebbles and one 20cm axle-breaking pothole similarly (total 20cm). RMSE fears the 20cm pothole (20² = 400 vs 10×2² = 40) ten times more strongly!"
+    },
+    {
+      "icon": "🏛️",
+      "title": "Median Democracy (MAE) vs Leverage Senate (MSE/RMSE)",
+      "text": "MAE gives every point 1 equal vote on gradient direction (±1); MSE gives points shouting distance votes proportional to error distance e!"
+    },
+    {
+      "icon": "🩺",
+      "title": "Dual Thermometer Check (RMSE / MAE Ratio)",
+      "text": "Reading MAE and RMSE together checks both typical temperature AND fever spikes in one glance."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Criterion",
+      "MAE",
+      "MSE",
+      "RMSE"
+    ],
+    "rows": [
+      [
+        "Formula",
+        "(1/n) Σ|y - ŷ|",
+        "(1/n) Σ(y - ŷ)²",
+        "sqrt( (1/n) Σ(y - ŷ)² )"
+      ],
+      [
+        "Output Units",
+        "Same as Y (₹, marks)",
+        "Squared Y² (₹², marks²)",
+        "Same as Y (₹, marks)"
+      ],
+      [
+        "Outlier Sensitivity",
+        "Low (linear 1× pull)",
+        "Very High (quadratic e²)",
+        "High (squares before root)"
+      ],
+      [
+        "Optimization Smoothness",
+        "Non-differentiable at 0",
+        "Smooth everywhere (C^∞)",
+        "Smooth everywhere (except 0 SSE)"
+      ],
+      [
+        "Constant Minimizer",
+        "Median(Y)",
+        "Mean(Y)",
+        "Mean(Y)"
+      ],
+      [
+        "Typical Use",
+        "Noisy/outlier-rich reporting",
+        "Training loss / theory",
+        "Primary accuracy reporting (L2)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "L1 vs L2 Metric Split",
+      "definition": "Opposite winner rankings when Model A has steady small errors while Model B mixes near-zero errors with one huge miss.",
+      "relevance": "Explains why stakeholders must align metric choice with business risk BEFORE training!"
+    },
+    {
+      "term": "Gradient Magnitude Scaling",
+      "definition": "L1 derivative has magnitude 1; L2 derivative has magnitude 2|e|.",
+      "relevance": "Shows visually why L2 accelerates quickly far from target yet slows gently near optimum while L1 marches at fixed step."
+    },
+    {
+      "term": "Scale Equivalence (MSE vs RMSE)",
+      "definition": "MSE and RMSE ALWAYS rank every candidate model in identical order!",
+      "relevance": "Taking positive square root never swaps rankings between MSE and RMSE — only MAE can disagree!"
+    },
+    {
+      "term": "Huber Compromises",
+      "definition": "Piecewise loss bridging MSE near 0 and MAE in outlier tails.",
+      "relevance": "Practical default in robust scikit-learn regressors (`HuberRegressor`)."
+    }
+  ],
+  "studioMode": "metric_comparison",
+  "formulas": [
+    {
+      "name": "Order-Preservation Theorem (MSE vs RMSE)",
+      "equation": "MSE(A) < MSE(B)   <==>   RMSE(A) < RMSE(B)",
+      "notes": "MSE and RMSE ALWAYS agree on model winner; ONLY MAE can ever flip the ranking!"
+    },
+    {
+      "name": "Comparing Error Penalty Weights at Ratio k",
+      "equation": "MAE Ratio = k   vs   MSE Ratio = k²   (for k = |e_big| / |e_small|)",
+      "notes": "At k = 5, MSE penalizes the big miss 25× harder than the small miss."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Cab Pricing vs Ambulance Dispatch",
+      "title": "Same Dataset Size, Opposite Optimal Metrics",
+      "detail": "For standard rider fare estimates with occasional airport surge spikes, Uber reports MAE cleanly; for ambulance ETA where a single 30-minute delay risks lives, planners optimize RMSE to hammer extreme tails!"
+    },
+    {
+      "location": "Barrackpore Flat Valuation Model Bake-Off",
+      "title": "Why Model B Beat Model A on MAE Yet Lost on RMSE",
+      "detail": "Model B nailed 4 mid-tier flats closely yet missed a penthouse by ₹10L -> MAE = 2.0L < Model A's 3.2L, yet RMSE jumped to 4.73L > Model A's 3.29L."
+    }
+  ],
+  "pitfalls": [
+    "Thinking MSE and RMSE can rank two models differently (impossible — sqrt is monotone!).",
+    "Comparing Model 1's MAE (`₹2.5L`) numerically against Model 2's RMSE (`₹3.2L`) as if they are the same metric!",
+    "Saying 'MAE is ALWAYS better than RMSE' (wrong whenever extreme misses carry outsized operational harm)."
+  ],
+  "bestPractices": [
+    "Always evaluate competing models using IDENTICAL metric definitions across matching test rows.",
+    "Inspect BOTH MAE and RMSE side-by-side: if a candidate wins BOTH MAE and RMSE, victory is unambiguous!",
+    "Decide upfront whether occasional giant blunders are unacceptable (choose RMSE) or unavoidable noise to downplay (choose MAE)."
+  ],
+  "hintPrompt": "Model P scores MAE = 2.0, RMSE = 4.5. Model Q scores MAE = 2.6, RMSE = 2.8. Can you declare an absolute universal winner without asking the client's risk tolerance?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Can Model A score strictly LOWER MSE than Model B, yet strictly HIGHER RMSE than Model B on the exact same dataset?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Impossible! Since sqrt(·) is strictly increasing for non-negative numbers, MSE and RMSE ALWAYS agree on ranking"
+        },
+        {
+          "label": "B",
+          "text": "Yes, whenever outliers exist"
+        },
+        {
+          "label": "C",
+          "text": "Yes, when n < 10"
+        },
+        {
+          "label": "D",
+          "text": "Only when predictions are negative"
+        }
+      ],
+      "correct": "A",
+      "explanation": "MSE and RMSE induce identical strict ordering over models; only MAE vs RMSE/MSE can disagree."
+    },
+    {
+      "id": 2,
+      "scenario": "You are predicting bridge stress limits where small ±1 unit jitter is tolerable, while one 10-unit under-estimate risks collapse. Which metric prioritizes avoiding the 10-unit failure?",
+      "options": [
+        {
+          "label": "A",
+          "text": "RMSE (or MSE), because squaring amplifies large misses quadratically"
+        },
+        {
+          "label": "B",
+          "text": "MAE, because it treats all errors linearly"
+        },
+        {
+          "label": "C",
+          "text": "Mean Signed Bias Error"
+        },
+        {
+          "label": "D",
+          "text": "Median Absolute Error"
+        }
+      ],
+      "correct": "A",
+      "explanation": "L2 squared penalty hammers rare large errors aggressively compared to steady L1."
+    }
+  ],
+  "labFileName": "comparison_of_mae_mse_and_rmse_lab.py",
+  "teacherNote": "Demonstrate the Model A vs Model B winner flip live in Python (`comparison_of_mae_mse_and_rmse_lab.py`): once students see one model win MAE while losing RMSE on the SAME 5 numbers, trade-offs click permanently!"
 };
 
-export default Topic5;
+export default function Topic5() {
+  return (
+    <EvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

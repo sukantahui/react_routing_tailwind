@@ -1,279 +1,159 @@
 /**
  * Topic 13: Worked Example 4: Comparing two regression models
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q1",
+    "question": "When Model A and Model B are compared, which split error decides production readiness?",
+    "answer": "Held-out Test (or Cross-Validation) error — never Training error alone.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q2",
+    "question": "What makes a comparison unfair if Model A runs on Split 1 and Model B runs on Split 2?",
+    "answer": "Different splits vary in random difficulty; always evaluate all candidate models on identical test observations.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q3",
+    "question": "What is Occam's Razor (Parsimony) tie-breaking in regression selection?",
+    "answer": "If a simple 2-feature model and a complex 15-feature model score nearly identically on Test RMSE, choose the simpler model.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q4",
+    "question": "Compare Train RMSE = 0.2 / Test RMSE = 6.5 against Train RMSE = 1.4 / Test RMSE = 1.6.",
+    "answer": "The second model wins decisively despite higher training error because its unseen test accuracy is far better.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q5",
+    "question": "If Model B wins Test MAE (1.98L vs 1.56L? No: 1.98L < 2.20L) yet loses Test RMSE (4.70L > 1.56L), what happened?",
+    "answer": "Model B achieved slightly tighter normal predictions yet suffered one severe outlier miss inflated quadratically inside RMSE.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q6",
+    "question": "Why should Mean Bias Error (MBE) appear alongside RMSE in a model comparison table?",
+    "answer": "Reveals whether one candidate systematically over-predicts or under-predicts unseen data overall.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q7",
+    "question": "Can a model win Test MSE while losing Test RMSE?",
+    "answer": "Impossible — MSE and RMSE always agree on model winner.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q8",
+    "question": "If Model A gets Test R² = 0.96 and Model B gets Test R² = 0.80 on the exact same test set, which has lower Test MSE?",
+    "answer": "Model A strictly has lower Test MSE because both divide by identical Test TSS.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q9",
+    "question": "What is the 'Generalization Gap' when comparing two models?",
+    "answer": "Test RMSE minus Train RMSE; tiny positive gaps confirm healthy fit without noise memorization.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q10",
+    "question": "Why is inspecting row-by-row differences `|e_A| - |e_B|` useful?",
+    "answer": "Shows whether an upgrade improved predictions broadly across all users or solely got lucky on one atypical row.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q11",
+    "question": "How can you check whether a small Test RMSE difference (`1.56L` vs `1.68L`) across 20 test rows is genuine or sampling luck?",
+    "answer": "Evaluate paired error differences across 5- or 10-Fold CV and apply a paired t-test / Diebold-Mariano check.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q12",
+    "question": "Notice Model A beat Model B on BOTH Test RMSE AND Test R² here, while Model B had lower Test MAE slightly. Could tuning loss (Huber/Ridge) build Model C beating both?",
+    "answer": "Yes! Investigating WHY Model B failed Flat 6 (e.g. extrapolation clipping or Ridge regularization) often yields a superior Model C.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q13",
+    "question": "Why is comparing R² across Model 1 (`Y ~ X`) and Model 2 (`log(Y) ~ X`) directly flawed?",
+    "answer": "Differing TSS denominators invalidate direct R² comparison — evaluate back-transformed Test RMSE/MAE in original units instead.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q14",
+    "question": "Suppose Model B uses an extra post-outcome leaky feature giving Test R² = 0.9999. Why is Model B invalid despite winning every metric?",
+    "answer": "Target leakage fails completely at real prediction time when future values do not exist.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q15",
+    "question": "When Model A has Test RMSE = 2.0 on `n = 10` rows and Model B has Test RMSE = 2.0 on `n = 10` rows, yet Model A has `inference time 0.1ms` vs `50ms`, how do production constraints decide?",
+    "answer": "Model simplicity, latency, memory footprint, and debuggability break ties cleanly in production.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q16",
+    "question": "What happens when you pick the winner over 100 candidate models on one 30-row test set?",
+    "answer": "Multiple testing ('Test Set Overfitting') can crown a noisy winner by chance — keep a final pristine untouched holdout or nested CV!",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q17",
+    "question": "In K-Fold CV model selection, what does the '1 Standard Error Rule' recommend?",
+    "answer": "Choose the simplest model whose CV error sits within +1 standard error of the minimum CV error model.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q18",
+    "question": "Compare Nested Model comparison (Partial F / LRT) vs General Model comparison (CV RMSE / AIC / BIC).",
+    "answer": "Partial F applies only when one model is a strict subset of the other; CV RMSE, AIC, and BIC compare arbitrary models including Linear vs Tree!",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q19",
+    "question": "Why must `DummyRegressor` always sit as Column 0 in your model comparison bake-off table?",
+    "answer": "Proves both Model A and Model B comfortably clear the zero-feature constant floor.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q20",
+    "question": "How does `Test_MBE = -4.2L` despite decent `Test_RMSE = 4.5L` warn of pricing calibration failure?",
+    "answer": "Almost all error comes from systematic over-prediction across the board, fixable via bias recalibration or concept-drift retraining.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q21",
+    "question": "Explain the Diebold-Mariano (DM) statistical test for comparing equal predictive accuracy of two forecasting models.",
+    "answer": "Tests whether mean paired loss differential `d̄ = mean(L(e_A) - L(e_B))` differs significantly from 0 accounting for forecast autocorrelation.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q22",
+    "question": "Explain Nested Cross-Validation when comparing regularized Ridge/Lasso against OLS cleanly.",
+    "answer": "Outer folds evaluate generalization honestly while inner folds select optimal λ per model family without leaking outer test splits.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q23",
+    "question": "When comparing probabilistic interval forecasts between Model A and Model B, compare Coverage (PICP) vs Mean Interval Width (MPIW).",
+    "answer": "Superior models achieve target nominal coverage (~95%) with narrower average interval width (sharper bands).",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q24",
+    "question": "How does Akaike Weight `exp(-0.5·ΔAIC_k) / Σ exp(-0.5·ΔAIC)` quantify relative model probability across candidates?",
+    "answer": "Translates raw AIC gaps into intuitive Bayesian-like relative support weights summing to 100%.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 4: Comparing two regression models: What is a critical conceptual principle of Worked Example 4: Comparing two regression models (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Comparing two regression models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Comparing two regression models (Regression Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Comparing two regression models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Comparing two regression models (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q25",
+    "question": "Contrast Paired Bootstrap Resampling of test errors vs parametric t-tests on heavily skewed financial errors.",
+    "answer": "Bootstrap preserves exact empirical paired dependence across test cases without relying on Gaussian symmetry.",
+    "level": "Advanced"
   }
 ];
 

@@ -1,279 +1,159 @@
 /**
  * Topic 16: Numerical Exercises
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #1)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q1",
+    "question": "When two regression lines 8x - 10y + 66 = 0 and 40x - 18y = 214 intersect, what point does their solution represent?",
+    "answer": "Their intersection point gives the exact sample means (x̄, ȳ) = (13, 17).",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #2)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q2",
+    "question": "How do you identify which of two given equations is the line of Y on X?",
+    "answer": "Test an assignment: compute b_yx and b_xy; the valid assignment MUST satisfy 0 <= b_yx · b_xy <= 1.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #3)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q3",
+    "question": "Given b_yx = 0.8 and b_xy = 0.45, calculate Pearson correlation r.",
+    "answer": "r = +sqrt(0.8 × 0.45) = +sqrt(0.36) = +0.60.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #4)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q4",
+    "question": "Given b_yx = -1.2 and b_xy = -0.3, compute r cleanly.",
+    "answer": "r = -sqrt((-1.2)(-0.3)) = -sqrt(0.36) = -0.60 (always keep negative sign!).",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #5)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q5",
+    "question": "Why is b_yx = 1.6 and b_xy = 0.8 impossible for any dataset?",
+    "answer": "Their product equals 1.28 > 1, violating Cauchy-Schwarz (r² <= 1).",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #6)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q6",
+    "question": "Can b_yx ever be positive while b_xy is negative?",
+    "answer": "Never! Both share the sign of Cov(X, Y).",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #7)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q7",
+    "question": "Compute b1 given x̄ = 10, ȳ = 40, s_x = 4, s_y = 12, and r = 0.5.",
+    "answer": "b1 = r·(s_y/s_x) = 0.5 × (12/4) = 1.5; b0 = 40 - 1.5(10) = 25.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #8)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q8",
+    "question": "What shortcut gives SSE directly from S_yy, b1, and S_xy?",
+    "answer": "SSE = S_yy - b1 · S_xy.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #9)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q9",
+    "question": "Suppose you compute (x - x̄) for 6 points and obtain sum = +2. What does that mean?",
+    "answer": "Check x̄ or subtraction! Sum of centered deviations around exact mean x̄ must always be 0.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #10)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q10",
+    "question": "Given n = 5, S_xx = 40, S_xy = 64, find b1.",
+    "answer": "b1 = 64 / 40 = 1.6.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #11)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q11",
+    "question": "Given n = 6, Σx = 24, Σy = 54, Σx² = 114, Σxy = 252, find b1 and b0 using raw-sum Normal Equations.",
+    "answer": "b1 = (6·252 - 24·54)/(6·114 - 576) = (1512 - 1296)/(684 - 576) = 216/108 = 2.0; x̄=4, ȳ=9 -> b0 = 9 - 2(4) = 1.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #12)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q12",
+    "question": "Continuing the previous result (b1 = 2.0, S_xx = 18, S_xy = 36), suppose Σy² = 570. Compute SSE and R².",
+    "answer": "S_yy = 570 - 54²/6 = 570 - 486 = 84; SSE = 84 - 2.0(36) = 12; R² = 1 - 12/84 = 72/84 ≈ 0.8571.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #13)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q13",
+    "question": "Find the variance of X if the line of X on Y is x = 0.6y + 2, s_y = 5, and r = 0.8.",
+    "answer": "b_xy = r·(s_x/s_y) => 0.6 = 0.8·(s_x/5) => s_x = 3 / 0.8 = 3.75 => Var(X) = 14.0625.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #14)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q14",
+    "question": "What happens to dual regression lines when r = 0?",
+    "answer": "The lines become perpendicular: Y = ȳ (horizontal) and X = x̄ (vertical).",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #15)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q15",
+    "question": "What happens to dual regression lines when |r| = 1?",
+    "answer": "Both lines coincide into one single straight line passing through every point.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #16)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q16",
+    "question": "If Y = 10 - 2X is the regression line of Y on X and σ_y = 6, what bounds exist on σ_x?",
+    "answer": "Since |r| = |b_yx|·(s_x/s_y) <= 1, we need 2·(s_x/6) <= 1 => s_x <= 3.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #17)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q17",
+    "question": "Compute Residual Standard Error s_e if SSE = 12 and n = 6.",
+    "answer": "s_e = sqrt(12 / (6 - 2)) = sqrt(3) ≈ 1.732.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #18)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q18",
+    "question": "Given SE(b1) = s_e / sqrt(S_xx) with s_e = sqrt(3) and S_xx = 18, find the t-statistic for b1 = 2.0.",
+    "answer": "SE(b1) = sqrt(3/18) = sqrt(1/6) ≈ 0.4082; t = 2.0 / 0.4082 ≈ 4.90.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #19)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q19",
+    "question": "Why is raw formula denominator nΣx² - (Σx)² mathematically identical to n·S_xx?",
+    "answer": "Because S_xx = Σx² - (Σx)²/n; multiplying through by n gives nΣx² - (Σx)² directly.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #20)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q20",
+    "question": "In coded deviation problems where u = (x - A)/h and v = (y - B)/k, how does b_yx relate to b_vu?",
+    "answer": "b_yx = (k / h) · b_vu, letting you fit tiny integers first and unscale cleanly at the end!",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #21)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q21",
+    "question": "Express the acute angle θ between lines of Y on X and X on Y in terms of r, s_x, and s_y.",
+    "answer": "tan θ = [(1 - r²) / |r|] · [s_x·s_y / (s_x² + s_y²)], confirming θ = 0 when |r|=1 and θ = 90° when r = 0.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #22)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q22",
+    "question": "Verify why shifting all points by (x - A, y - B) leaves b1 and R² completely invariant.",
+    "answer": "Subtracting constants cancels inside (x_i - x̄) and (y_i - ȳ), keeping S_xx, S_xy, and S_yy untouched.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #23)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q23",
+    "question": "Given total variance TSS = 250, n = 12, and F-statistic = 40, recover R² quickly without computing sums.",
+    "answer": "Using F = [R² / (1 - R²)] · (n - 2): 40 = [R²/(1-R²)] · 10 => R²/(1-R²) = 4 => R² = 4/5 = 0.80!",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #24)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q24",
+    "question": "If SSR = 180 and SSE = 20 across n = 22 points, compute F_{1, 20}, Adjusted R², and R².",
+    "answer": "R² = 180/200 = 0.90; F = (180/1) / (20/20) = 180; Adj R² = 1 - (20/20)/(200/21) = 1 - 1/9.5238 = 0.895.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #25)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #26)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #27)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #28)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #29)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Numerical Exercises: What is a critical conceptual principle of Numerical Exercises (Concept #30)?",
-    "shortAnswer": "Essential principle of Numerical Exercises covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Numerical Exercises (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Numerical Exercises operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Numerical Exercises (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t16-q25",
+    "question": "If someone reports s_x = 10, s_y = 20, b_yx = 3.0, spot the contradiction immediately.",
+    "answer": "b_yx = r·(20/10) = 2r => 3.0 requires r = 1.5, which violates |r| <= 1!",
+    "level": "Advanced"
   }
 ];
 

@@ -1,279 +1,159 @@
 /**
  * Topic 15: Worked Example 4: Marks prediction from study hours
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q1",
+    "question": "In Marks = 26.0 + 6.8 × WeeklyHours, what do 26.0 and 6.8 signify?",
+    "answer": "26.0 is estimated baseline marks at 0 self-study hours (lecture retention); 6.8 is average gain per additional weekly study hour.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q2",
+    "question": "Why can't an unconstrained SLR line predict validly for extreme study hours like 15 hrs/week?",
+    "answer": "Because the linear output exceeds the hard maximum ceiling of 100 marks!",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q3",
+    "question": "How do you calculate the exact input X where Marks_hat hits 100?",
+    "answer": "Solve b0 + b1·x = 100 -> x_ceiling = (100 - b0) / b1.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q4",
+    "question": "Predict marks for a student studying 5 weekly hours if Marks_hat = 26.0 + 6.8·Hours.",
+    "answer": "26.0 + 6.8(5) = 26.0 + 34.0 = 60.0 marks.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q5",
+    "question": "What does a negative residual mean for a hard-working student?",
+    "answer": "Their score landed below peers putting in equal hours, suggesting revision strategy improvements rather than simply more hours.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q6",
+    "question": "Should two exams graded out of 70 and 100 be merged before fitting SLR?",
+    "answer": "No — convert both to percentages (0–100 scale) first so target units match uniformly.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q7",
+    "question": "At what study hour does prediction uncertainty reach its narrowest width?",
+    "answer": "At the cohort mean x̄ (here 6.0 hours/week).",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q8",
+    "question": "If every student receives +5 grace marks, what happens to b0, b1, and residuals?",
+    "answer": "b0 increases by +5, while b1 and all residuals stay completely unchanged.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q9",
+    "question": "What units does RMSE carry in this marks model?",
+    "answer": "Marks (same unit as Y).",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q10",
+    "question": "Does b1 = 6.8 prove forcing a tired student to study +3 extra hours guarantees +20.4 marks?",
+    "answer": "No — regression captures average association across rested students; exhaustion flips gains negative.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q11",
+    "question": "Why do residuals near the top 90–100 score range often bend negatively (ceiling effect)?",
+    "answer": "Top scores compress near 100, creating diminishing marginal gains compared to lower ranges.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q12",
+    "question": "How does counting passive phone-browsing hours inside 'Study Hours' affect slope b1?",
+    "answer": "Random measurement inflation inside X attenuates (shrinks) estimated slope b1 toward zero.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q13",
+    "question": "Contrast predicting the class average for 6-hour students vs predicting Debangshu's individual score at 6 hours.",
+    "answer": "Individual prediction interval includes single-student variance σ² (exam day luck/health), making it noticeably wider than the mean CI.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q14",
+    "question": "What happens to R² if a college samples ONLY high scorers studying 8.5 to 9.5 hours?",
+    "answer": "Restriction of range shrinks Var(X) dramatically, causing sample R² to plummet even though the underlying relationship stays real!",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q15",
+    "question": "Can logistic or fractional-logit regression replace SLR when targets are strictly proportions in (0, 1)?",
+    "answer": "Yes — S-shaped link functions keep predictions strictly between 0% and 100% smoothly without artificial sharp clipping.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q16",
+    "question": "If x̄ = 6.0, ȳ = 66.71, and S_xy / S_xx = 6.80, verify centroid consistency.",
+    "answer": "25.91 + 6.80(6.0) = 66.71 == ȳ cleanly.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q17",
+    "question": "Why is RMSE divided by n while Residual Standard Error s_e divides by n - 2?",
+    "answer": "Dividing by n - 2 corrects degrees of freedom lost estimating b0 and b1, giving an unbiased noise estimate s_e².",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q18",
+    "question": "How could prior GPA confound Study Hours vs Final Marks?",
+    "answer": "Either high-GPA students study slightly less yet score higher (biasing b1 down) or conscientious students do both (biasing b1 up).",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q19",
+    "question": "If Weekly Hours is converted to Minutes per Week (×60), how does slope b1 change?",
+    "answer": "Slope divides by 60 (e.g., 6.8 / 60 ≈ 0.113 marks per weekly minute).",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q20",
+    "question": "When is simply clamping `min(100, max(0, y_hat))` inadequate in research reports?",
+    "answer": "Clamping hides linear misspecification; better practice reports the extrapolation alert AND evaluates non-linear S-curve alternatives.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q21",
+    "question": "Explain Range Restriction Attenuation on R² mathematically.",
+    "answer": "In R² = β1² Var(X) / [β1² Var(X) + σ²], narrowing sampled Var(X) shrinks the numerator relative to fixed noise σ², lowering R² automatically.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q22",
+    "question": "Derive how Tobit (censored regression) improves upon OLS when top students pile up right at score = 100.",
+    "answer": "Tobit models latent uncensored ability Y* above 100 explicitly via Gaussian tail likelihood instead of flattening slope due to the 100 ceiling.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q23",
+    "question": "If cohort scores carry unequal variance (say 3-hour students scatter widely ±8 marks while 10-hour toppers cluster ±2), how does OLS SE(b1) behave?",
+    "answer": "Ordinary OLS SE assumes constant variance; White's heteroscedasticity-robust SE corrects slope standard errors accurately.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q24",
+    "question": "Compute exact df for Student t-test on H0: β1 = 0 across our 7-student Barrackpore cohort.",
+    "answer": "df = n - 2 = 7 - 2 = 5.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 4: Marks prediction from study hours: What is a critical conceptual principle of Worked Example 4: Marks prediction from study hours (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 4: Marks prediction from study hours covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 4: Marks prediction from study hours (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 4: Marks prediction from study hours operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 4: Marks prediction from study hours (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t15-q25",
+    "question": "How does hierarchical/mixed modeling handle 10 different classrooms each having different baseline exam difficulty?",
+    "answer": "Random intercepts b_{0,class} absorb classroom difficulty differences without diluting the shared study-hours slope b1.",
+    "level": "Advanced"
   }
 ];
 

@@ -1,299 +1,218 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MlrTopicShell from "../../mlr/MlrTopicShell";
 import labCode from "./topic10_files/worked_example_2_sales_using_multiple_advertising_channels_lab.py?raw";
 import noteText from "./topic10_files/topic10_note.txt?raw";
 import questions from "./topic10_files/topic10_questions.js";
 
-const Topic10 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Multiple Linear Regression • Topic 10
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 2: Sales using multiple advertising channels
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 2: Sales using multiple advertising channels within the comprehensive framework of Multiple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 2: Sales using multiple advertising channels
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Multiple Linear Regression, worked example 2: sales using multiple advertising channels establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 2: Sales using multiple advertising channels Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 2: sales using multiple advertising channels models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 2: sales using multiple advertising channels pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 2: sales using multiple advertising channels algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 2: sales using multiple advertising channels classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 2: Sales using multiple advertising channels
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 2: Sales using multiple advertising channels
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_2_sales_using_multiple_advertising_channels_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 2: Sales using multiple advertising channels — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 2: Sales using multiple advertising channels"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 10 Note"
-          downloadFileName="topic10_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 2: Sales using multiple advertising channels in Multiple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 10,
+  "title": "Worked Example 2: Sales using multiple advertising channels",
+  "badgeCategory": "Worked Case Study 2 • Multi-Channel Marketing ROI (₹)",
+  "heroSummary": "Multi-channel attribution in retail marketing predicts monthly revenue (₹ Lakhs) jointly across YouTube Ads, Instagram Reels, and Print Newspapers (₹ Thousands). Discover how OLS reveals which channel drives real net return once overlapping campaign flights are separated!",
+  "kpis": [
+    {
+      "label": "Channels (p=3)",
+      "value": "YT + Insta + Print",
+      "sub": "Joint campaign attribution"
+    },
+    {
+      "label": "Zero-Ad Intercept",
+      "value": "Organic Sales",
+      "sub": "Baseline b0 (meaningful!)"
+    },
+    {
+      "label": "Key Discovery",
+      "value": "Print Drops to ~0!",
+      "sub": "Spurious SLR exposed"
+    },
+    {
+      "label": "Budget Action",
+      "value": "Channel Reallocation",
+      "sub": "Compare marginal ROAS_j"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Problem Does Case 2 Solve?",
+      "body": "Founders run YouTube, Instagram, and Print ads simultaneously every month. When sales climb, every agency claims credit! Multiple Linear Regression estimates the isolated marginal ROAS of each channel while controlling for simultaneous spend in the other channels."
+    },
+    {
+      "heading": "Why Can Print Ads Look Great in SLR Yet Collapse to ~0 in MLR?",
+      "body": "If management always buys Print ads in the SAME high-budget months when YouTube & Instagram scale up, simple regression gives Print a fake positive slope! Controlling for digital spend in MLR exposes Print's near-zero partial lift immediately."
+    },
+    {
+      "heading": "How Do We Compare Channel ROI Fairly Across b₁, b₂, b₃?",
+      "body": "Keep all 3 channel budgets in identical units (₹ Thousands) targeting Sales (₹ Lakhs): multiplying each partial b_j by 100 gives identical Rupee-for-Rupee ROAS_j across YouTube, Instagram, and Print directly!"
+    },
+    {
+      "heading": "When Should Marketing Check Collinearity Before Firing Print?",
+      "body": "Inspect VIF across all 3 channels! If YouTube and Print correlated at r = 0.98 identically, Print's insignificant t-stat could stem from overlap rather than certainty; A/B holdout tests break the tie cleanly."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "⚽",
+      "title": "Who Really Scored the Goal? (Attribution)",
+      "text": "When three teammates sprint forward together every match, raw team-goal correlation credits all three equally; MLR checks matches where each ran independently to award true assist credit."
+    },
+    {
+      "icon": "📻",
+      "title": "Channel-by-Channel ROAS Meter",
+      "text": "Think of b₁ = +₹3.20/₹1 (YouTube), b₂ = +₹5.80/₹1 (Instagram), b₃ = +₹0.15/₹1 (Print) — shifting ₹10k from Print into Instagram yields dramatic revenue gain on the same fixed total budget!"
+    },
+    {
+      "icon": "🛑",
+      "title": "Budget Synergy vs Saturation Ceiling",
+      "text": "Adding `YouTube × Instagram` tests whether seeing both video and social ads amplifies total conversion faster than each alone."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Channel (₹k Spend)",
+      "Standalone SLR Slope",
+      "Controlled MLR Partial Slope",
+      "Implied ROAS (₹/₹1) & Action"
+    ],
+    "rows": [
+      [
+        "YouTube Ads (X₁)",
+        "+0.28 ₹L/₹k",
+        "+0.18 ₹L/₹k (strong t)",
+        "₹18.0 / ₹1 — Keep & Scale"
+      ],
+      [
+        "Instagram Reels (X₂)",
+        "+0.62 ₹L/₹k",
+        "+0.31 ₹L/₹k (strong t)",
+        "₹31.0 / ₹1 — Top Priority"
+      ],
+      [
+        "Print Newspaper (X₃)",
+        "+0.24 ₹L/₹k (misleading!)",
+        "+0.01 ₹L/₹k (near zero t!)",
+        "₹1.0 / ₹1 — Cut or A/B Verify"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Marketing Mix Modeling (MMM)",
+      "definition": "Industry name for applying multiple regression across ad channels, price promos, and seasonality to attribute sales lift.",
+      "relevance": "Directly deploys Topic 10's exact math inside modern consumer-goods and e-commerce teams."
+    },
+    {
+      "term": "Spurious Channel Credit",
+      "definition": "Print looking profitable in 1-variable SLR solely because it rode along during high-digital festival budgets.",
+      "relevance": "Eliminated once digital channels enter MLR alongside Print."
+    },
+    {
+      "term": "Marginal ROAS_j",
+      "definition": "Isolated gross sales rupee lift generated per extra ₹1 placed into channel j while holding other channel spends fixed.",
+      "relevance": "Drives zero-sum budget reallocation from weak channels to high-ROAS channels."
+    },
+    {
+      "term": "Parsimonious Re-fit (Drop Noise Channel)",
+      "definition": "Comparing 3-channel model vs leaner 2-channel model (YT + Insta) using Adjusted R² and BIC.",
+      "relevance": "Frequently improves Adjusted R² and shrinks parameter SEs."
+    }
+  ],
+  "studioMode": "worked_cases_mlr",
+  "formulas": [
+    {
+      "name": "3-Channel Retail Marketing Model",
+      "equation": "Sales_hat(₹L) = b0 + b1·YouTube(₹k) + b2·Insta(₹k) + b3·Print(₹k)",
+      "notes": "Same-unit ROAS_j = 100 · b_j whenever Sales is in ₹ Lakhs and AdSpend is in ₹ Thousands."
+    },
+    {
+      "name": "Budget Reallocation Net Lift (Fixed Total Spend)",
+      "equation": "ΔSales ≈ (b₂ - b₃) · ΔBudget",
+      "notes": "Moving ₹10k from Channel 3 to Channel 2 changes expected revenue by 10·(b2 - b3) cleanly!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata D2C Ethnic Wear Brand",
+      "title": "Reallocating ₹20k/Month From Print Into Instagram Reels",
+      "detail": "In standalone SLR, Newspaper ads showed a seductive positive correlation (+0.24 ₹L/₹k). Fitting 3-channel MLR dropped Print partial weight near zero (~0.01), letting the founder shift ₹20k cleanly to high-ROAS Instagram Reels."
+    },
+    {
+      "location": "Siliguri Electronics Showroom",
+      "title": "Testing Adjusted R² Before & After Dropping Print",
+      "detail": "Dropping weak Print boosted Adjusted R² while leaving model RMSE virtually unchanged — confirming simpler 2-channel tracking suffices."
+    }
+  ],
+  "pitfalls": [
+    "Allocating marketing budgets off separate 1-variable SLR fits per channel (double-counting shared seasonal variance!).",
+    "Forgetting to check gross product margin: even ROAS = 3.0 loses cash if product margin sits at 25%!",
+    "Missing interaction synergy (`YouTube × Insta`) when cross-platform retargeting multiplies effectiveness."
+  ],
+  "bestPractices": [
+    "Put all ad channels into ONE uniform currency scale (₹ Thousands) so b1, b2, b3 compare directly.",
+    "Compare 3-channel vs 2-channel Adjusted R² and VIF before deleting a channel completely.",
+    "Validate major budget shifts with controlled regional holdout tests where correlation between channels is intentionally broken."
+  ],
+  "hintPrompt": "If Sales(₹L) = 2.0 + 0.18·YT(₹k) + 0.31·Insta(₹k) + 0.01·Print(₹k) on a 30% gross-margin brand: which channel yields POSITIVE net profit per ₹1 spent if ROAS_j = 100·b_j? Wait: check if Print's 100×0.01 = ₹1.00 × 0.30 = ₹0.30 covers ₹1 spent!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Why did Newspaper Print have slope +0.24 in standalone SLR (`Sales ~ Print`) yet fall to +0.01 in MLR (`Sales ~ YT + Insta + Print`)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Print spend moved alongside YouTube/Insta spend, so SLR Print falsely absorbed digital revenue lift that MLR strips away cleanly"
+        },
+        {
+          "label": "B",
+          "text": "Print causes customers to leave the store"
+        },
+        {
+          "label": "C",
+          "text": "Multiple regression averages slopes to zero"
+        },
+        {
+          "label": "D",
+          "text": "Print spend was entered in negative numbers"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Controlling for digital channels exposes Print's omitted-variable illusion immediately."
+    },
+    {
+      "id": 2,
+      "scenario": "Given Sales(₹L) = 2.5 + 0.16·YT(₹k) + 0.28·Insta(₹k), shifting ₹15k FROM YouTube INTO Instagram keeping total budget unchanged changes expected monthly revenue by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "15 × (0.28 - 0.16) = +₹1.80 Lakhs/month"
+        },
+        {
+          "label": "B",
+          "text": "15 × (0.28 + 0.16) = +₹6.60 Lakhs/month"
+        },
+        {
+          "label": "C",
+          "text": "+₹0.12 Lakhs"
+        },
+        {
+          "label": "D",
+          "text": "Zero change because total spend is fixed"
+        }
+      ],
+      "correct": "A",
+      "explanation": "-15(0.16) + 15(0.28) = +15(0.12) = +₹1.80 Lakhs higher expected revenue on identical total spend!"
+    }
+  ],
+  "labFileName": "worked_example_2_sales_using_multiple_advertising_channels_lab.py",
+  "teacherNote": "This Marketing Mix example is based directly on the classic ISLR Advertising case adapted to Indian digital channels (YouTube, Instagram, Print in ₹): contrast SLR illusion vs MLR attribution clearly!"
 };
 
-export default Topic10;
+export default function Topic10() {
+  return (
+    <MlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

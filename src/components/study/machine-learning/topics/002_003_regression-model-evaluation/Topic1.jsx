@@ -1,299 +1,224 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EvalTopicShell from "../../eval/EvalTopicShell";
 import labCode from "./topic1_files/prediction_error_lab.py?raw";
 import noteText from "./topic1_files/topic1_note.txt?raw";
 import questions from "./topic1_files/topic1_questions.js";
 
-const Topic1 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Regression Model Evaluation • Topic 1
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Prediction error
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Prediction error within the comprehensive framework of Regression Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Prediction error
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Regression Model Evaluation, prediction error establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Prediction error Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented prediction error models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed prediction error pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied prediction error algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered prediction error classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Prediction error
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Prediction error
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="prediction_error_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Prediction error — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Prediction error"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 1 Note"
-          downloadFileName="topic1_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Prediction error in Regression Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 1,
+  "title": "Prediction error",
+  "badgeCategory": "Core Signal • Signed Error vs Magnitude",
+  "heroSummary": "Every regression metric builds from one elementary atom: prediction error e_i = y_i - ŷ_i. Understanding signed bias vs unsigned magnitude, error cancellation traps, and irreducible vs reducible error variance lays the bedrock for MAE, MSE, RMSE, and R².",
+  "kpis": [
+    {
+      "label": "Signed Error",
+      "value": "e_i = y_i - ŷ_i",
+      "sub": "Actual minus Predicted"
+    },
+    {
+      "label": "Positive e_i",
+      "value": "Under-predicted",
+      "sub": "Actual sits ABOVE forecast"
+    },
+    {
+      "label": "Negative e_i",
+      "value": "Over-predicted",
+      "sub": "Actual sits BELOW forecast"
+    },
+    {
+      "label": "Risk Split",
+      "value": "Bias² + Var + σ²",
+      "sub": "Irreducible noise floor"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is a Prediction Error?",
+      "body": "For any instance i, prediction error is the difference e_i = y_i - ŷ_i between true outcome y_i and model output ŷ_i. On unseen test points it is often called forecast error; on training rows fitted by OLS it is the sample residual."
+    },
+    {
+      "heading": "Why Does Error Cancellation Destroy Mean Error (ME)?",
+      "body": "Suppose Day 1 misses by +₹10,000 and Day 2 misses by -₹10,000. Simple Mean Error = (+10,000 - 10,000) / 2 = ₹0! Mean Error reveals average directional bias, NOT error size — forcing us to wrap errors in |e_i| or e_i²."
+    },
+    {
+      "heading": "How Does Bias-Variance Decomposition Split Expected Squared Error?",
+      "body": "Expected test squared error splits cleanly into three parts: E[(Y - ŷ)²] = Bias(ŷ)² + Var(ŷ) + σ²_irreducible. Underfitting inflates Bias²; overfitting inflates Variance; raw measurement randomness fixes floor σ²."
+    },
+    {
+      "heading": "When Is Signed Mean Error Still Useful Alongside MAE/RMSE?",
+      "body": "Signed Mean Bias Error (MBE = (1/n)Σe_i) stays useful on UNSEEN test data to check whether a deployed model systematically undershoots or overshoots (zero bias fails on shifted test sets!)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🎯",
+      "title": "Archery Target Arrows (Bias vs Variance)",
+      "text": "Arrows clustered tight off-center = Low Variance, High Bias; arrows scattered widely around bullseye = Low Bias, High Variance; tiny tight bullseye cluster = Ideal Model."
+    },
+    {
+      "icon": "⚖️",
+      "title": "Tug-of-War Zero Cancellation Trap",
+      "text": "Two giant mistakes in opposite directions (+₹50k and -₹50k) average neatly to ₹0 signed error, hiding catastrophic misses until squared or turned positive with abs()."
+    },
+    {
+      "icon": "🌫️",
+      "title": "Irreducible Fog Ceiling (σ²)",
+      "text": "Even the universe's perfect oracle equation cannot guess random exam-day luck ε — establishing a strict non-zero noise floor."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Error Expression",
+      "Formula",
+      "Captures Magnitude?",
+      "Key Property"
+    ],
+    "rows": [
+      [
+        "Signed Error (e_i)",
+        "y_i - ŷ_i",
+        "Directional only",
+        "e > 0 means actual > pred (under-predicted)"
+      ],
+      [
+        "Mean Bias Error (MBE)",
+        "(1/n) · Σ(y_i - ŷ_i)",
+        "No (cancels + and -)",
+        "Always 0 on OLS train set; detects systematic drift on test set!"
+      ],
+      [
+        "Absolute Error (|e_i|)",
+        "|y_i - ŷ_i|",
+        "Yes (L1 norm)",
+        "Preserves linear rupee/mark scale without amplifying outliers"
+      ],
+      [
+        "Squared Error (e_i²)",
+        "(y_i - ŷ_i)²",
+        "Yes (L2 squared)",
+        "Amplifies large blunders quadratically; smooth derivative"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Under-Prediction vs Over-Prediction",
+      "definition": "Under-prediction (y > ŷ, e > 0) guesses too low; Over-prediction (y < ŷ, e < 0) guesses too high.",
+      "relevance": "Business impact frequently differs: under-predicting flood level is far deadlier than over-predicting slightly."
+    },
+    {
+      "term": "Mean Bias Error (MBE)",
+      "definition": "Average signed error (1/n)Σ(y_i - ŷ_i).",
+      "relevance": "Equals 0 by mathematical construction on training OLS with intercept, yet acts as a vital drift alarm on test sets."
+    },
+    {
+      "term": "Irreducible Error (σ² = Var(ε))",
+      "definition": "Inherent noise floor in target Y unpredictable from features X.",
+      "relevance": "Explains why chasing 0.00 test error on real human data is impossible and signals overfitting."
+    },
+    {
+      "term": "Percentage Error (PE_i)",
+      "definition": "(y_i - ŷ_i) / y_i × 100% measuring relative error vs actual target scale.",
+      "relevance": "Fails (divides by zero) whenever actual target y_i equals 0!"
+    }
+  ],
+  "studioMode": "error_fundamentals",
+  "formulas": [
+    {
+      "name": "Signed Prediction Error & Percentage Form",
+      "equation": "e_i = y_i - ŷ_i   |   APE_i = |y_i - ŷ_i| / |y_i| × 100%",
+      "notes": "Always keep y_i ≠ 0 checked before evaluating percentage ratios."
+    },
+    {
+      "name": "Theoretical Bias-Variance Error Decomposition",
+      "equation": "E[(Y - ŷ(x))²] = [E[ŷ(x)] - f(x)]²  +  Var(ŷ(x))  +  Var(ε)",
+      "notes": "Total Test MSE = Bias² + Estimator Variance + Irreducible Noise Floor."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Howrah Inventory Supply Chain",
+      "title": "Zero Mean Error Masking Giant ±500 Unit Stockouts",
+      "detail": "Mondays under-forecasted demand by +500 units (stockout loss) and Tuesdays over-forecasted by -500 units (spoilage). Raw Mean Bias reported '0.0 units' while absolute MAE stood at 500 units!"
+    },
+    {
+      "location": "Kolkata Power Load Forecast",
+      "title": "Monitoring Test MBE for Summer Concept Drift",
+      "detail": "Wait — when April heat arrived early, test Mean Bias Error jumped to +140 MW consistently across 10 days, triggering prompt retraining even before seasonal quarterly audit."
+    }
+  ],
+  "pitfalls": [
+    "Judging model accuracy solely via Mean Signed Error `sum(y - yhat) / n` (always 0 on training OLS!).",
+    "Mixing up sign direction: reading `e = y - ŷ = -5` as 'predicted too low' instead of 'actual was 5 BELOW prediction (over-predicted!)'.",
+    "Dividing by `y_i` for MAPE on sparse datasets containing zero sales/rain days."
+  ],
+  "bestPractices": [
+    "Inspect BOTH Mean Bias Error on test splits (for directional shift) AND unsigned metrics MAE/RMSE (for typical error width).",
+    "Examine histograms/boxplots of signed errors to confirm symmetry around 0.",
+    "Clarify explicitly with stakeholders whether under-prediction or over-prediction hurts the business more."
+  ],
+  "hintPrompt": "If a linear model with an intercept ALWAYS gives training Mean Bias Error = 0, why do data scientists STILL compute `(1/n)Σ(y_test - ŷ_test)` on unseen test sets?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Actual house price was ₹54 Lakhs and the model predicted ₹61 Lakhs. Compute prediction error e_i and classify the mistake:",
+      "options": [
+        {
+          "label": "A",
+          "text": "e_i = -₹7 Lakhs (model over-predicted by ₹7 Lakhs)"
+        },
+        {
+          "label": "B",
+          "text": "e_i = +₹7 Lakhs (model over-predicted)"
+        },
+        {
+          "label": "C",
+          "text": "e_i = -₹7 Lakhs (model under-predicted)"
+        },
+        {
+          "label": "D",
+          "text": "e_i = ₹0"
+        }
+      ],
+      "correct": "A",
+      "explanation": "e_i = Actual - Predicted = 54 - 61 = -7; predicted price exceeded actual closing price."
+    },
+    {
+      "id": 2,
+      "scenario": "Why can't Mean Signed Error (1/n)Σe_i measure overall model accuracy on a test set?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Large positive and negative mistakes cancel toward zero, hiding terrible inaccuracy"
+        },
+        {
+          "label": "B",
+          "text": "Signed error ignores intercept"
+        },
+        {
+          "label": "C",
+          "text": "It scales quadratically with outliers"
+        },
+        {
+          "label": "D",
+          "text": "It requires dividing by n - 2"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Opposite-sign errors cancel cleanly to zero unless wrapped in |·| or squared (·)²."
+    }
+  ],
+  "labFileName": "prediction_error_lab.py",
+  "teacherNote": "Have students practice stating signed errors aloud in plain English (`actual = 70, pred = 75 -> e = -5 -> model over-predicted`) until sign inversion mistakes disappear completely."
 };
 
-export default Topic1;
+export default function Topic1() {
+  return (
+    <EvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

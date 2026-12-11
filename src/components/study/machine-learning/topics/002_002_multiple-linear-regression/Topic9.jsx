@@ -1,299 +1,242 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import MlrTopicShell from "../../mlr/MlrTopicShell";
 import labCode from "./topic9_files/worked_example_1_house_price_using_area_and_bedrooms_lab.py?raw";
 import noteText from "./topic9_files/topic9_note.txt?raw";
 import questions from "./topic9_files/topic9_questions.js";
 
-const Topic9 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Multiple Linear Regression • Topic 9
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 1: House price using area and bedrooms
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 1: House price using area and bedrooms within the comprehensive framework of Multiple Linear Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 1: House price using area and bedrooms
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Multiple Linear Regression, worked example 1: house price using area and bedrooms establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 1: House price using area and bedrooms Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 1: house price using area and bedrooms models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 1: house price using area and bedrooms pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 1: house price using area and bedrooms algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 1: house price using area and bedrooms classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 1: House price using area and bedrooms
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 1: House price using area and bedrooms
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_1_house_price_using_area_and_bedrooms_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 1: House price using area and bedrooms — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 1: House price using area and bedrooms"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 9 Note"
-          downloadFileName="topic9_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 1: House price using area and bedrooms in Multiple Linear Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 9,
+  "title": "Worked Example 1: House price using area and bedrooms",
+  "badgeCategory": "Worked Case Study 1 • Real Estate (₹ Lakhs)",
+  "heroSummary": "Complete 3-parameter Multiple Linear Regression walk-through pricing Kolkata apartments (₹ Lakhs) jointly from Built-up Area (sq ft) and Bedroom count (BHK) — stepping from 3×3 matrix Normal Equations through Ceteris Paribus price decomposition, VIF check, and Hidden Extrapolation alerts.",
+  "kpis": [
+    {
+      "label": "Features (p=2)",
+      "value": "Area & BHK",
+      "sub": "1250 sqft + 3 BHK example"
+    },
+    {
+      "label": "SLR vs MLR",
+      "value": "RMSE Cut >50%",
+      "sub": "Adding BHK shrinks error"
+    },
+    {
+      "label": "Partial Rates",
+      "value": "₹/sqft + ₹/BHK",
+      "sub": "Ceteris paribus separation"
+    },
+    {
+      "label": "Hull Alert",
+      "value": "880 sqft 4BHK",
+      "sub": "Flags off-diagonal query"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Problem Does Case 1 Solve?",
+      "body": "Two 1,200 sq ft apartments rarely sell for identical prices if one offers a functional 3-BHK layout while the other is a spacious 2-BHK. Fitting Price ~ Area + Bedrooms separates pure space pricing (₹/sq ft) from bedroom utility premiums (₹/room)."
+    },
+    {
+      "heading": "Why Does the Area Slope Drop When Bedrooms Enters?",
+      "body": "In SLR (Area only), larger flats ALSO have more bedrooms, inflating Area's raw slope (~₹5,477/sqft). Holding Bedrooms fixed inside MLR isolates pure Area valuation (~₹4,540/sqft) plus ~₹3.80L per extra bedroom!"
+    },
+    {
+      "heading": "How Do You Verify This 2-Feature Fit Step-by-Step?",
+      "body": "Build X = [1, Area, BHK] across 8 Kolkata flats, form the symmetric 3×3 X^T X and 3×1 X^T y matrices, solve (b0, b1, b2), verify X^T e = 0 and centroid match, check VIF(Area, BHK), and score a 1,300 sq ft 3-BHK query."
+    },
+    {
+      "heading": "When Do Area + Bedrooms Still Miss Real Market Drivers?",
+      "body": "Within identical locality tiers, RMSE drops cleanly to ~₹0.53L; across disparate cities or luxury towers, floor height, metro distance, and building age enter residuals and call for additional predictors."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🏠",
+      "title": "Space Price + Partition Room Bonus",
+      "text": "Builders charge both for raw concrete slab floor space (b1 · Area) AND internal partition/plumbing/utility value of each bedroom unit (b2 · BHK)."
+    },
+    {
+      "icon": "🔎",
+      "title": "Removing Double-Counted Credit",
+      "text": "Simple regression on Area quietly billed you twice (once for sq ft, once for hidden extra rooms); MLR bills each line item cleanly once."
+    },
+    {
+      "icon": "🚧",
+      "title": "Architect's Feasibility Check (h_new)",
+      "text": "No sensible builder squeezes 4 bedrooms inside 800 sq ft — leverage checks warn instantly against impossible combo queries!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Flat Example",
+      "Area (X₁)",
+      "Bedrooms (X₂)",
+      "Actual (₹L)",
+      "MLR Pred ŷ (₹L)",
+      "Residual e"
+    ],
+    "rows": [
+      [
+        "Dum Dum 2BHK",
+        "850 sq ft",
+        "2",
+        "₹42.0 L",
+        "₹41.35 L",
+        "+₹0.65 L"
+      ],
+      [
+        "Sodepur 3BHK",
+        "1,180 sq ft",
+        "3",
+        "₹59.0 L",
+        "₹60.13 L",
+        "-₹1.13 L"
+      ],
+      [
+        "Salt Lake 3BHK",
+        "1,380 sq ft",
+        "3",
+        "₹69.0 L",
+        "₹69.21 L",
+        "-₹0.21 L"
+      ],
+      [
+        "Rajarhat 4BHK",
+        "1,620 sq ft",
+        "4",
+        "₹84.5 L",
+        "₹83.90 L",
+        "+₹0.60 L"
+      ],
+      [
+        "Gariahat 4BHK",
+        "1,750 sq ft",
+        "4",
+        "₹90.0 L",
+        "₹89.81 L",
+        "+₹0.19 L"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Partial Space Rate (b₁)",
+      "definition": "Incremental flat value in ₹ Lakhs per +1 sq ft holding BHK fixed (b₁ ≈ 0.0454 ₹L = ₹4,540/sqft).",
+      "relevance": "Fair space premium separate from bedroom layout count."
+    },
+    {
+      "term": "Bedroom Utility Premium (b₂)",
+      "definition": "Incremental expected price (~₹3.80 Lakhs) per additional bedroom holding total carpet area fixed.",
+      "relevance": "Captures functional floor-plan partitioning value."
+    },
+    {
+      "term": "Adjusted R² Gain",
+      "definition": "Verifying Adjusted R² jumped meaningfully (from ~0.9936 SLR to ~0.9985 MLR) rather than raw R² trickery.",
+      "relevance": "Confirms Bedroom count earned its degree of freedom."
+    },
+    {
+      "term": "Collinearity Check (Area vs BHK)",
+      "definition": "Checking VIF between Area and Bedrooms (~1 / (1 - r²)) so slope stability stays sound.",
+      "relevance": "In realistic cohorts r ≈ 0.90 gives VIF ≈ 5.3 — noticeable overlap, still manageable on clean data."
+    }
+  ],
+  "studioMode": "worked_cases_mlr",
+  "formulas": [
+    {
+      "name": "Fitted Kolkata 2-Feature Housing Equation",
+      "equation": "Price_hat (₹L) = -4.836 + 0.04540 · Area(sqft) + 3.799 · Bedrooms",
+      "notes": "Notice negative b0 (-₹4.84L) sits far outside real flats [850..1750 sqft, 2..4 BHK]; interpret strictly inside domain!"
+    },
+    {
+      "name": "Centroid Verification Check",
+      "equation": "ȳ = -4.836 + 0.04540(1295) + 3.799(2.875) = 64.875 ₹L",
+      "notes": "Matches sample average closing price ₹64.875 Lakhs identically."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "North Kolkata & New Town Housing Registry",
+      "title": "Comparing 2BHK vs 3BHK Inside Identical 1,150 sq ft Footprints",
+      "detail": "At fixed 1,150 sq ft, the model prices a 2BHK at ₹54.97L and a 3BHK at ₹58.77L — cleanly quantifying the ₹3.80L functional bedroom partitioning premium."
+    },
+    {
+      "location": "Barrackpore Buyer Advisory",
+      "title": "Checking Out-of-Range Hidden Query (850 sq ft, 4 BHK)",
+      "detail": "Even though 850 sq ft and 4 BHK appear separately in training bounds, their unusual combo lies outside the training diagonal, pushing query leverage far past training h_max."
+    }
+  ],
+  "pitfalls": [
+    "Thinking +₹3.80L per Bedroom applies *even when you knock down walls to add a bigger total flat size* — no, +₹3.80L holds Area constant! Adding a room PLUS +300 sq ft adds 3.80 + 300×0.0454 = +₹17.42L total!",
+    "Interpreting intercept b0 = -₹4.84L literally for a 0 sq ft 0-BHK flat.",
+    "Combining Area + Bedrooms WITHOUT checking VIF when sample correlation exceeds 0.98."
+  ],
+  "bestPractices": [
+    "Re-state Ceteris Paribus explicitly: clearly separate 'Adding 1 room inside fixed Area' from 'Adding 1 room + extra Area'.",
+    "Check Adjusted R² and Test RMSE before and after adding Bedrooms to verify genuine lift.",
+    "Inspect query leverage h_new before quoting prices on unusual Room-to-Area combinations."
+  ],
+  "hintPrompt": "Using Price(₹L) = -4.84 + 0.0454·Area + 3.80·BHK: How much more does a 1,500 sq ft 3BHK cost vs a 1,200 sq ft 2BHK? (Hint: BOTH Area +300 AND BHK +1 changed!)",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "With Price(₹L) = -4.84 + 0.0454·Area + 3.80·BHK, compare two apartments BOTH having 1,200 sq ft (one 2BHK, one 3BHK):",
+      "options": [
+        {
+          "label": "A",
+          "text": "The 3BHK is predicted ₹3.80 Lakhs higher on average, holding 1,200 sq ft constant"
+        },
+        {
+          "label": "B",
+          "text": "Both must have identical price since Area matches"
+        },
+        {
+          "label": "C",
+          "text": "3BHK costs ₹4.84L less"
+        },
+        {
+          "label": "D",
+          "text": "Difference is 0.0454 × 3.80"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Holding Area constant at 1,200, stepping Bedrooms by +1 shifts predicted price solely by +b2 = +₹3.80 Lakhs."
+    },
+    {
+      "id": 2,
+      "scenario": "Why did Area's slope decrease from ₹5,477/sqft (SLR) to ₹4,540/sqft (MLR) once Bedrooms entered?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Area and Bedrooms correlate positively, so SLR Area previously absorbed bedroom value that MLR now separates out cleanly"
+        },
+        {
+          "label": "B",
+          "text": "Adding bedrooms broke matrix inversion"
+        },
+        {
+          "label": "C",
+          "text": "Houses got smaller in MLR"
+        },
+        {
+          "label": "D",
+          "text": "Residuals doubled in MLR"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Controlling for positive covariate Bedrooms eliminates omitted-variable upward credit from Area's slope."
+    }
+  ],
+  "labFileName": "worked_example_1_house_price_using_area_and_bedrooms_lab.py",
+  "teacherNote": "Highlight the exact arithmetic of changing BOTH variables (`+300 sq ft` AND `+1 BHK`) vs changing ONE (`+1 BHK at fixed sq ft`) — students ace exam word problems once they see that distinction clearly."
 };
 
-export default Topic9;
+export default function Topic9() {
+  return (
+    <MlrTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

@@ -1,77 +1,31 @@
 """
-=============================================================================
-TOPIC 14: WORKED EXAMPLE 3: SALES PREDICTION FROM ADVERTISING EXPENDITURE
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 3: Sales prediction from advertising expenditure.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 14: Worked Example 3 — Sales Prediction from Advertising Spend
+Computes baseline organic sales, marginal ROAS across mixed units, and diminishing-returns check.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic14LabEngine:
-    """
-    Simulation engine for Worked Example 3: Sales prediction from advertising expenditure in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+ads_k = [12.0, 18.0, 22.0, 30.0, 35.0, 44.0, 50.0, 65.0]
+sales_l = [5.60, 5.85, 6.10, 6.75, 7.10, 7.62, 8.00, 9.10]
+n = len(ads_k)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 3: Sales prediction from advertising expenditure",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+mx, my = sum(ads_k) / n, sum(sales_l) / n
+sxx = sum((x - mx) ** 2 for x in ads_k)
+syy = sum((y - my) ** 2 for y in sales_l)
+sxy = sum((x - mx) * (y - my) for x, y in zip(ads_k, sales_l))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 14)")
-    print("WORKED EXAMPLE 3: SALES PREDICTION FROM ADVERTISING EXPENDITURE")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic14LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+b1 = sxy / sxx
+b0 = my - b1 * mx
+sse = sum((y - (b0 + b1 * x)) ** 2 for x, y in zip(ads_k, sales_l))
+rmse = math.sqrt(sse / n)
+r2 = 1.0 - sse / syy
+roas = b1 * 100.0  # (100,000 INR / 1,000 INR)
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Fitted Equation: Sales(Rs L) = {b0:.3f} + {b1:.4f} * AdSpend(Rs k)")
+print(f"Organic Sales Baseline (at Rs 0 ads): Rs {b0:.2f} Lakhs")
+print(f"Marginal ROAS: Rs {roas:.2f} revenue per Rs 1 ad spend | R^2={r2:.5f} | RMSE=Rs {rmse:.3f}L")
+print()
+gross_margin = 0.25
+net_profit_per_rupee = roas * gross_margin - 1.0
+print(f"At {gross_margin*100:.0f}% gross margin: incremental net profit per Rs 1 ad = Rs {net_profit_per_rupee:+.2f}")
+for bud in [25.0, 55.0]:
+    print(f"  Budget Rs {bud:.0f}k -> Expected Sales = Rs {b0 + b1 * bud:.2f} Lakhs")

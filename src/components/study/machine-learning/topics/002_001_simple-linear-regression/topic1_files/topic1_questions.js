@@ -1,279 +1,159 @@
 /**
  * Topic 1: Regression vs classification
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #1)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q1",
+    "question": "What is the primary difference between regression and classification?",
+    "answer": "Regression predicts continuous numerical quantities on a real number line, whereas classification predicts discrete categorical class labels.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #2)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q2",
+    "question": "Classify these tasks: (a) House price in ₹, (b) Email Spam detection, (c) Daily rainfall in mm.",
+    "answer": "(a) Regression, (b) Classification, (c) Regression.",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #3)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q3",
+    "question": "Which evaluation metric belongs strictly to regression: Accuracy or RMSE?",
+    "answer": "RMSE (Root Mean Squared Error) belongs to regression; Accuracy is designed for discrete class labels.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #4)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q4",
+    "question": "Why does a classifier draw a boundary while regression fits a trend curve?",
+    "answer": "A classifier must divide input space into class regions; regression must estimate the conditional mean value at every input point.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #5)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q5",
+    "question": "Is predicting student GPA (0.00 to 10.00) regression or classification?",
+    "answer": "Regression, because GPA is a continuous quantitative variable with meaningful fractional differences.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #6)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q6",
+    "question": "Is predicting blood group (A, B, AB, O) regression or classification?",
+    "answer": "Multi-class classification, because blood groups are unordered discrete categories.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #7)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q7",
+    "question": "Why is Logistic Regression actually a classification algorithm?",
+    "answer": "Although it fits a linear combination inside the sigmoid function, its output represents class probability and predicts binary/multi-class labels.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #8)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q8",
+    "question": "Can the same dataset support both regression and classification tasks?",
+    "answer": "Yes! In a student dataset, predicting exact marks is regression while predicting 'Pass vs Fail' is classification.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #9)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q9",
+    "question": "Why shouldn't Accuracy be used to judge a salary regressor?",
+    "answer": "Continuous predictions like ₹4,85,120 vs ₹4,85,000 are close in business value yet register 0% exact-match accuracy.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #10)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q10",
+    "question": "What happens when you bin continuous marks into grades before training?",
+    "answer": "You convert a regression problem into classification, losing fine-grained information about whether someone scored 61 or 79 inside Grade B.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #11)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q11",
+    "question": "How does training a regressor first and thresholding afterward often outperform direct binary classification?",
+    "answer": "Continuous targets retain richer gradient signal about margin of safety (e.g. scoring 85 vs 61 both mean Pass, yet contain very different evidence).",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #12)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q12",
+    "question": "Why is fitting Linear Regression to binary targets {0, 1} problematic?",
+    "answer": "Predicted values can fall below 0 or above 1 (violating probability axioms), and extreme high-confidence points shift the slope disproportionately.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #13)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q13",
+    "question": "What loss function replaces MSE in classification?",
+    "answer": "Binary or Categorical Cross-Entropy (Log Loss), which properly penalizes confident wrong probabilities.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #14)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q14",
+    "question": "Where do ordinal variables like {1: Poor, 2: Fair, 3: Good, 4: Excellent} sit?",
+    "answer": "They occupy a middle ground: ordered classes where ordinal classification or regression approximations may be tested depending on spacing assumptions.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #15)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q15",
+    "question": "How do regression trees and classification trees differ in splitting criteria?",
+    "answer": "Regression trees split to minimize leaf variance (MSE), while classification trees split to maximize purity (Gini or Entropy).",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #16)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q16",
+    "question": "Why does linear regression fail catastrophically on nominal multi-class integer IDs {0,1,2}?",
+    "answer": "Minimizing squared error assumes class 1 is literally halfway between class 0 and class 2, injecting artificial ordering.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #17)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q17",
+    "question": "Contrast Mean Absolute Error (MAE) with Cross-Entropy conceptually.",
+    "answer": "MAE measures linear distance on an unbounded numeric axis; Cross-Entropy measures surprise/divergence between categorical probability distributions.",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #18)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q18",
+    "question": "In a medical test, when is a regression prediction safer than a bare classification label?",
+    "answer": "Predicting exact blood glucose level in mg/dL lets clinicians see proximity to danger zones (e.g., 124 vs 180) rather than hiding severity behind 'Diabetic'.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #19)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q19",
+    "question": "Can K-Nearest Neighbors (KNN) perform both regression and classification?",
+    "answer": "Yes — KNN classification takes a majority class vote among k neighbors, while KNN regression averages their continuous target values.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #20)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q20",
+    "question": "What visual plot suits regression vs classification best on a single feature X?",
+    "answer": "A scatter plot (X vs Y) with a fitted line suits regression, while class-colored rugs/boxplots or probability curves suit classification.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #21)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q21",
+    "question": "Explain how Bayes optimal decision theory unifies classification and regression.",
+    "answer": "Both minimize expected loss under posterior P(Y|X): squared loss yields the posterior mean E[Y|X] (regression), while 0-1 loss yields argmax P(Y=c|X) (classification).",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #22)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q22",
+    "question": "Under what noise model does Linear Regression coincide mathematically with Maximum Likelihood?",
+    "answer": "Under Gaussian conditional noise Y | X ~ N(w^T x, σ²), maximizing log-likelihood is strictly equivalent to minimizing Sum of Squared Errors.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #23)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q23",
+    "question": "Compare asymmetric business cost handling in regression vs classification.",
+    "answer": "Classification alters decision probability thresholds or class weights, whereas regression replaces symmetric squared loss with quantile/pinball loss.",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #24)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q24",
+    "question": "Why might converting an imbalanced continuous problem into classification worsen calibration?",
+    "answer": "Rare tail thresholds create severe class imbalance where classifiers bias toward the majority bin unless calibrated.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #25)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #26)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #27)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #28)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #29)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Regression vs classification: What is a critical conceptual principle of Regression vs classification (Concept #30)?",
-    "shortAnswer": "Essential principle of Regression vs classification covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Regression vs classification (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Regression vs classification operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Regression vs classification (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t1-q25",
+    "question": "How does regression calibration differ from classifier probability calibration?",
+    "answer": "Regression checks residual normality/homoscedasticity and coverage of prediction intervals; classifiers verify predicted probabilities match empirical frequencies.",
+    "level": "Advanced"
   }
 ];
 

@@ -1,77 +1,24 @@
 """
-=============================================================================
-TOPIC 15: SHORT QUESTIONS
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Short Questions.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 15: Regression Model Evaluation Master Quiz & Summary Verifier
+Computes Dummy Floor, MAE, MSE, RMSE, WAPE, R^2, Adj_R^2, and MBE across sample predictions.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic15LabEngine:
-    """
-    Simulation engine for Short Questions in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+y_true = [45.0, 52.0, 61.0, 68.0, 79.0, 88.0]
+y_pred = [46.2, 50.8, 62.5, 66.4, 80.5, 86.2]
+n, p = len(y_true), 2
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Short Questions",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+errs = [y - yh for y, yh in zip(y_true, y_pred)]
+mbe = sum(errs) / n
+mae = sum(abs(e) for e in errs) / n
+sse = sum(e * e for e in errs)
+mse = sse / n
+rmse = math.sqrt(mse)
+my = sum(y_true) / n
+tss = sum((y - my) ** 2 for y in y_true)
+r2 = 1.0 - sse / tss
+adj_r2 = 1.0 - ((1.0 - r2) * (n - 1)) / (n - p - 1)
+wape = sum(abs(e) for e in errs) / sum(y_true) * 100.0
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 15)")
-    print("SHORT QUESTIONS")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic15LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Eval Scorecard -> MBE={mbe:+.2f} | MAE={mae:.2f} | MSE={mse:.2f} | RMSE={rmse:.2f} | WAPE={wape:.2f}%")
+print(f"Explained Share -> R^2={r2:.4f} | Adj_R^2={adj_r2:.4f} | RMSE/MAE={rmse/mae:.3f}x")

@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EvalTopicShell from "../../eval/EvalTopicShell";
 import labCode from "./topic9_files/choosing_an_appropriate_regression_metric_lab.py?raw";
 import noteText from "./topic9_files/topic9_note.txt?raw";
 import questions from "./topic9_files/topic9_questions.js";
 
-const Topic9 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Regression Model Evaluation • Topic 9
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Choosing an appropriate regression metric
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Choosing an appropriate regression metric within the comprehensive framework of Regression Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Choosing an appropriate regression metric
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Regression Model Evaluation, choosing an appropriate regression metric establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Choosing an appropriate regression metric Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented choosing an appropriate regression metric models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed choosing an appropriate regression metric pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied choosing an appropriate regression metric algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered choosing an appropriate regression metric classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Choosing an appropriate regression metric
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Choosing an appropriate regression metric
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="choosing_an_appropriate_regression_metric_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Choosing an appropriate regression metric — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Choosing an appropriate regression metric"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 9 Note"
-          downloadFileName="topic9_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Choosing an appropriate regression metric in Regression Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 9,
+  "title": "Choosing an appropriate regression metric",
+  "badgeCategory": "Decision Framework • Aligning Error With Domain Cost",
+  "heroSummary": "There is zero single 'best' metric for all problems. Choosing right means aligning mathematical error behavior (MAE, RMSE, R², Adjusted R², MAPE/RMSLE, Pinball Quantile Loss) with data properties (outliers, zero targets, multi-scale volume) and asymmetric business consequences.",
+  "kpis": [
+    {
+      "label": "Outlier Noise",
+      "value": "MAE / MedAE",
+      "sub": "Protects median trend"
+    },
+    {
+      "label": "Costly Spikes",
+      "value": "RMSE / MSE",
+      "sub": "Penalizes big misses"
+    },
+    {
+      "label": "Relative %",
+      "value": "MAPE / RMSLE",
+      "sub": "Watch zero-target traps!"
+    },
+    {
+      "label": "Feature Compare",
+      "value": "Adj R² / CV RMSE",
+      "sub": "Avoids noise inflation"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Questions Decide the Ideal Evaluation Metric?",
+      "body": "Ask four crisp questions before scoring any model: (1) Are there severe outlier rows we want ignored vs punished? (2) Do stakeholders understand original ₹ units better than % variance? (3) Do targets span orders of magnitude (₹100 vs ₹10,00,000)? (4) Are under-prediction and over-prediction equally costly?"
+    },
+    {
+      "heading": "Why Is Blindly Picking One Default Metric Dangerous?",
+      "body": "Using MAPE on daily product demand crashes into infinity on 0-sale days! Using MSE on raw uncleaned house data distorts model choice toward fitting one typo mansion! Using raw R² crowns bloated noise-heavy feature sets!"
+    },
+    {
+      "heading": "How Do Specialized Metrics (RMSLE, WAPE, Pinball) Fill Gaps?",
+      "body": "RMSLE evaluates proportional fold-errors cleanly even near zeros (`ln(1+y)`). WAPE (`Σ|e| / Σ|y|`) stabilizes aggregate relative error without exploding on single zero days. Pinball loss handles asymmetric buffering (e.g. 90th-percentile inventory safety stock)."
+    },
+    {
+      "heading": "When Should You Combine a Metric Suite?",
+      "body": "In serious ML dashboards, track ONE primary selection KPI (e.g. CV Test RMSE or MAE matching business risk) paired with TWO sanity companions (Adjusted/Test R² and signed Mean Bias Error)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🧰",
+      "title": "Right Tool for the Terrain",
+      "text": "A caliper measures watch gears (MAE precision), a radar gun catches dangerous overspeed spikes (RMSE), and a fuel gauge reports % efficiency (WAPE/R²)."
+    },
+    {
+      "icon": "💥",
+      "title": "Zero-Division Landmine in MAPE",
+      "text": "Dividing `|0 - 5| / 0` turns a trivial 5-unit forecast miss on a zero-order SKU into INFINITY% — wiping out averages cleanly fixed by WAPE or RMSLE."
+    },
+    {
+      "icon": "⚖️",
+      "title": "Asymmetric Inventory Scale (Pinball Quantile)",
+      "text": "Running out of blood-bank supplies (under-predicting) costs far more than keeping slight extra stock (over-predicting) — shifting the target from median 50% up toward 90% quantile."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Domain Situation",
+      "Recommended Metric",
+      "Why Others Struggle"
+    ],
+    "rows": [
+      [
+        "Clean normal errors, big misses costly",
+        "RMSE (+ Test R²)",
+        "MAE under-weights rare large errors"
+      ],
+      [
+        "Frequent outliers / heavy target skew",
+        "MAE or MedAE (+ Huber loss)",
+        "MSE/RMSE hijacked quadratically by extreme tails"
+      ],
+      [
+        "Comparing models with different feature counts p",
+        "Adjusted R² / Test CV RMSE",
+        "Plain R² rises falsely on noise columns"
+      ],
+      [
+        "Multi-scale stores (₹500 kiosk to ₹50L mall)",
+        "WAPE or RMSLE (or MAPE if y > 0 strictly)",
+        "Raw MAE/RMSE dominated purely by giant malls"
+      ],
+      [
+        "Zero values common + proportional scale",
+        "RMSLE or WAPE",
+        "MAPE explodes dividing by actual y = 0!"
+      ],
+      [
+        "Asymmetric stockout vs holding cost",
+        "Quantile (Pinball) Loss τ",
+        "Symmetric MAE/RMSE treats +e and -e equally"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "MAPE (Mean Absolute Percentage Error)",
+      "definition": "(100/n) · Σ |y_i - ŷ_i| / |y_i| expressing relative percentage error.",
+      "relevance": "Explodes on y_i = 0 and penalizes over-prediction asymmetrically harder than under-prediction (predicting 100 for 50 = 100%, predicting 50 for 100 = 50%!)."
+    },
+    {
+      "term": "WAPE (Weighted Absolute Percentage Error)",
+      "definition": "Σ |y_i - ŷ_i| / Σ |y_i| weighting each miss by true volume share.",
+      "relevance": "Fixes both MAPE zero-division AND tiny-item percentage explosions!"
+    },
+    {
+      "term": "RMSLE (Root Mean Squared Log Error)",
+      "definition": "sqrt( (1/n) · Σ [ln(1 + ŷ_i) - ln(1 + y_i)]² ).",
+      "relevance": "Measures multiplicative ratio error symmetrically cleanly for positive targets including 0."
+    },
+    {
+      "term": "Metric Alignment Rule",
+      "definition": "Matching training optimization objective (e.g., L2 vs L1 vs Huber) with downstream evaluation KPI.",
+      "relevance": "Training on MSE while judging purely on MAE leaves performance on the table (especially under skewed targets!)."
+    }
+  ],
+  "studioMode": "r2_and_metric_selector",
+  "formulas": [
+    {
+      "name": "WAPE vs MAPE Safe Aggregate Ratio",
+      "equation": "MAPE = (1/n)·Σ |e_i / y_i|   vs   WAPE = Σ|e_i| / Σ|y_i|",
+      "notes": "Always prefer WAPE over row-wise MAPE across retail SKUs with quiet zero-order days!"
+    },
+    {
+      "name": "RMSLE Safe Non-Negative Form",
+      "equation": "RMSLE = sqrt( (1/n) · Σ [ ln(1 + max(0, ŷ_i)) - ln(1 + y_i) ]² )",
+      "notes": "Handles y_i = 0 cleanly via `ln(1 + y)` while evaluating relative growth ratios."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Grocery Warehouse SKUs",
+      "title": "Why MAPE Broke on Low-Volume Items While WAPE Worked",
+      "detail": "Slow-moving spices sold 1 pack/day and sometimes 0 packs/day; predicting 1 pack on a 0-sale day triggered infinite MAPE across the dashboard! Switching to WAPE cleanly scored aggregate warehouse error at 6.4%."
+    },
+    {
+      "location": "Bengal Weather & Cyclone Forecast Desk",
+      "title": "RMSE & Pinball Loss for Extreme Peak Preparedness",
+      "detail": "Standard MAE understated peak wind spikes; pairing RMSE with 90th-percentile quantile forecasting kept disaster alerts properly calibrated."
+    }
+  ],
+  "pitfalls": [
+    "Choosing MAPE automatically without checking whether actual Y contains 0 or near-zero numbers (e.g. 0.01!).",
+    "Comparing models across differing target transforms using raw metrics (`RMSE of ln(y)` vs `RMSE of y`).",
+    "Selecting models via Test Set scores across dozens of metric variations rather than fixing ONE primary business KPI pre-experiment."
+  ],
+  "bestPractices": [
+    "Document primary metric choice and justification BEFORE running hyperparameter search.",
+    "Always pair a primary scale-metric (RMSE/MAE/WAPE) with residual plot audit and signed MBE bias check.",
+    "Avoid row-wise MAPE on intermittent zero-heavy data; choose WAPE or RMSLE cleanly."
+  ],
+  "hintPrompt": "Suppose SKU A actually sold 1 unit and you predicted 3 units (error = 2, APE = 200%!). SKU B sold 1,000 units and you predicted 950 (error = 50, APE = 5%!). Notice how row-wise MAPE averages to (200+5)/2 = 102.5%! What does WAPE report instead (`(2+50)/(1+1000)`)?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "An e-commerce demand dataset contains 1,000 products where 15% of SKUs record actual sales = 0 on normal weekdays. Which relative error metric avoids zero-division crashes cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "WAPE (Σ|e_i| / Σ|y_i|) or RMSLE"
+        },
+        {
+          "label": "B",
+          "text": "Standard row-wise MAPE"
+        },
+        {
+          "label": "C",
+          "text": "Pure Mean Signed Error"
+        },
+        {
+          "label": "D",
+          "text": "Zero-baseline MSE"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Row-wise MAPE divides by zero on y_i = 0; WAPE aggregates total absolute error over total positive demand volume."
+    },
+    {
+      "id": 2,
+      "scenario": "Two models compare 2 predictors vs 8 predictors on n = 30 houses. Which metric correctly guards against useless noise variables?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Held-out K-Fold Test RMSE or Adjusted R²"
+        },
+        {
+          "label": "B",
+          "text": "Plain training R²"
+        },
+        {
+          "label": "C",
+          "text": "Training SSE alone"
+        },
+        {
+          "label": "D",
+          "text": "Training Mean Bias Error"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Out-of-sample CV RMSE and parameter-penalized Adjusted R² prevent random columns from winning falsely."
+    }
+  ],
+  "labFileName": "choosing_an_appropriate_regression_metric_lab.py",
+  "teacherNote": "Have students contrast MAPE vs WAPE on `[1 vs 3]` and `[1000 vs 950]` inside `choosing_an_appropriate_regression_metric_lab.py` — that 2-row arithmetic shocks everyone into valuing WAPE immediately!"
 };
 
-export default Topic9;
+export default function Topic9() {
+  return (
+    <EvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

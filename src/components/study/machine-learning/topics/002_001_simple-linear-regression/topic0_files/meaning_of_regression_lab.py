@@ -1,77 +1,36 @@
 """
-=============================================================================
-TOPIC 0: MEANING OF REGRESSION
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Meaning of regression.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 0: Meaning of Regression — Pure Python Exploration
+Demonstrates signal + noise and variance reduction over mean baseline.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def mean(vals):
+    return sum(vals) / len(vals)
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Meaning of regression in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def fit_trend(x_vals, y_vals):
+    mx, my = mean(x_vals), mean(y_vals)
+    num = sum((x - mx) * (y - my) for x, y in zip(x_vals, y_vals))
+    den = sum((x - mx) ** 2 for x in x_vals)
+    slope = num / den
+    intercept = my - slope * mx
+    return intercept, slope
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Meaning of regression",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Study hours (X) vs Exam marks (Y) — Barrackpore cohort
+students = ["Mamata", "Susmita", "Debangshu", "Swadeep", "Abhronila", "Tuhina", "Mahima"]
+hours = [2.0, 3.5, 4.5, 5.5, 6.5, 8.0, 9.0]
+marks = [42.0, 51.0, 58.0, 66.0, 72.0, 84.0, 89.0]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("MEANING OF REGRESSION")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+y_bar = mean(marks)
+b0, b1 = fit_trend(hours, marks)
 
-if __name__ == "__main__":
-    run_laboratory()
+tss = sum((y - y_bar) ** 2 for y in marks)
+sse = sum((y - (b0 + b1 * x)) ** 2 for x, y in zip(hours, marks))
+explained_pct = (1.0 - sse / tss) * 100.0
+
+print(f"Naive baseline (predict mean y_bar): {y_bar:.2f} marks | TSS = {tss:.2f}")
+print(f"Regression rule: Marks = {b0:.2f} + {b1:.2f} * Hours | SSE = {sse:.2f}")
+print(f"Uncertainty reduced by regression: {explained_pct:.2f}%")
+print()
+
+for name, x, y in zip(students, hours, marks):
+    pred = b0 + b1 * x
+    print(f"{name:<10} | Hours={x:4.1f} | Actual={y:5.1f} | Expected={pred:5.2f} | Diff={y - pred:+5.2f}")

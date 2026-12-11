@@ -1,77 +1,33 @@
 """
-=============================================================================
-TOPIC 10: FITTING A REGRESSION LINE
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Fitting a regression line.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 10: Fitting a Regression Line — Closed-Form OLS vs Standardized Gradient Descent
+Demonstrates exact S_xy / S_xx fitting AND iterative Gradient Descent convergence.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+xs = [800.0, 1000.0, 1200.0, 1400.0, 1600.0, 1800.0]
+ys = [36.0, 43.0, 49.0, 58.0, 65.0, 72.0]  # Flat price (Lakhs) vs Area (sq ft)
+n = len(xs)
 
-class Topic10LabEngine:
-    """
-    Simulation engine for Fitting a regression line in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# 1. Exact Closed-Form OLS
+mx, my = sum(xs) / n, sum(ys) / n
+sxx = sum((x - mx) ** 2 for x in xs)
+sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+b1_ols = sxy / sxx
+b0_ols = my - b1_ols * mx
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Fitting a regression line",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# 2. Gradient Descent on standardized predictor z = (x - mx) / sx
+sx = (sxx / n) ** 0.5
+zs = [(x - mx) / sx for x in xs]
+w0, w1 = 0.0, 0.0
+lr = 0.1
+for epoch in range(150):
+    errs = [y - (w0 + w1 * z) for y, z in zip(ys, zs)]
+    w0 += lr * (2.0 / n) * sum(errs)
+    w1 += lr * (2.0 / n) * sum(e * z for e, z in zip(errs, zs))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 10)")
-    print("FITTING A REGRESSION LINE")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic10LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Convert standardized GD weights back to original sq ft coordinates
+b1_gd = w1 / sx
+b0_gd = w0 - b1_gd * mx
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Exact Closed-Form : Price = {b0_ols:.5f} + {b1_ols:.6f} * Area")
+print(f"Gradient Descent  : Price = {b0_gd:.5f} + {b1_gd:.6f} * Area")
+print(f"Slope Difference  : {abs(b1_ols - b1_gd):.2e}")

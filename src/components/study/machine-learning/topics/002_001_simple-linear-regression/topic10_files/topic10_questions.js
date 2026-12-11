@@ -1,279 +1,159 @@
 /**
  * Topic 10: Fitting a regression line
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Authentic Graded Assessment Questions
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #1)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q1",
+    "question": "What are the five sequential steps to fit an SLR line using centered deviations?",
+    "answer": "Find x̄ & ȳ, compute (x - x̄) and (y - ȳ), sum S_xx and S_xy, solve b1 = S_xy / S_xx, and compute b0 = ȳ - b1·x̄.",
+    "level": "Basic"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #2)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q2",
+    "question": "Write the algebraic formulas for S_xx and S_xy.",
+    "answer": "S_xx = Σ(x_i - x̄)² and S_xy = Σ(x_i - x̄)(y_i - ȳ).",
+    "level": "Basic"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #3)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q3",
+    "question": "What built-in arithmetic check confirms your centered deviation columns before multiplying?",
+    "answer": "Both Σ(x_i - x̄) and Σ(y_i - ȳ) MUST equal 0.",
+    "level": "Basic"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #4)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q4",
+    "question": "What happens if S_xx equals 0 while trying to fit a regression line?",
+    "answer": "All x_i are identical, so the slope b1 = S_xy / 0 is undefined — you cannot determine a tilt from a single X.",
+    "level": "Basic"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #5)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q5",
+    "question": "What is the time complexity of fitting Simple Linear Regression analytically on n rows?",
+    "answer": "Linear O(n) time — just two fast sums over the dataset.",
+    "level": "Basic"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #6)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q6",
+    "question": "Why is closed-form OLS normally chosen over Gradient Descent for single-feature datasets?",
+    "answer": "It produces the exact optimal minimum in one pass without choosing learning rates or iteration counts.",
+    "level": "Basic"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #7)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q7",
+    "question": "In Python's scikit-learn, what does `model.fit(X_train, y_train)` compute for SLR?",
+    "answer": "It learns and stores `model.intercept_` (b0) and `model.coef_[0]` (b1) exclusively from the training array.",
+    "level": "Basic"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #8)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q8",
+    "question": "Why must `X` passed to `LinearRegression().fit(X, y)` in scikit-learn be 2D (`(n, 1)`) rather than 1D `(n,)`?",
+    "answer": "Because scikit-learn enforces a consistent `(n_samples, n_features)` matrix interface across both Simple and Multiple regression.",
+    "level": "Basic"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #9)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q9",
+    "question": "What happens during Gradient Descent if learning rate α is far too small?",
+    "answer": "Convergence becomes painfully slow, failing to reach the bottom within finite epochs.",
+    "level": "Basic"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #10)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q10",
+    "question": "What happens during Gradient Descent if learning rate α is too large?",
+    "answer": "Updates leap back and forth across the SSE bowl and diverge rapidly toward infinity.",
+    "level": "Basic"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #11)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q11",
+    "question": "Why does standardizing X before Gradient Descent dramatically stabilize fitting?",
+    "answer": "Rescaling X to mean 0 and unit variance balances curvature across b0 and b1 so the bowl becomes circular rather than a sharp canyon.",
+    "level": "Intermediate"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #12)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q12",
+    "question": "After fitting on standardized z = (x - x̄)/s_x to obtain (w0, w1), how do you recover original-unit parameters (b0, b1)?",
+    "answer": "b1 = w1 / s_x and b0 = w0 - b1·x̄.",
+    "level": "Intermediate"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #13)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q13",
+    "question": "Can SSE itself be calculated quickly from S_yy, b1, and S_xy without computing every residual first?",
+    "answer": "Yes! Algebraic shortcut: SSE = S_yy - b1·S_xy.",
+    "level": "Intermediate"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #14)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q14",
+    "question": "Why should missing values (NaN) and duplicate corrupted records be addressed BEFORE fitting OLS?",
+    "answer": "Closed-form sums immediately become NaN or skewed if missing markers (like -999) enter S_xy and S_xx uncleaned.",
+    "level": "Intermediate"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #15)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q15",
+    "question": "How do you avoid data leakage when fitting and scaling on train vs test splits?",
+    "answer": "Compute training x̄_train and s_train ONLY on train rows, fit the line on train, and apply identical scaling/formula to untouched test rows.",
+    "level": "Intermediate"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #16)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q16",
+    "question": "When does Welford's one-pass variance/covariance algorithm matter while fitting?",
+    "answer": "In streaming systems where datasets cannot be loaded into RAM twice to compute x̄ before deviations.",
+    "level": "Intermediate"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #17)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q17",
+    "question": "What is Mini-Batch Gradient Descent vs Batch Gradient Descent?",
+    "answer": "Batch sums gradients over all n points per step (exact deterministic path); Mini-batch uses small random slices (faster per update for massive datasets).",
+    "level": "Intermediate"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #18)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q18",
+    "question": "Why can raw-sum shortcut Σx² - (Σx)²/n fail catastrophically on 4-digit years like [2021, 2022, 2023] in single-precision floats?",
+    "answer": "Because Σx² (~2.45e7) nearly equals (Σx)²/n, leaving very few accurate mantissa digits after subtraction.",
+    "level": "Intermediate"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #19)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q19",
+    "question": "How many data points minimum are needed to fit a line vs evaluate error variance?",
+    "answer": "2 distinct-X points determine a line uniquely, while >= 3 points are needed so degrees of freedom n - 2 >= 1.",
+    "level": "Intermediate"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #20)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q20",
+    "question": "Verify mathematically: does reversing row order change fitted parameters b0 and b1?",
+    "answer": "No! Summation Σ is commutative, so row ordering leaves closed-form OLS completely unchanged.",
+    "level": "Intermediate"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #21)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q21",
+    "question": "Express the theoretical maximum stable learning rate α_max for Batch Gradient Descent on MSE.",
+    "answer": "Stability requires α < 2 / λ_max( (2/n) X^T X ), which equals n / ||X||_2²; standardizing X sets eigenvalues cleanly near 1.",
+    "level": "Advanced"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #22)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q22",
+    "question": "Contrast QR decomposition vs normal equations (X^T X)^{-1} X^T y in numerical libraries like `numpy.linalg.lstsq`.",
+    "answer": "Forming X^T X squares the condition number κ(X) → κ(X)², risking precision loss; QR / SVD works directly at κ(X) for superior stability.",
+    "level": "Advanced"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #23)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q23",
+    "question": "Show how online recursive least squares (RLS) updates b1 cleanly when one new row arrives without refitting from scratch.",
+    "answer": "Maintaining running n, x̄, ȳ, S_xx, S_xy lets exact OLS parameters update in O(1) per arriving point!",
+    "level": "Advanced"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #24)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q24",
+    "question": "If a model is fit via SGD with early stopping before convergence, what statistical trade-off occurs?",
+    "answer": "Weights stay shrunk slightly toward initialization (implicit L2-like regularization), reducing variance at the price of small shrinkage bias.",
+    "level": "Advanced"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #25)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #26)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #27)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #28)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #29)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Fitting a regression line: What is a critical conceptual principle of Fitting a regression line (Concept #30)?",
-    "shortAnswer": "Essential principle of Fitting a regression line covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Fitting a regression line (Simple Linear Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Fitting a regression line operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Fitting a regression line (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "slr-t10-q25",
+    "question": "Prove the analytical shortcut SSE = S_yy - b1·S_xy.",
+    "answer": "SSE = Σ[(y_i - ȳ) - b1(x_i - x̄)]² = S_yy - 2b1·S_xy + b1²·S_xx; substituting b1·S_xx = S_xy yields S_yy - b1·S_xy.",
+    "level": "Advanced"
   }
 ];
 

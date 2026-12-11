@@ -1,77 +1,28 @@
 """
-=============================================================================
-TOPIC 10: WORKED EXAMPLE 1: MANUAL MAE CALCULATION
-Module: Regression Model Evaluation (Slug: 002_003_regression-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: Manual MAE calculation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 10: Worked Example 1 — Manual MAE Step-by-Step Verification
+Prints the full formatted 5-row calculation table verifying MAE = 2.80 marks and dummy comparison.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+students = ["Susmita", "Debangshu", "Mamata", "Abhronila", "Tuhina"]
+actual   = [62.0, 74.0, 68.0, 85.0, 91.0]
+pred     = [60.0, 77.0, 65.0, 89.0, 89.0]
+n = len(actual)
 
-class Topic10LabEngine:
-    """
-    Simulation engine for Worked Example 1: Manual MAE calculation in Regression Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+abs_sum = 0.0
+signed_sum = 0.0
+print("Student    | Actual | Pred | Signed e | Abs |e|")
+print("-" * 48)
+for name, y, yp in zip(students, actual, pred):
+    e = y - yp
+    ae = abs(e)
+    signed_sum += e
+    abs_sum += ae
+    print(f"{name:<10} | {y:6.1f} | {yp:4.1f} | {e:+8.1f} | {ae:7.1f}")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: Manual MAE calculation",
-            "module": "Regression Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+mae = abs_sum / n
+med_y = sorted(actual)[n // 2]
+dummy_mae = sum(abs(y - med_y) for y in actual) / n
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 10)")
-    print("WORKED EXAMPLE 1: MANUAL MAE CALCULATION")
-    print("Module: Regression Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic10LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+print("-" * 48)
+print(f"Sums: Signed = {signed_sum:+.1f} | Abs Total = {abs_sum:.1f}")
+print(f"Manual MAE = {abs_sum:.1f} / {n} = {mae:.2f} marks (vs Median Dummy MAE = {dummy_mae:.2f} marks)")

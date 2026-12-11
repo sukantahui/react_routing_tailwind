@@ -1,77 +1,38 @@
 """
-=============================================================================
-TOPIC 12: WORKED EXAMPLE 1: SALARY PREDICTION FROM EXPERIENCE
-Module: Simple Linear Regression (Slug: 002_001_simple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: Salary prediction from experience.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 12: Worked Example 1 — Salary Prediction from Experience (INR Lakhs)
+Complete step-by-step arithmetic ledger, OLS fit, residual audit, and new predictions.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic12LabEngine:
-    """
-    Simulation engine for Worked Example 1: Salary prediction from experience in Simple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+exp = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0]
+ctc = [3.4, 4.1, 4.9, 5.8, 6.4, 7.2, 8.9, 10.5]
+n = len(exp)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: Salary prediction from experience",
-            "module": "Simple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+mx = sum(exp) / n
+my = sum(ctc) / n
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 12)")
-    print("WORKED EXAMPLE 1: SALARY PREDICTION FROM EXPERIENCE")
-    print("Module: Simple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic12LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+sxx = sum((x - mx) ** 2 for x in exp)
+syy = sum((y - my) ** 2 for y in ctc)
+sxy = sum((x - mx) * (y - my) for x, y in zip(exp, ctc))
 
-if __name__ == "__main__":
-    run_laboratory()
+b1 = sxy / sxx
+b0 = my - b1 * mx
+
+print(f"n={n} | Mean Exp (x_bar) = {mx:.3f} yrs | Mean CTC (y_bar) = Rs {my:.3f}L")
+print(f"S_xx = {sxx:.4f} | S_xy = {sxy:.4f} | S_yy = {syy:.4f}")
+print(f"Fitted Equation: CTC_hat(Rs L) = {b0:.4f} + {b1:.4f} * Exp")
+print()
+print("Row-by-row Calculation & Residual Audit:")
+sse = 0.0
+for x, y in zip(exp, ctc):
+    yh = b0 + b1 * x
+    e = y - yh
+    sse += e * e
+    print(f"  Exp={x:4.1f} | Actual={y:5.2f}L | Pred={yh:5.2f}L | e={e:+6.3f}L")
+
+rmse = math.sqrt(sse / n)
+r2 = 1.0 - sse / syy
+print()
+print(f"SSE = {sse:.5f} | RMSE = Rs {rmse:.4f}L | R^2 = {r2:.5f}")
+for test_exp in [4.5, 7.0]:
+    print(f"Forecast at {test_exp} yrs: Rs {b0 + b1 * test_exp:.2f} Lakhs [INTERPOLATION]")

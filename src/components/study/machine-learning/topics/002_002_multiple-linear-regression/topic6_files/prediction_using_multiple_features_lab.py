@@ -1,77 +1,63 @@
 """
-=============================================================================
-TOPIC 6: PREDICTION USING MULTIPLE FEATURES
-Module: Multiple Linear Regression (Slug: 002_002_multiple-linear-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Prediction using multiple features.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 6: Prediction Using Multiple Features & Hidden Extrapolation Leverage Check
+Demonstrates point forecasts, 95% Prediction Interval SE, and joint ellipsoid check h_new > h_max.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic6LabEngine:
-    """
-    Simulation engine for Prediction using multiple features in Multiple Linear Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def mat_T(A):
+    return [[A[r][c] for r in range(len(A))] for c in range(len(A[0]))]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Prediction using multiple features",
-            "module": "Multiple Linear Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def mat_mul(A, B):
+    return [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 6)")
-    print("PREDICTION USING MULTIPLE FEATURES")
-    print("Module: Multiple Linear Regression")
-    print("=" * 80)
-    
-    lab = Topic6LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def mat_inv(M):
+    m = len(M)
+    aug = [M[i][:] + [1.0 if i == j else 0.0 for j in range(m)] for i in range(m)]
+    for col in range(m):
+        piv = max(range(col, m), key=lambda r: abs(aug[r][col]))
+        aug[col], aug[piv] = aug[piv], aug[col]
+        div = aug[col][col]
+        for j in range(2*m):
+            aug[col][j] /= div
+        for r in range(m):
+            if r != col:
+                fac = aug[r][col]
+                for j in range(2*m):
+                    aug[r][j] -= fac * aug[col][j]
+    return [row[m:] for row in aug]
 
-if __name__ == "__main__":
-    run_laboratory()
+# Diagonal training cloud: small flats=2BHK, medium=3BHK, big=4BHK
+rows = [
+    (850, 2, 42.0), (980, 2, 47.5), (1180, 3, 59.0), (1120, 2, 53.5),
+    (1380, 3, 69.0), (1620, 4, 84.5), (1480, 3, 73.5), (1750, 4, 90.0),
+]
+n, p = len(rows), 2
+X = [[1.0, r[0], r[1]] for r in rows]
+y = [[r[2]] for r in rows]
+
+Xt = mat_T(X)
+inv_XtX = mat_inv(mat_mul(Xt, X))
+beta = [r[0] for r in mat_mul(inv_XtX, mat_mul(Xt, y))]
+
+sse = sum((y[i][0] - sum(X[i][j]*beta[j] for j in range(p+1)))**2 for i in range(n))
+s_e = math.sqrt(sse / (n - p - 1))
+
+def leverage(xv):
+    tmp = [sum(inv_XtX[r][c]*xv[c] for c in range(p+1)) for r in range(p+1)]
+    return sum(xv[r]*tmp[r] for r in range(p+1))
+
+h_max = max(leverage(xv) for xv in X)
+print(f"Training Max Leverage h_max = {h_max:.4f} | Residual s_e = Rs {s_e:.3f}L")
+print()
+
+queries = [
+    ("Normal 1250 sqft 3BHK", [1.0, 1250, 3]),
+    ("Odd 880 sqft 4BHK (inside marginal min/max!)", [1.0, 880, 4]),
+    ("Far 2500 sqft 5BHK (obvious edge)", [1.0, 2500, 5]),
+]
+for label, xq in queries:
+    yhat = sum(xq[j]*beta[j] for j in range(p+1))
+    hq = leverage(xq)
+    se_pi = s_e * math.sqrt(1.0 + hq)
+    flag = "SAFE JOINT INTERP" if hq <= h_max else "HIDDEN/JOINT EXTRAPOLATION ALERT"
+    print(f"{label:<45} | Pred=Rs {yhat:5.2f}L | h_new={hq:.3f} | PI_SE=Rs {se_pi:.2f}L | [{flag}]")
