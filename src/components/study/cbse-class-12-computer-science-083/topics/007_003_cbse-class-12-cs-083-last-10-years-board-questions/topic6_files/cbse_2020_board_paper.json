@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2020",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2020 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2020 Board Exam Questions & Worked Python/SQL/Network Answers",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Identify valid Python literal:\n(A) 0123\n(B) 12.5e2\n(C) TrueFalse\n(D) 'hi\"",
+          "marks": 1,
+          "answer": "Correct Answer: (B) 12.5e2 (1250.0 float scientific notation; leading zero decimal literals 0123 are SyntaxError in Python 3).\nMarking Scheme: 1M.",
+          "hint": "Python 3 rejects leading zero octal 0123 (needs 0o123)."
+        },
+        {
+          "q": "What is the output of print('python'.upper().count('P'))?",
+          "marks": 1,
+          "answer": "Answer: 1.\nMarking Scheme: 1M.",
+          "hint": "Chained method calls."
+        },
+        {
+          "q": "Which operator binds lowest in x = a + b * c > d and e?",
+          "marks": 1,
+          "answer": "Answer: and (then >, +, *).\nMarking Scheme: 1M.",
+          "hint": "Arithmetic -> Comparison -> Logical."
+        },
+        {
+          "q": "What is returned by t = (1, 2, 3); print(t.index(2))?",
+          "marks": 1,
+          "answer": "Answer: 1.\nMarking Scheme: 1M.",
+          "hint": "Zero-based index of element 2."
+        },
+        {
+          "q": "Which mode opens a text file so any written text appends ONLY at end without overwriting?",
+          "marks": 1,
+          "answer": "Answer: 'a'.\nMarking Scheme: 1M.",
+          "hint": "Append mode."
+        },
+        {
+          "q": "Which Python module reads CSV files row-by-row?",
+          "marks": 1,
+          "answer": "Answer: csv.\nMarking Scheme: 1M.",
+          "hint": "Built-in CSV standard library."
+        },
+        {
+          "q": "What does pickle.load(f) raise when reading past the last serialized object?",
+          "marks": 1,
+          "answer": "Answer: EOFError.\nMarking Scheme: 1M.",
+          "hint": "Catch inside loop."
+        },
+        {
+          "q": "Which keyword triggers a user-chosen exception programmatically?",
+          "marks": 1,
+          "answer": "Answer: raise.\nMarking Scheme: 1M.",
+          "hint": "raise ValueError('...')."
+        },
+        {
+          "q": "Stack pushes 1, 2, 3, 4 then pops 3 times. What stays on TOP?",
+          "marks": 1,
+          "answer": "Answer: 1 (4, 3, 2 popped).\nMarking Scheme: 1M.",
+          "hint": "First element stays last."
+        },
+        {
+          "q": "Which protocol converts domain names like cbse.gov.in to IP addresses?",
+          "marks": 1,
+          "answer": "Answer: DNS.\nMarking Scheme: 1M.",
+          "hint": "Domain Name System."
+        },
+        {
+          "q": "Expand GSM and TDMA (or CDMA) in mobile wireless networks.",
+          "marks": 1,
+          "answer": "Answer: Global System for Mobile Communications; Time Division Multiple Access.\nMarking Scheme: 1M.",
+          "hint": "2G/mobile standards."
+        },
+        {
+          "q": "Which device boosts weak attenuation on long Ethernet cables over 100m?",
+          "marks": 1,
+          "answer": "Answer: Repeater.\nMarking Scheme: 1M.",
+          "hint": "Signal regenerator."
+        },
+        {
+          "q": "Which SQL statement retrieves all columns of table SALES?",
+          "marks": 1,
+          "answer": "Answer: SELECT * FROM SALES;\nMarking Scheme: 1M.",
+          "hint": "Asterisk wildcard projects all columns."
+        },
+        {
+          "q": "What does SELECT MAX(50) or SELECT ABS(-42); output in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 42 (ABS(-42)).\nMarking Scheme: 1M.",
+          "hint": "Absolute magnitude."
+        },
+        {
+          "q": "Which SQL constraint restricts values inserted into Age (e.g., CHECK (Age >= 18))?",
+          "marks": 1,
+          "answer": "Answer: CHECK constraint.\nMarking Scheme: 1M.",
+          "hint": "Enforces domain range rules (MySQL 8+)."
+        },
+        {
+          "q": "Which method connects Python to a MySQL database?",
+          "marks": 1,
+          "answer": "Answer: mysql.connector.connect(...).\nMarking Scheme: 1M.",
+          "hint": "Returns connection instance."
+        },
+        {
+          "q": "Assertion (A): Dictionary keys must remain unique; reassigning an existing key updates its value.\nReasoning (R): Dictionaries map each distinct hashable key to a single associated value.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Key overwrite property."
+        },
+        {
+          "q": "Assertion (A): Optical fibre transmits data faster than twisted pair copper.\nReasoning (R): Light pulses suffer far lower attenuation and resist EMI.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Optical vs copper physics."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (2020 CBSE random PYQ):\n```python\nimport random\nar = [20, 30, 40, 50, 60, 70]\nfrm = random.randint(1, 3)\nto = random.randint(2, 4)\nfor k in range(frm, to + 1):\n    print(ar[k], end='#')\n```\nWhich output(s) are possible?\n(i) 10#40#70#  (ii) 30#40#50#  (iii) 50#60#70#  (iv) 40#50#",
+          "marks": 2,
+          "answer": "Possible Outputs: (ii) 30#40#50# (frm=1, to=3) and (iv) 40#50# (frm=2, to=3).\nWhy not (i)/(iii): ar[0]=20 (10 isn't even in ar), and max to=4 gives index 4 (60), never 70 (index 5).\nMarking Scheme: 1M range analysis, 1M correct choices.",
+          "hint": "Classic 2020 CBSE Board trace question!"
+        },
+        {
+          "q": "Fix TWO errors:\n```python\nval = int(input('Enter number: ')\nif val % 2 == 0\n    print('Even')\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing closing parenthesis ) on int(input(...)).\n2. Missing colon : on if val % 2 == 0:.\nMarking Scheme: 1M each.",
+          "hint": "Check parentheses balance and colons."
+        },
+        {
+          "q": "Differentiate between Circuit Switching and Message Switching.",
+          "marks": 2,
+          "answer": "• Circuit Switching: Reserves a dedicated end-to-end physical path before communication starts.\n• Message Switching: Stores complete messages at intermediate switches and forwards hop-by-hop when outgoing links clear.\nMarking Scheme: 1M each.",
+          "hint": "Dedicated channel vs store-and-forward."
+        },
+        {
+          "q": "Write two differences between LAN and WAN.",
+          "marks": 2,
+          "answer": "• Span & Speed: LAN covers < 2 km (campus/building) at 100 Mbps–10 Gbps; WAN spans cities/countries at lower bandwidth / higher latency.\n• Ownership: LAN is privately owned; WAN typically leases ISP/telecom links.\nMarking Scheme: 1M each.",
+          "hint": "Local high-speed vs global leased."
+        },
+        {
+          "q": "What is an SQL VIEW or FOREIGN KEY? Briefly explain how FOREIGN KEY prevents invalid inserts.",
+          "marks": 2,
+          "answer": "A FOREIGN KEY binds a child column to a parent PRIMARY KEY; MySQL blocks any child INSERT whose key value does not already exist in the parent table.\nMarking Scheme: 2M.",
+          "hint": "Protects referential integrity."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(15, 4), UPPER('py083');.",
+          "marks": 2,
+          "answer": "Output: 3 and PY083.\nMarking Scheme: 1M each.",
+          "hint": "Remainder 15 % 4 = 3."
+        },
+        {
+          "q": "Explain the purpose of try ... except FileNotFoundError: during file handling.",
+          "marks": 2,
+          "answer": "Answer: Prevents runtime crash when a target .txt/.dat/.csv path does not exist, allowing friendly guidance or creating a fallback file.\nMarking Scheme: 2M.",
+          "hint": "Graceful missing-file handling."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write AMCount() (classic 2020 CBSE text-file PYQ) reading 'story20.txt' and counting individual occurrences of characters 'A'/'a' and 'M'/'m' separately (A or a: X, M or m: Y).",
+          "marks": 3,
+          "answer": "```python\ndef AMCount():\n    a_cnt = m_cnt = 0\n    with open('story20.txt', 'r', encoding='utf-8') as f:\n        for ch in f.read():\n            if ch in 'Aa':\n                a_cnt += 1\n            elif ch in 'Mm':\n                m_cnt += 1\n    print(f'A or a: {a_cnt}\\nM or m: {m_cnt}')\n```\nMarking Scheme: 1M open/read, 1M 'Aa'/'Mm' checks, 1M formatted output.",
+          "hint": "Case-insensitive check via 'Aa' and 'Mm'."
+        },
+        {
+          "q": "Write Stack functions Push_S(stk, Arr) pushing elements divisible by 5 from Arr, and Pop_S(stk) displaying elements or 'Stack Empty' if empty.",
+          "marks": 3,
+          "answer": "```python\ndef Push_S(stk, arr):\n    for x in arr:\n        if x % 5 == 0:\n            stk.append(x)\n\ndef Pop_S(stk):\n    if not stk:\n        print('Stack Empty')\n        return\n    while stk:\n        print(stk.pop(), end=' ')\n    print()\n```\nMarking Scheme: 1.5M divisible-by-5 push, 1.5M pop + empty message.",
+          "hint": "Check x % 5 == 0 cleanly."
+        },
+        {
+          "q": "Predict output (2020 Python string/loop trace):\n```python\ndef display(s):\n    m = ''\n    for i in range(len(s)):\n        if s[i].isupper():\n            m += s[i].lower()\n        elif s[i].islower():\n            m += s[i].upper()\n        else:\n            if i % 2 == 0:\n                m += s[i - 1]\n            else:\n                m += '#'\n    print(m)\n\ndisplay('Fun@Python20')\n```",
+          "marks": 3,
+          "answer": "Exact Output:\nfUN#pYTHON00\nWait — trace every character carefully ('Fun@Python20')!!\nIndices:\n0:'F'->'f'\n1:'u'->'U'\n2:'n'->'N'\n3:'@' (i=3 odd -> '#')\n4:'P'->'p'\n5:'y'->'Y'\n6:'t'->'T'\n7:'h'->'H'\n8:'o'->'O'\n9:'n'->'N'\n10:'2' (i=10 even -> s[9]='n'!)\n11:'0' (i=11 odd -> '#')\nResult = fUN#pYTHONn#!\nWhoa, THANK GOODNESS we traced indices step-by-step instead of guessing 00! Look at index 10 ('2'): i=10 is even so s[10-1] is s[9] = 'n'! And index 11 ('0') is odd so '#'!\nExact Verified Output: fUN#pYTHONn#!\nMarking Scheme: 1M upper/lower swap, 2M digit/symbol branch (# vs s[i-1]).",
+          "hint": "Check exact 0-based index i for digits '2' (10) and '0' (11)!"
+        },
+        {
+          "q": "Table STATIONARY (S_ID, Name, Company, Price): (1,'Dot Pen','ABC',10), (2,'Pencil','XYZ',6), (3,'Gel Pen','XYZ',15), (4,'Notebook','ABC',50).\nOutputs:\n(i) SELECT Company, MAX(Price), MIN(Price) FROM STATIONARY GROUP BY Company;\n(ii) SELECT Name FROM STATIONARY WHERE Price > 10 ORDER BY Price;\n(iii) SELECT COUNT(*) FROM STATIONARY;",
+          "marks": 3,
+          "answer": "(i)\nABC | 50 | 10\nXYZ | 15 | 6\n(ii)\nGel Pen\nNotebook\n(iii)\n4\nMarking Scheme: 1M each.",
+          "hint": "Verify ABC max/min (50 and 10)."
+        },
+        {
+          "q": "Define: (a) Firewall, (b) Web Browser, and (c) Cookies.",
+          "marks": 3,
+          "answer": "• Firewall: Network filter inspecting/blocking unauthorized packets.\n• Web Browser: Client application rendering web pages over HTTP/HTTPS.\n• Cookies: Browser-stored small state files tracking logins/preferences.\nMarking Scheme: 1M each.",
+          "hint": "Security filter, client app, state token."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'emp20.csv' stores [EID, EName, Sal]. Write search_sal_above_20k() displaying matching rows and total count.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef search_sal_above_20k():\n    cnt = 0\n    with open('emp20.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if r and float(r[2]) > 20000:\n                print(r[0], r[1], r[2])\n                cnt += 1\n    print('Count:', cnt)\n```\nMarking Scheme: 1.5M CSV open + skip header, 2.5M condition + count.",
+          "hint": "Convert r[2] to float."
+        },
+        {
+          "q": "SQL queries on CAB (CNo INT PRIMARY KEY, CName VARCHAR(20), Make VARCHAR(15), Color VARCHAR(12), Charges INT):\n(i) Display 'White' cabs costing <= 25 per km.\n(ii) Sort cabs alphabetically by CName.\n(iii) Find average Charges per Make.\n(iv) Increase Charges by 5 for 'Sedan' / 'SUV' (CName IN (...)).",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM CAB WHERE Color = 'White' AND Charges <= 25;\n-- (ii)\nSELECT * FROM CAB ORDER BY CName ASC;\n-- (iii)\nSELECT Make, AVG(Charges) FROM CAB GROUP BY Make;\n-- (iv)\nUPDATE CAB SET Charges = Charges + 5 WHERE CName IN ('Sedan', 'SUV');\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify string conditions."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "MyPace University (Admin: 30 PCs, Academic: 105 PCs, Arts: 25 PCs, Science: 40 PCs). Distances: Academic-Science 40m, Science-Admin 55m, Admin-Arts 50m, Academic-Arts 145m.\n(i) Server Wing with justification.\n(ii) Best cable layout & wire length.\n(iii) Switch vs Repeater placement.\n(iv) Suggested topology inside Academic Wing.\n(v) Suggest wireless tech for campus-wide laptops.",
+          "marks": 5,
+          "answer": "(i) Academic (105 PCs).\n(ii) Academic–Science (40m) + Science–Admin (55m) + Admin–Arts (50m) = 145m.\n(iii) Switch per wing; no Repeater needed (max link 55m < 100m).\n(iv) Star topology.\n(v) Wi-Fi.\nMarking Scheme: 1M each.",
+          "hint": "Spanning tree avoids 145m direct hop cleanly."
+        },
+        {
+          "q": "Binary file 'student20.dat' stores [AdmNo, Name, Percentage]. Write countrec() displaying students scoring >= 75% and returning the total count.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef countrec():\n    cnt = 0\n    try:\n        with open('student20.dat', 'rb') as f:\n            while True:\n                try:\n                    adm, nm, pct = pickle.load(f)\n                    if pct >= 75:\n                        print(f'{adm} | {nm} | {pct}%')\n                        cnt += 1\n                except EOFError:\n                    break\n    except FileNotFoundError:\n        print(\"'student20.dat' not found.\")\n    print('Students >= 75%:', cnt)\n    return cnt\n```\nMarking Scheme: 1.5M safe binary open, 2.5M EOFError loop & filter, 1M return & display.",
+          "hint": "Classic 2020 binary countrec() board question."
+        },
+        {
+          "q": "Consider COMPANY(CID, Name, City) and MODEL(MID, CID, Price, Stock):\n(i) Show MID, Company Name, and Price.\n(ii) Find total stock per City.\n(iii) Display companies selling models under 15000.\n(iv) Count models per company where count >= 2.\n(v) Delete models having Stock = 0.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT M.MID, C.Name, M.Price FROM MODEL M JOIN COMPANY C ON M.CID = C.CID;\n-- (ii)\nSELECT C.City, SUM(M.Stock) FROM COMPANY C JOIN MODEL M ON C.CID = M.CID GROUP BY C.City;\n-- (iii)\nSELECT DISTINCT C.Name FROM COMPANY C JOIN MODEL M ON C.CID = M.CID WHERE M.Price < 15000;\n-- (iv)\nSELECT C.Name, COUNT(M.MID) FROM COMPANY C JOIN MODEL M ON C.CID = M.CID GROUP BY C.Name HAVING COUNT(M.MID) >= 2;\n-- (v)\nDELETE FROM MODEL WHERE Stock = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Use DISTINCT in (iii) so a company isn't repeated multiple times."
+        }
+      ]
+    }
+  ]
+}

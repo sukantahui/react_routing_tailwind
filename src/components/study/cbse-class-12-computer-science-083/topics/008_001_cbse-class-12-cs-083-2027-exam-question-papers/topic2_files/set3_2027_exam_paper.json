@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-2027-SET-03",
+  "title": "CBSE Class XII CS (083) 2027 Confidential Exam Paper – Set 3 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Admin Confidential 2027 Batch: Random Access Binary Files & Campus Networks",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What does '27'.zfill(5) return?",
+          "marks": 1,
+          "answer": "Answer: '00027'.\nMarking Scheme: 1M.",
+          "hint": "Zero-pads to length 5."
+        },
+        {
+          "q": "Output of print(bool(()), bool((0,)))?",
+          "marks": 1,
+          "answer": "Answer: False True ((0,) has 1 element so truthy).\nMarking Scheme: 1M.",
+          "hint": "Empty tuple False, 1-tuple True."
+        },
+        {
+          "q": "Which built-in reverses any Python list L in-place returning None?",
+          "marks": 1,
+          "answer": "Answer: L.reverse().\nMarking Scheme: 1M.",
+          "hint": "In-place mutation."
+        },
+        {
+          "q": "What does d.popitem() remove in Python 3.7+?",
+          "marks": 1,
+          "answer": "Answer: Removes and returns the LAST inserted (key, value) tuple.\nMarking Scheme: 1M.",
+          "hint": "LIFO dictionary pair removal."
+        },
+        {
+          "q": "In f.seek(-5, 2), what file open mode is mandatory in Python 3?",
+          "marks": 1,
+          "answer": "Answer: Binary mode ('rb', 'rb+', etc.).\nMarking Scheme: 1M.",
+          "hint": "Non-zero EOF seeks forbid text mode."
+        },
+        {
+          "q": "What attribute returns True if a file handle was closed?",
+          "marks": 1,
+          "answer": "Answer: f.closed (boolean property).\nMarking Scheme: 1M.",
+          "hint": "Property, not method."
+        },
+        {
+          "q": "In csv.writer, what does writer.writerow([]) write?",
+          "marks": 1,
+          "answer": "Answer: Empty blank line.\nMarking Scheme: 1M.",
+          "hint": "Zero fields."
+        },
+        {
+          "q": "Which exception triggers on missing variable lookup?",
+          "marks": 1,
+          "answer": "Answer: NameError.\nMarking Scheme: 1M.",
+          "hint": "Unbound variable."
+        },
+        {
+          "q": "Which end of a list represents Stack BOTTOM when pushing via .append()?",
+          "marks": 1,
+          "answer": "Answer: Index 0.\nMarking Scheme: 1M.",
+          "hint": "Tail is TOP; index 0 is BOTTOM."
+        },
+        {
+          "q": "Expand NIC and URL.",
+          "marks": 1,
+          "answer": "Answer: Network Interface Card and Uniform Resource Locator.\nMarking Scheme: 1M.",
+          "hint": "Adapter card + web address."
+        },
+        {
+          "q": "Which topology connects nodes directly in a ring loop?",
+          "marks": 1,
+          "answer": "Answer: Ring topology.\nMarking Scheme: 1M.",
+          "hint": "Closed-loop ring."
+        },
+        {
+          "q": "Which protocol securely sends web forms over encrypted TLS (Port 443)?",
+          "marks": 1,
+          "answer": "Answer: HTTPS.\nMarking Scheme: 1M.",
+          "hint": "HTTP over TLS."
+        },
+        {
+          "q": "What SQL keyword removes rows having NULL in Phone?",
+          "marks": 1,
+          "answer": "Answer: DELETE FROM T WHERE Phone IS NULL;.\nMarking Scheme: 1M.",
+          "hint": "Use IS NULL."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(45.123, 2), MOD(20, 6);?",
+          "marks": 1,
+          "answer": "Answer: 45.12 and 2.\nMarking Scheme: 1M.",
+          "hint": "20 % 6 = 2."
+        },
+        {
+          "q": "Which SQL constraint auto-populates missing insert fields with a predefined value?",
+          "marks": 1,
+          "answer": "Answer: DEFAULT.\nMarking Scheme: 1M.",
+          "hint": "DEFAULT val."
+        },
+        {
+          "q": "What returns the count of fetched rows after cur.fetchall() runs?",
+          "marks": 1,
+          "answer": "Answer: len(rows) (or cur.rowcount).\nMarking Scheme: 1M.",
+          "hint": "Exact fetched tuple count."
+        },
+        {
+          "q": "Assertion (A): Changing an element inside a list stored inside a tuple raises TypeError.\nReasoning (R): Only top-level tuple item references are immutable; mutable nested lists remain editable.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Inner list edits succeed cleanly."
+        },
+        {
+          "q": "Assertion (A): Optical fibre immune to nearby heavy AC power cables makes it ideal for factory LANs.\nReasoning (R): Light transmission carries no electrical current susceptible to magnetic induction.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Light resists EMI completely."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\nimport random\nvals = [5, 10, 15, 20, 25]\nlow = random.randint(0, 1)\nhigh = random.randint(3, 4)\nfor idx in range(low, high + 1):\n    print(vals[idx], end=' ')\n```\nCheck which output CANNOT happen:\n(a) 5 10 15 20  (b) 10 15 20 25  (c) 15 20 25  (d) 5 10 15 20 25",
+          "marks": 2,
+          "answer": "Cannot Happen: (c) 15 20 25 (low max is 1, so 10 at index 1 must always precede 15!).\nMarking Scheme: 2M.",
+          "hint": "Starting index low is strictly 0 or 1."
+        },
+        {
+          "q": "Fix TWO bugs:\n```python\nimport pickle\nf = open('test.dat', 'rb')\npickle.dump([1, 'A'], f)\nf.close()\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Opened in read-only 'rb' mode while calling pickle.dump() — change to 'wb' or 'ab'.\n2. Prefer with open(...) as f: so handles flush/close safely on errors.\nMarking Scheme: 1M each.",
+          "hint": "Mode mismatch for writing."
+        },
+        {
+          "q": "Distinguish between Static and Dynamic web pages.",
+          "marks": 2,
+          "answer": "• Static: Fixed pre-built HTML equal for every visitor.\n• Dynamic: Generated dynamically on request from backend database/state.\nMarking Scheme: 1M each.",
+          "hint": "Fixed HTML vs DB-driven HTML."
+        },
+        {
+          "q": "Define XML and mention one key advantage over plain proprietary text files.",
+          "marks": 2,
+          "answer": "eXtensible Markup Language encodes structured data with custom self-describing tags (<Price>450</Price>). Advantage: Platform-independent, human-readable hierarchical exchange across apps.\nMarking Scheme: 1M each.",
+          "hint": "Self-describing open standard."
+        },
+        {
+          "q": "Differentiate between Equi-Join and Self-Join / Natural Join (Equi-Join vs Natural Join).",
+          "marks": 2,
+          "answer": "• Equi-Join checks explicit WHERE A.k = B.k and retains both k columns.\n• Natural Join auto-joins common column names and suppresses duplicate columns.\nMarking Scheme: 1M each.",
+          "hint": "Duplicate column retention difference."
+        },
+        {
+          "q": "MySQL output: SELECT MID('NETWORKING', 4, 4), LENGTH('2027');.",
+          "marks": 2,
+          "answer": "Output: WORK and 4.\nMarking Scheme: 1M each.",
+          "hint": "MID is synonym for SUBSTR."
+        },
+        {
+          "q": "Explain why with open(...) as fin, open(...) as fout: prevents file corruption during temp-file binary updates.",
+          "marks": 2,
+          "answer": "Answer: Guarantees both source and temp files flush and close cleanly on completion or exception before os.replace() executes.\nMarking Scheme: 2M.",
+          "hint": "Safe dual context closure."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_pairs_count() reading 'story27.txt' and printing lines containing more than 8 words along with each line's word count.",
+          "marks": 3,
+          "answer": "```python\ndef word_pairs_count():\n    with open('story27.txt', 'r', encoding='utf-8') as f:\n        for idx, line in enumerate(f, 1):\n            wc = len(line.split())\n            if wc > 8:\n                print(f'Line {idx} ({wc} words): {line.strip()}')\n```\nMarking Scheme: 1M open/enumerate, 1M wc > 8, 1M display.",
+          "hint": "Strictly > 8 words."
+        },
+        {
+          "q": "Write Stack functions Push_Titles(stk, books) for books = [('Python', 450), ('ML', 900), ('SQL', 520)] pushing titles priced > 500, and Pop_Titles(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Titles(stk, books):\n    for t, p in books:\n        if p > 500:\n            stk.append(t)\n\ndef Pop_Titles(stk):\n    if not stk:\n        print('Empty')\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M push filter, 1.5M LIFO pop.",
+          "hint": "Outputs SQL then ML."
+        },
+        {
+          "q": "Predict output:\n```python\nd = {'X': [1, 2], 'Y': [3, 4]}\nd['X'].append(5)\ns = sum(d['X']) + sum(d['Y'])\nprint(len(d['X']), s)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n3 15 ([1,2,5]=8, [3,4]=7, 8+7=15).\nMarking Scheme: 1.5M each value.",
+          "hint": "Mutates d['X'] directly."
+        },
+        {
+          "q": "Table FLIGHT27 (FNo, Origin, Dest, Fare): (1,'DEL','CCU',5400), (2,'BOM','DEL',4800), (3,'CCU','BLR',6200), (4,'DEL','BLR',6800).\nOutputs:\n(i) SELECT Origin, MIN(Fare) FROM FLIGHT27 GROUP BY Origin;\n(ii) SELECT FNo FROM FLIGHT27 WHERE Dest = 'BLR';\n(iii) SELECT COUNT(*) FROM FLIGHT27 WHERE Fare >= 5000;",
+          "marks": 3,
+          "answer": "(i)\nDEL | 5400\nBOM | 4800\nCCU | 6200\n(ii)\n3\n4\n(iii)\n3\nMarking Scheme: 1M each.",
+          "hint": "Verify DEL rows carefully."
+        },
+        {
+          "q": "Compare three switching methods: (a) Circuit, (b) Message, and (c) Packet Switching.",
+          "marks": 3,
+          "answer": "• Circuit: Dedicated physical channel end-to-end.\n• Message: Entire message stored/forwarded hop-by-hop.\n• Packet: Message split into fixed-size routed packets sharing links.\nMarking Scheme: 1M each.",
+          "hint": "Dedicated, whole-message store, packetized routing."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'accounts27.dat' holds {'Acc': int, 'Name': str, 'Bal': float}. Write add_interest(pct=4.0) increasing balance in-place via rb+, tell(), seek() for accounts with Bal >= 10000.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef add_interest(pct=4.0):\n    updated = 0\n    with open('accounts27.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                rec = pickle.load(f)\n                if rec['Bal'] >= 10000:\n                    rec['Bal'] = round(rec['Bal'] * (1 + pct / 100), 2)\n                    f.seek(pos)\n                    pickle.dump(rec, f)\n                    updated += 1\n            except EOFError:\n                break\n    print('Interest credited to accounts:', updated)\n```\nMarking Scheme: 1M rb+ & tell, 2M seek/dump & rounding, 1M EOFError & count.",
+          "hint": "Keep float rounding clean."
+        },
+        {
+          "q": "SQL queries on BOOKS27 (BID INT PRIMARY KEY, Title VARCHAR(30), Author VARCHAR(25), Pages INT, Price INT):\n(i) Display books having more than 400 pages costing < 500.\n(ii) Find author-wise average price.\n(iii) Update Price = Price + 40 for Author = 'Nitin'.\n(iv) Delete books with Title LIKE '%Old%'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM BOOKS27 WHERE Pages > 400 AND Price < 500;\n-- (ii)\nSELECT Author, AVG(Price) FROM BOOKS27 GROUP BY Author;\n-- (iii)\nUPDATE BOOKS27 SET Price = Price + 40 WHERE Author = 'Nitin';\n-- (iv)\nDELETE FROM BOOKS27 WHERE Title LIKE '%Old%';\n```\nMarking Scheme: 1M each.",
+          "hint": "Substring wildcard matches %Old%."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Sterling Robotics Campus (Design: 25 PCs, Assembly: 120 PCs, QA: 35 PCs, Admin: 20 PCs). Distances: Assembly-QA 50m, QA-Design 45m, Design-Admin 60m, Assembly-Admin 135m.\n(i) Main Server block.\n(ii) Shortest cable topology & length.\n(iii) Switch & Repeater placement.\n(iv) Fast noise-resistant link between Assembly and QA.\n(v) Hardware protecting internal network from external threats.",
+          "marks": 5,
+          "answer": "(i) Assembly (120 PCs).\n(ii) Assembly–QA (50m) + QA–Design (45m) + Design–Admin (60m) = 155m.\n(iii) Switch in every block; no Repeater needed (max hop 60m < 100m).\n(iv) Optical Fibre.\n(v) Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 155m."
+        },
+        {
+          "q": "Write Python–MySQL function export_top_scores(min_marks) querying RESULT27(Roll, Name, Marks) safely via %s, sorting descending, printing matches, and saving them to 'top27.csv' cleanly.",
+          "marks": 5,
+          "answer": "```python\nimport csv\nimport mysql.connector as mc\n\ndef export_top_scores(min_marks):\n    con = mc.connect(host='localhost', user='root', password='password', database='exam27')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT Roll, Name, Marks FROM RESULT27 WHERE Marks >= %s ORDER BY Marks DESC', (min_marks,))\n        rows = cur.fetchall()\n        with open('top27.csv', 'w', newline='', encoding='utf-8') as f:\n            w = csv.writer(f)\n            w.writerow(['Roll', 'Name', 'Marks'])\n            w.writerows(rows)\n        for r in rows:\n            print(r)\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1.5M MySQL query, 2M CSV export + newline='', 1.5M cleanup.",
+          "hint": "Combine MySQL fetchall() with csv.writerows()."
+        },
+        {
+          "q": "Consider CLUB27(CID, CName, Coach) and PLAYER27(PID, PName, CID, Medals):\n(i) Show PName, CName, and Medals.\n(ii) Count players in each club.\n(iii) Show clubs whose total medals exceed 15.\n(iv) Display players trained by coach 'Mehta'.\n(v) Show player with highest Medals count.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT P.PName, C.CName, P.Medals FROM PLAYER27 P JOIN CLUB27 C ON P.CID = C.CID;\n-- (ii)\nSELECT C.CName, COUNT(P.PID) FROM CLUB27 C LEFT JOIN PLAYER27 P ON C.CID = P.CID GROUP BY C.CName;\n-- (iii)\nSELECT C.CName, SUM(P.Medals) AS TotMedals FROM CLUB27 C JOIN PLAYER27 P ON C.CID = P.CID GROUP BY C.CName HAVING TotMedals > 15;\n-- (iv)\nSELECT P.PName FROM PLAYER27 P JOIN CLUB27 C ON P.CID = C.CID WHERE C.Coach = 'Mehta';\n-- (v)\nSELECT PName, Medals FROM PLAYER27 ORDER BY Medals DESC LIMIT 1;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on CID cleanly."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-07",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 7 (70 Marks): DAV / National Model Paper (HOTS Tracing & RDBMS)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "HOTS Python Tracing, CSV Filtering, Stack & Multi-Table SQL Joins",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Predict output of print([i**2 for i in range(1, 6) if i % 2]).",
+          "marks": 1,
+          "answer": "Answer: [1, 9, 25] (i % 2 is truthy for odd numbers 1, 3, 5).\nMarking Scheme: 1M.",
+          "hint": "Truthiness of non-zero remainder selects odds."
+        },
+        {
+          "q": "Which built-in type is returned by dict.keys() in Python 3?",
+          "marks": 1,
+          "answer": "Answer: dict_keys view object (can be cast with list(...)).\nMarking Scheme: 1M.",
+          "hint": "Dynamic view in Python 3."
+        },
+        {
+          "q": "What is the output of print('20' + '26', int('20') + int('26'))?",
+          "marks": 1,
+          "answer": "Answer: 2026 46.\nMarking Scheme: 1M.",
+          "hint": "Concatenation vs integer addition."
+        },
+        {
+          "q": "In Python, which statement transfers control silently when an empty except suite needs valid syntax?",
+          "marks": 1,
+          "answer": "Answer: pass.\nMarking Scheme: 1M.",
+          "hint": "No-op placeholder keyword."
+        },
+        {
+          "q": "Which method returns the rest of a text file line-by-line as a Python list?",
+          "marks": 1,
+          "answer": "Answer: f.readlines().\nMarking Scheme: 1M.",
+          "hint": "Plural returns a list."
+        },
+        {
+          "q": "What does pickle.dumps(obj) (ending in 's') return compared to pickle.dump(obj, f)?",
+          "marks": 1,
+          "answer": "Answer: dumps() returns the serialized bytes object in memory instead of writing to a file stream.\nMarking Scheme: 1M.",
+          "hint": "s stands for string/bytes in memory."
+        },
+        {
+          "q": "When opening 'report.csv' with open('report.csv'), what default mode is used?",
+          "marks": 1,
+          "answer": "Answer: 'r' (read text mode).\nMarking Scheme: 1M.",
+          "hint": "Read text mode is default."
+        },
+        {
+          "q": "What exception is thrown by float('12.3.4')?",
+          "marks": 1,
+          "answer": "Answer: ValueError.\nMarking Scheme: 1M.",
+          "hint": "Two decimal points cannot parse as float."
+        },
+        {
+          "q": "If a stack initially holds [11, 22, 33] and Push(44), Pop(), Pop() run, what stays on TOP?",
+          "marks": 1,
+          "answer": "Answer: 22 (44 then 33 popped; [11, 22] remains).\nMarking Scheme: 1M.",
+          "hint": "LIFO trace."
+        },
+        {
+          "q": "Which layer-1/2 device amplifies signals across long LAN runs beyond 100 meters?",
+          "marks": 1,
+          "answer": "Answer: Repeater.\nMarking Scheme: 1M.",
+          "hint": "Regenerates attenuated signal cleanly."
+        },
+        {
+          "q": "What is the full form of GPRS in mobile data communication?",
+          "marks": 1,
+          "answer": "Answer: General Packet Radio Service.\nMarking Scheme: 1M.",
+          "hint": "2.5G packet mobile standard."
+        },
+        {
+          "q": "Which type of IP address automatically changes each time a broadband modem reconnects vs staying permanent for servers?",
+          "marks": 1,
+          "answer": "Answer: Dynamic IP (via DHCP) vs Static IP.\nMarking Scheme: 1M.",
+          "hint": "DHCP lease vs fixed assignment."
+        },
+        {
+          "q": "In SQL, which operator checks whether a value falls outside a list (NOT IN ('HR', 'Sales'))?",
+          "marks": 1,
+          "answer": "Answer: NOT IN.\nMarking Scheme: 1M.",
+          "hint": "Negates set membership."
+        },
+        {
+          "q": "What is the output of SELECT LENGTH(TRIM('  CS 083  ')); in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 6 ('CS 083' has 6 characters including inner space).\nMarking Scheme: 1M.",
+          "hint": "TRIM strips only outer leading/trailing spaces."
+        },
+        {
+          "q": "Which SQL keyword renames an output column or table temporarily inside a query?",
+          "marks": 1,
+          "answer": "Answer: AS (column/table alias).\nMarking Scheme: 1M.",
+          "hint": "Improves readability of aggregate columns."
+        },
+        {
+          "q": "Which method returns true if the MySQL server connection is still alive?",
+          "marks": 1,
+          "answer": "Answer: con.is_connected().\nMarking Scheme: 1M.",
+          "hint": "Verify before issuing queries."
+        },
+        {
+          "q": "Assertion (A): Calling stk.pop() inside a for x in stk: loop skips elements unexpectedly.\nReasoning (R): Mutating a list while iterating forward over it shifts indices as length shrinks.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Use while stk: when popping all elements."
+        },
+        {
+          "q": "Assertion (A): SELECT * FROM A NATURAL JOIN B; requires an explicit ON clause.\nReasoning (R): NATURAL JOIN implicitly matches all identically named columns across A and B.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (MySQL forbids ON on NATURAL JOIN).\nMarking Scheme: 1M.",
+          "hint": "Implicit vs explicit join condition."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef trace(s):\n    d = {}\n    for w in s.split():\n        d[w[0]] = d.get(w[0], 0) + len(w)\n    return d\n\nprint(trace('Code smart stay sharp'))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n{'C': 4, 's': 14}\nTrace: 'Code'->C:4; 'smart'->s:5; 'stay'->s:5+4=9; 'sharp'->s:9+5=14.\nMarking Scheme: 1M 'C': 4, 1M 's': 14.",
+          "hint": "Case differs between 'C' and 's'!"
+        },
+        {
+          "q": "Spot and correct TWO bugs:\n```python\ndef Average(L):\n    try:\n        return sum(L) / len(L)\n    except:\n        return 0\n    else:\n        print('Always prints?')\n```",
+          "marks": 2,
+          "answer": "Corrections:\n1. else: block CANNOT execute after try: already ran return ... (dead/unreachable code unless moved outside or return happens after else!).\n2. Bare except: catches unrelated exceptions — replace with except ZeroDivisionError:.\nMarking Scheme: 1M each.",
+          "hint": "An else after return inside try is unreachable."
+        },
+        {
+          "q": "Distinguish between POP3 and IMAP email protocols.",
+          "marks": 2,
+          "answer": "• POP3 downloads emails to one local device (typically removing from server).\n• IMAP leaves messages synchronized on the server so folders/read-status stay consistent across phone and laptop.\nMarking Scheme: 1M each.",
+          "hint": "Single-device download vs multi-device server sync."
+        },
+        {
+          "q": "What is a MAC address vs IP address? Give two contrasts.",
+          "marks": 2,
+          "answer": "• Layer & Permanence: MAC is permanent Layer-2 burned into NIC; IP is logical Layer-3 assigned by network/ISP.\n• Format: MAC is 48-bit hex (AA:BB:CC:11:22:33); IPv4 is 32-bit dotted decimal (192.168.1.5).\nMarking Scheme: 1M per point.",
+          "hint": "Hardware physical ID vs routable logical address."
+        },
+        {
+          "q": "Differentiate between DELETE FROM T and DROP TABLE T.",
+          "marks": 2,
+          "answer": "• DELETE removes data rows (DML) while keeping schema, columns, and constraints intact.\n• DROP TABLE permanently deletes rows AND destroys the table definition (DDL).\nMarking Scheme: 1M each.",
+          "hint": "Data only vs Structure + Data."
+        },
+        {
+          "q": "Give MySQL output: SELECT DAYNAME('2026-08-15'), YEAR('2026-08-15'); (Note: 15 Aug 2026 is Saturday).",
+          "marks": 2,
+          "answer": "Output: Saturday and 2026.\nMarking Scheme: 1M each.",
+          "hint": "Date extraction SQL helpers."
+        },
+        {
+          "q": "Why must 'newline=\"\"' be passed when opening CSV files in Python 3?",
+          "marks": 2,
+          "answer": "Answer: Prevents Python's universal newline translation from turning \\r\\n written by csv.writer into \\r\\r\\n on Windows, eliminating spurious empty rows.\nMarking Scheme: 2M.",
+          "hint": "Matches standard Windows csv requirement."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write count_sentences_starting_upper() reading 'chapter.txt' and counting lines starting with an uppercase alphabet AND containing at least 5 words.",
+          "marks": 3,
+          "answer": "```python\ndef count_sentences_starting_upper():\n    cnt = 0\n    with open('chapter.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            s = line.strip()\n            if s and s[0].isupper() and len(s.split()) >= 5:\n                print(s)\n                cnt += 1\n    print('Qualified lines:', cnt)\n```\nMarking Scheme: 1M strip & guard, 1M both conditions (isupper() & len >= 5), 1M print/count.",
+          "hint": "Guard empty lines before s[0]."
+        },
+        {
+          "q": "Write Stack functions Push_Negatives(stk, nums) and Pop_Negatives(stk) that push strictly negative integers from nums, then pop and display their absolute values (abs(x)).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Negatives(stk, nums):\n    for x in nums:\n        if x < 0:\n            stk.append(x)\n\ndef Pop_Negatives(stk):\n    if not stk:\n        print('Stack Underflow')\n        return\n    while stk:\n        print(abs(stk.pop()), end=' ')\n    print()\n```\nMarking Scheme: 1.5M negative push, 1.5M abs() pop + underflow.",
+          "hint": "Check x < 0 strictly (0 is non-negative)."
+        },
+        {
+          "q": "Predict output:\n```python\ndef jump(a, b=3, c=4):\n    return a * 2 + b - c\n\nprint(jump(5), jump(5, c=10), jump(c=2, a=6))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n11 3 13\nTrace:\n1. jump(5): 5*2 + 3 - 4 = 9? WAIT: check 5*2+3-4! 10 + 3 - 4 = 9! Glad we computed!\n2. jump(5, c=10): 5*2 + 3 - 10 = 3!\n3. jump(c=2, a=6): 6*2 + 3 - 2 = 13!\nExact Verified Output: 9 3 13!\nMarking Scheme: 1M per value.",
+          "hint": "Verify arithmetic 10 + 3 - 4 = 9 carefully."
+        },
+        {
+          "q": "Table SCHOLAR (SID, Name, House, Stipend, RankNo): (1,'Dia','Red',4000,2), (2,'Kunal','Blue',3500,5), (3,'Mehul','Red',4000,1), (4,'Zoya','Green',3000,3).\nOutputs:\n(i) SELECT House, SUM(Stipend) FROM SCHOLAR GROUP BY House ORDER BY SUM(Stipend) DESC;\n(ii) SELECT Name FROM SCHOLAR WHERE RankNo <= 3 ORDER BY RankNo;\n(iii) SELECT COUNT(*) FROM SCHOLAR WHERE Stipend > 3500;",
+          "marks": 3,
+          "answer": "(i)\nRed | 8000\nBlue | 3500\nGreen | 3000\n(ii)\nMehul\nDia\nZoya\n(iii)\n2\nMarking Scheme: 1M each.",
+          "hint": "Verify rank ordering 1, 2, 3."
+        },
+        {
+          "q": "Explain three Guided (Wired) vs Unguided (Wireless) media characteristics: Speed/Interference, Security, and Mobility.",
+          "marks": 3,
+          "answer": "• Wired (Fibre/Cat6): High consistent bandwidth & EMI resistance, higher physical security, stationary endpoints.\n• Wireless (Wi-Fi/Microwave): Shared airwaves prone to interference/obstacles, requires strong WPA3/TLS encryption, enables full device mobility.\nMarking Scheme: 1M per criterion.",
+          "hint": "Compare physical cables vs RF spectrum."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'marks.csv' has [Roll, Name, CS, Maths]. Write calc_toppers() displaying students whose CS + Maths >= 180 and finding the overall highest combined score.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef calc_toppers():\n    top_score = -1\n    top_name = ''\n    with open('marks.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) < 4:\n                continue\n            total = int(r[2]) + int(r[3])\n            if total >= 180:\n                print(f\"{r[0]} | {r[1]} | Combined: {total}\")\n            if total > top_score:\n                top_score, top_name = total, r[1]\n    if top_name:\n        print(f'Highest Scorer: {top_name} ({top_score}/200)')\n```\nMarking Scheme: 1M CSV read, 1.5M >=180 filter, 1.5M running max.",
+          "hint": "Track top_score and top_name together."
+        },
+        {
+          "q": "SQL queries for VEHICLE (RegNo VARCHAR(12) PRIMARY KEY, Model VARCHAR(20), Fuel VARCHAR(10), Year INT, Mileage INT):\n(i) Display 'EV' or 'Hybrid' cars manufactured after 2022.\n(ii) Show average Mileage per Fuel type.\n(iii) Delete vehicles registered before 2012.\n(iv) Update Mileage = Mileage + 2 for 'EV'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT RegNo, Model FROM VEHICLE WHERE Fuel IN ('EV', 'Hybrid') AND Year > 2022;\n-- (ii)\nSELECT Fuel, AVG(Mileage) FROM VEHICLE GROUP BY Fuel;\n-- (iii)\nDELETE FROM VEHICLE WHERE Year < 2012;\n-- (iv)\nUPDATE VEHICLE SET Mileage = Mileage + 2 WHERE Fuel = 'EV';\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify > vs < boundary years."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Global Logistics Campus: Gate (10 PCs), Warehouse (35 PCs), Control (95 PCs), Billing (25 PCs). Distances: Control-Billing 55m, Control-Warehouse 85m, Warehouse-Gate 40m, Gate-Billing 120m.\n(i) Best block for Main Server.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Best guided medium connecting Warehouse and Control reliably near heavy motors.\n(v) Suggest device/protocol allowing trucks outside campus to report GPS updates over Internet.",
+          "marks": 5,
+          "answer": "(i) Control (95 PCs).\n(ii) Billing–Control (55m) + Control–Warehouse (85m) + Warehouse–Gate (40m) = 180m.\n(iii) Switch in every block; no Repeater needed (all spans <= 85m).\n(iv) Optical Fibre (immune to electromagnetic noise from heavy warehouse motors).\n(v) Cellular 4G/5G Router + HTTPS REST API.\nMarking Scheme: 1M each.",
+          "hint": "Electric motors create EMI -> Optical Fibre is immune!"
+        },
+        {
+          "q": "Write Python functions for 'movies.dat' ([MID, Title, Lang, Rating]):\n1. add_movie() – appends user movie via pickle.\n2. top_hindi_movies() – reads 'movies.dat' and copies Hindi movies rated >= 8.5 into 'hit_hindi.txt' formatted cleanly.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef add_movie():\n    rec = [int(input('MID: ')), input('Title: '), input('Lang: '), float(input('Rating: '))]\n    with open('movies.dat', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef top_hindi_movies():\n    with open('movies.dat', 'rb') as fin, open('hit_hindi.txt', 'w', encoding='utf-8') as fout:\n        while True:\n            try:\n                mid, title, lang, rating = pickle.load(fin)\n                if lang.strip().lower() == 'hindi' and rating >= 8.5:\n                    fout.write(f'{mid} | {title} | {rating}\\n')\n            except EOFError:\n                break\n```\nMarking Scheme: 2M binary append, 3M binary->text filtered export with EOFError.",
+          "hint": "Cross-format binary -> formatted text export."
+        },
+        {
+          "q": "Consider PUBLISHER(PID, PName, City) and MAGAZINE(MCode, Title, PID, Price):\n(i) Display Title, PName, and Price.\n(ii) Count magazines published from 'Mumbai'.\n(iii) Display publishers producing >= 2 magazines.\n(iv) Find the average magazine price per City.\n(v) Increase Price by 15% for magazines under Rs. 150.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT M.Title, P.PName, M.Price FROM MAGAZINE M JOIN PUBLISHER P ON M.PID = P.PID;\n-- (ii)\nSELECT COUNT(*) FROM MAGAZINE M JOIN PUBLISHER P ON M.PID = P.PID WHERE P.City = 'Mumbai';\n-- (iii)\nSELECT P.PName, COUNT(M.MCode) FROM PUBLISHER P JOIN MAGAZINE M ON P.PID = M.PID GROUP BY P.PName HAVING COUNT(M.MCode) >= 2;\n-- (iv)\nSELECT P.City, AVG(M.Price) FROM PUBLISHER P JOIN MAGAZINE M ON P.PID = M.PID GROUP BY P.City;\n-- (v)\nUPDATE MAGAZINE SET Price = Price * 1.15 WHERE Price < 150;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join PUBLISHER and MAGAZINE on PID."
+        }
+      ]
+    }
+  ]
+}

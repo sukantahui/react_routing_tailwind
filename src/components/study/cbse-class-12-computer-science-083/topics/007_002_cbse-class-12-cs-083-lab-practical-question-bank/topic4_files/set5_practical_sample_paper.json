@@ -1,0 +1,131 @@
+{
+  "paperId": "CBSE-XII-CS083-PRAC-SET-05",
+  "title": "CBSE Class XII CS (083) Practical Sample Paper – Set 5: Word Replacement, Temp Binary Deletion & MySQL fetchall() Reports",
+  "duration": "2 Hours",
+  "totalMarks": 30,
+  "prerequisites": "Text File Transformation, Binary Deletion via os.replace, MySQL Reporting",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Practical Sample Question Paper carries 30 Marks (Time: 2 Hours).",
+    "Section A contains 6 Objective & Viva Concept questions (1 mark each = 6 marks).",
+    "Section B contains 2 Python Practical Programming questions on File Handling and Stack (4 marks each = 8 marks).",
+    "Section C contains 2 Database Lab questions: SQL Queries & Python–MySQL Connectivity (5 marks each = 10 marks).",
+    "Section D contains 3 External Examiner Viva Voce & Output/Debugging sample questions (2 marks each = 6 marks).",
+    "Click 'Show Answer' beside any question to inspect the verified Python/SQL solution and CBSE Marking Scheme."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective & Viva Voce Concepts",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "All questions are compulsory. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Why cannot a record of arbitrary size simply be deleted in-place from the middle of a binary file?",
+          "marks": 1,
+          "answer": "Answer:\nFiles are sequential byte streams on disk; removing bytes from the middle requires shifting all subsequent bytes forward, which is safely achieved by copying retained records to a temporary file and replacing the original (os.replace()).\n\nMarking Scheme: 1 mark.",
+          "hint": "Temp file copy + os.replace() is standard for deletion."
+        },
+        {
+          "q": "Which Python os module function safely replaces 'old.dat' with 'temp.dat' atomically across platforms?",
+          "marks": 1,
+          "answer": "Answer:\nos.replace('temp.dat', 'old.dat') (or os.remove() followed by os.rename()).\n\nMarking Scheme: 1 mark.",
+          "hint": "os.replace(src, dst) works even if dst already exists on Windows."
+        },
+        {
+          "q": "If cursor.fetchone() is called 3 times on a result set of 2 rows, what does the 3rd call return?",
+          "marks": 1,
+          "answer": "Answer:\nNone.\n\nMarking Scheme: 1 mark.",
+          "hint": "It does not raise an exception; it returns None."
+        },
+        {
+          "q": "What does '#'.join(['Python', 'SQL', 'Stack']) return?",
+          "marks": 1,
+          "answer": "Answer:\n'Python#SQL#Stack'.\n\nMarking Scheme: 1 mark.",
+          "hint": "separator.join(iterable) joins strings cleanly."
+        },
+        {
+          "q": "What does the IS NULL operator do in SQL, and why is = NULL invalid?",
+          "marks": 1,
+          "answer": "Answer:\nIS NULL tests for missing/unknown values. = NULL evaluates to UNKNOWN (never true) because in SQL three-valued logic, NULL is not equal to anything, not even another NULL.\n\nMarking Scheme: 1 mark.",
+          "hint": "Always write WHERE col IS NULL or IS NOT NULL."
+        },
+        {
+          "q": "What happens if you pass a non-string list [10, 20] to ' '.join()?",
+          "marks": 1,
+          "answer": "Answer:\nPython raises a TypeError: sequence item 0: expected str instance, int found.\n\nMarking Scheme: 1 mark.",
+          "hint": "str.join() requires every element to be a str."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Python Practical Programming (File Handling & Linear Stack)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Write complete modular Python functions/programs. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python function replace_word(old_word, new_word) that reads 'report.txt', counts and replaces whole-word occurrences of old_word with new_word while joining words with '#' per line into 'formatted.txt'.",
+          "marks": 4,
+          "answer": "```python\ndef replace_word(old_word, new_word):\n    replacements = 0\n    try:\n        with open('report.txt', 'r', encoding='utf-8') as fin, \\\n             open('formatted.txt', 'w', encoding='utf-8') as fout:\n            for line in fin:\n                words = line.split()\n                updated = []\n                for w in words:\n                    if w == old_word:\n                        updated.append(new_word)\n                        replacements += 1\n                    else:\n                        updated.append(w)\n                fout.write('#'.join(updated) + '\\n')\n        print(f\"Replaced {replacements} occurrence(s) and wrote 'formatted.txt'.\")\n    except FileNotFoundError:\n        print(\"Error: 'report.txt' not found.\")\n```\n\nMarking Scheme: 1M safe with dual open, 1.5M exact word match & replacement count, 1M '#'.join(...) + '\\n', 0.5M exception handling.",
+          "hint": "Using .split() and comparing w == old_word avoids corrupting substrings inside longer words."
+        },
+        {
+          "q": "Write a Python function delete_book(target_bid) for binary file 'library.dat' (records [BookID, Title, Author, Price]) using a temporary file 'temp.dat' and os.replace(). Print a confirmation message showing whether the record existed.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef delete_book(target_bid):\n    deleted = False\n    try:\n        with open('library.dat', 'rb') as fin, open('temp.dat', 'wb') as fout:\n            while True:\n                try:\n                    rec = pickle.load(fin)\n                    if rec[0] == target_bid:\n                        deleted = True\n                        print(\"Deleted record:\", rec)\n                    else:\n                        pickle.dump(rec, fout)\n                except EOFError:\n                    break\n        os.replace('temp.dat', 'library.dat')\n        if not deleted:\n            print(f\"BookID {target_bid} not found.\")\n    except FileNotFoundError:\n        print(\"Error: 'library.dat' not found.\")\n```\n\nMarking Scheme: 1M opening rb and temp.dat wb, 1.5M selective skip vs pickle.dump inside EOFError loop, 1M os.replace AFTER closing files, 0.5M deleted flag reporting.",
+          "hint": "Always run os.replace AFTER the with block closes both file handles!"
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Database Lab: SQL Queries & Python–MySQL Connectivity",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Execute SQL statements accurately and write parameterized connector code. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Consider table PATIENT (PID INT PRIMARY KEY, PName VARCHAR(30), Dept VARCHAR(20), AdmissionDate DATE, Bill DECIMAL(9,2), Discharged CHAR(1)). Write SQL queries for:\n(i) Display patients admitted in 'Cardiology' with Bill > 25000.\n(ii) Show patients whose discharge status (Discharged) is NULL.\n(iii) Count patients admitted per department.\n(iv) List PName and Bill of the top 3 highest-billing patients.\n(v) Change Discharged to 'Y' for PID = 408.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT PID, PName, Bill FROM PATIENT\nWHERE Dept = 'Cardiology' AND Bill > 25000;\n\n-- (ii)\nSELECT PID, PName FROM PATIENT WHERE Discharged IS NULL;\n\n-- (iii)\nSELECT Dept, COUNT(*) AS PatientCount FROM PATIENT GROUP BY Dept;\n\n-- (iv)\nSELECT PName, Bill FROM PATIENT ORDER BY Bill DESC LIMIT 3;\n\n-- (v)\nUPDATE PATIENT SET Discharged = 'Y' WHERE PID = 408;\n```\n\nMarking Scheme: 1 mark for each correct SQL command (i)–(v).",
+          "hint": "Use ORDER BY Bill DESC LIMIT 3 for Top 3 records in MySQL."
+        },
+        {
+          "q": "Write a Python–MySQL function export_hospital_bills_to_csv() that connects to hospital_db, runs SELECT PID, PName, Dept, Bill FROM PATIENT WHERE Discharged = 'Y' ORDER BY Bill DESC, prints all rows on console, and exports them cleanly to 'discharged_bills.csv'.",
+          "marks": 5,
+          "answer": "```python\nimport csv\nimport mysql.connector as mc\n\ndef export_hospital_bills_to_csv():\n    con = mc.connect(host='localhost', user='root', password='password', database='hospital_db')\n    try:\n        cur = con.cursor()\n        cur.execute(\"SELECT PID, PName, Dept, Bill FROM PATIENT WHERE Discharged = 'Y' ORDER BY Bill DESC\")\n        rows = cur.fetchall()\n        with open('discharged_bills.csv', 'w', newline='', encoding='utf-8') as f:\n            writer = csv.writer(f)\n            writer.writerow(['PID', 'PName', 'Dept', 'Bill'])\n            writer.writerows(rows)\n        for row in rows:\n            print(row)\n        print(f\"Exported {len(rows)} rows to 'discharged_bills.csv'.\")\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\n\nMarking Scheme: 1M MySQL connect & close, 1.5M query & fetchall(), 1.5M csv.writer with header + writerows(rows), 1M console printout.",
+          "hint": "writer.writerows(rows) accepts the list of tuples returned by fetchall() directly!"
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "External Examiner Viva Voce, Output Tracing & Debugging",
+      "marksPerQuestion": 2,
+      "totalQuestions": 3,
+      "description": "Viva-prep reasoning, dry-run tracing, and error correction. (3 × 2 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Viva Voce: Why must os.remove() / os.replace() be executed OUTSIDE and AFTER the with open(...) block in Windows?",
+          "marks": 2,
+          "answer": "Answer:\nWindows locks open file handles exclusively. Attempting to delete, overwrite, or rename an open file triggers PermissionError: [WinError 32] The process cannot access the file because it is being used by another process. Exiting the with block guarantees both handles are closed first.\n\nMarking Scheme: 1M Windows file-locking explanation; 1M PermissionError consequence.",
+          "hint": "Windows forbids renaming or removing an actively open file."
+        },
+        {
+          "q": "Trace the exact output of the following Stack + string snippet:\n```python\ndef push_chars(text):\n    stk = []\n    for ch in text:\n        if ch.isupper():\n            stk.append(ch)\n    out = \"\"\n    while stk:\n        out += stk.pop()\n    return out\n\nprint(push_chars(\"ComPuTer12Sci\"))\n```",
+          "marks": 2,
+          "answer": "Output:\nSTPC\n\nTrace:\nUppercase letters pushed in order: 'C', 'P', 'T', 'S', so stk = ['C', 'P', 'T', 'S']. Popping LIFO builds 'S' + 'T' + 'P' + 'C' = 'STPC'.\n\nMarking Scheme: 1M identifying pushed sequence ['C','P','T','S'], 1M reversed LIFO result STPC.",
+          "hint": "Stack naturally reverses the order of pushed uppercase letters."
+        },
+        {
+          "q": "Identify and correct TWO mistakes in this delete function:\n```python\nimport pickle, os\ndef del_rec(rno):\n    fin = open('stu.dat', 'rb')\n    fout = open('tmp.dat', 'wb')\n    try:\n        while True:\n            r = pickle.load(fin)\n            if r[0] == rno:\n                pickle.dump(r, fout)\n    except EOFError:\n        os.rename('tmp.dat', 'stu.dat')\n```",
+          "marks": 2,
+          "answer": "Corrections:\n1. Inverted condition: if r[0] == rno: saves ONLY the deleted record and drops everyone else! Change to if r[0] != rno: pickle.dump(r, fout).\n2. fin and fout were never closed before os.rename() (plus os.rename fails on Windows if destination exists — use fin.close(), fout.close(), and os.replace()).\n\nMarking Scheme: 1M per correction.",
+          "hint": "Keep non-matching records (!=), and close handles before replacing."
+        }
+      ]
+    }
+  ]
+}

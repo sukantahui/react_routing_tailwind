@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2025",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2025 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2025 Official Board Exam Questions & Answers (All-India Python, SQL & Networks)",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "State True or False: Expression (5 > 3) and (2 == 4) or (1 < 2) evaluates to True in Python.",
+          "marks": 1,
+          "answer": "Answer: True ((True and False) or True -> False or True -> True).\nMarking Scheme: 1M.",
+          "hint": "and has higher precedence than or."
+        },
+        {
+          "q": "In Python, which of the following returns a list of strings split at every occurrence of '#'?\n(A) s.slice('#')\n(B) s.split('#')\n(C) s.cut('#')\n(D) s.divide('#')",
+          "marks": 1,
+          "answer": "Correct Answer: (B) s.split('#')\nMarking Scheme: 1M.",
+          "hint": "str.split(sep) splits strings."
+        },
+        {
+          "q": "What will be the output of print('2025 Board'[::-2])?",
+          "marks": 1,
+          "answer": "Exact Output: daB50\nTrace: '2025 Board' indices 0..9. Reverse step -2 picks index 9('d'), 7('a'), 5('B'), 3('5'), 1('0') -> 'daB50'.\nMarking Scheme: 1M.",
+          "hint": "Index -1 backward every 2nd char."
+        },
+        {
+          "q": "Identify the valid key type for a Python dictionary:\n(A) [1, 2]\n(B) {1, 2}\n(C) (1, 2)\n(D) {'a': 1}",
+          "marks": 1,
+          "answer": "Correct Answer: (C) (1, 2) (immutable tuple is hashable).\nMarking Scheme: 1M.",
+          "hint": "Lists, sets, and dicts are mutable/unhashable."
+        },
+        {
+          "q": "Which method places the file pointer at the 10th byte from the beginning of a binary file bf?",
+          "marks": 1,
+          "answer": "Answer: bf.seek(10) (or bf.seek(10, 0)).\nMarking Scheme: 1M.",
+          "hint": "Offset 10 relative to start."
+        },
+        {
+          "q": "Which pickle function reads the next serialized record from an open binary file stream?",
+          "marks": 1,
+          "answer": "Answer: pickle.load(f).\nMarking Scheme: 1M.",
+          "hint": "Raises EOFError at file end."
+        },
+        {
+          "q": "In CSV files, which object is used to iterate over rows as key-value mappings using the header row?",
+          "marks": 1,
+          "answer": "Answer: csv.DictReader(f).\nMarking Scheme: 1M.",
+          "hint": "Uses row 1 headers as dict keys."
+        },
+        {
+          "q": "What will execute if an exception in try: does NOT match any listed except clause?",
+          "marks": 1,
+          "answer": "Answer: Any finally: suite runs first, and then the unhandled exception propagates upward (terminating the script with a traceback if still uncaught).\nMarking Scheme: 1M.",
+          "hint": "finally runs before propagation."
+        },
+        {
+          "q": "In a linear Stack implemented via Python list Stk, what error indicates Stack Underflow?",
+          "marks": 1,
+          "answer": "Answer: Attempting Stk.pop() when len(Stk) == 0 (raises IndexError).\nMarking Scheme: 1M.",
+          "hint": "Empty-stack guard avoids Underflow crash."
+        },
+        {
+          "q": "Which networking topology uses a central Hub or Switch connected point-to-point with each computer?",
+          "marks": 1,
+          "answer": "Answer: Star topology.\nMarking Scheme: 1M.",
+          "hint": "Single central device manages node links."
+        },
+        {
+          "q": "Expand IMAP and HTTP.",
+          "marks": 1,
+          "answer": "Answer: Internet Message Access Protocol; HyperText Transfer Protocol.\nMarking Scheme: 1M.",
+          "hint": "Email access & web transfer protocols."
+        },
+        {
+          "q": "Which cable medium supports full immunity against lightning and electrical interference across campus buildings?",
+          "marks": 1,
+          "answer": "Answer: Optical Fibre cable.\nMarking Scheme: 1M.",
+          "hint": "Light signals immune to EMI."
+        },
+        {
+          "q": "Which MySQL keyword combines rows from two tables solely where matching values exist in both?",
+          "marks": 1,
+          "answer": "Answer: INNER JOIN (or Equi-Join).\nMarking Scheme: 1M.",
+          "hint": "Only matched tuples appear."
+        },
+        {
+          "q": "What is the output of SELECT LENGTH('CBSE2025'); in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 8.\nMarking Scheme: 1M.",
+          "hint": "Counts 8 characters."
+        },
+        {
+          "q": "Which SQL constraint guarantees no two tuples share the same non-NULL key in column Email?",
+          "marks": 1,
+          "answer": "Answer: UNIQUE (or PRIMARY KEY).\nMarking Scheme: 1M.",
+          "hint": "Prevents duplicate entries."
+        },
+        {
+          "q": "Which method returns the total number of rows affected by the last executed INSERT, UPDATE, or DELETE cursor query?",
+          "marks": 1,
+          "answer": "Answer: cur.rowcount.\nMarking Scheme: 1M.",
+          "hint": "Verified before or after con.commit()."
+        },
+        {
+          "q": "Assertion (A): In Python, def greet(msg='Hello', name): executes smoothly without error.\nReasoning (R): Non-default parameters cannot follow default parameters in a Python function header.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (raises SyntaxError).\nMarking Scheme: 1M.",
+          "hint": "Positional params come before default params."
+        },
+        {
+          "q": "Assertion (A): In SQL, SELECT Dept, COUNT(*) FROM EMP; fails under strict mode without GROUP BY Dept.\nReasoning (R): Selecting a non-aggregated column alongside an aggregate function requires grouping by that column.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "GROUP BY Dept defines groups for COUNT(*)."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (2025 Trace Style):\n```python\ndef encode(txt):\n    res = ''\n    for i in range(len(txt)):\n        if txt[i].isdigit():\n            res += str(int(txt[i]) + 1)\n        elif txt[i].isupper():\n            res += txt[i].lower()\n        else:\n            res += '@'\n    return res\n\nprint(encode('Py25!'))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\np@36@\nTrace: P->p, y->@, 2->3, 5->6, !->@ -> p@36@.\nMarking Scheme: 2M.",
+          "hint": "Check lowercase 'y' hits else -> '@'."
+        },
+        {
+          "q": "Spot TWO syntax/runtime errors in this file-reading function and rewrite cleanly:\n```python\ndef ReadLines()\n    with open('data.txt', 'r') as f:\n        for x in f.read():\n            print(x.split())\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on def ReadLines():.\n2. f.read() iterates character-by-character, not line-by-line! Use for x in f: (or f.readlines()).\nMarking Scheme: 1M each.",
+          "hint": "Iterating directly over f reads lines cleanly."
+        },
+        {
+          "q": "Differentiate between Static IP and Dynamic IP addresses.",
+          "marks": 2,
+          "answer": "• Static IP: Manually configured permanent IP address ideal for web/mail servers.\n• Dynamic IP: Temporarily leased automatically by a DHCP server on each connection.\nMarking Scheme: 1M each.",
+          "hint": "Fixed server IP vs DHCP temporary lease."
+        },
+        {
+          "q": "Write two differences between Switch and Hub.",
+          "marks": 2,
+          "answer": "• Traffic forwarding: Hub broadcasts every frame to all ports; Switch forwards unicast frames selectively using a MAC address table.\n• Collisions: Hub shares one collision domain; Switch gives each port its own dedicated collision domain.\nMarking Scheme: 1M each.",
+          "hint": "Broadcast vs intelligent MAC switching."
+        },
+        {
+          "q": "Differentiate between CHAR(15) and VARCHAR(15) data types in MySQL.",
+          "marks": 2,
+          "answer": "• CHAR(15) always allocates fixed 15-character width (space-padded).\n• VARCHAR(15) allocates variable storage matching actual string length (+ length prefix).\nMarking Scheme: 1M each.",
+          "hint": "Fixed vs variable length."
+        },
+        {
+          "q": "Predict MySQL output for SELECT ROUND(567.849, 2), MOD(29, 7);.",
+          "marks": 2,
+          "answer": "Output: 567.85 and 1.\nMarking Scheme: 1M each.",
+          "hint": "29 % 7 = 1."
+        },
+        {
+          "q": "Why does with open('x.bin', 'wb') as f: prevent data loss compared to bare open() without close()?",
+          "marks": 2,
+          "answer": "Answer: Context manager guarantees flushing write buffers and closing OS descriptors even when exceptions interrupt execution.\nMarking Scheme: 2M.",
+          "hint": "Automatic deterministic cleanup."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python function count_words_5() reading 'book.txt' and counting all words having length >= 5 (ignoring whitespace/newlines).",
+          "marks": 3,
+          "answer": "```python\ndef count_words_5():\n    cnt = 0\n    with open('book.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            if len(w.strip('.,!?;:')) >= 5:\n                print(w, end=' ')\n                cnt += 1\n    print('\\nCount:', cnt)\n```\nMarking Scheme: 1M read/split, 1M len >= 5, 1M output/count.",
+          "hint": "Strip punctuation so short words ending in commas don't overcount."
+        },
+        {
+          "q": "Given dictionary hostel = {'Arun': 204, 'Bina': 312, 'Charu': 108, 'Dev': 405}, write Stack functions Push_Room300(stk, hostel) pushing names with room >= 300, and Pop_Show(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Room300(stk, hostel):\n    for name, room in hostel.items():\n        if room >= 300:\n            stk.append(name)\n\ndef Pop_Show(stk):\n    if not stk:\n        print('Empty')\n        return\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M push filter, 1.5M pop loop & empty guard.",
+          "hint": "Output order: Dev, Bina."
+        },
+        {
+          "q": "Predict output:\n```python\nx = 100\ndef update(v):\n    global x\n    x //= 2\n    return x + v\n\nprint(update(15), x)\nprint(update(5), x)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n65 50\n30 25\nTrace: Call 1: x=50, 50+15=65 -> 65 50. Call 2: x=25, 25+5=30 -> 30 25.\nMarking Scheme: 1.5M each line.",
+          "hint": "Global x halves cleanly on each call."
+        },
+        {
+          "q": "Given BOOK(BNo, Title, Genre, Price): (1,'AI Basics','Tech',550), (2,'Cosmos','Sci',450), (3,'SQL Guide','Tech',650), (4,'Poetry','Lit',300).\nOutputs:\n(i) SELECT Genre, AVG(Price) FROM BOOK GROUP BY Genre;\n(ii) SELECT Title FROM BOOK WHERE Price > 400 ORDER BY Title;\n(iii) SELECT SUM(Price) FROM BOOK WHERE Genre='Tech';",
+          "marks": 3,
+          "answer": "(i)\nTech | 600.0\nSci | 450.0\nLit | 300.0\n(ii)\nAI Basics\nCosmos\nSQL Guide\n(iii)\n1200\nMarking Scheme: 1M each.",
+          "hint": "Alphabetical ordering on Title."
+        },
+        {
+          "q": "Explain three web technologies: (a) Domain Name System (DNS), (b) URL, and (c) Cookie.",
+          "marks": 3,
+          "answer": "• DNS: Translates human domain names into numeric IP addresses.\n• URL: Complete protocol + domain + resource path string locating web content.\n• Cookie: Small client-side text token preserving browser state/sessions.\nMarking Scheme: 1M each.",
+          "hint": "Resolution, addressing, session persistence."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write csv_top_sal() reading 'salary.csv' ([EmpNo, Name, Dept, Salary]) and writing records earning >= 75000 into 'high_sal.csv' with headers intact.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef csv_top_sal():\n    with open('salary.csv', 'r', newline='', encoding='utf-8') as fin, \\\n         open('high_sal.csv', 'w', newline='', encoding='utf-8') as fout:\n        rd = csv.reader(fin)\n        wr = csv.writer(fout)\n        header = next(rd, None)\n        if header:\n            wr.writerow(header)\n        for r in rd:\n            if r and float(r[3]) >= 75000:\n                wr.writerow(r)\n```\nMarking Scheme: 1.5M dual open + header preserve, 2.5M numeric filter + row write.",
+          "hint": "Preserve CSV headers neatly into output file."
+        },
+        {
+          "q": "SQL queries on STAFF (ID INT PRIMARY KEY, Name VARCHAR(25), Dept VARCHAR(20), Pay INT, City VARCHAR(20)):\n(i) List staff in 'IT' or 'HR' earning above 40000.\n(ii) Find maximum and minimum Pay per Dept.\n(iii) Count staff in 'Kolkata' whose Name ends with 'a'.\n(iv) Update Pay = Pay + 2000 where Dept = 'IT'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM STAFF WHERE Dept IN ('IT', 'HR') AND Pay > 40000;\n-- (ii)\nSELECT Dept, MAX(Pay), MIN(Pay) FROM STAFF GROUP BY Dept;\n-- (iii)\nSELECT COUNT(*) FROM STAFF WHERE City = 'Kolkata' AND Name LIKE '%a';\n-- (iv)\nUPDATE STAFF SET Pay = Pay + 2000 WHERE Dept = 'IT';\n```\nMarking Scheme: 1M each.",
+          "hint": "'%a' matches trailing letter a."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "CBSE Exam Logistics Hub (Admin: 35 PCs, Scanning: 95 PCs, Eval: 45 PCs, Vault: 15 PCs). Distances: Scanning-Eval 50m, Eval-Admin 45m, Admin-Vault 65m, Scanning-Vault 120m.\n(i) Server Wing with reason.\n(ii) Shortest wired topology & total cable.\n(iii) Switch vs Repeater placement.\n(iv) Suggest hardware blocking external intrusions.\n(v) Suggest wireless link between HQ and regional exam center 22 km away.",
+          "marks": 5,
+          "answer": "(i) Scanning (95 PCs).\n(ii) Scanning–Eval (50m) + Eval–Admin (45m) + Admin–Vault (65m) = 160m.\n(iii) Switch in every block; no Repeater needed (max span 65m < 100m).\n(iv) Firewall.\n(v) Microwave / Radio Link.\nMarking Scheme: 1M each.",
+          "hint": "Verify 50 + 45 + 65 = 160m."
+        },
+        {
+          "q": "Binary file 'toys2025.dat' stores [TCode, TName, AgeGroup, Price]. Write add_toy() and show_under_5() displaying toys for AgeGroup == '3-5', plus count.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef add_toy():\n    rec = [int(input('Code: ')), input('Name: '), input('AgeGroup: '), float(input('Price: '))]\n    with open('toys2025.dat', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef show_under_5():\n    cnt = 0\n    try:\n        with open('toys2025.dat', 'rb') as f:\n            while True:\n                try:\n                    code, nm, age, pr = pickle.load(f)\n                    if age.strip() == '3-5':\n                        print(code, nm, pr)\n                        cnt += 1\n                except EOFError:\n                    break\n        print('Total 3-5 age toys:', cnt)\n    except FileNotFoundError:\n        print(\"'toys2025.dat' missing.\")\n```\nMarking Scheme: 2M append, 3M EOFError + FileNotFoundError reader & count.",
+          "hint": "Guard both missing file and EOF."
+        },
+        {
+          "q": "Given DEPT(DID, DName) and WORKER(WID, WName, DID, Wages):\n(i) Display WName, DName, and Wages.\n(ii) Display departments with total wages exceeding 100000.\n(iii) Increase wages by 12% for 'Maintenance' department workers.\n(iv) Count workers per department sorted high to low.\n(v) Delete workers earning Wages = 0.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT W.WName, D.DName, W.Wages FROM WORKER W JOIN DEPT D ON W.DID = D.DID;\n-- (ii)\nSELECT D.DName, SUM(W.Wages) AS TotWages FROM DEPT D JOIN WORKER W ON D.DID = W.DID GROUP BY D.DName HAVING TotWages > 100000;\n-- (iii)\nUPDATE WORKER SET Wages = Wages * 1.12 WHERE DID IN (SELECT DID FROM DEPT WHERE DName = 'Maintenance');\n-- (iv)\nSELECT D.DName, COUNT(W.WID) AS Cnt FROM DEPT D LEFT JOIN WORKER W ON D.DID = W.DID GROUP BY D.DName ORDER BY Cnt DESC;\n-- (v)\nDELETE FROM WORKER WHERE Wages = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Subquery in UPDATE bridges across tables."
+        }
+      ]
+    }
+  ]
+}

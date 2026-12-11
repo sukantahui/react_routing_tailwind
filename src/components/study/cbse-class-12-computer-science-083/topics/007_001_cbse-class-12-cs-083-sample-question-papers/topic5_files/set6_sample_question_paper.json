@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-06",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 6 (70 Marks): Kendriya Vidyalaya Sangathan (KVS) Pre-Board Model Paper",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "KVS Pre-Board Standard: Complete 083 Board Blueprint",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print('Kendriya'.find('x')) vs index('x')?",
+          "marks": 1,
+          "answer": "Answer: .find('x') returns -1; .index('x') raises ValueError.\nMarking Scheme: 1M.",
+          "hint": "find never raises ValueError."
+        },
+        {
+          "q": "Which operator checks object identity (same memory reference) in Python?\n(A) ==\n(B) is\n(C) in\n(D) !=",
+          "marks": 1,
+          "answer": "Correct Answer: (B) is (== checks value equality).\nMarking Scheme: 1M.",
+          "hint": "a is None checks identity."
+        },
+        {
+          "q": "What does sorted({'z': 1, 'a': 2}) return?",
+          "marks": 1,
+          "answer": "Answer: ['a', 'z'] (list of sorted dictionary keys).\nMarking Scheme: 1M.",
+          "hint": "Iterating/sorting a dict operates on its keys."
+        },
+        {
+          "q": "State the output of print(2  3  2).",
+          "marks": 1,
+          "answer": "Answer: 512 (` is right-associative: 3  2 = 9, 2 ** 9 = 512`).\nMarking Scheme: 1M.",
+          "hint": "Right-to-left precedence for exponentiation!"
+        },
+        {
+          "q": "What will f.read(0) return on an open text file?",
+          "marks": 1,
+          "answer": "Answer: Empty string '' (reads 0 characters without advancing file pointer).\nMarking Scheme: 1M.",
+          "hint": "Reads N characters; 0 yields ''."
+        },
+        {
+          "q": "Can pickle.dump() write a Python dictionary containing nested lists directly?",
+          "marks": 1,
+          "answer": "Answer: Yes, pickle serializes nested built-in containers transparently.\nMarking Scheme: 1M.",
+          "hint": "Supports arbitrary combinations of dicts/lists/tuples."
+        },
+        {
+          "q": "Which mode opens a CSV file to erase old rows and write a fresh header?",
+          "marks": 1,
+          "answer": "Answer: 'w' with newline=''.\nMarking Scheme: 1M.",
+          "hint": "Append mode is 'a'."
+        },
+        {
+          "q": "When does the except Exception as e: block catch an error?",
+          "marks": 1,
+          "answer": "Answer: When any Exception subclass occurs inside the paired try block, binding the exception instance to e.\nMarking Scheme: 1M.",
+          "hint": "Accessing str(e) gives the error details."
+        },
+        {
+          "q": "If 5 elements A, B, C, D, E are pushed in sequence onto a Stack and popped twice, which element sits at TOP?",
+          "marks": 1,
+          "answer": "Answer: C (E and D are popped; remaining [A, B, C] leaves C on top).\nMarking Scheme: 1M.",
+          "hint": "Last two pushed are first two popped."
+        },
+        {
+          "q": "Which transmission medium uses electromagnetic waves requiring unobstructed line-of-sight towers between buildings 30 km apart?",
+          "marks": 1,
+          "answer": "Answer: Microwave link.\nMarking Scheme: 1M.",
+          "hint": "Directional high-frequency line-of-sight link."
+        },
+        {
+          "q": "Expand IMAP and state one advantage over POP3.",
+          "marks": 1,
+          "answer": "Answer: Internet Message Access Protocol — keeps emails synchronized across multiple devices directly on the mail server.\nMarking Scheme: 1M.",
+          "hint": "Multi-device inbox sync."
+        },
+        {
+          "q": "What is XML?",
+          "marks": 1,
+          "answer": "Answer: eXtensible Markup Language — self-describing structured text format for data exchange.\nMarking Scheme: 1M.",
+          "hint": "Stores/transports structured hierarchical data."
+        },
+        {
+          "q": "Which SQL statement removes ONLY rows satisfying WHERE City = 'Temp' while preserving table definition?",
+          "marks": 1,
+          "answer": "Answer: DELETE FROM table_name WHERE City = 'Temp';\nMarking Scheme: 1M.",
+          "hint": "Row deletion is DML DELETE."
+        },
+        {
+          "q": "What does SELECT INSTR('INFORMATICS', 'MAT'); return in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 6 (1-based starting position of 'MAT').\nMarking Scheme: 1M.",
+          "hint": "Count 1=I, 2=N, 3=F, 4=O, 5=R, 6=M."
+        },
+        {
+          "q": "Can a table have multiple FOREIGN KEY columns referencing different parent tables?",
+          "marks": 1,
+          "answer": "Answer: Yes (a table has at most 1 Primary Key, but can hold many Foreign Keys).\nMarking Scheme: 1M.",
+          "hint": "One PK rule does not restrict Foreign Keys."
+        },
+        {
+          "q": "What does cur.fetchmany(4) return if only 2 rows remain in the cursor?",
+          "marks": 1,
+          "answer": "Answer: A list containing those 2 remaining row tuples (len == 2).\nMarking Scheme: 1M.",
+          "hint": "Never pads or errors when fewer rows remain."
+        },
+        {
+          "q": "Assertion (A): f.seek(0) works cleanly in both text and binary modes.\nReasoning (R): Calling f.seek(offset, 1) with a non-zero offset fails in text mode in Python 3.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both are true facts (seek(0) is always allowed; non-zero relative seeks require 'rb'/'rb+'), though R isn't the explanation for why seek(0) works.\nMarking Scheme: 1M.",
+          "hint": "Verify truth of both statements independently first."
+        },
+        {
+          "q": "Assertion (A): In relational databases, Cardinality changes when a new row is inserted via INSERT INTO.\nReasoning (R): Cardinality represents the number of columns/attributes in a relation.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true, R is false (Degree = columns; Cardinality = rows).\nMarking Scheme: 1M.",
+          "hint": "Row count is Cardinality; column count is Degree."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef mystery(L):\n    res = 0\n    for k in L:\n        if isinstance(k, list):\n            res += sum(k)\n        else:\n            res += k\n    return res\n\nprint(mystery([5, [2, 8], 10, [1]])) \n```",
+          "marks": 2,
+          "answer": "Exact Output:\n26 (5 + 10 + 10 + 1 = 26).\nMarking Scheme: 2M.",
+          "hint": "Nested lists are summed cleanly via sum(k)."
+        },
+        {
+          "q": "Rewrite after removing TWO syntax errors:\n```python\ndef ShowCount(val):\n    total = 0\n    if val > 0\n        total =+ val\n    return Total\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on if val > 0:.\n2. Wrong operator =+ instead of += (total += val) and Total -> total (case sensitivity).\nMarking Scheme: 1M each.",
+          "hint": "=+ assigns positive unary +val rather than incrementing."
+        },
+        {
+          "q": "Distinguish between Switch and Router in computer networks.",
+          "marks": 2,
+          "answer": "• Switch interconnects hosts within a LAN using Layer-2 MAC addresses.\n• Router connects distinct IP networks/LANs and routes packets across subnets/Internet using IP routing tables.\nMarking Scheme: 1M each.",
+          "hint": "Intra-LAN (MAC) vs Inter-network (IP)."
+        },
+        {
+          "q": "What is Cloud Computing? Differentiate briefly between Public Cloud and Private Cloud.",
+          "marks": 2,
+          "answer": "Cloud Computing delivers on-demand compute, storage, and services over the Internet.\n• Public Cloud: Multi-tenant infrastructure shared over public web (AWS/GCP/Azure).\n• Private Cloud: Dedicated isolated infrastructure operated for a single organization.\nMarking Scheme: 1M each.",
+          "hint": "Shared internet tenancy vs single-org dedicated hosting."
+        },
+        {
+          "q": "Differentiate between PRIMARY KEY and UNIQUE constraint in MySQL.",
+          "marks": 2,
+          "answer": "• Primary Key: Max 1 per table, strictly disallows NULL.\n• Unique: Multiple columns can be UNIQUE per table, allows NULL entries.\nMarking Scheme: 1M each.",
+          "hint": "NULL rules and per-table count differ."
+        },
+        {
+          "q": "Give MySQL output for SELECT ROUND(283.64, -1), TRUNCATE(283.64, 1);.",
+          "marks": 2,
+          "answer": "Output: 280 and 283.6.\nTrace: -1 rounds to nearest ten (283.64 -> 280); TRUNCATE(..., 1) cuts after 1 decimal digit without rounding.\nMarking Scheme: 1M each.",
+          "hint": "Negative scale rounds left of the decimal point."
+        },
+        {
+          "q": "What happens when an unhandled exception propagates out of the main script in Python?",
+          "marks": 2,
+          "answer": "Answer: Python terminates program execution abnormally and prints the traceback message showing file, line number, and exception type.\nMarking Scheme: 2M.",
+          "hint": "Unhandled exceptions halt execution with a traceback."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_long_lines() reading 'diary.txt' and writing lines longer than 40 characters (excluding newline) into 'long_entries.txt', returning the copied count.",
+          "marks": 3,
+          "answer": "```python\ndef copy_long_lines():\n    cnt = 0\n    with open('diary.txt', 'r', encoding='utf-8') as fin, \\\n         open('long_entries.txt', 'w', encoding='utf-8') as fout:\n        for line in fin:\n            if len(line.rstrip('\\n')) > 40:\n                fout.write(line)\n                cnt += 1\n    return cnt\n```\nMarking Scheme: 1M dual file open, 1M rstrip('\\n') length check, 1M write & return.",
+          "hint": "Strip '\\n' before measuring character length."
+        },
+        {
+          "q": "Write Stack functions Push_Students(stk, data) for data = [['Ravi', 92], ['Sana', 74], ['Dev', 88]] pushing student names scoring >= 80, and Pop_Student(stk) displaying popped names.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Students(stk, data):\n    for name, score in data:\n        if score >= 80:\n            stk.append(name)\n\ndef Pop_Student(stk):\n    if not stk:\n        print('Stack Underflow')\n        return\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M filter & push, 1.5M pop & Underflow check.",
+          "hint": "Check score >= 80 before appending name."
+        },
+        {
+          "q": "Predict output:\n```python\nwords = ['Python', 'SQL', 'Stack', 'File']\nres = {w[0]: len(w) for w in words}\nprint(sorted(res.items()))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n[('F', 4), ('P', 6), ('S', 5)]\nTrace: Note 'SQL' sets res['S'] = 3, then 'Stack' overwrites res['S'] = 5! Sorted keys give F, P, S.\nMarking Scheme: 1.5M overwriting 'S' key (5), 1.5M sorted output.",
+          "hint": "Watch duplicate dictionary key 'S' overwriting 3 with 5!"
+        },
+        {
+          "q": "Given CAR (CID, Model, Company, RentPerDay): (1,'Swift','Maruti',1200), (2,'Creta','Hyundai',2200), (3,'Baleno','Maruti',1400), (4,'Nexon','Tata',1800).\nOutputs:\n(i) SELECT Company, AVG(RentPerDay) FROM CAR GROUP BY Company HAVING COUNT(*) > 1;\n(ii) SELECT Model FROM CAR WHERE RentPerDay < 1500;\n(iii) SELECT MAX(RentPerDay) FROM CAR;",
+          "marks": 3,
+          "answer": "(i)\nMaruti | 1300.0\n(ii)\nSwift\nBaleno\n(iii)\n2200\nMarking Scheme: 1M each.",
+          "hint": "Only Maruti has > 1 car."
+        },
+        {
+          "q": "What are the differences between Web Browser, Web Server, and Web Hosting?",
+          "marks": 3,
+          "answer": "• Web Browser: Client software (Chrome/Edge) sending HTTP requests and rendering HTML/CSS/JS.\n• Web Server: Server hardware/software (Nginx/Apache) storing/serving files & handling HTTP responses.\n• Web Hosting: Commercial service renting server storage, bandwidth, and uptime so websites stay live on the Internet.\nMarking Scheme: 1M each.",
+          "hint": "Client app vs Server daemon vs Infrastructure service."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV file 'students.csv' contains [AdmNo, Name, Marks]. Write write_and_filter() that appends 2 rows interactively (without duplicating headers if file already exists, or writing header if empty) and prints average marks of all records.",
+          "marks": 4,
+          "answer": "```python\nimport csv\nimport os\n\ndef write_and_filter():\n    needs_header = not os.path.exists('students.csv') or os.path.getsize('students.csv') == 0\n    with open('students.csv', 'a', newline='', encoding='utf-8') as f:\n        w = csv.writer(f)\n        if needs_header:\n            w.writerow(['AdmNo', 'Name', 'Marks'])\n        for _ in range(2):\n            w.writerow([input('AdmNo: '), input('Name: '), float(input('Marks: '))])\n\n    total = cnt = 0\n    with open('students.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if r:\n                total += float(r[2])\n                cnt += 1\n    if cnt:\n        print(f'Average Marks: {total / cnt:.2f}')\n```\nMarking Scheme: 2M smart header + append, 2M reader + average.",
+          "hint": "os.path.getsize() == 0 avoids writing duplicate headers on append."
+        },
+        {
+          "q": "Write SQL queries on WATCH (WID INT PRIMARY KEY, Brand VARCHAR(20), Type VARCHAR(15), Price INT, Qty INT):\n(i) Display watches costing between 1500 and 5000.\n(ii) Display brand-wise total stock quantity SUM(Qty).\n(iii) Increase Qty by 10 for 'Digital' watches.\n(iv) Display Brand and average price sorted descending.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM WATCH WHERE Price BETWEEN 1500 AND 5000;\n-- (ii)\nSELECT Brand, SUM(Qty) AS TotalQty FROM WATCH GROUP BY Brand;\n-- (iii)\nUPDATE WATCH SET Qty = Qty + 10 WHERE Type = 'Digital';\n-- (iv)\nSELECT Brand, AVG(Price) AS AvgPrice FROM WATCH GROUP BY Brand ORDER BY AvgPrice DESC;\n```\nMarking Scheme: 1M each.",
+          "hint": "Alias AvgPrice makes ORDER BY clean."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "KVS Regional Campus Setup (Admin: 25 PCs, Exam: 15 PCs, ComputerLab: 100 PCs, Hostel: 40 PCs). Distances: ComputerLab-Exam 45m, Exam-Admin 55m, Admin-Hostel 125m, ComputerLab-Admin 75m.\n(i) Best block for Main Server.\n(ii) Cable layout minimizing length.\n(iii) Device placement (Switch vs Repeater).\n(iv) Suggest wired/wireless internet backhaul for regional HQ 25 km away.\n(v) Suggest software protocol to remotely transfer exam backups securely (SFTP vs FTP).",
+          "marks": 5,
+          "answer": "(i) ComputerLab (100 PCs).\n(ii) ComputerLab–Exam (45m) + Exam–Admin (55m) + Admin–Hostel (125m) vs ComputerLab–Admin — actually 45 + 55 + 125 = 225m (note: Exam-Admin + ComputerLab-Exam skips ComputerLab-Admin 75m!).\n(iii) Switch in each block; Repeater on Admin–Hostel (125m > 100m).\n(iv) Optical Fibre leased WAN / Microwave link.\n(v) SFTP (SSH File Transfer Protocol, encrypted unlike plaintext FTP).\nMarking Scheme: 1M each.",
+          "hint": "Notice 125m > 100m requires a Repeater!"
+        },
+        {
+          "q": "Write Python binary helper modify_and_report_binary() for 'hotel.dat' ({'room': int, 'type': str, 'rate': int}): increase rate of 'Suite' rooms by 10% in-place using rb+ + tell() + seek(), then display all rooms.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef modify_and_report_binary():\n    with open('hotel.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                rec = pickle.load(f)\n                if rec['type'].strip().lower() == 'suite':\n                    rec['rate'] = int(rec['rate'] * 1.10)\n                    f.seek(pos)\n                    pickle.dump(rec, f)\n            except EOFError:\n                break\n        f.seek(0)\n        print('Updated Room Tariff List:')\n        while True:\n            try:\n                print(pickle.load(f))\n            except EOFError:\n                break\n```\nMarking Scheme: 3M in-place tell/seek/dump, 2M f.seek(0) rewind & display.",
+          "hint": "You can rewind the same rb+ file via f.seek(0) to print updated contents!"
+        },
+        {
+          "q": "Consider BANK(BID, BName, City) and ACCOUNT(AccNo, Holder, BID, Balance):\n(i) Display AccNo, Holder, BName, and Balance.\n(ii) Find total balance deposited in each City.\n(iii) List holders having balance above 100000 in 'Delhi'.\n(iv) Find the minimum and maximum balance in 'SBI' branch.\n(v) Update balance by +500 interest for accounts with Balance >= 50000.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT A.AccNo, A.Holder, B.BName, A.Balance FROM ACCOUNT A JOIN BANK B ON A.BID = B.BID;\n-- (ii)\nSELECT B.City, SUM(A.Balance) AS TotalDeposit FROM ACCOUNT A JOIN BANK B ON A.BID = B.BID GROUP BY B.City;\n-- (iii)\nSELECT A.Holder, A.Balance FROM ACCOUNT A JOIN BANK B ON A.BID = B.BID WHERE B.City = 'Delhi' AND A.Balance > 100000;\n-- (iv)\nSELECT MIN(A.Balance), MAX(A.Balance) FROM ACCOUNT A JOIN BANK B ON A.BID = B.BID WHERE B.BName = 'SBI';\n-- (v)\nUPDATE ACCOUNT SET Balance = Balance + 500 WHERE Balance >= 50000;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join ACCOUNT and BANK on BID whenever branch city or bank name is referenced."
+        }
+      ]
+    }
+  ]
+}

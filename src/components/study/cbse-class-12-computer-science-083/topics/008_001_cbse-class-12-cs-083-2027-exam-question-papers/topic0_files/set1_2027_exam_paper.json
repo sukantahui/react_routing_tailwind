@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-2027-SET-01",
+  "title": "CBSE Class XII CS (083) 2027 Confidential Exam Paper – Set 1 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Admin Confidential 2027 Batch: Python Revision, File Handling, Stack, Networks & SQL",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "State True or False: Expression bool(0.0) or ('CS' in 'CBSE CS 2027') evaluates to True.",
+          "marks": 1,
+          "answer": "Answer: True (False or True = True).\nMarking Scheme: 1M.",
+          "hint": "Zero float is falsy; substring match is truthy."
+        },
+        {
+          "q": "What is the output of print('2027#CBSE'[::-3])?",
+          "marks": 1,
+          "answer": "Answer: E#0 (indices 8:'E', 5:'#', 2:'2'? Wait: let's index '2027#CBSE' carefully: 0:'2', 1:'0', 2:'2', 3:'7', 4:'#', 5:'C', 6:'B', 7:'S', 8:'E' -> indices 8:'E', 5:'C', 2:'2' -> 'EC2').\nExact Output: EC2.\nMarking Scheme: 1M.",
+          "hint": "Length is 9; indices 8, 5, 2."
+        },
+        {
+          "q": "Which method inserts key 'year': 2027 only if 'year' is absent from dictionary d?",
+          "marks": 1,
+          "answer": "Answer: d.setdefault('year', 2027).\nMarking Scheme: 1M.",
+          "hint": "Preserves existing key if present."
+        },
+        {
+          "q": "What does divmod(29, 6) return in Python?",
+          "marks": 1,
+          "answer": "Answer: (4, 5) (quotient 4, remainder 5).\nMarking Scheme: 1M.",
+          "hint": "Tuple (q, r)."
+        },
+        {
+          "q": "Which mode opens a text file at the beginning ONLY for reading, raising an error if absent?",
+          "marks": 1,
+          "answer": "Answer: 'r'.\nMarking Scheme: 1M.",
+          "hint": "Default read mode."
+        },
+        {
+          "q": "Which function converts a Python dictionary directly into bytes inside an open .dat file stream?",
+          "marks": 1,
+          "answer": "Answer: pickle.dump(obj, f).\nMarking Scheme: 1M.",
+          "hint": "Standard binary write."
+        },
+        {
+          "q": "What parameter ensures custom column delimiters like '^' are parsed cleanly in csv.reader?",
+          "marks": 1,
+          "answer": "Answer: delimiter='^'.\nMarking Scheme: 1M.",
+          "hint": "Pass keyword argument delimiter."
+        },
+        {
+          "q": "Which built-in exception catches non-numeric text passed to int('abc27')?",
+          "marks": 1,
+          "answer": "Answer: ValueError.\nMarking Scheme: 1M.",
+          "hint": "Right type, unparseable value."
+        },
+        {
+          "q": "If Stack S = [50, 60] receives Push(70), Push(80), Pop(), what is S[-1]?",
+          "marks": 1,
+          "answer": "Answer: 70 (80 popped).\nMarking Scheme: 1M.",
+          "hint": "LIFO top inspection."
+        },
+        {
+          "q": "Which network device forwards frames intelligently across LAN ports using MAC hardware tables?",
+          "marks": 1,
+          "answer": "Answer: Switch.\nMarking Scheme: 1M.",
+          "hint": "Eliminates broadcast collisions."
+        },
+        {
+          "q": "Expand SMTP and VoIP.",
+          "marks": 1,
+          "answer": "Answer: Simple Mail Transfer Protocol and Voice over Internet Protocol.\nMarking Scheme: 1M.",
+          "hint": "Email delivery & IP voice."
+        },
+        {
+          "q": "Which wireless technology is preferred for high-bandwidth line-of-sight links 25 km apart?",
+          "marks": 1,
+          "answer": "Answer: Microwave link.\nMarking Scheme: 1M.",
+          "hint": "Directional towers over terrain."
+        },
+        {
+          "q": "Which SQL clause filters aggregate summaries produced by GROUP BY?",
+          "marks": 1,
+          "answer": "Answer: HAVING.\nMarking Scheme: 1M.",
+          "hint": "Evaluated post-grouping."
+        },
+        {
+          "q": "Output of MySQL SELECT MOD(53, 8), ROUND(14.276, 1);?",
+          "marks": 1,
+          "answer": "Answer: 5 and 14.3.\nMarking Scheme: 1M.",
+          "hint": "53 = 8*6 + 5."
+        },
+        {
+          "q": "Which constraint guarantees a column value cannot be left NULL?",
+          "marks": 1,
+          "answer": "Answer: NOT NULL.\nMarking Scheme: 1M.",
+          "hint": "Mandatory attribute constraint."
+        },
+        {
+          "q": "Which cursor method executes SQL statements safely with %s tuple parameters in Python?",
+          "marks": 1,
+          "answer": "Answer: cur.execute(sql, (val,)).\nMarking Scheme: 1M.",
+          "hint": "Prevents SQL injection."
+        },
+        {
+          "q": "Assertion (A): Tuples support .append() for adding extra elements at the tail.\nReasoning (R): Tuples in Python are immutable ordered sequences.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Immutability forbids .append()."
+        },
+        {
+          "q": "Assertion (A): NATURAL JOIN keeps only one instance of shared join columns.\nReasoning (R): Standard Equi-Join with SELECT * duplicates matching column names from both tables.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both are true properties comparing join output columns.\nMarking Scheme: 1M.",
+          "hint": "Column projection contrast."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict exact output:\n```python\ndef mix27(nums):\n    out = []\n    for k in nums:\n        if k % 3 == 0:\n            out.append(k // 3)\n        else:\n            out.append(k + 2)\n    return out\n\nprint(mix27([9, 4, 15, 7]))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n[3, 6, 5, 9]\nMarking Scheme: 2M.",
+          "hint": "Check % 3 condition element-wise."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef CheckVote(age):\n    if age >= 18\n        print('Eligible')\n    Elif age < 0:\n        print('Invalid')\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on if age >= 18:.\n2. Capitalized Elif -> lowercase elif (and ideally check age < 0 or note syntax fixes cleanly).\nMarking Scheme: 1M each.",
+          "hint": "Keyword casing + colon."
+        },
+        {
+          "q": "Compare Switch and Router in modern campus networks (2 points).",
+          "marks": 2,
+          "answer": "• Switch operates at Layer-2 (MAC) connecting nodes within one LAN.\n• Router operates at Layer-3 (IP) routing packets across distinct networks/Internet.\nMarking Scheme: 1M each.",
+          "hint": "Intra-LAN vs Inter-network."
+        },
+        {
+          "q": "Distinguish between HTTPS and HTTP.",
+          "marks": 2,
+          "answer": "• HTTP sends unencrypted payloads on port 80.\n• HTTPS encrypts data with TLS/SSL certificates on port 443.\nMarking Scheme: 1M each.",
+          "hint": "Security + ports."
+        },
+        {
+          "q": "Differentiate between Primary Key and Unique constraints.",
+          "marks": 2,
+          "answer": "• Primary Key: Strictly 1 per table, forbids NULL.\n• Unique: Multiple allowed per table, allows NULL entries.\nMarking Scheme: 1M each.",
+          "hint": "Per-table count + NULL rule."
+        },
+        {
+          "q": "Give MySQL output: SELECT LEFT('TARGET2027', 6), LENGTH('SQL');.",
+          "marks": 2,
+          "answer": "Output: TARGET and 3.\nMarking Scheme: 1M each.",
+          "hint": "Leftmost 6 chars + length."
+        },
+        {
+          "q": "Explain why else: inside try ... except is cleaner than putting success code at the bottom of try:.",
+          "marks": 2,
+          "answer": "Answer: Placing post-try success code inside else: guarantees exceptions raised inside the else: block aren't accidentally swallowed by try:'s except handler.\nMarking Scheme: 2M.",
+          "hint": "Narrow scope of try: block."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write count_words_27() reading 'prep27.txt' and counting words having length >= 6 starting with 'S' or 'P' (case-insensitive).",
+          "marks": 3,
+          "answer": "```python\ndef count_words_27():\n    cnt = 0\n    with open('prep27.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            cw = w.strip('.,!?;:')\n            if len(cw) >= 6 and cw[0].upper() in ('S', 'P'):\n                print(cw)\n                cnt += 1\n    print('Matched:', cnt)\n```\nMarking Scheme: 1M read/trim, 1M compound filter, 1M count.",
+          "hint": "Trim punctuation before measuring length."
+        },
+        {
+          "q": "Given items = {'Laptop': 55000, 'Pen': 25, 'Monitor': 14000, 'USB': 450}, write Stack functions Push_Gadgets(stk, items) (pushes names priced >= 10000) and Pop_Gadgets(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Gadgets(stk, items):\n    for name, price in items.items():\n        if price >= 10000:\n            stk.append(name)\n\ndef Pop_Gadgets(stk):\n    if not stk:\n        print('Empty')\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M dict filter/push, 1.5M LIFO pop.",
+          "hint": "Pushes Laptop and Monitor."
+        },
+        {
+          "q": "Predict exact output:\n```python\ns = 'Mission-2027'\na, sep, b = s.partition('-')\nprint(b + ':' + a.upper())\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n2027:MISSION\nMarking Scheme: 1.5M partition unpacking, 1.5M uppercase swap.",
+          "hint": "partition returns (before, sep, after)."
+        },
+        {
+          "q": "Table STUDENT27 (Roll, Name, Stream, Score): (1,'Ritu','Sci',94), (2,'Karan','Com',81), (3,'Ananya','Sci',88), (4,'Tarun','Hum',76).\nOutputs:\n(i) SELECT Stream, AVG(Score) FROM STUDENT27 GROUP BY Stream;\n(ii) SELECT Name FROM STUDENT27 WHERE Score > 85 ORDER BY Score DESC;\n(iii) SELECT COUNT(DISTINCT Stream) FROM STUDENT27;",
+          "marks": 3,
+          "answer": "(i)\nSci | 91.0\nCom | 81.0\nHum | 76.0\n(ii)\nRitu\nAnanya\n(iii)\n3\nMarking Scheme: 1M each.",
+          "hint": "Verify Sci average (94+88)/2 = 91.0."
+        },
+        {
+          "q": "Compare Bus, Star, and Mesh topologies on fault tolerance, cabling expense, and central failure point.",
+          "marks": 3,
+          "answer": "• Bus: Backbone break halts network; lowest wire cost; no central switch.\n• Star: Single cable cut affects 1 node; moderate wire; central Switch critical.\n• Mesh: Highest fault tolerance via redundant paths; costliest cabling; no central switch.\nMarking Scheme: 1M each.",
+          "hint": "Tradeoff triangle."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'orders27.csv' holds [OrderID, Product, Qty, Price]. Write calc_high_orders() printing orders with total Qty * Price >= 10000 and grand revenue across all rows.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef calc_high_orders():\n    grand = 0.0\n    with open('orders27.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) < 4:\n                continue\n            amt = int(r[2]) * float(r[3])\n            grand += amt\n            if amt >= 10000:\n                print(f'{r[0]} | {r[1]} | Rs.{amt:.2f}')\n    print(f'Grand Revenue: Rs.{grand:.2f}')\n```\nMarking Scheme: 1.5M CSV loop, 2.5M calculation & filter.",
+          "hint": "Parse numeric Qty and Price cleanly."
+        },
+        {
+          "q": "SQL queries on HOSPITAL27 (PID INT PRIMARY KEY, Name VARCHAR(25), Ward VARCHAR(15), Days INT, Bill INT):\n(i) Display 'Ortho' patients with Bill > 15000.\n(ii) Show total bill collected per Ward.\n(iii) Increase Bill by 500 where Days >= 10.\n(iv) Delete records where Ward IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM HOSPITAL27 WHERE Ward = 'Ortho' AND Bill > 15000;\n-- (ii)\nSELECT Ward, SUM(Bill) FROM HOSPITAL27 GROUP BY Ward;\n-- (iii)\nUPDATE HOSPITAL27 SET Bill = Bill + 500 WHERE Days >= 10;\n-- (iv)\nDELETE FROM HOSPITAL27 WHERE Ward IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard SQL CRUD & aggregates."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Aryabhatta Tech Park (Admin: 30 PCs, AI_Hub: 115 PCs, Cloud: 45 PCs, Library: 20 PCs). Distances: AI_Hub-Cloud 50m, Cloud-Admin 45m, Admin-Library 65m, AI_Hub-Library 140m.\n(i) Main Server block.\n(ii) Shortest cable layout & total length.\n(iii) Switch & Repeater placement.\n(iv) Optical Fibre vs Cat6 justification between AI_Hub and Cloud.\n(v) Remote secure shell protocol (SSH).",
+          "marks": 5,
+          "answer": "(i) AI_Hub (115 PCs).\n(ii) AI_Hub–Cloud (50m) + Cloud–Admin (45m) + Admin–Library (65m) = 160m.\n(iii) Switch in each block; no Repeater needed (max link 65m < 100m).\n(iv) Optical Fibre for high throughput & EMI immunity.\n(v) SSH.\nMarking Scheme: 1M each.",
+          "hint": "Spanning tree avoids 140m hop."
+        },
+        {
+          "q": "Binary 'inventory27.dat' stores [ICode, IName, Stock]. Write append_stock() and modify_stock(code, delta) updating Stock in-place via rb+, tell(), seek().",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef append_stock():\n    rec = [int(input('Code: ')), input('Name: '), int(input('Stock: '))]\n    with open('inventory27.dat', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef modify_stock(code, delta):\n    with open('inventory27.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                r = pickle.load(f)\n                if r[0] == code:\n                    r[2] += delta\n                    f.seek(pos)\n                    pickle.dump(r, f)\n                    break\n            except EOFError:\n                break\n```\nMarking Scheme: 2M append, 3M rb+ + tell + seek + dump.",
+          "hint": "Capture position right before pickle.load()."
+        },
+        {
+          "q": "Given DEPT27(DID, DName) and FACULTY27(FID, FName, DID, Salary):\n(i) Display FName, DName, and Salary.\n(ii) Count faculty per department (DName, Cnt).\n(iii) Show departments with average salary > 60000.\n(iv) Increase salary by 10% for 'CS' department.\n(v) List departments currently having zero faculty.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT F.FName, D.DName, F.Salary FROM FACULTY27 F JOIN DEPT27 D ON F.DID = D.DID;\n-- (ii)\nSELECT D.DName, COUNT(F.FID) AS Cnt FROM DEPT27 D LEFT JOIN FACULTY27 F ON D.DID = F.DID GROUP BY D.DName;\n-- (iii)\nSELECT D.DName, AVG(F.Salary) AS AvgSal FROM DEPT27 D JOIN FACULTY27 F ON D.DID = F.DID GROUP BY D.DName HAVING AvgSal > 60000;\n-- (iv)\nUPDATE FACULTY27 SET Salary = Salary * 1.10 WHERE DID IN (SELECT DID FROM DEPT27 WHERE DName = 'CS');\n-- (v)\nSELECT D.DName FROM DEPT27 D LEFT JOIN FACULTY27 F ON D.DID = F.DID WHERE F.FID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Use LEFT JOIN for empty department checks."
+        }
+      ]
+    }
+  ]
+}

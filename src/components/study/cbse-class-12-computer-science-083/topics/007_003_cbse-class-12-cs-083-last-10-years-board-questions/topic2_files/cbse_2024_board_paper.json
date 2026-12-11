@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2024",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2024 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2024 Official Board Exam Pattern Questions & Worked Answers",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "State True or False: If T = (10,) then type(T) is <class 'tuple'>.",
+          "marks": 1,
+          "answer": "True (trailing comma defines tuple).\nMarking Scheme: 1M.",
+          "hint": "Comma creates tuple."
+        },
+        {
+          "q": "What is the output of print(65 // 10 % 4)?",
+          "marks": 1,
+          "answer": "Output: 2 (65 // 10 = 6, 6 % 4 = 2).\nMarking Scheme: 1M.",
+          "hint": "Left-to-right equal precedence."
+        },
+        {
+          "q": "Which string method checks whether all characters in '2024' are numeric digits?",
+          "marks": 1,
+          "answer": "Answer: isdigit() (or isnumeric()).\nMarking Scheme: 1M.",
+          "hint": "Returns True if non-empty and all digits."
+        },
+        {
+          "q": "What does d.clear() return when called on dictionary d = {'x': 1}?",
+          "marks": 1,
+          "answer": "Answer: None (it empties d in-place to {}).\nMarking Scheme: 1M.",
+          "hint": "Mutating methods return None."
+        },
+        {
+          "q": "Which file mode opens a binary file at end-of-file solely to add records?",
+          "marks": 1,
+          "answer": "Answer: 'ab'.\nMarking Scheme: 1M.",
+          "hint": "Append binary."
+        },
+        {
+          "q": "What will f.readline() return once end-of-file is reached on a text file?",
+          "marks": 1,
+          "answer": "Answer: Empty string '' (whereas non-empty blank lines return '\\n').\nMarking Scheme: 1M.",
+          "hint": "Loop terminates when line == ''."
+        },
+        {
+          "q": "Which delimiter separates fields in a TSV file passed to csv.reader(f, delimiter=...)?",
+          "marks": 1,
+          "answer": "Answer: '\\t' (tab).\nMarking Scheme: 1M.",
+          "hint": "Tab-Separated Values."
+        },
+        {
+          "q": "Which block always executes after try / except, making it ideal to close database cursors/files?",
+          "marks": 1,
+          "answer": "Answer: finally:.\nMarking Scheme: 1M.",
+          "hint": "Guaranteed execution."
+        },
+        {
+          "q": "In Stack, attempting to insert when fixed capacity is full triggers:",
+          "marks": 1,
+          "answer": "Answer: Stack Overflow.\nMarking Scheme: 1M.",
+          "hint": "Overflow vs Underflow."
+        },
+        {
+          "q": "Which cable uses light refraction inside concentric glass core & cladding?",
+          "marks": 1,
+          "answer": "Answer: Optical Fibre.\nMarking Scheme: 1M.",
+          "hint": "Total internal reflection principle."
+        },
+        {
+          "q": "Expand URL and VoIP.",
+          "marks": 1,
+          "answer": "Answer: Uniform Resource Locator and Voice over Internet Protocol.\nMarking Scheme: 1M.",
+          "hint": "Web address + IP telephony."
+        },
+        {
+          "q": "Which device connects multiple LAN computers and reduces packet collision using MAC address lookup?",
+          "marks": 1,
+          "answer": "Answer: Switch.\nMarking Scheme: 1M.",
+          "hint": "Smart MAC bridge."
+        },
+        {
+          "q": "Which SQL clause sorts output records alphabetically or numerically?",
+          "marks": 1,
+          "answer": "Answer: ORDER BY.\nMarking Scheme: 1M.",
+          "hint": "ASC default, DESC reverse."
+        },
+        {
+          "q": "What is the output of SELECT SUBSTR('PYTHON', 2, 3); in MySQL?",
+          "marks": 1,
+          "answer": "Answer: YTH (1-based pos 2 is 'Y', 3 chars 'YTH').\nMarking Scheme: 1M.",
+          "hint": "1-based index in SQL!"
+        },
+        {
+          "q": "Which SQL constraint automatically stops INSERT if a parent key doesn't exist?",
+          "marks": 1,
+          "answer": "Answer: FOREIGN KEY.\nMarking Scheme: 1M.",
+          "hint": "Enforces referential integrity."
+        },
+        {
+          "q": "What tuple method/function converts a cursor SELECT result set into Python list of tuples?",
+          "marks": 1,
+          "answer": "Answer: cur.fetchall() (already returns a list of tuples).\nMarking Scheme: 1M.",
+          "hint": "Iterate directly with for row in cur.fetchall():."
+        },
+        {
+          "q": "Assertion (A): Opening a nonexistent file in 'w' mode creates a new empty file without error.\nReasoning (R): 'w' mode creates missing files automatically and truncates existing ones.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "'r' fails if missing; 'w'/'a' creates."
+        },
+        {
+          "q": "Assertion (A): DISTINCT removes duplicate rows in SQL output.\nReasoning (R): DISTINCT must immediately follow the SELECT keyword before column expressions.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both are true statements, though placement syntax (R) doesn't explain deduplication behavior (A).\nMarking Scheme: 1M.",
+          "hint": "Valid syntax rule + valid behavior."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (2024):\n```python\ndef tweak(lst):\n    for i in range(len(lst)):\n        if lst[i] < 0:\n            lst[i] = abs(lst[i])\n        else:\n            lst[i] += 10\n\narr = [-4, 5, -9, 12]\ntweak(arr)\nprint(arr)\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n[4, 15, 9, 22]\nMarking Scheme: 2M.",
+          "hint": "Negative flips sign; non-negative adds 10."
+        },
+        {
+          "q": "Fix TWO errors in this SQL/Python connectivity snippet:\n```python\ncur = con.cursor()\ncur.execute(\"UPDATE EMP SET Sal = Sal + 500 WHERE ID = 10\")\ncon.close()\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing con.commit() before closing connection (update rolls back automatically).\n2. Close cursor cleanly (cur.close()) before con.close(), plus if con.is_connected(): guard.\nMarking Scheme: 1M each.",
+          "hint": "Never forget con.commit() for DML."
+        },
+        {
+          "q": "Distinguish between HTTPS and HTTP.",
+          "marks": 2,
+          "answer": "• Security: HTTP transmits unencrypted plaintext; HTTPS encrypts payloads via TLS/SSL.\n• Authentication & Port: HTTPS uses digital SSL certificates over port 443; HTTP runs on port 80.\nMarking Scheme: 1M each.",
+          "hint": "Encryption + Port 80/443."
+        },
+        {
+          "q": "Compare Star and Bus topologies (2 points).",
+          "marks": 2,
+          "answer": "• Fault isolation: Star isolates single cable breaks; Bus backbone cut breaks whole LAN.\n• Central hardware: Star needs Switch/Hub; Bus uses passive coax backbone + terminators.\nMarking Scheme: 1M each.",
+          "hint": "Reliability vs passive cabling."
+        },
+        {
+          "q": "Differentiate between Candidate Key and Primary Key.",
+          "marks": 2,
+          "answer": "• Candidate Key: Every minimal attribute/set uniquely identifying rows (there can be multiple).\n• Primary Key: The single Candidate Key picked by DB designer (disallowing NULLs).\nMarking Scheme: 1M each.",
+          "hint": "Multiple eligible keys vs 1 chosen key."
+        },
+        {
+          "q": "Output of MySQL: SELECT CONCAT('CS-', '083'), RIGHT('COMPUTER', 3);.",
+          "marks": 2,
+          "answer": "Output: CS-083 and TER.\nMarking Scheme: 1M each.",
+          "hint": "RIGHT grabs rightmost 3 letters."
+        },
+        {
+          "q": "What is Exception Handling and why use except ValueError: before except Exception:?",
+          "marks": 2,
+          "answer": "Answer: Exception handling prevents runtime crashes by catching errors cleanly. Specific ValueError handlers must precede broad Exception handlers because Python checks except clauses top-to-bottom (Exception would shadow ValueError).\nMarking Scheme: 1M each.",
+          "hint": "Specific handlers always precede general ones."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_vowel_lines() reading 'poem24.txt' and writing lines whose FIRST word starts with 'S' or 'M' (case-insensitive) into 'sm_lines.txt', returning line count.",
+          "marks": 3,
+          "answer": "```python\ndef copy_vowel_lines():\n    cnt = 0\n    with open('poem24.txt', 'r', encoding='utf-8') as fin, \\\n         open('sm_lines.txt', 'w', encoding='utf-8') as fout:\n        for line in fin:\n            s = line.lstrip()\n            if s and s[0].upper() in ('S', 'M'):\n                fout.write(line)\n                cnt += 1\n    return cnt\n```\nMarking Scheme: 1M open/loop, 1M 'S'/'M' check, 1M write & return.",
+          "hint": "Preserve empty-line safety check."
+        },
+        {
+          "q": "Write Stack functions Push_Cities(stk, cities) pushing city names ending with 'a' or 'i' (case-insensitive) and Pop_Cities(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Cities(stk, cities):\n    for c in cities:\n        if c and c[-1].lower() in ('a', 'i'):\n            stk.append(c)\n\ndef Pop_Cities(stk):\n    if not stk:\n        print('Stack Underflow')\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M suffix check & push, 1.5M LIFO pop.",
+          "hint": "Check c[-1].lower() carefully."
+        },
+        {
+          "q": "Predict output:\n```python\ns = 'Class 12 CS'\nw = s.split()\nprint('-'.join([x[::-1] for x in w]))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\nssalC-21-SC\nTrace: 'Class'->'ssalC', '12'->'21', 'CS'->'SC'; joined by '-'.\nMarking Scheme: 1M per reversed word (~3M).",
+          "hint": "Each space-separated token reverses independently."
+        },
+        {
+          "q": "Table STUDENT24 (Roll, Name, Stream, Marks): (1,'Rohan','Sci',91), (2,'Meera','Com',84), (3,'Ayan','Sci',88), (4,'Nisha','Hum',79).\nOutputs:\n(i) SELECT Stream, COUNT(*), MAX(Marks) FROM STUDENT24 GROUP BY Stream;\n(ii) SELECT Name FROM STUDENT24 WHERE Marks >= 85;\n(iii) SELECT MIN(Marks) FROM STUDENT24 WHERE Stream='Sci';",
+          "marks": 3,
+          "answer": "(i)\nSci | 2 | 91\nCom | 1 | 84\nHum | 1 | 79\n(ii)\nRohan\nAyan\n(iii)\n88\nMarking Scheme: 1M each.",
+          "hint": "Verify Sci scores 91 and 88."
+        },
+        {
+          "q": "Explain three components of web infrastructure: (a) HTML, (b) XML, and (c) Web Server.",
+          "marks": 3,
+          "answer": "• HTML: Markup defining visual browser layout.\n• XML: Custom-tag structured text format for platform-neutral data exchange.\n• Web Server: Software/server processing HTTP requests and serving static/dynamic web resources.\nMarking Scheme: 1M each.",
+          "hint": "Display vs Data vs Server engine."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV file 'inventory24.csv' has [ID, Item, Qty, Price]. Write high_value_items() printing items where Qty * Price >= 5000 and total summed stock value.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef high_value_items():\n    total_val = 0.0\n    with open('inventory24.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) < 4:\n                continue\n            val = int(r[2]) * float(r[3])\n            total_val += val\n            if val >= 5000:\n                print(f\"{r[0]} | {r[1]} | Val: Rs.{val:.2f}\")\n    print(f'Grand Total Stock Value: Rs.{total_val:.2f}')\n```\nMarking Scheme: 1M CSV loop, 1.5M product valuation filter, 1.5M grand total.",
+          "hint": "Multiply int quantity by float unit price."
+        },
+        {
+          "q": "SQL queries for TEACHER24 (TID INT PRIMARY KEY, Name VARCHAR(25), Dept VARCHAR(20), Pay INT, JoinDate DATE):\n(i) Display teachers hired after '2020-01-01'.\n(ii) Show department-wise average pay sorted descending.\n(iii) Delete records where Pay IS NULL.\n(iv) Display names having 'e' as second character (_e%).",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT Name, JoinDate FROM TEACHER24 WHERE JoinDate > '2020-01-01';\n-- (ii)\nSELECT Dept, AVG(Pay) AS AvgPay FROM TEACHER24 GROUP BY Dept ORDER BY AvgPay DESC;\n-- (iii)\nDELETE FROM TEACHER24 WHERE Pay IS NULL;\n-- (iv)\nSELECT Name FROM TEACHER24 WHERE Name LIKE '_e%';\n```\nMarking Scheme: 1M each.",
+          "hint": "_e% skips exactly 1 first character."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "EduSmart Campus Network (Engg: 80 PCs, MBA: 40 PCs, Law: 25 PCs, Hostel: 15 PCs). Distances: Engg-MBA 45m, MBA-Law 55m, Law-Hostel 70m, Engg-Hostel 125m.\n(i) Best server block.\n(ii) Optimal Star/Bus layout & total cable length.\n(iii) Switch vs Repeater placement.\n(iv) Suggest high-speed medium between Engg and MBA.\n(v) Suggest remote connection protocol for IT admin login over SSH.",
+          "marks": 5,
+          "answer": "(i) Engg (80 PCs).\n(ii) Engg–MBA (45m) + MBA–Law (55m) + Law–Hostel (70m) = 170m.\n(iii) Switch in every block; no Repeater needed (max edge 70m < 100m).\n(iv) Cat6 UTP or Optical Fibre.\n(v) SSH (Secure Shell, Port 22).\nMarking Scheme: 1M each.",
+          "hint": "Verify spanning path skips 125m link."
+        },
+        {
+          "q": "Binary file 'books24.dat' stores [BNo, Title, Author, Price]. Write update_author_price(author_nm, hike) updating matching authors' prices in-place via rb+, tell(), seek(), or printing not found.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef update_author_price(author_nm, hike):\n    cnt = 0\n    with open('books24.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                rec = pickle.load(f)\n                if rec[2].strip().lower() == author_nm.strip().lower():\n                    rec[3] += hike\n                    f.seek(pos)\n                    pickle.dump(rec, f)\n                    cnt += 1\n            except EOFError:\n                break\n    print(f'Updated {cnt} book(s).' if cnt else 'Author not found.')\n```\nMarking Scheme: 1.5M rb+ & pos = f.tell(), 2.5M seek/dump & EOFError, 1M match count.",
+          "hint": "Note we do NOT break early because one author can have multiple books!"
+        },
+        {
+          "q": "Given CLUB24(CID, Sport, Coach) and MEMBER24(MID, MName, CID, Fee):\n(i) Display MName, Sport, and Fee.\n(ii) Count members enrolled in each Sport.\n(iii) Show sports earning total fee > 20000.\n(iv) Display members assigned to coach 'Vikram'.\n(v) List clubs with zero enrolled members.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT M.MName, C.Sport, M.Fee FROM MEMBER24 M JOIN CLUB24 C ON M.CID = C.CID;\n-- (ii)\nSELECT C.Sport, COUNT(M.MID) FROM CLUB24 C LEFT JOIN MEMBER24 M ON C.CID = M.CID GROUP BY C.Sport;\n-- (iii)\nSELECT C.Sport, SUM(M.Fee) AS TotFee FROM CLUB24 C JOIN MEMBER24 M ON C.CID = M.CID GROUP BY C.Sport HAVING TotFee > 20000;\n-- (iv)\nSELECT M.MName FROM MEMBER24 M JOIN CLUB24 C ON M.CID = C.CID WHERE C.Coach = 'Vikram';\n-- (v)\nSELECT C.Sport FROM CLUB24 C LEFT JOIN MEMBER24 M ON C.CID = M.CID WHERE M.MID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Use LEFT JOIN for (ii) and (v)."
+        }
+      ]
+    }
+  ]
+}

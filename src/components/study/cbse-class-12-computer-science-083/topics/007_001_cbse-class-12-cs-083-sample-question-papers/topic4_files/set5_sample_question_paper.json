@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-05",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 5 (70 Marks): APS Barrackpore Pre-Board Model Paper",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Army Public School Mock Pattern: Full 083 Board Syllabus",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print([1, 2, 3] * 2)?",
+          "marks": 1,
+          "answer": "Answer: [1, 2, 3, 1, 2, 3].\nMarking Scheme: 1M.",
+          "hint": "Sequence replication operator."
+        },
+        {
+          "q": "Which built-in function converts a character 'A' to its ASCII integer code 65?",
+          "marks": 1,
+          "answer": "Answer: ord('A') (chr(65) reverses it).\nMarking Scheme: 1M.",
+          "hint": "ord -> integer; chr -> character."
+        },
+        {
+          "q": "Predict output: print(10 != 10 or not (5 > 8))",
+          "marks": 1,
+          "answer": "Answer: True (not False is True).\nMarking Scheme: 1M.",
+          "hint": "Evaluate inside parentheses first."
+        },
+        {
+          "q": "What will d = {'a':1}; print(d.pop('b', -1)) output?",
+          "marks": 1,
+          "answer": "Answer: -1 (fallback default prevents KeyError).\nMarking Scheme: 1M.",
+          "hint": "dict.pop(k, default) safely returns default."
+        },
+        {
+          "q": "How many bytes back does f.seek(0, 2) move relative to file start?",
+          "marks": 1,
+          "answer": "Answer: Places pointer at exact end-of-file (total byte size).\nMarking Scheme: 1M.",
+          "hint": "whence=2 means relative to EOF."
+        },
+        {
+          "q": "Which function writes a Python object to an open binary file stream?",
+          "marks": 1,
+          "answer": "Answer: pickle.dump(obj, file_obj).\nMarking Scheme: 1M.",
+          "hint": "Opposite of pickle.load(file_obj)."
+        },
+        {
+          "q": "In csv.reader, what type is every parsed cell inside a row list?",
+          "marks": 1,
+          "answer": "Answer: str (string).\nMarking Scheme: 1M.",
+          "hint": "Always cast numbers explicitly."
+        },
+        {
+          "q": "Which exception is raised when division modulo zero % 0 executes?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Applies to /, //, and %."
+        },
+        {
+          "q": "Which end of a list represents TOP in stk.append() and stk.pop()?",
+          "marks": 1,
+          "answer": "Answer: Rightmost / last element (index -1).\nMarking Scheme: 1M.",
+          "hint": "O(1) end of Python list."
+        },
+        {
+          "q": "Which cable uses an inner copper core, insulating layer, braided metallic mesh, and outer jacket?",
+          "marks": 1,
+          "answer": "Answer: Coaxial Cable.\nMarking Scheme: 1M.",
+          "hint": "Common for broadband/cable TV links."
+        },
+        {
+          "q": "What is the full form of PAN in computer networking?",
+          "marks": 1,
+          "answer": "Answer: Personal Area Network.\nMarking Scheme: 1M.",
+          "hint": "1–10 meter personal range."
+        },
+        {
+          "q": "Which service resolves www.cbsecs.in to an IP like 104.21.4.8?",
+          "marks": 1,
+          "answer": "Answer: DNS (Domain Name System).\nMarking Scheme: 1M.",
+          "hint": "Internet phonebook."
+        },
+        {
+          "q": "What SQL keyword removes duplicate values when counting unique entries inside COUNT(...)?",
+          "marks": 1,
+          "answer": "Answer: DISTINCT (COUNT(DISTINCT col)).\nMarking Scheme: 1M.",
+          "hint": "Deduplicates before counting."
+        },
+        {
+          "q": "What does SELECT LEFT('Computer', 4); output in MySQL?",
+          "marks": 1,
+          "answer": "Answer: Comp.\nMarking Scheme: 1M.",
+          "hint": "Extracts leftmost 4 chars."
+        },
+        {
+          "q": "Which DDL command drops an existing column named Temp from EMP?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE EMP DROP COLUMN Temp;.\nMarking Scheme: 1M.",
+          "hint": "Schema drop uses ALTER TABLE ... DROP COLUMN."
+        },
+        {
+          "q": "Which Python–MySQL cursor property returns column metadata (names/types) of the last SELECT query?",
+          "marks": 1,
+          "answer": "Answer: cur.description.\nMarking Scheme: 1M.",
+          "hint": "First element of each tuple is column name."
+        },
+        {
+          "q": "Assertion (A): Lists cannot serve as dictionary keys in Python.\nReasoning (R): Dictionary keys must be hashable (immutable), whereas lists are mutable and unhashable.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Use tuples instead of lists as dict keys."
+        },
+        {
+          "q": "Assertion (A): Repeater connects dissimilar protocols such as TCP/IP and AppleTalk.\nReasoning (R): A Repeater simply regenerates weak attenuated electrical/optical signals on the same cable segment.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (Gateways translate protocols; Repeaters amplify/regenerate signals).\nMarking Scheme: 1M.",
+          "hint": "Layer 1 signal booster vs Layer 7 protocol translator."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict exact output:\n```python\ndef transform(nums):\n    for i in range(len(nums)):\n        if nums[i] % 5 == 0:\n            nums[i] //= 5\n        else:\n            nums[i] += 1\n    return nums\n\narr = [10, 7, 25, 12]\nprint(transform(arr))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n[2, 8, 5, 13]\nTrace: 10->2, 7->8, 25->5, 12->13.\nMarking Scheme: 2M (0.5M each element).",
+          "hint": "Check //= 5 vs += 1 per value."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef Greet(msg='Hi', name):\n    print(msg, Name)\n```",
+          "marks": 2,
+          "answer": "Fixed:\n```python\ndef Greet(name, msg='Hi'):\n    print(msg, name)\n```\nFixes: (1) Non-default parameter name must precede default parameter msg='Hi', (2) Python is case-sensitive: Name -> name.\nMarking Scheme: 1M each.",
+          "hint": "Default arguments always go right-hand side."
+        },
+        {
+          "q": "Distinguish between URL and Domain Name with an example.",
+          "marks": 2,
+          "answer": "• Domain Name identifies the host organization (codernaccotax.co.in).\n• URL (Uniform Resource Locator) specifies protocol + domain + exact resource path (https://codernaccotax.co.in/isc-12/roadmap).\nMarking Scheme: 1M each.",
+          "hint": "Domain is just the address part of the full URL."
+        },
+        {
+          "q": "What are the functions of a Firewall in an enterprise LAN?",
+          "marks": 2,
+          "answer": "1. Inspects incoming and outgoing network packets against security rules.\n2. Blocks unauthorized external access, port scans, and malicious traffic between the public Internet and private LAN.\nMarking Scheme: 1M per point.",
+          "hint": "Hardware/software network perimeter guard."
+        },
+        {
+          "q": "Differentiate between Equi-Join and Natural Join in SQL.",
+          "marks": 2,
+          "answer": "• Equi-Join joins tables using an explicit = condition and retains duplicate join columns from both tables.\n• Natural Join automatically joins on identically named columns and keeps only ONE copy of the shared column.\nMarking Scheme: 1M each.",
+          "hint": "Natural Join removes duplicate join attribute."
+        },
+        {
+          "q": "What will SELECT SUBSTR('BARRACKPORE', 4, 4); return in MySQL?",
+          "marks": 2,
+          "answer": "Answer: RACK (1-based index 4 is 'R', length 4 characters 'R','A','C','K').\nMarking Scheme: 2M.",
+          "hint": "SQL SUBSTR uses 1-based indexing!"
+        },
+        {
+          "q": "Why should finally: check if f: or use with open(...) rather than closing an uninitialized variable f?",
+          "marks": 2,
+          "answer": "Answer: If open() itself raises FileNotFoundError, f was never bound, causing NameError inside finally: f.close(). Context managers (with) skip cleanup cleanly if __enter__ fails.\nMarking Scheme: 2M.",
+          "hint": "with avoids NameError on failed open()."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python function line_word_summary() reading 'speech.txt' and printing each line number alongside its word count (Line 1: 8 words), plus total words overall.",
+          "marks": 3,
+          "answer": "```python\ndef line_word_summary():\n    total = 0\n    with open('speech.txt', 'r', encoding='utf-8') as f:\n        for idx, line in enumerate(f, start=1):\n            wc = len(line.split())\n            total += wc\n            print(f'Line {idx}: {wc} words')\n    print('Total Words:', total)\n```\nMarking Scheme: 1M file iteration with enumerate, 1M len(line.split()), 1M total output.",
+          "hint": "enumerate(f, start=1) numbers lines cleanly."
+        },
+        {
+          "q": "Write Stack functions Push_Odd(stk, data) (pushes odd integers from data onto stk) and Peek_Top(stk) / Pop_All(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Odd(stk, data):\n    for x in data:\n        if x % 2 != 0:\n            stk.append(x)\n\ndef Peek_Top(stk):\n    print('Top:', stk[-1] if stk else 'Empty')\n\ndef Pop_All(stk):\n    while stk:\n        print(stk.pop(), end=' ')\n    print()\n```\nMarking Scheme: 1M Push, 1M Peek with empty guard, 1M Pop_All.",
+          "hint": "Use x % 2 != 0 so negative odds work too."
+        },
+        {
+          "q": "Predict exact output:\n```python\ndata = {'CS': [91, 95], 'AI': [88]}\nfor k in data:\n    data[k].append(100)\nprint(sum(data['CS']), len(data['AI']))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n286 2\nTrace: data['CS'] becomes [91, 95, 100] (sum = 286); data['AI'] becomes [88, 100] (len = 2).\nMarking Scheme: 1.5M each value.",
+          "hint": "append(100) modifies each value list in-place."
+        },
+        {
+          "q": "Table MOBILE (MID, Brand, Model, Price, RAM): (1,'Samsung','A54',32000,8), (2,'Apple','iPhone15',78000,6), (3,'Xiaomi','Note13',19000,8), (4,'Samsung','S24',79000,8).\nOutputs:\n(i) SELECT Brand, COUNT(*) FROM MOBILE WHERE RAM = 8 GROUP BY Brand;\n(ii) SELECT Model FROM MOBILE WHERE Price > 35000 ORDER BY Price;\n(iii) SELECT AVG(Price) FROM MOBILE WHERE Brand='Samsung';",
+          "marks": 3,
+          "answer": "(i)\nSamsung | 2\nXiaomi | 1\n(ii)\niPhone15\nS24\n(iii)\n55500.0  ((32000 + 79000)/2)\nMarking Scheme: 1M each.",
+          "hint": "Verify average of 32000 and 79000."
+        },
+        {
+          "q": "Explain three threats to network security: (a) Malware/Trojan, (b) Phishing, and (c) Denial-of-Service (DoS).",
+          "marks": 3,
+          "answer": "• Trojan: Disguised legitimate-looking program opening unauthorized backdoors.\n• Phishing: Deceptive emails/fake websites tricking users into revealing credentials/OTPs.\n• DoS: Flooding a server with overwhelming requests so legitimate users cannot access it.\nMarking Scheme: 1M each.",
+          "hint": "Deceptive software, credential spoofing, traffic flooding."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary file 'records.dat' stores [Roll, Name, Marks]. Write delete_below_40() copying passing records (Marks >= 40) to 'pass.dat' and printing count of deleted failing records.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef delete_below_40():\n    deleted = 0\n    with open('records.dat', 'rb') as fin, open('pass.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[2] >= 40:\n                    pickle.dump(r, fout)\n                else:\n                    deleted += 1\n            except EOFError:\n                break\n    os.replace('pass.dat', 'records.dat')\n    print('Deleted failing records:', deleted)\n```\nMarking Scheme: 1M file streams, 2M filter + EOFError, 1M replace & count.",
+          "hint": "Replace original file only after exiting with."
+        },
+        {
+          "q": "Write SQL queries for SPORTS (SID INT PRIMARY KEY, Game VARCHAR(20), Coach VARCHAR(25), Students INT, Budget INT):\n(i) Display sports whose Budget > 50000 and Students >= 20.\n(ii) List games containing 'Ball' anywhere.\n(iii) Find average budget per Coach.\n(iv) Display top 2 sports by Students DESC.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT Game, Students, Budget FROM SPORTS WHERE Budget > 50000 AND Students >= 20;\n-- (ii)\nSELECT Game FROM SPORTS WHERE Game LIKE '%Ball%';\n-- (iii)\nSELECT Coach, AVG(Budget) FROM SPORTS GROUP BY Coach;\n-- (iv)\nSELECT Game, Students FROM SPORTS ORDER BY Students DESC LIMIT 2;\n```\nMarking Scheme: 1M each.",
+          "hint": "Substring pattern uses %Ball%."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Army Public School Wing Setup: Senior (90 PCs), Middle (45 PCs), Primary (25 PCs), Office (20 PCs). Distances: Office-Middle 50m, Middle-Senior 60m, Senior-Primary 110m, Office-Primary 70m.\n(i) Server block with reason.\n(ii) Shortest cable layout & length.\n(iii) Placement of Switches and Repeaters.\n(iv) Suggest high-speed wired cable between buildings.\n(v) Suggest device/protocol allowing Principal to access office ERP securely over Internet.",
+          "marks": 5,
+          "answer": "(i) Senior (90 PCs — highest traffic).\n(ii) Senior–Middle (60m) + Middle–Office (50m) + Office–Primary (70m) = 180m (avoids 110m direct hop).\n(iii) Switch in each wing; Repeater unnecessary since max link is 70m (< 100m).\n(iv) Optical Fibre / Cat6 UTP.\n(v) VPN + HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Check 60+50+70 = 180m."
+        },
+        {
+          "q": "Write Python–MySQL function issue_library_book(book_id) that connects to aps_lib, checks Copies > 0 for book_id, decrements Copies by 1 if available, commits cleanly, or prints 'Out of stock' / 'Book not found'.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef issue_library_book(book_id):\n    con = mc.connect(host='localhost', user='root', password='password', database='aps_lib')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT Title, Copies FROM BOOKS WHERE BookID = %s', (book_id,))\n        row = cur.fetchone()\n        if row is None:\n            print('Book not found.')\n        elif row[1] <= 0:\n            print(f\"{row[0]} is currently Out of stock.\")\n        else:\n            cur.execute('UPDATE BOOKS SET Copies = Copies - 1 WHERE BookID = %s', (book_id,))\n            con.commit()\n            print(f\"Issued '{row[0]}'. Remaining copies: {row[1] - 1}\")\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1M connect/close, 2M stock check (fetchone()), 2M parameterized decrement + commit.",
+          "hint": "Verify copy availability before committing UPDATE."
+        },
+        {
+          "q": "Consider WARD(WID, WName, Charge) and PATIENT(PID, PName, WID, Days):\n(i) Display PName, WName, Days, and total room charge (Charge * Days).\n(ii) Count patients in each ward.\n(iii) Find wards generating total charge > 50000.\n(iv) Increase Charge by 200 for 'ICU'.\n(v) Delete patients with Days = 0.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT P.PName, W.WName, P.Days, (W.Charge * P.Days) AS TotalCharge FROM PATIENT P JOIN WARD W ON P.WID = W.WID;\n-- (ii)\nSELECT W.WName, COUNT(P.PID) FROM WARD W LEFT JOIN PATIENT P ON W.WID = P.WID GROUP BY W.WName;\n-- (iii)\nSELECT W.WName, SUM(W.Charge * P.Days) AS Revenue FROM PATIENT P JOIN WARD W ON P.WID = W.WID GROUP BY W.WName HAVING Revenue > 50000;\n-- (iv)\nUPDATE WARD SET Charge = Charge + 200 WHERE WName = 'ICU';\n-- (v)\nDELETE FROM PATIENT WHERE Days = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Multiply W.Charge * P.Days after joining on WID."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-10",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 10 (70 Marks): Grand Board Countdown Simulation",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete Syllabus Final Pre-Board Simulation (Units I, II & III)",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print(bool('0'), bool(0))?",
+          "marks": 1,
+          "answer": "Answer: True False (non-empty string '0' is truthy; integer 0 is falsy).\nMarking Scheme: 1M.",
+          "hint": "String '0' is non-empty!"
+        },
+        {
+          "q": "Which operator performs integer floor division in Python?",
+          "marks": 1,
+          "answer": "Answer: //.\nMarking Scheme: 1M.",
+          "hint": "/ gives float; // floors."
+        },
+        {
+          "q": "Output of print('Exam'.center(8, '*'))?",
+          "marks": 1,
+          "answer": "Answer: 'Exam'.\nMarking Scheme: 1M.",
+          "hint": "Pads evenly to width 8."
+        },
+        {
+          "q": "What is the difference between L.sort() and sorted(L)?",
+          "marks": 1,
+          "answer": "Answer: L.sort() sorts list L in-place and returns None; sorted(L) returns a brand new sorted list leaving L intact.\nMarking Scheme: 1M.",
+          "hint": "In-place mutation vs new sorted copy."
+        },
+        {
+          "q": "Which character denotes raw string path safety for Windows paths (r'C:\\new\\data.txt')?",
+          "marks": 1,
+          "answer": "Answer: Raw string prefix r (prevents \\n/\\t escape interpretation).\nMarking Scheme: 1M.",
+          "hint": "Prevents backslash escaping."
+        },
+        {
+          "q": "If binary file write crashes mid-way or finishes without close() / with, what risk occurs?",
+          "marks": 1,
+          "answer": "Answer: Buffered bytes may remain unflushed, truncating/corrupting the final pickle record.\nMarking Scheme: 1M.",
+          "hint": "Always flush/close cleanly via with."
+        },
+        {
+          "q": "Which CSV writer class writes dictionary rows keyed by fieldnames?",
+          "marks": 1,
+          "answer": "Answer: csv.DictWriter.\nMarking Scheme: 1M.",
+          "hint": "Paired with writer.writeheader()."
+        },
+        {
+          "q": "When raising a custom validation exception inside a function, which keyword is used?",
+          "marks": 1,
+          "answer": "Answer: raise (e.g. raise ValueError('Invalid marks')).\nMarking Scheme: 1M.",
+          "hint": "Programmatically raises exceptions."
+        },
+        {
+          "q": "If a Stack supports Push in O(1) and Pop in O(1), which end of Python list must be TOP?",
+          "marks": 1,
+          "answer": "Answer: End / Tail (append and pop()), NOT index 0.\nMarking Scheme: 1M.",
+          "hint": "Head insert/pop shifts entire array."
+        },
+        {
+          "q": "Expand ISP and state its role.",
+          "marks": 1,
+          "answer": "Answer: Internet Service Provider — company/organization providing end-user & enterprise access to the Internet.\nMarking Scheme: 1M.",
+          "hint": "Gateway to Internet backbone."
+        },
+        {
+          "q": "Which device segments collision domains per port in Ethernet LANs?",
+          "marks": 1,
+          "answer": "Answer: Switch (whereas Hub shares one collision domain).\nMarking Scheme: 1M.",
+          "hint": "Dedicated port switching."
+        },
+        {
+          "q": "What is the full form of XML vs HTML?",
+          "marks": 1,
+          "answer": "Answer: eXtensible Markup Language vs HyperText Markup Language.\nMarking Scheme: 1M.",
+          "hint": "Standard markup acronyms."
+        },
+        {
+          "q": "Which SQL statement removes duplicate tuples in a SELECT projection?",
+          "marks": 1,
+          "answer": "Answer: SELECT DISTINCT ....\nMarking Scheme: 1M.",
+          "hint": "Eliminates identical output rows."
+        },
+        {
+          "q": "What does SELECT MOD(23, 6); return in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 5.\nMarking Scheme: 1M.",
+          "hint": "Remainder of 23 / 6."
+        },
+        {
+          "q": "Can PRIMARY KEY consist of two columns combined together?",
+          "marks": 1,
+          "answer": "Answer: Yes — a Composite Primary Key (PRIMARY KEY (OrderID, ProductID)).\nMarking Scheme: 1M.",
+          "hint": "Still only 1 PK constraint per table."
+        },
+        {
+          "q": "Which exception class catches syntax errors or missing table errors in mysql-connector-python?",
+          "marks": 1,
+          "answer": "Answer: mysql.connector.Error (specifically ProgrammingError).\nMarking Scheme: 1M.",
+          "hint": "mysql.connector.Error is base class for all DB errors."
+        },
+        {
+          "q": "Assertion (A): Every binary file written with pickle.dump() can be safely read line-by-line in Notepad.\nReasoning (R): Pickle emits a compact binary protocol stream representing Python objects rather than plain human-readable text.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Binary streams show unreadable symbols in Notepad."
+        },
+        {
+          "q": "Assertion (A): In relational algebra/SQL, joining two tables without a join WHERE/ON predicate produces the Cartesian Product.\nReasoning (R): Every tuple from Table 1 pairs unconditionally with every tuple from Table 2.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Missing join condition yields M * N rows."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef alter_str(s):\n    res = []\n    for ch in s:\n        if ch.isalpha():\n            res.append(ch.swapcase())\n        elif ch.isdigit():\n            res.append(str(9 - int(ch)))\n    return ''.join(res)\n\nprint(alter_str('Cs083!'))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\ncS916\nTrace: 'C'->'c', 's'->'S', '0'->'9', '8'->'1', '3'->'6', '!' skipped.\nMarking Scheme: 1M swapcase, 1M 9 - digit.",
+          "hint": "'!' is neither alpha nor digit, so it is skipped."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef FindMax(a, b, c):\n    if a >= b and >= c:\n        return a\n    elif b >= c:\n        return b\n    Else:\n        return c\n```",
+          "marks": 2,
+          "answer": "Fixed:\n```python\ndef FindMax(a, b, c):\n    if a >= b and a >= c:\n        return a\n    elif b >= c:\n        return b\n    else:\n        return c\n```\nFixes: (1) Repeat left operand a >= c after and, (2) Capitalized Else: -> else:.\nMarking Scheme: 1M each.",
+          "hint": "Boolean and connects two complete expressions."
+        },
+        {
+          "q": "Distinguish between Router and Gateway (2 points).",
+          "marks": 2,
+          "answer": "• Router forwards IP packets across different subnets operating on common IP network protocols.\n• Gateway performs high-level protocol/data translation connecting fundamentally dissimilar network architectures.\nMarking Scheme: 1M each.",
+          "hint": "Same-suite routing vs dissimilar-architecture translation."
+        },
+        {
+          "q": "What is Network Bandwidth vs Latency?",
+          "marks": 2,
+          "answer": "• Bandwidth: Maximum capacity/bit-rate per second (Mbps/Gbps).\n• Latency: Time delay (ms) taken for a packet to travel from source to destination.\nMarking Scheme: 1M each.",
+          "hint": "Pipe width vs travel delay."
+        },
+        {
+          "q": "What is Referential Integrity in RDBMS? How is it enforced?",
+          "marks": 2,
+          "answer": "Answer: Guarantees every non-NULL Foreign Key value in a child table points to an existing Primary Key value in its parent table, enforced via FOREIGN KEY (...) REFERENCES Parent(...).\nMarking Scheme: 2M.",
+          "hint": "Prevents orphan child records."
+        },
+        {
+          "q": "Give MySQL output: SELECT DAYOFMONTH('2026-12-25'), MONTHNAME('2026-12-25');.",
+          "marks": 2,
+          "answer": "Output: 25 and December.\nMarking Scheme: 1M each.",
+          "hint": "Calendar extraction functions."
+        },
+        {
+          "q": "Why does CBSE recommend with open(...) over bare open()/close() pairs?",
+          "marks": 2,
+          "answer": "Answer: Even if an unhandled runtime exception occurs mid-processing, the with context manager guarantees the file descriptor flushes and closes automatically, preventing leaks/corruption.\nMarking Scheme: 2M.",
+          "hint": "Exception-safe automatic cleanup."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_even_numbered_lines() reading 'input.txt' and writing lines 2, 4, 6, ... (1-based even line numbers) into 'even_lines.txt' with line-count summary.",
+          "marks": 3,
+          "answer": "```python\ndef copy_even_numbered_lines():\n    copied = 0\n    with open('input.txt', 'r', encoding='utf-8') as fin, \\\n         open('even_lines.txt', 'w', encoding='utf-8') as fout:\n        for line_no, line in enumerate(fin, start=1):\n            if line_no % 2 == 0:\n                fout.write(line)\n                copied += 1\n    print('Copied even lines:', copied)\n```\nMarking Scheme: 1M dual file open, 1M enumerate(..., 1) even check, 1M write & print.",
+          "hint": "enumerate(fin, start=1) handles 1-based line numbers directly."
+        },
+        {
+          "q": "Write Stack functions Push_Primes(stk, nums) (pushes prime integers > 1) and Display_Pop(stk).",
+          "marks": 3,
+          "answer": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef Push_Primes(stk, nums):\n    for n in nums:\n        if is_prime(n):\n            stk.append(n)\n\ndef Display_Pop(stk):\n    while stk:\n        print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M prime helper + push, 1.5M LIFO pop.",
+          "hint": "Guard n < 2 cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\nscores = [('A', 40), ('B', 75), ('C', 60)]\nd = {k: v + 10 for k, v in scores if v >= 50}\nprint(sorted(d.values()))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n[70, 85]\nTrace: Filters ('B', 75) -> 85, ('C', 60) -> 70; sorted([85, 70]) -> [70, 85].\nMarking Scheme: 1.5M filter + add 10, 1.5M sorted list.",
+          "hint": "('A', 40) is excluded before + 10."
+        },
+        {
+          "q": "Table EMP (EID, Name, Dept, Bonus, Salary): (1,'Ami','HR',NULL,35000), (2,'Bob','IT',5000,60000), (3,'Cat','IT',3000,55000), (4,'Dev','HR',2000,40000).\nOutputs:\n(i) SELECT COUNT(*), COUNT(Bonus) FROM EMP;\n(ii) SELECT Dept, AVG(Salary) FROM EMP GROUP BY Dept;\n(iii) SELECT Name FROM EMP WHERE Bonus IS NULL;",
+          "marks": 3,
+          "answer": "(i)\n4 | 3\n(ii)\nHR | 37500.0\nIT | 57500.0\n(iii)\nAmi\nMarking Scheme: 1M each.",
+          "hint": "COUNT(Bonus) skips NULL; COUNT(*) counts all 4."
+        },
+        {
+          "q": "Explain three cyber-security best practices: Strong Authentication/2FA, Antivirus/Firewall, and Regular Encrypted Backups.",
+          "marks": 3,
+          "answer": "• Strong Auth / 2FA: Adds second verification (OTP/hardware key) stopping stolen-password breaches.\n• Firewall & Updated Antivirus: Blocks suspicious ports/packets and detects malware signatures.\n• Encrypted Backups (3-2-1 rule): Enables rapid recovery from ransomware or hardware failure.\nMarking Scheme: 1M each.",
+          "hint": "Prevention, detection, and resilience."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV file 'products.csv' stores [PID, PName, Stock, Price]. Write low_stock_alert(min_qty=5) displaying items below min_qty and computing total reorder cost needed to raise each low item back to 20 units.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef low_stock_alert(min_qty=5):\n    reorder_cost = 0.0\n    with open('products.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) < 4:\n                continue\n            qty, price = int(r[2]), float(r[3])\n            if qty < min_qty:\n                needed = 20 - qty\n                cost = needed * price\n                reorder_cost += cost\n                print(f'{r[1]}: buy {needed} units (Rs.{cost:.2f})')\n    print(f'Total Reorder Budget: Rs.{reorder_cost:.2f}')\n```\nMarking Scheme: 1M CSV read, 1.5M condition & 20 - qty, 1.5M total budget.",
+          "hint": "Read numeric types carefully before arithmetic."
+        },
+        {
+          "q": "Write SQL queries for BOOKSHOP (ID INT PRIMARY KEY, Title VARCHAR(35), Category VARCHAR(20), Price INT, Sold INT):\n(i) Calculate total revenue Price * Sold for 'Fiction'.\n(ii) List top 3 best-selling titles (Sold DESC).\n(iii) Show categories with average price > 450.\n(iv) Delete zero-sales records where Price < 100.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT SUM(Price * Sold) AS FictionRevenue FROM BOOKSHOP WHERE Category = 'Fiction';\n-- (ii)\nSELECT Title, Sold FROM BOOKSHOP ORDER BY Sold DESC LIMIT 3;\n-- (iii)\nSELECT Category, AVG(Price) FROM BOOKSHOP GROUP BY Category HAVING AVG(Price) > 450;\n-- (iv)\nDELETE FROM BOOKSHOP WHERE Sold = 0 AND Price < 100;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify compound WHERE in (iv)."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Zenith Research Park (Main: 40 PCs, AI_Lab: 130 PCs, Bio: 30 PCs, Admin: 20 PCs). Distances: AI_Lab-Main 55m, Main-Admin 45m, Admin-Bio 85m, AI_Lab-Bio 140m.\n(i) Recommend Server Block.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Suggest device providing Wi-Fi across seminar halls inside Main.\n(v) Recommend protocol & backup link for connecting with overseas partner institute 6000 km away.",
+          "marks": 5,
+          "answer": "(i) AI_Lab (130 PCs).\n(ii) AI_Lab–Main (55m) + Main–Admin (45m) + Admin–Bio (85m) = 185m.\n(iii) Switch in all 4 blocks; no Repeater needed (all spans <= 85m).\n(iv) Wireless Access Point / Wi-Fi Router.\n(v) Satellite / Undersea Optical WAN using VPN + HTTPS/SFTP.\nMarking Scheme: 1M each.",
+          "hint": "Notice 55 + 45 + 85 = 185m beats direct 140m hop cleanly."
+        },
+        {
+          "q": "Write Python–MySQL capstone function record_sale(item_id, qty) connecting to pos_db, checking available stock in STOCK(ItemID, Name, Qty, Price), rejecting if insufficient (Qty < qty), updating Qty = Qty - qty and logging SALES, committing atomically, or rolling back on failure.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef record_sale(item_id, qty):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='pos_db')\n        cur = con.cursor()\n        cur.execute('SELECT Name, Qty, Price FROM STOCK WHERE ItemID = %s', (item_id,))\n        row = cur.fetchone()\n        if row is None:\n            print('Item not found.')\n        elif row[1] < qty:\n            print(f'Insufficient stock for {row[0]} (Available: {row[1]}).')\n        else:\n            total = qty * row[2]\n            cur.execute('UPDATE STOCK SET Qty = Qty - %s WHERE ItemID = %s', (qty, item_id))\n            cur.execute('INSERT INTO SALES (ItemID, Qty, Total) VALUES (%s, %s, %s)', (item_id, qty, total))\n            con.commit()\n            print(f'Sold {qty} x {row[0]} = Rs.{total}')\n        cur.close()\n    except mc.Error as err:\n        if con:\n            con.rollback()\n        print('Transaction aborted:', err)\n    finally:\n        if con and con.is_connected():\n            con.close()\n```\nMarking Scheme: 1M connect/close, 2M stock validation, 2M multi-statement atomic commit/rollback.",
+          "hint": "Both UPDATE STOCK and INSERT SALES share one atomic commit()."
+        },
+        {
+          "q": "Consider SUPPLIER(SID, SName, City) and PART(PID, PName, SID, Price, Stock):\n(i) Display PName, SName, and Price.\n(ii) List parts supplied by 'Kolkata' vendors with Stock < 10.\n(iii) Find total inventory value (Price * Stock) supplied by each vendor.\n(iv) Increase Price by 5% for parts supplied by 'SID = 12'.\n(v) Show suppliers who do not currently supply any parts.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT P.PName, S.SName, P.Price FROM PART P JOIN SUPPLIER S ON P.SID = S.SID;\n-- (ii)\nSELECT P.PName, P.Stock FROM PART P JOIN SUPPLIER S ON P.SID = S.SID WHERE S.City = 'Kolkata' AND P.Stock < 10;\n-- (iii)\nSELECT S.SName, SUM(P.Price * P.Stock) AS TotalVal FROM SUPPLIER S JOIN PART P ON S.SID = P.SID GROUP BY S.SName;\n-- (iv)\nUPDATE PART SET Price = Price * 1.05 WHERE SID = 12;\n-- (v)\nSELECT S.SName FROM SUPPLIER S LEFT JOIN PART P ON S.SID = P.SID WHERE P.PID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify LEFT JOIN ... WHERE P.PID IS NULL for orphan suppliers."
+        }
+      ]
+    }
+  ]
+}

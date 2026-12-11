@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-01",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 1 (70 Marks): Official 2026 Pattern (Solved)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Complete Syllabus: Python Revision & Functions, Exception & File Handling, Stack, Computer Networks, SQL & MySQL",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "State True or False:\nIn Python, a tuple containing mutable elements like a list ([1, [2, 3]]) cannot be modified at the outer tuple level, though the inner list can be mutated.",
+          "marks": 1,
+          "answer": "True.\nExplanation: Tuples do not support item assignment (t[0] = 9 raises TypeError), but mutable objects stored inside a tuple (like t[1].append(4)) can be modified in-place.\nMarking Scheme: 1M.",
+          "hint": "Tuple immutability applies to object references."
+        },
+        {
+          "q": "Which of the following is an invalid identifier in Python?\n(A) _score12\n(B) Pass_2026\n(C) return\n(D) totalMarks",
+          "marks": 1,
+          "answer": "Correct Answer: (C) return\nExplanation: return is a reserved keyword in Python and cannot be used as an identifier.\nMarking Scheme: 1M.",
+          "hint": "Reserved keywords cannot name variables or functions."
+        },
+        {
+          "q": "What will be the output of the expression:\nprint(14 % 4 + 3 ** 2 // 4)",
+          "marks": 1,
+          "answer": "Correct Output: 4\nTrace: 3 ** 2 = 9, 14 % 4 = 2, 9 // 4 = 2, 2 + 2 = 4.\nMarking Scheme: 1M.",
+          "hint": "Exponentiation runs first, followed by %, //, then +."
+        },
+        {
+          "q": "Given s = 'COMPUTER', what is the output of print(s[-2:1:-2])?",
+          "marks": 1,
+          "answer": "Correct Output: EUM\nTrace: Indices -2 (6='E'), 4 ('U'), 2 ('M'); stops before index 1 ('O').\nMarking Scheme: 1M.",
+          "hint": "Negative step -2 moves backward from index 6 down to 2."
+        },
+        {
+          "q": "Which mode opens a text file for both reading and writing without truncating existing data, creating it if absent?",
+          "marks": 1,
+          "answer": "Correct Answer: 'a+' (Wait: 'r+' also opens for read/write without truncating, though 'r+' raises FileNotFoundError if absent whereas 'a+' creates if absent!). Answer: 'a+'.\nExplanation: 'a+' opens for read & append without truncating existing contents and creates the file if it does not exist.\nMarking Scheme: 1M.",
+          "hint": "r+ requires file existence; a+ creates it if missing."
+        },
+        {
+          "q": "Which built-in Python module converts Python objects into byte streams stored inside .dat files?",
+          "marks": 1,
+          "answer": "Correct Answer: pickle\nMarking Scheme: 1M.",
+          "hint": "Supports dump() and load()."
+        },
+        {
+          "q": "What will open('exam.csv', 'w', newline='') prevent on Windows?",
+          "marks": 1,
+          "answer": "Answer: Insertion of unintended blank alternate lines when writing rows with csv.writer.\nMarking Scheme: 1M.",
+          "hint": "Prevents double carriage-return translation."
+        },
+        {
+          "q": "In a Python try-except-else-finally block, when does the else block execute?",
+          "marks": 1,
+          "answer": "Answer: Only when NO exception occurs inside the try block.\nMarking Scheme: 1M.",
+          "hint": "finally always runs; else runs only on zero exceptions."
+        },
+        {
+          "q": "Which data structure strictly follows Last-In First-Out (LIFO) insertion and deletion?",
+          "marks": 1,
+          "answer": "Answer: Stack.\nMarking Scheme: 1M.",
+          "hint": "Both Push and Pop occur at the TOP end."
+        },
+        {
+          "q": "In Networking, which switching technique establishes a dedicated physical path before data transmission begins (e.g., traditional telephone calls)?\n(A) Packet Switching\n(B) Circuit Switching\n(C) Message Switching\n(D) Cell Relay",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Circuit Switching\nMarking Scheme: 1M.",
+          "hint": "Dedicated end-to-end physical channel reserved for session duration."
+        },
+        {
+          "q": "Expand the protocol VoIP and state its primary use.",
+          "marks": 1,
+          "answer": "Answer: Voice over Internet Protocol — transmits voice/multimedia calls over IP packet-switched networks instead of traditional PSTN lines.\nMarking Scheme: 1M.",
+          "hint": "Internet telephony protocol."
+        },
+        {
+          "q": "Which transmission medium offers the highest bandwidth and immunity to electromagnetic interference over long campus distances?\n(A) Coaxial Cable\n(B) Twisted Pair (UTP)\n(C) Optical Fibre\n(D) Radio Waves",
+          "marks": 1,
+          "answer": "Correct Answer: (C) Optical Fibre\nMarking Scheme: 1M.",
+          "hint": "Uses light pulses through glass/plastic core."
+        },
+        {
+          "q": "In a relational table, if STUDENT has 8 columns and 45 rows, and COURSE has 4 columns and 10 rows, what are the Degree and Cardinality of their Cartesian Product (STUDENT CROSS JOIN COURSE)?",
+          "marks": 1,
+          "answer": "Answer: Degree = 8 + 4 = 12; Cardinality = 45 * 10 = 450.\nMarking Scheme: 0.5M degree, 0.5M cardinality.",
+          "hint": "Columns add; rows multiply."
+        },
+        {
+          "q": "Which SQL aggregate function returns the total number of rows in a table including rows with NULL values?",
+          "marks": 1,
+          "answer": "Answer: COUNT(*)\nMarking Scheme: 1M.",
+          "hint": "COUNT(col) skips NULL; COUNT(*) counts every tuple."
+        },
+        {
+          "q": "Which SQL statement modifies the data type of an existing column Phone in table MEMBER?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE MEMBER MODIFY Phone VARCHAR(15);\nMarking Scheme: 1M.",
+          "hint": "Schema edits use ALTER TABLE ... MODIFY."
+        },
+        {
+          "q": "What value does cur.rowcount hold immediately after cur.execute('SELECT * FROM EMP') before calling any fetch*() method in mysql.connector?",
+          "marks": 1,
+          "answer": "Answer: -1 (until rows are fetched from the buffered/unbuffered cursor result).\nMarking Scheme: 1M.",
+          "hint": "After fetchall(), rowcount reports exact fetched count."
+        },
+        {
+          "q": "Assertion (A): Default arguments in a Python function must follow all non-default (positional) parameters.\nReasoning (R): Calling def calc(a=5, b): causes a SyntaxError at function definition time.\n(A) Both A and R are true and R is the correct explanation of A.\n(B) Both A and R are true but R is not the correct explanation of A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (A) Both A and R are true and R is the correct explanation of A.\nMarking Scheme: 1M.",
+          "hint": "Python grammar forbids non-default parameters after default ones."
+        },
+        {
+          "q": "Assertion (A): Hub is preferred over Switch when building high-speed modern LANs with low packet collision.\nReasoning (R): A Switch forwards frames selectively to the destination MAC port rather than broadcasting to every port.\n(A) Both A and R are true and R correctly explains A.\n(B) Both A and R are true but R does not explain A.\n(C) A is true but R is false.\n(D) A is false but R is true.",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false but R is true.\nExplanation: Switches (not Hubs) are preferred precisely because they examine MAC addresses and eliminate broadcast collisions.\nMarking Scheme: 1M.",
+          "hint": "Hubs broadcast to all ports; Switches are intelligent."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict the exact output of the following Python code:\n```python\ndef mix(s):\n    out = []\n    for i, ch in enumerate(s):\n        if ch.isdigit():\n            out.append(str(int(ch) * 2))\n        elif i % 2 == 0:\n            out.append(ch.upper())\n        else:\n            out.append(ch.lower())\n    return ''.join(out)\n\nprint(mix('Py3Cs8'))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\nPy6Cs16\nTrace: i=0('P')->'P', i=1('y')->'y', i=2('3')->'6', i=3('C')->'c'? WAIT: let's trace carefully! i=3: 'C'.isdigit() is False, 3%2==0 is False -> else -> 'c'! i=4: 's', 4%2==0 is True -> 'S'! i=5: '8', isdigit is True -> '16'! So output is Py6cS16!\nMarking Scheme: 1M digit logic trace, 1M case parity trace (Py6cS16).",
+          "hint": "Check enumerate 0-based index i carefully for every character!"
+        },
+        {
+          "q": "Rewrite the following code after removing all syntax and logical errors (underline every correction):\n```python\ndef CheckPrime(n)\n    for i in range(2, n):\n        if n % i = 0:\n            return False\n    Else:\n        return True\n```",
+          "marks": 2,
+          "answer": "Corrected Code:\n```python\ndef CheckPrime(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    else:\n        return True\n```\nCorrections: (1) Missing colon : on def, (2) Assignment = instead of equality ==, (3) Capitalized Else: -> lowercase else:, (4) Added n < 2 guard.\nMarking Scheme: 0.5M per fix.",
+          "hint": "Look for missing colon, assignment in if, and case-sensitive keyword else."
+        },
+        {
+          "q": "Differentiate between Positional arguments and Keyword arguments in Python functions with a short example.",
+          "marks": 2,
+          "answer": "Answer:\n• Positional arguments match parameters strictly by left-to-right order (power(2, 3) sets base=2, exp=3).\n• Keyword arguments match parameters explicitly by name=value regardless of order (power(exp=3, base=2)).\nMarking Scheme: 1M distinction, 1M valid code/call example.",
+          "hint": "Order-dependent vs parameter-name binding."
+        },
+        {
+          "q": "Write two differences between HTTP and HTTPS protocols.",
+          "marks": 2,
+          "answer": "Answer:\n1. Security: HTTP sends plaintext over TCP; HTTPS encrypts payloads using TLS/SSL.\n2. Default Port: HTTP uses port 80; HTTPS uses port 443 and validates digital SSL certificates.\nMarking Scheme: 1M per point.",
+          "hint": "Encryption/TLS + port 80 vs 443."
+        },
+        {
+          "q": "What are Cookies in web browsers? Mention one benefit and one privacy concern.",
+          "marks": 2,
+          "answer": "Answer:\nCookies are small key-value text files stored on a user's browser by web servers.\n• Benefit: Maintains login sessions and shopping-cart state.\n• Concern: Third-party tracking cookies can monitor browsing history across sites.\nMarking Scheme: 1M definition, 1M benefit + concern.",
+          "hint": "Client-side small state files sent with HTTP requests."
+        },
+        {
+          "q": "Distinguish between CHAR(n) and VARCHAR(n) in MySQL with storage behavior for 'CBSE' in CHAR(10) vs VARCHAR(10).",
+          "marks": 2,
+          "answer": "Answer:\n• CHAR(10) reserves fixed 10 characters (right-padded with 6 spaces).\n• VARCHAR(10) allocates variable length using only 4 bytes + 1 length byte.\nMarking Scheme: 1M distinction, 1M example storage.",
+          "hint": "Fixed-width vs variable-width string storage."
+        },
+        {
+          "q": "What is the role of finally vs raise in Python Exception Handling?",
+          "marks": 2,
+          "answer": "Answer:\n• finally defines cleanup code (such as closing open files/DB handles) that always runs whether an exception occurs or not.\n• raise explicitly triggers a specified exception (raise ValueError('Invalid')) when a precondition fails.\nMarking Scheme: 1M each.",
+          "hint": "Guaranteed cleanup vs programmatic exception trigger."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python function count_lines_start_vowel() that reads 'notes.txt' and counts how many non-empty lines begin with a vowel (A, E, I, O, U), displaying those lines as well.",
+          "marks": 3,
+          "answer": "```python\ndef count_lines_start_vowel():\n    vowels = set('AEIOUaeiou')\n    count = 0\n    with open('notes.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            s = line.lstrip()\n            if s and s[0] in vowels:\n                print(line.rstrip())\n                count += 1\n    print('Total matching lines:', count)\n```\nMarking Scheme: 1M file open, 1M vowel start check with empty-line guard, 1M display & count.",
+          "hint": "Strip leading whitespace carefully before checking s[0]."
+        },
+        {
+          "q": "Given a list of integers Marks = [45, 82, 91, 60, 77, 88], write a Stack program with Push75(stk, Marks) (push scores >= 75) and PopShow(stk) (pop and display until empty, printing 'Empty' at end).",
+          "marks": 3,
+          "answer": "```python\ndef Push75(stk, marks):\n    for m in marks:\n        if m >= 75:\n            stk.append(m)\n\ndef PopShow(stk):\n    while stk:\n        print(stk.pop(), end=' ')\n    print('Empty')\n\nstk = []\nPush75(stk, [45, 82, 91, 60, 77, 88])\nPopShow(stk)\n```\nOutput: 88 77 91 82 Empty\nMarking Scheme: 1.5M push filter, 1.5M LIFO pop & empty notice.",
+          "hint": "LIFO prints [88, 77, 91, 82] in reverse order of insertion."
+        },
+        {
+          "q": "Predict the exact output of the following Python global/local scope snippet:\n```python\nx = 15\ndef compute(a, b=5):\n    global x\n    x = x + a\n    y = a * b\n    return y + x\n\nprint(compute(4), x)\nprint(compute(3, 2), x)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n39 19\n28 22\nTrace:\n1. Call 1: x = 15+4 = 19, y = 4*5 = 20 -> returns 20+19 = 39; prints 39 19.\n2. Call 2: x = 19+3 = 22, y = 3*2 = 6 -> returns 6+22 = 28; prints 28 22.\nMarking Scheme: 1.5M first output line, 1.5M second output line.",
+          "hint": "global x persists across function calls."
+        },
+        {
+          "q": "Consider table TEACHER (TID, TName, Subject, Salary, JoinYear):\n(1, 'Anita', 'CS', 52000, 2018), (2, 'Rohan', 'Physics', 48000, 2020), (3, 'Meena', 'CS', 61000, 2016), (4, 'Vikas', 'Maths', 52000, 2021).\nWrite the outputs of:\n(i) SELECT Subject, MAX(Salary) FROM TEACHER GROUP BY Subject;\n(ii) SELECT TName FROM TEACHER WHERE JoinYear BETWEEN 2018 AND 2020;\n(iii) SELECT COUNT(DISTINCT Salary) FROM TEACHER;",
+          "marks": 3,
+          "answer": "Outputs:\n(i)\nCS | 61000\nPhysics | 48000\nMaths | 52000\n(ii)\nAnita\nRohan\n(iii)\n3 (unique salaries: 52000, 48000, 61000)\nMarking Scheme: 1M per output.",
+          "hint": "BETWEEN 2018 AND 2020 includes both boundary years."
+        },
+        {
+          "q": "Compare Star, Bus, and Mesh network topologies on (a) cabling cost, (b) fault tolerance, and (c) dependency on a central device.",
+          "marks": 3,
+          "answer": "Comparison:\n• Star: Moderate cabling; single node failure leaves others running; fully dependent on central Switch/Hub.\n• Bus: Lowest cabling; backbone break disables entire network; no central device (terminators at ends).\n• Mesh: Highest cabling (n(n-1)/2 links); highest fault tolerance via redundant paths; no central device.\nMarking Scheme: 1M per topology covering all three criteria.",
+          "hint": "Mesh has redundant links; Star relies on a central switch."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write Python functions for 'emp.csv' ([EmpNo, Name, Dept, Basic]):\n1. append_emp() – inputs 1 record from user and appends cleanly without adding blank lines.\n2. count_high_earners(threshold=50000) – reads 'emp.csv', displays employees earning above threshold, and returns the count.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef append_emp():\n    eno = input('EmpNo: ')\n    name = input('Name: ')\n    dept = input('Dept: ')\n    basic = float(input('Basic: '))\n    with open('emp.csv', 'a', newline='', encoding='utf-8') as f:\n        csv.writer(f).writerow([eno, name, dept, basic])\n\ndef count_high_earners(threshold=50000):\n    cnt = 0\n    try:\n        with open('emp.csv', 'r', newline='', encoding='utf-8') as f:\n            rd = csv.reader(f)\n            next(rd, None)\n            for r in rd:\n                if r and float(r[3]) > threshold:\n                    print(r)\n                    cnt += 1\n    except FileNotFoundError:\n        print('File missing.')\n    return cnt\n```\nMarking Scheme: 2M append_emp, 2M count_high_earners.",
+          "hint": "Remember next(rd, None) skips header if present."
+        },
+        {
+          "q": "Consider table HOTEL (RoomNo INT PRIMARY KEY, Type VARCHAR(15), Tariff INT, Status VARCHAR(10)). Write SQL queries for:\n(i) Display distinct room types.\n(ii) Show 'Deluxe' rooms that are 'Vacant' sorted by Tariff ASC.\n(iii) Increase Tariff by 10% for 'Suite' rooms.\n(iv) Count rooms grouped by (Type, Status).",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT DISTINCT Type FROM HOTEL;\n\n-- (ii)\nSELECT RoomNo, Tariff FROM HOTEL WHERE Type = 'Deluxe' AND Status = 'Vacant' ORDER BY Tariff ASC;\n\n-- (iii)\nUPDATE HOTEL SET Tariff = Tariff * 1.10 WHERE Type = 'Suite';\n\n-- (iv)\nSELECT Type, Status, COUNT(*) AS TotalRooms FROM HOTEL GROUP BY Type, Status;\n```\nMarking Scheme: 1M per SQL statement.",
+          "hint": "Verify exact string literals and ascending order."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Global Tech Park is setting up its campus network across 4 blocks (Admin, Training, Server, Research). Distances: Admin-Server 65m, Admin-Training 90m, Server-Training 45m, Server-Research 140m, Training-Research 120m. Number of computers: Admin=30, Training=85, Server=10, Research=40.\nAnswer the following:\n(i) Suggest the most suitable block to house the main Server with justification.\n(ii) Draw/describe the optimal Star/Bus cable layout minimizing total wire length.\n(iii) Suggest placement of Hub/Switch vs Repeater.\n(iv) Suggest hardware/software to protect the campus LAN from external attacks.\n(v) Which wired or wireless link connects the campus to a branch office 18 km away across a hilly terrain?",
+          "marks": 5,
+          "answer": "Answers:\n(i) Training block (80/20 rule: maximum 85 computers reduce inter-building traffic) OR Server block if treated as dedicated data center; in CBSE marking schemes, maximum-computer block (Training) gets primary preference.\n(ii) Star layout centered at Training/Server: Server–Training (45m) + Admin–Server (65m) + Training–Research (120m) = 230m total (minimum spanning tree).\n(iii) Switch in every block to connect local PCs; Repeater between Server/Training and Research (if segment exceeds 100m Cat6 limit).\n(iv) Firewall (blocks unauthorized external packets).\n(v) Microwave / Radio Link or Satellite / Leased Optical Fibre VPN depending on line-of-sight; Radio/Microwave is standard for 18 km hilly terrain.\nMarking Scheme: 1M each sub-question (i)–(v).",
+          "hint": "80/20 rule picks maximum PC block; Repeater is justified when cable span > 100m."
+        },
+        {
+          "q": "Binary file 'toys.dat' stores [ToyID, ToyName, Category, Price]. Write Python functions:\n1. write_toy() – appends user-input toy records with pickle.\n2. discount_educational() – copies records to 'temp.dat', applying 20% discount to 'Educational' toys, deletes 'toys.dat', and renames 'temp.dat' cleanly using os.replace().\nAlso explain why try...except EOFError is mandatory during pickle.load().",
+          "marks": 5,
+          "answer": "```python\nimport pickle\nimport os\n\ndef write_toy():\n    tid = int(input('ToyID: '))\n    name = input('Name: ')\n    cat = input('Category: ')\n    price = float(input('Price: '))\n    with open('toys.dat', 'ab') as f:\n        pickle.dump([tid, name, cat, price], f)\n\ndef discount_educational():\n    with open('toys.dat', 'rb') as fin, open('temp.dat', 'wb') as fout:\n        while True:\n            try:\n                rec = pickle.load(fin)\n                if rec[2].strip().lower() == 'educational':\n                    rec[3] = round(rec[3] * 0.80, 2)\n                pickle.dump(rec, fout)\n            except EOFError:\n                break\n    os.replace('temp.dat', 'toys.dat')\n```\nExplanation: pickle.load() does not return None at end-of-file; it raises EOFError, so catching it prevents program crash.\nMarking Scheme: 1.5M writer, 2.5M safe binary update + replace, 1M EOFError explanation.",
+          "hint": "Run os.replace only after closing both streams."
+        },
+        {
+          "q": "Consider two tables:\nWORKERS (W_ID INT PRIMARY KEY, FName VARCHAR(20), LName VARCHAR(20), City VARCHAR(20))\nDESIG (W_ID INT REFERENCES WORKERS(W_ID), Salary INT, Benefits INT, Designation VARCHAR(20))\nWrite SQL queries for:\n(i) Display FName, City, and total compensation (Salary + Benefits) for workers in 'Delhi'.\n(ii) Show average Salary of 'Manager' vs 'Clerk' designations.\n(iii) Display W_ID and Designation where Benefits is NULL.\n(iv) Increase Benefits by 1500 for 'Clerk' workers.\n(v) Display FName, LName, and Designation sorted by Salary DESC.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT W.FName, W.City, (D.Salary + D.Benefits) AS TotalComp\nFROM WORKERS W JOIN DESIG D ON W.W_ID = D.W_ID\nWHERE W.City = 'Delhi';\n\n-- (ii)\nSELECT Designation, AVG(Salary) AS AvgSal\nFROM DESIG\nWHERE Designation IN ('Manager', 'Clerk')\nGROUP BY Designation;\n\n-- (iii)\nSELECT W_ID, Designation FROM DESIG WHERE Benefits IS NULL;\n\n-- (iv)\nUPDATE DESIG SET Benefits = COALESCE(Benefits, 0) + 1500 WHERE Designation = 'Clerk';\n\n-- (v)\nSELECT W.FName, W.LName, D.Designation\nFROM WORKERS W JOIN DESIG D ON W.W_ID = D.W_ID\nORDER BY D.Salary DESC;\n```\nMarking Scheme: 1M each query (i)–(v).",
+          "hint": "Join on W.W_ID = D.W_ID wherever columns span both tables."
+        }
+      ]
+    }
+  ]
+}

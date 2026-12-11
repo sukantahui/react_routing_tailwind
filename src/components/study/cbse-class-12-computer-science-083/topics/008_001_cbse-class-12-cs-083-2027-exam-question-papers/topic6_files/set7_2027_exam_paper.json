@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-2027-SET-07",
+  "title": "CBSE Class XII CS (083) 2027 Confidential Exam Paper – Set 7 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Admin Confidential 2027 Batch: Safe Binary Deletion, Stack & SQL Analytics",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print('python'.capitalize()) vs 'a_b'.upper()?",
+          "marks": 1,
+          "answer": "Answer: 'Python' and 'A_B'.\nMarking Scheme: 1M.",
+          "hint": "Underscore unaffected by upper()."
+        },
+        {
+          "q": "Which operator gives integer remainder 17 % 5?",
+          "marks": 1,
+          "answer": "Answer: % modulo operator (gives 2).\nMarking Scheme: 1M.",
+          "hint": "Modulo remainder."
+        },
+        {
+          "q": "Output of print(list(range(2, 10, 3)))?",
+          "marks": 1,
+          "answer": "Answer: [2, 5, 8].\nMarking Scheme: 1M.",
+          "hint": "Step +3 stops before 10."
+        },
+        {
+          "q": "What does d.get('x', 99) return when d = {'a': 1}?",
+          "marks": 1,
+          "answer": "Answer: 99.\nMarking Scheme: 1M.",
+          "hint": "Fallback default value."
+        },
+        {
+          "q": "Which function replaces an old file safely with a temp file in Python?",
+          "marks": 1,
+          "answer": "Answer: os.replace(src, dst).\nMarking Scheme: 1M.",
+          "hint": "Atomic file replacement."
+        },
+        {
+          "q": "What mode reads existing binary bytes without creating a missing file?",
+          "marks": 1,
+          "answer": "Answer: 'rb'.\nMarking Scheme: 1M.",
+          "hint": "Read binary."
+        },
+        {
+          "q": "In csv.reader, what does each yielded item represent?",
+          "marks": 1,
+          "answer": "Answer: One CSV row parsed as a list of strings.\nMarking Scheme: 1M.",
+          "hint": "Row-by-row list."
+        },
+        {
+          "q": "What error raises when os.remove('missing.txt') runs on a absent file?",
+          "marks": 1,
+          "answer": "Answer: FileNotFoundError.\nMarking Scheme: 1M.",
+          "hint": "OS file missing."
+        },
+        {
+          "q": "In Stack LIFO, if 'A', 'B', 'C' push, then 'D' pushes, which pops SECOND?",
+          "marks": 1,
+          "answer": "Answer: 'C' ('D' pops first, 'C' pops second).\nMarking Scheme: 1M.",
+          "hint": "LIFO ordering."
+        },
+        {
+          "q": "Which network cable handles gigabit links up to ~100m using RJ-45 connectors?",
+          "marks": 1,
+          "answer": "Answer: Twisted Pair UTP (Cat6).\nMarking Scheme: 1M.",
+          "hint": "Standard Ethernet LAN wire."
+        },
+        {
+          "q": "Expand HTTPS and DNS.",
+          "marks": 1,
+          "answer": "Answer: HyperText Transfer Protocol Secure and Domain Name System.\nMarking Scheme: 1M.",
+          "hint": "Encrypted web & DNS."
+        },
+        {
+          "q": "Which device segments LAN traffic per MAC port instead of broadcasting blindly?",
+          "marks": 1,
+          "answer": "Answer: Switch.\nMarking Scheme: 1M.",
+          "hint": "Intelligent Layer-2 switch."
+        },
+        {
+          "q": "Which SQL clause counts rows per distinct group?",
+          "marks": 1,
+          "answer": "Answer: GROUP BY paired with COUNT(*).\nMarking Scheme: 1M.",
+          "hint": "Grouped counts."
+        },
+        {
+          "q": "Output of MySQL SELECT MOD(45, 7), LEFT('EXAMINATION', 4);?",
+          "marks": 1,
+          "answer": "Answer: 3 and EXAM.\nMarking Scheme: 1M.",
+          "hint": "45 = 7*6 + 3."
+        },
+        {
+          "q": "Which constraint rejects duplicate non-NULL entries cleanly while allowing 1 NULL in MySQL?",
+          "marks": 1,
+          "answer": "Answer: UNIQUE.\nMarking Scheme: 1M.",
+          "hint": "Primary allows zero NULLs; Unique permits NULL."
+        },
+        {
+          "q": "Which cursor call reads all remaining rows at once from a SELECT?",
+          "marks": 1,
+          "answer": "Answer: cur.fetchall().\nMarking Scheme: 1M.",
+          "hint": "Returns list of tuples."
+        },
+        {
+          "q": "Assertion (A): Opening a file without closing leaves memory/OS handles open until garbage collection.\nReasoning (R): with open(...) guarantees deterministic handle closing immediately upon leaving block scope.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both are true statements about resource cleanup.\nMarking Scheme: 1M.",
+          "hint": "Context manager advantage."
+        },
+        {
+          "q": "Assertion (A): SELECT * FROM T WHERE Col = NULL matches rows where Col is null.\nReasoning (R): Standard SQL requires IS NULL or IS NOT NULL for null predicates.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Equality = NULL never returns true."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef trace7(L):\n    s = 0\n    for i in range(len(L)):\n        if L[i] > 10:\n            s += L[i] // 2\n    return s\n\nprint(trace7([6, 14, 9, 20]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: 17 (14//2=7, 20//2=10, 7+10=17).\nMarking Scheme: 2M.",
+          "hint": "Filter >10 first."
+        },
+        {
+          "q": "Fix TWO bugs:\n```python\nimport os\nf = open('b.dat', 'rb')\nos.remove('b.dat')\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Open handle f locks 'b.dat' on Windows raising PermissionError — close f.close() BEFORE calling os.remove('b.dat').\n2. Guard missing files using if os.path.exists('b.dat'): or try ... except FileNotFoundError.\nMarking Scheme: 1M each.",
+          "hint": "Close before removing."
+        },
+        {
+          "q": "Differentiate between SMTP and FTP.",
+          "marks": 2,
+          "answer": "• SMTP relays outgoing emails (Ports 25/587).\n• FTP transfers files between client/server (Ports 20/21).\nMarking Scheme: 1M each.",
+          "hint": "Mail delivery vs file transfer."
+        },
+        {
+          "q": "Compare Bus and Star topology reliability.",
+          "marks": 2,
+          "answer": "• Bus: Backbone cut brings down every PC.\n• Star: One wire break isolates only that single computer.\nMarking Scheme: 1M each.",
+          "hint": "Single point of backbone failure vs isolated spokes."
+        },
+        {
+          "q": "Differentiate between Candidate Key and Alternate Key.",
+          "marks": 2,
+          "answer": "• Candidate Keys: All minimal unique attribute sets.\n• Alternate Keys: Candidate Keys NOT picked as Primary Key.\nMarking Scheme: 1M each.",
+          "hint": "Superset vs remaining subset."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(7.854, 1), SUBSTR('DELHI', 2, 3);.",
+          "marks": 2,
+          "answer": "Output: 7.9 and ELH.\nMarking Scheme: 1M each.",
+          "hint": "1-based index 2 = 'E'."
+        },
+        {
+          "q": "Why wrap os.replace() AFTER the with open(...) block rather than indented inside it?",
+          "marks": 2,
+          "answer": "Answer: Inside with, both file handles remain open and OS-locked on Windows, causing PermissionError when replacing.\nMarking Scheme: 2M.",
+          "hint": "Exit with closes handles first."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_long_words7() reading 'essay27.txt' and writing words length >= 7 into 'long27.txt' separated by '\\n', printing total copied words.",
+          "marks": 3,
+          "answer": "```python\ndef copy_long_words7():\n    cnt = 0\n    with open('essay27.txt', 'r', encoding='utf-8') as fin, \\\n         open('long27.txt', 'w', encoding='utf-8') as fout:\n        for w in fin.read().split():\n            cw = w.strip('.,!?;:')\n            if len(cw) >= 7:\n                fout.write(cw + '\\n')\n                cnt += 1\n    print('Copied words:', cnt)\n```\nMarking Scheme: 1M dual open, 1M filter, 1M count.",
+          "hint": "Trim punctuation before len()."
+        },
+        {
+          "q": "Write Stack functions Push_City7(stk, cities) pushing city tuples (name, pop) where pop > 1000000, and Pop_City7(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_City7(stk, cities):\n    for nm, pop in cities:\n        if pop > 1000000:\n            stk.append((nm, pop))\n\ndef Pop_City7(stk):\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M push filter, 1.5M LIFO pop.",
+          "hint": "Unpack (nm, pop) cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\nwords = ['One', 'Two', 'Three']\nout = [w[0] + w[-1] for w in words]\nprint('-'.join(out))\n```",
+          "marks": 3,
+          "answer": "Exact Output: Oe-To-Te.\nMarking Scheme: 3M.",
+          "hint": "First + last character of each word."
+        },
+        {
+          "q": "Table LOAN27 (LNo, Customer, Amount, Rate): (1,'Ami',50000,9), (2,'Bob',120000,8), (3,'Cat',80000,9), (4,'Dev',200000,10).\nOutputs:\n(i) SELECT Rate, COUNT(*), MAX(Amount) FROM LOAN27 GROUP BY Rate;\n(ii) SELECT Customer FROM LOAN27 WHERE Amount >= 100000;\n(iii) SELECT SUM(Amount) FROM LOAN27;",
+          "marks": 3,
+          "answer": "(i)\n9 | 2 | 80000\n8 | 1 | 120000\n10 | 1 | 200000\n(ii)\nBob\nDev\n(iii)\n450000\nMarking Scheme: 1M each.",
+          "hint": "Verify sum 50k+120k+80k+200k = 450000."
+        },
+        {
+          "q": "Explain three components of web infrastructure: (a) HTML, (b) Web Server, and (c) IPv4 Address.",
+          "marks": 3,
+          "answer": "• HTML: Markup structuring browser documents.\n• Web Server: Server process serving HTTP/HTTPS resources.\n• IPv4 Address: 32-bit dotted-decimal logical host address.\nMarking Scheme: 1M each.",
+          "hint": "Markup, server, address."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'inventory_b7.dat' stores [ID, Name, Dept, Qty]. Write remove_zero_qty() deleting records where Qty == 0 via temp file 'tmp_b7.dat' + os.replace(), reporting how many records dropped.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef remove_zero_qty():\n    dropped = 0\n    with open('inventory_b7.dat', 'rb') as fin, open('tmp_b7.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[3] > 0:\n                    pickle.dump(r, fout)\n                else:\n                    dropped += 1\n            except EOFError:\n                break\n    os.replace('tmp_b7.dat', 'inventory_b7.dat')\n    print('Dropped zero-qty records:', dropped)\n```\nMarking Scheme: 1.5M dual open, 1.5M selective dump, 1M replace & report.",
+          "hint": "Drop Qty <= 0 safely."
+        },
+        {
+          "q": "SQL queries on SCHOOL27 (SID INT PRIMARY KEY, Student VARCHAR(25), Class INT, Marks INT, House VARCHAR(10)):\n(i) Display Class 12 students scoring >= 90.\n(ii) Show average marks per House sorted descending.\n(iii) Count distinct classes.\n(iv) Update House = 'Red' for SID = 109.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT Student, Marks FROM SCHOOL27 WHERE Class = 12 AND Marks >= 90;\n-- (ii)\nSELECT House, AVG(Marks) AS AvgM FROM SCHOOL27 GROUP BY House ORDER BY AvgM DESC;\n-- (iii)\nSELECT COUNT(DISTINCT Class) FROM SCHOOL27;\n-- (iv)\nUPDATE SCHOOL27 SET House = 'Red' WHERE SID = 109;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify COUNT(DISTINCT Class)."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Apex Biotech Lab (LabA: 105 PCs, Admin: 25 PCs, Store: 15 PCs, ColdStorage: 20 PCs). Distances: LabA-Admin 50m, Admin-Store 45m, Store-ColdStorage 70m, LabA-ColdStorage 140m.\n(i) Server block.\n(ii) Optimal layout & total cable.\n(iii) Switch vs Repeater placement.\n(iv) Guided cable inside high-EMI centrifuge corridor between LabA and Admin.\n(v) Encrypted link for remote research cloud sync (HTTPS / SFTP / VPN).",
+          "marks": 5,
+          "answer": "(i) LabA (105 PCs).\n(ii) LabA–Admin (50m) + Admin–Store (45m) + Store–ColdStorage (70m) = 165m.\n(iii) Switch per block; no Repeater needed (max link 70m < 100m).\n(iv) Optical Fibre (EMI immune).\n(v) VPN + HTTPS/SFTP.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 165m."
+        },
+        {
+          "q": "Write Python–MySQL interactive utility search_and_discount_book(bid, discount) connecting to lib27, checking BOOKS27 for BID = %s, subtracting discount cleanly (rejecting if negative final price), committing, and printing updated record.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef search_and_discount_book(bid, discount):\n    con = mc.connect(host='localhost', user='root', password='password', database='lib27')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT Title, Price FROM BOOKS27 WHERE BID = %s', (bid,))\n        row = cur.fetchone()\n        if not row:\n            print('Book not found.')\n        elif row[1] - discount < 0:\n            print('Invalid discount exceeding price.')\n        else:\n            new_price = row[1] - discount\n            cur.execute('UPDATE BOOKS27 SET Price = %s WHERE BID = %s', (new_price, bid))\n            con.commit()\n            print(f\"Updated '{row[0]}' price to Rs.{new_price}\")\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1.5M connect/close, 1.5M price validation, 2M UPDATE + commit.",
+          "hint": "Prevent negative prices cleanly."
+        },
+        {
+          "q": "Consider VENDOR27(VID, VName, City) and SUPPLY27(SID, VID, Item, Cost):\n(i) Display SID, VName, Item, and Cost.\n(ii) Total supply cost per City.\n(iii) Vendors supplying total cost > 40000.\n(iv) Count items supplied per vendor.\n(v) Show vendors from 'Kolkata' currently supplying nothing.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT S.SID, V.VName, S.Item, S.Cost FROM SUPPLY27 S JOIN VENDOR27 V ON S.VID = V.VID;\n-- (ii)\nSELECT V.City, SUM(S.Cost) FROM SUPPLY27 S JOIN VENDOR27 V ON S.VID = V.VID GROUP BY V.City;\n-- (iii)\nSELECT V.VName, SUM(S.Cost) AS TotCost FROM VENDOR27 V JOIN SUPPLY27 S ON V.VID = S.VID GROUP BY V.VName HAVING TotCost > 40000;\n-- (iv)\nSELECT V.VName, COUNT(S.SID) FROM VENDOR27 V LEFT JOIN SUPPLY27 S ON V.VID = S.VID GROUP BY V.VName;\n-- (v)\nSELECT V.VName FROM VENDOR27 V LEFT JOIN SUPPLY27 S ON V.VID = S.VID WHERE V.City = 'Kolkata' AND S.SID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify LEFT JOIN + S.SID IS NULL."
+        }
+      ]
+    }
+  ]
+}

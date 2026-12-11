@@ -1165,7 +1165,7 @@
         {
           "moduleId": "cs-083-sample-question-papers",
           "slug": "007_001_cbse-class-12-cs-083-sample-question-papers",
-          "title": "CBSE Class XII Computer Science (083) Solved Sample Papers & Suggested Mock Sets",
+          "title": "CBSE Class XII CS (083) Sample Question Papers (10 Solved 70-Mark Sets)",
           "level": "Board Exam Special",
           "estimatedHours": 12,
           "tags": [
@@ -1178,55 +1178,47 @@
             "board-prep"
           ],
           "topics": [
-            "Official CBSE Class XII CS 083 Examination Pattern & Section-wise Marks Distribution",
-            "CBSE Class XII Computer Science (083) Official Sample Question Paper 2026 (Solved)",
-            "Coder & AccoTax Suggested Mock Paper 1: Full-Length 70-Mark Simulation",
-            "Coder & AccoTax Suggested Mock Paper 2: Full-Length 70-Mark Simulation",
-            "Coder & AccoTax Suggested Mock Paper 3: Full-Length 70-Mark Simulation",
-            "Army Public School Barrackpore Pre-Board Examination Paper (Solved)",
-            "Kendriya Vidyalaya Sangathan (KVS) Pre-Board Model Paper (Solved)",
-            "Section A Mastery: 18 Objective MCQs & Assertion-Reasoning Drill",
-            "Section B Mastery: 7 Very Short Answer (2 Marks) Output & Syntax Errors Drill",
-            "Section C Mastery: 5 Short Answer (3 Marks) Text File & Stack Programming Drill",
-            "Section D Mastery: 2 Long Answer (5 Marks) Binary File & SQL Query Drill",
-            "Section E Mastery: 3 Case-Based (4 Marks) Network Layout & Database Drill",
-            "CBSE Board Marking Scheme Analysis & Step-Marking Strategies",
-            "Downloadable Documents",
-            "Practice your Skill here",
-            "Sample Question Paper (10 Sets · 20 Marks Each)"
+            "Sample Question Paper 1 (70 Marks): Official 2026 Pattern (Solved)",
+            "Sample Question Paper 2 (70 Marks): Coder & AccoTax Mock 1 — Python, Stack & SQL Joins",
+            "Sample Question Paper 3 (70 Marks): Coder & AccoTax Mock 2 — Exceptions, Binary CRUD & Networks",
+            "Sample Question Paper 4 (70 Marks): Coder & AccoTax Mock 3 — CSV Analytics, Scope & MySQL",
+            "Sample Question Paper 5 (70 Marks): Army Public School (APS) Barrackpore Pre-Board Model Paper",
+            "Sample Question Paper 6 (70 Marks): Kendriya Vidyalaya Sangathan (KVS) Pre-Board Model Paper",
+            "Sample Question Paper 7 (70 Marks): DAV / National Model Paper — HOTS Tracing & RDBMS",
+            "Sample Question Paper 8 (70 Marks): Delhi Public School (DPS) Model Paper — Stack & Web Protocols",
+            "Sample Question Paper 9 (70 Marks): Full-Syllabus Mastery Mock — Output Tracing & Binary Deletion",
+            "Sample Question Paper 10 (70 Marks): Grand Board Countdown Simulation — Complete Class XII CS (083)"
           ],
           "learningOutcomes": [
-            "Navigate the 35-question 5-section CBSE Class XII Computer Science examination paper with optimal time management",
-            "Score full marks in Section A MCQs and Assertion-Reasoning questions through rapid dry-run analysis",
-            "Draft complete, error-free solutions for 5-mark Binary File and SQL queries adhering to step-marking criteria",
-            "Achieve 95+ in the final CBSE Class XII Computer Science Board Examination"
+            "Practice 10 full-length 35-question, 70-mark CBSE CS (083) board papers under 3-hour exam structure",
+            "Master Section A MCQs & Assertion-Reasoning (18M), output tracing, and debugging questions (14M)",
+            "Write full-credit File Handling (Text/Binary/CSV), Stack, Networking case-study, and SQL/MySQL solutions",
+            "Review CBSE step-marking schemes interactively via Show/Hide Answer toggles and printable sheets"
           ],
           "prerequisites": [
             "Completion of Segments 1 through 6"
           ],
           "difficulty": "Hard",
           "difficultyIndex": 16,
-          "summary": "Exhaustive collection of solved official CBSE sample papers, pre-board papers, and curated 70-mark mock tests with step-by-step marking rubrics.",
+          "summary": "10 full-length 70-mark, 35-question CBSE Class XII Computer Science (083) Solved Sample Question Papers (Sections A–E) including Official Pattern, Coder & AccoTax Mocks, APS, KVS, DAV, and DPS Pre-Board simulations with interactive answers and marking schemes.",
           "miniProjects": [
             "Timed Exam Simulator: Practice completing the full 35-question 70-mark paper within 180 minutes",
             "Step-Marking Evaluator: Score peer answer sheets against the official CBSE marking scheme"
           ],
           "exercises": {
-            "mcq": 50,
-            "shortAnswer": 25,
-            "coding": 10,
-            "caseStudy": 5
+            "mcq": 180,
+            "shortAnswer": 120,
+            "coding": 40,
+            "caseStudy": 10
           },
           "assessment": {
-            "type": "Full-Length CBSE Class XII CS (083) Mock Examination",
-            "passScore": 75
+            "type": "10 Full-Length 70-Mark CBSE Class XII CS (083) Solved Sample Question Papers",
+            "passScore": 80
           },
           "teachingFlow": [
-            "Deconstructing the Official 35-Question CBSE Blueprint",
-            "Section A (18M) Strategy: MCQs & Assertion-Reasoning",
-            "Section B (14M) & C (15M) Strategy: Functions, Files, and Stacks",
-            "Section D (10M) Strategy: Binary File CRUD & SQL Queries",
-            "Section E (12M) Strategy: Network Layout & Case Studies"
+            "Papers 1-4: Official Pattern & Coder & AccoTax Mock Series (Sections A-E)",
+            "Papers 5-8: APS, KVS, DAV & DPS Pre-Board Model Question Papers",
+            "Papers 9-10: HOTS Output Tracing, Binary CRUD & Grand Countdown Board Simulation"
           ],
           "previousModule": "006_004_python-mysql-database-connectivity",
           "nextModule": "007_002_cbse-class-12-cs-083-lab-practical-question-bank",
@@ -1235,7 +1227,7 @@
         {
           "moduleId": "cs-083-lab-practical-question-bank",
           "slug": "007_002_cbse-class-12-cs-083-lab-practical-question-bank",
-          "title": "Class XII CS (083) 30-Mark Practical Examination Lab Bank: 20+ Program Practical Repository",
+          "title": "Class XII CS (083) Practical Sample Question Papers (10 Solved 30-Mark Sets)",
           "level": "Practical Exam Special",
           "estimatedHours": 12,
           "tags": [
@@ -1248,72 +1240,196 @@
             "python-sql-lab"
           ],
           "topics": [
-            "CBSE Class XII CS 083 Practical Examination Structure (30 Marks: Lab Test 12M, Report File 7M, Project 8M, Viva 3M)",
-            "Practical 1: Text File Character, Word & Line Counter with Vowel Frequency",
-            "Practical 2: Text File Line Filter Copying Lines Starting with Specified Letter",
-            "Practical 3: Text File Word Search, Count, and Case Replacement",
-            "Practical 4: Binary File Record Writer (RollNo, Name, Marks) using pickle.dump()",
-            "Practical 5: Binary File Record Search by Key with EOFError Exception Handling",
-            "Practical 6: Binary File Record Modifier Updating Marks in student.dat",
-            "Practical 7: Binary File Record Deletion using Temporary File Strategy",
-            "Practical 8: CSV File Writer Creating Employee Dataset with Custom Delimiter",
-            "Practical 9: CSV File Filter & Numeric Aggregator using csv.reader",
-            "Practical 10: Linear Stack Implementation for Numbers with Push, Pop, Peek, and Display",
-            "Practical 11: Linear Stack Implementation for Book Records [BookNo, Title, Price]",
-            "Practical 12: Python-MySQL Database and Table Initialization Script",
-            "Practical 13: Python-MySQL Parameterized Record Insertion with commit()",
-            "Practical 14: Python-MySQL Query Execution with fetchall() and Formatted Display",
-            "Practical 15: Python-MySQL Record Update and Deletion with Error Handling",
-            "Practical 16: SQL Set 1: DDL Table Creation with PRIMARY KEY and FOREIGN KEY",
-            "Practical 17: SQL Set 2: DML Queries with WHERE, LIKE, BETWEEN, and ORDER BY",
-            "Practical 18: SQL Set 3: Aggregate Functions, GROUP BY, and HAVING Filter Queries",
-            "Practical 19: SQL Set 4: Two-Table Equi-Join and Combined Report Queries",
-            "Practical 20: Capstone Project: End-to-End Python Front-End with MySQL Back-End",
-            "Practical Examination Viva Voce: Top 50 Frequently Asked Examiner Questions & Model Answers",
-            "Downloadable Documents",
-            "Practice your Skill here",
-            "Sample Question Paper (10 Sets · 20 Marks Each)"
+            "Sample Paper Set 1 (30 Marks): Text File Analytics, Number Stack & SQL DDL/DML",
+            "Sample Paper Set 2 (30 Marks): Binary File CRUD (pickle), CSV Filtering & Two-Table SQL Joins",
+            "Sample Paper Set 3 (30 Marks): Binary In-Place Update (seek/tell), String Stack & Parameterized MySQL",
+            "Sample Paper Set 4 (30 Marks): Text Line Filter, Book Dictionary Stack & SQL GROUP BY / HAVING",
+            "Sample Paper Set 5 (30 Marks): Word Replacement, Safe Binary Deletion & MySQL fetchall() Reports",
+            "Sample Paper Set 6 (30 Marks): CSV Numeric Aggregation, City Stack & Multi-Table SQL Constraints/Joins",
+            "Sample Paper Set 7 (30 Marks): Multi-File Split, Binary Key Search & Parameterized MySQL Update/Delete",
+            "Sample Paper Set 8 (30 Marks): Case & Digit File Analytics, Conditional Binary Update & SQL Pattern Queries",
+            "Sample Paper Set 9 (30 Marks): Custom CSV Delimiter Reports, Nested List Search & SQL ORDER BY Analytics",
+            "Sample Paper Set 10 (30 Marks): Grand Pre-Board Practical Simulation — Files, LIFO Stack, MySQL & Examiner Viva"
           ],
           "learningOutcomes": [
-            "Fulfill the statutory CBSE practical report file requirement with 20+ verified programs",
-            "Write and execute Python programs on text, binary, CSV, and stack data structures within the allotted 60-minute lab test",
-            "Execute SQL queries and Python-MySQL connectivity scripts with flawless database transactions",
-            "Answer external examiner viva voce questions with confidence, securing the full 30/30 practical marks"
+            "Practice 10 full 30-mark CBSE CS (083) Practical Sample Question Papers in timed exam format",
+            "Master File Handling (Text, Binary pickle CRUD, CSV) and Linear Stack coding problems with worked answers",
+            "Write accurate SQL DDL/DML/Aggregate/Join queries and parameterized Python–MySQL connectivity scripts",
+            "Prepare thoroughly for External Examiner Viva Voce, output tracing, and debugging questions"
           ],
           "prerequisites": [
             "007_001_cbse-class-12-cs-083-sample-question-papers"
           ],
           "difficulty": "Hard",
           "difficultyIndex": 17,
-          "summary": "Comprehensive 20+ program practical laboratory repository satisfying CBSE practical syllabus guidelines, lab test evaluation rubrics, and viva voce mastery.",
+          "summary": "10 well-organized 30-mark CBSE Class XII Computer Science (083) Solved Practical Sample Question Papers covering Text, Binary (pickle) & CSV File Handling, Linear Stack Operations, SQL Queries, Python–MySQL Connectivity, and External Examiner Viva Voce with answers and marking schemes.",
           "miniProjects": [
             "Practical Examination Portfolio: Assemble the complete 20-program report file ready for external examiner verification",
             "Mock Practical & Viva Voce Simulation: Conduct a simulated 30-mark lab test under timed examination conditions"
           ],
           "exercises": {
-            "mcq": 20,
-            "shortAnswer": 20,
-            "coding": 22,
-            "caseStudy": 2
+            "mcq": 60,
+            "shortAnswer": 30,
+            "coding": 40,
+            "caseStudy": 0
           },
           "assessment": {
-            "type": "30-Mark CBSE Class XII Computer Science Practical Mock Examination",
+            "type": "10 Timed 30-Mark CBSE Class XII CS (083) Practical Mock Question Papers",
             "passScore": 80
           },
           "teachingFlow": [
-            "30-Mark Practical Examination Blueprint & Evaluation Rubric",
-            "Programs 1-3: Text File Processing Suite",
-            "Programs 4-7: Binary File CRUD & Pickle Suite",
-            "Programs 8-9: CSV Tabular Processing Suite",
-            "Programs 10-11: Stack Data Structure (LIFO) Suite",
-            "Programs 12-15: Python-MySQL Connectivity Suite",
-            "Programs 16-19: SQL Mastery Query Sets",
-            "Program 20 & Capstone Project Guidelines",
-            "Viva Voce Master Prep: 50 High-Yield Questions"
+            "Sets 1-3: Text File Analytics, Binary pickle CRUD/seek(), String & Number Stacks, SQL DDL/DML & MySQL",
+            "Sets 4-6: Text Line Filter, Safe Binary Deletion, CSV Numeric Reports & Two-Table SQL Joins",
+            "Sets 7-9: Multi-File Split, Binary Key Search, Custom Delimiter CSV & Parameterized MySQL",
+            "Set 10: Grand 30-Mark Pre-Board Practical Lab & Examiner Viva Voce Simulation"
           ],
           "previousModule": "007_001_cbse-class-12-cs-083-sample-question-papers",
-          "nextModule": null,
+          "nextModule": "007_003_cbse-class-12-cs-083-last-10-years-board-questions",
           "badge": "CBSE Practical Examination Master (30/30) Badge"
+        },
+        {
+          "moduleId": "cs-083-last-10-years-board-questions",
+          "slug": "007_003_cbse-class-12-cs-083-last-10-years-board-questions",
+          "title": "Last 10 Years CBSE Class XII CS (083) Board Question Papers with Answers (2017–2026)",
+          "level": "Board PYQ Archive",
+          "estimatedHours": 16,
+          "tags": [
+            "previous-year-questions",
+            "last-10-years",
+            "cbse-board-papers",
+            "2017-to-2026",
+            "solved-pyq",
+            "marking-scheme"
+          ],
+          "topics": [
+            "CBSE 2026 Board Question Paper (Solved — 70 Marks, Latest Official Pattern)",
+            "CBSE 2025 Board Question Paper (Solved — 70 Marks, Python, SQL & Networks)",
+            "CBSE 2024 Board Question Paper (Solved — 70 Marks, Sections A–E)",
+            "CBSE 2023 Board Question Paper (Solved — 70 Marks, File Handling, Stack & MySQL)",
+            "CBSE 2022 Board Question Paper (Solved — 70 Marks, Term-II & Full Syllabus)",
+            "CBSE 2021 Board Question Paper (Solved — 70 Marks, Sample & Compartment Pattern)",
+            "CBSE 2020 Board Question Paper (Solved — 70 Marks, Full New-Syllabus Python)",
+            "CBSE 2019 Board Question Paper (Solved — 70 Marks, Python Option + SQL & Networks)",
+            "CBSE 2018 Board Question Paper (Solved — 70 Marks, Python Track + SQL & Networks)",
+            "CBSE 2017 Board Question Paper (Solved — 70 Marks, Python Track + SQL & Networks)"
+          ],
+          "learningOutcomes": [
+            "Analyze 10 years (2017–2026) of CBSE Class XII Computer Science (083) Board Examination papers with answers",
+            "Recognize recurring CBSE board question patterns: random() traces, text/binary/CSV files, Stack Push/Pop, Campus Networking & SQL Joins",
+            "Practice full 70-mark papers aligned to Python, SQL, and Computer Networks with step-by-step marking schemes",
+            "Build board-day speed and precision using interactive Show/Hide Answer toggles and print-ready papers"
+          ],
+          "prerequisites": [
+            "007_002_cbse-class-12-cs-083-lab-practical-question-bank"
+          ],
+          "difficulty": "Hard",
+          "difficultyIndex": 18,
+          "summary": "Complete 10-year archive (2017–2026) of CBSE Class XII Computer Science (083) Board Question Papers with verified Python solutions, SQL queries, networking layouts, and marking schemes.",
+          "miniProjects": [
+            "10-Year PYQ Sprint: Solve one yearly CBSE paper every weekend under 3-hour timed exam rules",
+            "Mistake & Formula Log: Compare attempted Python/SQL solutions against the CBSE marking schemes"
+          ],
+          "exercises": {
+            "mcq": 180,
+            "shortAnswer": 120,
+            "coding": 40,
+            "caseStudy": 10
+          },
+          "assessment": {
+            "type": "10 Yearly CBSE Class XII CS (083) Previous Year Board Question Papers (2017–2026)",
+            "passScore": 80
+          },
+          "teachingFlow": [
+            "Latest Board Papers (2026–2023): New-Pattern MCQs, Assertion-Reasoning, Files, Stack & SQL",
+            "Transition Era Papers (2022–2020): Output Tracing, random() Bounds, Binary CRUD & Case Studies",
+            "Foundation Python Track Archive (2019–2017): Classic Text/Stack Loops, Campus Networking & RDBMS"
+          ],
+          "previousModule": "007_002_cbse-class-12-cs-083-lab-practical-question-bank",
+          "nextModule": null,
+          "badge": "CBSE 10-Year PYQ Champion Badge"
+        }
+      ]
+    },
+    {
+      "segmentId": "segment-8-admin-confidential-2027-exam-bank",
+      "title": "Segment 8 – Admin Exclusive: CBSE 2027 Examination Confidential Question Bank",
+      "level": "Admin Confidential (2027 Exam)",
+      "visibility": "admin",
+      "allowedRoles": [
+        "admin",
+        "administrator",
+        "superadmin",
+        "super admin",
+        "owner",
+        "developer"
+      ],
+      "summary": "Restricted Administrator-only examination mastery bank containing 10 full-length 70-mark confidential 2027 CBSE Class XII CS (083) forecast question papers and marking schemes.",
+      "modules": [
+        {
+          "moduleId": "cs-083-2027-exam-question-papers",
+          "slug": "008_001_cbse-class-12-cs-083-2027-exam-question-papers",
+          "title": "2027 CBSE Class XII CS (083) Confidential Question Papers (10 Solved 70-Mark Sets)",
+          "level": "Admin Exclusive (2027)",
+          "visibility": "admin",
+          "allowedRoles": [
+            "admin",
+            "administrator",
+            "superadmin",
+            "super admin",
+            "owner",
+            "developer"
+          ],
+          "estimatedHours": 18,
+          "tags": [
+            "admin-only",
+            "cbse-2027",
+            "confidential-papers",
+            "mock-papers-2027",
+            "marking-scheme"
+          ],
+          "topics": [
+            "2027 Confidential Paper Set 1 (70 Marks): Python Revision, Files & RDBMS",
+            "2027 Confidential Paper Set 2 (70 Marks): Exception Handling, Stack & SQL Joins",
+            "2027 Confidential Paper Set 3 (70 Marks): Random Access Binary Files & Campus Networks",
+            "2027 Confidential Paper Set 4 (70 Marks): CSV Tabular Reports & Parameterized MySQL",
+            "2027 Confidential Paper Set 5 (70 Marks): Text Word Parsing, Functions & SQL Aggregates",
+            "2027 Confidential Paper Set 6 (70 Marks): Output Tracing, Stack & Cybersecurity",
+            "2027 Confidential Paper Set 7 (70 Marks): Safe Binary Deletion & Multi-Table SQL",
+            "2027 Confidential Paper Set 8 (70 Marks): Nested Stacks, Protocols & Referential Integrity",
+            "2027 Confidential Paper Set 9 (70 Marks): Competency Case Studies, CSV & MySQL Transactions",
+            "2027 Confidential Paper Set 10 (70 Marks): Grand 2027 Board Prediction Simulation"
+          ],
+          "learningOutcomes": [
+            "Access 10 confidential 70-mark CBSE Class XII Computer Science (083) question papers tailored for the 2027 board examination",
+            "Review complete step-wise Python, SQL, Campus Networking, and Case-Study solutions restricted strictly to Administrators"
+          ],
+          "prerequisites": [
+            "007_003_cbse-class-12-cs-083-last-10-years-board-questions"
+          ],
+          "difficulty": "Hard",
+          "difficultyIndex": 19,
+          "summary": "Admin-only repository of 10 full-length 70-mark solved question papers designed specifically for 2027 CBSE Class XII CS (083) Board Examination preparation.",
+          "miniProjects": [
+            "2027 Pre-Board Paper Assembly: Select and print customized confidential sets for scheduled mock exams"
+          ],
+          "exercises": {
+            "mcq": 180,
+            "shortAnswer": 120,
+            "coding": 40,
+            "caseStudy": 10
+          },
+          "assessment": {
+            "type": "10 Full-Length 70-Mark CBSE 2027 Confidential Question Papers (Admin Only)",
+            "passScore": 80
+          },
+          "teachingFlow": [
+            "Sets 1-4: 2027 Competency Foundations, Binary seek/tell, CSV & Parameterized MySQL",
+            "Sets 5-7: Text File Word Parsing, Output Tracing, Safe Binary Deletion & Multi-Table SQL",
+            "Sets 8-10: Nested Stacks, Security Protocols, Transactions & Grand 2027 Prediction Simulation"
+          ],
+          "previousModule": "007_003_cbse-class-12-cs-083-last-10-years-board-questions",
+          "nextModule": null,
+          "badge": "CBSE 2027 Admin Assessment Vault"
         }
       ]
     }

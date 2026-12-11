@@ -1,0 +1,131 @@
+{
+  "paperId": "CBSE-XII-CS083-PRAC-SET-01",
+  "title": "CBSE Class XII CS (083) Practical Sample Paper – Set 1: Text Files (Vowels & Words), Number Stack & SQL DDL/DML",
+  "duration": "2 Hours",
+  "totalMarks": 30,
+  "prerequisites": "Text File Handling, List-based Stack (LIFO), MySQL DDL & DML",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Practical Sample Question Paper carries 30 Marks (Time: 2 Hours).",
+    "Section A contains 6 Objective & Viva Concept questions (1 mark each = 6 marks).",
+    "Section B contains 2 Python Practical Programming questions on File Handling and Stack (4 marks each = 8 marks).",
+    "Section C contains 2 Database Lab questions: SQL Queries & Python–MySQL Connectivity (5 marks each = 10 marks).",
+    "Section D contains 3 External Examiner Viva Voce & Output/Debugging sample questions (2 marks each = 6 marks).",
+    "Click 'Show Answer' beside any question to inspect the verified Python/SQL solution and CBSE Marking Scheme."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective & Viva Voce Concepts",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "All questions are compulsory. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "In the 30-mark CBSE Class XII CS (083) practical examination, what is the marks breakup for the Lab Test (Python program + SQL queries), Practical Report File, Project Work, and Viva Voce?",
+          "marks": 1,
+          "answer": "Answer:\n• Lab Test (Python program 8M + SQL queries 4M): 12 Marks\n• Practical Report File: 7 Marks\n• Project Work: 8 Marks\n• Viva Voce: 3 Marks\n• Total = 30 Marks\n\nMarking Scheme: 1 mark for accurate breakdown.",
+          "hint": "Remember 12 + 7 + 8 + 3 = 30."
+        },
+        {
+          "q": "Which Python file method returns the current byte offset of the file pointer relative to the beginning of the file?\n(A) f.seek()\n(B) f.tell()\n(C) f.offset()\n(D) f.pos()",
+          "marks": 1,
+          "answer": "Correct Answer: (B) f.tell()\n\nExplanation: f.tell() returns an integer representing the current byte position of the file cursor from byte 0.\n\nMarking Scheme: 1 mark for f.tell().",
+          "hint": "tell() reports position; seek() moves it."
+        },
+        {
+          "q": "What condition indicates Stack Underflow in a Python list-based stack named stk?",
+          "marks": 1,
+          "answer": "Answer:\nlen(stk) == 0 (or not stk). Attempting stk.pop() on an empty list raises IndexError: pop from empty list.\n\nMarking Scheme: 1 mark for identifying empty-stack check.",
+          "hint": "Check stack length before calling pop()."
+        },
+        {
+          "q": "Which SQL constraint enforces referential integrity between a foreign key column in a child table and a primary key in a parent table?",
+          "marks": 1,
+          "answer": "Answer:\nFOREIGN KEY (col) REFERENCES ParentTable(pk_col)\n\nMarking Scheme: 1 mark for FOREIGN KEY ... REFERENCES.",
+          "hint": "Named after cross-table reference."
+        },
+        {
+          "q": "What is the difference between 'w' mode and 'a' mode when opening a text file that already exists?",
+          "marks": 1,
+          "answer": "Answer:\n'w' truncates (erases) all existing content before writing, whereas 'a' preserves existing data and positions the file pointer at the end to append new content.\n\nMarking Scheme: 1 mark for stating truncation vs appending.",
+          "hint": "One overwrites, one appends."
+        },
+        {
+          "q": "In Python–MySQL connectivity using mysql.connector, which connection method commits INSERT/UPDATE/DELETE changes permanently to the database?",
+          "marks": 1,
+          "answer": "Answer:\ncon.commit() (called on the connection object, not the cursor).\n\nMarking Scheme: 1 mark for con.commit().",
+          "hint": "DML changes remain temporary until committed."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Python Practical Programming (File Handling & Linear Stack)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Write complete modular Python functions/programs. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python function analyze_vowels() that reads 'passage.txt' line by line and displays:\n(a) Case-insensitive frequency of each vowel (A, E, I, O, U).\n(b) Count of words starting with a vowel.\nInclude sample file content and expected output.",
+          "marks": 4,
+          "answer": "```python\ndef analyze_vowels():\n    vowels = {'A': 0, 'E': 0, 'I': 0, 'O': 0, 'U': 0}\n    vowel_word_count = 0\n\n    try:\n        with open('passage.txt', 'r', encoding='utf-8') as f:\n            for line in f:\n                for ch in line.upper():\n                    if ch in vowels:\n                        vowels[ch] += 1\n                for word in line.split():\n                    if word[0].upper() in vowels:\n                        vowel_word_count += 1\n\n        print(\"Vowel Frequencies:\")\n        for v, cnt in vowels.items():\n            print(f\"{v}: {cnt}\")\n        print(\"Words starting with a vowel:\", vowel_word_count)\n    except FileNotFoundError:\n        print(\"Error: 'passage.txt' not found.\")\n\nanalyze_vowels()\n```\n\nSample Output (for \"An elephant is under an old umbrella.\"):\nA: 3, E: 3, I: 1, O: 1, U: 2 | Words starting with a vowel: 7\n\nMarking Scheme: 1M safe file open with with, 1.5M vowel frequency loop, 1M words-starting-with-vowel logic, 0.5M formatted display.",
+          "hint": "Use .upper() for uniform case checking and .split() to isolate words."
+        },
+        {
+          "q": "Write user-defined Python functions for a linear Stack EvenStk storing integers:\n1. Push_Even(EvenStk, nums) – pushes every positive even integer from nums onto EvenStk.\n2. Pop_Even(EvenStk) – pops and prints the topmost element, or prints 'Stack Underflow' when empty.\n3. Display_Stack(EvenStk) – displays stack contents from TOP to bottom.",
+          "marks": 4,
+          "answer": "```python\nEvenStk = []\n\ndef Push_Even(stk, nums):\n    for n in nums:\n        if n > 0 and n % 2 == 0:\n            stk.append(n)\n    print(\"After Push:\", stk)\n\ndef Pop_Even(stk):\n    if len(stk) == 0:\n        print(\"Stack Underflow\")\n        return None\n    val = stk.pop()\n    print(\"Popped:\", val)\n    return val\n\ndef Display_Stack(stk):\n    if not stk:\n        print(\"Stack is Empty\")\n        return\n    print(\"Stack (Top to Bottom):\")\n    for i in range(len(stk) - 1, -1, -1):\n        label = \" <-- TOP\" if i == len(stk) - 1 else \"\"\n        print(f\"  {stk[i]}{label}\")\n\n# Driver test\nPush_Even(EvenStk, [11, 24, -6, 18, 7, 42])\nDisplay_Stack(EvenStk)\nPop_Even(EvenStk)\n```\n\nMarking Scheme: 1.5M Push_Even filtering & append(), 1.5M Pop_Even with Underflow guard, 1M top-to-bottom Display_Stack.",
+          "hint": "Top of list stack is index len(stk) - 1; traverse backwards with range(len(stk)-1, -1, -1)."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Database Lab: SQL Queries & Python–MySQL Connectivity",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Execute SQL statements accurately and write parameterized connector code. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Consider table PRODUCT (PCode INT PRIMARY KEY, PName VARCHAR(30) NOT NULL, Category VARCHAR(20), Price DECIMAL(8,2), Stock INT). Write SQL commands for:\n(i) Create the table PRODUCT.\n(ii) Insert (101, 'Optical Mouse', 'Hardware', 450.00, 30).\n(iii) Display PName and Price of products priced between 200 and 1000 (inclusive).\n(iv) Increase Price by 15% for all 'Hardware' products.\n(v) Display each Category and its total stock value SUM(Price * Stock) for categories with more than 1 product.",
+          "marks": 5,
+          "answer": "```python\n-- (i) Create table\nCREATE TABLE PRODUCT (\n    PCode INT PRIMARY KEY,\n    PName VARCHAR(30) NOT NULL,\n    Category VARCHAR(20),\n    Price DECIMAL(8,2),\n    Stock INT\n);\n\n-- (ii) Insert record\nINSERT INTO PRODUCT VALUES (101, 'Optical Mouse', 'Hardware', 450.00, 30);\n\n-- (iii) Range query\nSELECT PName, Price FROM PRODUCT WHERE Price BETWEEN 200 AND 1000;\n\n-- (iv) Conditional price update\nUPDATE PRODUCT SET Price = Price * 1.15 WHERE Category = 'Hardware';\n\n-- (v) Grouped aggregate with HAVING\nSELECT Category, SUM(Price * Stock) AS TotalValue\nFROM PRODUCT\nGROUP BY Category\nHAVING COUNT(*) > 1;\n```\n\nMarking Scheme: 1 mark for each correct SQL statement (i) through (v).",
+          "hint": "Use HAVING (never WHERE) to filter grouped COUNT(*) results."
+        },
+        {
+          "q": "Write a complete Python–MySQL connectivity script insert_and_show_product() that connects to database shop_db (localhost, user 'root', password 'admin123'), checks con.is_connected(), accepts PCode, PName, Category, Price, Stock from the user, inserts it using parameterized %s placeholders, commits cleanly, and prints all rows.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef insert_and_show_product():\n    con = None\n    try:\n        con = mc.connect(\n            host='localhost',\n            user='root',\n            password='admin123',\n            database='shop_db'\n        )\n        if not con.is_connected():\n            print(\"Unable to connect to MySQL server.\")\n            return\n\n        cur = con.cursor()\n        pcode = int(input(\"Enter Product Code: \"))\n        pname = input(\"Enter Product Name: \")\n        cat = input(\"Enter Category: \")\n        price = float(input(\"Enter Price: \"))\n        stock = int(input(\"Enter Stock: \"))\n\n        query = \"INSERT INTO PRODUCT (PCode, PName, Category, Price, Stock) VALUES (%s, %s, %s, %s, %s)\"\n        cur.execute(query, (pcode, pname, cat, price, stock))\n        con.commit()\n        print(cur.rowcount, \"record inserted.\")\n\n        cur.execute(\"SELECT * FROM PRODUCT ORDER BY PCode\")\n        for row in cur.fetchall():\n            print(row)\n        cur.close()\n    except mc.Error as err:\n        print(\"Database Error:\", err)\n    finally:\n        if con and con.is_connected():\n            con.close()\n\ninsert_and_show_product()\n```\n\nMarking Scheme: 1M connection & is_connected(), 1.5M parameterized INSERT + commit(), 1.5M SELECT + fetchall(), 1M exception/resource closing.",
+          "hint": "Pass values as a tuple (pcode, ...) as the second argument to cur.execute()."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "External Examiner Viva Voce, Output Tracing & Debugging",
+      "marksPerQuestion": 2,
+      "totalQuestions": 3,
+      "description": "Viva-prep reasoning, dry-run tracing, and error correction. (3 × 2 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Viva Voce: Why is newline='' specified when opening a CSV file for writing with csv.writer in Python 3 on Windows?",
+          "marks": 2,
+          "answer": "Answer:\nIn Python text mode on Windows, writing '\\n' automatically translates to '\\r\\n'. Since csv.writer uses '\\r\\n' as its default line terminator (lineterminator='\\r\\n'), omitting newline='' causes '\\r\\r\\n' — producing blank alternate rows when reopened. Passing newline='' disables universal newline translation so csv handles line endings cleanly.\n\nMarking Scheme: 1M explaining double CR/LF translation; 1M stating blank-row prevention.",
+          "hint": "Double newline translation happens on Windows text mode."
+        },
+        {
+          "q": "Predict the exact output of the following Python snippet assuming notes.txt contains 'CBSE CS 083\\nPython Lab':\n```python\nwith open('notes.txt', 'r') as f:\n    print(f.read(4), end='#')\n    print(f.tell(), end='#')\n    f.seek(0)\n    print(len(f.readlines()))\n```",
+          "marks": 2,
+          "answer": "Output:\nCBSE#4#2\n\nTrace:\n1. f.read(4) reads the first 4 characters (CBSE) and prints CBSE#.\n2. f.tell() returns byte offset 4, printing 4#.\n3. f.seek(0) resets cursor to byte 0, so f.readlines() reads both lines and len(...) is 2.\n\nMarking Scheme: 1M for CBSE#4#, 1M for 2 after seek(0).",
+          "hint": "Check where seek(0) moves the file pointer before readlines()."
+        },
+        {
+          "q": "Find and correct the TWO errors in the following SQL query written by a student to count products per category having average price above 500:\n```python\nSELECT Category, COUNT(*) FROM PRODUCT\nWHERE AVG(Price) > 500\nGROUP Category;\n```",
+          "marks": 2,
+          "answer": "Corrected SQL:\n```python\nSELECT Category, COUNT(*)\nFROM PRODUCT\nGROUP BY Category\nHAVING AVG(Price) > 500;\n```\nErrors Fixed:\n1. Replaced WHERE AVG(Price) > 500 with HAVING AVG(Price) > 500 after GROUP BY (aggregate conditions cannot appear in WHERE).\n2. Added missing BY keyword (GROUP BY Category).\n\nMarking Scheme: 1M per fixed error.",
+          "hint": "Aggregate filter belongs in HAVING, and GROUP BY requires BY."
+        }
+      ]
+    }
+  ]
+}

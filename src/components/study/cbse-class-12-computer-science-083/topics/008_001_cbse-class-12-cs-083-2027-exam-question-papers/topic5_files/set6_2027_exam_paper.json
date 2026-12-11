@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-2027-SET-06",
+  "title": "CBSE Class XII CS (083) 2027 Confidential Exam Paper – Set 6 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Admin Confidential 2027 Batch: Output Tracing, Random Bounds, Stack & Security",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What does '  cs083  '.strip(' c') evaluate to? (Removes leading ' ' and 'c', and trailing ' ').\nActually check output of print('abca'.strip('a')).",
+          "marks": 1,
+          "answer": "Answer: 'bc' (strip('a') strips matching boundary characters 'a' from both ends).\nMarking Scheme: 1M.",
+          "hint": "strip(chars) removes any boundary chars from set."
+        },
+        {
+          "q": "Which operator checks if key is NOT present in dictionary d?",
+          "marks": 1,
+          "answer": "Answer: key not in d.\nMarking Scheme: 1M.",
+          "hint": "O(1) membership test."
+        },
+        {
+          "q": "Predict output: print(15 // 4, -15 // 4).",
+          "marks": 1,
+          "answer": "Answer: 3 -4.\nMarking Scheme: 1M.",
+          "hint": "Rounds down toward negative infinity."
+        },
+        {
+          "q": "What does d.copy() produce for a flat dictionary?",
+          "marks": 1,
+          "answer": "Answer: A shallow copy dictionary disconnected at the top level.\nMarking Scheme: 1M.",
+          "hint": "Avoids aliasing top-level keys."
+        },
+        {
+          "q": "Which file mode creates a brand new file cleanly and raises FileExistsError if it already exists?",
+          "marks": 1,
+          "answer": "Answer: 'x'.\nMarking Scheme: 1M.",
+          "hint": "Exclusive create."
+        },
+        {
+          "q": "What does f.seek(0, 1) return in binary mode?",
+          "marks": 1,
+          "answer": "Answer: Returns current byte position unchanged (adds 0 to current offset).\nMarking Scheme: 1M.",
+          "hint": "Equivalent position check to tell()."
+        },
+        {
+          "q": "Which csv class parses rows into dictionaries using CSV column headers?",
+          "marks": 1,
+          "answer": "Answer: csv.DictReader.\nMarking Scheme: 1M.",
+          "hint": "Row dict keys = column headers."
+        },
+        {
+          "q": "Which clause handles ALL uncaught exceptions in a clean try ... except Exception as e: block?",
+          "marks": 1,
+          "answer": "Answer: except Exception as e:.\nMarking Scheme: 1M.",
+          "hint": "Captures message safely."
+        },
+        {
+          "q": "In Stack LIFO, if 10 elements push and 7 pop, how many remain?",
+          "marks": 1,
+          "answer": "Answer: 3 (10 - 7).\nMarking Scheme: 1M.",
+          "hint": "Net remaining elements."
+        },
+        {
+          "q": "Which protocol safely logs into a remote server over an encrypted channel?",
+          "marks": 1,
+          "answer": "Answer: SSH (Port 22).\nMarking Scheme: 1M.",
+          "hint": "Secure Shell."
+        },
+        {
+          "q": "Expand PAN and MAC.",
+          "marks": 1,
+          "answer": "Answer: Personal Area Network and Media Access Control.\nMarking Scheme: 1M.",
+          "hint": "Acronyms."
+        },
+        {
+          "q": "Which topology scales cleanly by attaching Switch hubs hierarchically in branches (e.g. university departments)?",
+          "marks": 1,
+          "answer": "Answer: Tree topology.\nMarking Scheme: 1M.",
+          "hint": "Root/branch hierarchy of Stars."
+        },
+        {
+          "q": "Which SQL function rounds 45.678 down to 1 decimal place WITHOUT rounding up (45.6)?",
+          "marks": 1,
+          "answer": "Answer: TRUNCATE(45.678, 1).\nMarking Scheme: 1M.",
+          "hint": "Truncates digits without rounding."
+        },
+        {
+          "q": "MySQL output: SELECT LCASE('CS-2027'), MOD(100, 9);?",
+          "marks": 1,
+          "answer": "Answer: cs-2027 and 1.\nMarking Scheme: 1M.",
+          "hint": "100 = 9*11 + 1."
+        },
+        {
+          "q": "Which SQL keyword tests inequality in MySQL cleanly (<> or !=)?",
+          "marks": 1,
+          "answer": "Answer: <> or !=.\nMarking Scheme: 1M.",
+          "hint": "Both valid in MySQL."
+        },
+        {
+          "q": "What happens if cur.execute() passes a plain int 5 instead of tuple (5,) as second argument?",
+          "marks": 1,
+          "answer": "Answer: Raises TypeError / connector parameter binding error (single param requires 1-tuple (5,)).\nMarking Scheme: 1M.",
+          "hint": "Trailing comma makes a 1-element tuple."
+        },
+        {
+          "q": "Assertion (A): s = {1, 2, 2, 3} has len(s) == 4.\nReasoning (R): Python sets automatically deduplicate elements, retaining unique values only.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (len(s) == 3).\nMarking Scheme: 1M.",
+          "hint": "Sets eliminate duplicates."
+        },
+        {
+          "q": "Assertion (A): Encryption + TLS digital certificates keep HTTPS login credentials safe from Wi-Fi packet sniffers.\nReasoning (R): Packet sniffers on public Wi-Fi only capture encrypted TLS ciphertext rather than plaintext passwords.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "TLS protects confidentiality over untrusted Wi-Fi."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\ns = 'BOARD27'\nn = random.randint(1, 3)\nfor i in range(n, 5):\n    print(s[i], end='')\n```\nWhich output strings CANNOT happen?\n(a) OARD  (b) RD  (c) BOARD  (d) ARD",
+          "marks": 2,
+          "answer": "Cannot Happen: (c) BOARD (n >= 1, so s[0] 'B' can never appear!).\nMarking Scheme: 2M.",
+          "hint": "Check lower bound 1."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef RecFact(n):\n    if n == 0 or n == 1:\n        return 1\n    else\n        return n * RecFact(n + 1)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on else:.\n2. Infinite recursion bug: RecFact(n + 1) diverges upward instead of reducing RecFact(n - 1) toward base case 0/1!\nMarking Scheme: 1M each.",
+          "hint": "Base-case convergence requires n - 1."
+        },
+        {
+          "q": "Differentiate between Gateway and Router.",
+          "marks": 2,
+          "answer": "• Router connects distinct IP networks forwarding IP packets along best paths.\n• Gateway connects dissimilar network architectures/protocols performing high-level protocol translation.\nMarking Scheme: 1M each.",
+          "hint": "IP routing vs protocol translation."
+        },
+        {
+          "q": "Mention two preventive measures against Ransomware attacks on school/office PCs.",
+          "marks": 2,
+          "answer": "1. Maintain offline/cloud 3-2-1 encrypted backups tested regularly.\n2. Keep OS/antivirus patched and restrict suspicious email macro attachments & admin privileges.\nMarking Scheme: 1M each.",
+          "hint": "Backups + patching/least privilege."
+        },
+        {
+          "q": "Differentiate between WHERE ... BETWEEN and WHERE ... IN.",
+          "marks": 2,
+          "answer": "• BETWEEN low AND high: Continuous inclusive range.\n• IN (v1, v2, v3): Discrete list of exact values.\nMarking Scheme: 1M each.",
+          "hint": "Continuous range vs discrete set."
+        },
+        {
+          "q": "MySQL output: SELECT DAY('2027-03-14'), MONTH('2027-03-14');.",
+          "marks": 2,
+          "answer": "Output: 14 and 3.\nMarking Scheme: 1M each.",
+          "hint": "Integer day and month."
+        },
+        {
+          "q": "Explain why with open(...) does not catch FileNotFoundError — and what is still required?",
+          "marks": 2,
+          "answer": "Answer: with guarantees closure AFTER opening succeeds, but missing files fail inside open(...) itself — so wrap with open(...) inside try ... except FileNotFoundError:.\nMarking Scheme: 2M.",
+          "hint": "with cleans up, try catches errors."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_frequency_vowel_start() reading 'para27.txt' and storing frequency count ONLY of words starting with a vowel into a Python dictionary, then displaying it.",
+          "marks": 3,
+          "answer": "```python\ndef word_frequency_vowel_start():\n    freq = {}\n    with open('para27.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            cw = w.strip('.,!?;:').lower()\n            if cw and cw[0] in 'aeiou':\n                freq[cw] = freq.get(cw, 0) + 1\n    print(freq)\n```\nMarking Scheme: 1M read/trim, 1M vowel-start check, 1M freq.get() count.",
+          "hint": "Lowercase ensures 'An' and 'an' merge."
+        },
+        {
+          "q": "Write Stack functions Push_Greater(stk, d, threshold=50) pushing keys of d where value > threshold, and Pop_All_Sorted(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Greater(stk, d, threshold=50):\n    for k, v in d.items():\n        if v > threshold:\n            stk.append(k)\n\ndef Pop_All_Sorted(stk):\n    while stk:\n        print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M dict filter, 1.5M pop loop.",
+          "hint": "Iterates dict .items()."
+        },
+        {
+          "q": "Predict output:\n```python\ndef fn(x, y=[]):\n    y.append(x)\n    return y\n\nprint(fn(10))\nprint(fn(20))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n[10]\n[10, 20]\nExplanation: Mutable default list y=[] is created ONCE at def time and persists across subsequent calls!\nMarking Scheme: 1.5M each line.",
+          "hint": "Classic Python mutable default argument behavior."
+        },
+        {
+          "q": "Table BOOKS27B (Code, Title, Lang, Price): (1,'Gitanjali','Bengali',250), (2,'Godan','Hindi',300), (3,'1984','English',350), (4,'Pather Panchali','Bengali',280).\nOutputs:\n(i) SELECT Lang, COUNT(*), AVG(Price) FROM BOOKS27B GROUP BY Lang;\n(ii) SELECT Title FROM BOOKS27B WHERE Price >= 280 ORDER BY Price;\n(iii) SELECT MAX(Price) FROM BOOKS27B;",
+          "marks": 3,
+          "answer": "(i)\nBengali | 2 | 265.0\nHindi | 1 | 300.0\nEnglish | 1 | 350.0\n(ii)\nPather Panchali\nGodan\n1984\n(iii)\n350\nMarking Scheme: 1M each.",
+          "hint": "Verify Bengali average (250+280)/2 = 265.0."
+        },
+        {
+          "q": "Define three security concepts: (a) Asymmetric / Symmetric Encryption or SSL/TLS, (b) Phishing, and (c) Cyber Bullying / Cyber Stalking.",
+          "marks": 3,
+          "answer": "• TLS/HTTPS: Encrypts client-server transport preventing eavesdropping.\n• Phishing: Deceptive emails/pages stealing credentials.\n• Cyber Stalking: Repeated online harassment, threats, or tracking causing distress.\nMarking Scheme: 1M each.",
+          "hint": "Security & digital citizenship."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'results27.csv' stores [Roll, Name, Phy, Chem, CS]. Write show_pct_90() printing students averaging >= 90% across the 3 subjects and highest average.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef show_pct_90():\n    best = 0.0\n    with open('results27.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) < 5:\n                continue\n            avg = (float(r[2]) + float(r[3]) + float(r[4])) / 3\n            if avg > best:\n                best = avg\n            if avg >= 90:\n                print(f'{r[0]} | {r[1]} | {avg:.2f}%')\n    print(f'Highest Average: {best:.2f}%')\n```\nMarking Scheme: 1.5M CSV read, 2.5M average calc & filter.",
+          "hint": "Average 3 subject columns cleanly."
+        },
+        {
+          "q": "SQL queries on SHIPMENT27 (SID INT PRIMARY KEY, City VARCHAR(20), Carrier VARCHAR(15), Weight INT, Cost INT):\n(i) Display shipments by 'BlueDart' weighing <= 10 kg.\n(ii) Find total shipping cost per Carrier.\n(iii) Update Cost = Cost + 100 where Weight > 25.\n(iv) Delete shipments to 'Unknown'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM SHIPMENT27 WHERE Carrier = 'BlueDart' AND Weight <= 10;\n-- (ii)\nSELECT Carrier, SUM(Cost) FROM SHIPMENT27 GROUP BY Carrier;\n-- (iii)\nUPDATE SHIPMENT27 SET Cost = Cost + 100 WHERE Weight > 25;\n-- (iv)\nDELETE FROM SHIPMENT27 WHERE City = 'Unknown';\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Global Aviation Hub (ATC: 95 PCs, Hangar: 30 PCs, Cargo: 40 PCs, Admin: 20 PCs). Distances: ATC-Cargo 45m, Cargo-Hangar 50m, Hangar-Admin 60m, ATC-Admin 130m.\n(i) Main Server block.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Suggested topology inside ATC.\n(v) Suggested wireless backup link for remote radar tower 20 km across runway/hills.",
+          "marks": 5,
+          "answer": "(i) ATC (95 PCs).\n(ii) ATC–Cargo (45m) + Cargo–Hangar (50m) + Hangar–Admin (60m) = 155m.\n(iii) Switch in each block; no Repeater needed (max link 60m < 100m).\n(iv) Star topology.\n(v) Microwave / Radio Link.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 130m link."
+        },
+        {
+          "q": "Binary 'tickets_b6.dat' stores [TNo, Passenger, Class, Fare]. Write add_ticket() and count_business() printing Business-class passengers and returning average Business fare.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef add_ticket():\n    rec = [int(input('TNo: ')), input('Name: '), input('Class: '), float(input('Fare: '))]\n    with open('tickets_b6.dat', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef count_business():\n    tot = cnt = 0\n    with open('tickets_b6.dat', 'rb') as f:\n        while True:\n            try:\n                tno, nm, cls, fare = pickle.load(f)\n                if cls.strip().lower() == 'business':\n                    print(tno, nm, fare)\n                    tot += fare\n                    cnt += 1\n            except EOFError:\n                break\n    return tot / cnt if cnt else 0\n```\nMarking Scheme: 2M append, 3M EOFError loop + zero-division guard.",
+          "hint": "Check if cnt before computing mean."
+        },
+        {
+          "q": "Given DEPT27B(DID, DName) and INTERN27(IID, Name, DID, Stipend):\n(i) Show Name, DName, and Stipend.\n(ii) Total stipend paid per department.\n(iii) Count interns in 'Engineering'.\n(iv) Update Stipend by +2000 for 'Engineering'.\n(v) Show highest-stipend intern (Name, Stipend).",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT I.Name, D.DName, I.Stipend FROM INTERN27 I JOIN DEPT27B D ON I.DID = D.DID;\n-- (ii)\nSELECT D.DName, SUM(I.Stipend) FROM DEPT27B D LEFT JOIN INTERN27 I ON D.DID = I.DID GROUP BY D.DName;\n-- (iii)\nSELECT COUNT(*) FROM INTERN27 I JOIN DEPT27B D ON I.DID = D.DID WHERE D.DName = 'Engineering';\n-- (iv)\nUPDATE INTERN27 SET Stipend = Stipend + 2000 WHERE DID IN (SELECT DID FROM DEPT27B WHERE DName = 'Engineering');\n-- (v)\nSELECT Name, Stipend FROM INTERN27 ORDER BY Stipend DESC LIMIT 1;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on DID cleanly."
+        }
+      ]
+    }
+  ]
+}

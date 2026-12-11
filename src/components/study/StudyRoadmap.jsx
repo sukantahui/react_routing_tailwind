@@ -148,6 +148,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
     const user = getUser();
     return (
       user?.role ||
+      user?.userTypeName ||
       user?.userType?.userTypeName ||
       user?.user_type_name ||
       user?.user_type ||
@@ -170,8 +171,14 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
     const allowedRoles = segment.allowedRoles;
     const segId = (segment.segmentId || "").toLowerCase();
 
-    // Explicit admin-teacher visibility, or 006 segment convention
+    // Explicit admin-only / admin-teacher visibility, or 006 segment convention
+    const isAdminOnly =
+      vis === "admin" ||
+      vis === "admin-only" ||
+      vis === "admin_only";
+
     const isAdminTeacherRequired =
+      isAdminOnly ||
       vis === "admin-teacher" ||
       vis === "admin_teacher" ||
       vis === "teacher-admin" ||
@@ -180,13 +187,19 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
       (Array.isArray(allowedRoles) && allowedRoles.length > 0) ||
       segId.startsWith("segment-6") ||
       segId.includes("006") ||
-      (segment.modules || []).some(m => (m.slug || "").startsWith("006_") || (m.visibility || "").toLowerCase() === "admin-teacher");
+      (segment.modules || []).some(m => {
+        const mv = (m.visibility || "").toLowerCase();
+        return (m.slug || "").startsWith("006_") || mv === "admin-teacher" || mv === "admin";
+      });
 
     if (isAdminTeacherRequired) {
       if (!isLoggedIn()) return false;
       const userRole = getUserRole();
       if (Array.isArray(allowedRoles) && allowedRoles.length > 0) {
         return allowedRoles.some(r => r.trim().toLowerCase() === userRole);
+      }
+      if (isAdminOnly) {
+        return ["admin", "administrator", "superadmin", "super admin", "owner", "developer"].includes(userRole);
       }
       return isTeacherOrAdmin();
     }
@@ -205,7 +218,13 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
     const allowedRoles = module.allowedRoles || parentSegment?.allowedRoles;
     const slug = (module.slug || "").toLowerCase();
 
+    const isAdminOnly =
+      vis === "admin" ||
+      vis === "admin-only" ||
+      vis === "admin_only";
+
     const isAdminTeacherRequired =
+      isAdminOnly ||
       vis === "admin-teacher" ||
       vis === "admin_teacher" ||
       vis === "teacher-admin" ||
@@ -220,6 +239,9 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
       const userRole = getUserRole();
       if (Array.isArray(allowedRoles) && allowedRoles.length > 0) {
         return allowedRoles.some(r => r.trim().toLowerCase() === userRole);
+      }
+      if (isAdminOnly) {
+        return ["admin", "administrator", "superadmin", "super admin", "owner", "developer"].includes(userRole);
       }
       return isTeacherOrAdmin();
     }
@@ -1589,6 +1611,11 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                           <Layers size={11} className="text-slate-400" />
                           {segment.totalModulesInSegment} Modules
                         </span>
+                        {segment.visibility === "admin" && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-950/90 text-rose-300 border border-rose-600/70 flex items-center gap-1 shadow-sm">
+                            <ShieldCheck size={10} className="text-rose-400" /> Admin Exclusive
+                          </span>
+                        )}
                         {segment.visibility === "admin-teacher" && (
                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/90 text-amber-300 border border-amber-600/70 flex items-center gap-1 shadow-sm">
                             <ShieldCheck size={10} className="text-amber-400" /> Faculty & Admin Exclusive

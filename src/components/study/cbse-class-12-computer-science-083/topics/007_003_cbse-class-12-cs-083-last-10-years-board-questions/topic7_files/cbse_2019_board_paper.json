@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2019",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2019 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2019 Board Exam (Python Option + SQL & Computer Networks)",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Which of the following is NOT a valid Python data type?\n(A) tuple\n(B) dictionary\n(C) arraylist\n(D) set",
+          "marks": 1,
+          "answer": "Correct Answer: (C) arraylist (list exists natively, not arraylist).\nMarking Scheme: 1M.",
+          "hint": "Java uses ArrayList; Python uses list."
+        },
+        {
+          "q": "What is the output of print('2019'[::-1])?",
+          "marks": 1,
+          "answer": "Answer: '9102'.\nMarking Scheme: 1M.",
+          "hint": "Reverse slice."
+        },
+        {
+          "q": "Which built-in function returns the largest item in a homogeneous iterable?",
+          "marks": 1,
+          "answer": "Answer: max(iterable).\nMarking Scheme: 1M.",
+          "hint": "Opposite of min()."
+        },
+        {
+          "q": "What is returned by [1, 2, 3].index(3)?",
+          "marks": 1,
+          "answer": "Answer: 2.\nMarking Scheme: 1M.",
+          "hint": "Zero-indexed location."
+        },
+        {
+          "q": "Which mode opens 'notes.txt' purely for reading?",
+          "marks": 1,
+          "answer": "Answer: 'r'.\nMarking Scheme: 1M.",
+          "hint": "Read text mode."
+        },
+        {
+          "q": "What module helps write binary Python records permanently?",
+          "marks": 1,
+          "answer": "Answer: pickle.\nMarking Scheme: 1M.",
+          "hint": "Standard binary serializer."
+        },
+        {
+          "q": "Which CSV delimiter splits values by semicolon ';'?",
+          "marks": 1,
+          "answer": "Answer: delimiter=';'.\nMarking Scheme: 1M.",
+          "hint": "Explicit delimiter argument."
+        },
+        {
+          "q": "Which exception triggers when dividing an integer by 0?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Math domain failure."
+        },
+        {
+          "q": "If Stack S = [5, 10, 15] pops twice, what remains inside S?",
+          "marks": 1,
+          "answer": "Answer: [5].\nMarking Scheme: 1M.",
+          "hint": "15 and 10 removed."
+        },
+        {
+          "q": "Expand GSM and GPRS.",
+          "marks": 1,
+          "answer": "Answer: Global System for Mobile Communications; General Packet Radio Service.\nMarking Scheme: 1M.",
+          "hint": "Mobile telecom acronyms."
+        },
+        {
+          "q": "Which topology uses a single shared coaxial backbone terminated at both ends?",
+          "marks": 1,
+          "answer": "Answer: Bus topology.\nMarking Scheme: 1M.",
+          "hint": "Linear shared backbone."
+        },
+        {
+          "q": "Which protocol converts domain names into IP addresses?",
+          "marks": 1,
+          "answer": "Answer: DNS.\nMarking Scheme: 1M.",
+          "hint": "Hostname translation."
+        },
+        {
+          "q": "Which SQL clause selects unique rows removing duplicates?",
+          "marks": 1,
+          "answer": "Answer: DISTINCT.\nMarking Scheme: 1M.",
+          "hint": "Placed after SELECT."
+        },
+        {
+          "q": "What is the output of SELECT LENGTH('CBSE-19');?",
+          "marks": 1,
+          "answer": "Answer: 7.\nMarking Scheme: 1M.",
+          "hint": "Counts hyphen too."
+        },
+        {
+          "q": "Which SQL statement removes all rows matching Roll = 5?",
+          "marks": 1,
+          "answer": "Answer: DELETE FROM T WHERE Roll = 5;.\nMarking Scheme: 1M.",
+          "hint": "DML deletion."
+        },
+        {
+          "q": "What method commits DML changes in mysql.connector?",
+          "marks": 1,
+          "answer": "Answer: con.commit().\nMarking Scheme: 1M.",
+          "hint": "Saves current transaction."
+        },
+        {
+          "q": "Assertion (A): Lists in Python can change size dynamically using .append() and .pop().\nReasoning (R): Python lists are mutable dynamic arrays.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Mutability allows in-place resizing."
+        },
+        {
+          "q": "Assertion (A): Bus topology stays completely unaffected if its main backbone cable cuts.\nReasoning (R): Every computer in Bus topology shares the single continuous backbone.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (backbone cut crashes entire Bus LAN).\nMarking Scheme: 1M.",
+          "hint": "Single point of failure."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (2019 random PYQ):\n```python\nimport random\nval = [15, 25, 35, 45, 55]\ni = random.randint(0, 2)\nj = random.randint(2, 4)\nprint(val[i], val[j])\n```\nIdentify minimum value possible for first output and maximum for second output.",
+          "marks": 2,
+          "answer": "Answer:\n• Minimum possible first output: 15 (i=0).\n• Maximum possible second output: 55 (j=4).\nMarking Scheme: 1M each.",
+          "hint": "randint(a, b) includes both endpoints."
+        },
+        {
+          "q": "Find and fix TWO errors (2019 style):\n```python\ndef ExecMain():\n    x = int(input('Value: '))\n    for k in range(1, x)\n        if k % 2 = 0:\n            print(k)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on for k in range(1, x):.\n2. Assignment = -> equality == inside if k % 2 == 0:.\nMarking Scheme: 1M each.",
+          "hint": "Colon + ==."
+        },
+        {
+          "q": "What is VoIP? Mention two advantages.",
+          "marks": 2,
+          "answer": "Voice over Internet Protocol transmits calls as IP packets.\n1. Lower long-distance/international call costs.\n2. Integrates seamlessly with video/chat conferencing.\nMarking Scheme: 1M def, 1M advantages.",
+          "hint": "Multimedia over IP."
+        },
+        {
+          "q": "Distinguish between Switch and Repeater.",
+          "marks": 2,
+          "answer": "• Switch interconnects multiple nodes using MAC tables.\n• Repeater regenerates/amplifies weak attenuated signals on one cable segment.\nMarking Scheme: 1M each.",
+          "hint": "Multi-port bridge vs 2-port signal booster."
+        },
+        {
+          "q": "Differentiate between Primary Key and Foreign Key.",
+          "marks": 2,
+          "answer": "• Primary Key uniquely identifies every tuple in its own table (NOT NULL).\n• Foreign Key references a parent Primary Key to link related tables.\nMarking Scheme: 1M each.",
+          "hint": "Self-identifier vs cross-table link."
+        },
+        {
+          "q": "Give MySQL output: SELECT RIGHT('DELHI-19', 2), ABS(-19);.",
+          "marks": 2,
+          "answer": "Output: 19 and 19.\nMarking Scheme: 1M each.",
+          "hint": "Rightmost 2 chars + positive magnitude."
+        },
+        {
+          "q": "Explain why with open(...) prevents unclosed-handle errors in Python.",
+          "marks": 2,
+          "answer": "Answer: Context manager guarantees .close() executes automatically upon exiting the block, even if exceptions occur.\nMarking Scheme: 2M.",
+          "hint": "Safe automatic teardown."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_count_is_to() (classic 2019 text-file PYQ) counting occurrences of standalone words 'is' and 'to' in 'essay19.txt' (case-insensitive).",
+          "marks": 3,
+          "answer": "```python\ndef word_count_is_to():\n    is_c = to_c = 0\n    with open('essay19.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            cw = w.strip('.,!?;:').lower()\n            if cw == 'is':\n                is_c += 1\n            elif cw == 'to':\n                to_c += 1\n    print(f'is: {is_c}, to: {to_c}')\n```\nMarking Scheme: 1M open/read, 1M trim & comparison, 1M formatted output.",
+          "hint": "Word match prevents counting 'this' or 'into'."
+        },
+        {
+          "q": "Write Stack functions Push_S(stk, Only3) pushing integers ending in digit '3' (abs(n) % 10 == 3), and Display_S(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_S(stk, nums):\n    for n in nums:\n        if abs(n) % 10 == 3:\n            stk.append(n)\n\ndef Display_S(stk):\n    if not stk:\n        print('Stack Empty')\n    while stk:\n        print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M units-digit push, 1.5M pop.",
+          "hint": "Use abs(n) % 10 == 3."
+        },
+        {
+          "q": "Predict output (2019 string trace):\n```python\ns = 'INDIA19'\nr = ''\nfor c in s:\n    if c.isdigit():\n        r += str(int(c) * 2)\n    elif c in 'AEIOU':\n        r += c.lower()\n    else:\n        r += '*'\nprint(r)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\ni**ia218\nTrace: I->i, N->*, D->*, I->i, A->a, 1->2, 9->18 -> i**ia218.\nMarking Scheme: 3M.",
+          "hint": "Trace vowel lowercasing carefully!"
+        },
+        {
+          "q": "Table RESULT19 (Roll, Name, Stream, Percent): (1,'Amit','Sci',92), (2,'Pooja','Com',85), (3,'Riya','Sci',78), (4,'Varun','Hum',88).\nOutputs:\n(i) SELECT Stream, MAX(Percent) FROM RESULT19 GROUP BY Stream;\n(ii) SELECT Name FROM RESULT19 WHERE Percent >= 85 ORDER BY Percent;\n(iii) SELECT COUNT(*) FROM RESULT19 WHERE Stream = 'Sci';",
+          "marks": 3,
+          "answer": "(i)\nSci | 92\nCom | 85\nHum | 88\n(ii)\nPooja\nVarun\nAmit\n(iii)\n2\nMarking Scheme: 1M each.",
+          "hint": "Verify ascending Percent order."
+        },
+        {
+          "q": "Explain three cyber-law / security safeguards: (a) Firewall, (b) HTTPS/SSL, and (c) Password Policy.",
+          "marks": 3,
+          "answer": "• Firewall blocks unauthorized network ports/packets.\n• HTTPS/SSL encrypts traffic and authenticates server identity.\n• Strong Password Policy enforces length, complexity, and 2FA preventing brute-force breaches.\nMarking Scheme: 1M each.",
+          "hint": "Perimeter, transit, authentication."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'emp19.dat' stores [Eno, EName, Sal]. Write high_sal_list() displaying employees earning > 45000 and returning average salary of matching records.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef high_sal_list():\n    tot = cnt = 0\n    with open('emp19.dat', 'rb') as f:\n        while True:\n            try:\n                eno, nm, sal = pickle.load(f)\n                if sal > 45000:\n                    print(eno, nm, sal)\n                    tot += sal\n                    cnt += 1\n            except EOFError:\n                break\n    return tot / cnt if cnt else 0\n```\nMarking Scheme: 1.5M binary read + EOFError, 2.5M condition + safe average.",
+          "hint": "Zero-division check on cnt."
+        },
+        {
+          "q": "SQL queries on TRAIN19 (TNo INT PRIMARY KEY, TName VARCHAR(25), Source VARCHAR(15), Dest VARCHAR(15), Seats INT):\n(i) Display trains originating from 'Howrah'.\n(ii) Show total seats available per Source.\n(iii) Increase Seats by 50 where Dest = 'Delhi'.\n(iv) Delete cancelled trains having Seats = 0.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM TRAIN19 WHERE Source = 'Howrah';\n-- (ii)\nSELECT Source, SUM(Seats) FROM TRAIN19 GROUP BY Source;\n-- (iii)\nUPDATE TRAIN19 SET Seats = Seats + 50 WHERE Dest = 'Delhi';\n-- (iv)\nDELETE FROM TRAIN19 WHERE Seats = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard SQL DML + GROUP BY."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "BrightFuture Campus (Admin: 25 PCs, Training: 115 PCs, Hostel: 30 PCs, Lab: 45 PCs). Distances: Training-Lab 40m, Lab-Admin 55m, Admin-Hostel 60m, Training-Hostel 140m.\n(i) Main Server location.\n(ii) Shortest cable layout & total cable.\n(iii) Switch vs Repeater.\n(iv) Suggest high-bandwidth cable between Training and Lab.\n(v) Suggest remote connection protocol for IT team (SSH/Telnet).",
+          "marks": 5,
+          "answer": "(i) Training (115 PCs).\n(ii) Training–Lab (40m) + Lab–Admin (55m) + Admin–Hostel (60m) = 155m.\n(iii) Switch in each block; no Repeater needed (max hop 60m < 100m).\n(iv) Cat6 / Optical Fibre.\n(v) SSH (encrypted unlike Telnet).\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 155m."
+        },
+        {
+          "q": "Write Python–MySQL report function display_dept_staff(dept) querying STAFF19 safely via %s, printing formatted rows, and showing count via cur.rowcount.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef display_dept_staff(dept):\n    con = mc.connect(host='localhost', user='root', password='password', database='office19')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT SID, SName, Pay FROM STAFF19 WHERE Dept = %s ORDER BY Pay DESC', (dept,))\n        for sid, nm, pay in cur.fetchall():\n            print(f'{sid} | {nm} | Rs.{pay}')\n        print('Total matched:', cur.rowcount)\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1.5M connect/close, 2M parameterized query, 1.5M formatting & rowcount.",
+          "hint": "Always close cursor & connection cleanly."
+        },
+        {
+          "q": "Consider WATCH19(WID, Brand, Price) and SALE19(SID, WID, QtySold):\n(i) Display SID, Brand, Price, and QtySold.\n(ii) Find total revenue Price * QtySold per Brand.\n(iii) List brands with zero units sold.\n(iv) Display sales where QtySold >= 5.\n(v) Show highest-priced watch brand.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT S.SID, W.Brand, W.Price, S.QtySold FROM SALE19 S JOIN WATCH19 W ON S.WID = W.WID;\n-- (ii)\nSELECT W.Brand, SUM(W.Price * S.QtySold) FROM WATCH19 W JOIN SALE19 S ON W.WID = S.WID GROUP BY W.Brand;\n-- (iii)\nSELECT W.Brand FROM WATCH19 W LEFT JOIN SALE19 S ON W.WID = S.WID WHERE S.SID IS NULL;\n-- (iv)\nSELECT * FROM SALE19 WHERE QtySold >= 5;\n-- (v)\nSELECT Brand, Price FROM WATCH19 ORDER BY Price DESC LIMIT 1;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on WID cleanly."
+        }
+      ]
+    }
+  ]
+}

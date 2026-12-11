@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-04",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 4 (70 Marks): Coder & AccoTax Pre-Board Mock 3",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Functions & Scope, CSV Processing, Exception Handling, Networks & MySQL",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print('abracadabra'.replace('a', 'X', 2))?",
+          "marks": 1,
+          "answer": "Answer: XbrXcadabra (optional third argument limits replacements to 2).\nMarking Scheme: 1M.",
+          "hint": "Count=2 replaces first two matches."
+        },
+        {
+          "q": "Which Python statement skips the current iteration and jumps to the next iteration of a loop?",
+          "marks": 1,
+          "answer": "Answer: continue.\nMarking Scheme: 1M.",
+          "hint": "break exits; continue skips current turn."
+        },
+        {
+          "q": "What will print({1, 2, 3} & {2, 3, 4}) output? (Or what is list((10,))?)\nWhat does print(tuple([10])) output?",
+          "marks": 1,
+          "answer": "Answer: (10,) (trailing comma distinguishes 1-element tuple from integer).\nMarking Scheme: 1M.",
+          "hint": "Single-element tuple requires trailing comma."
+        },
+        {
+          "q": "What is the scope of a variable assigned inside a function without the global keyword?",
+          "marks": 1,
+          "answer": "Answer: Local scope.\nMarking Scheme: 1M.",
+          "hint": "LEGB rule starts with Local."
+        },
+        {
+          "q": "Which file method writes a list of strings [line1, line2] to an open text file?",
+          "marks": 1,
+          "answer": "Answer: f.writelines(lines).\nMarking Scheme: 1M.",
+          "hint": "Does not auto-insert \\n between list items."
+        },
+        {
+          "q": "When reading binary objects sequentially, why should pickle.load() be called inside a while True: loop?",
+          "marks": 1,
+          "answer": "Answer: Each pickle.load(f) call reads only one serialized object; looping continues until EOFError signals end of stream.\nMarking Scheme: 1M.",
+          "hint": "One call = one object."
+        },
+        {
+          "q": "Which delimiter is default for csv.writer(f) if delimiter is omitted?",
+          "marks": 1,
+          "answer": "Answer: Comma (',').\nMarking Scheme: 1M.",
+          "hint": "CSV = Comma-Separated Values."
+        },
+        {
+          "q": "Which built-in exception triggers when trying to index lst[10] on a 3-element list?",
+          "marks": 1,
+          "answer": "Answer: IndexError.\nMarking Scheme: 1M.",
+          "hint": "Out-of-bounds sequence index."
+        },
+        {
+          "q": "In Stack operations, under what condition is Peek identical to calling Pop without modifying the stack?",
+          "marks": 1,
+          "answer": "Answer: It returns the same topmost value (stk[-1]), except Peek keeps stack length unchanged.\nMarking Scheme: 1M.",
+          "hint": "Same returned element, different side effect."
+        },
+        {
+          "q": "Which networking topology connects every node directly to every other node?",
+          "marks": 1,
+          "answer": "Answer: Mesh topology.\nMarking Scheme: 1M.",
+          "hint": "Full point-to-point redundancy."
+        },
+        {
+          "q": "Which port number does standard unencrypted Telnet remote-login service use, and why is SSH preferred today?",
+          "marks": 1,
+          "answer": "Answer: Telnet uses port 23 in plaintext; SSH (port 22) encrypts sessions against sniffing.\nMarking Scheme: 1M.",
+          "hint": "Telnet = unencrypted; SSH = encrypted."
+        },
+        {
+          "q": "What does the protocol SMTP stand for?",
+          "marks": 1,
+          "answer": "Answer: Simple Mail Transfer Protocol.\nMarking Scheme: 1M.",
+          "hint": "Standard outgoing mail protocol."
+        },
+        {
+          "q": "Which SQL clause filters rows matching values within an inclusive numeric/date interval?",
+          "marks": 1,
+          "answer": "Answer: BETWEEN low AND high.\nMarking Scheme: 1M.",
+          "hint": "Both endpoints inclusive."
+        },
+        {
+          "q": "What does SELECT UPPER('cbse cs'); output in MySQL?",
+          "marks": 1,
+          "answer": "Answer: CBSE CS.\nMarking Scheme: 1M.",
+          "hint": "String uppercase SQL function."
+        },
+        {
+          "q": "Which constraint forbids NULL entries in a column even if duplicates are allowed?",
+          "marks": 1,
+          "answer": "Answer: NOT NULL.\nMarking Scheme: 1M.",
+          "hint": "Mandatory field constraint."
+        },
+        {
+          "q": "Which parameter in mysql.connector.connect() specifies the target schema name?",
+          "marks": 1,
+          "answer": "Answer: database (e.g., database='school').\nMarking Scheme: 1M.",
+          "hint": "Combined with host, user, password."
+        },
+        {
+          "q": "Assertion (A): Mutable default parameter values (def f(x=[]):) persist across calls that omit x.\nReasoning (R): Default argument objects are evaluated once at def compile time, not per function call.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Classic Python pitfall; use x=None instead."
+        },
+        {
+          "q": "Assertion (A): A Hub creates a single shared collision domain across all connected ports.\nReasoning (R): Hubs perform Layer-2 MAC table lookups to isolate unicast traffic per port.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true, R is false (Switches do MAC lookups; Hubs simply repeat signals).\nMarking Scheme: 1M.",
+          "hint": "Hub = Layer 1 repeater; Switch = Layer 2 MAC bridge."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Trace exact output:\n```python\ndef fn(n, step=2):\n    out = []\n    for x in range(1, n, step):\n        out.append(x ** 2)\n    return out\n\nprint(fn(8))\nprint(fn(8, 3))\n```",
+          "marks": 2,
+          "answer": "Output:\n[1, 9, 25, 49]\n[1, 16, 49]\nTrace: range(1,8,2) = 1,3,5,7 -> squares [1,9,25,49]. range(1,8,3) = 1,4,7 -> squares [1,16,49].\nMarking Scheme: 1M per line.",
+          "hint": "Check stop value 8 exclusion."
+        },
+        {
+          "q": "Rewrite correcting TWO errors:\n```python\nfor i in range(1, 5)\n    print(i * i, sep='->')\n```",
+          "marks": 2,
+          "answer": "Corrections:\n1. Missing colon : on for i in range(1, 5):.\n2. sep='->' works ONLY across multiple positional arguments — single expression i * i needs end='->' (or print(i, i*i, sep='->')) to separate loop iterations.\nMarking Scheme: 1M each.",
+          "hint": "sep separates args in one call; end separates consecutive print calls."
+        },
+        {
+          "q": "Differentiate between Circuit Switching and Packet Switching (2 points).",
+          "marks": 2,
+          "answer": "• Path: Circuit reserves dedicated physical circuit; Packet sends dynamically routed independent packets.\n• Efficiency: Circuit wastes idle bandwidth; Packet shares links dynamically across concurrent flows.\nMarking Scheme: 1M per point.",
+          "hint": "Dedicated path vs packetized statistical sharing."
+        },
+        {
+          "q": "What is XML vs HTML? Give two differences.",
+          "marks": 2,
+          "answer": "• Purpose: HTML displays formatted web pages (presentation); XML transports and stores structured data.\n• Tags: HTML uses predefined tags (<h1>, <p>); XML allows custom user-defined strict tags (<Student>).\nMarking Scheme: 1M each.",
+          "hint": "Presentation vs Data serialization."
+        },
+        {
+          "q": "Differentiate between Alternate Key and Foreign Key.",
+          "marks": 2,
+          "answer": "• Alternate Key: A Candidate Key of a table not selected as Primary Key.\n• Foreign Key: A column referencing the Primary Key of another table to maintain referential integrity.\nMarking Scheme: 1M each.",
+          "hint": "Unused candidate key vs cross-table link."
+        },
+        {
+          "q": "Give the output of SELECT POWER(3, 3), MOD(19, 5); in MySQL.",
+          "marks": 2,
+          "answer": "Output: 27 and 4.\nMarking Scheme: 1M each.",
+          "hint": "3^3 = 27 and 19 % 5 = 4."
+        },
+        {
+          "q": "Explain why except: (bare except) is discouraged compared to except ValueError:.",
+          "marks": 2,
+          "answer": "Answer: Bare except: catches every exception including KeyboardInterrupt or unexpected typos (NameError), hiding real bugs, whereas specific handlers like except ValueError: catch only expected failure modes.\nMarking Scheme: 2M.",
+          "hint": "Targeted handling avoids masking bugs."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python function count_lines_end_digit() reading 'log.txt' and displaying lines whose last non-newline character is a digit (0–9), plus the count.",
+          "marks": 3,
+          "answer": "```python\ndef count_lines_end_digit():\n    cnt = 0\n    with open('log.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            s = line.rstrip()\n            if s and s[-1].isdigit():\n                print(s)\n                cnt += 1\n    print('Lines ending with digit:', cnt)\n```\nMarking Scheme: 1M open/loop, 1M rstrip() + isdigit() guard, 1M print & count.",
+          "hint": "Use rstrip() before checking s[-1] so \\n isn't checked!"
+        },
+        {
+          "q": "Write Stack functions Push_Names(stk, names) (pushes names longer than 5 characters) and Pop_Names(stk) (pops and prints with count).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Names(stk, names):\n    for nm in names:\n        if len(nm) > 5:\n            stk.append(nm)\n\ndef Pop_Names(stk):\n    cnt = 0\n    while stk:\n        print(stk.pop())\n        cnt += 1\n    print('Total popped:', cnt)\n```\nMarking Scheme: 1.5M push condition, 1.5M pop & count.",
+          "hint": "Check len(nm) > 5 strictly."
+        },
+        {
+          "q": "Predict output:\n```python\ntext = 'Python-12-CS'\np = text.partition('-')\nprint(p[0].lower() + '#' + p[2])\n```",
+          "marks": 3,
+          "answer": "Exact Output:\npython#12-CS\nTrace: partition('-') splits ONLY at first '-': ('Python', '-', '12-CS'). p[0].lower()='python', p[2]='12-CS'.\nMarking Scheme: 1.5M partition tuple, 1.5M concatenation.",
+          "hint": "partition always returns a 3-tuple."
+        },
+        {
+          "q": "Given INVENTORY (ID, Item, Category, Stock, Cost): (1,'Mouse','HW',20,400), (2,'Antivirus','SW',5,900), (3,'Keyboard','HW',15,700), (4,'IDE','SW',12,1500).\nOutputs of:\n(i) SELECT Category, SUM(Stock * Cost) FROM INVENTORY GROUP BY Category;\n(ii) SELECT Item FROM INVENTORY WHERE Stock BETWEEN 10 AND 20;\n(iii) SELECT MAX(Cost) FROM INVENTORY WHERE Category='HW';",
+          "marks": 3,
+          "answer": "(i)\nHW | 18500  (8000 + 10500)\nSW | 22500  (4500 + 18000)\n(ii)\nMouse\nKeyboard\nIDE\n(iii)\n700\nMarking Scheme: 1M each.",
+          "hint": "Verify arithmetic 20*400 + 15*700 = 18500."
+        },
+        {
+          "q": "Describe PAN, LAN, MAN, and WAN with typical geographical coverage and one example each.",
+          "marks": 3,
+          "answer": "• PAN (~10m): Personal devices, Bluetooth headset.\n• LAN (~100m–2km): Campus/office Ethernet/Wi-Fi.\n• MAN (~50km): City-wide cable TV / metro fibre.\n• WAN (>100km/global): Internet, inter-city bank networks.\nMarking Scheme: 0.75M per type (~3M).",
+          "hint": "Scale rises from room to planet."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write Python functions for 'candidates.csv' ([CandID, Name, Score, Stream]):\n1. add_candidate() – appends user entry with newline=''.\n2. show_cs_merit() – prints candidates in 'CS' stream scoring >= 85.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef add_candidate():\n    cid = input('ID: ')\n    nm = input('Name: ')\n    sc = int(input('Score: '))\n    st = input('Stream: ')\n    with open('candidates.csv', 'a', newline='', encoding='utf-8') as f:\n        csv.writer(f).writerow([cid, nm, sc, st])\n\ndef show_cs_merit():\n    with open('candidates.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if r and r[3].strip().upper() == 'CS' and int(r[2]) >= 85:\n                print(f\"{r[0]}: {r[1]} ({r[2]})\")\n```\nMarking Scheme: 2M each.",
+          "hint": "Remember header skip + int(r[2]) conversion."
+        },
+        {
+          "q": "Write SQL queries on GYM (MID INT PRIMARY KEY, MName VARCHAR(25), Plan VARCHAR(15), Fee INT, JoinMonth VARCHAR(10)):\n(i) Display members with 'Annual' plan.\n(ii) Show distinct plans sorted alphabetically.\n(iii) Count members in each Plan having average Fee > 2000.\n(iv) Update Fee = Fee - 300 for JoinMonth = 'Jan'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM GYM WHERE Plan = 'Annual';\n-- (ii)\nSELECT DISTINCT Plan FROM GYM ORDER BY Plan ASC;\n-- (iii)\nSELECT Plan, COUNT(*) FROM GYM GROUP BY Plan HAVING AVG(Fee) > 2000;\n-- (iv)\nUPDATE GYM SET Fee = Fee - 300 WHERE JoinMonth = 'Jan';\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify HAVING on aggregated groups."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Metro Software Campus (HR: 25 PCs, Dev: 120 PCs, QA: 40 PCs, Accounts: 18 PCs). Distances: HR-Accounts 35m, HR-Dev 95m, Dev-QA 55m, QA-Accounts 115m, HR-QA 80m.\n(i) Identify the Server block.\n(ii) Draw optimal layout & total cable.\n(iii) Switch vs Repeater placement.\n(iv) Suggest device to convert fibre ISP signal into campus Ethernet/Wi-Fi.\n(v) Suggest remote conference method to collaborate with overseas team.",
+          "marks": 5,
+          "answer": "(i) Dev (120 PCs).\n(ii) Dev–QA (55m) + QA–HR (80m) + HR–Accounts (35m) = 170m (shortest spanning tree!).\n(iii) Switch in every block; Repeater not required since all segments <= 80m.\n(iv) Optical Modem / Router.\n(v) Video Conferencing via VoIP/WebRTC.\nMarking Scheme: 1M each.",
+          "hint": "Check MST: 55 + 80 + 35 = 170m."
+        },
+        {
+          "q": "Write Python–MySQL helper binary_to_mysql_students() reading [Roll, Name, Marks] from 'board.dat' via pickle and inserting all distinction records (Marks >= 75) into MySQL table MERIT(Roll, Name, Marks) inside cbse_db with commit().",
+          "marks": 5,
+          "answer": "```python\nimport pickle\nimport mysql.connector as mc\n\ndef binary_to_mysql_students():\n    con = mc.connect(host='localhost', user='root', password='password', database='cbse_db')\n    inserted = 0\n    try:\n        cur = con.cursor()\n        with open('board.dat', 'rb') as f:\n            while True:\n                try:\n                    roll, name, marks = pickle.load(f)\n                    if marks >= 75:\n                        cur.execute('INSERT INTO MERIT VALUES (%s, %s, %s)', (roll, name, marks))\n                        inserted += 1\n                except EOFError:\n                    break\n        con.commit()\n        print('Inserted distinction records:', inserted)\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 2M binary EOFError loop, 2M parameterized MySQL insert + commit, 1M guards & cleanup.",
+          "hint": "Combine EOFError reading with MySQL transaction safety."
+        },
+        {
+          "q": "Given EVENT(EID, EName, Fees) and PARTICIPANT(PID, PName, EID, City):\n(i) Show PName, EName, Fees via JOIN.\n(ii) Find total fees collected per EName.\n(iii) Show participants from 'Barrackpore' or 'Kolkata'.\n(iv) Count participants per City ordered highest first.\n(v) Display events with zero registered participants.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT P.PName, E.EName, E.Fees FROM PARTICIPANT P JOIN EVENT E ON P.EID = E.EID;\n-- (ii)\nSELECT E.EName, SUM(E.Fees) FROM EVENT E JOIN PARTICIPANT P ON E.EID = P.EID GROUP BY E.EName;\n-- (iii)\nSELECT PName, City FROM PARTICIPANT WHERE City IN ('Barrackpore', 'Kolkata');\n-- (iv)\nSELECT City, COUNT(*) AS Total FROM PARTICIPANT GROUP BY City ORDER BY Total DESC;\n-- (v)\nSELECT E.EName FROM EVENT E LEFT JOIN PARTICIPANT P ON E.EID = P.EID WHERE P.PID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "LEFT JOIN ... WHERE child_pk IS NULL finds unmatched parent rows."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-2027-SET-04",
+  "title": "CBSE Class XII CS (083) 2027 Confidential Exam Paper – Set 4 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Admin Confidential 2027 Batch: CSV Reports, Exception Safety & Parameterized MySQL",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print('2027'.rjust(6, '0'))?",
+          "marks": 1,
+          "answer": "Answer: '002027'.\nMarking Scheme: 1M.",
+          "hint": "Right-justifies string with '0' padding."
+        },
+        {
+          "q": "Which built-in removes ALL occurrences or the first matching value x from list L (L.remove(x))?",
+          "marks": 1,
+          "answer": "Answer: Only the FIRST matching occurrence of x (raises ValueError if absent).\nMarking Scheme: 1M.",
+          "hint": "Removes first occurrence only."
+        },
+        {
+          "q": "Predict output: print(len({'a': 1, 'b': 2, 'a': 3})).",
+          "marks": 1,
+          "answer": "Answer: 2 (duplicate key 'a' overwrites earlier entry).\nMarking Scheme: 1M.",
+          "hint": "Unique dict keys only."
+        },
+        {
+          "q": "In Python, what value does return without an expression return?",
+          "marks": 1,
+          "answer": "Answer: None.\nMarking Scheme: 1M.",
+          "hint": "Bare return returns None."
+        },
+        {
+          "q": "Which file method reads only the next line ending at '\\n'?",
+          "marks": 1,
+          "answer": "Answer: f.readline().\nMarking Scheme: 1M.",
+          "hint": "Single line string."
+        },
+        {
+          "q": "When serializing custom Python dicts using pickle.dump, which file mode prevents text EOL corruption?",
+          "marks": 1,
+          "answer": "Answer: 'wb' or 'ab' (binary mode).\nMarking Scheme: 1M.",
+          "hint": "Text mode corrupts binary bytes."
+        },
+        {
+          "q": "In csv.reader, what skips header metadata cleanly before summing numeric rows?",
+          "marks": 1,
+          "answer": "Answer: next(reader, None).\nMarking Scheme: 1M.",
+          "hint": "Consumes row 1 safely."
+        },
+        {
+          "q": "Which exception triggers on 10 + '20'?",
+          "marks": 1,
+          "answer": "Answer: TypeError.\nMarking Scheme: 1M.",
+          "hint": "Incompatible operand types."
+        },
+        {
+          "q": "If Stack S = ['X', 'Y'] runs S.append('Z') then S.pop(0) (misused as Queue!), which end popped wrongly?",
+          "marks": 1,
+          "answer": "Answer: Index 0 ('X') popped FIFO instead of Stack TOP ('Z').\nMarking Scheme: 1M.",
+          "hint": "Stack must use S.pop() without 0."
+        },
+        {
+          "q": "Which device segments LAN ports reducing collisions while learning MAC addresses?",
+          "marks": 1,
+          "answer": "Answer: Switch.\nMarking Scheme: 1M.",
+          "hint": "Layer-2 switching."
+        },
+        {
+          "q": "Expand ISP and HTML.",
+          "marks": 1,
+          "answer": "Answer: Internet Service Provider and HyperText Markup Language.\nMarking Scheme: 1M.",
+          "hint": "Connectivity & markup."
+        },
+        {
+          "q": "Which network spans multiple continents via undersea optical cables and satellites?",
+          "marks": 1,
+          "answer": "Answer: WAN (Wide Area Network).\nMarking Scheme: 1M.",
+          "hint": "Global scale."
+        },
+        {
+          "q": "Which SQL clause matches substring 'Admin' anywhere inside column Role?",
+          "marks": 1,
+          "answer": "Answer: WHERE Role LIKE '%Admin%'.\nMarking Scheme: 1M.",
+          "hint": "Wildcard % both sides."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(35, 6), UPPER('py27');?",
+          "marks": 1,
+          "answer": "Answer: 5 and PY27.\nMarking Scheme: 1M.",
+          "hint": "35 = 6*5 + 5."
+        },
+        {
+          "q": "Which constraint enforces unique values AND disallows NULL cleanly?",
+          "marks": 1,
+          "answer": "Answer: PRIMARY KEY.\nMarking Scheme: 1M.",
+          "hint": "Unique + Not Null."
+        },
+        {
+          "q": "What does cur.close() achieve inside a finally: block?",
+          "marks": 1,
+          "answer": "Answer: Releases server/client cursor memory buffers cleanly even if an exception occurred.\nMarking Scheme: 1M.",
+          "hint": "Resource teardown."
+        },
+        {
+          "q": "Assertion (A): Lists in Python can serve as Stacks using append() and pop().\nReasoning (R): Both tail operations execute in amortized O(1) time maintaining LIFO order.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Fast LIFO tail operations."
+        },
+        {
+          "q": "Assertion (A): SQL HAVING COUNT(*) > 5 filters individual rows before grouping.\nReasoning (R): HAVING runs after GROUP BY completes aggregation.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "HAVING filters groups, not individual rows."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn4(a, b=4):\n    return [i * b for i in range(1, a)]\n\nprint(fn4(4))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n[4, 8, 12]\nMarking Scheme: 2M.",
+          "hint": "range(1, 4) generates 1, 2, 3."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef MergeDict(d1, d2):\n    d1.extends(d2)\n    return d1\nprint(MergeDict({'a': 1}, {'b': 2})\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Dict has .update(d2) (not .extends(d2)).\n2. Missing closing parenthesis ) on print(...).\nMarking Scheme: 1M each.",
+          "hint": "Use d1.update(d2)."
+        },
+        {
+          "q": "Differentiate between POP3 and IMAP protocols.",
+          "marks": 2,
+          "answer": "• POP3 downloads emails to one local client (often deleting server copies).\n• IMAP keeps messages synchronized on the server across phones, laptops, and browsers.\nMarking Scheme: 1M each.",
+          "hint": "Single-device pull vs multi-device sync."
+        },
+        {
+          "q": "What is VoIP and why is latency critical for smooth voice calls?",
+          "marks": 2,
+          "answer": "VoIP carries real-time audio packets over IP networks. High latency (> 150ms) or jitter creates noticeable lag and broken speech during live conversation.\nMarking Scheme: 1M each.",
+          "hint": "Live audio timing sensitivity."
+        },
+        {
+          "q": "Distinguish between CHAR(12) and VARCHAR(12).",
+          "marks": 2,
+          "answer": "• CHAR(12) uses fixed 12-character slots (padded).\n• VARCHAR(12) adapts storage length dynamically to string content.\nMarking Scheme: 1M each.",
+          "hint": "Fixed vs dynamic size."
+        },
+        {
+          "q": "MySQL output: SELECT DAYOFYEAR('2027-02-05'), TRUNCATE(76.89, 1); (31 days in Jan + 5 = 36).",
+          "marks": 2,
+          "answer": "Output: 36 and 76.8.\nMarking Scheme: 1M each.",
+          "hint": "TRUNCATE cuts decimals without rounding up."
+        },
+        {
+          "q": "Why use except mysql.connector.Error as err: when querying MySQL from Python?",
+          "marks": 2,
+          "answer": "Answer: Catches connection timeouts, bad SQL, or key conflicts cleanly without crashing the front-end script.\nMarking Scheme: 2M.",
+          "hint": "Base connector exception class."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_even_digits_lines() reading 'log27.txt' and writing lines that contain at least 2 numeric digits into 'digit_logs.txt'.",
+          "marks": 3,
+          "answer": "```python\ndef copy_even_digits_lines():\n    cnt = 0\n    with open('log27.txt', 'r', encoding='utf-8') as fin, \\\n         open('digit_logs.txt', 'w', encoding='utf-8') as fout:\n        for line in fin:\n            if sum(1 for c in line if c.isdigit()) >= 2:\n                fout.write(line)\n                cnt += 1\n    print('Copied lines with 2+ digits:', cnt)\n```\nMarking Scheme: 1M dual open, 1M digit counting, 1M count.",
+          "hint": "sum(1 for c in line if c.isdigit()) counts digits cleanly."
+        },
+        {
+          "q": "Write Stack functions Push_Multiples3(stk, vals) pushing multiples of 3 or 5, and Pop_Multiples(stk) displaying popped values.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Multiples3(stk, vals):\n    for v in vals:\n        if v % 3 == 0 or v % 5 == 0:\n            stk.append(v)\n\ndef Pop_Multiples(stk):\n    if not stk:\n        print('Empty')\n    while stk:\n        print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M push check, 1.5M pop loop.",
+          "hint": "Check or condition cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\ns = 'Py27'\nout = ''\nfor c in s * 2:\n    if c.isdigit():\n        out += c\nprint(out)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n2727\nMarking Scheme: 3M.",
+          "hint": "s * 2 gives 'Py27Py27'; digits filter to '2727'."
+        },
+        {
+          "q": "Table MOBILE27 (MID, Brand, Storage, Price): (1,'Vivo','128GB',22000), (2,'Apple','128GB',79000), (3,'Vivo','256GB',28000), (4,'OnePlus','256GB',42000).\nOutputs:\n(i) SELECT Storage, COUNT(*) FROM MOBILE27 GROUP BY Storage;\n(ii) SELECT Brand FROM MOBILE27 WHERE Price < 30000;\n(iii) SELECT MAX(Price) FROM MOBILE27;",
+          "marks": 3,
+          "answer": "(i)\n128GB | 2\n256GB | 2\n(ii)\nVivo\nVivo\n(iii)\n79000\nMarking Scheme: 1M each.",
+          "hint": "Verify duplicate 'Vivo' without DISTINCT."
+        },
+        {
+          "q": "Explain three components of web architecture: (a) URL, (b) Browser Cache, and (c) SSL Certificate.",
+          "marks": 3,
+          "answer": "• URL: Unique scheme/host/path web locator.\n• Browser Cache: Temporary local storage accelerating repeat loads.\n• SSL Certificate: Cryptographic CA credential enabling HTTPS encryption & identity trust.\nMarking Scheme: 1M each.",
+          "hint": "Locator, cache, identity proof."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'tickets27.csv' stores [TID, Route, Class, Fare]. Write write_ticket() and ac_revenue() summing all fares where Class starts with 'AC'.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef write_ticket():\n    row = [input('TID: '), input('Route: '), input('Class: '), float(input('Fare: '))]\n    with open('tickets27.csv', 'a', newline='', encoding='utf-8') as f:\n        csv.writer(f).writerow(row)\n\ndef ac_revenue():\n    tot = 0.0\n    with open('tickets27.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 4 and r[2].strip().upper().startswith('AC'):\n                tot += float(r[3])\n    print(f'Total AC Revenue: Rs.{tot:.2f}')\n```\nMarking Scheme: 2M writer, 2M reader + prefix filter.",
+          "hint": "Normalize case via .upper().startswith('AC')."
+        },
+        {
+          "q": "SQL queries on PROJECT27 (PID INT PRIMARY KEY, Title VARCHAR(30), Dept VARCHAR(15), Budget INT, Status VARCHAR(12)):\n(i) Display 'Active' projects costing above 500000.\n(ii) Show department-wise average budget.\n(iii) Mark projects with Budget < 50000 as 'Completed'.\n(iv) Display projects sorted by Budget DESC.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM PROJECT27 WHERE Status = 'Active' AND Budget > 500000;\n-- (ii)\nSELECT Dept, AVG(Budget) FROM PROJECT27 GROUP BY Dept;\n-- (iii)\nUPDATE PROJECT27 SET Status = 'Completed' WHERE Budget < 50000;\n-- (iv)\nSELECT * FROM PROJECT27 ORDER BY Budget DESC;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify DML update predicate."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Nexus FinTech Campus (Operations: 35 PCs, ServerRoom: 20 PCs, Trading: 130 PCs, Audit: 25 PCs). Distances: Trading-ServerRoom 40m, ServerRoom-Operations 45m, Operations-Audit 60m, Trading-Audit 140m.\n(i) Best server building.\n(ii) Shortest cable topology & length.\n(iii) Switch & Repeater placement.\n(iv) Suggest fault-tolerant redundant topology inside ServerRoom.\n(v) Suggest encrypted tunnel linking branch offices securely over public ISP (VPN).",
+          "marks": 5,
+          "answer": "(i) Trading (130 PCs).\n(ii) Trading–ServerRoom (40m) + ServerRoom–Operations (45m) + Operations–Audit (60m) = 145m.\n(iii) Switch per wing; no Repeater needed (max hop 60m < 100m).\n(iv) Mesh / Redundant Star topology.\n(v) VPN (Virtual Private Network).\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 145m."
+        },
+        {
+          "q": "Write Python–MySQL interactive utility transfer_funds(from_acc, to_acc, amt) connecting to bank27, validating sender balance >= amt, debiting sender, crediting receiver atomically via commit(), or calling rollback() on insufficient balance/DB error.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef transfer_funds(from_acc, to_acc, amt):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='bank27')\n        cur = con.cursor()\n        cur.execute('SELECT Balance FROM ACC27 WHERE AccNo = %s', (from_acc,))\n        row = cur.fetchone()\n        if not row or row[0] < amt:\n            print('Transfer cancelled: missing account or insufficient balance.')\n            return\n        cur.execute('UPDATE ACC27 SET Balance = Balance - %s WHERE AccNo = %s', (amt, from_acc))\n        cur.execute('UPDATE ACC27 SET Balance = Balance + %s WHERE AccNo = %s', (amt, to_acc))\n        con.commit()\n        print('Transfer committed cleanly.')\n        cur.close()\n    except mc.Error as e:\n        if con:\n            con.rollback()\n        print('Rolled back due to DB error:', e)\n    finally:\n        if con and con.is_connected():\n            con.close()\n```\nMarking Scheme: 1M connect/close, 1.5M balance validation, 2.5M atomic dual UPDATE + commit/rollback.",
+          "hint": "Both debit & credit share one transaction commit."
+        },
+        {
+          "q": "Consider DOCTOR27(DID, DName, Dept) and VISIT27(VID, DID, PatName, Fee):\n(i) Display VID, PatName, DName, and Fee.\n(ii) Total consultation fees earned by each doctor.\n(iii) Show departments earning total fees > 5000.\n(iv) Count visits handled in 'ENT'.\n(v) Show doctors with zero recorded patient visits.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT V.VID, V.PatName, D.DName, V.Fee FROM VISIT27 V JOIN DOCTOR27 D ON V.DID = D.DID;\n-- (ii)\nSELECT D.DName, SUM(V.Fee) FROM DOCTOR27 D LEFT JOIN VISIT27 V ON D.DID = V.DID GROUP BY D.DName;\n-- (iii)\nSELECT D.Dept, SUM(V.Fee) AS TotFee FROM DOCTOR27 D JOIN VISIT27 V ON D.DID = V.DID GROUP BY D.Dept HAVING TotFee > 5000;\n-- (iv)\nSELECT COUNT(V.VID) FROM VISIT27 V JOIN DOCTOR27 D ON V.DID = D.DID WHERE D.Dept = 'ENT';\n-- (v)\nSELECT D.DName FROM DOCTOR27 D LEFT JOIN VISIT27 V ON D.DID = V.DID WHERE V.VID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify LEFT JOIN for doctors with zero visits."
+        }
+      ]
+    }
+  ]
+}

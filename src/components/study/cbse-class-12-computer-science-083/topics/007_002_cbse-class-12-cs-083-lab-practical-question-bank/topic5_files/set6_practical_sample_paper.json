@@ -1,0 +1,131 @@
+{
+  "paperId": "CBSE-XII-CS083-PRAC-SET-06",
+  "title": "CBSE Class XII CS (083) Practical Sample Paper – Set 6: CSV Numeric Aggregation, City Stack & Multi-Table SQL Constraints/Joins",
+  "duration": "2 Hours",
+  "totalMarks": 30,
+  "prerequisites": "CSV Dictionary/Writer Processing, Nested List Stack, SQL Constraints & Joins",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Practical Sample Question Paper carries 30 Marks (Time: 2 Hours).",
+    "Section A contains 6 Objective & Viva Concept questions (1 mark each = 6 marks).",
+    "Section B contains 2 Python Practical Programming questions on File Handling and Stack (4 marks each = 8 marks).",
+    "Section C contains 2 Database Lab questions: SQL Queries & Python–MySQL Connectivity (5 marks each = 10 marks).",
+    "Section D contains 3 External Examiner Viva Voce & Output/Debugging sample questions (2 marks each = 6 marks).",
+    "Click 'Show Answer' beside any question to inspect the verified Python/SQL solution and CBSE Marking Scheme."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective & Viva Voce Concepts",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "All questions are compulsory. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "What parameter of csv.reader() or csv.writer() is changed to read/write pipe-separated (|) files?",
+          "marks": 1,
+          "answer": "Answer:\ndelimiter='|' (default delimiter is ',').\n\nMarking Scheme: 1 mark.",
+          "hint": "csv.reader(f, delimiter='|')"
+        },
+        {
+          "q": "What is the difference between PRIMARY KEY and CANDIDATE KEY in a relational database?",
+          "marks": 1,
+          "answer": "Answer:\nA Candidate Key is any minimal attribute (or set of attributes) capable of uniquely identifying each tuple; the Primary Key is the single Candidate Key chosen by the database designer as the main identifier (disallowing NULLs).\n\nMarking Scheme: 1 mark.",
+          "hint": "Every Primary Key is a Candidate Key, but remaining ones become Alternate Keys."
+        },
+        {
+          "q": "What error is raised when you try to append records using csv.writer to a file opened in 'rb' mode?",
+          "marks": 1,
+          "answer": "Answer:\nTypeError: a bytes-like object is required, not 'str' (or io.UnsupportedOperation: write since 'rb' is read-only binary mode, whereas csv requires text mode 'a', newline='').\n\nMarking Scheme: 1 mark.",
+          "hint": "csv operates on text streams, never 'rb'/'wb'."
+        },
+        {
+          "q": "In Python list stacks, why do append() and pop() run in O(1) amortized time instead of insert(0, x) and pop(0)?",
+          "marks": 1,
+          "answer": "Answer:\nAppending/popping at the end (stk[-1]) touches only the tail slot (O(1)), whereas insert(0, x)/pop(0) shifts every element in memory (O(n)).\n\nMarking Scheme: 1 mark.",
+          "hint": "Tail operations avoid shifting all elements."
+        },
+        {
+          "q": "What does SELECT COUNT(DISTINCT Dept) FROM STAFF; compute if Dept contains ('IT', 'HR', 'IT', NULL, 'Sales')?",
+          "marks": 1,
+          "answer": "Answer:\n3 ('IT', 'HR', 'Sales'; COUNT(DISTINCT col) ignores NULL).\n\nMarking Scheme: 1 mark.",
+          "hint": "NULL is excluded by COUNT(col)."
+        },
+        {
+          "q": "How do you convert cur = con.cursor() so rows fetched in Python–MySQL are dictionaries keyed by column name?",
+          "marks": 1,
+          "answer": "Answer:\ncur = con.cursor(dictionary=True)\n\nMarking Scheme: 1 mark.",
+          "hint": "Helpful when accessing row['Salary'] instead of row[3]."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Python Practical Programming (File Handling & Linear Stack)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Write complete modular Python functions/programs. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write Python functions for 'inventory.csv' ([ItemCode, ItemName, Qty, UnitPrice]):\n1. create_inventory() – writes header and N user-entered rows safely with newline=''.\n2. low_stock_valuation() – reads 'inventory.csv', displays items with Qty < 10, and prints the grand inventory value SUM(Qty * UnitPrice).",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef create_inventory():\n    n = int(input(\"Number of items: \"))\n    with open('inventory.csv', 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(['ItemCode', 'ItemName', 'Qty', 'UnitPrice'])\n        for _ in range(n):\n            code = input(\"Code: \")\n            name = input(\"Name: \")\n            qty = int(input(\"Qty: \"))\n            price = float(input(\"Unit Price: \"))\n            writer.writerow([code, name, qty, price])\n\ndef low_stock_valuation():\n    grand_val = 0.0\n    try:\n        with open('inventory.csv', 'r', newline='', encoding='utf-8') as f:\n            reader = csv.reader(f)\n            next(reader, None)\n            print(\"Low Stock Items (Qty < 10):\")\n            for row in reader:\n                if len(row) < 4:\n                    continue\n                qty, price = int(row[2]), float(row[3])\n                grand_val += qty * price\n                if qty < 10:\n                    print(f\"  {row[0]} - {row[1]} (Qty: {qty})\")\n        print(f\"Total Inventory Valuation: Rs.{grand_val:.2f}\")\n    except FileNotFoundError:\n        print(\"'inventory.csv' not found.\")\n```\n\nMarking Scheme: 1.5M writer + newline='' + header, 1.5M reader + numeric conversion, 1M low-stock filter + valuation sum.",
+          "hint": "Cast row[2] with int() and row[3] with float() before multiplying."
+        },
+        {
+          "q": "Write a Stack program managing nested city pin-code records [['Barrackpore', 700120], ['Pune', 411001], ...], with:\n1. Push_Metro(stk, data) – pushes [City, Pin] for cities whose Pin starts with '7' or '1'.\n2. Pop_City(stk) – pops and prints [City, Pin] until empty, then outputs 'All Cities Popped'.",
+          "marks": 4,
+          "answer": "```python\ndef Push_Metro(stk, data):\n    for city, pin in data:\n        if str(pin).startswith(('7', '1')):\n            stk.append([city, pin])\n\ndef Pop_City(stk):\n    if not stk:\n        print(\"Stack Underflow\")\n        return\n    while stk:\n        city, pin = stk.pop()\n        print(f\"{city} ({pin})\")\n    print(\"All Cities Popped\")\n\ncities = [['Barrackpore', 700120], ['Pune', 411001], ['Delhi', 110001], ['Kolkata', 700001]]\nmetro_stk = []\nPush_Metro(metro_stk, cities)\nPop_City(metro_stk)\n```\n\nMarking Scheme: 1.5M start-digit prefix check via str(pin).startswith(...), 1M append([city, pin]), 1.5M LIFO pop & message.",
+          "hint": "startswith(('7', '1')) accepts a tuple of prefixes directly in Python."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Database Lab: SQL Queries & Python–MySQL Connectivity",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Execute SQL statements accurately and write parameterized connector code. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Consider tables:\nDOCTOR (DocID INT PRIMARY KEY, DName VARCHAR(30), Dept VARCHAR(20), Fee INT)\nAPPOINTMENT (AppID INT PRIMARY KEY, PatName VARCHAR(30), DocID INT REFERENCES DOCTOR(DocID), AppDate DATE)\nWrite SQL statements for:\n(i) Display AppID, PatName, DName, and Fee using an equi-join.\n(ii) Show doctors in 'Neurology' or 'Orthopedics' charging Fee >= 800.\n(iii) Count appointments handled by each doctor (DName, AppCount).\n(iv) Calculate total consultation fees collected per Dept.\n(v) Display appointments scheduled in the year 2026.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT A.AppID, A.PatName, D.DName, D.Fee\nFROM APPOINTMENT A INNER JOIN DOCTOR D ON A.DocID = D.DocID;\n\n-- (ii)\nSELECT DocID, DName, Dept, Fee FROM DOCTOR\nWHERE Dept IN ('Neurology', 'Orthopedics') AND Fee >= 800;\n\n-- (iii)\nSELECT D.DName, COUNT(A.AppID) AS AppCount\nFROM DOCTOR D LEFT JOIN APPOINTMENT A ON D.DocID = A.DocID\nGROUP BY D.DName;\n\n-- (iv)\nSELECT D.Dept, SUM(D.Fee) AS TotalFees\nFROM APPOINTMENT A INNER JOIN DOCTOR D ON A.DocID = D.DocID\nGROUP BY D.Dept;\n\n-- (v)\nSELECT * FROM APPOINTMENT WHERE YEAR(AppDate) = 2026;\n```\n\nMarking Scheme: 1 mark per SQL query (i)–(v).",
+          "hint": "In MySQL, YEAR(AppDate) = 2026 or BETWEEN '2026-01-01' AND '2026-12-31' filters by year cleanly."
+        },
+        {
+          "q": "Write a Python–MySQL function book_appointment(app_id, pat_name, doc_id, app_date) that inserts a row into APPOINTMENT, catches mysql.connector.IntegrityError (e.g., duplicate AppID or invalid foreign key DocID), rolls back cleanly on error, and commits on success.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef book_appointment(app_id, pat_name, doc_id, app_date):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='clinic_db')\n        cur = con.cursor()\n        sql = \"INSERT INTO APPOINTMENT (AppID, PatName, DocID, AppDate) VALUES (%s, %s, %s, %s)\"\n        cur.execute(sql, (app_id, pat_name, doc_id, app_date))\n        con.commit()\n        print(f\"Appointment #{app_id} booked successfully.\")\n        cur.close()\n    except mc.IntegrityError as ie:\n        if con:\n            con.rollback()\n        print(\"Constraint violation (Duplicate AppID or unknown DocID):\", ie)\n    except mc.Error as err:\n        print(\"Database error:\", err)\n    finally:\n        if con and con.is_connected():\n            con.close()\n```\n\nMarking Scheme: 1M connect/close, 1.5M parameterized INSERT + commit(), 1.5M IntegrityError handling + rollback(), 1M general mc.Error cleanup.",
+          "hint": "IntegrityError triggers on PRIMARY KEY duplicates or FOREIGN KEY mismatches."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "External Examiner Viva Voce, Output Tracing & Debugging",
+      "marksPerQuestion": 2,
+      "totalQuestions": 3,
+      "description": "Viva-prep reasoning, dry-run tracing, and error correction. (3 × 2 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Viva Voce: Explain the difference between Cartesian Product (CROSS JOIN) and Equi-Join when joining Table A (4 rows, 3 cols) and Table B (5 rows, 2 cols).",
+          "marks": 2,
+          "answer": "Answer:\n• Cartesian Product pairs every row of A with every row of B with no matching condition -> Degree = 3 + 2 = 5, Cardinality = 4 × 5 = 20 rows.\n• Equi-Join filters those pairs using an equality condition (A.key = B.key), keeping only logically matched rows -> Degree = 5, Cardinality <= 20 (typically 4 or 5 matching rows).\n\nMarking Scheme: 1M explaining condition vs unconditional pairing; 1M stating Degree/Cardinality math.",
+          "hint": "Degree adds columns; Cartesian cardinality multiplies rows."
+        },
+        {
+          "q": "Predict the exact output of this CSV dictionary/count trace:\n```python\nrows = [['ID', 'Fee'], ['1', '500'], ['2', '850'], ['3', '650']]\nprint(sum(int(r[1]) for r in rows[1:] if int(r[1]) >= 600))\n```",
+          "marks": 2,
+          "answer": "Output:\n1500\n\nTrace:\nrows[1:] skips the header 'Fee'. Entries >= 600 are '850' and '650'; 850 + 650 = 1500.\n\nMarking Scheme: 1M header slicing trace, 1M sum 1500.",
+          "hint": "rows[1:] prevents int('Fee') ValueError."
+        },
+        {
+          "q": "Spot and fix TWO mistakes in this SQL query joining DOCTOR and APPOINTMENT:\n```python\nSELECT AppID, DName, DocID FROM APPOINTMENT A, DOCTOR D\nWHERE A.DocID = D.DocID\nORDER DName;\n```",
+          "marks": 2,
+          "answer": "Corrected SQL:\n```python\nSELECT A.AppID, D.DName, A.DocID\nFROM APPOINTMENT A, DOCTOR D\nWHERE A.DocID = D.DocID\nORDER BY D.DName;\n```\nErrors Fixed:\n1. DocID appears in both tables, causing Column 'DocID' in field list is ambiguous — must qualify as A.DocID or D.DocID.\n2. Missing BY in ORDER BY D.DName.\n\nMarking Scheme: 1M ambiguous column qualification, 1M ORDER BY syntax fix.",
+          "hint": "Shared column names in joins MUST be qualified with table/alias names."
+        }
+      ]
+    }
+  ]
+}

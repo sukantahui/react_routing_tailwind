@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2017",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2017 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2017 Board Exam (Python Track + SQL & Computer Networks Solved)",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Which built-in function returns the number of elements in a tuple or dictionary?",
+          "marks": 1,
+          "answer": "Answer: len(obj).\nMarking Scheme: 1M.",
+          "hint": "Works on all sized containers."
+        },
+        {
+          "q": "Output of print(9 // 2, 9 / 2)?",
+          "marks": 1,
+          "answer": "Answer: 4 4.5 (integer floor vs float division).\nMarking Scheme: 1M.",
+          "hint": "Floor vs true division."
+        },
+        {
+          "q": "Which operator replicates a string 'Hi' * 3?",
+          "marks": 1,
+          "answer": "Answer: * repetition operator ('HiHiHi').\nMarking Scheme: 1M.",
+          "hint": "Sequence replication."
+        },
+        {
+          "q": "What does d.values() return?",
+          "marks": 1,
+          "answer": "Answer: A dict_values view of all values stored in dictionary d.\nMarking Scheme: 1M.",
+          "hint": "Dynamic view of values."
+        },
+        {
+          "q": "Which mode opens a text file at the beginning ONLY for writing, erasing prior data?",
+          "marks": 1,
+          "answer": "Answer: 'w'.\nMarking Scheme: 1M.",
+          "hint": "Truncates existing contents."
+        },
+        {
+          "q": "What does pickle.dump(data, fout) require fout to be opened with?",
+          "marks": 1,
+          "answer": "Answer: Binary mode ('wb' or 'ab').\nMarking Scheme: 1M.",
+          "hint": "Binary stream required."
+        },
+        {
+          "q": "Which exception is raised when trying to read past the end of binary data via pickle.load()?",
+          "marks": 1,
+          "answer": "Answer: EOFError.\nMarking Scheme: 1M.",
+          "hint": "End-of-File error."
+        },
+        {
+          "q": "Which block catches errors inside Python exception handling?",
+          "marks": 1,
+          "answer": "Answer: except.\nMarking Scheme: 1M.",
+          "hint": "Paired with try."
+        },
+        {
+          "q": "What does Stack FIFO vs LIFO stand for?",
+          "marks": 1,
+          "answer": "Answer: Stacks use LIFO (Last-In First-Out); Queues use FIFO (First-In First-Out).\nMarking Scheme: 1M.",
+          "hint": "Stack = LIFO."
+        },
+        {
+          "q": "Expand URL and ISP.",
+          "marks": 1,
+          "answer": "Answer: Uniform Resource Locator and Internet Service Provider.\nMarking Scheme: 1M.",
+          "hint": "Web locator & internet provider."
+        },
+        {
+          "q": "Which guided cable uses twisted insulated copper wire pairs to reduce crosstalk?",
+          "marks": 1,
+          "answer": "Answer: Twisted Pair Cable (UTP / STP).\nMarking Scheme: 1M.",
+          "hint": "Twisting cancels electromagnetic crosstalk."
+        },
+        {
+          "q": "Which device connects a network to another network forwarding packets based on IP headers?",
+          "marks": 1,
+          "answer": "Answer: Router.\nMarking Scheme: 1M.",
+          "hint": "Layer-3 routing."
+        },
+        {
+          "q": "Which SQL clause selects rows matching wildcard text patterns?",
+          "marks": 1,
+          "answer": "Answer: LIKE.\nMarking Scheme: 1M.",
+          "hint": "Uses % and _."
+        },
+        {
+          "q": "What is the output of SELECT POWER(5, 2); in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 25.\nMarking Scheme: 1M.",
+          "hint": "5 squared."
+        },
+        {
+          "q": "Which SQL statement alters table schema to add a new column?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE T ADD col datatype;.\nMarking Scheme: 1M.",
+          "hint": "DDL schema modification."
+        },
+        {
+          "q": "Which mysql.connector attribute closes an active database connection?",
+          "marks": 1,
+          "answer": "Answer: con.close().\nMarking Scheme: 1M.",
+          "hint": "Closes TCP session cleanly."
+        },
+        {
+          "q": "Assertion (A): In Python, strings support in-place item assignment like s[0] = 'X'.\nReasoning (R): Python strings are immutable objects.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (item assignment raises TypeError).\nMarking Scheme: 1M.",
+          "hint": "Immutable strings cannot mutate in-place."
+        },
+        {
+          "q": "Assertion (A): Optical fibre cannot carry broadband speeds faster than coaxial cable.\nReasoning (R): Modulated laser/LED pulses travel rapidly with minimal signal loss in optical fibre.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (optical fibre far exceeds coaxial speed).\nMarking Scheme: 1M.",
+          "hint": "Fibre is fastest wired medium."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (2017 random PYQ):\n```python\nimport random\npoints = [10, 20, 30, 40, 50]\ni = random.randint(1, 3)\nj = random.randint(2, 4)\nprint(points[i] + points[j])\n```\nState minimum and maximum possible printed sums.",
+          "marks": 2,
+          "answer": "Answer:\n• Minimum sum = 20 + 30 = 50 (i=1, j=2).\n• Maximum sum = 40 + 50 = 90 (i=3, j=4).\nMarking Scheme: 1M min, 1M max.",
+          "hint": "Evaluate extreme randint pairs cleanly."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef AreaRect(l, b=1):\n    ans = l * b\n    Return ans\n\nprint(AreaRect())\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Capitalized Return ans -> lowercase return ans.\n2. Required positional parameter l omitted in AreaRect() — either pass AreaRect(5) or supply default l=1.\nMarking Scheme: 1M each.",
+          "hint": "Syntax case + missing positional argument."
+        },
+        {
+          "q": "Distinguish between POP3 and SMTP email protocols.",
+          "marks": 2,
+          "answer": "• SMTP sends outgoing mail from client to server and between mail servers.\n• POP3 retrieves/downloads incoming email from the mail server to the recipient's device.\nMarking Scheme: 1M each.",
+          "hint": "Outbound push vs inbound pull."
+        },
+        {
+          "q": "What is a Firewall and what is a Cookie?",
+          "marks": 2,
+          "answer": "• Firewall monitors/filters network traffic blocking unauthorized access.\n• Cookie stores small browser key-value state across web requests.\nMarking Scheme: 1M each.",
+          "hint": "Perimeter defence vs browser state."
+        },
+        {
+          "q": "Differentiate between Candidate Key and Alternate Key.",
+          "marks": 2,
+          "answer": "• Candidate Keys are all minimal unique keys of a relation.\n• Alternate Keys are those Candidate Keys NOT chosen as the single Primary Key.\nMarking Scheme: 1M each.",
+          "hint": "Total candidate pool vs remaining unselected keys."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(64.789, 1), LENGTH('INDIA');.",
+          "marks": 2,
+          "answer": "Output: 64.8 and 5.\nMarking Scheme: 1M each.",
+          "hint": "Rounds tenths digit."
+        },
+        {
+          "q": "What is the role of finally: when handling runtime ValueError exceptions?",
+          "marks": 2,
+          "answer": "Answer: Executes guaranteed cleanup statements (e.g., closing logs or connections) after try/except, whether input succeeded or raised ValueError.\nMarking Scheme: 2M.",
+          "hint": "Always executes before exit."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write count_vowels_uppercase() reading 'notes17.txt' and counting total uppercase alphabets AND total digits across the file.",
+          "marks": 3,
+          "answer": "```python\ndef count_vowels_uppercase():\n    uc = dc = 0\n    with open('notes17.txt', 'r', encoding='utf-8') as f:\n        for ch in f.read():\n            if ch.isupper():\n                uc += 1\n            elif ch.isdigit():\n                dc += 1\n    print(f'Uppercase: {uc}, Digits: {dc}')\n```\nMarking Scheme: 1M open/read, 1M isupper() + isdigit(), 1M formatted display.",
+          "hint": "Mutually exclusive if/elif prevents confusion."
+        },
+        {
+          "q": "Write Stack functions Push_Starts_A(stk, names) pushing strings starting with 'A' (case-insensitive) and Pop_Show(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Starts_A(stk, names):\n    for nm in names:\n        if nm and nm.upper().startswith('A'):\n            stk.append(nm)\n\ndef Pop_Show(stk):\n    if not stk:\n        print('Stack Underflow')\n        return\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M push check, 1.5M LIFO pop.",
+          "hint": "Check if nm: before checking prefix."
+        },
+        {
+          "q": "Predict output:\n```python\ndef alter_text(s):\n    out = ''\n    for k in range(len(s)):\n        if s[k] in 'AEIOU':\n            out += s[k].lower()\n        else:\n            out += s[k].upper()\n    return out\n\nprint(alter_text('AbCdE'))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\naBCDe\nTrace: 'A'->'a', 'b'->'B', 'C'->'C', 'd'->'D', 'E'->'e' -> aBCDe.\nMarking Scheme: 3M.",
+          "hint": "Notice 'b' and 'd' become uppercase; 'A' and 'E' become lowercase!"
+        },
+        {
+          "q": "Table HOTEL17 (RNo, Type, Tariff, Floor): (101,'Single',1800,1), (102,'Double',3000,1), (201,'Suite',5500,2), (202,'Double',3200,2).\nOutputs:\n(i) SELECT Floor, SUM(Tariff) FROM HOTEL17 GROUP BY Floor;\n(ii) SELECT RNo, Type FROM HOTEL17 WHERE Tariff >= 3000 ORDER BY Tariff DESC;\n(iii) SELECT AVG(Tariff) FROM HOTEL17 WHERE Type = 'Double';",
+          "marks": 3,
+          "answer": "(i)\n1 | 4800\n2 | 8700\n(ii)\n201 | Suite\n202 | Double\n102 | Double\n(iii)\n3100.0\nMarking Scheme: 1M each.",
+          "hint": "Descending Tariff order puts 5500, 3200, 3000."
+        },
+        {
+          "q": "Describe three transmission media: (a) Twisted Pair, (b) Microwave, and (c) Satellite.",
+          "marks": 3,
+          "answer": "• Twisted Pair: Short-distance copper Ethernet cabling in indoor LANs.\n• Microwave: Line-of-sight directional RF towers connecting distant buildings.\n• Satellite: Geostationary/LEO relay linking remote global areas/oceans.\nMarking Scheme: 1M each.",
+          "hint": "Wired indoor, terrestrial line-of-sight, global orbit."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'sales17.csv' stores [SaleID, Region, Revenue]. Write region_revenue(reg) printing records matching reg and summing their revenue.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef region_revenue(reg):\n    tot = 0.0\n    with open('sales17.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if r and r[1].strip().lower() == reg.strip().lower():\n                print(r)\n                tot += float(r[2])\n    print(f'Total for {reg}: {tot:.2f}')\n```\nMarking Scheme: 1.5M CSV open, 2.5M filter + sum.",
+          "hint": "Cast Revenue to float cleanly."
+        },
+        {
+          "q": "SQL queries on SCHOOL17 (Code INT PRIMARY KEY, Teacher VARCHAR(25), Subject VARCHAR(20), Exp INT, Periods INT):\n(i) Show teachers teaching 'Maths' or 'CS'.\n(ii) Display average periods assigned per Subject.\n(iii) Find teachers with Exp >= 10 sorted by Exp DESC.\n(iv) Update Periods = Periods + 2 where Teacher = 'Anita'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM SCHOOL17 WHERE Subject IN ('Maths', 'CS');\n-- (ii)\nSELECT Subject, AVG(Periods) FROM SCHOOL17 GROUP BY Subject;\n-- (iii)\nSELECT Teacher, Exp FROM SCHOOL17 WHERE Exp >= 10 ORDER BY Exp DESC;\n-- (iv)\nUPDATE SCHOOL17 SET Periods = Periods + 2 WHERE Teacher = 'Anita';\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard SQL DML + aggregation."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Himalaya Academy (Admin: 30 PCs, Hostel: 15 PCs, Science: 90 PCs, Arts: 25 PCs). Distances: Science-Arts 45m, Arts-Admin 40m, Admin-Hostel 75m, Science-Hostel 130m.\n(i) Server block with justification.\n(ii) Optimal wired layout & total cable.\n(iii) Switch vs Repeater placement.\n(iv) Fast noise-resistant link between Science and Arts.\n(v) Suggest remote connection security tool blocking unauthorized external LAN entry.",
+          "marks": 5,
+          "answer": "(i) Science (90 PCs).\n(ii) Science–Arts (45m) + Arts–Admin (40m) + Admin–Hostel (75m) = 160m.\n(iii) Switch in every block; no Repeater needed (max hop 75m < 100m).\n(iv) Optical Fibre / Cat6.\n(v) Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Check spanning path total = 160m."
+        },
+        {
+          "q": "Binary 'patients17.dat' stores [PID, Name, Disease, Bill]. Write append_patient() and count_cardiac() printing cardiac records and returning count.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef append_patient():\n    rec = [int(input('PID: ')), input('Name: '), input('Disease: '), float(input('Bill: '))]\n    with open('patients17.dat', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef count_cardiac():\n    cnt = 0\n    try:\n        with open('patients17.dat', 'rb') as f:\n            while True:\n                try:\n                    pid, nm, dis, bill = pickle.load(f)\n                    if dis.strip().lower() == 'cardiac':\n                        print(pid, nm, bill)\n                        cnt += 1\n                except EOFError:\n                    break\n    except FileNotFoundError:\n        print(\"'patients17.dat' not found.\")\n    return cnt\n```\nMarking Scheme: 2M append, 3M binary reader + EOFError + FileNotFoundError.",
+          "hint": "Case-insensitive check on 'cardiac'."
+        },
+        {
+          "q": "Given STORE17(SID, SName, City) and ORDER17(OID, SID, Amount, Status):\n(i) Show OID, SName, and Amount.\n(ii) Total order amount per City.\n(iii) Count orders grouped by Status.\n(iv) Show stores with total orders exceeding 25000.\n(v) Delete orders with Status = 'Cancelled'.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT O.OID, S.SName, O.Amount FROM ORDER17 O JOIN STORE17 S ON O.SID = S.SID;\n-- (ii)\nSELECT S.City, SUM(O.Amount) FROM ORDER17 O JOIN STORE17 S ON O.SID = S.SID GROUP BY S.City;\n-- (iii)\nSELECT Status, COUNT(*) FROM ORDER17 GROUP BY Status;\n-- (iv)\nSELECT S.SName, SUM(O.Amount) AS TotAmt FROM STORE17 S JOIN ORDER17 O ON S.SID = O.SID GROUP BY S.SName HAVING TotAmt > 25000;\n-- (v)\nDELETE FROM ORDER17 WHERE Status = 'Cancelled';\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on SID cleanly."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2022",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2022 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2022 Term-II + Full-Syllabus Python, Stack, Networks & SQL Board Questions",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print('22'.isnumeric(), 'A_1'.isidentifier())?",
+          "marks": 1,
+          "answer": "Answer: True True.\nMarking Scheme: 1M.",
+          "hint": "isidentifier() allows underscores and digits after char 0."
+        },
+        {
+          "q": "Which operator deletes an entry by key from a Python dictionary (del d[k])?",
+          "marks": 1,
+          "answer": "Answer: del statement (or d.pop(k)).\nMarking Scheme: 1M.",
+          "hint": "Raises KeyError if absent."
+        },
+        {
+          "q": "Evaluate print(not 0, not 'False').",
+          "marks": 1,
+          "answer": "Answer: True False.\nMarking Scheme: 1M.",
+          "hint": "Non-empty string is truthy."
+        },
+        {
+          "q": "In def add(a, b=5, c=10):, what does add(3, c=2) return if return a + b + c?",
+          "marks": 1,
+          "answer": "Answer: 10 (3 + 5 + 2).\nMarking Scheme: 1M.",
+          "hint": "b retains default 5."
+        },
+        {
+          "q": "Which mode opens a binary file at byte 0 for read AND write without erasing contents?",
+          "marks": 1,
+          "answer": "Answer: 'rb+'.\nMarking Scheme: 1M.",
+          "hint": "Requires existing file."
+        },
+        {
+          "q": "What does f.tell() return right after opening a 200-byte file in 'r' mode?",
+          "marks": 1,
+          "answer": "Answer: 0.\nMarking Scheme: 1M.",
+          "hint": "Initial pointer at byte 0."
+        },
+        {
+          "q": "In csv.writer, what writes a list of multiple records [r1, r2, r3] in one call?",
+          "marks": 1,
+          "answer": "Answer: writer.writerows(rows).\nMarking Scheme: 1M.",
+          "hint": "Plural writes 2D sequence."
+        },
+        {
+          "q": "Which exception is raised when attempting import missing_mod?",
+          "marks": 1,
+          "answer": "Answer: ModuleNotFoundError (subclass of ImportError).\nMarking Scheme: 1M.",
+          "hint": "Missing module import."
+        },
+        {
+          "q": "If stk = ['X', 'Y', 'Z'] is popped once, what is stk[-1]?",
+          "marks": 1,
+          "answer": "Answer: 'Y'.\nMarking Scheme: 1M.",
+          "hint": "'Z' removed; 'Y' becomes TOP."
+        },
+        {
+          "q": "Which switching mechanism forwards complete store-and-forward messages or discrete packets across WAN routers?",
+          "marks": 1,
+          "answer": "Answer: Packet Switching (vs Circuit Switching).\nMarking Scheme: 1M.",
+          "hint": "No dedicated pre-allocated line."
+        },
+        {
+          "q": "What is the full form of Wi-Fi and XML?",
+          "marks": 1,
+          "answer": "Answer: Wireless Fidelity and eXtensible Markup Language.\nMarking Scheme: 1M.",
+          "hint": "Wireless LAN & markup standard."
+        },
+        {
+          "q": "Which protocol securely transfers terminal shell sessions (Port 22)?",
+          "marks": 1,
+          "answer": "Answer: SSH.\nMarking Scheme: 1M.",
+          "hint": "Encrypted remote login."
+        },
+        {
+          "q": "Which SQL statement retrieves unique City names from SUPPLIER?",
+          "marks": 1,
+          "answer": "Answer: SELECT DISTINCT City FROM SUPPLIER;.\nMarking Scheme: 1M.",
+          "hint": "DISTINCT deduplicates."
+        },
+        {
+          "q": "What does SELECT POWER(4, 3); return in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 64.\nMarking Scheme: 1M.",
+          "hint": "4^3 = 64."
+        },
+        {
+          "q": "Which constraint rejects NULL values inside column EmpName?",
+          "marks": 1,
+          "answer": "Answer: NOT NULL.\nMarking Scheme: 1M.",
+          "hint": "Disallows empty/missing entry."
+        },
+        {
+          "q": "In mysql.connector, which argument prevents automatic query buffering issues or connects to local MySQL host?",
+          "marks": 1,
+          "answer": "Answer: host='localhost' (alongside user, password, database).\nMarking Scheme: 1M.",
+          "hint": "Target server host."
+        },
+        {
+          "q": "Assertion (A): In try ... except ... else, the else block runs if an exception was caught in except.\nReasoning (R): The else clause executes exclusively when the try block finishes cleanly with zero exceptions.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "else runs ONLY on success."
+        },
+        {
+          "q": "Assertion (A): Hub broadcasts incoming signals identically out of all other connected ports.\nReasoning (R): Unlike a Switch, a Hub maintains no MAC address forwarding table.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "No MAC table -> blind broadcast."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (2022 Trace Style):\n```python\nimport random\nval = [10, 20, 30, 40]\nfor k in range(3):\n    pos = random.randint(0, 2)\n    print(val[pos], end='-')\n```\nIdentify minimum and maximum possible values printed first and state valid output(s):\n(a) 10-20-30-  (b) 40-10-20-  (c) 30-30-10-  (d) 20-40-10-",
+          "marks": 2,
+          "answer": "Valid Outputs: (a) 10-20-30- and (c) 30-30-10-.\nMin value printed = 10 (pos=0), Max value = 30 (pos=2); 40 (index 3) can never appear.\nMarking Scheme: 1M bounds, 1M valid options.",
+          "hint": "Index 3 (40) is outside randint(0, 2)."
+        },
+        {
+          "q": "Rewrite after removing TWO errors:\n```python\ndef CheckDiv(x, y=0):\n    if x % y == 0:\n        print('Divisible')\n    elseif y == 0:\n        print('Zero')\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. y == 0 check must come BEFORE x % y == 0 (avoiding ZeroDivisionError when default y=0 is used!).\n2. Keyword is elif (not elseif).\nMarking Scheme: 1M each.",
+          "hint": "Check divisor y == 0 first, and use elif."
+        },
+        {
+          "q": "Compare Twisted Pair (Ethernet) and Coaxial cables (2 points).",
+          "marks": 2,
+          "answer": "• Interference: Coaxial has braided shielding for better noise protection; basic UTP is unshielded and cheaper.\n• Usage: UTP (Cat6) dominates office Star LANs (RJ-45); Coaxial serves broadband cable TV/RF feeds (BNC).\nMarking Scheme: 1M each.",
+          "hint": "Connector & shielding differences."
+        },
+        {
+          "q": "What is the role of a Repeater vs Gateway?",
+          "marks": 2,
+          "answer": "• Repeater regenerates weak signals over long cables beyond 100m.\n• Gateway connects dissimilar networks using different protocols and translates packet formats.\nMarking Scheme: 1M each.",
+          "hint": "Physical boost vs protocol bridge."
+        },
+        {
+          "q": "Differentiate between Equi-Join and Cartesian Product.",
+          "marks": 2,
+          "answer": "• Cartesian Product matches every row of Table 1 with every row of Table 2 (M*N rows, no WHERE).\n• Equi-Join filters pairs using an equality match (A.key = B.key), keeping meaningful linked rows.\nMarking Scheme: 1M each.",
+          "hint": "Unconditional M*N vs equality key filter."
+        },
+        {
+          "q": "Give MySQL output: SELECT ROUND(98.456, 1), INSTR('BOARD', 'AR');.",
+          "marks": 2,
+          "answer": "Output: 98.5 and 3.\nMarking Scheme: 1M each.",
+          "hint": "B(1) O(2) A(3)."
+        },
+        {
+          "q": "Distinguish between csv.reader and csv.writer.",
+          "marks": 2,
+          "answer": "• csv.reader parses text CSV streams line by line into lists of strings.\n• csv.writer formats Python lists/tuples into delimiter-separated lines written to disk.\nMarking Scheme: 1M each.",
+          "hint": "Input parser vs output formatter."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write count_vowels_and_Me() reading 'dialog.txt' to count total words equal to 'Me' or 'My' (case-insensitive) across the text.",
+          "marks": 3,
+          "answer": "```python\ndef count_vowels_and_Me():\n    cnt = 0\n    with open('dialog.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            if w.strip('.,!?;:').lower() in ('me', 'my'):\n                cnt += 1\n    print('Count of Me/My:', cnt)\n```\nMarking Scheme: 1M open/read, 1M punctuation strip & lower, 1M match count.",
+          "hint": "Normalize case and trim punctuation."
+        },
+        {
+          "q": "Write Stack functions Push_Customer(stk, custs) for custs = {'A': 'Goa', 'B': 'Delhi', 'C': 'Goa'} pushing names living in 'Goa', and Pop_Customer(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Customer(stk, custs):\n    for name, city in custs.items():\n        if city.strip().lower() == 'goa':\n            stk.append(name)\n\ndef Pop_Customer(stk):\n    if not stk:\n        print('Underflow')\n        return\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M dict push, 1.5M pop + underflow.",
+          "hint": "Check city 'goa' cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\nd = {1: 'One', 2: 'Two', 3: 'Three'}\ns = ''\nfor k in [3, 1]:\n    s += d.get(k, '')[0]\nprint(s)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\nTO\nTrace: k=3 -> 'Three'[0] = 'T'; k=1 -> 'One'[0] = 'O' -> 'TO'.\nMarking Scheme: 1.5M per iteration.",
+          "hint": "Notice loop iterates [3, 1] in that order!"
+        },
+        {
+          "q": "Table SPORTS22 (PlayerID, Name, Game, Points): (1,'Riya','Chess',40), (2,'Karan','Tennis',55), (3,'Naina','Chess',60), (4,'Zaid','Tennis',35).\nOutputs:\n(i) SELECT Game, SUM(Points) FROM SPORTS22 GROUP BY Game;\n(ii) SELECT Name FROM SPORTS22 WHERE Points >= 50 ORDER BY Points DESC;\n(iii) SELECT COUNT(DISTINCT Game) FROM SPORTS22;",
+          "marks": 3,
+          "answer": "(i)\nChess | 100\nTennis | 90\n(ii)\nNaina\nKaran\n(iii)\n2\nMarking Scheme: 1M each.",
+          "hint": "Verify descending order on Points."
+        },
+        {
+          "q": "Explain three cyber threats: (a) Phishing, (b) Spyware, and (c) Ransomware.",
+          "marks": 3,
+          "answer": "• Phishing: Fraudulent emails/sites harvesting login or bank secrets.\n• Spyware: Stealth malware recording keystrokes or browsing privately.\n• Ransomware: Malware encrypting victim files and demanding ransom for decryption keys.\nMarking Scheme: 1M each.",
+          "hint": "Credential theft, covert monitoring, extortion encryption."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary file 'hotels22.dat' holds [RoomNo, GuestName, Tariff, Days]. Write long_stay_guests() displaying guests staying > 5 days along with each bill (Tariff * Days).",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef long_stay_guests():\n    try:\n        with open('hotels22.dat', 'rb') as f:\n            while True:\n                try:\n                    rno, name, tariff, days = pickle.load(f)\n                    if days > 5:\n                        print(f'Room {rno}: {name} | Bill = Rs.{tariff * days}')\n                except EOFError:\n                    break\n    except FileNotFoundError:\n        print('hotels22.dat missing.')\n```\nMarking Scheme: 1M binary open, 1.5M EOFError loop, 1.5M days > 5 & bill calculation.",
+          "hint": "Handle missing file and EOF safely."
+        },
+        {
+          "q": "SQL queries for MOBILE22 (MID INT PRIMARY KEY, Brand VARCHAR(20), Model VARCHAR(20), Price INT, Stock INT):\n(i) Display 'Apple' phones priced under 80000.\n(ii) Show brand-wise average Price.\n(iii) Delete models having Stock = 0.\n(iv) Increase Stock by 15 where Brand = 'OnePlus'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM MOBILE22 WHERE Brand = 'Apple' AND Price < 80000;\n-- (ii)\nSELECT Brand, AVG(Price) FROM MOBILE22 GROUP BY Brand;\n-- (iii)\nDELETE FROM MOBILE22 WHERE Stock = 0;\n-- (iv)\nUPDATE MOBILE22 SET Stock = Stock + 15 WHERE Brand = 'OnePlus';\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify DML conditions."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Sunrise Media Campus (Studio: 120 PCs, Edit: 45 PCs, Admin: 25 PCs, Archive: 15 PCs). Distances: Studio-Edit 40m, Edit-Admin 55m, Admin-Archive 65m, Studio-Archive 135m.\n(i) Main Server location.\n(ii) Optimal Star/Bus layout & total wire length.\n(iii) Switch & Repeater placement.\n(iv) Fast noise-free cable for uncompressed 4K video transfer between Studio and Edit.\n(v) Which protocol transfers large live video files across remote servers (FTP/SFTP)?",
+          "marks": 5,
+          "answer": "(i) Studio (120 PCs).\n(ii) Studio–Edit (40m) + Edit–Admin (55m) + Admin–Archive (65m) = 160m.\n(iii) Switch in each block; no Repeater needed (max link 65m < 100m).\n(iv) Optical Fibre.\n(v) SFTP / FTP.\nMarking Scheme: 1M each.",
+          "hint": "Optical fibre suits heavy uncompressed media."
+        },
+        {
+          "q": "Write Python–MySQL helper add_and_search_member() connecting to club22, inserting [MID, Name, Plan, Fee] via %s, committing cleanly, and listing all 'Gold' plan members.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef add_and_search_member():\n    con = mc.connect(host='localhost', user='root', password='password', database='club22')\n    try:\n        cur = con.cursor()\n        mid = int(input('MID: '))\n        nm = input('Name: ')\n        pl = input('Plan: ')\n        fee = int(input('Fee: '))\n        cur.execute('INSERT INTO MEMBERS VALUES (%s, %s, %s, %s)', (mid, nm, pl, fee))\n        con.commit()\n        cur.execute(\"SELECT MID, Name, Fee FROM MEMBERS WHERE Plan = 'Gold'\")\n        for row in cur.fetchall():\n            print(row)\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1M connect/close, 2M parameterized Insert+Commit, 2M Select+fetchall.",
+          "hint": "Always commit after INSERT."
+        },
+        {
+          "q": "Given DEPT22(DID, DName) and EMP22(EID, Name, DID, City, Salary):\n(i) Show Name, DName, Salary via JOIN.\n(ii) Count employees working in 'Bengaluru' per department.\n(iii) Display departments where minimum salary >= 30000.\n(iv) Increase salary by 10% for 'Sales' staff.\n(v) Show employees sorted by City ASC, Salary DESC.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT E.Name, D.DName, E.Salary FROM EMP22 E JOIN DEPT22 D ON E.DID = D.DID;\n-- (ii)\nSELECT D.DName, COUNT(E.EID) FROM EMP22 E JOIN DEPT22 D ON E.DID = D.DID WHERE E.City = 'Bengaluru' GROUP BY D.DName;\n-- (iii)\nSELECT D.DName, MIN(E.Salary) AS MinSal FROM EMP22 E JOIN DEPT22 D ON E.DID = D.DID GROUP BY D.DName HAVING MinSal >= 30000;\n-- (iv)\nUPDATE EMP22 SET Salary = Salary * 1.10 WHERE DID IN (SELECT DID FROM DEPT22 WHERE DName = 'Sales');\n-- (v)\nSELECT Name, City, Salary FROM EMP22 ORDER BY City ASC, Salary DESC;\n```\nMarking Scheme: 1M each.",
+          "hint": "Multi-column ORDER BY resolves ties neatly."
+        }
+      ]
+    }
+  ]
+}

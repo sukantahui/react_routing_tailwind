@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2026",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2026 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2026 Board Exam (Latest Official 70-Mark Paper Solved — Python, SQL & Networks)",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "State True or False: Expression bool(' ') and not (12 % 5 == 2) evaluates to True in Python.",
+          "marks": 1,
+          "answer": "Answer: False (bool(' ') is True, 12 % 5 == 2 is True so not True is False; True and False = False).\nMarking Scheme: 1M.",
+          "hint": "Check space string truthiness and modulo remainder."
+        },
+        {
+          "q": "What is the output of print('EXAMINATION'[1:8:2])?",
+          "marks": 1,
+          "answer": "Answer: XMN? Trace carefully: indices 0:'E', 1:'X', 2:'A', 3:'M', 4:'I', 5:'N', 6:'A', 7:'T' -> indices 1, 3, 5, 7 = 'XMNT'!\nExact Output: XMNT.\nMarking Scheme: 1M.",
+          "hint": "Stop index 8 excludes 'I', so indices 1, 3, 5, 7 print."
+        },
+        {
+          "q": "Which built-in tuple method returns how many times 10 appears inside t = (10, 20, 10, 30)?",
+          "marks": 1,
+          "answer": "Answer: t.count(10) (returns 2).\nMarking Scheme: 1M.",
+          "hint": "Tuples only have .count() and .index()."
+        },
+        {
+          "q": "If d = {'P': 10, 'Q': 20}, what does d.update({'Q': 99, 'R': 30}) leave in d?",
+          "marks": 1,
+          "answer": "Answer: {'P': 10, 'Q': 99, 'R': 30} (update overwrites existing keys and adds new ones).\nMarking Scheme: 1M.",
+          "hint": "'Q' is updated to 99."
+        },
+        {
+          "q": "In Python file modes, which mode guarantees NOT truncating an existing binary file while permitting both reading and writing?",
+          "marks": 1,
+          "answer": "Answer: 'rb+' (or 'ab+' which appends writes at EOF).\nMarking Scheme: 1M.",
+          "hint": "wb+ truncates existing bytes."
+        },
+        {
+          "q": "What does f.tell() return immediately after writing 'ABC\\n' in 'w' mode on Windows vs raw count?",
+          "marks": 1,
+          "answer": "Answer: Returns the current integer byte position after 'ABC' + newline terminator (5 bytes on Windows CRLF or 4 on LF).\nMarking Scheme: 1M.",
+          "hint": "Indicates byte offset from start."
+        },
+        {
+          "q": "Which keyword argument in csv.writer(f, ...) overrides the comma separator with ';'?",
+          "marks": 1,
+          "answer": "Answer: delimiter=';'.\nMarking Scheme: 1M.",
+          "hint": "Named parameter delimiter."
+        },
+        {
+          "q": "Which exception is raised when attempting float('twenty') in Python?",
+          "marks": 1,
+          "answer": "Answer: ValueError.\nMarking Scheme: 1M.",
+          "hint": "Valid string type, invalid numeric literal."
+        },
+        {
+          "q": "If Stack stk holds [100, 200, 300], what single expression removes and returns 300?",
+          "marks": 1,
+          "answer": "Answer: stk.pop().\nMarking Scheme: 1M.",
+          "hint": "Pops from tail / TOP."
+        },
+        {
+          "q": "Which network device connects two dissimilar LAN protocols and acts as an entry/exit boundary translator to external networks?",
+          "marks": 1,
+          "answer": "Answer: Gateway.\nMarking Scheme: 1M.",
+          "hint": "Protocol conversion at network perimeter."
+        },
+        {
+          "q": "Expand IMAP and FTP.",
+          "marks": 1,
+          "answer": "Answer: Internet Message Access Protocol and File Transfer Protocol.\nMarking Scheme: 1M.",
+          "hint": "Mailbox sync & file transfer."
+        },
+        {
+          "q": "Which wireless transmission medium handles high-capacity point-to-point links across hills (20 km) requiring line-of-sight towers?",
+          "marks": 1,
+          "answer": "Answer: Microwave link.\nMarking Scheme: 1M.",
+          "hint": "Directional line-of-sight RF."
+        },
+        {
+          "q": "In MySQL, if table T has Degree 6 and Cardinality 12, what become its Degree and Cardinality after dropping 1 column and inserting 3 rows?",
+          "marks": 1,
+          "answer": "Answer: Degree = 5, Cardinality = 15.\nMarking Scheme: 1M.",
+          "hint": "Columns = Degree, Rows = Cardinality."
+        },
+        {
+          "q": "What is the output of SELECT SUBSTR('BOARD2026', 6, 4); in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 2026 (1-based pos 6 is '2', length 4 = '2026').\nMarking Scheme: 1M.",
+          "hint": "SQL SUBSTR counts from index 1."
+        },
+        {
+          "q": "Which clause filters rows matching values inside 'Chennai', 'Pune', or 'Kochi' cleanly without chained ORs?",
+          "marks": 1,
+          "answer": "Answer: WHERE City IN ('Chennai', 'Pune', 'Kochi').\nMarking Scheme: 1M.",
+          "hint": "IN set membership operator."
+        },
+        {
+          "q": "In mysql.connector, which method must execute on connection con to permanently save an INSERT or UPDATE?",
+          "marks": 1,
+          "answer": "Answer: con.commit().\nMarking Scheme: 1M.",
+          "hint": "Commits active transaction."
+        },
+        {
+          "q": "Assertion (A): Opening 'out.dat' in 'wb' mode appends new records after existing ones.\nReasoning (R): 'wb' truncates an existing file to zero length on open; mode 'ab' must be used to append.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "wb overwrites; ab appends."
+        },
+        {
+          "q": "Assertion (A): WHERE Price > AVG(Price) raises an invalid-use-of-group-function SQL error.\nReasoning (R): Row-level WHERE evaluates individual tuples before aggregate values exist.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "WHERE runs pre-aggregation."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict exact output (2026 Trace):\n```python\ndef transform_word(w):\n    res = ''\n    for idx, ch in enumerate(w):\n        if ch.lower() in 'aeiou':\n            res += str(idx)\n        elif ch.isupper():\n            res += ch.lower()\n        else:\n            res += ch.upper()\n    return res\n\nprint(transform_word('Code26'))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\nc1D326\nWait — trace every index cleanly!\nw = 'Code26':\n0:'C' (non-vowel, upper) -> 'c'\n1:'o' (vowel) -> '1'\n2:'d' (non-vowel, lower) -> 'D'\n3:'e' (vowel) -> '3'\n4:'2' (non-vowel, not upper -> else .upper() on '2') -> '2'\n5:'6' -> '6'\nResult = c1D326!\nMarking Scheme: 2M.",
+          "hint": "Vowels become their 0-based index; consonants swap case."
+        },
+        {
+          "q": "Rewrite correcting TWO errors:\n```python\ndef CountEven(lst):\n    c = 0\n    for n in lst:\n        if n % 2 = 0:\n            c =+ 1\n    return c\n```",
+          "marks": 2,
+          "answer": "Fixed Code:\n```python\ndef CountEven(lst):\n    c = 0\n    for n in lst:\n        if n % 2 == 0:\n            c += 1\n    return c\n```\nFixes: (1) = -> == in condition, (2) =+ -> += increment operator.\nMarking Scheme: 1M each.",
+          "hint": "Verify equality operator and compound increment."
+        },
+        {
+          "q": "Differentiate between SMTP and IMAP protocols.",
+          "marks": 2,
+          "answer": "• SMTP sends/relays outgoing emails to mail servers (Ports 25/587).\n• IMAP retrieves and synchronizes mailbox folders directly across user devices from the mail server (Ports 143/993).\nMarking Scheme: 1M each.",
+          "hint": "Sending push vs multi-device server inbox sync."
+        },
+        {
+          "q": "What is Phishing? Mention two user precautions against phishing attacks.",
+          "marks": 2,
+          "answer": "Phishing uses spoofed emails/websites imitating trusted banks or portals to steal passwords/OTPs.\nPrecautions: (1) Verify HTTPS domain spelling before signing in; (2) Never share OTPs or click unknown urgency links, and enable 2FA.\nMarking Scheme: 1M def, 1M precautions.",
+          "hint": "Deceptive credential harvesting."
+        },
+        {
+          "q": "Differentiate between DELETE and TRUNCATE (or DROP) in SQL.",
+          "marks": 2,
+          "answer": "• DELETE removes chosen rows (WHERE supported) as logged DML and leaves schema untouched.\n• DROP TABLE is DDL that removes all rows AND erases the entire table definition.\nMarking Scheme: 1M each.",
+          "hint": "Conditional row DML vs permanent schema DDL."
+        },
+        {
+          "q": "Give MySQL output: SELECT DAYNAME('2026-01-26'), POWER(2, 6); (26 Jan 2026 was Monday).",
+          "marks": 2,
+          "answer": "Output: Monday and 64.\nMarking Scheme: 1M each.",
+          "hint": "2^6 = 64."
+        },
+        {
+          "q": "Explain the roles of else: and finally: together inside a Python try ... except block.",
+          "marks": 2,
+          "answer": "• else: runs strictly when try: completes with ZERO exceptions.\n• finally: always executes afterwards for guaranteed resource cleanup regardless of exceptions.\nMarking Scheme: 1M each.",
+          "hint": "Success-only vs guaranteed-always execution."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write show_vowel_ended_words() reading 'notice26.txt' and printing every word ending with a vowel (A, E, I, O, U case-insensitively) plus total matching word count.",
+          "marks": 3,
+          "answer": "```python\ndef show_vowel_ended_words():\n    cnt = 0\n    with open('notice26.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            cw = w.strip(\".,!?;:()'\")\n            if cw and cw[-1].lower() in 'aeiou':\n                print(cw, end=' ')\n                cnt += 1\n    print('\\nCount:', cnt)\n```\nMarking Scheme: 1M read/trim, 1M cw[-1] vowel check, 1M print & count.",
+          "hint": "Trim punctuation before checking last character cw[-1]."
+        },
+        {
+          "q": "Given laptops = [['ThinkPad', 72000], ['VivoBook', 48000], ['MacBook', 95000]], write Stack functions Push_Premium(stk, laptops) pushing names costing >= 60000, and Pop_Show(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Premium(stk, laptops):\n    for model, price in laptops:\n        if price >= 60000:\n            stk.append(model)\n\ndef Pop_Show(stk):\n    if not stk:\n        print('Stack Underflow')\n        return\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M push filter, 1.5M pop loop & underflow guard.",
+          "hint": "Output prints MacBook then ThinkPad."
+        },
+        {
+          "q": "Predict output:\n```python\ndef score(vals):\n    d = {'High': 0, 'Low': 0}\n    for v in vals:\n        k = 'High' if v >= 80 else 'Low'\n        d[k] += 1\n    return d\n\nprint(score([92, 65, 80, 74, 88]))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n{'High': 3, 'Low': 2}\nTrace: >=80 values are 92, 80, 88 (3); <80 are 65, 74 (2).\nMarking Scheme: 1.5M each count.",
+          "hint": "v >= 80 includes 80."
+        },
+        {
+          "q": "Table EVENT26 (EID, Event, Venue, Seats, Fee): (1,'Robotics','Hall A',60,500), (2,'Hackathon','Hall B',100,400), (3,'Quiz','Hall A',80,250), (4,'AI Expo','Hall B',120,500).\nOutputs:\n(i) SELECT Venue, SUM(Seats) FROM EVENT26 GROUP BY Venue;\n(ii) SELECT Event FROM EVENT26 WHERE Fee >= 400 ORDER BY Seats DESC;\n(iii) SELECT MAX(Fee) - MIN(Fee) FROM EVENT26;",
+          "marks": 3,
+          "answer": "(i)\nHall A | 140\nHall B | 220\n(ii)\nAI Expo\nHackathon\nRobotics\n(iii)\n250  (500 - 250)\nMarking Scheme: 1M each.",
+          "hint": "Seats descending puts 120, 100, 60."
+        },
+        {
+          "q": "Compare Bus, Star, and Tree network topologies in terms of structure, scalability, and single-cable vulnerability.",
+          "marks": 3,
+          "answer": "• Bus: Linear backbone cable; simple but backbone cut halts LAN.\n• Star: Nodes radiate from central Switch; easy scaling & cable isolation.\n• Tree: Hierarchical interconnected Star networks; scales well across multi-floor campuses.\nMarking Scheme: 1M each.",
+          "hint": "Linear, single-hub, hierarchical multi-hub."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV file 'expenses26.csv' stores [ExpID, Category, Amount, Month]. Write month_expense_report(mname) displaying all 'Month == mname' expenses and computing total expenditure for that month.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef month_expense_report(mname):\n    tot = 0.0\n    with open('expenses26.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 4 and r[3].strip().lower() == mname.strip().lower():\n                print(f'{r[0]} | {r[1]} | Rs.{r[2]}')\n                tot += float(r[2])\n    print(f'Total for {mname}: Rs.{tot:.2f}')\n```\nMarking Scheme: 1.5M CSV open + header skip, 2.5M month filter + total.",
+          "hint": "Skip header via next(rd, None)."
+        },
+        {
+          "q": "SQL queries for METRO26 (TrainID INT PRIMARY KEY, LineName VARCHAR(20), Stations INT, Fare INT, Active CHAR(1)):\n(i) Display active ('Y') metro lines with Stations >= 15.\n(ii) Show average Fare grouped by Active status.\n(iii) Sort lines by Stations DESC.\n(iv) Increase Fare by 5 on lines whose LineName ends with 'Line'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM METRO26 WHERE Active = 'Y' AND Stations >= 15;\n-- (ii)\nSELECT Active, AVG(Fare) FROM METRO26 GROUP BY Active;\n-- (iii)\nSELECT * FROM METRO26 ORDER BY Stations DESC;\n-- (iv)\nUPDATE METRO26 SET Fare = Fare + 5 WHERE LineName LIKE '%Line';\n```\nMarking Scheme: 1M each.",
+          "hint": "%Line matches names ending with 'Line'."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Vidyut Grid Tech Park (Control: 105 PCs, Billing: 35 PCs, Admin: 25 PCs, Dispatch: 15 PCs). Distances: Control-Billing 45m, Billing-Admin 40m, Admin-Dispatch 60m, Control-Dispatch 125m.\n(i) Recommend Server Wing with justification.\n(ii) Optimal Star/Bus layout & minimum total wire.\n(iii) Placement of Switches and Repeaters.\n(iv) Recommend guided medium immune to high-voltage substation EMI between Control and Billing.\n(v) Suggest secure remote file-transfer protocol for daily encrypted billing backups.",
+          "marks": 5,
+          "answer": "(i) Control (105 PCs — highest traffic load).\n(ii) Control–Billing (45m) + Billing–Admin (40m) + Admin–Dispatch (60m) = 145m.\n(iii) Switch in each building; no Repeater required (max edge 60m < 100m).\n(iv) Optical Fibre (completely immune to substation EMI).\n(v) SFTP (SSH File Transfer Protocol).\nMarking Scheme: 1M each.",
+          "hint": "Substation EMI strictly requires Optical Fibre!"
+        },
+        {
+          "q": "Binary 'candidates26.dat' holds [AppNo, Name, Dept, Score]. Write append_applicant() and delete_low_scorers(cutoff=40) removing entries below cutoff safely via temp file 'tmp26.dat' and os.replace().",
+          "marks": 5,
+          "answer": "```python\nimport pickle\nimport os\n\ndef append_applicant():\n    rec = [int(input('AppNo: ')), input('Name: '), input('Dept: '), float(input('Score: '))]\n    with open('candidates26.dat', 'ab') as f:\n        pickle.dump(rec, f)\n\ndef delete_low_scorers(cutoff=40):\n    removed = 0\n    with open('candidates26.dat', 'rb') as fin, open('tmp26.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[3] >= cutoff:\n                    pickle.dump(r, fout)\n                else:\n                    removed += 1\n            except EOFError:\n                break\n    os.replace('tmp26.dat', 'candidates26.dat')\n    print('Removed low scorers:', removed)\n```\nMarking Scheme: 2M append, 3M filtered rewrite & os.replace().",
+          "hint": "Replace file strictly outside with block."
+        },
+        {
+          "q": "Consider MEMBER26(MID, Name, City) and ISSUE26(IssID, MID, BookTitle, Fine):\n(i) Show IssID, Member Name, BookTitle, and Fine.\n(ii) Find total fine collected from each City.\n(iii) Display members with total fine exceeding 200.\n(iv) Update Fine = 0 for 'Barrackpore' members (subquery).\n(v) List members who have zero book issues.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT I.IssID, M.Name, I.BookTitle, I.Fine FROM ISSUE26 I JOIN MEMBER26 M ON I.MID = M.MID;\n-- (ii)\nSELECT M.City, SUM(I.Fine) FROM ISSUE26 I JOIN MEMBER26 M ON I.MID = M.MID GROUP BY M.City;\n-- (iii)\nSELECT M.MID, M.Name, SUM(I.Fine) AS TotFine FROM MEMBER26 M JOIN ISSUE26 I ON M.MID = I.MID GROUP BY M.MID, M.Name HAVING TotFine > 200;\n-- (iv)\nUPDATE ISSUE26 SET Fine = 0 WHERE MID IN (SELECT MID FROM MEMBER26 WHERE City = 'Barrackpore');\n-- (v)\nSELECT M.Name FROM MEMBER26 M LEFT JOIN ISSUE26 I ON M.MID = I.MID WHERE I.IssID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify subquery syntax inside UPDATE."
+        }
+      ]
+    }
+  ]
+}

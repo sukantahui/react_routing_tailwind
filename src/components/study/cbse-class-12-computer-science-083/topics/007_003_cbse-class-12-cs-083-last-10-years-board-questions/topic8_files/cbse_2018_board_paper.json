@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2018",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2018 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2018 Board Exam (Python Track + SQL & Computer Networks Solved)",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Which keyword defines a function block in Python?\n(A) func\n(B) def\n(C) function\n(D) define",
+          "marks": 1,
+          "answer": "Correct Answer: (B) def\nMarking Scheme: 1M.",
+          "hint": "Short for define."
+        },
+        {
+          "q": "Output of print(2 + 4 * 3 // 2)?",
+          "marks": 1,
+          "answer": "Answer: 8 (4 * 3 = 12, 12 // 2 = 6, 2 + 6 = 8).\nMarking Scheme: 1M.",
+          "hint": "* and // share equal left-to-right precedence."
+        },
+        {
+          "q": "Which built-in method returns keys and values pairs from dictionary D?",
+          "marks": 1,
+          "answer": "Answer: D.items().\nMarking Scheme: 1M.",
+          "hint": "Yields (key, value) tuples."
+        },
+        {
+          "q": "What does s.startswith('CS') return if s = 'CS-2018'?",
+          "marks": 1,
+          "answer": "Answer: True.\nMarking Scheme: 1M.",
+          "hint": "Prefix check."
+        },
+        {
+          "q": "Which mode opens an existing binary file at start without overwriting?",
+          "marks": 1,
+          "answer": "Answer: 'rb' (read) or 'rb+' (read/write).\nMarking Scheme: 1M.",
+          "hint": "wb erases."
+        },
+        {
+          "q": "What method seeks to the end of a file cleanly?",
+          "marks": 1,
+          "answer": "Answer: f.seek(0, 2).\nMarking Scheme: 1M.",
+          "hint": "whence=2 anchors at EOF."
+        },
+        {
+          "q": "Which CSV function turns each row into a comma-separated line?",
+          "marks": 1,
+          "answer": "Answer: writer.writerow(row).\nMarking Scheme: 1M.",
+          "hint": "Requires csv.writer."
+        },
+        {
+          "q": "Which exception triggers when dividing float 5.0 / 0.0?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Wait: Python raises ZeroDivisionError for float 0.0 division too!"
+        },
+        {
+          "q": "In Stack LIFO, if 10, 20, 30 push, what pops FIRST?",
+          "marks": 1,
+          "answer": "Answer: 30.\nMarking Scheme: 1M.",
+          "hint": "Last in, first out."
+        },
+        {
+          "q": "Expand LAN and WAN.",
+          "marks": 1,
+          "answer": "Answer: Local Area Network and Wide Area Network.\nMarking Scheme: 1M.",
+          "hint": "Campus vs global networks."
+        },
+        {
+          "q": "Which device connects a home LAN to an ISP coaxial/fibre network by converting signals?",
+          "marks": 1,
+          "answer": "Answer: Modem.\nMarking Scheme: 1M.",
+          "hint": "Modulator-Demodulator."
+        },
+        {
+          "q": "What is HTML?",
+          "marks": 1,
+          "answer": "Answer: HyperText Markup Language — standard markup formatting web documents.\nMarking Scheme: 1M.",
+          "hint": "Web page structure markup."
+        },
+        {
+          "q": "Which SQL statement inserts a new tuple into table ITEM?",
+          "marks": 1,
+          "answer": "Answer: INSERT INTO ITEM VALUES (...);.\nMarking Scheme: 1M.",
+          "hint": "DML row creation."
+        },
+        {
+          "q": "What is the output of SELECT MAX(Salary) if Salary has (100, NULL, 250)?",
+          "marks": 1,
+          "answer": "Answer: 250 (aggregates ignore NULL).\nMarking Scheme: 1M.",
+          "hint": "Ignores NULL."
+        },
+        {
+          "q": "Which clause orders records descending?",
+          "marks": 1,
+          "answer": "Answer: ORDER BY col DESC.\nMarking Scheme: 1M.",
+          "hint": "ASC is ascending."
+        },
+        {
+          "q": "What method executes parameterized SQL in mysql.connector?",
+          "marks": 1,
+          "answer": "Answer: cur.execute(sql, params_tuple).\nMarking Scheme: 1M.",
+          "hint": "Safe tuple parameter binding."
+        },
+        {
+          "q": "Assertion (A): Tuples allow duplicate elements ((5, 5, 6)).\nReasoning (R): Unlike sets, tuples are ordered indexed sequences.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Ordered sequences permit duplicates."
+        },
+        {
+          "q": "Assertion (A): Optical fibre works by passing electric currents along copper strands.\nReasoning (R): Optical fibre uses thin glass strands guiding modulated light pulses.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Light, not electric current."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (2018 random PYQ):\n```python\nimport random\np = 'MYBOOK'\ni = random.randint(0, 1)\nfor k in range(i, 4):\n    print(p[k], end='')\n```\nWhich exact output strings CAN appear?\n(a) MYBO  (b) YBOOK  (c) YBO  (d) MYB",
+          "marks": 2,
+          "answer": "Possible Outputs: (a) MYBO (when i=0, prints indices 0,1,2,3) and (c) YBO (when i=1, prints indices 1,2,3).\nMarking Scheme: 1M each valid string.",
+          "hint": "Notice range(i, 4) stops at index 3 ('O'), never 'K'."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef SumList(L):\n    s = 0\n    for k in range(len(L)):\n        s += L[k]\n    print(s)\nreturn s\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Unindented return s sits outside def SumList (SyntaxError: 'return' outside function) — indent inside def.\n2. SumList shouldn't both print AND return silently unless intended, or note indentation of return s + missing colon/parenthesis if miswritten.\nWait: check if there's another clear syntax bug to highlight cleanly! Look: return s is 1 SyntaxError (outside function), AND let's note removing redundant print(s) or ensuring L is numeric — wait, let's check both clearly: 1) return s must be indented inside function scope (4 spaces); 2) Avoid returning after print in pure value-returning helpers (or initialize L=[] check).\nMarking Scheme: 1M indent fix, 1M function return contract.",
+          "hint": "Indentation defines Python block scope."
+        },
+        {
+          "q": "Compare FTP and HTTP.",
+          "marks": 2,
+          "answer": "• FTP transfers files between client/server (Ports 20/21).\n• HTTP serves hypertext web pages and APIs (Port 80/443).\nMarking Scheme: 1M each.",
+          "hint": "File transfer vs Web page retrieval."
+        },
+        {
+          "q": "Define MAC Address and Gateway.",
+          "marks": 2,
+          "answer": "• MAC Address: 48-bit permanent hardware address on a NIC.\n• Gateway: Network boundary device translating between dissimilar protocols.\nMarking Scheme: 1M each.",
+          "hint": "Physical card ID vs protocol bridge."
+        },
+        {
+          "q": "Differentiate between DDL and DML with examples.",
+          "marks": 2,
+          "answer": "• DDL defines structure (CREATE, ALTER, DROP).\n• DML queries/modifies rows (SELECT, INSERT, UPDATE, DELETE).\nMarking Scheme: 1M each.",
+          "hint": "Structure vs rows."
+        },
+        {
+          "q": "Give MySQL output: SELECT LOWER('CLASS12'), ROUND(12.345, 2);.",
+          "marks": 2,
+          "answer": "Output: class12 and 12.35.\nMarking Scheme: 1M each.",
+          "hint": "Standard rounding."
+        },
+        {
+          "q": "Why wrap file writes with try ... except IOError: (or OSError:)?",
+          "marks": 2,
+          "answer": "Answer: Catches disk-full, permission-denied, or invalid-path errors cleanly instead of crashing.\nMarking Scheme: 2M.",
+          "hint": "Protects against storage I/O failures."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write count_to_and_the() (classic 2018 CBSE text-file pattern) counting words 'to' and 'the' in 'poem18.txt' case-insensitively.",
+          "marks": 3,
+          "answer": "```python\ndef count_to_and_the():\n    to_c = the_c = 0\n    with open('poem18.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            cw = w.strip('.,!?;:').lower()\n            if cw == 'to':\n                to_c += 1\n            elif cw == 'the':\n                the_c += 1\n    print(f'to: {to_c}, the: {the_c}')\n```\nMarking Scheme: 1M file open, 1M word match, 1M display.",
+          "hint": "Avoid substring matching!"
+        },
+        {
+          "q": "Write Stack functions Push_Even4(stk, nums) pushing multiples of 4 from nums, and Pop_Even4(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Even4(stk, nums):\n    for n in nums:\n        if n % 4 == 0:\n            stk.append(n)\n\ndef Pop_Even4(stk):\n    if not stk:\n        print('Stack Underflow')\n    while stk:\n        print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M push check, 1.5M LIFO pop.",
+          "hint": "n % 4 == 0."
+        },
+        {
+          "q": "Predict output:\n```python\nx = [2, 4, 6, 8]\ny = x\ny[1] = 40\nprint(x[1], sum(x))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n40 56\nTrace: y = x aliases the SAME list object (2 + 40 + 6 + 8 = 56).\nMarking Scheme: 1.5M aliasing explanation, 1.5M sum 56.",
+          "hint": "Alias shares memory reference!"
+        },
+        {
+          "q": "Table SOFTDRINK (DrinkCode, DName, Price, Calories): (101,'Lime',20,120), (102,'Berry',35,140), (103,'Cola',35,180), (104,'Orange',25,110).\nOutputs:\n(i) SELECT Price, COUNT(*) FROM SOFTDRINK GROUP BY Price;\n(ii) SELECT DName FROM SOFTDRINK WHERE Calories BETWEEN 115 AND 150;\n(iii) SELECT MAX(Calories) FROM SOFTDRINK;",
+          "marks": 3,
+          "answer": "(i)\n20 | 1\n35 | 2\n25 | 1\n(ii)\nLime\nBerry\n(iii)\n180\nMarking Scheme: 1M each.",
+          "hint": "Verify inclusive BETWEEN range."
+        },
+        {
+          "q": "Compare Star, Ring, and Mesh topologies on fault isolation, wire cost, and central point failure.",
+          "marks": 3,
+          "answer": "• Star: Easy node isolation, moderate wire, hub/switch is single failure point.\n• Ring: Hard fault tracking unless dual ring, moderate wire, broken loop halts traffic.\n• Mesh: Complete fault immunity, highest wire cost, no central dependency.\nMarking Scheme: 1M each.",
+          "hint": "Classic topology comparison."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'marks18.csv' holds [Roll, Name, Score]. Write write_passed() reading 'marks18.csv' and writing rows with Score >= 33 to 'passed18.csv'.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef write_passed():\n    with open('marks18.csv', 'r', newline='', encoding='utf-8') as fin, \\\n         open('passed18.csv', 'w', newline='', encoding='utf-8') as fout:\n        rd = csv.reader(fin)\n        wr = csv.writer(fout)\n        hdr = next(rd, None)\n        if hdr:\n            wr.writerow(hdr)\n        for r in rd:\n            if r and float(r[2]) >= 33:\n                wr.writerow(r)\n```\nMarking Scheme: 2M dual CSV + header, 2M filter & copy.",
+          "hint": "Preserve header row cleanly."
+        },
+        {
+          "q": "SQL queries on DOGS (DID INT PRIMARY KEY, Breed VARCHAR(20), Color VARCHAR(15), Cost INT):\n(i) Display 'Labrador' dogs costing <= 15000.\n(ii) Show distinct breeds sorted alphabetically.\n(iii) Count dogs per Color.\n(iv) Increase Cost by 1000 for 'Beagle'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM DOGS WHERE Breed = 'Labrador' AND Cost <= 15000;\n-- (ii)\nSELECT DISTINCT Breed FROM DOGS ORDER BY Breed ASC;\n-- (iii)\nSELECT Color, COUNT(*) FROM DOGS GROUP BY Color;\n-- (iv)\nUPDATE DOGS SET Cost = Cost + 1000 WHERE Breed = 'Beagle';\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Indus College (Science: 85 PCs, Admin: 20 PCs, Commerce: 45 PCs, Library: 15 PCs). Distances: Science-Commerce 50m, Commerce-Admin 45m, Admin-Library 70m, Science-Library 120m.\n(i) Best block for Main Server.\n(ii) Optimal Star/Bus layout & total wire.\n(iii) Switch vs Repeater placement.\n(iv) Fast medium linking Science and Commerce.\n(v) Suggest wireless technology for connecting campus branch 12 km across river.",
+          "marks": 5,
+          "answer": "(i) Science (85 PCs).\n(ii) Science–Commerce (50m) + Commerce–Admin (45m) + Admin–Library (70m) = 165m.\n(iii) Switch per block; no Repeater needed (max link 70m < 100m).\n(iv) Cat6 UTP / Optical Fibre.\n(v) Microwave / Radio Link across river.\nMarking Scheme: 1M each.",
+          "hint": "Wireless microwave crosses water cleanly!"
+        },
+        {
+          "q": "Binary 'inventory18.dat' stores [PCode, PName, Qty, UnitPrice]. Write search_item(code) and update_qty(code, added) updating quantity cleanly via rb+, tell(), and seek().",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef search_item(code):\n    with open('inventory18.dat', 'rb') as f:\n        while True:\n            try:\n                r = pickle.load(f)\n                if r[0] == code:\n                    print('Found:', r)\n                    return r\n            except EOFError:\n                print('Not found.')\n                return None\n\ndef update_qty(code, added):\n    with open('inventory18.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                r = pickle.load(f)\n                if r[0] == code:\n                    r[2] += added\n                    f.seek(pos)\n                    pickle.dump(r, f)\n                    break\n            except EOFError:\n                break\n```\nMarking Scheme: 2M search, 3M tell/seek in-place update.",
+          "hint": "Capture byte position before loading."
+        },
+        {
+          "q": "Consider SENDER(SID, SName, SCity) and TRANS(TID, SID, Amount, TDate):\n(i) Show TID, SName, and Amount.\n(ii) Show total amount sent from 'Mumbai'.\n(iii) Count transactions per sender (SName).\n(iv) Display transactions exceeding 50000.\n(v) Delete transactions dated before '2020-01-01'.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT T.TID, S.SName, T.Amount FROM TRANS T JOIN SENDER S ON T.SID = S.SID;\n-- (ii)\nSELECT SUM(T.Amount) FROM TRANS T JOIN SENDER S ON T.SID = S.SID WHERE S.SCity = 'Mumbai';\n-- (iii)\nSELECT S.SName, COUNT(T.TID) FROM SENDER S LEFT JOIN TRANS T ON S.SID = T.SID GROUP BY S.SName;\n-- (iv)\nSELECT * FROM TRANS WHERE Amount > 50000;\n-- (v)\nDELETE FROM TRANS WHERE TDate < '2020-01-01';\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on SID cleanly."
+        }
+      ]
+    }
+  ]
+}

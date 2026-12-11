@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-03",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 3 (70 Marks): Coder & AccoTax Pre-Board Mock 2",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Exception Handling, Binary File Seek/Tell CRUD, Computer Networks, SQL Joins",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What does bool([]) evaluate to in Python?",
+          "marks": 1,
+          "answer": "Answer: False (empty sequences are falsy).\nMarking Scheme: 1M.",
+          "hint": "Empty containers are False."
+        },
+        {
+          "q": "Which exception is raised when attempting int('abc')?",
+          "marks": 1,
+          "answer": "Answer: ValueError.\nMarking Scheme: 1M.",
+          "hint": "Right type (str), invalid value."
+        },
+        {
+          "q": "What is the output of print('python'.capitalize()) vs print('python lab'.title())?",
+          "marks": 1,
+          "answer": "Answer: Python and Python Lab.\nMarking Scheme: 1M.",
+          "hint": "Sentence case vs word title case."
+        },
+        {
+          "q": "In def func(a, *args, **kwargs):, what data type is args?",
+          "marks": 1,
+          "answer": "Answer: tuple (whereas kwargs is dict).\nMarking Scheme: 1M.",
+          "hint": "Variable-length positional args collect as a tuple."
+        },
+        {
+          "q": "Which method moves the file pointer to byte 0 from the start?",
+          "marks": 1,
+          "answer": "Answer: f.seek(0).\nMarking Scheme: 1M.",
+          "hint": "Rewinds file cursor."
+        },
+        {
+          "q": "In CSV writing, what happens if you forget writer.writerow() vs writer.writerows()?",
+          "marks": 1,
+          "answer": "Answer: writerow(row) writes 1 single 1D row list; writerows(rows) writes a 2D list/iterable of multiple rows.\nMarking Scheme: 1M.",
+          "hint": "1D row vs 2D matrix of rows."
+        },
+        {
+          "q": "What happens if a finally block has a return statement while an exception is pending?",
+          "marks": 1,
+          "answer": "Answer: finally overrides/suppresses the exception and returns its own value (poor practice, avoid return inside finally).\nMarking Scheme: 1M.",
+          "hint": "finally always executes last."
+        },
+        {
+          "q": "What is the result of 'a,b,,c'.split(',')?",
+          "marks": 1,
+          "answer": "Answer: ['a', 'b', '', 'c'] (4 elements including empty string between consecutive commas).\nMarking Scheme: 1M.",
+          "hint": "Explicit separator keeps empty tokens."
+        },
+        {
+          "q": "What is Stack Overflow in fixed-capacity stacks?",
+          "marks": 1,
+          "answer": "Answer: Attempting to Push an element when the stack has already reached maximum capacity.\nMarking Scheme: 1M.",
+          "hint": "Opposite of Underflow."
+        },
+        {
+          "q": "Which modulation technique varies signal amplitude (AM), frequency (FM), or carries digital bits over analog carrier?",
+          "marks": 1,
+          "answer": "Answer: Modem (Modulator-Demodulator) converts digital bits to analog waves and back.\nMarking Scheme: 1M.",
+          "hint": "Digital <-> Analog signal converter."
+        },
+        {
+          "q": "Which network topology requires a terminator at both ends of the main cable?",
+          "marks": 1,
+          "answer": "Answer: Bus topology.\nMarking Scheme: 1M.",
+          "hint": "Prevents signal reflection on backbone coax."
+        },
+        {
+          "q": "Expand URL and HTTP.",
+          "marks": 1,
+          "answer": "Answer: Uniform Resource Locator and HyperText Transfer Protocol.\nMarking Scheme: 1M.",
+          "hint": "Web addressing and transfer standards."
+        },
+        {
+          "q": "Which SQL key uniquely identifies every row AND cannot contain NULL?",
+          "marks": 1,
+          "answer": "Answer: PRIMARY KEY.\nMarking Scheme: 1M.",
+          "hint": "NOT NULL + UNIQUE combined."
+        },
+        {
+          "q": "What does SELECT ROUND(45.678, 1); output in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 45.7.\nMarking Scheme: 1M.",
+          "hint": "Rounds to 1 decimal place."
+        },
+        {
+          "q": "Which wildcard matches an exact single character in SQL LIKE patterns?",
+          "marks": 1,
+          "answer": "Answer: _ (underscore).\nMarking Scheme: 1M.",
+          "hint": "Single-character placeholder."
+        },
+        {
+          "q": "What does con.rollback() do in Python–MySQL?",
+          "marks": 1,
+          "answer": "Answer: Undoes all uncommitted DML changes since the last commit().\nMarking Scheme: 1M.",
+          "hint": "Reverts current transaction."
+        },
+        {
+          "q": "Assertion (A): Optical fibre cables are vulnerable to lightning and electrical motor noise.\nReasoning (R): Optical fibres transmit modulated light pulses through non-conducting silica glass rather than electrical currents.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (immune to EMI).\nMarking Scheme: 1M.",
+          "hint": "Light is unaffected by electromagnetic interference."
+        },
+        {
+          "q": "Assertion (A): HAVING can filter groups based on SUM(Sales) > 1000.\nReasoning (R): WHERE executes before GROUP BY, before aggregate group sums exist.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Execution order explains why HAVING is needed."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn(s):\n    r = ''\n    for c in s:\n        if c in 'aeiou':\n            r += c.upper()\n        else:\n            r += c\n    return r\n\nprint(fn('cbse2026'))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\ncbsE2026\nTrace: 'e' is the only lowercase vowel -> 'E'. All other chars stay unchanged.\nMarking Scheme: 2M.",
+          "hint": "Lowercase 'e' converts to 'E'."
+        },
+        {
+          "q": "Spot and fix TWO errors:\n```python\nimport pickle\nf = open('b.dat', 'wb')\ndata = pickle.load(f)\nf.close()\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Opened 'wb' (write mode) while calling pickle.load() — must be 'rb'.\n2. Missing try ... except EOFError (and FileNotFoundError) around pickle.load().\nMarking Scheme: 1M each.",
+          "hint": "Cannot read a 'wb' truncated file!"
+        },
+        {
+          "q": "Distinguish between Switch and Gateway.",
+          "marks": 2,
+          "answer": "Answer:\n• Switch connects devices within a single LAN using MAC addresses.\n• Gateway connects dissimilar networks operating under different protocols (translating packet formats across boundaries).\nMarking Scheme: 1M each.",
+          "hint": "Intra-LAN MAC forwarding vs inter-protocol boundary translation."
+        },
+        {
+          "q": "What is Packet Switching and why is it efficient for the Internet?",
+          "marks": 2,
+          "answer": "Answer:\nData is split into independent packets with headers and routed dynamically across shared links. Unused link gaps are shared efficiently among users without locking idle circuits.\nMarking Scheme: 1M definition, 1M efficiency.",
+          "hint": "No dedicated idle circuit wasted."
+        },
+        {
+          "q": "Write SQL statements to add column Email VARCHAR(40) to USERS and make it UNIQUE.",
+          "marks": 2,
+          "answer": "```python\nALTER TABLE USERS ADD COLUMN Email VARCHAR(40) UNIQUE;\n```\nMarking Scheme: 2M (or 1M ADD + 1M UNIQUE).",
+          "hint": "Single ALTER command handles both."
+        },
+        {
+          "q": "Differentiate between fetchone() and fetchall().",
+          "marks": 2,
+          "answer": "Answer:\n• fetchone() retrieves the single next row tuple (or None at end).\n• fetchall() retrieves all remaining rows at once as a list of tuples.\nMarking Scheme: 1M each.",
+          "hint": "Single tuple vs list of tuples."
+        },
+        {
+          "q": "Write a custom Python function divide(a, b) handling both ZeroDivisionError and TypeError.",
+          "marks": 2,
+          "answer": "```python\ndef divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        print('Cannot divide by zero')\n    except TypeError:\n        print('Numeric inputs required')\n```\nMarking Scheme: 1M per except clause.",
+          "hint": "Catch specific exceptions rather than bare except:."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_4char_words() reading 'story.txt' and printing every word whose length (after stripping punctuation .,!?) is >= 4, along with total count.",
+          "marks": 3,
+          "answer": "```python\ndef copy_4char_words():\n    cnt = 0\n    with open('story.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            cw = w.strip('.,!?')\n            if len(cw) >= 4:\n                print(cw, end=' ')\n                cnt += 1\n    print('\\nCount:', cnt)\n```\nMarking Scheme: 1M read/split, 1M punctuation trim & length >= 4, 1M count/output.",
+          "hint": "Trim trailing punctuation before len()."
+        },
+        {
+          "q": "Write Stack functions Push_Vowel_Count(stk, words) and Pop_Count(stk): push (word, vowel_cnt) onto stk if word contains >= 2 vowels, then pop and print each tuple LIFO.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Vowel_Count(stk, words):\n    for w in words:\n        vc = sum(1 for ch in w.lower() if ch in 'aeiou')\n        if vc >= 2:\n            stk.append((w, vc))\n\ndef Pop_Count(stk):\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M vowel counting + tuple push, 1.5M LIFO pop.",
+          "hint": "Check vowels case-insensitively with w.lower()."
+        },
+        {
+          "q": "Predict output:\n```python\nt = (10, 20, [30, 40])\nt[2].append(50)\ns = 0\nfor k in t[2]:\n    s += k\nprint(t[2], s)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n[30, 40, 50] 120\nTrace: Mutating list inside tuple appends 50; sum = 30+40+50 = 120.\nMarking Scheme: 1.5M list state, 1.5M sum 120.",
+          "hint": "List inside tuple remains mutable."
+        },
+        {
+          "q": "Table TRAIN (TNo, Name, Source, Dest, Fare): (1,'Rajdhani','HWH','NDLS',2800), (2,'Shatabdi','NDLS','BPL',1500), (3,'Duronto','HWH','CSMT',2600), (4,'GaribRath','HWH','PNBE',900).\nGive outputs:\n(i) SELECT Source, COUNT(*), MIN(Fare) FROM TRAIN GROUP BY Source;\n(ii) SELECT Name FROM TRAIN WHERE Source='HWH' AND Fare > 2000;\n(iii) SELECT DISTINCT Source FROM TRAIN;",
+          "marks": 3,
+          "answer": "Outputs:\n(i)\nHWH | 3 | 900\nNDLS | 1 | 1500\n(ii)\nRajdhani\nDuronto\n(iii)\nHWH\nNDLS\nMarking Scheme: 1M each.",
+          "hint": "Verify HWH rows carefully."
+        },
+        {
+          "q": "Compare Twisted Pair (UTP), Coaxial Cable, and Optical Fibre on Cost, Speed, and Interference Immunity.",
+          "marks": 3,
+          "answer": "• UTP: Lowest cost, moderate speed (~1 Gbps Cat6), low EMI immunity.\n• Coaxial: Moderate cost, good speed, moderate shielding.\n• Optical Fibre: Highest cost/maintenance, highest speed (Gbps–Tbps), complete EMI immunity.\nMarking Scheme: 1M per cable type.",
+          "hint": "Price-performance tradeoff across media."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary file 'patients.dat' stores [PID, PName, Ward, Days]. Write update_ward_days(pid, extra_days) using rb+, tell(), and seek() to add extra_days in-place cleanly.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef update_ward_days(pid, extra_days):\n    with open('patients.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                rec = pickle.load(f)\n                if rec[0] == pid:\n                    rec[3] += extra_days\n                    f.seek(pos)\n                    pickle.dump(rec, f)\n                    print('Updated:', rec)\n                    break\n            except EOFError:\n                print('PID not found')\n                break\n```\nMarking Scheme: 1M rb+, 1.5M pos = f.tell() before load, 1.5M seek + dump.",
+          "hint": "Capture byte position BEFORE pickle.load()."
+        },
+        {
+          "q": "Write SQL queries for ITEM (ICode INT PRIMARY KEY, IName VARCHAR(25), Brand VARCHAR(15), Price INT, Qty INT):\n(i) Display total stock value Price * Qty per Brand.\n(ii) Show items where Brand is not 'Generic' and Qty < 15.\n(iii) Sort items by Brand ASC, Price DESC.\n(iv) Delete items with Qty = 0.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT Brand, SUM(Price * Qty) AS StockVal FROM ITEM GROUP BY Brand;\n-- (ii)\nSELECT * FROM ITEM WHERE Brand <> 'Generic' AND Qty < 15;\n-- (iii)\nSELECT * FROM ITEM ORDER BY Brand ASC, Price DESC;\n-- (iv)\nDELETE FROM ITEM WHERE Qty = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "<> or != checks inequality in MySQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "MediCare Hospital Campus (OPD: 45 PCs, ICU: 20 PCs, Admin: 30 PCs, Pathology: 15 PCs). Distances: OPD-Admin 60m, Admin-ICU 40m, OPD-Pathology 115m, Admin-Pathology 80m.\nAnswer:\n(i) Best location for main Database Server.\n(ii) Optimal cable layout & total cable length.\n(iii) Device to segment LAN inside each block & boost signal if > 100m.\n(iv) Protocol used by doctors to view live encrypted web portals.\n(v) Suggest backup broadband connection if main leased line fails.",
+          "marks": 5,
+          "answer": "(i) OPD (45 PCs — highest user count).\n(ii) OPD–Admin (60m) + Admin–ICU (40m) + Admin–Pathology (80m) = 180m (avoids 115m direct hop!).\n(iii) Switch in each block (no repeater needed if using the 180m layout since max span is 80m < 100m!).\n(iv) HTTPS.\n(v) Cellular 4G/5G Router or Secondary Fibre ISP.\nMarking Scheme: 1M each.",
+          "hint": "Notice 80m < 115m saves cable AND eliminates needing a repeater!"
+        },
+        {
+          "q": "Write a Python–MySQL interactive menu function supporting (1) Add Course (CID, CName, Fee) and (2) View Courses above user-entered Fee, using parameterized %s queries and try-except-finally.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef course_portal():\n    con = mc.connect(host='localhost', user='root', password='password', database='institute')\n    try:\n        cur = con.cursor()\n        ch = input('1. Add Course  2. Filter by Min Fee: ')\n        if ch == '1':\n            cid = int(input('CID: '))\n            name = input('Name: ')\n            fee = int(input('Fee: '))\n            cur.execute('INSERT INTO COURSE VALUES (%s, %s, %s)', (cid, name, fee))\n            con.commit()\n            print('Added.')\n        elif ch == '2':\n            min_f = int(input('Min Fee: '))\n            cur.execute('SELECT CID, CName, Fee FROM COURSE WHERE Fee >= %s', (min_f,))\n            for row in cur.fetchall():\n                print(row)\n        cur.close()\n    except mc.Error as e:\n        print('DB Error:', e)\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1M connect/close, 2M parameterized Insert+Commit, 2M parameterized Select+fetchall.",
+          "hint": "Always pass tuple (min_f,) even for single parameters."
+        },
+        {
+          "q": "Consider DEPT(DID, DName) and FACULTY(FID, FName, DID, Exp, Salary):\n(i) Show FName, DName, Salary using JOIN.\n(ii) Show departments having total salary > 200000.\n(iii) Show faculty with Experience (Exp) between 5 and 12 years.\n(iv) Count faculty per department including departments with 0 faculty.\n(v) Display the highest-paid faculty member's name and salary.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT F.FName, D.DName, F.Salary FROM FACULTY F JOIN DEPT D ON F.DID = D.DID;\n-- (ii)\nSELECT D.DName, SUM(F.Salary) FROM FACULTY F JOIN DEPT D ON F.DID = D.DID GROUP BY D.DName HAVING SUM(F.Salary) > 200000;\n-- (iii)\nSELECT FName, Exp FROM FACULTY WHERE Exp BETWEEN 5 AND 12;\n-- (iv)\nSELECT D.DName, COUNT(F.FID) FROM DEPT D LEFT JOIN FACULTY F ON D.DID = F.DID GROUP BY D.DName;\n-- (v)\nSELECT FName, Salary FROM FACULTY ORDER BY Salary DESC LIMIT 1;\n```\nMarking Scheme: 1M each.",
+          "hint": "Use LEFT JOIN in (iv) to retain empty departments."
+        }
+      ]
+    }
+  ]
+}

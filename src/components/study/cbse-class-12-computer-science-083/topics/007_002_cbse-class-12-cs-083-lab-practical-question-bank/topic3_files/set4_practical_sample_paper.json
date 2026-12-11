@@ -1,0 +1,131 @@
+{
+  "paperId": "CBSE-XII-CS083-PRAC-SET-04",
+  "title": "CBSE Class XII CS (083) Practical Sample Paper – Set 4: Text Line Filter, Book Dictionary Stack & SQL GROUP BY / HAVING",
+  "duration": "2 Hours",
+  "totalMarks": 30,
+  "prerequisites": "Text Line Copying, Stack of Dictionaries, SQL Aggregates",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Practical Sample Question Paper carries 30 Marks (Time: 2 Hours).",
+    "Section A contains 6 Objective & Viva Concept questions (1 mark each = 6 marks).",
+    "Section B contains 2 Python Practical Programming questions on File Handling and Stack (4 marks each = 8 marks).",
+    "Section C contains 2 Database Lab questions: SQL Queries & Python–MySQL Connectivity (5 marks each = 10 marks).",
+    "Section D contains 3 External Examiner Viva Voce & Output/Debugging sample questions (2 marks each = 6 marks).",
+    "Click 'Show Answer' beside any question to inspect the verified Python/SQL solution and CBSE Marking Scheme."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective & Viva Voce Concepts",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "All questions are compulsory. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "What is the difference between f.readline() and f.readlines()?",
+          "marks": 1,
+          "answer": "Answer:\nf.readline() returns a single line as a string (str), whereas f.readlines() reads all remaining lines into a list of strings (list[str]).\n\nMarking Scheme: 1 mark.",
+          "hint": "readline() -> string; readlines() -> list."
+        },
+        {
+          "q": "Which SQL clause must appear BEFORE ORDER BY when grouping and sorting aggregate results?",
+          "marks": 1,
+          "answer": "Answer:\nGROUP BY (and optional HAVING) always precedes ORDER BY.\n\nMarking Scheme: 1 mark.",
+          "hint": "SQL order: SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ...."
+        },
+        {
+          "q": "How do you peek at the top element of a non-empty Python list stack stk without removing it?",
+          "marks": 1,
+          "answer": "Answer:\nstk[-1] (after checking if stk: so it does not raise IndexError).\n\nMarking Scheme: 1 mark.",
+          "hint": "Negative index -1 accesses the last element."
+        },
+        {
+          "q": "In a mysql.connector query result, what does cur.fetchall() return if zero rows match?",
+          "marks": 1,
+          "answer": "Answer:\nAn empty list [].\n\nMarking Scheme: 1 mark.",
+          "hint": "Always falsy (if not rows:)."
+        },
+        {
+          "q": "What does str.strip() remove by default when cleaning lines read from a text file?",
+          "marks": 1,
+          "answer": "Answer:\nAll leading and trailing whitespace characters, including spaces, tabs (\\t), and newline characters (\\n, \\r).\n\nMarking Scheme: 1 mark.",
+          "hint": "Very useful before checking line end characters like line.strip()[-1]."
+        },
+        {
+          "q": "Which constraint ensures that all values inserted into a column are different, even if one NULL is allowed?",
+          "marks": 1,
+          "answer": "Answer:\nUNIQUE constraint.\n\nMarking Scheme: 1 mark.",
+          "hint": "Unlike PRIMARY KEY, UNIQUE permits NULL values in SQL."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Python Practical Programming (File Handling & Linear Stack)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Write complete modular Python functions/programs. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python function copy_special_lines() that reads 'story.txt' and writes all lines starting with 'T' or 'A' (case-insensitive) into 'filtered.txt', while reporting how many lines were copied vs skipped.",
+          "marks": 4,
+          "answer": "```python\ndef copy_special_lines():\n    copied = 0\n    skipped = 0\n    try:\n        with open('story.txt', 'r', encoding='utf-8') as fin, \\\n             open('filtered.txt', 'w', encoding='utf-8') as fout:\n            for line in fin:\n                cleaned = line.lstrip()\n                if cleaned and cleaned[0].upper() in ('T', 'A'):\n                    fout.write(line)\n                    copied += 1\n                else:\n                    skipped += 1\n        print(f\"Copied: {copied} line(s) | Skipped: {skipped} line(s)\")\n    except FileNotFoundError:\n        print(\"Error: 'story.txt' does not exist.\")\n```\n\nMarking Scheme: 1M opening both files with with, 1.5M safe lstrip() + start check, 1M writing & counters, 0.5M error handling.",
+          "hint": "Handle blank lines with if cleaned: before indexing cleaned[0]."
+        },
+        {
+          "q": "A list of book records is given as books = [{'BNo': 101, 'Title': 'DBMS', 'Price': 650}, ...]. Write Stack functions:\n1. Push_Costly_Books(stk, books) – pushes [Title, Price] onto stk if Price > 500.\n2. Pop_Book(stk) – pops and displays the top book until empty, displaying 'Stack Underflow' after the last element.",
+          "marks": 4,
+          "answer": "```python\nBookStk = []\n\ndef Push_Costly_Books(stk, books):\n    for b in books:\n        if b['Price'] > 500:\n            stk.append([b['Title'], b['Price']])\n\ndef Pop_Book(stk):\n    if not stk:\n        print(\"Stack Underflow\")\n        return\n    while stk:\n        title, price = stk.pop()\n        print(f\"Popped Book -> {title} (Rs.{price})\")\n    print(\"Stack Underflow\")\n\nbooks = [\n    {'BNo': 101, 'Title': 'DBMS Concepts', 'Price': 650},\n    {'BNo': 102, 'Title': 'C Basics', 'Price': 320},\n    {'BNo': 103, 'Title': 'Computer Networks', 'Price': 580}\n]\nPush_Costly_Books(BookStk, books)\nPop_Book(BookStk)\n```\n\nMarking Scheme: 1.5M dictionary filtering + [Title, Price] push, 1.5M LIFO pop loop, 1M underflow print.",
+          "hint": "Filter dictionary key b['Price'] > 500 before appending."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Database Lab: SQL Queries & Python–MySQL Connectivity",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Execute SQL statements accurately and write parameterized connector code. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Given table SALES (SaleID INT PRIMARY KEY, City VARCHAR(20), Category VARCHAR(20), Units INT, Amount DECIMAL(10,2)), write SQL queries for:\n(i) Find total revenue SUM(Amount) for each City.\n(ii) Show categories whose total Units sold exceeds 100.\n(iii) Find the highest and lowest single sale Amount in 'Kolkata'.\n(iv) Count total number of distinct cities recorded.\n(v) Display all cities and their average sale amount where average exceeds 5000, ordered alphabetically by City.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT City, SUM(Amount) AS TotalRevenue FROM SALES GROUP BY City;\n\n-- (ii)\nSELECT Category, SUM(Units) AS TotalUnits FROM SALES GROUP BY Category HAVING SUM(Units) > 100;\n\n-- (iii)\nSELECT MAX(Amount) AS HighestSale, MIN(Amount) AS LowestSale FROM SALES WHERE City = 'Kolkata';\n\n-- (iv)\nSELECT COUNT(DISTINCT City) AS DistinctCities FROM SALES;\n\n-- (v)\nSELECT City, AVG(Amount) AS AvgSale\nFROM SALES\nGROUP BY City\nHAVING AVG(Amount) > 5000\nORDER BY City ASC;\n```\n\nMarking Scheme: 1 mark for each correct query (i)–(v).",
+          "hint": "Remember COUNT(DISTINCT City) counts unique non-NULL cities."
+        },
+        {
+          "q": "Write a Python–MySQL function city_revenue_summary() that executes Query (i) (SELECT City, SUM(Amount), COUNT(*) FROM SALES GROUP BY City), prints a formatted summary table, and also computes the grand total revenue in Python.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef city_revenue_summary():\n    con = mc.connect(host='localhost', user='root', password='password', database='retail_db')\n    try:\n        cur = con.cursor()\n        cur.execute(\"SELECT City, SUM(Amount), COUNT(*) FROM SALES GROUP BY City ORDER BY SUM(Amount) DESC\")\n        rows = cur.fetchall()\n        grand_total = 0.0\n        print(f\"{'City':<18} {'Transactions':>12} {'Revenue (Rs.)':>16}\")\n        print('-' * 48)\n        for city, rev, cnt in rows:\n            rev_val = float(rev or 0)\n            grand_total += rev_val\n            print(f\"{city:<18} {cnt:>12} {rev_val:>16.2f}\")\n        print('-' * 48)\n        print(f\"{'GRAND TOTAL':<31} {grand_total:>16.2f}\")\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\n\nMarking Scheme: 1M connect/close, 1.5M SQL aggregation, 1.5M formatted table printing, 1M grand_total calculation.",
+          "hint": "Convert MySQL DECIMAL result with float(rev or 0) before formatting .2f."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "External Examiner Viva Voce, Output Tracing & Debugging",
+      "marksPerQuestion": 2,
+      "totalQuestions": 3,
+      "description": "Viva-prep reasoning, dry-run tracing, and error correction. (3 × 2 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Viva Voce: Why must every column in the SELECT list of a GROUP BY query either appear in the GROUP BY clause or be inside an aggregate function?",
+          "marks": 2,
+          "answer": "Answer:\nEach group collapses multiple rows into a single summary row. A non-grouped column without an aggregate function (like SUM, COUNT, MAX) has no well-defined single value for the entire group, so standard SQL (ONLY_FULL_GROUP_BY) rejects it as ambiguous.\n\nMarking Scheme: 1M explaining row collapsing; 1M referencing aggregate/ONLY_FULL_GROUP_BY.",
+          "hint": "Think about collapsing 10 rows per city into 1 summary row."
+        },
+        {
+          "q": "Predict the exact output of the following Python snippet assuming poem.txt contains:\nTwinkle twinkle\\nLittle star\\nHow I wonder\n```python\nwith open('poem.txt', 'r') as f:\n    lines = f.readlines()\n    print(len(lines), lines[-1].split()[-1])\n```",
+          "marks": 2,
+          "answer": "Output:\n3 wonder\n\nTrace:\nf.readlines() returns 3 elements. lines[-1] is 'How I wonder', .split() produces ['How', 'I', 'wonder'], and [-1] selects 'wonder'.\n\nMarking Scheme: 1M line count 3, 1M word 'wonder'.",
+          "hint": "[-1] gets last line, then .split()[-1] gets its last word."
+        },
+        {
+          "q": "A student wrote this function to display stack items, but it empties the stack unintentionally! Rewrite it to preserve the stack:\n```python\ndef show(stk):\n    while stk:\n        print(stk.pop())\n```",
+          "marks": 2,
+          "answer": "Fixed Non-Destructive show(stk):\n```python\ndef show(stk):\n    if not stk:\n        print(\"Stack is Empty\")\n        return\n    for i in range(len(stk) - 1, -1, -1):\n        print(stk[i])\n```\nWhy: Iterating by reverse index (range(len(stk)-1, -1, -1)) reads top-to-bottom without mutating stk via pop().\n\nMarking Scheme: 1M explaining why pop() empties stack, 1M reverse index traversal.",
+          "hint": "Displaying a stack should never mutate it."
+        }
+      ]
+    }
+  ]
+}

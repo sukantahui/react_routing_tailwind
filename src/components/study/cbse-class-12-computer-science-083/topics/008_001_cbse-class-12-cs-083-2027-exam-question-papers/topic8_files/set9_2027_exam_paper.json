@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-2027-SET-09",
+  "title": "CBSE Class XII CS (083) 2027 Confidential Exam Paper – Set 9 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Admin Confidential 2027 Batch: Competency Case Studies, CSV & MySQL Transactions",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print('2027'.isdigit() and 'A1'.isalnum())?",
+          "marks": 1,
+          "answer": "Answer: True.\nMarking Scheme: 1M.",
+          "hint": "Both predicates pass."
+        },
+        {
+          "q": "Which list method removes AND returns element at index k (L.pop(k))?",
+          "marks": 1,
+          "answer": "Answer: L.pop(k) (default k = -1).\nMarking Scheme: 1M.",
+          "hint": "Unlike remove(), pop() returns removed value."
+        },
+        {
+          "q": "Output of print(tuple('PY27'))?",
+          "marks": 1,
+          "answer": "Answer: ('P', 'Y', '2', '7').\nMarking Scheme: 1M.",
+          "hint": "String characters become tuple items."
+        },
+        {
+          "q": "In Python def fn(*nums):, what type is nums?",
+          "marks": 1,
+          "answer": "Answer: tuple.\nMarking Scheme: 1M.",
+          "hint": "Variadic positional tuple."
+        },
+        {
+          "q": "Which file method returns current byte offset (0 at start)?",
+          "marks": 1,
+          "answer": "Answer: f.tell().\nMarking Scheme: 1M.",
+          "hint": "Reports current byte offset."
+        },
+        {
+          "q": "Which mode writes new binary records ONLY at the end of 'data.dat'?",
+          "marks": 1,
+          "answer": "Answer: 'ab'.\nMarking Scheme: 1M.",
+          "hint": "Append binary."
+        },
+        {
+          "q": "Why must open('x.csv', 'w', newline='') pass newline='' on Windows?",
+          "marks": 1,
+          "answer": "Answer: Prevents writing double '\\r\\r\\n' causing blank alternate rows.\nMarking Scheme: 1M.",
+          "hint": "Avoids blank lines in Excel/CSV."
+        },
+        {
+          "q": "What exception catches index overflow in Python tuples/lists?",
+          "marks": 1,
+          "answer": "Answer: IndexError.\nMarking Scheme: 1M.",
+          "hint": "Sequence bounds error."
+        },
+        {
+          "q": "If Stack S = [10, 20, 30] runs S.pop() thrice, what is len(S)?",
+          "marks": 1,
+          "answer": "Answer: 0.\nMarking Scheme: 1M.",
+          "hint": "Empty list."
+        },
+        {
+          "q": "Expand SMTP and VoIP in networking.",
+          "marks": 1,
+          "answer": "Answer: Simple Mail Transfer Protocol and Voice over Internet Protocol.\nMarking Scheme: 1M.",
+          "hint": "Mail & IP telephony."
+        },
+        {
+          "q": "Which guided cable uses concentric braided copper shield reducing crosstalk?",
+          "marks": 1,
+          "answer": "Answer: Coaxial Cable.\nMarking Scheme: 1M.",
+          "hint": "Shielded copper core."
+        },
+        {
+          "q": "Which network hardware maps internal LAN IP traffic cleanly out via ISP WAN?",
+          "marks": 1,
+          "answer": "Answer: Router.\nMarking Scheme: 1M.",
+          "hint": "Routes across LAN-WAN boundary."
+        },
+        {
+          "q": "Which SQL clause retrieves distinct non-duplicate items?",
+          "marks": 1,
+          "answer": "Answer: DISTINCT.\nMarking Scheme: 1M.",
+          "hint": "Eliminates duplicate rows."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(50, 9), YEAR('2027-11-05');?",
+          "marks": 1,
+          "answer": "Answer: 5 and 2027.\nMarking Scheme: 1M.",
+          "hint": "50 = 9*5 + 5."
+        },
+        {
+          "q": "Which SQL statement grants sorting by Column A then tie-breaking Column B descending?",
+          "marks": 1,
+          "answer": "Answer: ORDER BY A ASC, B DESC.\nMarking Scheme: 1M.",
+          "hint": "Multi-column sort."
+        },
+        {
+          "q": "Which method reverts uncommitted changes inside Python–MySQL?",
+          "marks": 1,
+          "answer": "Answer: con.rollback().\nMarking Scheme: 1M.",
+          "hint": "Transaction rollback."
+        },
+        {
+          "q": "Assertion (A): open('missing.txt', 'r') raises FileNotFoundError.\nReasoning (R): 'r' mode does not auto-create nonexistent files, unlike 'w' or 'a'.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Read mode requires file existence."
+        },
+        {
+          "q": "Assertion (A): ALTER TABLE can drop a column permanently from a relational table.\nReasoning (R): ALTER TABLE is a DML statement modifying tuple data.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (C) A is true, R is false (ALTER TABLE is DDL, not DML).\nMarking Scheme: 1M.",
+          "hint": "Schema changes are DDL."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef alter9(s):\n    out = []\n    for w in s.split():\n        out.append(w[0].upper() + w[1:].lower())\n    return ' '.join(out)\n\nprint(alter9('cBsE bOaRd'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: Cbse Board.\nMarking Scheme: 2M.",
+          "hint": "Capitalizes first letter, lowercases rest per word."
+        },
+        {
+          "q": "Fix TWO bugs:\n```python\ndef RecPow(x, n):\n    if n == 0:\n        return 0\n    return x * RecPow(x, n - 1)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Base case bug: x**0 is 1, NOT 0 (return 1, otherwise product collapses to 0!).\n2. Add if n < 0: return 1 / RecPow(x, -n) guard so negative exponents don't infinite-recurse.\nMarking Scheme: 1M each.",
+          "hint": "Multiplicative identity is 1!"
+        },
+        {
+          "q": "Differentiate between HTTP and FTP.",
+          "marks": 2,
+          "answer": "• HTTP transfers hypertext web pages & API payloads (Port 80/443).\n• FTP transfers files between client/server file systems (Ports 20/21).\nMarking Scheme: 1M each.",
+          "hint": "Web pages vs file transfer."
+        },
+        {
+          "q": "Define Spyware and Firewall.",
+          "marks": 2,
+          "answer": "• Spyware: Stealth software logging keystrokes, screenshots, or credentials secretly.\n• Firewall: Security barrier blocking unauthorized incoming/outgoing traffic.\nMarking Scheme: 1M each.",
+          "hint": "Covert threat vs network guard."
+        },
+        {
+          "q": "Distinguish between DROP TABLE T and DELETE FROM T.",
+          "marks": 2,
+          "answer": "• DELETE FROM T removes rows (DML) keeping table schema.\n• DROP TABLE T permanently deletes rows AND schema (DDL).\nMarking Scheme: 1M each.",
+          "hint": "Data vs Structure+Data."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(99.94, 1), LENGTH('PY27');.",
+          "marks": 2,
+          "answer": "Output: 99.9 and 4.\nMarking Scheme: 1M each.",
+          "hint": "Rounds tenths digit."
+        },
+        {
+          "q": "Why check if cur.rowcount == 0: after running a parameterized DELETE or UPDATE in Python–MySQL?",
+          "marks": 2,
+          "answer": "Answer: Tells the user honestly whether the target ID matched and changed rows before printing 'Deleted successfully' or committing.\nMarking Scheme: 2M.",
+          "hint": "Accurate operation feedback."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_digit_split() reading 'notes27.txt' and writing purely alphabetic words to 'alpha27.txt' and alphanumeric/numeric words containing digits to 'num27.txt'.",
+          "marks": 3,
+          "answer": "```python\ndef word_digit_split():\n    with open('notes27.txt', 'r', encoding='utf-8') as src, \\\n         open('alpha27.txt', 'w', encoding='utf-8') as fa, \\\n         open('num27.txt', 'w', encoding='utf-8') as fn:\n        for w in src.read().split():\n            cw = w.strip('.,!?;:')\n            if cw.isalpha():\n                fa.write(cw + '\\n')\n            elif any(ch.isdigit() for ch in cw):\n                fn.write(cw + '\\n')\n```\nMarking Scheme: 1M 3-file open, 1M alpha filter, 1M digit filter.",
+          "hint": "Trim punctuation carefully."
+        },
+        {
+          "q": "Write Stack functions Push_Negative_Squares(stk, nums) pushing x ** 2 whenever x < 0 in nums, and Pop_Squares(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Negative_Squares(stk, nums):\n    for x in nums:\n        if x < 0:\n            stk.append(x ** 2)\n\ndef Pop_Squares(stk):\n    while stk:\n        print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M negative filter + square, 1.5M pop loop.",
+          "hint": "Check x < 0 before squaring."
+        },
+        {
+          "q": "Predict output:\n```python\na = [2, 4, 6]\nb = a\na = a + [8]\nprint(len(a), len(b))\n```",
+          "marks": 3,
+          "answer": "Exact Output: 4 3 (a = a + [8] creates a new list object leaving alias b pointing to [2, 4, 6]!).\nMarking Scheme: 1.5M each length.",
+          "hint": "a = a + [8] rebinds a, unlike a += [8] / a.append(8)!"
+        },
+        {
+          "q": "Table GARMENT27 (GCode, Item, Size, Price): (1,'Jacket','XL',3200), (2,'Shirt','M',1200), (3,'Kurta','M',1400), (4,'Coat','XL',4800).\nOutputs:\n(i) SELECT Size, COUNT(*), AVG(Price) FROM GARMENT27 GROUP BY Size;\n(ii) SELECT Item FROM GARMENT27 WHERE Size = 'M' ORDER BY Price DESC;\n(iii) SELECT MAX(Price) FROM GARMENT27;",
+          "marks": 3,
+          "answer": "(i)\nXL | 2 | 4000.0\nM | 2 | 1300.0\n(ii)\nKurta\nShirt\n(iii)\n4800\nMarking Scheme: 1M each.",
+          "hint": "Verify averages cleanly."
+        },
+        {
+          "q": "Compare PAN, LAN, and WAN on distance coverage, error rates/latency, and typical owner.",
+          "marks": 3,
+          "answer": "• PAN (~10m): Minimal latency, single individual owner.\n• LAN (~1–2km): Low latency/low bit error, organization/school owner.\n• WAN (>100km/global): Higher latency, ISP/telecom consortia.",
+          "hint": "Three-axis comparison."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'marks27.csv' stores [Roll, Name, Theory, Practical]. Write save_pass_sheet() computing Total = Theory + Practical and writing passing students (Total >= 33 and Theory >= 23 and Practical >= 10) into 'pass27.csv'.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef save_pass_sheet():\n    with open('marks27.csv', 'r', newline='', encoding='utf-8') as fin, \\\n         open('pass27.csv', 'w', newline='', encoding='utf-8') as fout:\n        rd = csv.reader(fin)\n        wr = csv.writer(fout)\n        next(rd, None)\n        wr.writerow(['Roll', 'Name', 'Theory', 'Practical', 'Total'])\n        for r in rd:\n            if len(r) < 4:\n                continue\n            th, pr = int(r[2]), int(r[3])\n            if th >= 23 and pr >= 10 and (th + pr) >= 33:\n                wr.writerow([r[0], r[1], th, pr, th + pr])\n```\nMarking Scheme: 1.5M dual open + header, 2.5M component pass criteria & write.",
+          "hint": "CBSE theory+practical component pass rule."
+        },
+        {
+          "q": "SQL queries on BOOK27C (BNo INT PRIMARY KEY, Title VARCHAR(30), Genre VARCHAR(15), Price INT, Sold INT):\n(i) Find total sales value SUM(Price * Sold) per Genre.\n(ii) Display genres having total sales value > 10000.\n(iii) Increase Sold by 5 for BNo = 204.\n(iv) Delete zero-sold records priced under 150.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT Genre, SUM(Price * Sold) AS SalesVal FROM BOOK27C GROUP BY Genre;\n-- (ii)\nSELECT Genre, SUM(Price * Sold) AS SalesVal FROM BOOK27C GROUP BY Genre HAVING SalesVal > 10000;\n-- (iii)\nUPDATE BOOK27C SET Sold = Sold + 5 WHERE BNo = 204;\n-- (iv)\nDELETE FROM BOOK27C WHERE Sold = 0 AND Price < 150;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify HAVING alias filter."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Quantum InfoTech Park (Admin: 30 PCs, ServerFarm: 25 PCs, RD_Wing: 120 PCs, Training: 40 PCs). Distances: RD_Wing-Training 45m, Training-Admin 50m, Admin-ServerFarm 55m, RD_Wing-ServerFarm 135m.\n(i) Best server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Fastest wired medium across wings.\n(v) Hardware protecting internal databases from Internet attackers.",
+          "marks": 5,
+          "answer": "(i) RD_Wing (120 PCs).\n(ii) RD_Wing–Training (45m) + Training–Admin (50m) + Admin–ServerFarm (55m) = 150m.\n(iii) Switch in every wing; no Repeater needed (max link 55m < 100m).\n(iv) Optical Fibre.\n(v) Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 135m link."
+        },
+        {
+          "q": "Write Python–MySQL transaction helper register_student(roll, name, course_id) connecting to acad27, verifying COURSE27(CID, Seats) has Seats > 0, inserting (roll, name, course_id) into ENROLL27, decrementing Seats by 1, committing together cleanly, or rolling back on error.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef register_student(roll, name, course_id):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='acad27')\n        cur = con.cursor()\n        cur.execute('SELECT Seats FROM COURSE27 WHERE CID = %s', (course_id,))\n        row = cur.fetchone()\n        if not row or row[0] <= 0:\n            print('Enrollment blocked: Course full or missing.')\n            return\n        cur.execute('INSERT INTO ENROLL27 (Roll, Name, CID) VALUES (%s, %s, %s)', (roll, name, course_id))\n        cur.execute('UPDATE COURSE27 SET Seats = Seats - 1 WHERE CID = %s', (course_id,))\n        con.commit()\n        print('Student enrolled and seat decremented.')\n        cur.close()\n    except mc.Error as e:\n        if con:\n            con.rollback()\n        print('Transaction rolled back:', e)\n    finally:\n        if con and con.is_connected():\n            con.close()\n```\nMarking Scheme: 1.5M seat check, 2M atomic INSERT+UPDATE+commit, 1.5M rollback & cleanup.",
+          "hint": "Atomic seat allocation."
+        },
+        {
+          "q": "Consider TRAINER27(TID, TName, City) and BATCH27(BID, BName, TID, Fee, Students):\n(i) Show BName, TName, City, and Students.\n(ii) Find total fee collection Fee * Students per trainer.\n(iii) Show trainers teaching > 1 batch.\n(iv) List batches handled by 'Kolkata' trainers.\n(v) Show batches with zero students (Students = 0).",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT B.BName, T.TName, T.City, B.Students FROM BATCH27 B JOIN TRAINER27 T ON B.TID = T.TID;\n-- (ii)\nSELECT T.TName, SUM(B.Fee * B.Students) FROM TRAINER27 T JOIN BATCH27 B ON T.TID = B.TID GROUP BY T.TName;\n-- (iii)\nSELECT T.TName, COUNT(B.BID) FROM TRAINER27 T JOIN BATCH27 B ON T.TID = B.TID GROUP BY T.TName HAVING COUNT(B.BID) > 1;\n-- (iv)\nSELECT B.BName FROM BATCH27 B JOIN TRAINER27 T ON B.TID = T.TID WHERE T.City = 'Kolkata';\n-- (v)\nSELECT BName FROM BATCH27 WHERE Students = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on TID cleanly."
+        }
+      ]
+    }
+  ]
+}

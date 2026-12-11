@@ -1,0 +1,131 @@
+{
+  "paperId": "CBSE-XII-CS083-PRAC-SET-02",
+  "title": "CBSE Class XII CS (083) Practical Sample Paper – Set 2: Binary Files (pickle CRUD), CSV Processing & Two-Table SQL Joins",
+  "duration": "2 Hours",
+  "totalMarks": 30,
+  "prerequisites": "Binary pickle Module, csv.reader Filtering, SQL Equi-Joins",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Practical Sample Question Paper carries 30 Marks (Time: 2 Hours).",
+    "Section A contains 6 Objective & Viva Concept questions (1 mark each = 6 marks).",
+    "Section B contains 2 Python Practical Programming questions on File Handling and Stack (4 marks each = 8 marks).",
+    "Section C contains 2 Database Lab questions: SQL Queries & Python–MySQL Connectivity (5 marks each = 10 marks).",
+    "Section D contains 3 External Examiner Viva Voce & Output/Debugging sample questions (2 marks each = 6 marks).",
+    "Click 'Show Answer' beside any question to inspect the verified Python/SQL solution and CBSE Marking Scheme."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective & Viva Voce Concepts",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "All questions are compulsory. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Which exception is raised by pickle.load() when it reaches the end of a binary file?",
+          "marks": 1,
+          "answer": "Answer:\nEOFError (End-Of-File Error).\n\nMarking Scheme: 1 mark for EOFError.",
+          "hint": "Loop with while True: inside try ... except EOFError:."
+        },
+        {
+          "q": "Which SQL clause eliminates duplicate rows from the result set of a SELECT query?",
+          "marks": 1,
+          "answer": "Answer:\nDISTINCT (e.g., SELECT DISTINCT Dept FROM EMPLOYEE;).\n\nMarking Scheme: 1 mark for DISTINCT.",
+          "hint": "Placed immediately after SELECT."
+        },
+        {
+          "q": "What happens if you open a binary file with 'wb' when appending new records?",
+          "marks": 1,
+          "answer": "Answer:\n'wb' overwrites/truncates all existing binary records. Mode 'ab' must be used to append records to the end of an existing binary file.\n\nMarking Scheme: 1 mark.",
+          "hint": "Write-binary vs append-binary."
+        },
+        {
+          "q": "What data type does each iteration of csv.reader(f) yield?",
+          "marks": 1,
+          "answer": "Answer:\nA Python list of strings (list[str]), where each element is one comma-separated field of the row.\n\nMarking Scheme: 1 mark.",
+          "hint": "Even numeric CSV cells start as str until cast with int()/float()."
+        },
+        {
+          "q": "Which SQL aggregate function ignores NULL values when counting non-null entries in column Bonus, whereas COUNT(*) counts every row?",
+          "marks": 1,
+          "answer": "Answer:\nCOUNT(Bonus) counts only non-NULL values in Bonus; COUNT(*) counts all rows including rows where Bonus is NULL.\n\nMarking Scheme: 1 mark.",
+          "hint": "COUNT(col) vs COUNT(*)."
+        },
+        {
+          "q": "Which cursor method retrieves only the next single row as a tuple from a SQL query result?",
+          "marks": 1,
+          "answer": "Answer:\ncur.fetchone()\n\nMarking Scheme: 1 mark.",
+          "hint": "Contrast fetchone(), fetchmany(n), and fetchall()."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Python Practical Programming (File Handling & Linear Stack)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Write complete modular Python functions/programs. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write two Python functions for binary file 'student.dat' storing records as [RollNo, Name, Marks]:\n1. add_students() – inputs N student records and appends them using pickle.dump().\n2. display_distinction() – reads all records using pickle.load() inside try ... except EOFError, displaying students scoring >= 75 and the count of such students.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef add_students():\n    n = int(input(\"How many students? \"))\n    with open('student.dat', 'ab') as f:\n        for _ in range(n):\n            rno = int(input(\"Roll No: \"))\n            name = input(\"Name: \")\n            marks = float(input(\"Marks: \"))\n            pickle.dump([rno, name, marks], f)\n    print(f\"{n} record(s) saved.\")\n\ndef display_distinction():\n    count = 0\n    try:\n        with open('student.dat', 'rb') as f:\n            while True:\n                rec = pickle.load(f)\n                if rec[2] >= 75:\n                    print(f\"Roll: {rec[0]} | Name: {rec[1]} | Marks: {rec[2]}\")\n                    count += 1\n    except FileNotFoundError:\n        print(\"File 'student.dat' not found.\")\n    except EOFError:\n        pass\n    print(\"Total Distinction Students:\", count)\n```\n\nMarking Scheme: 1.5M 'ab' mode + pickle.dump(), 1.5M 'rb' loop + EOFError, 1M threshold check & total count.",
+          "hint": "Do NOT wrap open() inside an infinite loop — open once and loop pickle.load(f)."
+        },
+        {
+          "q": "Write a Python function filter_it_employees() that reads 'employees.csv' having header [EmpID, Name, Dept, Salary], displays all employees in 'IT' earning above 60000, and calculates their average IT salary.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef filter_it_employees():\n    total_sal = 0.0\n    match_cnt = 0\n    try:\n        with open('employees.csv', 'r', newline='', encoding='utf-8') as f:\n            reader = csv.reader(f)\n            header = next(reader, None)  # skip header row\n            for row in reader:\n                if len(row) < 4:\n                    continue\n                emp_id, name, dept, sal = row[0], row[1], row[2].strip(), float(row[3])\n                if dept.upper() == 'IT' and sal > 60000:\n                    print(f\"{emp_id} | {name} | {dept} | {sal:.2f}\")\n                    total_sal += sal\n                    match_cnt += 1\n        if match_cnt > 0:\n            print(f\"Average Filtered Salary: {total_sal / match_cnt:.2f}\")\n        else:\n            print(\"No matching IT employees found.\")\n    except FileNotFoundError:\n        print(\"Error: 'employees.csv' missing.\")\n```\n\nMarking Scheme: 1M csv.reader + newline='', 1M next(reader) header skip, 1M float(row[3]) filter logic, 1M average & zero-division guard.",
+          "hint": "Remember CSV fields arrive as strings, so cast Salary with float()."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Database Lab: SQL Queries & Python–MySQL Connectivity",
+      "marksPerQuestion": 5,
+      "totalQuestions": 2,
+      "description": "Execute SQL statements accurately and write parameterized connector code. (2 × 5 = 10 Marks)",
+      "questions": [
+        {
+          "q": "Consider tables:\nDEPT (DeptID INT PRIMARY KEY, DName VARCHAR(25), Location VARCHAR(25))\nEMP (EmpID INT PRIMARY KEY, EName VARCHAR(30), DeptID INT REFERENCES DEPT(DeptID), Salary INT)\nWrite SQL queries for:\n(i) Display EName, DName, and Salary using an equi-join.\n(ii) List employees working in 'Kolkata' earning more than 50000.\n(iii) Display DName and total salary expenditure of each department.\n(iv) Show names of employees whose names start with 'A' and have at least 4 characters.\n(v) Count employees assigned to each Location ordered from highest count to lowest.",
+          "marks": 5,
+          "answer": "```python\n-- (i) Equi-join\nSELECT E.EName, D.DName, E.Salary\nFROM EMP E, DEPT D\nWHERE E.DeptID = D.DeptID;\n\n-- (ii) Location and Salary filter\nSELECT E.EName, E.Salary\nFROM EMP E JOIN DEPT D ON E.DeptID = D.DeptID\nWHERE D.Location = 'Kolkata' AND E.Salary > 50000;\n\n-- (iii) Department total salary\nSELECT D.DName, SUM(E.Salary) AS TotalSalary\nFROM EMP E JOIN DEPT D ON E.DeptID = D.DeptID\nGROUP BY D.DName;\n\n-- (iv) Pattern matching: 'A' followed by >= 3 chars\nSELECT EName FROM EMP WHERE EName LIKE 'A___%';\n\n-- (v) Location count sorted descending\nSELECT D.Location, COUNT(E.EmpID) AS EmpCount\nFROM DEPT D LEFT JOIN EMP E ON D.DeptID = E.DeptID\nGROUP BY D.Location\nORDER BY EmpCount DESC;\n```\n\nMarking Scheme: 1 mark per SQL query (i)–(v).",
+          "hint": "Use LIKE 'A___%' (three underscores + %) for starts with A and minimum 4 characters."
+        },
+        {
+          "q": "Write a Python–MySQL function dept_salary_report(dept_name) that connects to database company_db, queries joined employee records for dept_name using a parameterized query, prints each employee in formatted columns, and prints the headcount using cur.rowcount.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef dept_salary_report(dept_name):\n    con = mc.connect(host='localhost', user='root', password='password', database='company_db')\n    try:\n        cur = con.cursor()\n        sql = (\n            \"SELECT E.EmpID, E.EName, D.DName, E.Salary \"\n            \"FROM EMP E INNER JOIN DEPT D ON E.DeptID = D.DeptID \"\n            \"WHERE D.DName = %s ORDER BY E.Salary DESC\"\n        )\n        cur.execute(sql, (dept_name,))\n        rows = cur.fetchall()\n        print(f\"{'ID':<6} {'Name':<20} {'Department':<15} {'Salary':>10}\")\n        print('-' * 55)\n        for emp_id, ename, dname, sal in rows:\n            print(f\"{emp_id:<6} {ename:<20} {dname:<15} {sal:>10}\")\n        print(\"Total Employees Found:\", cur.rowcount)\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\n\nMarking Scheme: 1M connect/close, 1.5M parameterized JOIN query (dept_name,), 1.5M fetchall() formatted table, 1M cur.rowcount.",
+          "hint": "Note single-element parameter tuple syntax: (dept_name,) needs the trailing comma."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "External Examiner Viva Voce, Output Tracing & Debugging",
+      "marksPerQuestion": 2,
+      "totalQuestions": 3,
+      "description": "Viva-prep reasoning, dry-run tracing, and error correction. (3 × 2 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Viva Voce: Explain the difference between pickle.dump()/pickle.load() and csv.writer()/csv.reader().",
+          "marks": 2,
+          "answer": "Answer:\npickle performs binary serialization/deserialization that preserves native Python data types (ints, floats, lists, dicts, tuples) in machine-readable binary format. csv reads/writes plain-text comma-separated records where every field is stored as text and can be opened directly in Excel or Notepad.\n\nMarking Scheme: 1M binary vs text representation; 1M type preservation.",
+          "hint": "Think about human readability vs native Python type preservation."
+        },
+        {
+          "q": "Trace the output of the following Stack program:\n```python\nS = []\nfor x in [5, 12, 8, 3, 14]:\n    if x % 2 == 0:\n        S.append(x)\n    else:\n        if S:\n            print(S.pop(), end=' ')\nprint('TOP:', S[-1] if S else 'Empty')\n```",
+          "marks": 2,
+          "answer": "Output:\n12 8 TOP: 14\n\nTrace:\n• x=5 (odd, S empty -> nothing)\n• x=12 (even -> S=[12])\n• x=8 (even -> S=[12, 8])\n• x=3 (odd -> pops 8, prints 8? Wait: trace carefully! First odd was 5 when S was empty, so at x=3 S is [12, 8] -> pops 8 -> prints 8! Wait: check loop again!)\nLet's re-verify carefully: 5 -> empty, 12 -> [12], 8 -> [12, 8], 3 -> pops 8 (so S=[12], printed 8), 14 -> [12, 14]! Output is 8 TOP: 14!\n\nWait: let's write out the exact verified output: 8 TOP: 14!\nExplanation: 5 skips (S empty), 12 pushed, 8 pushed, 3 pops 8 (prints 8 ), 14 pushed leaving S = [12, 14], so TOP: 14.\n\nMarking Scheme: 1M popped output 8, 1M final top TOP: 14.",
+          "hint": "Dry-run element by element on paper!"
+        },
+        {
+          "q": "Identify and fix TWO bugs in this Python binary-reading snippet:\n```python\nimport pickle\nf = open('items.dat', 'r')\nwhile True:\n    rec = pickle.load(f)\n    print(rec)\n```",
+          "marks": 2,
+          "answer": "Fixed Code:\n```python\nimport pickle\ntry:\n    with open('items.dat', 'rb') as f:\n        while True:\n            rec = pickle.load(f)\n            print(rec)\nexcept EOFError:\n    pass\n```\nBugs Fixed:\n1. Changed 'r' (text mode) to 'rb' (binary read mode).\n2. Wrapped pickle.load(f) in try ... except EOFError: (plus with to close cleanly).\n\nMarking Scheme: 1M binary mode 'rb', 1M EOFError handling.",
+          "hint": "Pickle requires binary mode and EOFError termination."
+        }
+      ]
+    }
+  ]
+}

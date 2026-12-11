@@ -157,9 +157,9 @@ const PythonQuestionPaperTemplate = ({ data, isLoggedIn = false, organizationDet
                       </div>
                     </div>
 
-                    {/* Question hints */}
+                    {/* Question hints (hidden when printing) */}
                     {q.hint && (
-                      <div className="text-xs text-gray-500 print:text-gray-600 italic pl-4 print:text-xs print:leading-tight">
+                      <div className="question-hint no-print print:hidden text-xs text-gray-500 italic pl-4">
                         💡 Hint: {q.hint}
                       </div>
                     )}

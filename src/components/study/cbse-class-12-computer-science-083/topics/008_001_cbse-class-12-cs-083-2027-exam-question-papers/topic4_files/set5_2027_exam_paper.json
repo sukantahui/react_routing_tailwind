@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-2027-SET-05",
+  "title": "CBSE Class XII CS (083) 2027 Confidential Exam Paper – Set 5 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Admin Confidential 2027 Batch: Text File Processing, Functions & SQL Aggregates",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print('a,b,c'.rsplit(',', 1))?",
+          "marks": 1,
+          "answer": "Answer: ['a,b', 'c'] (rsplit splits from right limit 1).\nMarking Scheme: 1M.",
+          "hint": "Splits once from right."
+        },
+        {
+          "q": "Which operator converts boolean/expression equality test cleanly (== vs =)?",
+          "marks": 1,
+          "answer": "Answer: == tests value equality; = performs variable binding.\nMarking Scheme: 1M.",
+          "hint": "Comparison vs assignment."
+        },
+        {
+          "q": "What does len([1, [2, 3], 4]) return?",
+          "marks": 1,
+          "answer": "Answer: 3 (top-level element count).\nMarking Scheme: 1M.",
+          "hint": "Inner list counts as 1 element."
+        },
+        {
+          "q": "In Python, which keyword creates an anonymous single-expression helper (lambda x: x*2)?",
+          "marks": 1,
+          "answer": "Answer: lambda.\nMarking Scheme: 1M.",
+          "hint": "Inline function expression."
+        },
+        {
+          "q": "Which mode overwrites an existing text file and lets you read back what you just wrote via seek(0)?",
+          "marks": 1,
+          "answer": "Answer: 'w+'.\nMarking Scheme: 1M.",
+          "hint": "Write + Read (truncates on open)."
+        },
+        {
+          "q": "What happens if pickle.load(f) runs twice when a binary file contains 1 serialized list?",
+          "marks": 1,
+          "answer": "Answer: First call returns the list; second call raises EOFError.\nMarking Scheme: 1M.",
+          "hint": "Second call hits EOF."
+        },
+        {
+          "q": "What does csv.writer(f, delimiter='|') emit between columns?",
+          "marks": 1,
+          "answer": "Answer: Pipe character '|'.\nMarking Scheme: 1M.",
+          "hint": "Custom delimiter."
+        },
+        {
+          "q": "Which clause handles BOTH ValueError and ZeroDivisionError in one except header?",
+          "marks": 1,
+          "answer": "Answer: except (ValueError, ZeroDivisionError): (tuple of exception classes).\nMarking Scheme: 1M.",
+          "hint": "Requires tuple syntax."
+        },
+        {
+          "q": "If Stack S = [2, 4] has Push(6), Peek(), Pop() executed, what is S?",
+          "marks": 1,
+          "answer": "Answer: [2, 4] (Peek doesn't remove, Pop removes 6).\nMarking Scheme: 1M.",
+          "hint": "Peek leaves stack unaltered."
+        },
+        {
+          "q": "Which layer-2 hardware address is globally unique per Network Interface Card?",
+          "marks": 1,
+          "answer": "Answer: MAC Address.\nMarking Scheme: 1M.",
+          "hint": "48-bit physical NIC address."
+        },
+        {
+          "q": "Expand DNS and SSH.",
+          "marks": 1,
+          "answer": "Answer: Domain Name System and Secure Shell.\nMarking Scheme: 1M.",
+          "hint": "Name resolution & secure terminal."
+        },
+        {
+          "q": "Which unguided communication requires no intermediate tower between nearby Bluetooth devices?",
+          "marks": 1,
+          "answer": "Answer: Radio waves / Bluetooth PAN.\nMarking Scheme: 1M.",
+          "hint": "Short-range omnidirectional RF."
+        },
+        {
+          "q": "In MySQL, what does SELECT COUNT(Bonus) FROM EMP; skip?",
+          "marks": 1,
+          "answer": "Answer: Rows where Bonus is NULL.\nMarking Scheme: 1M.",
+          "hint": "Counts only non-NULL values."
+        },
+        {
+          "q": "Output of SELECT MID('CONFIDENTIAL', 4, 3);?",
+          "marks": 1,
+          "answer": "Answer: FID (1-based pos 4='F', len 3).\nMarking Scheme: 1M.",
+          "hint": "1-based index substring."
+        },
+        {
+          "q": "Which DDL command modifies an existing column constraint or type?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE T MODIFY col new_def;\nMarking Scheme: 1M.",
+          "hint": "Schema edit."
+        },
+        {
+          "q": "In Python–MySQL, what attribute indicates number of modified rows after UPDATE/DELETE?",
+          "marks": 1,
+          "answer": "Answer: cur.rowcount.\nMarking Scheme: 1M.",
+          "hint": "Count of affected rows."
+        },
+        {
+          "q": "Assertion (A): f.readlines() loads every remaining line of a text file into RAM as a list.\nReasoning (R): Iterating for line in f: reads lazily line-by-line, using far less memory on huge files.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (B) Both are true statements about file iteration vs readlines().\nMarking Scheme: 1M.",
+          "hint": "Streaming vs eager list loading."
+        },
+        {
+          "q": "Assertion (A): SELECT * FROM A, B WHERE A.id = B.id; can return more rows than A if B.id repeats.\nReasoning (R): Equi-join emits one row per matching (a, b) pair.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "One-to-many join cardinality grows."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fold(L):\n    res = 0\n    for i, x in enumerate(L):\n        res += (x if i % 2 == 0 else -x)\n    return res\n\nprint(fold([10, 3, 8, 2]))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n13 (+10 - 3 + 8 - 2 = 13).\nMarking Scheme: 2M.",
+          "hint": "Alternating signs by index."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef ShowLines(fname):\n    with open(fname, 'r') as f\n        lines = f.readline()\n        print('Total lines:', len(lines))\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on with open(fname, 'r') as f:.\n2. f.readline() returns 1 string (len = char count!) — use f.readlines() to count lines.\nMarking Scheme: 1M each.",
+          "hint": "Singular readline() vs plural readlines()."
+        },
+        {
+          "q": "Compare Telnet and SSH.",
+          "marks": 2,
+          "answer": "• Telnet transmits terminal input/passwords unencrypted (Port 23).\n• SSH encrypts the full remote shell session (Port 22).\nMarking Scheme: 1M each.",
+          "hint": "Plaintext vs encrypted terminal."
+        },
+        {
+          "q": "What is Browser Caching vs Cookies?",
+          "marks": 2,
+          "answer": "• Cache stores static files (CSS/JS/images) locally for faster reloads.\n• Cookies store tiny stateful tokens (session IDs/preferences) sent with HTTP requests.\nMarking Scheme: 1M each.",
+          "hint": "Asset cache vs stateful metadata."
+        },
+        {
+          "q": "Differentiate between PRIMARY KEY and FOREIGN KEY.",
+          "marks": 2,
+          "answer": "• Primary Key uniquely identifies every tuple in its table (NOT NULL).\n• Foreign Key enforces referential integrity linking back to another table's Primary Key.\nMarking Scheme: 1M each.",
+          "hint": "Identity vs relational link."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(41, 7), LEFT('EXAM27', 4);.",
+          "marks": 2,
+          "answer": "Output: 6 and EXAM.\nMarking Scheme: 1M each.",
+          "hint": "41 = 7*5 + 6."
+        },
+        {
+          "q": "Explain why catching EOFError cleanly exits binary file loops instead of crashing.",
+          "marks": 2,
+          "answer": "Answer: Sequential pickle.load() raises EOFError upon reaching end-of-stream rather than returning sentinel None, so catching it breaks cleanly after the last record.\nMarking Scheme: 2M.",
+          "hint": "Normal end-of-stream signal in pickle."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write vowel_line_ratios() reading 'article27.txt' and printing total lines, total words, and lines containing zero digits.",
+          "marks": 3,
+          "answer": "```python\ndef vowel_line_ratios():\n    lines = words = nodgt = 0\n    with open('article27.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            lines += 1\n            words += len(line.split())\n            if not any(ch.isdigit() for ch in line):\n                nodgt += 1\n    print(f'Lines: {lines}, Words: {words}, Digit-free lines: {nodgt}')\n```\nMarking Scheme: 1M counters, 1M any(ch.isdigit()) negation, 1M print.",
+          "hint": "Use not any(ch.isdigit() for ch in line)."
+        },
+        {
+          "q": "Write Stack functions Push_Chars(stk, text) pushing ONLY uppercase letters, and Pop_Chars(stk) popping and returning them as one reversed string.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Chars(stk, text):\n    for ch in text:\n        if ch.isupper():\n            stk.append(ch)\n\ndef Pop_Chars(stk):\n    out = ''\n    while stk:\n        out += stk.pop()\n    return out\n```\nMarking Scheme: 1.5M uppercase filter, 1.5M string rebuild.",
+          "hint": "Empty stack returns '' cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\nt = (4, 8, 12)\na, *b = t\nprint(a, sum(b))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n4 20 (b collects [8, 12], sum=20).\nMarking Scheme: 1.5M 4, 1.5M 20.",
+          "hint": "Extended iterable unpacking puts remainder into list b."
+        },
+        {
+          "q": "Table SPORTS27 (SID, Game, Category, Fees): (1,'Cricket','Outdoor',1500), (2,'Chess','Indoor',800), (3,'Badminton','Indoor',1200), (4,'Football','Outdoor',1500).\nOutputs:\n(i) SELECT Category, SUM(Fees) FROM SPORTS27 GROUP BY Category;\n(ii) SELECT Game FROM SPORTS27 WHERE Fees > 1000 ORDER BY Fees DESC;\n(iii) SELECT COUNT(DISTINCT Fees) FROM SPORTS27;",
+          "marks": 3,
+          "answer": "(i)\nOutdoor | 3000\nIndoor | 2000\n(ii)\nCricket\nFootball\nBadminton\n(iii)\n3\nMarking Scheme: 1M each.",
+          "hint": "Verify distinct fees (800, 1200, 1500)."
+        },
+        {
+          "q": "Compare three malware types: (a) Virus, (b) Worm, and (c) Trojan Horse.",
+          "marks": 3,
+          "answer": "• Virus: Attaches to executable host files; spreads on execution.\n• Worm: Self-replicates across networks automatically.\n• Trojan: Disguises itself as useful legitimate software while opening unauthorized backdoors.\nMarking Scheme: 1M each.",
+          "hint": "File-bound, self-propagating, deceptive disguise."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'inventory_b5.dat' stores [ID, Name, Dept, Qty]. Write low_qty_report(thresh=10) displaying items below thresh and copying those items into 'reorder27.csv' cleanly.",
+          "marks": 4,
+          "answer": "```python\nimport csv\nimport pickle\n\ndef low_qty_report(thresh=10):\n    lows = []\n    with open('inventory_b5.dat', 'rb') as f:\n        while True:\n            try:\n                rec = pickle.load(f)\n                if rec[3] < thresh:\n                    print(rec)\n                    lows.append(rec)\n            except EOFError:\n                break\n    with open('reorder27.csv', 'w', newline='', encoding='utf-8') as cf:\n        w = csv.writer(cf)\n        w.writerow(['ID', 'Name', 'Dept', 'Qty'])\n        w.writerows(lows)\n```\nMarking Scheme: 2M binary loop, 2M CSV export.",
+          "hint": "Binary -> CSV threshold export."
+        },
+        {
+          "q": "SQL queries on MENU27 (DishID INT PRIMARY KEY, DishName VARCHAR(25), Cuisine VARCHAR(15), Price INT, Veg CHAR(1)):\n(i) Display 'Veg = Y' dishes priced <= 250.\n(ii) Show average price per Cuisine.\n(iii) Increase Price by 15 for 'South Indian' dishes.\n(iv) Count dishes per (Cuisine, Veg).",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM MENU27 WHERE Veg = 'Y' AND Price <= 250;\n-- (ii)\nSELECT Cuisine, AVG(Price) FROM MENU27 GROUP BY Cuisine;\n-- (iii)\nUPDATE MENU27 SET Price = Price + 15 WHERE Cuisine = 'South Indian';\n-- (iv)\nSELECT Cuisine, Veg, COUNT(*) FROM MENU27 GROUP BY Cuisine, Veg;\n```\nMarking Scheme: 1M each.",
+          "hint": "Multi-column grouping (Cuisine, Veg)."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Horizon University (Admin: 30 PCs, CS_Block: 125 PCs, Library: 25 PCs, Hostel: 40 PCs). Distances: CS_Block-Admin 55m, Admin-Library 40m, Library-Hostel 70m, CS_Block-Hostel 145m.\n(i) Server block with reason.\n(ii) Optimal cable layout & total cable.\n(iii) Switch & Repeater placement.\n(iv) Fast medium for CS_Block–Admin.\n(v) Encrypted protocol (HTTPS) for university exam portal.",
+          "marks": 5,
+          "answer": "(i) CS_Block (125 PCs).\n(ii) CS_Block–Admin (55m) + Admin–Library (40m) + Library–Hostel (70m) = 165m.\n(iii) Switch per block; no Repeater needed (max hop 70m < 100m).\n(iv) Optical Fibre / Cat6.\n(v) HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 145m direct jump."
+        },
+        {
+          "q": "Write Python–MySQL report helper dept_headcount_report() querying DEPT27 and EMP27 via LEFT JOIN, printing each department name, employee count, and highest salary formatted cleanly.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef dept_headcount_report():\n    con = mc.connect(host='localhost', user='root', password='password', database='corp27')\n    try:\n        cur = con.cursor()\n        sql = (\n            'SELECT D.DName, COUNT(E.EID), COALESCE(MAX(E.Salary), 0) '\n            'FROM DEPT27 D LEFT JOIN EMP27 E ON D.DID = E.DID GROUP BY D.DName'\n        )\n        cur.execute(sql)\n        for dname, cnt, max_sal in cur.fetchall():\n            print(f'{dname:<18} | Staff: {cnt:<4} | Top Sal: Rs.{max_sal}')\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1.5M connect/close, 2M JOIN aggregation query, 1.5M formatting & COALESCE.",
+          "hint": "COALESCE handles empty departments without printing None."
+        },
+        {
+          "q": "Given CUSTOMER27(CID, Name, City) and RENTAL27(RID, CID, CarModel, Days, DailyRate):\n(i) Display RID, Customer Name, CarModel, and total bill (Days * DailyRate).\n(ii) Total revenue generated per City.\n(iii) Display customers whose total rental bill exceeds 10000.\n(iv) Count rentals per CarModel.\n(v) Delete rentals with Days = 0.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT R.RID, C.Name, R.CarModel, (R.Days * R.DailyRate) AS Bill FROM RENTAL27 R JOIN CUSTOMER27 C ON R.CID = C.CID;\n-- (ii)\nSELECT C.City, SUM(R.Days * R.DailyRate) AS CityRev FROM CUSTOMER27 C JOIN RENTAL27 R ON C.CID = R.CID GROUP BY C.City;\n-- (iii)\nSELECT C.CID, C.Name, SUM(R.Days * R.DailyRate) AS TotBill FROM CUSTOMER27 C JOIN RENTAL27 R ON C.CID = R.CID GROUP BY C.CID, C.Name HAVING TotBill > 10000;\n-- (iv)\nSELECT CarModel, COUNT(*) FROM RENTAL27 GROUP BY CarModel;\n-- (v)\nDELETE FROM RENTAL27 WHERE Days = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on CID cleanly."
+        }
+      ]
+    }
+  ]
+}

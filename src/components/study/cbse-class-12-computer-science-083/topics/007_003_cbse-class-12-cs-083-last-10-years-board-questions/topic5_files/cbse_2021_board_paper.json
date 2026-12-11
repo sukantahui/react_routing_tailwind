@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PYQ-2021",
+  "title": "CBSE Class XII CS (083) Board Examination Paper 2021 (Solved — 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE 2021 Board Compartment & Official Sample Pattern Questions Solved",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Which operator checks non-equality between two values in Python?\n(A) <>\n(B) !=\n(C) =!\n(D) ~=",
+          "marks": 1,
+          "answer": "Correct Answer: (B) != (note <> was removed in Python 3).\nMarking Scheme: 1M.",
+          "hint": "Standard Python inequality is !=."
+        },
+        {
+          "q": "What is the output of print('ABCD'[1:10])?",
+          "marks": 1,
+          "answer": "Answer: 'BCD' (Python slices clamp gracefully to sequence end).\nMarking Scheme: 1M.",
+          "hint": "Slicing never raises IndexError."
+        },
+        {
+          "q": "Which mutable built-in type supports unordered unique collection elements with O(1) lookup ({1, 2, 3})?",
+          "marks": 1,
+          "answer": "Answer: set.\nMarking Scheme: 1M.",
+          "hint": "Mutable unordered collection."
+        },
+        {
+          "q": "What does d.setdefault('k', 0) return if key 'k' is absent?",
+          "marks": 1,
+          "answer": "Answer: 0 (and inserts 'k': 0 into d).\nMarking Scheme: 1M.",
+          "hint": "Gets value or inserts default."
+        },
+        {
+          "q": "What will f.read(5) do after opening 'alpha.txt' containing 'ABCDEFGHIJ'?",
+          "marks": 1,
+          "answer": "Answer: Returns 'ABCDE' and advances file pointer to byte 5.\nMarking Scheme: 1M.",
+          "hint": "Advances pointer by read count."
+        },
+        {
+          "q": "Which mode opens a text file for writing and fails (FileExistsError) if file already exists?",
+          "marks": 1,
+          "answer": "Answer: 'x' (exclusive creation mode).\nMarking Scheme: 1M.",
+          "hint": "Safe create-only mode."
+        },
+        {
+          "q": "Which module helps serialize binary Python records?",
+          "marks": 1,
+          "answer": "Answer: pickle.\nMarking Scheme: 1M.",
+          "hint": "Binary serialization."
+        },
+        {
+          "q": "What exception triggers when accessing an undefined dictionary key via d['missing']?",
+          "marks": 1,
+          "answer": "Answer: KeyError.\nMarking Scheme: 1M.",
+          "hint": "Use .get() to avoid KeyError."
+        },
+        {
+          "q": "In Stack operations, removing an item from TOP is called:",
+          "marks": 1,
+          "answer": "Answer: Pop.\nMarking Scheme: 1M.",
+          "hint": "Push = insert; Pop = remove."
+        },
+        {
+          "q": "What does the protocol SMTP handle?",
+          "marks": 1,
+          "answer": "Answer: Sending outgoing emails.\nMarking Scheme: 1M.",
+          "hint": "Simple Mail Transfer Protocol."
+        },
+        {
+          "q": "Expand MAC and NIC in networking.",
+          "marks": 1,
+          "answer": "Answer: Media Access Control and Network Interface Card.\nMarking Scheme: 1M.",
+          "hint": "Physical hardware adapter & its 48-bit ID."
+        },
+        {
+          "q": "Which network cable has the lowest installation cost for short indoor office connections?",
+          "marks": 1,
+          "answer": "Answer: Twisted Pair (UTP / Ethernet Cat5e/Cat6).\nMarking Scheme: 1M.",
+          "hint": "Budget-friendly office cabling."
+        },
+        {
+          "q": "Which SQL statement removes a table permanently from a database?",
+          "marks": 1,
+          "answer": "Answer: DROP TABLE table_name;\nMarking Scheme: 1M.",
+          "hint": "DDL deletion."
+        },
+        {
+          "q": "What does SELECT SQRT(81); output in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 9 (or 9.0).\nMarking Scheme: 1M.",
+          "hint": "Square root function."
+        },
+        {
+          "q": "Which clause filters grouped aggregate rows?",
+          "marks": 1,
+          "answer": "Answer: HAVING.\nMarking Scheme: 1M.",
+          "hint": "Follows GROUP BY."
+        },
+        {
+          "q": "Which connection method cancels unsaved DML queries in a Python–MySQL session?",
+          "marks": 1,
+          "answer": "Answer: con.rollback().\nMarking Scheme: 1M.",
+          "hint": "Inverse of con.commit()."
+        },
+        {
+          "q": "Assertion (A): Tuples take slightly less memory and iterate faster than identical lists.\nReasoning (R): Fixed-size immutable tuples do not allocate extra growth buffers.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Immutability permits compact memory layout."
+        },
+        {
+          "q": "Assertion (A): LIKE '%a_' matches strings ending in 'a'.\nReasoning (R): _ requires exactly one arbitrary character immediately following 'a'.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true ('%a_' has 'a' as SECOND-TO-LAST character!).\nMarking Scheme: 1M.",
+          "hint": "'a_' means 'a' followed by 1 char."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output (2021 Trace Style):\n```python\ndef change(m, n=10):\n    return m + n, m - n\n\np, q = change(25, 5)\nprint(p, q)\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n30 20\nTrace: 25+5=30, 25-5=20 returned as tuple and unpacked cleanly.\nMarking Scheme: 2M.",
+          "hint": "Default n=10 overridden by 5."
+        },
+        {
+          "q": "Correct TWO errors:\n```python\ndef RecSum(N):\n    if N = 0:\n        return 0\n    Else:\n        return N + RecSum(N - 1)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. = -> == inside if N == 0:.\n2. Else: -> lowercase else:.\nMarking Scheme: 1M each.",
+          "hint": "Syntax & casing corrections."
+        },
+        {
+          "q": "Distinguish between Client-Side Scripting and Server-Side Scripting.",
+          "marks": 2,
+          "answer": "• Client-Side (JavaScript): Executes in user's browser; instant UI interaction without server round-trips.\n• Server-Side (Python/PHP/Node): Executes on remote host; secures DB access and business logic.\nMarking Scheme: 1M each.",
+          "hint": "Browser DOM vs Server database logic."
+        },
+        {
+          "q": "What is VoIP and why is packet loss noticeable in VoIP calls?",
+          "marks": 2,
+          "answer": "VoIP transmits real-time voice over IP networks; dropped/delayed packets cause audible audio dropouts or jitter because real-time calls cannot stall long for TCP retransmission.\nMarking Scheme: 1M each.",
+          "hint": "Real-time sensitivity to jitter/drop."
+        },
+        {
+          "q": "Differentiate between ALTER TABLE and UPDATE in SQL.",
+          "marks": 2,
+          "answer": "• ALTER TABLE (DDL): Adds, drops, or modifies columns/constraints.\n• UPDATE (DML): Modifies existing field values within table rows.\nMarking Scheme: 1M each.",
+          "hint": "Schema vs data values."
+        },
+        {
+          "q": "Give MySQL output: SELECT LCASE('CS083'), MOD(47, 5);.",
+          "marks": 2,
+          "answer": "Output: cs083 and 2.\nMarking Scheme: 1M each.",
+          "hint": "LCASE lowercases string."
+        },
+        {
+          "q": "What happens if a CSV file has trailing blank lines parsed by csv.reader (row == [])?",
+          "marks": 2,
+          "answer": "Answer: Indexing row[0] on an empty list [] raises IndexError; guarding with if not row: continue prevents crashes.\nMarking Scheme: 2M.",
+          "hint": "Defensive empty-row check."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write show_lines_not_H() reading 'story21.txt' and displaying lines NOT beginning with 'H' or 'h', plus count.",
+          "marks": 3,
+          "answer": "```python\ndef show_lines_not_H():\n    cnt = 0\n    with open('story21.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            s = line.lstrip()\n            if s and not s.lower().startswith('h'):\n                print(line.rstrip())\n                cnt += 1\n    print('Count:', cnt)\n```\nMarking Scheme: 1M file read, 1M startswith('h') negation with empty check, 1M print/count.",
+          "hint": "Ensure blank lines don't falsely increment count."
+        },
+        {
+          "q": "Write Stack functions Push_Greater50(stk, Nums) and Pop_All_Nums(stk) for list Nums = [20, 75, 48, 92, 60].",
+          "marks": 3,
+          "answer": "```python\ndef Push_Greater50(stk, nums):\n    for n in nums:\n        if n > 50:\n            stk.append(n)\n\ndef Pop_All_Nums(stk):\n    if not stk:\n        print('Empty')\n    while stk:\n        print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M push, 1.5M pop.",
+          "hint": "Output order: 60 92 75."
+        },
+        {
+          "q": "Predict output:\n```python\nmsg = 'Work Hard'\nfor i, c in enumerate(msg):\n    if c == ' ':\n        break\n    print(c.lower(), end='')\n```",
+          "marks": 3,
+          "answer": "Exact Output:\nwork\nTrace: Stops cleanly at the space character (i=4) before printing 'Hard'.\nMarking Scheme: 3M.",
+          "hint": "break exits at first space."
+        },
+        {
+          "q": "Table GARMENT21 (ID, Type, Size, Price): (1,'Coat','L',3200), (2,'Shirt','M',1100), (3,'Blazer','L',4500), (4,'Tee','M',600).\nOutputs:\n(i) SELECT Size, COUNT(*), MAX(Price) FROM GARMENT21 GROUP BY Size;\n(ii) SELECT Type FROM GARMENT21 WHERE Price > 1000 AND Size = 'M';\n(iii) SELECT AVG(Price) FROM GARMENT21 WHERE Size = 'L';",
+          "marks": 3,
+          "answer": "(i)\nL | 2 | 4500\nM | 2 | 1100\n(ii)\nShirt\n(iii)\n3850.0  ((3200 + 4500)/2)\nMarking Scheme: 1M each.",
+          "hint": "Verify average (3200+4500)/2 = 3850.0."
+        },
+        {
+          "q": "Explain three components of Email / Web messaging: (a) SMTP, (b) POP3, and (c) Spam Filter.",
+          "marks": 3,
+          "answer": "• SMTP: Outgoing mail relay between sender client and mail servers.\n• POP3: Downloads inbox messages to local email client.\n• Spam Filter: Heuristic/ML detector quarantining unsolicited phishing or junk emails.\nMarking Scheme: 1M each.",
+          "hint": "Send, receive, protect."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'candidates21.dat' stores [CID, CName, ExpYears, Skill]. Write experienced_python() displaying candidates with ExpYears >= 3 and 'Python' skill.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef experienced_python():\n    cnt = 0\n    with open('candidates21.dat', 'rb') as f:\n        while True:\n            try:\n                cid, nm, exp, skill = pickle.load(f)\n                if exp >= 3 and skill.strip().lower() == 'python':\n                    print(cid, nm, exp)\n                    cnt += 1\n            except EOFError:\n                break\n    print('Matches:', cnt)\n```\nMarking Scheme: 1M file open, 1.5M EOFError loop, 1.5M compound filter & count.",
+          "hint": "Normalize 'python' case safely."
+        },
+        {
+          "q": "SQL queries on BOOKS21 (BID INT PRIMARY KEY, Title VARCHAR(30), Subject VARCHAR(15), Price INT, Qty INT):\n(i) Show 'Physics' books costing <= 600.\n(ii) Find total inventory value SUM(Price * Qty) per Subject.\n(iii) Sort books by Qty ASC.\n(iv) Delete records where Title is NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM BOOKS21 WHERE Subject = 'Physics' AND Price <= 600;\n-- (ii)\nSELECT Subject, SUM(Price * Qty) FROM BOOKS21 GROUP BY Subject;\n-- (iii)\nSELECT * FROM BOOKS21 ORDER BY Qty ASC;\n-- (iv)\nDELETE FROM BOOKS21 WHERE Title IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Always IS NULL, never = NULL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Spark Biotech Campus (Lab: 95 PCs, Admin: 25 PCs, Store: 15 PCs, Testing: 35 PCs). Distances: Lab-Testing 50m, Testing-Admin 45m, Admin-Store 75m, Lab-Store 130m.\n(i) Best server block.\n(ii) Shortest cable layout & length.\n(iii) Switch & Repeater placement.\n(iv) Fast medium unaffected by electromagnetic machines inside Lab.\n(v) Suggest device/protocol linking branch 150 km away securely over Internet.",
+          "marks": 5,
+          "answer": "(i) Lab (95 PCs).\n(ii) Lab–Testing (50m) + Testing–Admin (45m) + Admin–Store (75m) = 170m.\n(iii) Switch per block; no Repeater needed (max link 75m < 100m).\n(iv) Optical Fibre.\n(v) VPN over Broadband/Leased Fibre WAN.\nMarking Scheme: 1M each.",
+          "hint": "150 km requires WAN/VPN."
+        },
+        {
+          "q": "Write Python–MySQL function increase_low_salaries(min_sal, pct) querying EMP21, printing affected employees earning < min_sal, giving them a pct% raise cleanly via %s, and committing.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef increase_low_salaries(min_sal, pct):\n    con = mc.connect(host='localhost', user='root', password='password', database='hr_db')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT EID, Name, Salary FROM EMP21 WHERE Salary < %s', (min_sal,))\n        rows = cur.fetchall()\n        for r in rows:\n            print('Eligible:', r)\n        factor = 1 + pct / 100\n        cur.execute('UPDATE EMP21 SET Salary = Salary * %s WHERE Salary < %s', (factor, min_sal))\n        con.commit()\n        print(f'Updated {cur.rowcount} record(s).')\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1M connect/close, 2M parameterized SELECT, 2M parameterized UPDATE + commit.",
+          "hint": "Pass (factor, min_sal) cleanly."
+        },
+        {
+          "q": "Consider AUTHOR21(AID, Name, Country) and ARTICLE21(ArtID, Title, AID, Views):\n(i) Display Title, Author Name, and Views.\n(ii) Show total views per Country.\n(iii) List authors whose total views exceed 10000.\n(iv) Count articles published by 'India' authors.\n(v) Show articles sorted by Views DESC limiting to Top 3.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT R.Title, A.Name, R.Views FROM ARTICLE21 R JOIN AUTHOR21 A ON R.AID = A.AID;\n-- (ii)\nSELECT A.Country, SUM(R.Views) FROM AUTHOR21 A JOIN ARTICLE21 R ON A.AID = R.AID GROUP BY A.Country;\n-- (iii)\nSELECT A.Name, SUM(R.Views) AS TotViews FROM AUTHOR21 A JOIN ARTICLE21 R ON A.AID = R.AID GROUP BY A.Name HAVING TotViews > 10000;\n-- (iv)\nSELECT COUNT(R.ArtID) FROM ARTICLE21 R JOIN AUTHOR21 A ON R.AID = A.AID WHERE A.Country = 'India';\n-- (v)\nSELECT Title, Views FROM ARTICLE21 ORDER BY Views DESC LIMIT 3;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify HAVING vs WHERE across joins."
+        }
+      ]
+    }
+  ]
+}

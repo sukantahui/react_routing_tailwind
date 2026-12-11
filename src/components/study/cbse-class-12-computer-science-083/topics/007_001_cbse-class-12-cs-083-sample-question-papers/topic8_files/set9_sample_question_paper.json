@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-09",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 9 (70 Marks): Full-Syllabus Mastery Mock (Output Tracing & Binary CRUD)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Python Tracing, Binary Temp Deletion, Stack & SQL Aggregates",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print('2026'.zfill(6))?",
+          "marks": 1,
+          "answer": "Answer: '002026'.\nMarking Scheme: 1M.",
+          "hint": "zfill(n) pads leading zeros to reach length n."
+        },
+        {
+          "q": "Which built-in type cannot be modified in-place once created?\n(A) list\n(B) dict\n(C) tuple\n(D) set",
+          "marks": 1,
+          "answer": "Correct Answer: (C) tuple\nMarking Scheme: 1M.",
+          "hint": "Tuples and strings are immutable."
+        },
+        {
+          "q": "Predict output: print(10 > 5 > 2) vs print(10 > 20 > 5).",
+          "marks": 1,
+          "answer": "Answer: True False (chained comparisons).\nMarking Scheme: 1M.",
+          "hint": "10 > 5 and 5 > 2."
+        },
+        {
+          "q": "Which function returns both quotient and remainder as a tuple (q, r) in Python?",
+          "marks": 1,
+          "answer": "Answer: divmod(a, b).\nMarking Scheme: 1M.",
+          "hint": "Combines // and %."
+        },
+        {
+          "q": "When opening 'log.txt' in 'a+' mode, where is the file cursor positioned initially?",
+          "marks": 1,
+          "answer": "Answer: End of file (EOF), so f.seek(0) is required before reading existing contents.\nMarking Scheme: 1M.",
+          "hint": "Append opens with cursor at end."
+        },
+        {
+          "q": "Which method checks if an open binary stream is readable (f.readable())?",
+          "marks": 1,
+          "answer": "Answer: f.readable() (returns True or False).\nMarking Scheme: 1M.",
+          "hint": "Matches writable() and seekable()."
+        },
+        {
+          "q": "In csv.reader, what skips the header line cleanly before looping over data rows?",
+          "marks": 1,
+          "answer": "Answer: next(reader, None).\nMarking Scheme: 1M.",
+          "hint": "Safely avoids StopIteration on empty CSV."
+        },
+        {
+          "q": "Which clause in try-except executes cleanup logic regardless of whether an exception was raised or caught?",
+          "marks": 1,
+          "answer": "Answer: finally:.\nMarking Scheme: 1M.",
+          "hint": "Always executes on exit."
+        },
+        {
+          "q": "What error triggers if you inspect stk[-1] without checking if stk: on an empty stack?",
+          "marks": 1,
+          "answer": "Answer: IndexError: list index out of range.\nMarking Scheme: 1M.",
+          "hint": "Always guard against Underflow."
+        },
+        {
+          "q": "Which networking topology connects nodes in a closed circular path where data passes node-by-node in one/two directions?",
+          "marks": 1,
+          "answer": "Answer: Ring topology.\nMarking Scheme: 1M.",
+          "hint": "Closed-loop ring."
+        },
+        {
+          "q": "What is the full form of TCP/IP?",
+          "marks": 1,
+          "answer": "Answer: Transmission Control Protocol / Internet Protocol.\nMarking Scheme: 1M.",
+          "hint": "Foundational Internet transport & routing suite."
+        },
+        {
+          "q": "Which port does HTTPS use by default?",
+          "marks": 1,
+          "answer": "Answer: Port 443 (HTTP uses port 80).\nMarking Scheme: 1M.",
+          "hint": "Encrypted HTTP port."
+        },
+        {
+          "q": "What does SELECT POWER(2, 5); return in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 32.\nMarking Scheme: 1M.",
+          "hint": "2 raised to power 5."
+        },
+        {
+          "q": "Which SQL clause filters groups AFTER GROUP BY?",
+          "marks": 1,
+          "answer": "Answer: HAVING.\nMarking Scheme: 1M.",
+          "hint": "Applied post-aggregation."
+        },
+        {
+          "q": "How many rows does SELECT COUNT(*) FROM EMP; return?",
+          "marks": 1,
+          "answer": "Answer: 1 single summary row containing total row count.\nMarking Scheme: 1M.",
+          "hint": "Aggregates without GROUP BY collapse into 1 row."
+        },
+        {
+          "q": "Which attribute on mysql.connector connection closes the socket safely?",
+          "marks": 1,
+          "answer": "Answer: con.close().\nMarking Scheme: 1M.",
+          "hint": "Clean connection teardown."
+        },
+        {
+          "q": "Assertion (A): t = (5) creates a single-element tuple in Python.\nReasoning (R): Parentheses alone act as arithmetic grouping unless followed by a trailing comma ((5,)).\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true ((5) is int; (5,) is tuple).\nMarking Scheme: 1M.",
+          "hint": "Comma creates the tuple."
+        },
+        {
+          "q": "Assertion (A): VoIP converts analog/voice audio into compressed IP packets transmitted over the Internet.\nReasoning (R): Voice packets can share the same data network infrastructure as web and email traffic.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Convergence of voice & IP data networks."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn(x, y=10):\n    x, y = y, x + y\n    return x, y\n\na, b = fn(4)\nprint(a, b)\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n10 14\nTrace: Simultaneous tuple unpacking evaluates RHS (10, 4+10) -> (10, 14).\nMarking Scheme: 2M.",
+          "hint": "RHS evaluates completely before binding LHS."
+        },
+        {
+          "q": "Correct TWO errors in this function:\n```python\ndef SumOdd(L):\n    total = 0\n    for i in L:\n        if i % 2 = 1:\n            total += i\n    print(total\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. = -> == inside if i % 2 == 1:.\n2. Missing closing parenthesis ) on print(total).\nMarking Scheme: 1M each.",
+          "hint": "Syntax + equality check."
+        },
+        {
+          "q": "Differentiate between Dynamic Web Page and Static Web Page.",
+          "marks": 2,
+          "answer": "• Static: Fixed pre-written HTML content identical for every visitor.\n• Dynamic: Generated on the fly using server scripts/databases (PHP, Python, Node/React) customized per user or query.\nMarking Scheme: 1M each.",
+          "hint": "Fixed HTML vs database-driven dynamic content."
+        },
+        {
+          "q": "What is VoIP? List one advantage and one limitation.",
+          "marks": 2,
+          "answer": "VoIP transmits voice calls over IP networks.\n• Advantage: Dramatically lowers international/long-distance call costs using existing Internet.\n• Limitation: Depends heavily on broadband bandwidth/latency and power supply.\nMarking Scheme: 1M def, 1M pros/cons.",
+          "hint": "IP telephony tradeoff."
+        },
+        {
+          "q": "Differentiate between CHAR and INT constraints vs DEFAULT constraint in SQL CREATE TABLE.",
+          "marks": 2,
+          "answer": "DEFAULT val automatically supplies a fallback value when an INSERT omits that column (e.g. Status VARCHAR(10) DEFAULT 'Active'), whereas data types define allowed representation (CHAR fixed string vs INT integer).\nMarking Scheme: 2M.",
+          "hint": "DEFAULT auto-populates omitted fields."
+        },
+        {
+          "q": "What will SELECT LEFT(UPPER('barrackpore'), 4); output in MySQL?",
+          "marks": 2,
+          "answer": "Output: BARR.\nMarking Scheme: 2M.",
+          "hint": "Nested SQL string functions execute inner first."
+        },
+        {
+          "q": "State two advantages of modularizing Python programs into functions rather than writing monolithic top-level scripts.",
+          "marks": 2,
+          "answer": "1. Reusability (call tested logic multiple times without duplication).\n2. Maintainability & clean unit testing (clear local scope & readability).\nMarking Scheme: 1M each.",
+          "hint": "DRY principle + clean debugging."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_acronyms() reading 'terms.txt' and printing every word that is ALL-UPPERCASE (w.isupper()) and at least 2 letters long, plus count.",
+          "marks": 3,
+          "answer": "```python\ndef extract_acronyms():\n    cnt = 0\n    with open('terms.txt', 'r', encoding='utf-8') as f:\n        for word in f.read().split():\n            clean = word.strip('.,!?;:()')\n            if len(clean) >= 2 and clean.isalpha() and clean.isupper():\n                print(clean)\n                cnt += 1\n    print('Total Acronyms:', cnt)\n```\nMarking Scheme: 1M read & trim, 1M isalpha() + isupper() + len>=2, 1M count.",
+          "hint": "isupper() alone is true for 'A1' — check isalpha() too."
+        },
+        {
+          "q": "Write Stack functions Push_Words_Len5(stk, words) and Pop_All_Upper(stk) converting popped words to uppercase as they are removed.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Words_Len5(stk, words):\n    for w in words:\n        if len(w) == 5:\n            stk.append(w)\n\ndef Pop_All_Upper(stk):\n    if not stk:\n        print('Empty')\n    while stk:\n        print(stk.pop().upper())\n```\nMarking Scheme: 1.5M push check, 1.5M uppercase LIFO pop.",
+          "hint": "Exact 5-letter check len(w) == 5."
+        },
+        {
+          "q": "Predict output:\n```python\nmsg = 'CBSE2026'\nout = ''\nfor ch in msg:\n    if ch.isdigit():\n        out += str((int(ch) + 1) % 10)\n    else:\n        out += '*'\nprint(out)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n3137\nTrace: C,B,S,E -> `; 2->3, 0->1, 2->3, 6->7 -> 3137`.\nMarking Scheme: 1.5M `, 1.5M 3137`.",
+          "hint": "Digits increment by 1 mod 10."
+        },
+        {
+          "q": "Table LOAN (AccNo, Name, Amount, Rate, Years): (1,'Ritu',200000,8,5), (2,'Karan',150000,9,3), (3,'Neha',300000,8,7), (4,'Suman',100000,10,2).\nOutputs:\n(i) SELECT Rate, COUNT(*), SUM(Amount) FROM LOAN GROUP BY Rate;\n(ii) SELECT Name FROM LOAN WHERE Years >= 5;\n(iii) SELECT MIN(Amount) FROM LOAN;",
+          "marks": 3,
+          "answer": "(i)\n8 | 2 | 500000\n9 | 1 | 150000\n10 | 1 | 100000\n(ii)\nRitu\nNeha\n(iii)\n100000\nMarking Scheme: 1M each.",
+          "hint": "Rate=8 matches Ritu + Neha = 500000."
+        },
+        {
+          "q": "Compare Coaxial Cable and Optical Fibre across Transmission Signal, Attenuation/Repeater spacing, and Cost.",
+          "marks": 3,
+          "answer": "• Coaxial: Electrical RF pulses; higher attenuation (~500m); moderate cost & easier termination.\n• Optical Fibre: Modulated light pulses; ultra-low attenuation (kilometers without repeater); higher equipment/splicing cost.\nMarking Scheme: 1M each criterion.",
+          "hint": "Electrical vs optical physics."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV file 'donations.csv' stores [DonorID, Name, City, Amount]. Write write_donor() and city_total(target_city) returning total donations received from target_city.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef write_donor():\n    row = [input('ID: '), input('Name: '), input('City: '), float(input('Amount: '))]\n    with open('donations.csv', 'a', newline='', encoding='utf-8') as f:\n        csv.writer(f).writerow(row)\n\ndef city_total(target_city):\n    total = 0.0\n    with open('donations.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if r and r[2].strip().lower() == target_city.strip().lower():\n                total += float(r[3])\n    return total\n```\nMarking Scheme: 2M writer, 2M reader + sum.",
+          "hint": "Normalize whitespace/case on City."
+        },
+        {
+          "q": "Write SQL queries on STORE (SCode INT PRIMARY KEY, SName VARCHAR(25), City VARCHAR(20), Sales INT):\n(i) Display stores whose SName starts with 'Mega'.\n(ii) Show City-wise highest and lowest Sales.\n(iii) Increase Sales by 5000 where Sales < 20000.\n(iv) Display stores in 'Kolkata' ordered by Sales DESC.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM STORE WHERE SName LIKE 'Mega%';\n-- (ii)\nSELECT City, MAX(Sales), MIN(Sales) FROM STORE GROUP BY City;\n-- (iii)\nUPDATE STORE SET Sales = Sales + 5000 WHERE Sales < 20000;\n-- (iv)\nSELECT * FROM STORE WHERE City = 'Kolkata' ORDER BY Sales DESC;\n```\nMarking Scheme: 1M each.",
+          "hint": "Mega% matches prefix 'Mega'."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Heritage Museum Campus (Ticket: 15 PCs, GalleryA: 20 PCs, Archive: 105 PCs, Security: 18 PCs). Distances: Archive-GalleryA 50m, GalleryA-Ticket 45m, Archive-Security 70m, Ticket-Security 135m.\n(i) Best server building with justification.\n(ii) Minimal cable layout & total length.\n(iii) Switch vs Repeater placement.\n(iv) Suggest wireless tech connecting portable security tablets inside galleries.\n(v) Why use HTTPS instead of HTTP for online museum ticket checkout?",
+          "marks": 5,
+          "answer": "(i) Archive (105 PCs).\n(ii) Archive–GalleryA (50m) + GalleryA–Ticket (45m) + Archive–Security (70m) = 165m.\n(iii) Switch in every building; no Repeater needed (all spans <= 70m).\n(iv) Wi-Fi (IEEE 802.11 access points).\n(v) HTTPS encrypts card/payment details via TLS against eavesdropping.\nMarking Scheme: 1M each.",
+          "hint": "Verify MST excludes 135m link."
+        },
+        {
+          "q": "Binary file 'payroll.dat' contains [EmpID, Name, Dept, Salary]. Write delete_contract_staff(emp_id) safely rewriting retained records to 'tmp_pay.dat' via os.replace() and displaying deleted employee info.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\nimport os\n\ndef delete_contract_staff(emp_id):\n    removed = None\n    try:\n        with open('payroll.dat', 'rb') as fin, open('tmp_pay.dat', 'wb') as fout:\n            while True:\n                try:\n                    rec = pickle.load(fin)\n                    if rec[0] == emp_id:\n                        removed = rec\n                    else:\n                        pickle.dump(rec, fout)\n                except EOFError:\n                    break\n        os.replace('tmp_pay.dat', 'payroll.dat')\n        if removed:\n            print('Removed staff:', removed)\n        else:\n            print('EmpID not found.')\n    except FileNotFoundError:\n        print(\"'payroll.dat' missing.\")\n```\nMarking Scheme: 1.5M open + guards, 2.5M selective skip & EOFError loop, 1M os.replace + feedback.",
+          "hint": "Run os.replace only after closing both streams."
+        },
+        {
+          "q": "Given CUSTOMER(CustNo, Name, Phone) and INVOICE(InvNo, CustNo, Amount, Paid) (Paid is 'Y' or 'N'):\n(i) Show InvNo, Name, and Amount for unpaid invoices.\n(ii) Calculate total unpaid amount owed by each customer.\n(iii) Count total invoices per Paid status.\n(iv) Mark InvNo = 5001 as 'Y'.\n(v) Display customer names having zero invoices.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT I.InvNo, C.Name, I.Amount FROM INVOICE I JOIN CUSTOMER C ON I.CustNo = C.CustNo WHERE I.Paid = 'N';\n-- (ii)\nSELECT C.CustNo, C.Name, SUM(I.Amount) AS Owed FROM CUSTOMER C JOIN INVOICE I ON C.CustNo = I.CustNo WHERE I.Paid = 'N' GROUP BY C.CustNo, C.Name;\n-- (iii)\nSELECT Paid, COUNT(*) FROM INVOICE GROUP BY Paid;\n-- (iv)\nUPDATE INVOICE SET Paid = 'Y' WHERE InvNo = 5001;\n-- (v)\nSELECT C.Name FROM CUSTOMER C LEFT JOIN INVOICE I ON C.CustNo = I.CustNo WHERE I.InvNo IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Group unpaid dues by C.CustNo, C.Name."
+        }
+      ]
+    }
+  ]
+}

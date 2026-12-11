@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-2027-SET-08",
+  "title": "CBSE Class XII CS (083) 2027 Confidential Exam Paper – Set 8 (Solved, 70 Marks)",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Admin Confidential 2027 Batch: Nested Stacks, Protocols & Referential Integrity",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What does '2027 CS'.split() return?",
+          "marks": 1,
+          "answer": "Answer: ['2027', 'CS'].\nMarking Scheme: 1M.",
+          "hint": "Splits on whitespace."
+        },
+        {
+          "q": "Output of print(20 > 10 == True) vs print((20 > 10) == True)?",
+          "marks": 1,
+          "answer": "Answer: False True (chained comparison 20 > 10 and 10 == True is False!).\nMarking Scheme: 1M.",
+          "hint": "Classic Python chained-comparison nuance!"
+        },
+        {
+          "q": "Which built-in sorts tuple t = (5, 2, 8) into a list?",
+          "marks": 1,
+          "answer": "Answer: sorted(t) ([2, 5, 8]).\nMarking Scheme: 1M.",
+          "hint": "sorted always returns a list."
+        },
+        {
+          "q": "What is returned by 'banana'.rfind('na')?",
+          "marks": 1,
+          "answer": "Answer: 4 (rightmost start index of 'na').\nMarking Scheme: 1M.",
+          "hint": "Searches right-to-left."
+        },
+        {
+          "q": "Which file method reads all remaining characters into one single string?",
+          "marks": 1,
+          "answer": "Answer: f.read().\nMarking Scheme: 1M.",
+          "hint": "Reads whole remainder."
+        },
+        {
+          "q": "In pickle.load(), why use binary mode 'rb' on Windows?",
+          "marks": 1,
+          "answer": "Answer: Prevents '\\r\\n' translation and text decoding errors on raw binary byte streams.\nMarking Scheme: 1M.",
+          "hint": "Raw byte stream preservation."
+        },
+        {
+          "q": "What happens if writer.writerow('HELLO') is called instead of writer.writerow(['HELLO'])?",
+          "marks": 1,
+          "answer": "Answer: Writes H,E,L,L,O across 5 separate columns because strings iterate char-by-char!\nMarking Scheme: 1M.",
+          "hint": "Always wrap single strings inside a list ['HELLO']."
+        },
+        {
+          "q": "Which exception triggers when dividing modulo by 0 (10 % 0)?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Zero divisor."
+        },
+        {
+          "q": "Which operation returns TOP element of stack stk without deleting it?",
+          "marks": 1,
+          "answer": "Answer: Peek (stk[-1]).\nMarking Scheme: 1M.",
+          "hint": "Read-only inspection."
+        },
+        {
+          "q": "Which wireless link requires clear line-of-sight between dish/horn towers ~25 km apart?",
+          "marks": 1,
+          "answer": "Answer: Microwave.\nMarking Scheme: 1M.",
+          "hint": "Directional line-of-sight RF."
+        },
+        {
+          "q": "Expand IMAP and ISP.",
+          "marks": 1,
+          "answer": "Answer: Internet Message Access Protocol and Internet Service Provider.\nMarking Scheme: 1M.",
+          "hint": "Email & connectivity acronyms."
+        },
+        {
+          "q": "Which protocol encrypts browser traffic with public-key TLS certificates?",
+          "marks": 1,
+          "answer": "Answer: HTTPS.\nMarking Scheme: 1M.",
+          "hint": "HTTP over TLS."
+        },
+        {
+          "q": "Which SQL clause filters groups AFTER GROUP BY?",
+          "marks": 1,
+          "answer": "Answer: HAVING.\nMarking Scheme: 1M.",
+          "hint": "Group-level predicate."
+        },
+        {
+          "q": "Output of SELECT INSTR('BANANA', 'NA'); in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 3 (first match from left, 1-based).\nMarking Scheme: 1M.",
+          "hint": "Returns first match position."
+        },
+        {
+          "q": "Which constraint preserves child-to-parent referential integrity?",
+          "marks": 1,
+          "answer": "Answer: FOREIGN KEY.\nMarking Scheme: 1M.",
+          "hint": "References parent Primary Key."
+        },
+        {
+          "q": "What returns the count of columns/rows? What cursor method reads 1 row at a time?",
+          "marks": 1,
+          "answer": "Answer: cur.fetchone().\nMarking Scheme: 1M.",
+          "hint": "Single-row read."
+        },
+        {
+          "q": "Assertion (A): int(4.9) rounds upward to 5 in Python.\nReasoning (R): int() on floats truncates the fractional part toward zero (int(4.9) == 4).\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "int truncates, round rounds."
+        },
+        {
+          "q": "Assertion (A): A Switch reduces Ethernet packet collisions drastically compared to a Hub.\nReasoning (R): Switches isolate each port into its own dedicated collision domain.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Dedicated port switching."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn8(n):\n    d = {}\n    for i in range(1, n + 1):\n        d[i] = i * i\n    return d[3] + d[n]\n\nprint(fn8(4))\n```",
+          "marks": 2,
+          "answer": "Exact Output: 25 (d[3]=9, d[4]=16, 9+16=25).\nMarking Scheme: 2M.",
+          "hint": "Verify dictionary key lookups."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef CheckList(arr):\n    for x in arr\n        if x > 0:\n            print(x, sep='-')\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on for x in arr:.\n2. sep='-' separates multiple arguments in a single print(), whereas printing across loop iterations needs end='-'.\nMarking Scheme: 1M each.",
+          "hint": "sep vs end in print."
+        },
+        {
+          "q": "Compare Telnet vs FTP protocols.",
+          "marks": 2,
+          "answer": "• Telnet provides interactive remote shell login (Port 23, plaintext).\n• FTP transfers files between client and remote server (Ports 20/21).\nMarking Scheme: 1M each.",
+          "hint": "Remote console vs file upload/download."
+        },
+        {
+          "q": "What is Digital Footprint vs Browser Cookies?",
+          "marks": 2,
+          "answer": "• Digital Footprint: Permanent trail of online posts, searches, purchases, and metadata left behind by a user.\n• Browser Cookies: Small local state tokens websites store to remember logins/preferences.\nMarking Scheme: 1M each.",
+          "hint": "Permanent public trace vs local session state."
+        },
+        {
+          "q": "Differentiate between Equi-Join and LEFT JOIN.",
+          "marks": 2,
+          "answer": "• Equi-Join (INNER JOIN) emits ONLY matching pairs across both tables.\n• LEFT JOIN keeps ALL rows from the left table, filling unmatched right columns with NULL.\nMarking Scheme: 1M each.",
+          "hint": "Matched-only vs preserving all left rows."
+        },
+        {
+          "q": "MySQL output: SELECT DAYNAME('2027-01-01'), RIGHT('PYTHON', 2); (1 Jan 2027 is Friday).",
+          "marks": 2,
+          "answer": "Output: Friday and ON.\nMarking Scheme: 1M each.",
+          "hint": "Rightmost 2 chars."
+        },
+        {
+          "q": "What happens if finally: closes a cursor when connect() failed earlier (con = None)?",
+          "marks": 2,
+          "answer": "Answer: Calling con.close() unconditionally throws AttributeError: 'NoneType' object has no attribute 'close'; always check if con and con.is_connected(): first.\nMarking Scheme: 2M.",
+          "hint": "Guard con against None!"
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_ending_digit_count() reading 'code_notes27.txt' and counting lines that start with # (comments) vs lines ending with a digit.",
+          "marks": 3,
+          "answer": "```python\ndef word_ending_digit_count():\n    comments = digit_end = 0\n    with open('code_notes27.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            s = line.strip()\n            if not s:\n                continue\n            if s.startswith('#'):\n                comments += 1\n            if s[-1].isdigit():\n                digit_end += 1\n    print(f'Comments: {comments}, Digit-endings: {digit_end}')\n```\nMarking Scheme: 1M open/strip, 1M comment check, 1M isdigit() check.",
+          "hint": "Separate independent if statements handle lines doing both!"
+        },
+        {
+          "q": "Write Stack functions Push_Bikes(stk, models) for [{'name': 'R15', 'cc': 155}, ...] pushing bike names with cc >= 150, and Pop_Bikes(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Bikes(stk, models):\n    for m in models:\n        if m['cc'] >= 150:\n            stk.append(m['name'])\n\ndef Pop_Bikes(stk):\n    if not stk:\n        print('Empty')\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M dict filter, 1.5M LIFO pop.",
+          "hint": "Filter m['cc'] >= 150."
+        },
+        {
+          "q": "Predict output:\n```python\na = '1234'\nstk = list(a)\nprint(stk.pop() + stk.pop())\n```",
+          "marks": 3,
+          "answer": "Exact Output: 43 ('4' + '3' string concatenation, NOT 7!).\nMarking Scheme: 3M.",
+          "hint": "Elements of list('1234') are characters '1'..'4'!"
+        },
+        {
+          "q": "Table EMP27C (EID, Name, Role, Pay): (1,'Ami','Dev',70000), (2,'Bob','QA',45000), (3,'Cat','Dev',80000), (4,'Dev','HR',50000).\nOutputs:\n(i) SELECT Role, MAX(Pay), MIN(Pay) FROM EMP27C GROUP BY Role;\n(ii) SELECT Name FROM EMP27C WHERE Pay BETWEEN 45000 AND 70000;\n(iii) SELECT AVG(Pay) FROM EMP27C WHERE Role = 'Dev';",
+          "marks": 3,
+          "answer": "(i)\nDev | 80000 | 70000\nQA | 45000 | 45000\nHR | 50000 | 50000\n(ii)\nAmi\nBob\nDev\n(iii)\n75000.0\nMarking Scheme: 1M each.",
+          "hint": "Check Dev average (70000+80000)/2 = 75000.0."
+        },
+        {
+          "q": "Explain three components of web protocols: (a) URL, (b) Web Hosting, and (c) DNS.",
+          "marks": 3,
+          "answer": "• URL: Full scheme/domain/path resource address.\n• Web Hosting: Server storage & bandwidth service keeping sites online.\n• DNS: Translates human domain names into machine IP addresses.\nMarking Scheme: 1M each.",
+          "hint": "Address, infrastructure, lookup."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'emp_b8.csv' stores [ID, Name, Dept, Pay]. Write dept_summary(dept_name) printing employees matching dept_name, their count, and total payroll.",
+          "marks": 4,
+          "answer": "```python\nimport csv\n\ndef dept_summary(dept_name):\n    cnt = 0\n    tot = 0.0\n    with open('emp_b8.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 4 and r[2].strip().lower() == dept_name.strip().lower():\n                print(f'{r[0]} | {r[1]} | Rs.{r[3]}')\n                cnt += 1\n                tot += float(r[3])\n    print(f'Headcount: {cnt} | Payroll: Rs.{tot:.2f}')\n```\nMarking Scheme: 1.5M CSV read, 2.5M dept filter + totals.",
+          "hint": "Normalize dept name comparison."
+        },
+        {
+          "q": "SQL queries on BOOK_B8 (ID INT PRIMARY KEY, Title VARCHAR(30), Subject VARCHAR(20), Stock INT, Price INT):\n(i) Show 'Python' books with Stock >= 10.\n(ii) Display subject-wise total stock.\n(iii) Increase Price by 12% for 'SQL' books.\n(iv) Delete records where Title ends with 'Draft'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM BOOK_B8 WHERE Subject = 'Python' AND Stock >= 10;\n-- (ii)\nSELECT Subject, SUM(Stock) FROM BOOK_B8 GROUP BY Subject;\n-- (iii)\nUPDATE BOOK_B8 SET Price = Price * 1.12 WHERE Subject = 'SQL';\n-- (iv)\nDELETE FROM BOOK_B8 WHERE Title LIKE '%Draft';\n```\nMarking Scheme: 1M each.",
+          "hint": "Trailing suffix match uses %Draft."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "GreenEnergy Campus (Control: 110 PCs, Solar: 35 PCs, Admin: 25 PCs, Store: 15 PCs). Distances: Control-Solar 50m, Solar-Admin 45m, Admin-Store 60m, Control-Store 135m.\n(i) Server building.\n(ii) Shortest wired layout & cable total.\n(iii) Switch & Repeater placement.\n(iv) High-speed guided medium between Control and Solar.\n(v) Protocol for secure real-time browser telemetry portal.",
+          "marks": 5,
+          "answer": "(i) Control (110 PCs).\n(ii) Control–Solar (50m) + Solar–Admin (45m) + Admin–Store (60m) = 155m.\n(iii) Switch in every block; no Repeater needed (max hop 60m < 100m).\n(iv) Optical Fibre / Cat6.\n(v) HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 155m."
+        },
+        {
+          "q": "Binary 'parcels27.dat' holds [PID, City, Weight, Charge]. Write update_heavy_parcels() adding Rs. 150 surcharge to parcels with Weight > 20 cleanly via 'tmp_p.dat' + os.replace() and displaying updated count.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\nimport os\n\ndef update_heavy_parcels():\n    cnt = 0\n    with open('parcels27.dat', 'rb') as fin, open('tmp_p.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[2] > 20:\n                    r[3] += 150\n                    cnt += 1\n                pickle.dump(r, fout)\n            except EOFError:\n                break\n    os.replace('tmp_p.dat', 'parcels27.dat')\n    print('Updated heavy parcels:', cnt)\n```\nMarking Scheme: 2M stream open, 2M conditional surcharge + dump, 1M replace & count.",
+          "hint": "Replace strictly after with finishes."
+        },
+        {
+          "q": "Consider BANK27B(BranchID, BName, City) and DEPOSIT27(AccNo, Holder, BranchID, Amount):\n(i) Show AccNo, Holder, BName, and Amount.\n(ii) Find total deposits collected per City.\n(iii) Display branches holding deposits > 500000.\n(iv) Count accounts per branch.\n(v) List holders from 'Delhi' sorted by Amount DESC.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT D.AccNo, D.Holder, B.BName, D.Amount FROM DEPOSIT27 D JOIN BANK27B B ON D.BranchID = B.BranchID;\n-- (ii)\nSELECT B.City, SUM(D.Amount) FROM DEPOSIT27 D JOIN BANK27B B ON D.BranchID = B.BranchID GROUP BY B.City;\n-- (iii)\nSELECT B.BName, SUM(D.Amount) AS TotDep FROM BANK27B B JOIN DEPOSIT27 D ON B.BranchID = D.BranchID GROUP BY B.BName HAVING TotDep > 500000;\n-- (iv)\nSELECT B.BName, COUNT(D.AccNo) FROM BANK27B B LEFT JOIN DEPOSIT27 D ON B.BranchID = D.BranchID GROUP BY B.BName;\n-- (v)\nSELECT D.Holder, D.Amount FROM DEPOSIT27 D JOIN BANK27B B ON D.BranchID = B.BranchID WHERE B.City = 'Delhi' ORDER BY D.Amount DESC;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on BranchID cleanly."
+        }
+      ]
+    }
+  ]
+}

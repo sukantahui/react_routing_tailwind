@@ -541,6 +541,7 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
 
   const userRole = (
     user?.role ||
+    user?.userTypeName ||
     user?.userType?.userTypeName ||
     user?.user_type_name ||
     user?.user_type ||
@@ -549,21 +550,33 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
   ).trim().toLowerCase();
 
   const isTeacherOrAdmin = isLoggedIn && ["admin", "teacher", "developer", "owner", "manager", "faculty", "instructor"].includes(userRole);
+  const isAdminOnly =
+    (moduleData?.visibility || "").toLowerCase() === "admin" ||
+    (segmentData?.visibility || "").toLowerCase() === "admin";
+
+  const hasExplicitRoles =
+    (Array.isArray(moduleData?.allowedRoles) && moduleData.allowedRoles.length > 0) ||
+    (Array.isArray(segmentData?.allowedRoles) && segmentData.allowedRoles.length > 0);
 
   const isRestrictedTopic =
+    isAdminOnly ||
     (moduleData?.visibility || "").toLowerCase() === "admin-teacher" ||
     (segmentData?.visibility || "").toLowerCase() === "admin-teacher" ||
     (moduleData?.slug || "").startsWith("006_") ||
     (segmentData?.segmentId || "").startsWith("segment-6") ||
     (segmentData?.segmentId || "").includes("006") ||
-    (Array.isArray(moduleData?.allowedRoles) && moduleData.allowedRoles.length > 0) ||
-    (Array.isArray(segmentData?.allowedRoles) && segmentData.allowedRoles.length > 0);
+    hasExplicitRoles;
 
   const isAuthorized = !isRestrictedTopic || (
     isLoggedIn && (
-      (Array.isArray(moduleData?.allowedRoles) && moduleData.allowedRoles.some(r => r.trim().toLowerCase() === userRole)) ||
-      (Array.isArray(segmentData?.allowedRoles) && segmentData.allowedRoles.some(r => r.trim().toLowerCase() === userRole)) ||
-      isTeacherOrAdmin
+      hasExplicitRoles
+        ? (
+            (Array.isArray(moduleData?.allowedRoles) && moduleData.allowedRoles.some(r => r.trim().toLowerCase() === userRole)) ||
+            (Array.isArray(segmentData?.allowedRoles) && segmentData.allowedRoles.some(r => r.trim().toLowerCase() === userRole))
+          )
+        : isAdminOnly
+          ? ["admin", "administrator", "superadmin", "super admin", "owner", "developer"].includes(userRole)
+          : isTeacherOrAdmin
     )
   );
 
@@ -601,11 +614,11 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
             <ShieldCheck size={36} />
           </div>
           <span className="px-3 py-1 text-[11px] font-mono font-bold tracking-wide uppercase rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
-            Faculty & Admin Access Only
+            {isAdminOnly ? "Admin Access Only" : "Faculty & Admin Access Only"}
           </span>
           <h1 className="text-2xl font-bold text-slate-100 mt-4 mb-2">Restricted Examination Material</h1>
           <p className="text-sm text-slate-400 leading-relaxed mb-6">
-            Segment 006 (<strong className="text-slate-200">{moduleData?.title || "Solved Board Examination Paper"}</strong>) contains official examination question papers and step-by-step solutions accessible only to authenticated Teachers and Administrators.
+            <strong className="text-slate-200">{moduleData?.title || "Solved Board Examination Paper"}</strong> is accessible strictly to {isAdminOnly ? "authenticated Administrators" : "authenticated Teachers and Administrators"}.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link

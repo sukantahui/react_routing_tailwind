@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-02",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 2 (70 Marks): Coder & AccoTax Pre-Board Mock 1",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Unit I (Functions, File Handling, Stack), Unit II (Networks), Unit III (RDBMS & SQL Joins)",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What is the output of print(list(range(10, 2, -3)))?",
+          "marks": 1,
+          "answer": "Answer: [10, 7, 4]\nMarking Scheme: 1M.",
+          "hint": "Stops strictly before 2."
+        },
+        {
+          "q": "Which dictionary method safely returns a fallback value instead of raising KeyError when a key is absent?",
+          "marks": 1,
+          "answer": "Answer: d.get(key, default)\nMarking Scheme: 1M.",
+          "hint": "d[key] raises KeyError; .get() does not."
+        },
+        {
+          "q": "State the output of print('2026'.isdigit(), 'CS-083'.isalnum()).",
+          "marks": 1,
+          "answer": "Answer: True False ('-' is non-alphanumeric so 'CS-083'.isalnum() is False).\nMarking Scheme: 1M.",
+          "hint": "Hyphen fails isalnum()."
+        },
+        {
+          "q": "Which operator has the lowest precedence among **, //, and, not?",
+          "marks": 1,
+          "answer": "Answer: and (** > // > not > and).\nMarking Scheme: 1M.",
+          "hint": "Logical operators bind looser than arithmetic; and binds looser than not."
+        },
+        {
+          "q": "Which Python function returns the full path position in bytes after reading 12 bytes from a binary file?",
+          "marks": 1,
+          "answer": "Answer: f.tell() (returns 12).\nMarking Scheme: 1M.",
+          "hint": "Reports byte cursor offset."
+        },
+        {
+          "q": "When opening a nonexistent file in 'r+' mode, which exception is raised?",
+          "marks": 1,
+          "answer": "Answer: FileNotFoundError.\nMarking Scheme: 1M.",
+          "hint": "r+ requires an existing file."
+        },
+        {
+          "q": "What does csv.DictReader(f) yield for each data row?",
+          "marks": 1,
+          "answer": "Answer: A Python dictionary mapping CSV header column names to cell values.\nMarking Scheme: 1M.",
+          "hint": "csv.reader yields lists; DictReader yields dicts."
+        },
+        {
+          "q": "In Python exception handling, what is the base class of ZeroDivisionError and FileNotFoundError?",
+          "marks": 1,
+          "answer": "Answer: Exception (which inherits from BaseException).\nMarking Scheme: 1M.",
+          "hint": "All standard runtime errors derive from Exception."
+        },
+        {
+          "q": "If stk = [10, 20] and we execute stk.append(stk.pop()), what is stk?",
+          "marks": 1,
+          "answer": "Answer: [10, 20] (unchanged — popped 20, immediately pushed 20 back).\nMarking Scheme: 1M.",
+          "hint": "Pop then push preserves the element."
+        },
+        {
+          "q": "Which network device operates at the Network Layer to forward packets between two dissimilar IP subnets?",
+          "marks": 1,
+          "answer": "Answer: Router.\nMarking Scheme: 1M.",
+          "hint": "Operates on IP addresses across networks."
+        },
+        {
+          "q": "Which protocol is used strictly to retrieve email from a remote mail server to a client inbox (leaving/deleting copies)?\n(A) SMTP\n(B) POP3 / IMAP\n(C) FTP\n(D) Telnet",
+          "marks": 1,
+          "answer": "Correct Answer: (B) POP3 / IMAP (SMTP is for sending).\nMarking Scheme: 1M.",
+          "hint": "Sending = SMTP; Receiving = POP3/IMAP."
+        },
+        {
+          "q": "Which web scripting model executes directly inside the user's browser without round-tripping to the server for DOM changes?\n(A) PHP\n(B) JavaScript\n(C) JSP\n(D) ASP.NET",
+          "marks": 1,
+          "answer": "Correct Answer: (B) JavaScript\nMarking Scheme: 1M.",
+          "hint": "Client-side scripting vs server-side."
+        },
+        {
+          "q": "Which SQL keyword sorts query results in descending order?",
+          "marks": 1,
+          "answer": "Answer: ORDER BY col DESC\nMarking Scheme: 1M.",
+          "hint": "Default is ASC."
+        },
+        {
+          "q": "In MySQL, if a table has 3 candidate keys and 1 is chosen as the Primary Key, how many Alternate Keys remain?",
+          "marks": 1,
+          "answer": "Answer: 2 Alternate Keys (Candidate Keys - 1 Primary Key).\nMarking Scheme: 1M.",
+          "hint": "Remaining candidate keys are Alternate Keys."
+        },
+        {
+          "q": "What does SELECT LENGTH('Kolkata'); return in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 7.\nMarking Scheme: 1M.",
+          "hint": "Counts characters."
+        },
+        {
+          "q": "In mysql.connector, which method closes an active cursor before closing the connection?",
+          "marks": 1,
+          "answer": "Answer: cur.close()\nMarking Scheme: 1M.",
+          "hint": "Frees cursor resources."
+        },
+        {
+          "q": "Assertion (A): Opening a file using with open('a.txt', 'r') as f: guarantees automatic file closure even when an exception occurs.\nReasoning (R): Context managers invoke __exit__() upon exiting the indented suite.\n(A) Both A and R true and R explains A\n(B) Both true, R does not explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "with handles cleanup deterministically."
+        },
+        {
+          "q": "Assertion (A): In SQL, WHERE Name = NULL returns rows where Name has missing values.\nReasoning (R): NULL denotes an unknown value and must be checked using IS NULL.\n(A) Both A and R true and R explains A\n(B) Both true, R does not explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "= NULL never evaluates true."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Trace the output:\n```python\nd = {'A': 10, 'B': 20}\ndef update_d(mp, k, v=5):\n    mp[k] = mp.get(k, 0) + v\n\nupdate_d(d, 'B')\nupdate_d(d, 'C', 15)\nprint(sorted(d.items()))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n[('A', 10), ('B', 25), ('C', 15)]\nTrace: Dict d mutates in-place (d['B']=25, d['C']=15), sorted(d.items()) sorts alphabetically by key.\nMarking Scheme: 1M mutability trace, 1M exact sorted list of tuples.",
+          "hint": "Dictionaries pass by object reference so in-place mutation affects caller d."
+        },
+        {
+          "q": "Fix TWO errors in this Stack function:\n```python\ndef PushItem(stk, item)\n    stk.push(item)\n    if len(stk) > 0:\n        print('Top =', stk[len(stk)])\n```",
+          "marks": 2,
+          "answer": "Fixed Code:\n```python\ndef PushItem(stk, item):\n    stk.append(item)\n    if len(stk) > 0:\n        print('Top =', stk[-1])\n```\nFixes: (1) Python lists have .append(), not .push() (plus missing :), (2) stk[len(stk)] raises IndexError — top element is stk[-1] (or stk[len(stk)-1]).\nMarking Scheme: 1M .append(), 1M stk[-1].",
+          "hint": "Last valid list index is len(stk) - 1."
+        },
+        {
+          "q": "Differentiate between SMTP and FTP protocols.",
+          "marks": 2,
+          "answer": "Answer:\n• SMTP (Simple Mail Transfer Protocol): Used to push/send outgoing emails between mail clients and mail servers (Port 25/587).\n• FTP (File Transfer Protocol): Used to upload and download files between client and server systems (Ports 20/21).\nMarking Scheme: 1M each.",
+          "hint": "Email delivery vs bulk file transfer."
+        },
+        {
+          "q": "What is an IPv4 address? State one valid and one invalid example with reason.",
+          "marks": 2,
+          "answer": "Answer:\nAn IPv4 address is a 32-bit dotted-decimal identifier separated into 4 octets (0–255), e.g., Valid: 192.168.1.10. Invalid: 192.300.1.5 (300 exceeds maximum byte value 255).\nMarking Scheme: 1M definition, 1M valid/invalid examples.",
+          "hint": "Each octet must lie in 0..255."
+        },
+        {
+          "q": "Differentiate between DDL and DML SQL commands with one example each.",
+          "marks": 2,
+          "answer": "Answer:\n• DDL (Data Definition Language): Defines/alters schema structure (CREATE TABLE, ALTER TABLE, DROP TABLE).\n• DML (Data Manipulation Language): Queries or updates table rows (INSERT, UPDATE, DELETE, SELECT).\nMarking Scheme: 1M definition + examples.",
+          "hint": "Schema vs Row Data."
+        },
+        {
+          "q": "Differentiate between text file and binary file storage in Python.",
+          "marks": 2,
+          "answer": "Answer:\n• Text file: Stores ASCII/Unicode characters with EOL translation (\\n), human-readable.\n• Binary file: Stores raw byte sequences with no character/EOL translation, faster and preserves exact Python types with pickle.\nMarking Scheme: 1M each.",
+          "hint": "Readable characters vs raw bytes."
+        },
+        {
+          "q": "Predict output:\n```python\ntry:\n    print(10 // 0)\nexcept ZeroDivisionError:\n    print('DivZero')\nfinally:\n    print('End')\n```",
+          "marks": 2,
+          "answer": "Exact Output:\nDivZero\nEnd\nMarking Scheme: 1M per line.",
+          "hint": "finally executes even after catching ZeroDivisionError."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write a Python function count_word_the() that reads 'essay.txt' and counts case-insensitive exact whole-word occurrences of 'the' (ignoring 'there', 'then').",
+          "marks": 3,
+          "answer": "```python\ndef count_word_the():\n    cnt = 0\n    with open('essay.txt', 'r', encoding='utf-8') as f:\n        for word in f.read().split():\n            if word.strip(\".,!?;:'\").lower() == 'the':\n                cnt += 1\n    print(\"Exact 'the' count:\", cnt)\n```\nMarking Scheme: 1M file read, 1M tokenization + stripping, 1M exact comparison + count.",
+          "hint": "Avoid text.count('the') since it matches 'there'!"
+        },
+        {
+          "q": "Write Stack helper functions Push_Greater_100(stk, items) (for dict items = {'Pen': 20, 'Watch': 1200, 'Bag': 850}) pushing item names priced > 100, and Pop_Show(stk) printing them LIFO.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Greater_100(stk, items):\n    for name, price in items.items():\n        if price > 100:\n            stk.append(name)\n\ndef Pop_Show(stk):\n    if not stk:\n        print('Empty')\n    while stk:\n        print(stk.pop())\n```\nMarking Scheme: 1.5M dict loop & push, 1.5M LIFO pop.",
+          "hint": "Only push keys where price > 100."
+        },
+        {
+          "q": "Trace the exact output:\n```python\ndef alter(lst):\n    res = []\n    for i in range(len(lst)):\n        if i % 2 == 0:\n            res.append(lst[i] + 5)\n        else:\n            res.append(lst[i] * 2)\n    return res\n\nprint(alter([3, 4, 7, 8]))\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n[8, 8, 12, 16]\nTrace: i=0 -> 3+5=8; i=1 -> 4*2=8; i=2 -> 7+5=12; i=3 -> 8*2=16.\nMarking Scheme: 3M (or 0.75M per element trace).",
+          "hint": "Notice index parity (i), not value parity!"
+        },
+        {
+          "q": "Given CUSTOMER(CID, CName, City, Spend): (1,'Dev','Delhi',9000), (2,'Ira','Mumbai',12000), (3,'Roy','Delhi',6000), (4,'Nia','Pune',12000). Write outputs:\n(i) SELECT City, SUM(Spend) FROM CUSTOMER GROUP BY City;\n(ii) SELECT CName FROM CUSTOMER ORDER BY Spend DESC, CName ASC LIMIT 2;\n(iii) SELECT MAX(Spend) - MIN(Spend) FROM CUSTOMER;",
+          "marks": 3,
+          "answer": "Outputs:\n(i)\nDelhi | 15000\nMumbai | 12000\nPune | 12000\n(ii)\nIra\nNia\n(iii)\n6000 (12000 - 6000)\nMarking Scheme: 1M each.",
+          "hint": "Tie on Spend=12000 resolves alphabetically (Ira before Nia)."
+        },
+        {
+          "q": "Define: (a) Bandwidth, (b) MAC Address, and (c) DNS.",
+          "marks": 3,
+          "answer": "Definitions:\n(a) Bandwidth: Maximum data transfer rate of a communication channel (bps/Mbps/Gbps).\n(b) MAC Address: Permanent 48-bit hexadecimal physical hardware address burned into a NIC (XX:XX:XX:XX:XX:XX).\n(c) DNS: Domain Name System translating human-readable hostnames (google.com) into numeric IP addresses.\nMarking Scheme: 1M each.",
+          "hint": "Rate, physical NIC ID, hostname-to-IP translator."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write a function search_employee_bin(target_id) reading 'staff.dat' (dict records {'eno': int, 'ename': str, 'sal': float}) and printing matching employee details or a helpful not-found message.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef search_employee_bin(target_id):\n    found = False\n    try:\n        with open('staff.dat', 'rb') as f:\n            while True:\n                try:\n                    rec = pickle.load(f)\n                    if rec['eno'] == target_id:\n                        print(f\"Found -> {rec['ename']} (Rs.{rec['sal']})\")\n                        found = True\n                        break\n                except EOFError:\n                    break\n        if not found:\n            print('Employee ID not found.')\n    except FileNotFoundError:\n        print(\"'staff.dat' missing.\")\n```\nMarking Scheme: 1M binary open, 1.5M EOFError loop, 1.5M key match + guards.",
+          "hint": "Handle both EOFError and FileNotFoundError."
+        },
+        {
+          "q": "Consider table CLUB (CoachID INT PRIMARY KEY, CoachName VARCHAR(25), Sports VARCHAR(15), Pay INT). Write SQL queries:\n(i) Show coaches teaching 'Swimming' or 'Karate'.\n(ii) Count coaches per sport where count > 1.\n(iii) Show total pay for 'Tennis' coaches.\n(iv) Delete coaches with Pay < 10000.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM CLUB WHERE Sports IN ('Swimming', 'Karate');\n-- (ii)\nSELECT Sports, COUNT(*) FROM CLUB GROUP BY Sports HAVING COUNT(*) > 1;\n-- (iii)\nSELECT SUM(Pay) FROM CLUB WHERE Sports = 'Tennis';\n-- (iv)\nDELETE FROM CLUB WHERE Pay < 10000;\n```\nMarking Scheme: 1M each.",
+          "hint": "Group filtering always requires HAVING."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Apex University has 4 wings: Admin (20 PCs), CS_Lab (110 PCs), Library (15 PCs), Hostel (35 PCs). Distances: Admin-CS_Lab 50m, CS_Lab-Library 75m, Library-Hostel 130m, Admin-Hostel 110m.\n(i) Recommend the Server block.\n(ii) Propose minimum-cable layout.\n(iii) Suggest Switch & Repeater placement.\n(iv) Recommend an effective topology inside CS_Lab.\n(v) Which wireless technology enables high-speed short-range campus hotspots (~100m)?",
+          "marks": 5,
+          "answer": "Answers:\n(i) CS_Lab (110 computers — highest traffic node).\n(ii) Star centered at CS_Lab via CS_Lab–Admin (50m), Admin–Hostel (110m) or Library–Hostel (130m): Admin–CS_Lab (50m) + CS_Lab–Library (75m) + Library–Hostel (130m) = 255m or Admin–Hostel (110m) giving 50 + 75 + 110 = 235m!\n(iii) Switch in all 4 wings; Repeater on links > 100m (Admin–Hostel 110m).\n(iv) Star topology.\n(v) Wi-Fi (IEEE 802.11).\nMarking Scheme: 1M each.",
+          "hint": "Check MST edges carefully: 50 + 75 + 110 = 235m."
+        },
+        {
+          "q": "Write Python functions for 'orders.csv' ([OrderID, Customer, Amount]):\n1. save_orders(orders_list) – writes header and records with newline=''.\n2. connect_and_sync() – reads 'orders.csv' and inserts all rows into MySQL table ORDERS in retail_db safely with executemany() or %s loop + commit().",
+          "marks": 5,
+          "answer": "```python\nimport csv\nimport mysql.connector as mc\n\ndef save_orders(orders_list):\n    with open('orders.csv', 'w', newline='', encoding='utf-8') as f:\n        w = csv.writer(f)\n        w.writerow(['OrderID', 'Customer', 'Amount'])\n        w.writerows(orders_list)\n\ndef connect_and_sync():\n    con = mc.connect(host='localhost', user='root', password='password', database='retail_db')\n    try:\n        cur = con.cursor()\n        with open('orders.csv', 'r', newline='', encoding='utf-8') as f:\n            rd = csv.reader(f)\n            next(rd, None)\n            for oid, cust, amt in rd:\n                cur.execute('INSERT INTO ORDERS VALUES (%s, %s, %s)', (int(oid), cust, float(amt)))\n        con.commit()\n        print('Orders synced to MySQL.')\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 2M CSV writer, 3M CSV->MySQL parameterized insert & commit.",
+          "hint": "Convert numeric columns cleanly before inserting into MySQL."
+        },
+        {
+          "q": "Consider AUTHOR(AID, AName) and BOOK(BID, Title, AID, Price):\nWrite SQL queries:\n(i) Display Title, AName, and Price for all books.\n(ii) Find books costing between 400 and 900.\n(iii) Display total books written by each author (AName, BookCount).\n(iv) Update Price by +100 for books authored by 'Premchand' (using subquery or multi-table join).\n(v) Display books sorted by Price DESC.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT B.Title, A.AName, B.Price FROM BOOK B JOIN AUTHOR A ON B.AID = A.AID;\n-- (ii)\nSELECT Title, Price FROM BOOK WHERE Price BETWEEN 400 AND 900;\n-- (iii)\nSELECT A.AName, COUNT(B.BID) AS BookCount FROM AUTHOR A LEFT JOIN BOOK B ON A.AID = B.AID GROUP BY A.AName;\n-- (iv)\nUPDATE BOOK SET Price = Price + 100 WHERE AID IN (SELECT AID FROM AUTHOR WHERE AName = 'Premchand');\n-- (v)\nSELECT Title, Price FROM BOOK ORDER BY Price DESC;\n```\nMarking Scheme: 1M each.",
+          "hint": "Use subquery WHERE AID IN (...) in UPDATE when filtering by another table."
+        }
+      ]
+    }
+  ]
+}

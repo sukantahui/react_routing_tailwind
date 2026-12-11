@@ -15,8 +15,8 @@ const PrintButton = ({ targetId, title, organizationDetails = {} }) => {
       // Clone the content
       const content = targetElement.cloneNode(true);
       
-      // Remove interactive elements for print
-      const interactiveElements = content.querySelectorAll('button, .no-print, .answer-content');
+      // Remove interactive & screen-only elements (buttons, hints, answers) for print
+      const interactiveElements = content.querySelectorAll('button, .no-print, .answer-content, .question-hint');
       interactiveElements.forEach(el => el.remove());
       
       // Create print window

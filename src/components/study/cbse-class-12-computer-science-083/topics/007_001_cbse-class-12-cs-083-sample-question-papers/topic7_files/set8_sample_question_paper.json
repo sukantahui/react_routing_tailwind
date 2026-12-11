@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-SQP-08",
+  "title": "CBSE Class XII CS (083) Sample Question Paper 8 (70 Marks): Delhi Public School (DPS) Model Paper",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "Stack Applications, Web Protocols, Exception Handling, SQL & Connectivity",
+  "instructions": [
+    "This CBSE Class XII Computer Science (083) Sample Question Paper contains 35 compulsory questions divided into 5 Sections (A, B, C, D, and E) totaling 70 Marks (Time: 3 Hours).",
+    "Section A consists of 18 Objective / Assertion-Reasoning questions (1 mark each = 18 Marks).",
+    "Section B consists of 7 Very Short Answer questions (2 marks each = 14 Marks).",
+    "Section C consists of 5 Short Answer questions (3 marks each = 15 Marks).",
+    "Section D consists of 2 Case/Application-Based Short Programming questions (4 marks each = 8 Marks).",
+    "Section E consists of 3 Long Answer questions on Database/SQL, Computer Networks Case Study, and Binary/CSV/Connectivity (5 marks each = 15 Marks).",
+    "All programming questions are to be answered using Python Language only."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "What does print(list('ABC') == ['A', 'B', 'C']) evaluate to?",
+          "marks": 1,
+          "answer": "Answer: True.\nMarking Scheme: 1M.",
+          "hint": "list(str) splits into character list."
+        },
+        {
+          "q": "Which operator checks if substring 'Py' exists inside 'PyCS'?",
+          "marks": 1,
+          "answer": "Answer: in membership operator ('Py' in 'PyCS').\nMarking Scheme: 1M.",
+          "hint": "Returns boolean."
+        },
+        {
+          "q": "Output of print(5 // 2, -5 // 2)?",
+          "marks": 1,
+          "answer": "Answer: 2 -3 (floor division rounds toward negative infinity).\nMarking Scheme: 1M.",
+          "hint": "-2.5 floors to -3."
+        },
+        {
+          "q": "Which function removes whitespace ONLY from the right side of a string?",
+          "marks": 1,
+          "answer": "Answer: s.rstrip().\nMarking Scheme: 1M.",
+          "hint": "Preserves leading indentation."
+        },
+        {
+          "q": "What does f.seek(0, 0) return?",
+          "marks": 1,
+          "answer": "Answer: 0 (new byte position in Python 3).\nMarking Scheme: 1M.",
+          "hint": "seek() returns new offset integer."
+        },
+        {
+          "q": "Which module helps safely check file existence before deleting/replacing?",
+          "marks": 1,
+          "answer": "Answer: os (os.path.exists(), os.replace()).\nMarking Scheme: 1M.",
+          "hint": "Standard library os."
+        },
+        {
+          "q": "In csv.writer(f, delimiter='\\t'), what separates adjacent fields?",
+          "marks": 1,
+          "answer": "Answer: Horizontal Tab character (TSV format).\nMarking Scheme: 1M.",
+          "hint": "Custom tab delimiter."
+        },
+        {
+          "q": "When does NameError occur in Python?",
+          "marks": 1,
+          "answer": "Answer: Accessing a variable or function name not defined in any enclosing/global/built-in scope.\nMarking Scheme: 1M.",
+          "hint": "Undeclared identifier or typo."
+        },
+        {
+          "q": "Can two separate stacks be stored inside two independent Python lists S1 = [] and S2 = []?",
+          "marks": 1,
+          "answer": "Answer: Yes, any list managed via append()/pop() acts as an independent stack.\nMarking Scheme: 1M.",
+          "hint": "Modular stack design."
+        },
+        {
+          "q": "Which wireless standard provides very short-range (~10 cm) contactless tap payments?\n(A) Wi-Fi\n(B) NFC\n(C) WiMAX\n(D) Infrared",
+          "marks": 1,
+          "answer": "Correct Answer: (B) NFC (Near Field Communication).\nMarking Scheme: 1M.",
+          "hint": "Short-range inductive coupling."
+        },
+        {
+          "q": "What is the full form of FTP and SSH?",
+          "marks": 1,
+          "answer": "Answer: File Transfer Protocol and Secure Shell.\nMarking Scheme: 1M.",
+          "hint": "File transfer & encrypted shell."
+        },
+        {
+          "q": "Which web browser feature stores static HTML/images locally to speed up repeat page visits?",
+          "marks": 1,
+          "answer": "Answer: Browser Cache.\nMarking Scheme: 1M.",
+          "hint": "Reduces redundant downloads."
+        },
+        {
+          "q": "Which SQL aggregate ignores NULL values when averaging numeric rows?",
+          "marks": 1,
+          "answer": "Answer: AVG(col) (denominator counts only non-NULL entries).\nMarking Scheme: 1M.",
+          "hint": "Does not treat NULL as zero!"
+        },
+        {
+          "q": "What is the output of SELECT SUBSTRING('COMPUTER', -4, 3); in MySQL?",
+          "marks": 1,
+          "answer": "Answer: UTE (4th from end is 'U', length 3 = 'UTE').\nMarking Scheme: 1M.",
+          "hint": "Negative offset counts from right in MySQL."
+        },
+        {
+          "q": "Which keyword restricts rows matching NULL strictly?",
+          "marks": 1,
+          "answer": "Answer: IS NULL.\nMarking Scheme: 1M.",
+          "hint": "Never = NULL."
+        },
+        {
+          "q": "In mysql.connector, which call actually executes SQL commands over the connection?",
+          "marks": 1,
+          "answer": "Answer: cur.execute(query).\nMarking Scheme: 1M.",
+          "hint": "Executed via cursor."
+        },
+        {
+          "q": "Assertion (A): int('45.6') raises ValueError directly in Python.\nReasoning (R): int() expects an integer base-10 string without a decimal point; float strings require int(float('45.6')).\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Parse as float first if decimal exists."
+        },
+        {
+          "q": "Assertion (A): SQL HAVING can reference non-aggregated columns absent from GROUP BY.\nReasoning (R): HAVING evaluates conditions per summarized group.\n(A) Both A and R true and R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (HAVING applies to group columns/aggregates).\nMarking Scheme: 1M.",
+          "hint": "Filter row columns in WHERE, group aggregates in HAVING."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef rotate(lst, k=1):\n    for _ in range(k):\n        lst.insert(0, lst.pop())\n    return lst\n\nprint(rotate([10, 20, 30, 40], 2))\n```",
+          "marks": 2,
+          "answer": "Exact Output:\n[30, 40, 10, 20]\nTrace: Shift 1 -> [40, 10, 20, 30]; Shift 2 -> [30, 40, 10, 20].\nMarking Scheme: 2M.",
+          "hint": "Right circular rotation by 2 steps."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\nfile = open('notes.txt', 'r')\ntext = file.reads()\nfile.closed()\n```",
+          "marks": 2,
+          "answer": "Fixed:\n```python\nfile = open('notes.txt', 'r')\ntext = file.read()\nfile.close()\n```\nFixes: reads() -> read(), and closed() -> close() (closed is a boolean attribute, not a method!).\nMarking Scheme: 1M each.",
+          "hint": "Verify exact file method names."
+        },
+        {
+          "q": "Compare Telnet vs SSH remote login protocols (2 points).",
+          "marks": 2,
+          "answer": "• Encryption: Telnet sends commands and passwords in plain text; SSH encrypts all session traffic.\n• Ports: Telnet uses port 23; SSH uses port 22.\nMarking Scheme: 1M each.",
+          "hint": "Encrypted vs unencrypted terminal access."
+        },
+        {
+          "q": "What is a Modem? Explain Modulation and Demodulation briefly.",
+          "marks": 2,
+          "answer": "Modem = Modulator-Demodulator.\n• Modulation converts outgoing digital bits from a computer into analog carrier signals over phone/coax lines.\n• Demodulation reconstructs incoming analog waveforms back into digital binary data.\nMarking Scheme: 1M each.",
+          "hint": "Digital <-> Analog bridge."
+        },
+        {
+          "q": "Differentiate between WHERE and HAVING clauses in SQL.",
+          "marks": 2,
+          "answer": "• WHERE filters individual table rows BEFORE GROUP BY (cannot use SUM/COUNT/AVG).\n• HAVING filters grouped rows AFTER GROUP BY (supports aggregate functions).\nMarking Scheme: 1M each.",
+          "hint": "Row-level vs Group-level filtering."
+        },
+        {
+          "q": "What is CURDATE() vs NOW() in MySQL?",
+          "marks": 2,
+          "answer": "• CURDATE() returns only current date (YYYY-MM-DD).\n• NOW() returns both current date and time (YYYY-MM-DD HH:MM:SS).\nMarking Scheme: 1M each.",
+          "hint": "Date only vs full timestamp."
+        },
+        {
+          "q": "Explain the purpose of try ... except ZeroDivisionError as err: in interactive input code.",
+          "marks": 2,
+          "answer": "Answer: Intercepts division by zero cleanly, binds error info to err, prints a user-friendly message without crashing the application, and lets execution continue.\nMarking Scheme: 2M.",
+          "hint": "Safe error interception with exception message access."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write vowel_hash_print() reading 'quotes.txt' and replacing every multiple-space gap with a single '#' while printing words containing at least 3 vowels.",
+          "marks": 3,
+          "answer": "```python\ndef vowel_hash_print():\n    with open('quotes.txt', 'r', encoding='utf-8') as f:\n        words = f.read().split()\n    print('#'.join(words))\n    heavy = [w for w in words if sum(1 for c in w.lower() if c in 'aeiou') >= 3]\n    print('3+ vowel words:', heavy)\n```\nMarking Scheme: 1M split() normalization, 1M '#'.join(), 1M >=3 vowel word filter.",
+          "hint": "split() without args collapses arbitrary runs of whitespace."
+        },
+        {
+          "q": "Write Stack functions Push_Vowel_Char(stk, s) and Reverse_Vowels(stk) to extract and reverse only vowels inside string s (e.g. 'Computer' -> 'ueo').",
+          "marks": 3,
+          "answer": "```python\ndef Push_Vowel_Char(stk, s):\n    for ch in s:\n        if ch.lower() in 'aeiou':\n            stk.append(ch)\n\ndef Reverse_Vowels(stk):\n    rev = ''\n    while stk:\n        rev += stk.pop()\n    return rev\n\nstk = []\nPush_Vowel_Char(stk, 'Computer')\nprint(Reverse_Vowels(stk))\n```\nOutput: ueo\nMarking Scheme: 1.5M push filter, 1.5M LIFO string reconstruction.",
+          "hint": "LIFO naturally reverses vowel sequence."
+        },
+        {
+          "q": "Predict output:\n```python\nL = [1, 2, 3, 4]\nS = [x for x in L if x % 2 == 0]\nS.extend([10, 20])\nprint(S.pop(1), S)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n4 [2, 10, 20]\nTrace: S = [2, 4], after extend S = [2, 4, 10, 20]. S.pop(1) removes index 1 (4), leaving [2, 10, 20].\nMarking Scheme: 1.5M popped value 4, 1.5M remaining list.",
+          "hint": "pop(1) takes index, not value."
+        },
+        {
+          "q": "Table GARMENT (GCode, Description, Price, FCode): (101,'Shirt',1200,'F01'), (102,'Jeans',2200,'F02'), (103,'Jacket',3500,'F01'), (104,'Kurta',1500,'F03').\nOutputs:\n(i) SELECT FCode, COUNT(*), MAX(Price) FROM GARMENT GROUP BY FCode;\n(ii) SELECT Description FROM GARMENT WHERE GCode BETWEEN 102 AND 104 AND Price < 2500;\n(iii) SELECT AVG(Price) FROM GARMENT;",
+          "marks": 3,
+          "answer": "(i)\nF01 | 2 | 3500\nF02 | 1 | 2200\nF03 | 1 | 1500\n(ii)\nJeans\nKurta\n(iii)\n2100.0  ((1200+2200+3500+1500)/4)\nMarking Scheme: 1M each.",
+          "hint": "8400 / 4 = 2100.0."
+        },
+        {
+          "q": "Define: (a) Cookie, (b) Web Cache, and (c) HTTPS Digital Certificate.",
+          "marks": 3,
+          "answer": "• Cookie: Small server-issued key-value state file stored by the browser.\n• Web Cache: Local/proxy temporary copy of static resources speeding up future loads.\n• Digital Certificate: Verified cryptographic credential issued by a CA confirming server identity for TLS/HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "State storage, local speed copy, CA identity proof."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write Python functions for binary file 'players.dat' ([PID, Name, Sport, Score]): add_players() and count_sport_above(sport_name, min_score) returning matching player count.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef add_players(records):\n    with open('players.dat', 'ab') as f:\n        for r in records:\n            pickle.dump(r, f)\n\ndef count_sport_above(sport_name, min_score):\n    cnt = 0\n    try:\n        with open('players.dat', 'rb') as f:\n            while True:\n                try:\n                    pid, name, sport, sc = pickle.load(f)\n                    if sport.strip().lower() == sport_name.lower() and sc >= min_score:\n                        print(pid, name, sc)\n                        cnt += 1\n                except EOFError:\n                    break\n    except FileNotFoundError:\n        print('Missing players.dat')\n    return cnt\n```\nMarking Scheme: 1.5M writer, 2.5M reader + EOFError + case-insensitive filter.",
+          "hint": "Always catch both FileNotFoundError and EOFError."
+        },
+        {
+          "q": "Write SQL queries for TICKET (TID INT PRIMARY KEY, PassName VARCHAR(25), Class VARCHAR(10), Fare INT, TravelDate DATE):\n(i) Show 'AC1' or 'AC2' passengers paying Fare > 2000.\n(ii) Total fare revenue collected per Class.\n(iii) Display passengers booked in October 2026 (MONTH(TravelDate) = 10).\n(iv) Increase Fare by 100 for 'Sleeper'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT PassName, Class, Fare FROM TICKET WHERE Class IN ('AC1', 'AC2') AND Fare > 2000;\n-- (ii)\nSELECT Class, SUM(Fare) AS TotalRevenue FROM TICKET GROUP BY Class;\n-- (iii)\nSELECT PassName, TravelDate FROM TICKET WHERE YEAR(TravelDate) = 2026 AND MONTH(TravelDate) = 10;\n-- (iv)\nUPDATE TICKET SET Fare = Fare + 100 WHERE Class = 'Sleeper';\n```\nMarking Scheme: 1M each.",
+          "hint": "YEAR() + MONTH() cleanly targets October 2026."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "DPS Education Trust has 4 wings: Junior (20 PCs), Senior (115 PCs), Library (25 PCs), Accounts (15 PCs). Distances: Senior-Library 40m, Library-Accounts 35m, Accounts-Junior 110m, Senior-Junior 90m.\n(i) Recommend Server Wing.\n(ii) Propose shortest wired layout & total length.\n(iii) Switch & Repeater placement.\n(iv) Suggest high-bandwidth wireless link for school branches 40 km apart across plains.\n(v) Mention one security device + one protocol for safe parent payment portal.",
+          "marks": 5,
+          "answer": "(i) Senior (115 PCs).\n(ii) Senior–Library (40m) + Library–Accounts (35m) + Senior–Junior (90m) = 165m (note: Senior-Junior 90m beats Accounts-Junior 110m!).\n(iii) Switch in every wing; no Repeater required (90m < 100m).\n(iv) Radio/Microwave Link (or Leased WAN).\n(v) Hardware/Network Firewall + HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Star branch from Senior-Junior (90m) saves 20m AND skips a Repeater!"
+        },
+        {
+          "q": "Write Python–MySQL report function display_low_balance_accounts(limit=5000) reading ACCOUNTS(AccNo, Name, Balance) in bank_db safely via %s, listing low-balance accounts sorted ascending, and updating Status = 'LOW' for those rows with commit().",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef display_low_balance_accounts(limit=5000):\n    con = mc.connect(host='localhost', user='root', password='password', database='bank_db')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT AccNo, Name, Balance FROM ACCOUNTS WHERE Balance < %s ORDER BY Balance ASC', (limit,))\n        rows = cur.fetchall()\n        for acc, nm, bal in rows:\n            print(f'{acc} | {nm} | Rs.{bal}')\n        cur.execute(\"UPDATE ACCOUNTS SET Status = 'LOW' WHERE Balance < %s\", (limit,))\n        con.commit()\n        print(f'Flagged {cur.rowcount} low-balance account(s).')\n        cur.close()\n    finally:\n        if con.is_connected():\n            con.close()\n```\nMarking Scheme: 1M connect/close, 2M parameterized SELECT + print, 2M parameterized UPDATE + commit + rowcount.",
+          "hint": "Commit after executing the status update."
+        },
+        {
+          "q": "Consider COURSE(CID, CName, Fee) and ENROLL(EID, StudName, CID, Year):\n(i) Display StudName, CName, and Fee.\n(ii) Count enrollments per course (CName, TotalStud).\n(iii) Find total fee revenue generated in Year = 2026.\n(iv) List courses with zero enrolled students.\n(v) Show students enrolled in courses costing >= 10000.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT E.StudName, C.CName, C.Fee FROM ENROLL E JOIN COURSE C ON E.CID = C.CID;\n-- (ii)\nSELECT C.CName, COUNT(E.EID) AS TotalStud FROM COURSE C LEFT JOIN ENROLL E ON C.CID = E.CID GROUP BY C.CName;\n-- (iii)\nSELECT SUM(C.Fee) AS Revenue2026 FROM ENROLL E JOIN COURSE C ON E.CID = C.CID WHERE E.Year = 2026;\n-- (iv)\nSELECT C.CName FROM COURSE C LEFT JOIN ENROLL E ON C.CID = E.CID WHERE E.EID IS NULL;\n-- (v)\nSELECT E.StudName, C.CName FROM ENROLL E JOIN COURSE C ON E.CID = C.CID WHERE C.Fee >= 10000;\n```\nMarking Scheme: 1M each.",
+          "hint": "LEFT JOIN ... WHERE E.EID IS NULL catches empty courses cleanly."
+        }
+      ]
+    }
+  ]
+}
