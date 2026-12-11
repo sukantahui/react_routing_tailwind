@@ -191,6 +191,153 @@ const findLCA = (root, n1, n2) => {
   return root;
 };
 
+// Strict BST Property Check (left < root < right everywhere)
+const checkIsValidBST = (root, min = -Infinity, max = Infinity) => {
+  if (!root) return true;
+  if (root.value <= min || root.value >= max) return false;
+  return checkIsValidBST(root.left, min, root.value) && checkIsValidBST(root.right, root.value, max);
+};
+
+// Balance Factor = Height(Left) - Height(Right)
+const getBalanceFactor = (node) => {
+  if (!node) return 0;
+  return getTreeHeight(node.left) - getTreeHeight(node.right);
+};
+
+// Diameter (longest path between any two nodes in edges) + node values on that path
+const computeDiameterAndPath = (root) => {
+  let best = { edges: 0, nodes: [] };
+  const dfs = (node) => {
+    if (!node) return { height: 0, downPath: [] };
+    const L = dfs(node.left);
+    const R = dfs(node.right);
+    const throughEdges = L.height + R.height;
+    if (throughEdges >= best.edges) {
+      best = {
+        edges: throughEdges,
+        nodes: [...[...L.downPath].reverse(), node.value, ...R.downPath],
+      };
+    }
+    if (L.height >= R.height) {
+      return { height: 1 + L.height, downPath: [node.value, ...L.downPath] };
+    }
+    return { height: 1 + R.height, downPath: [node.value, ...R.downPath] };
+  };
+  if (root) dfs(root);
+  return best;
+};
+
+// Preorder '#' Null-Marker Serialization & Deserialization
+const serializePreorder = (root) => {
+  const out = [];
+  const walk = (n) => {
+    if (!n) {
+      out.push("#");
+      return;
+    }
+    out.push(String(n.value));
+    walk(n.left);
+    walk(n.right);
+  };
+  walk(root);
+  return out.join(", ");
+};
+
+const deserializePreorder = (text) => {
+  const tokens = text
+    .split(/[\s,]+/)
+    .map((t) => t.trim())
+    .filter(Boolean);
+  if (tokens.length === 0) return { tree: null, error: "Empty token stream" };
+  let idx = 0;
+  const build = () => {
+    if (idx >= tokens.length) return null;
+    const tok = tokens[idx++];
+    if (tok === "#" || tok.toLowerCase() === "null") return null;
+    const num = parseInt(tok, 10);
+    if (isNaN(num)) throw new Error(`Invalid token "${tok}"`);
+    const node = new TreeNode(num);
+    node.left = build();
+    node.right = build();
+    return node;
+  };
+  try {
+    const tree = build();
+    return { tree, error: null };
+  } catch (e) {
+    return { tree: null, error: e.message };
+  }
+};
+
+// Pure Immutable AVL Rotations
+const rotateRight = (y) => {
+  const x = y.left;
+  const T2 = x.right;
+  return new TreeNode(x.value, x.left, new TreeNode(y.value, T2, y.right));
+};
+
+const rotateLeft = (x) => {
+  const y = x.right;
+  const T2 = y.left;
+  return new TreeNode(y.value, new TreeNode(x.value, x.left, T2), y.right);
+};
+
+const rebalanceAVLNode = (node) => {
+  const bf = getBalanceFactor(node);
+  if (bf > 1) {
+    if (getBalanceFactor(node.left) < 0) {
+      // LR
+      const newLeft = rotateLeft(node.left);
+      return rotateRight(new TreeNode(node.value, newLeft, node.right));
+    }
+    // LL
+    return rotateRight(node);
+  }
+  if (bf < -1) {
+    if (getBalanceFactor(node.right) > 0) {
+      // RL
+      const newRight = rotateRight(node.right);
+      return rotateLeft(new TreeNode(node.value, node.left, newRight));
+    }
+    // RR
+    return rotateLeft(node);
+  }
+  return node;
+};
+
+const insertAVL = (root, value) => {
+  if (!root) return new TreeNode(value);
+  if (value < root.value) {
+    return rebalanceAVLNode(new TreeNode(root.value, insertAVL(root.left, value), root.right));
+  }
+  if (value > root.value) {
+    return rebalanceAVLNode(new TreeNode(root.value, root.left, insertAVL(root.right, value)));
+  }
+  return root;
+};
+
+const deleteAVL = (root, value, strategy = "successor") => {
+  if (!root) return null;
+  let updated;
+  if (value < root.value) {
+    updated = new TreeNode(root.value, deleteAVL(root.left, value, strategy), root.right);
+  } else if (value > root.value) {
+    updated = new TreeNode(root.value, root.left, deleteAVL(root.right, value, strategy));
+  } else {
+    if (!root.left && !root.right) return null;
+    if (!root.left) return root.right;
+    if (!root.right) return root.left;
+    if (strategy === "predecessor") {
+      const pred = findMax(root.left);
+      updated = new TreeNode(pred.value, deleteAVL(root.left, pred.value, strategy), root.right);
+    } else {
+      const succ = findMin(root.right);
+      updated = new TreeNode(succ.value, root.left, deleteAVL(root.right, succ.value, strategy));
+    }
+  }
+  return rebalanceAVLNode(updated);
+};
+
 // Presets (including user batch preset)
 const PRESETS = {
   balanced: { label: "Balanced BST (7)", data: [50, 25, 75, 12, 37, 62, 87] },
@@ -306,6 +453,42 @@ const TASK_RULES = {
     ],
     timeComplexity: "O(log N) Avg",
     spaceComplexity: "O(1) Iterative",
+  },
+  successor: {
+    title: "BST Inorder Successor",
+    badge: "O(h) Time · O(1) Space",
+    invariants: "Smallest key strictly greater than target (the next node in sorted Inorder traversal).",
+    steps: [
+      { step: 1, title: "Locate Target & Track Left Turns", desc: "Search from root; whenever target < curr, save curr as ancestor candidate." },
+      { step: 2, title: "Case 1 (Right Subtree Exists)", desc: "Step 1x into target.right, then walk leftmost until left === NULL." },
+      { step: 3, title: "Case 2 (No Right Subtree)", desc: "Return the deepest saved left-turn ancestor (or NULL if target is max)." },
+    ],
+    timeComplexity: "O(h) = O(log N) Avg | O(N) Skewed",
+    spaceComplexity: "O(1) Iterative",
+  },
+  predecessor: {
+    title: "BST Inorder Predecessor",
+    badge: "O(h) Time · O(1) Space",
+    invariants: "Largest key strictly smaller than target (the previous node in sorted Inorder traversal).",
+    steps: [
+      { step: 1, title: "Locate Target & Track Right Turns", desc: "Search from root; whenever target > curr, save curr as ancestor candidate." },
+      { step: 2, title: "Case 1 (Left Subtree Exists)", desc: "Step 1x into target.left, then walk rightmost until right === NULL." },
+      { step: 3, title: "Case 2 (No Left Subtree)", desc: "Return the deepest saved right-turn ancestor (or NULL if target is min)." },
+    ],
+    timeComplexity: "O(h) = O(log N) Avg | O(N) Skewed",
+    spaceComplexity: "O(1) Iterative",
+  },
+  update: {
+    title: "BST Safe Key Update",
+    badge: "Delete + Insert · O(h)",
+    invariants: "Never overwrite node->val directly if it violates left < node < right!",
+    steps: [
+      { step: 1, title: "Verify Old & New Keys", desc: "Ensure oldKey exists in BST and newKey is not already a duplicate." },
+      { step: 2, title: "Phase 1: Delete Old Key", desc: "Remove oldKey cleanly using 3-case BST deletion." },
+      { step: 3, title: "Phase 2: Insert New Key", desc: "Insert newKey into its true sorted BST position." },
+    ],
+    timeComplexity: "O(h) Avg | O(N) Worst",
+    spaceComplexity: "O(h) Stack",
   },
 };
 
@@ -810,6 +993,1000 @@ const generateAnimatedDeleteSteps = (initialTree, val, strategy = "successor") =
   }
 };
 
+// Inorder Successor Search Step Generator (Covers Right Subtree, Left-Turn Ancestor, and Max Node)
+const generateAnimatedSuccessorSteps = (initialTree, val) => {
+  const steps = [];
+  if (!initialTree) {
+    steps.push({
+      title: "Empty Tree",
+      tree: null,
+      activeNode: null,
+      highlightedPath: [],
+      targetVal: val,
+      message: "Tree is empty (root == NULL). Cannot find Inorder Successor.",
+      cCode: `if (root == NULL) return NULL;`,
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  const inorderList = getInOrder(initialTree);
+  const searchPath = [];
+  let curr = initialTree;
+  let ancestorCandidate = null;
+  let targetNode = null;
+
+  steps.push({
+    title: `Inorder Successor of ${val}: Start at Root`,
+    tree: cloneTree(initialTree),
+    activeNode: initialTree.value,
+    highlightedPath: [],
+    targetVal: val,
+    comparisonText: `Start @ ${initialTree.value}`,
+    message: `Goal: Find the smallest node strictly greater than ${val}. Begin at Root (${initialTree.value}); candidate = NULL.`,
+    cCode: `TreeNode *succ = NULL, *curr = root;`,
+    successorMeta: {
+      phase: "Phase 1: Locate Target & Track Left Turns",
+      candidate: null,
+      inorder: inorderList,
+      target: val,
+      foundSucc: null,
+    },
+  });
+
+  while (curr) {
+    searchPath.push(curr.value);
+
+    if (val === curr.value) {
+      targetNode = curr;
+      break;
+    }
+
+    if (val < curr.value) {
+      ancestorCandidate = curr;
+      steps.push({
+        title: `${val} < ${curr.value}: Save Candidate & Go Left`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        isSuccessorNode: curr.value,
+        highlightedPath: [...searchPath],
+        targetVal: val,
+        comparisonText: `${val} < ${curr.value} · Save ${curr.value}`,
+        message: `Since ${val} < ${curr.value}, ${curr.value} is greater than ${val}! Save ${curr.value} as candidate successor and branch LEFT.`,
+        cCode: `succ = curr; // Candidate = ${curr.value}\ncurr = curr->left;`,
+        successorMeta: {
+          phase: "Phase 1: Left Turn (Candidate Saved)",
+          candidate: curr.value,
+          inorder: inorderList,
+          target: val,
+          foundSucc: null,
+        },
+      });
+      curr = curr.left;
+    } else {
+      steps.push({
+        title: `${val} > ${curr.value}: Branch Right`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        isSuccessorNode: ancestorCandidate ? ancestorCandidate.value : null,
+        highlightedPath: [...searchPath],
+        targetVal: val,
+        comparisonText: `${val} > ${curr.value} → Right`,
+        message: `Since ${val} > ${curr.value}, ${curr.value} is smaller than ${val} (cannot be successor). Candidate stays ${ancestorCandidate ? ancestorCandidate.value : "NULL"}. Branch RIGHT.`,
+        cCode: `curr = curr->right; // Candidate stays ${ancestorCandidate ? ancestorCandidate.value : "NULL"}`,
+        successorMeta: {
+          phase: "Phase 1: Right Turn (Candidate Unchanged)",
+          candidate: ancestorCandidate ? ancestorCandidate.value : null,
+          inorder: inorderList,
+          target: val,
+          foundSucc: null,
+        },
+      });
+      curr = curr.right;
+    }
+  }
+
+  if (!targetNode) {
+    steps.push({
+      title: `Node ${val} Not Found`,
+      tree: cloneTree(initialTree),
+      activeNode: null,
+      highlightedPath: [...searchPath],
+      targetVal: val,
+      isFailed: true,
+      message: `Reached NULL — node ${val} is not in the BST. (Note: the next larger key in the tree would be ${ancestorCandidate ? ancestorCandidate.value : "NULL"}.)`,
+      cCode: `// Key ${val} not found in BST`,
+      successorMeta: {
+        phase: "Target Not Present in BST",
+        candidate: ancestorCandidate ? ancestorCandidate.value : null,
+        inorder: inorderList,
+        target: val,
+        foundSucc: null,
+      },
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  // Target located! Branch into Case 1 or Case 2
+  if (targetNode.right) {
+    steps.push({
+      title: `Target ${val} Found · Case 1: Has Right Subtree`,
+      tree: cloneTree(initialTree),
+      activeNode: val,
+      isTargetNode: val,
+      highlightedPath: [...searchPath],
+      targetVal: val,
+      comparisonText: `Has Right Subtree 🌿`,
+      message: `Target ${val} has a RIGHT child (${targetNode.right.value})! Rule (Case 1): Step 1x Right, then go ALL the way Left to find the smallest key > ${val}.`,
+      cCode: `if (target->right != NULL) return findMin(target->right);`,
+      successorMeta: {
+        phase: "Case 1: Right Subtree Exists → Walk Leftmost of Right Subtree",
+        candidate: ancestorCandidate ? ancestorCandidate.value : null,
+        inorder: inorderList,
+        target: val,
+        foundSucc: null,
+      },
+    });
+
+    let succ = targetNode.right;
+    const succPath = [...searchPath, succ.value];
+
+    steps.push({
+      title: `Step Right to ${succ.value}`,
+      tree: cloneTree(initialTree),
+      activeNode: succ.value,
+      isTargetNode: val,
+      highlightedPath: [...succPath],
+      targetVal: val,
+      comparisonText: `Right Child: ${succ.value}`,
+      message: `Entered Right Subtree at ${succ.value}. Now keep following ->left pointers until ->left is NULL.`,
+      cCode: `TreeNode *p = target->right; // ${succ.value}`,
+      successorMeta: {
+        phase: "Case 1: Entered Right Subtree",
+        candidate: succ.value,
+        inorder: inorderList,
+        target: val,
+        foundSucc: null,
+      },
+    });
+
+    while (succ.left) {
+      succ = succ.left;
+      succPath.push(succ.value);
+      steps.push({
+        title: `Walk Left → ${succ.value}`,
+        tree: cloneTree(initialTree),
+        activeNode: succ.value,
+        isTargetNode: val,
+        highlightedPath: [...succPath],
+        targetVal: val,
+        comparisonText: `← Smaller: ${succ.value}`,
+        message: `Found smaller left child ${succ.value}. Keep walking left to find the minimum of the right subtree.`,
+        cCode: `while (p->left != NULL) p = p->left; // p = ${succ.value}`,
+        successorMeta: {
+          phase: "Case 1: Walking Leftmost",
+          candidate: succ.value,
+          inorder: inorderList,
+          target: val,
+          foundSucc: null,
+        },
+      });
+    }
+
+    steps.push({
+      title: `Inorder Successor Found: ${succ.value}!`,
+      tree: cloneTree(initialTree),
+      activeNode: succ.value,
+      isTargetNode: val,
+      isSuccessorNode: succ.value,
+      highlightedPath: [...succPath],
+      targetVal: val,
+      comparisonText: `Successor = ${succ.value} 🎯`,
+      message: `${succ.value}->left is NULL! So ${succ.value} is the minimum of ${val}'s right subtree — making ${succ.value} the exact Inorder Successor of ${val}.`,
+      cCode: `return p; // Inorder Successor of ${val} is ${succ.value}`,
+      successorMeta: {
+        phase: `Case 1 Complete: Successor(${val}) = ${succ.value}`,
+        candidate: succ.value,
+        inorder: inorderList,
+        target: val,
+        foundSucc: succ.value,
+      },
+      isFinal: true,
+    });
+  } else if (ancestorCandidate) {
+    const candIdx = searchPath.indexOf(ancestorCandidate.value);
+    const ancToTargetPath = candIdx >= 0 ? searchPath.slice(candIdx) : searchPath;
+
+    steps.push({
+      title: `Target ${val} Found · Case 2: No Right Subtree`,
+      tree: cloneTree(initialTree),
+      activeNode: val,
+      isTargetNode: val,
+      highlightedPath: [...searchPath],
+      targetVal: val,
+      comparisonText: `Right == NULL`,
+      message: `Target ${val} has NO right subtree (right == NULL). Rule (Case 2): Climb back to the lowest ancestor where we branched LEFT!`,
+      cCode: `// target->right == NULL -> use deepest left-turn ancestor`,
+      successorMeta: {
+        phase: "Case 2: No Right Subtree → Use Lowest Left-Turn Ancestor",
+        candidate: ancestorCandidate.value,
+        inorder: inorderList,
+        target: val,
+        foundSucc: null,
+      },
+    });
+
+    steps.push({
+      title: `Inorder Successor Found: ${ancestorCandidate.value}!`,
+      tree: cloneTree(initialTree),
+      activeNode: ancestorCandidate.value,
+      isTargetNode: val,
+      isSuccessorNode: ancestorCandidate.value,
+      highlightedPath: ancToTargetPath,
+      targetVal: val,
+      comparisonText: `Successor = ${ancestorCandidate.value} 🎯`,
+      message: `${val} is the rightmost node in ${ancestorCandidate.value}'s left subtree! After finishing ${val}, Inorder traversal climbs directly back to ${ancestorCandidate.value}.`,
+      cCode: `return succ; // Inorder Successor of ${val} is ${ancestorCandidate.value}`,
+      successorMeta: {
+        phase: `Case 2 Complete: Successor(${val}) = ${ancestorCandidate.value}`,
+        candidate: ancestorCandidate.value,
+        inorder: inorderList,
+        target: val,
+        foundSucc: ancestorCandidate.value,
+      },
+      isFinal: true,
+    });
+  } else {
+    steps.push({
+      title: `Target ${val} is the Maximum Node → Successor is NULL`,
+      tree: cloneTree(initialTree),
+      activeNode: val,
+      isTargetNode: val,
+      highlightedPath: [...searchPath],
+      targetVal: val,
+      comparisonText: `Max Node (NULL)`,
+      message: `${val} has NO right subtree AND we never branched left from root! That means ${val} is the largest key in the BST, so its Inorder Successor is NULL.`,
+      cCode: `return NULL; // ${val} is maximum key in BST`,
+      successorMeta: {
+        phase: `Case 2b Complete: ${val} is Max Node → Successor = NULL`,
+        candidate: null,
+        inorder: inorderList,
+        target: val,
+        foundSucc: "NULL",
+      },
+      isFinal: true,
+    });
+  }
+
+  return steps;
+};
+
+// Inorder Predecessor Search Step Generator (Covers Left Subtree, Right-Turn Ancestor, and Min Node)
+const generateAnimatedPredecessorSteps = (initialTree, val) => {
+  const steps = [];
+  if (!initialTree) {
+    steps.push({
+      title: "Empty Tree",
+      tree: null,
+      activeNode: null,
+      highlightedPath: [],
+      targetVal: val,
+      message: "Tree is empty (root == NULL). Cannot find Inorder Predecessor.",
+      cCode: `if (root == NULL) return NULL;`,
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  const inorderList = getInOrder(initialTree);
+  const searchPath = [];
+  let curr = initialTree;
+  let ancestorCandidate = null;
+  let targetNode = null;
+
+  steps.push({
+    title: `Inorder Predecessor of ${val}: Start at Root`,
+    tree: cloneTree(initialTree),
+    activeNode: initialTree.value,
+    highlightedPath: [],
+    targetVal: val,
+    comparisonText: `Start @ ${initialTree.value}`,
+    message: `Goal: Find the largest node strictly smaller than ${val}. Begin at Root (${initialTree.value}); candidate = NULL.`,
+    cCode: `TreeNode *pred = NULL, *curr = root;`,
+    successorMeta: {
+      roleLabel: "pred",
+      phase: "Phase 1: Locate Target & Track Right Turns",
+      candidate: null,
+      inorder: inorderList,
+      target: val,
+      foundPred: null,
+    },
+  });
+
+  while (curr) {
+    searchPath.push(curr.value);
+
+    if (val === curr.value) {
+      targetNode = curr;
+      break;
+    }
+
+    if (val > curr.value) {
+      ancestorCandidate = curr;
+      steps.push({
+        title: `${val} > ${curr.value}: Save Candidate & Go Right`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        isPredecessorNode: curr.value,
+        highlightedPath: [...searchPath],
+        targetVal: val,
+        comparisonText: `${val} > ${curr.value} · Save ${curr.value}`,
+        message: `Since ${val} > ${curr.value}, ${curr.value} is smaller than ${val}! Save ${curr.value} as candidate predecessor and branch RIGHT.`,
+        cCode: `pred = curr; // Candidate = ${curr.value}\ncurr = curr->right;`,
+        successorMeta: {
+          roleLabel: "pred",
+          phase: "Phase 1: Right Turn (Candidate Saved)",
+          candidate: curr.value,
+          inorder: inorderList,
+          target: val,
+          foundPred: null,
+        },
+      });
+      curr = curr.right;
+    } else {
+      steps.push({
+        title: `${val} < ${curr.value}: Branch Left`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        isPredecessorNode: ancestorCandidate ? ancestorCandidate.value : null,
+        highlightedPath: [...searchPath],
+        targetVal: val,
+        comparisonText: `${val} < ${curr.value} ← Left`,
+        message: `Since ${val} < ${curr.value}, ${curr.value} is greater than ${val} (cannot be predecessor). Candidate stays ${ancestorCandidate ? ancestorCandidate.value : "NULL"}. Branch LEFT.`,
+        cCode: `curr = curr->left; // Candidate stays ${ancestorCandidate ? ancestorCandidate.value : "NULL"}`,
+        successorMeta: {
+          roleLabel: "pred",
+          phase: "Phase 1: Left Turn (Candidate Unchanged)",
+          candidate: ancestorCandidate ? ancestorCandidate.value : null,
+          inorder: inorderList,
+          target: val,
+          foundPred: null,
+        },
+      });
+      curr = curr.left;
+    }
+  }
+
+  if (!targetNode) {
+    steps.push({
+      title: `Node ${val} Not Found`,
+      tree: cloneTree(initialTree),
+      activeNode: null,
+      highlightedPath: [...searchPath],
+      targetVal: val,
+      isFailed: true,
+      message: `Reached NULL — node ${val} is not in the BST. (Note: the largest key smaller than ${val} would be ${ancestorCandidate ? ancestorCandidate.value : "NULL"}.)`,
+      cCode: `// Key ${val} not found in BST`,
+      successorMeta: {
+        roleLabel: "pred",
+        phase: "Target Not Present in BST",
+        candidate: ancestorCandidate ? ancestorCandidate.value : null,
+        inorder: inorderList,
+        target: val,
+        foundPred: null,
+      },
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  if (targetNode.left) {
+    steps.push({
+      title: `Target ${val} Found · Case 1: Has Left Subtree`,
+      tree: cloneTree(initialTree),
+      activeNode: val,
+      isTargetNode: val,
+      highlightedPath: [...searchPath],
+      targetVal: val,
+      comparisonText: `Has Left Subtree 🌿`,
+      message: `Target ${val} has a LEFT child (${targetNode.left.value})! Rule (Case 1): Step 1x Left, then go ALL the way Right to find the largest key < ${val}.`,
+      cCode: `if (target->left != NULL) return findMax(target->left);`,
+      successorMeta: {
+        roleLabel: "pred",
+        phase: "Case 1: Left Subtree Exists → Walk Rightmost of Left Subtree",
+        candidate: ancestorCandidate ? ancestorCandidate.value : null,
+        inorder: inorderList,
+        target: val,
+        foundPred: null,
+      },
+    });
+
+    let pred = targetNode.left;
+    const predPath = [...searchPath, pred.value];
+
+    steps.push({
+      title: `Step Left to ${pred.value}`,
+      tree: cloneTree(initialTree),
+      activeNode: pred.value,
+      isTargetNode: val,
+      highlightedPath: [...predPath],
+      targetVal: val,
+      comparisonText: `Left Child: ${pred.value}`,
+      message: `Entered Left Subtree at ${pred.value}. Now keep following ->right pointers until ->right is NULL.`,
+      cCode: `TreeNode *p = target->left; // ${pred.value}`,
+      successorMeta: {
+        roleLabel: "pred",
+        phase: "Case 1: Entered Left Subtree",
+        candidate: pred.value,
+        inorder: inorderList,
+        target: val,
+        foundPred: null,
+      },
+    });
+
+    while (pred.right) {
+      pred = pred.right;
+      predPath.push(pred.value);
+      steps.push({
+        title: `Walk Right → ${pred.value}`,
+        tree: cloneTree(initialTree),
+        activeNode: pred.value,
+        isTargetNode: val,
+        highlightedPath: [...predPath],
+        targetVal: val,
+        comparisonText: `Larger → ${pred.value}`,
+        message: `Found larger right child ${pred.value}. Keep walking right to find the maximum of the left subtree.`,
+        cCode: `while (p->right != NULL) p = p->right; // p = ${pred.value}`,
+        successorMeta: {
+          roleLabel: "pred",
+          phase: "Case 1: Walking Rightmost",
+          candidate: pred.value,
+          inorder: inorderList,
+          target: val,
+          foundPred: null,
+        },
+      });
+    }
+
+    steps.push({
+      title: `Inorder Predecessor Found: ${pred.value}!`,
+      tree: cloneTree(initialTree),
+      activeNode: pred.value,
+      isTargetNode: val,
+      isPredecessorNode: pred.value,
+      highlightedPath: [...predPath],
+      targetVal: val,
+      comparisonText: `Predecessor = ${pred.value} 🎯`,
+      message: `${pred.value}->right is NULL! So ${pred.value} is the maximum of ${val}'s left subtree — making ${pred.value} the exact Inorder Predecessor of ${val}.`,
+      cCode: `return p; // Inorder Predecessor of ${val} is ${pred.value}`,
+      successorMeta: {
+        roleLabel: "pred",
+        phase: `Case 1 Complete: Predecessor(${val}) = ${pred.value}`,
+        candidate: pred.value,
+        inorder: inorderList,
+        target: val,
+        foundPred: pred.value,
+      },
+      isFinal: true,
+    });
+  } else if (ancestorCandidate) {
+    const candIdx = searchPath.indexOf(ancestorCandidate.value);
+    const ancToTargetPath = candIdx >= 0 ? searchPath.slice(candIdx) : searchPath;
+
+    steps.push({
+      title: `Target ${val} Found · Case 2: No Left Subtree`,
+      tree: cloneTree(initialTree),
+      activeNode: val,
+      isTargetNode: val,
+      highlightedPath: [...searchPath],
+      targetVal: val,
+      comparisonText: `Left == NULL`,
+      message: `Target ${val} has NO left subtree (left == NULL). Rule (Case 2): Climb back to the lowest ancestor where we branched RIGHT!`,
+      cCode: `// target->left == NULL -> use deepest right-turn ancestor`,
+      successorMeta: {
+        roleLabel: "pred",
+        phase: "Case 2: No Left Subtree → Use Lowest Right-Turn Ancestor",
+        candidate: ancestorCandidate.value,
+        inorder: inorderList,
+        target: val,
+        foundPred: null,
+      },
+    });
+
+    steps.push({
+      title: `Inorder Predecessor Found: ${ancestorCandidate.value}!`,
+      tree: cloneTree(initialTree),
+      activeNode: ancestorCandidate.value,
+      isTargetNode: val,
+      isPredecessorNode: ancestorCandidate.value,
+      highlightedPath: ancToTargetPath,
+      targetVal: val,
+      comparisonText: `Predecessor = ${ancestorCandidate.value} 🎯`,
+      message: `${val} is the leftmost node in ${ancestorCandidate.value}'s right subtree! Right before visiting ${val}, Inorder traversal came from ${ancestorCandidate.value}.`,
+      cCode: `return pred; // Inorder Predecessor of ${val} is ${ancestorCandidate.value}`,
+      successorMeta: {
+        roleLabel: "pred",
+        phase: `Case 2 Complete: Predecessor(${val}) = ${ancestorCandidate.value}`,
+        candidate: ancestorCandidate.value,
+        inorder: inorderList,
+        target: val,
+        foundPred: ancestorCandidate.value,
+      },
+      isFinal: true,
+    });
+  } else {
+    steps.push({
+      title: `Target ${val} is the Minimum Node → Predecessor is NULL`,
+      tree: cloneTree(initialTree),
+      activeNode: val,
+      isTargetNode: val,
+      highlightedPath: [...searchPath],
+      targetVal: val,
+      comparisonText: `Min Node (NULL)`,
+      message: `${val} has NO left subtree AND we never branched right from root! That means ${val} is the smallest key in the BST, so its Inorder Predecessor is NULL.`,
+      cCode: `return NULL; // ${val} is minimum key in BST`,
+      successorMeta: {
+        roleLabel: "pred",
+        phase: `Case 2b Complete: ${val} is Min Node → Predecessor = NULL`,
+        candidate: null,
+        inorder: inorderList,
+        target: val,
+        foundPred: "NULL",
+      },
+      isFinal: true,
+    });
+  }
+
+  return steps;
+};
+
+// Safe BST Key Update Step Generator (Explains why direct overwrite breaks BST, then Delete + Insert)
+const generateAnimatedUpdateSteps = (initialTree, oldVal, newVal, strategy = "successor") => {
+  const steps = [];
+  const existingKeys = getInOrder(initialTree);
+
+  if (!existingKeys.includes(oldVal)) {
+    steps.push({
+      title: `Update Failed: ${oldVal} Not Found`,
+      tree: cloneTree(initialTree),
+      activeNode: null,
+      highlightedPath: [],
+      message: `Cannot update ${oldVal} → ${newVal} because ${oldVal} is not in the BST.`,
+      cCode: `if (!search(root, ${oldVal})) return root;`,
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  if (oldVal === newVal) {
+    steps.push({
+      title: `No Change Needed (${oldVal} == ${newVal})`,
+      tree: cloneTree(initialTree),
+      activeNode: oldVal,
+      isSearchMatch: oldVal,
+      highlightedPath: [],
+      message: `Old key and new key are identical (${oldVal}). Tree remains unchanged.`,
+      cCode: `if (oldKey == newKey) return root;`,
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  if (existingKeys.includes(newVal)) {
+    steps.push({
+      title: `Update Rejected: Duplicate Key ${newVal}`,
+      tree: cloneTree(initialTree),
+      activeNode: newVal,
+      isTargetNode: newVal,
+      highlightedPath: [],
+      message: `Key ${newVal} already exists in this BST! Updating ${oldVal} → ${newVal} would create a duplicate key.`,
+      cCode: `if (search(root, ${newVal})) return root; // Prevent duplicate`,
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  steps.push({
+    title: `Safe Update Rule: ${oldVal} → ${newVal}`,
+    tree: cloneTree(initialTree),
+    activeNode: oldVal,
+    isTargetNode: oldVal,
+    highlightedPath: [],
+    comparisonText: `${oldVal} → ${newVal} ⚠️`,
+    message: `Why NOT set node->val = ${newVal} directly? Overwriting in-place can violate left < root < right! Safe rule: (1) Delete ${oldVal}, then (2) Insert ${newVal}.`,
+    cCode: `// Never overwrite node->val directly!\nroot = deleteNode(root, ${oldVal});\nroot = insertNode(root, ${newVal});`,
+  });
+
+  const delSteps = generateAnimatedDeleteSteps(initialTree, oldVal, strategy);
+  delSteps.forEach((s) => {
+    steps.push({
+      ...s,
+      isFinal: false,
+      title: `[Phase 1: Delete ${oldVal}] ${s.title}`,
+    });
+  });
+
+  const treeAfterDelete = delSteps[delSteps.length - 1]?.tree ?? initialTree;
+  const insSteps = generateAnimatedInsertSteps(treeAfterDelete, newVal);
+  insSteps.forEach((s, i) => {
+    steps.push({
+      ...s,
+      isFinal: i === insSteps.length - 1,
+      title: `[Phase 2: Insert ${newVal}] ${s.title}`,
+    });
+  });
+
+  return steps;
+};
+
+// Floor & Ceil Animated Search Step Generator
+const generateAnimatedFloorCeilSteps = (initialTree, targetX) => {
+  const steps = [];
+  if (!initialTree) return steps;
+
+  let curr = initialTree;
+  let floorVal = null;
+  let ceilVal = null;
+  const path = [];
+
+  steps.push({
+    title: `Floor & Ceil of ${targetX}: Start at Root`,
+    tree: cloneTree(initialTree),
+    activeNode: curr.value,
+    highlightedPath: [],
+    comparisonText: `x = ${targetX}`,
+    message: `Searching for Floor (largest <= ${targetX}) and Ceil (smallest >= ${targetX}). Start: floor = NULL, ceil = NULL.`,
+    cCode: `int floor = -1, ceil = -1;`,
+  });
+
+  while (curr) {
+    path.push(curr.value);
+    if (curr.value === targetX) {
+      floorVal = curr.value;
+      ceilVal = curr.value;
+      steps.push({
+        title: `Exact Match! Floor = ${floorVal}, Ceil = ${ceilVal}`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        isSearchMatch: curr.value,
+        highlightedPath: [...path],
+        comparisonText: `Exact = ${curr.value} 🎯`,
+        message: `Key ${targetX} exists directly in the BST! Therefore both Floor(${targetX}) = ${floorVal} and Ceil(${targetX}) = ${ceilVal}.`,
+        cCode: `floor = ceil = curr->val; break;`,
+        isFinal: true,
+      });
+      return steps;
+    }
+
+    if (targetX < curr.value) {
+      ceilVal = curr.value;
+      steps.push({
+        title: `${targetX} < ${curr.value} → Update Ceil = ${ceilVal}, Go Left`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        isSuccessorNode: curr.value,
+        highlightedPath: [...path],
+        comparisonText: `Ceil = ${ceilVal} · ← Left`,
+        message: `Since ${curr.value} > ${targetX}, ${curr.value} is a tighter Ceil! Saved Ceil = ${ceilVal}, Floor stays ${floorVal ?? "NULL"}. Branch LEFT.`,
+        cCode: `ceil = ${curr.value}; curr = curr->left;`,
+      });
+      curr = curr.left;
+    } else {
+      floorVal = curr.value;
+      steps.push({
+        title: `${targetX} > ${curr.value} → Update Floor = ${floorVal}, Go Right`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        isPredecessorNode: curr.value,
+        highlightedPath: [...path],
+        comparisonText: `Floor = ${floorVal} · Right →`,
+        message: `Since ${curr.value} < ${targetX}, ${curr.value} is a tighter Floor! Saved Floor = ${floorVal}, Ceil stays ${ceilVal ?? "NULL"}. Branch RIGHT.`,
+        cCode: `floor = ${curr.value}; curr = curr->right;`,
+      });
+      curr = curr.right;
+    }
+  }
+
+  steps.push({
+    title: `Complete: Floor(${targetX}) = ${floorVal ?? "None"}, Ceil(${targetX}) = ${ceilVal ?? "None"}`,
+    tree: cloneTree(initialTree),
+    activeNode: ceilVal ?? floorVal,
+    isSuccessorNode: ceilVal,
+    isPredecessorNode: floorVal,
+    highlightedPath: [...path],
+    comparisonText: `F:${floorVal ?? "∅"} | C:${ceilVal ?? "∅"}`,
+    message: `Reached NULL! Final result for x = ${targetX}: Floor = ${floorVal ?? "NULL"}, Ceil = ${ceilVal ?? "NULL"}.`,
+    cCode: `// Floor = ${floorVal ?? -1}, Ceil = ${ceilVal ?? -1}`,
+    isFinal: true,
+  });
+
+  return steps;
+};
+
+// K-th Smallest Animated Inorder Step Generator
+const generateAnimatedKthSmallestSteps = (initialTree, k) => {
+  const steps = [];
+  const inorder = getInOrder(initialTree);
+  if (!initialTree || k < 1 || k > inorder.length) {
+    steps.push({
+      title: `Invalid k = ${k}`,
+      tree: cloneTree(initialTree),
+      activeNode: null,
+      highlightedPath: [],
+      message: `Please enter k between 1 and ${inorder.length} (current number of nodes).`,
+      cCode: `// 1 <= k <= N required`,
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  steps.push({
+    title: `Find ${k}-th Smallest Key via Inorder Counter`,
+    tree: cloneTree(initialTree),
+    activeNode: null,
+    highlightedPath: [],
+    message: `Inorder (Left → Root → Right) visits BST keys in ascending order. Walk Inorder and stop when count == ${k}!`,
+    cCode: `int count = 0; // Stop when ++count == ${k}`,
+  });
+
+  for (let i = 0; i < k; i++) {
+    const val = inorder[i];
+    const isHit = i === k - 1;
+    steps.push({
+      title: isHit ? `Count #${i + 1} == ${k}: Found ${val}!` : `Inorder Visit #${i + 1}: ${val}`,
+      tree: cloneTree(initialTree),
+      activeNode: val,
+      isSearchMatch: isHit ? val : null,
+      highlightedPath: inorder.slice(0, i + 1),
+      comparisonText: isHit ? `#${k} = ${val} 🎯` : `#${i + 1} (< ${k})`,
+      message: isHit
+        ? `Counter reached k = ${k} at node ${val}! So ${val} is the ${k}-th smallest element in the BST.`
+        : `Visited ${val} (rank #${i + 1} of ${k}). Increment count and continue Inorder traversal.`,
+      cCode: isHit ? `if (++count == ${k}) return ${val};` : `count++; // count = ${i + 1}`,
+      isFinal: isHit,
+    });
+  }
+
+  return steps;
+};
+
+// Animated LCA Step Generator
+const generateAnimatedLCASteps = (initialTree, n1, n2) => {
+  const steps = [];
+  const keys = getInOrder(initialTree);
+  if (!keys.includes(n1) || !keys.includes(n2)) {
+    steps.push({
+      title: `LCA(${n1}, ${n2}): Key Missing`,
+      tree: cloneTree(initialTree),
+      activeNode: null,
+      highlightedPath: [],
+      message: `Both ${n1} and ${n2} must exist in the BST to highlight their Lowest Common Ancestor.`,
+      cCode: `// Ensure both keys exist in BST`,
+      isFinal: true,
+    });
+    return steps;
+  }
+
+  let curr = initialTree;
+  const path = [];
+  while (curr) {
+    path.push(curr.value);
+    if (curr.value > n1 && curr.value > n2) {
+      steps.push({
+        title: `LCA(${n1}, ${n2}): Both < ${curr.value} → Go Left`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        highlightedPath: [...path],
+        comparisonText: `${n1},${n2} < ${curr.value} ←`,
+        message: `Both ${n1} and ${n2} are smaller than ${curr.value}, so both lie in ${curr.value}'s left subtree. Branch LEFT.`,
+        cCode: `if (root->val > n1 && root->val > n2) root = root->left;`,
+      });
+      curr = curr.left;
+    } else if (curr.value < n1 && curr.value < n2) {
+      steps.push({
+        title: `LCA(${n1}, ${n2}): Both > ${curr.value} → Go Right`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        highlightedPath: [...path],
+        comparisonText: `${n1},${n2} > ${curr.value} →`,
+        message: `Both ${n1} and ${n2} are greater than ${curr.value}, so both lie in ${curr.value}'s right subtree. Branch RIGHT.`,
+        cCode: `else if (root->val < n1 && root->val < n2) root = root->right;`,
+      });
+      curr = curr.right;
+    } else {
+      steps.push({
+        title: `Split Point Found! LCA(${n1}, ${n2}) = ${curr.value}`,
+        tree: cloneTree(initialTree),
+        activeNode: curr.value,
+        isSearchMatch: curr.value,
+        highlightedPath: [...path],
+        comparisonText: `LCA = ${curr.value} 🎯`,
+        message: `Paths to ${n1} and ${n2} split here (or one equals ${curr.value})! Therefore ${curr.value} is the Lowest Common Ancestor.`,
+        cCode: `return root; // Split node ${curr.value} is LCA!`,
+        isFinal: true,
+      });
+      break;
+    }
+  }
+  return steps;
+};
+
+// AVL Animated Insert with Balance Factor Check & LL / RR / LR / RL Rotation Narration
+const generateAnimatedAVLInsertSteps = (initialTree, val) => {
+  const baseSteps = generateAnimatedInsertSteps(initialTree, val);
+  const steps = baseSteps.map((s) => ({ ...s, isFinal: false }));
+  const afterBstInsert = baseSteps[baseSteps.length - 1]?.tree;
+  if (!afterBstInsert || checkIsBalanced(afterBstInsert)) {
+    if (steps.length > 0) {
+      steps[steps.length - 1].isFinal = true;
+      steps[steps.length - 1].message += " All Balance Factors remain within [-1, +1] — no rotation needed!";
+    }
+    return steps;
+  }
+
+  // Locate deepest unbalanced ancestor along insertion path
+  const findFirstUnbalanced = (node) => {
+    if (!node) return null;
+    const fromChild = val < node.value ? findFirstUnbalanced(node.left) : val > node.value ? findFirstUnbalanced(node.right) : null;
+    if (fromChild) return fromChild;
+    const bf = getBalanceFactor(node);
+    if (Math.abs(bf) > 1) return { node, bf };
+    return null;
+  };
+
+  const imb = findFirstUnbalanced(afterBstInsert);
+  if (imb) {
+    const { node, bf } = imb;
+    let rotType = "";
+    let rotCode = "";
+    if (bf > 1 && val < node.left.value) {
+      rotType = "LL Imbalance → Single Right Rotation";
+      rotCode = `return rightRotate(node /* ${node.value} */);`;
+    } else if (bf < -1 && val > node.right.value) {
+      rotType = "RR Imbalance → Single Left Rotation";
+      rotCode = `return leftRotate(node /* ${node.value} */);`;
+    } else if (bf > 1 && val > node.left.value) {
+      rotType = "LR Imbalance → Left-Right Double Rotation";
+      rotCode = `node->left = leftRotate(node->left);\nreturn rightRotate(node);`;
+    } else {
+      rotType = "RL Imbalance → Right-Left Double Rotation";
+      rotCode = `node->right = rightRotate(node->right);\nreturn leftRotate(node);`;
+    }
+
+    steps.push({
+      title: `AVL Imbalance Detected at ${node.value} (BF = ${bf > 0 ? `+${bf}` : bf})`,
+      tree: cloneTree(afterBstInsert),
+      activeNode: node.value,
+      isTargetNode: node.value,
+      highlightedPath: [node.value],
+      comparisonText: `BF=${bf > 0 ? `+${bf}` : bf} ⚠️`,
+      message: `${rotType}! Node ${node.value} has Balance Factor ${bf} (outside [-1, +1]). Applying AVL rotation...`,
+      cCode: rotCode,
+    });
+  }
+
+  const balancedTree = insertAVL(initialTree, val);
+  steps.push({
+    title: `AVL Rotation Complete: Balance Restored`,
+    tree: balancedTree,
+    activeNode: val,
+    isSearchMatch: val,
+    highlightedPath: [],
+    comparisonText: `AVL Balanced ✓`,
+    message: `Tree rebalanced cleanly! Every node's Balance Factor is now in {-1, 0, +1}.`,
+    cCode: `// AVL height invariant |BF| <= 1 restored in O(1) rotations`,
+    isFinal: true,
+  });
+  return steps;
+};
+
+// AVL Animated Delete with Rebalancing
+const generateAnimatedAVLDeleteSteps = (initialTree, val, strategy = "successor") => {
+  const baseSteps = generateAnimatedDeleteSteps(initialTree, val, strategy);
+  const steps = baseSteps.map((s) => ({ ...s, isFinal: false }));
+  const afterBstDelete = baseSteps[baseSteps.length - 1]?.tree;
+  if (!afterBstDelete || checkIsBalanced(afterBstDelete)) {
+    if (steps.length > 0) {
+      steps[steps.length - 1].isFinal = true;
+      if (afterBstDelete) {
+        steps[steps.length - 1].message += " AVL Balance Factors remain valid in [-1, +1].";
+      }
+    }
+    return steps;
+  }
+
+  steps.push({
+    title: `AVL Rebalance Check After Deletion`,
+    tree: cloneTree(afterBstDelete),
+    activeNode: afterBstDelete.value,
+    isTargetNode: afterBstDelete.value,
+    highlightedPath: [],
+    comparisonText: `Rebalance Needed ⚠️`,
+    message: `Deletion shortened a subtree, pushing an ancestor's Balance Factor outside [-1, +1]. Walking up to rotate and restore AVL invariant...`,
+    cCode: `root = rebalanceAVL(root); // May cascade up to root`,
+  });
+
+  const balancedTree = deleteAVL(initialTree, val, strategy);
+  steps.push({
+    title: `AVL Deletion & Rebalancing Complete`,
+    tree: balancedTree,
+    activeNode: balancedTree ? balancedTree.value : null,
+    isSearchMatch: balancedTree ? balancedTree.value : null,
+    highlightedPath: [],
+    comparisonText: `AVL Balanced ✓`,
+    message: `All ancestors rebalanced! Tree height remains O(log N).`,
+    cCode: `// AVL height invariant restored`,
+    isFinal: true,
+  });
+  return steps;
+};
+
+// Animated Range Query [low, high] using BST Pruning
+const generateAnimatedRangeQuerySteps = (initialTree, low, high) => {
+  const steps = [];
+  if (!initialTree) return steps;
+  const collected = [];
+
+  steps.push({
+    title: `Range Query [${low}, ${high}]: Pruned BST Traversal`,
+    tree: cloneTree(initialTree),
+    activeNode: initialTree.value,
+    highlightedPath: [],
+    message: `Find all keys in [${low}, ${high}]. Rule: Only enter Left if node > ${low}; only enter Right if node < ${high}!`,
+    cCode: `void range(TreeNode* r, int L=${low}, int R=${high})`,
+  });
+
+  const walk = (node) => {
+    if (!node) return;
+    if (node.value > low) walk(node.left);
+    if (node.value >= low && node.value <= high) {
+      collected.push(node.value);
+      steps.push({
+        title: `Match in Range: ${node.value}`,
+        tree: cloneTree(initialTree),
+        activeNode: node.value,
+        isSearchMatch: node.value,
+        highlightedPath: [...collected],
+        comparisonText: `${node.value} ∈ [${low},${high}] ✓`,
+        message: `${node.value} is within [${low}, ${high}]! Collected so far: [ ${collected.join(", ")} ].`,
+        cCode: `if (${low} <= root->val && root->val <= ${high}) emit(${node.value});`,
+      });
+    } else {
+      steps.push({
+        title: `Prune Out-of-Range Branch at ${node.value}`,
+        tree: cloneTree(initialTree),
+        activeNode: node.value,
+        highlightedPath: [...collected],
+        comparisonText: node.value < low ? `< ${low} (Skip L)` : `> ${high} (Skip R)`,
+        message:
+          node.value < low
+            ? `${node.value} < ${low}: Skipping entire LEFT subtree and checking right!`
+            : `${node.value} > ${high}: Skipping entire RIGHT subtree and checking left!`,
+        cCode: node.value < low ? `// Pruned left subtree of ${node.value}` : `// Pruned right subtree of ${node.value}`,
+      });
+    }
+    if (node.value < high) walk(node.right);
+  };
+
+  walk(initialTree);
+
+  steps.push({
+    title: `Range [${low}, ${high}] Complete (${collected.length} keys)`,
+    tree: cloneTree(initialTree),
+    activeNode: null,
+    highlightedPath: [...collected],
+    message:
+      collected.length > 0
+        ? `All keys in [${low}, ${high}]: [ ${collected.join(", ")} ].`
+        : `No keys exist in range [${low}, ${high}].`,
+    cCode: `// Found ${collected.length} matching keys in O(h + k) time`,
+    isFinal: true,
+  });
+
+  return steps;
+};
+
 // ============================================================================
 // 4. Main BinaryTreeVisualizer Component
 // ============================================================================
@@ -826,9 +2003,10 @@ const BinaryTreeVisualizer = () => {
 
   // Action Inputs
   const [actionVal, setActionVal] = useState("");
+  const [updateNewVal, setUpdateNewVal] = useState("");
   const [batchVal, setBatchVal] = useState("23, 67, 12, 45, 10, 5, 8, 37, 7, 34");
   const [deleteStrategy, setDeleteStrategy] = useState("successor");
-  const [selectedOperation, setSelectedOperation] = useState("batch"); // "insert" | "batch" | "delete" | "search"
+  const [selectedOperation, setSelectedOperation] = useState("batch"); // "insert" | "batch" | "delete" | "search" | "successor" | "predecessor" | "update"
 
   // Status & Feedback
   const [feedback, setFeedback] = useState({ text: "Ready to explore Binary Search Trees", type: "info" });
@@ -836,9 +2014,17 @@ const BinaryTreeVisualizer = () => {
   const [currentTheme, setCurrentTheme] = useState("ocean");
 
   // Secondary Drawer / View mode
-  const [bottomTab, setBottomTab] = useState(null); // null | "traversal" | "lca" | "rules" | "code"
+  const [bottomTab, setBottomTab] = useState(null); // null | "traversal" | "lca" | "floorceil" | "kth" | "range" | "analytics" | "rules" | "code"
   const [showNodeLevels, setShowNodeLevels] = useState(true);
+  const [avlMode, setAvlMode] = useState(false);
+  const [showBF, setShowBF] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
+
+  // Undo / Redo History Stacks
+  const [historyPast, setHistoryPast] = useState([]);
+  const [historyFuture, setHistoryFuture] = useState([]);
+  const rootRef = useRef(root);
+  rootRef.current = root;
 
   // Traversal Player
   const [traversalType, setTraversalType] = useState("inorder");
@@ -846,18 +2032,120 @@ const BinaryTreeVisualizer = () => {
   const [traversalStepIdx, setTraversalStepIdx] = useState(-1);
   const [isTraversalPlaying, setIsTraversalPlaying] = useState(false);
 
-  // LCA Inputs
+  // LCA / Floor-Ceil / K-th / Range / Analytics Inputs
   const [lcaInputs, setLcaInputs] = useState({ n1: "", n2: "" });
   const [lcaResult, setLcaResult] = useState(null);
+  const [floorCeilInput, setFloorCeilInput] = useState("");
+  const [kthInput, setKthInput] = useState("3");
+  const [rangeInputs, setRangeInputs] = useState({ low: "10", high: "50" });
+  const [importStream, setImportStream] = useState("");
+  const [copiedCode, setCopiedCode] = useState(false);
 
   // Operation Animation Engine
   const [opSteps, setOpSteps] = useState([]);
   const [opStepIdx, setOpStepIdx] = useState(0);
   const [isOpPlaying, setIsOpPlaying] = useState(false);
+  const [opMutatesTree, setOpMutatesTree] = useState(false);
   const [animationSpeed, setAnimationSpeed] = useState(600); // ms per step
 
   const svgContainerRef = useRef(null);
+  const svgRef = useRef(null);
   const traversalTimerRef = useRef(null);
+
+  const commitRoot = useCallback((nextRootOrUpdater) => {
+    const prev = rootRef.current;
+    const next = typeof nextRootOrUpdater === "function" ? nextRootOrUpdater(prev) : nextRootOrUpdater;
+    setHistoryPast((h) => [...h.slice(-29), prev]);
+    setHistoryFuture([]);
+    setRoot(next);
+  }, []);
+
+  const handleUndo = useCallback(() => {
+    if (historyPast.length === 0) return;
+    setIsOpPlaying(false);
+    setOpSteps([]);
+    setOpStepIdx(0);
+    setOpMutatesTree(false);
+    const previous = historyPast[historyPast.length - 1];
+    setHistoryPast((h) => h.slice(0, -1));
+    setHistoryFuture((f) => [rootRef.current, ...f.slice(0, 29)]);
+    setRoot(previous);
+    setSelectedNode(null);
+    setFeedback({ text: "Undid last tree modification.", type: "info" });
+  }, [historyPast]);
+
+  const handleRedo = useCallback(() => {
+    if (historyFuture.length === 0) return;
+    setIsOpPlaying(false);
+    setOpSteps([]);
+    setOpStepIdx(0);
+    setOpMutatesTree(false);
+    const next = historyFuture[0];
+    setHistoryFuture((f) => f.slice(1));
+    setHistoryPast((h) => [...h.slice(-29), rootRef.current]);
+    setRoot(next);
+    setSelectedNode(null);
+    setFeedback({ text: "Redid tree modification.", type: "info" });
+  }, [historyFuture]);
+
+  const handleExportSVG = useCallback(() => {
+    if (!svgRef.current) return;
+    const clone = svgRef.current.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    const svgData = new XMLSerializer().serializeToString(clone);
+    const blob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `bst-tree-${Date.now()}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setFeedback({ text: "Exported crisp SVG diagram!", type: "success" });
+  }, []);
+
+  const handleCopyCode = useCallback((codeText) => {
+    if (!codeText) return;
+    navigator.clipboard?.writeText(codeText);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 1600);
+  }, []);
+
+  // Keyboard shortcuts: Ctrl+Z / Ctrl+Y for Undo/Redo, Space / Arrows for Playback
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = (e.target?.tagName || "").toLowerCase();
+      const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+        e.preventDefault();
+        handleUndo();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey))) {
+        e.preventDefault();
+        handleRedo();
+        return;
+      }
+      if (isTyping || opSteps.length === 0) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        setIsOpPlaying((p) => !p);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setIsOpPlaying(false);
+        setOpStepIdx((p) => Math.min(opSteps.length - 1, p + 1));
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setIsOpPlaying(false);
+        setOpStepIdx((p) => Math.max(0, p - 1));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleUndo, handleRedo, opSteps.length]);
 
   // Auto-play for Operation Steps
   useEffect(() => {
@@ -869,8 +2157,9 @@ const BinaryTreeVisualizer = () => {
         }, animationSpeed);
       } else {
         const lastStep = opSteps[opSteps.length - 1];
-        if (lastStep && lastStep.tree) {
-          setRoot(lastStep.tree);
+        if (opMutatesTree && lastStep && lastStep.tree) {
+          commitRoot(lastStep.tree);
+          setOpMutatesTree(false);
         }
         setIsOpPlaying(false);
       }
@@ -878,7 +2167,7 @@ const BinaryTreeVisualizer = () => {
     return () => {
       if (timer) clearTimeout(timer);
     };
-  }, [isOpPlaying, opStepIdx, opSteps, animationSpeed]);
+  }, [isOpPlaying, opStepIdx, opSteps, animationSpeed, opMutatesTree, commitRoot]);
 
   // Traversal playback effect
   useEffect(() => {
@@ -917,14 +2206,22 @@ const BinaryTreeVisualizer = () => {
     const total = countNodes(root);
     const height = getTreeHeight(root);
     const leaves = countLeaves(root);
+    const internals = Math.max(0, total - leaves);
     const balanced = checkIsBalanced(root);
+    const validBST = checkIsValidBST(root);
+    const diameter = computeDiameterAndPath(root);
+    const preorderStr = serializePreorder(root);
     const minNode = root ? findMin(root) : null;
     const maxNode = root ? findMax(root) : null;
     return {
       total,
       height,
       leaves,
+      internals,
       balanced,
+      validBST,
+      diameter,
+      preorderStr,
       min: minNode ? minNode.value : "—",
       max: maxNode ? maxNode.value : "—",
     };
@@ -956,11 +2253,29 @@ const BinaryTreeVisualizer = () => {
         setFeedback({ text: "Please enter valid comma-separated integers (e.g. 23, 67, 12...)", type: "error" });
         return;
       }
-      const steps = generateAnimatedBatchInsertSteps(root, numbers);
+      let steps = [];
+      if (avlMode) {
+        let curTree = root;
+        numbers.forEach((n, idx) => {
+          const sub = generateAnimatedAVLInsertSteps(curTree, n).map((s) => ({
+            ...s,
+            title: `[${idx + 1}/${numbers.length}] ${s.title}`,
+            isFinal: false,
+          }));
+          if (sub.length > 0) {
+            curTree = sub[sub.length - 1].tree;
+            steps.push(...sub);
+          }
+        });
+        if (steps.length > 0) steps[steps.length - 1].isFinal = true;
+      } else {
+        steps = generateAnimatedBatchInsertSteps(root, numbers);
+      }
+      setOpMutatesTree(true);
       setOpSteps(steps);
       setOpStepIdx(0);
       setIsOpPlaying(true);
-      setFeedback({ text: `Animating batch insertion for ${numbers.length} elements...`, type: "info" });
+      setFeedback({ text: `Animating ${avlMode ? "AVL " : ""}batch insertion for ${numbers.length} elements...`, type: "info" });
       return;
     }
 
@@ -975,31 +2290,70 @@ const BinaryTreeVisualizer = () => {
     }
 
     if (selectedOperation === "insert") {
-      const steps = generateAnimatedInsertSteps(root, val);
+      const steps = avlMode
+        ? generateAnimatedAVLInsertSteps(root, val)
+        : generateAnimatedInsertSteps(root, val);
+      setOpMutatesTree(true);
       setOpSteps(steps);
       setOpStepIdx(0);
       setIsOpPlaying(true);
-      setFeedback({ text: `Inserting node ${val} step-by-step...`, type: "info" });
+      setFeedback({ text: `${avlMode ? "AVL " : ""}Inserting node ${val} step-by-step...`, type: "info" });
       setActionVal("");
     } else if (selectedOperation === "delete") {
       if (!getInOrder(root).includes(val)) {
         setFeedback({ text: `Node ${val} not found in tree`, type: "error" });
         return;
       }
-      const steps = generateAnimatedDeleteSteps(root, val, deleteStrategy);
+      const steps = avlMode
+        ? generateAnimatedAVLDeleteSteps(root, val, deleteStrategy)
+        : generateAnimatedDeleteSteps(root, val, deleteStrategy);
+      setOpMutatesTree(true);
       setOpSteps(steps);
       setOpStepIdx(0);
       setIsOpPlaying(true);
-      setFeedback({ text: `Deleting node ${val} (${deleteStrategy})...`, type: "warning" });
+      setFeedback({ text: `${avlMode ? "AVL " : ""}Deleting node ${val} (${deleteStrategy})...`, type: "warning" });
       setActionVal("");
     } else if (selectedOperation === "search") {
       const steps = generateAnimatedSearchSteps(root, val);
+      setOpMutatesTree(false);
       setOpSteps(steps);
       setOpStepIdx(0);
       setIsOpPlaying(true);
       setFeedback({ text: `Searching for key ${val}...`, type: "info" });
+    } else if (selectedOperation === "successor") {
+      const steps = generateAnimatedSuccessorSteps(root, val);
+      setOpMutatesTree(false);
+      setOpSteps(steps);
+      setOpStepIdx(0);
+      setIsOpPlaying(true);
+      setFeedback({ text: `Finding Inorder Successor of node ${val} step-by-step...`, type: "info" });
+    } else if (selectedOperation === "predecessor") {
+      const steps = generateAnimatedPredecessorSteps(root, val);
+      setOpMutatesTree(false);
+      setOpSteps(steps);
+      setOpStepIdx(0);
+      setIsOpPlaying(true);
+      setFeedback({ text: `Finding Inorder Predecessor of node ${val} step-by-step...`, type: "info" });
+    } else if (selectedOperation === "update") {
+      if (!updateNewVal.trim()) {
+        setFeedback({ text: "Please enter the New Key to update to", type: "error" });
+        return;
+      }
+      const newVal = parseInt(updateNewVal.trim(), 10);
+      if (isNaN(newVal)) {
+        setFeedback({ text: "Invalid New Key: Please enter a valid integer", type: "error" });
+        return;
+      }
+      const steps = generateAnimatedUpdateSteps(root, val, newVal, deleteStrategy);
+      setOpMutatesTree(true);
+      setOpSteps(steps);
+      setOpStepIdx(0);
+      setIsOpPlaying(true);
+      setFeedback({ text: `Safely updating ${val} → ${newVal} (Delete + Insert)...`, type: "info" });
+      setActionVal("");
+      setUpdateNewVal("");
     }
-  }, [actionVal, batchVal, selectedOperation, root, deleteStrategy]);
+  }, [actionVal, updateNewVal, batchVal, selectedOperation, root, deleteStrategy, avlMode]);
 
   // Instant Single Add
   const handleQuickInsert = () => {
@@ -1013,9 +2367,9 @@ const BinaryTreeVisualizer = () => {
       return;
     }
     handleCloseOpAnimation();
-    setRoot((prev) => insertNode(prev, val));
+    commitRoot((prev) => (avlMode ? insertAVL(prev, val) : insertNode(prev, val)));
     setSelectedNode(null);
-    setFeedback({ text: `Instant inserted node ${val}`, type: "success" });
+    setFeedback({ text: `Instant ${avlMode ? "AVL " : ""}inserted node ${val}`, type: "success" });
     setActionVal("");
   };
 
@@ -1029,11 +2383,11 @@ const BinaryTreeVisualizer = () => {
     handleCloseOpAnimation();
     let newRoot = root;
     numbers.forEach((n) => {
-      newRoot = insertNode(newRoot, n);
+      newRoot = avlMode ? insertAVL(newRoot, n) : insertNode(newRoot, n);
     });
-    setRoot(newRoot);
+    commitRoot(newRoot);
     setSelectedNode(null);
-    setFeedback({ text: `Instant added ${numbers.length} batch keys: [ ${numbers.join(", ")} ]`, type: "success" });
+    setFeedback({ text: `Instant ${avlMode ? "AVL " : ""}added ${numbers.length} batch keys: [ ${numbers.join(", ")} ]`, type: "success" });
   };
 
   // Rebuild BST from Batch
@@ -1043,21 +2397,22 @@ const BinaryTreeVisualizer = () => {
     handleCloseOpAnimation();
     let newRoot = null;
     numbers.forEach((n) => {
-      newRoot = insertNode(newRoot, n);
+      newRoot = avlMode ? insertAVL(newRoot, n) : insertNode(newRoot, n);
     });
-    setRoot(newRoot);
-    setFeedback({ text: `Tree constructed fresh with ${numbers.length} batch keys: [ ${numbers.join(", ")} ]`, type: "success" });
+    commitRoot(newRoot);
+    setFeedback({ text: `${avlMode ? "AVL Tree" : "Tree"} constructed fresh with ${numbers.length} batch keys: [ ${numbers.join(", ")} ]`, type: "success" });
   };
 
   // Reset Op Animation
   const handleCloseOpAnimation = () => {
     setIsOpPlaying(false);
-    if (opSteps.length > 0) {
+    if (opMutatesTree && opSteps.length > 0) {
       const lastStep = opSteps[opSteps.length - 1];
       if (lastStep && lastStep.tree) {
-        setRoot(lastStep.tree);
+        commitRoot(lastStep.tree);
       }
     }
+    setOpMutatesTree(false);
     setOpSteps([]);
     setOpStepIdx(0);
   };
@@ -1069,7 +2424,7 @@ const BinaryTreeVisualizer = () => {
     PRESETS[key].data.forEach((v) => {
       newRoot = insertNode(newRoot, v);
     });
-    setRoot(newRoot);
+    commitRoot(newRoot);
     setSelectedNode(null);
     setTraversalSequence([]);
     setTraversalStepIdx(-1);
@@ -1086,35 +2441,109 @@ const BinaryTreeVisualizer = () => {
     }
     let newRoot = null;
     Array.from(vals).forEach((v) => {
-      newRoot = insertNode(newRoot, v);
+      newRoot = avlMode ? insertAVL(newRoot, v) : insertNode(newRoot, v);
     });
-    setRoot(newRoot);
+    commitRoot(newRoot);
     setSelectedNode(null);
-    setFeedback({ text: `Generated random BST with ${size} nodes.`, type: "info" });
+    setFeedback({ text: `Generated random ${avlMode ? "AVL " : ""}BST with ${size} nodes.`, type: "info" });
   };
 
   const handleBalanceTree = () => {
     if (!root) return;
     handleCloseOpAnimation();
     const sorted = getSortedArray(root);
-    setRoot(buildBalancedTree(sorted));
+    commitRoot(buildBalancedTree(sorted));
     setFeedback({ text: "Re-balanced tree to optimal logarithmic height!", type: "success" });
   };
 
   const handleInvertTree = () => {
     if (!root) return;
     handleCloseOpAnimation();
-    setRoot((prev) => invertTree(prev));
-    setFeedback({ text: "Tree mirrored / inverted.", type: "info" });
+    commitRoot((prev) => invertTree(prev));
+    setFeedback({ text: "Tree mirrored / inverted (note: Valid BST invariant is now false).", type: "info" });
   };
 
   const handleClearTree = () => {
     handleCloseOpAnimation();
-    setRoot(null);
+    commitRoot(null);
     setSelectedNode(null);
     setTraversalSequence([]);
     setTraversalStepIdx(-1);
     setFeedback({ text: "Canvas cleared.", type: "info" });
+  };
+
+  // Toggle AVL Auto-Balancing Mode
+  const handleToggleAvlMode = () => {
+    const next = !avlMode;
+    setAvlMode(next);
+    if (next) {
+      setShowBF(true);
+      setFeedback({
+        text: "AVL Mode ON: Insert & Delete will auto-rotate (LL/RR/LR/RL) to keep |BF| ≤ 1.",
+        type: "success",
+      });
+    } else {
+      setFeedback({ text: "Standard BST Mode ON: Rotations disabled.", type: "info" });
+    }
+  };
+
+  // Range Query [L, R]
+  const handleRunRangeQuery = () => {
+    if (!root) {
+      setFeedback({ text: "Tree is empty.", type: "error" });
+      return;
+    }
+    const low = parseInt(rangeInputs.low, 10);
+    const high = parseInt(rangeInputs.high, 10);
+    if (isNaN(low) || isNaN(high)) {
+      setFeedback({ text: "Enter valid integer bounds [L, R].", type: "error" });
+      return;
+    }
+    const [lo, hi] = low <= high ? [low, high] : [high, low];
+    const steps = generateAnimatedRangeQuerySteps(root, lo, hi);
+    setOpMutatesTree(false);
+    setOpSteps(steps);
+    setOpStepIdx(0);
+    setIsOpPlaying(true);
+    setFeedback({ text: `Running pruned BST Range Query [${lo}, ${hi}]...`, type: "info" });
+  };
+
+  // Highlight Longest Diameter Path
+  const handleHighlightDiameter = () => {
+    if (!root || metrics.diameter.nodes.length === 0) {
+      setFeedback({ text: "Tree is empty.", type: "error" });
+      return;
+    }
+    setOpMutatesTree(false);
+    setOpSteps([
+      {
+        title: `Tree Diameter = ${metrics.diameter.edges} edges (${metrics.diameter.nodes.length} nodes)`,
+        tree: cloneTree(root),
+        activeNode: metrics.diameter.nodes[0],
+        highlightedPath: metrics.diameter.nodes,
+        comparisonText: `Diameter: ${metrics.diameter.edges} edges`,
+        message: `Longest simple path between any two nodes: ${metrics.diameter.nodes.join(" → ")} (${metrics.diameter.edges} edges).`,
+        cCode: `// diameter = max(diameter, leftH + rightH); path length = ${metrics.diameter.edges} edges`,
+        isFinal: true,
+      },
+    ]);
+    setOpStepIdx(0);
+    setIsOpPlaying(false);
+    setFeedback({ text: `Highlighted Diameter path (${metrics.diameter.edges} edges).`, type: "success" });
+  };
+
+  // Import Tree from Preorder '#' Stream
+  const handleImportPreorder = () => {
+    const { tree, error } = deserializePreorder(importStream);
+    if (error) {
+      setFeedback({ text: error, type: "error" });
+      return;
+    }
+    handleCloseOpAnimation();
+    commitRoot(tree);
+    setSelectedNode(null);
+    setImportStream("");
+    setFeedback({ text: "Imported tree structure from Preorder stream!", type: "success" });
   };
 
   // Start Traversal
@@ -1147,7 +2576,11 @@ const BinaryTreeVisualizer = () => {
       height: getTreeHeight(node),
       size: countNodes(node),
       level: layout.nodeLevels.get(node.value) || 1,
+      balanceFactor: getBalanceFactor(node),
     });
+    if (["delete", "search", "successor", "predecessor", "update"].includes(selectedOperation)) {
+      setActionVal(String(node.value));
+    }
   };
 
   const activeTheme = THEMES[currentTheme];
@@ -1173,19 +2606,57 @@ const BinaryTreeVisualizer = () => {
             </div>
             <div>
               <h1 className="text-base sm:text-lg font-bold text-slate-100 tracking-tight flex items-center gap-2">
-                BST Interactive Studio
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">
-                  Visualizer
+                {avlMode ? "AVL Interactive Studio" : "BST Interactive Studio"}
+                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                  avlMode
+                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                    : "bg-sky-500/10 text-sky-300 border-sky-500/20"
+                }`}>
+                  {avlMode ? "AVL Auto-Balance" : "Visualizer"}
                 </span>
               </h1>
               <p className="text-[11px] text-slate-400 hidden sm:block">
-                Batch entry, fluid animations, balanced color schemes &amp; step-by-step algorithms
+                Batch entry, fluid animations, AVL rotations, diagnostics &amp; SVG export
               </p>
             </div>
           </div>
 
-          {/* Quick Metrics & Theme Dropdown */}
+          {/* Quick Metrics, Mode Toggle, History & Theme Dropdown */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
+            {/* Undo / Redo */}
+            <div className="flex items-center bg-slate-950/60 border border-slate-800/80 rounded-xl p-0.5">
+              <button
+                onClick={handleUndo}
+                disabled={historyPast.length === 0}
+                title="Undo (Ctrl+Z)"
+                className="px-2 py-1 rounded-lg text-[11px] text-slate-300 hover:bg-slate-800/80 disabled:opacity-30 disabled:pointer-events-none transition-colors flex items-center gap-1"
+              >
+                <i className="bi bi-arrow-counterclockwise"></i>
+              </button>
+              <button
+                onClick={handleRedo}
+                disabled={historyFuture.length === 0}
+                title="Redo (Ctrl+Y)"
+                className="px-2 py-1 rounded-lg text-[11px] text-slate-300 hover:bg-slate-800/80 disabled:opacity-30 disabled:pointer-events-none transition-colors flex items-center gap-1"
+              >
+                <i className="bi bi-arrow-clockwise"></i>
+              </button>
+            </div>
+
+            {/* BST / AVL Mode Toggle */}
+            <button
+              onClick={handleToggleAvlMode}
+              title="Toggle Self-Balancing AVL Rotations (LL, RR, LR, RL)"
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border font-mono text-[11px] font-semibold transition-all ${
+                avlMode
+                  ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300 shadow-sm shadow-emerald-500/10"
+                  : "bg-slate-950/60 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+              }`}
+            >
+              <i className={`bi ${avlMode ? "bi-shield-check" : "bi-diagram-3"}`}></i>
+              <span>{avlMode ? "AVL: ON" : "AVL: OFF"}</span>
+            </button>
+
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/60 border border-slate-800/80 text-slate-300 font-mono text-[11px]">
               <span className="text-slate-400">Nodes:</span>
               <span className="text-sky-300 font-semibold">{metrics.total}</span>
@@ -1198,6 +2669,15 @@ const BinaryTreeVisualizer = () => {
               <span className="text-slate-400">Balanced:</span>
               <span className={`font-semibold ${metrics.balanced ? "text-emerald-300" : "text-amber-300"}`}>
                 {metrics.balanced ? "Yes" : "No"}
+              </span>
+            </div>
+            <div
+              title={metrics.validBST ? "Strict Inorder ascending invariant holds" : "Tree violates BST ordering (e.g. Inverted)"}
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/60 border border-slate-800/80 text-slate-300 font-mono text-[11px]"
+            >
+              <span className="text-slate-400">Valid BST:</span>
+              <span className={`font-semibold ${metrics.validBST ? "text-emerald-300" : "text-rose-400"}`}>
+                {metrics.validBST ? "Yes" : "Inverted"}
               </span>
             </div>
 
@@ -1274,6 +2754,42 @@ const BinaryTreeVisualizer = () => {
                 <i className="bi bi-search text-[11px]"></i>
                 <span>Search</span>
               </button>
+              <button
+                onClick={() => setSelectedOperation("successor")}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+                  selectedOperation === "successor"
+                    ? "bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 shadow-sm"
+                    : "text-slate-400 hover:text-slate-200"
+                }`}
+                title="Find Inorder Successor of a node with step-by-step animation & explanation"
+              >
+                <i className="bi bi-skip-forward-circle text-[11px]"></i>
+                <span>Successor</span>
+              </button>
+              <button
+                onClick={() => setSelectedOperation("predecessor")}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+                  selectedOperation === "predecessor"
+                    ? "bg-purple-500/25 text-purple-200 border border-purple-400/40 shadow-sm"
+                    : "text-slate-400 hover:text-slate-200"
+                }`}
+                title="Find Inorder Predecessor of a node with step-by-step animation & explanation"
+              >
+                <i className="bi bi-skip-backward-circle text-[11px]"></i>
+                <span>Predecessor</span>
+              </button>
+              <button
+                onClick={() => setSelectedOperation("update")}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+                  selectedOperation === "update"
+                    ? "bg-teal-500/25 text-teal-200 border border-teal-400/40 shadow-sm"
+                    : "text-slate-400 hover:text-slate-200"
+                }`}
+                title="Safely update a BST key (Delete Old + Insert New)"
+              >
+                <i className="bi bi-pencil-square text-[11px]"></i>
+                <span>Update</span>
+              </button>
             </div>
 
             {/* BATCH ENTRY MODE INPUT */}
@@ -1328,9 +2844,23 @@ const BinaryTreeVisualizer = () => {
                   value={actionVal}
                   onChange={(e) => setActionVal(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleExecuteOperation()}
-                  placeholder={selectedOperation === "insert" ? "Key..." : selectedOperation === "delete" ? "Key..." : "Key..."}
+                  placeholder={selectedOperation === "update" ? "Old key..." : "Key..."}
                   className="w-24 sm:w-28 bg-slate-950/90 border border-slate-700/60 rounded-xl px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500/70 font-mono transition"
                 />
+
+                {selectedOperation === "update" && (
+                  <>
+                    <span className="text-slate-500 text-xs">→</span>
+                    <input
+                      type="number"
+                      value={updateNewVal}
+                      onChange={(e) => setUpdateNewVal(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && handleExecuteOperation()}
+                      placeholder="New key..."
+                      className="w-24 sm:w-28 bg-slate-950/90 border border-teal-700/60 rounded-xl px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/70 font-mono transition"
+                    />
+                  </>
+                )}
 
                 {/* Strategy toggle for Deletion */}
                 {selectedOperation === "delete" && (
@@ -1364,11 +2894,25 @@ const BinaryTreeVisualizer = () => {
                       ? "bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-sky-500/25"
                       : selectedOperation === "delete"
                       ? "bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white shadow-rose-500/25"
+                      : selectedOperation === "successor"
+                      ? "bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-emerald-500/25"
+                      : selectedOperation === "predecessor"
+                      ? "bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-400 hover:to-violet-500 text-white shadow-purple-500/25"
+                      : selectedOperation === "update"
+                      ? "bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-400 hover:to-cyan-500 text-white shadow-teal-500/25"
                       : "bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-amber-500/25"
                   }`}
                 >
                   <span>▶️</span>
-                  <span>Animate</span>
+                  <span>
+                    {selectedOperation === "successor"
+                      ? "Find Successor"
+                      : selectedOperation === "predecessor"
+                      ? "Find Predecessor"
+                      : selectedOperation === "update"
+                      ? "Safe Update"
+                      : "Animate"}
+                  </span>
                 </button>
 
                 {selectedOperation === "insert" && (
@@ -1488,7 +3032,10 @@ const BinaryTreeVisualizer = () => {
                       if (opStepIdx < opSteps.length - 1) {
                         const next = opStepIdx + 1;
                         setOpStepIdx(next);
-                        if (next === opSteps.length - 1 && opSteps[next].tree) setRoot(opSteps[next].tree);
+                        if (opMutatesTree && next === opSteps.length - 1 && opSteps[next].tree) {
+                          commitRoot(opSteps[next].tree);
+                          setOpMutatesTree(false);
+                        }
                       }
                     }}
                     disabled={opStepIdx === opSteps.length - 1}
@@ -1503,6 +3050,27 @@ const BinaryTreeVisualizer = () => {
                   >
                     Done ✕
                   </button>
+
+                  {/* Speed selector */}
+                  <div className="hidden sm:flex items-center bg-slate-950/90 border border-slate-800 rounded-lg p-0.5 ml-1 text-[10px] font-mono">
+                    {[
+                      { label: "Slow", ms: 1100 },
+                      { label: "1x", ms: 600 },
+                      { label: "Fast", ms: 280 },
+                    ].map((sp) => (
+                      <button
+                        key={sp.ms}
+                        onClick={() => setAnimationSpeed(sp.ms)}
+                        className={`px-1.5 py-0.5 rounded transition cursor-pointer ${
+                          animationSpeed === sp.ms
+                            ? "bg-sky-500/25 text-sky-300 font-semibold"
+                            : "text-slate-400 hover:text-white"
+                        }`}
+                      >
+                        {sp.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -1515,10 +3083,80 @@ const BinaryTreeVisualizer = () => {
               </div>
 
               {/* Description message */}
-              <div className="flex items-center justify-between text-[11px] font-mono bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800/60">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800/60">
                 <span className="text-sky-200">💡 {currentOpStep.message}</span>
                 <span className="text-emerald-300 hidden sm:inline">{currentOpStep.cCode.split("\n")[0]}</span>
               </div>
+
+              {/* Rich Inorder Successor / Predecessor Rule & Sorted Proof Strip */}
+              {currentOpStep.successorMeta && (
+                <div
+                  className={`rounded-xl p-2.5 space-y-2 text-[11px] border ${
+                    currentOpStep.successorMeta.roleLabel === "pred"
+                      ? "bg-purple-950/20 border-purple-500/30"
+                      : "bg-emerald-950/20 border-emerald-500/30"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className={`font-semibold flex items-center gap-1.5 ${
+                        currentOpStep.successorMeta.roleLabel === "pred" ? "text-purple-300" : "text-emerald-300"
+                      }`}
+                    >
+                      <span>📘</span>
+                      <span>{currentOpStep.successorMeta.phase}</span>
+                    </span>
+                    <div className="flex items-center gap-2 font-mono">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300">
+                        Target: <strong className="text-rose-300">{currentOpStep.successorMeta.target}</strong>
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300">
+                        Candidate:{" "}
+                        <strong
+                          className={
+                            currentOpStep.successorMeta.roleLabel === "pred" ? "text-purple-300" : "text-emerald-300"
+                          }
+                        >
+                          {currentOpStep.successorMeta.candidate ?? "NULL"}
+                        </strong>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Sorted Inorder sequence strip proving target <-> successor / predecessor */}
+                  {currentOpStep.successorMeta.inorder?.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-800/70">
+                      <span className="text-[10px] font-mono text-slate-400 mr-1">Sorted Inorder:</span>
+                      {currentOpStep.successorMeta.inorder.map((v, i) => {
+                        const isT = v === currentOpStep.successorMeta.target;
+                        const isS = v === currentOpStep.successorMeta.foundSucc;
+                        const isP = v === currentOpStep.successorMeta.foundPred;
+                        return (
+                          <React.Fragment key={`${v}-${i}`}>
+                            <span
+                              className={`px-1.5 py-0.5 rounded font-mono text-[10px] border transition ${
+                                isS
+                                  ? "bg-emerald-500/30 border-emerald-400 text-emerald-200 font-bold"
+                                  : isP
+                                  ? "bg-purple-500/30 border-purple-400 text-purple-200 font-bold"
+                                  : isT
+                                  ? "bg-rose-500/30 border-rose-400 text-rose-200 font-bold"
+                                  : "bg-slate-950/70 border-slate-800 text-slate-400"
+                              }`}
+                            >
+                              {v}
+                              {isT ? " (target)" : isS ? " (succ)" : isP ? " (pred)" : ""}
+                            </span>
+                            {i < currentOpStep.successorMeta.inorder.length - 1 && (
+                              <span className="text-slate-600 text-[10px]">→</span>
+                            )}
+                          </React.Fragment>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -1546,7 +3184,7 @@ const BinaryTreeVisualizer = () => {
               <span className="text-slate-300 text-[11px] font-medium">{feedback.text}</span>
             </div>
 
-            {/* Viewport Zoom & Level toggles */}
+            {/* Viewport Zoom, Level & BF toggles */}
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowNodeLevels(!showNodeLevels)}
@@ -1555,6 +3193,16 @@ const BinaryTreeVisualizer = () => {
                 }`}
               >
                 Levels {showNodeLevels ? "ON" : "OFF"}
+              </button>
+
+              <button
+                onClick={() => setShowBF(!showBF)}
+                title="Show AVL Balance Factor (Height(Left) - Height(Right)) on every node"
+                className={`px-2 py-0.5 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+                  showBF ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" : "bg-slate-950/80 text-slate-500 border-slate-800/80"
+                }`}
+              >
+                BF {showBF ? "ON" : "OFF"}
               </button>
 
               <div className="flex items-center gap-1 bg-slate-950/80 p-0.5 rounded-lg border border-slate-800/80 text-xs">
@@ -1605,6 +3253,7 @@ const BinaryTreeVisualizer = () => {
                 }}
               >
                 <svg
+                  ref={svgRef}
                   viewBox={viewBox}
                   className="w-full h-auto max-h-[560px] overflow-visible select-none"
                 >
@@ -1784,7 +3433,7 @@ const BinaryTreeVisualizer = () => {
 
                     return (
                       <g
-                        key={node.value}
+                        key={node.id}
                         id={`node-${node.value}`}
                         onClick={() => handleNodeClick(node)}
                         className="cursor-pointer group"
@@ -1893,6 +3542,43 @@ const BinaryTreeVisualizer = () => {
                           </g>
                         )}
 
+                        {/* Live AVL Balance Factor Pill (H(L) - H(R)) */}
+                        {showBF && (() => {
+                          const bf = getBalanceFactor(node);
+                          const bfLabel = bf > 0 ? `+${bf}` : `${bf}`;
+                          const isUnbalanced = Math.abs(bf) > 1;
+                          const isWarning = Math.abs(bf) === 1;
+                          const bgColor = isUnbalanced ? "#4c0519" : isWarning ? "#451a03" : "#022c22";
+                          const strokeColor = isUnbalanced ? "#fb7185" : isWarning ? "#fbbf24" : "#34d399";
+                          const textColor = isUnbalanced ? "#fda4af" : isWarning ? "#fde68a" : "#6ee7b7";
+                          return (
+                            <g className="pointer-events-none">
+                              <rect
+                                x={pos.x + NODE_RADIUS - 6}
+                                y={pos.y - NODE_RADIUS - 5}
+                                width="22"
+                                height="11"
+                                rx="5.5"
+                                fill={bgColor}
+                                stroke={strokeColor}
+                                strokeWidth="0.85"
+                              />
+                              <text
+                                x={pos.x + NODE_RADIUS + 5}
+                                y={pos.y - NODE_RADIUS + 1}
+                                textAnchor="middle"
+                                dominantBaseline="middle"
+                                fill={textColor}
+                                fontSize="6.8"
+                                fontWeight="700"
+                                fontFamily="monospace"
+                              >
+                                {bfLabel}
+                              </text>
+                            </g>
+                          );
+                        })()}
+
                         {/* Beautiful Floating Glassmorphism Comparison Pill */}
                         {isOpActiveNode && currentOpStep?.comparisonText && (
                           <g className="animate-bounce pointer-events-none" style={{ animationDuration: "1.8s" }}>
@@ -1927,6 +3613,34 @@ const BinaryTreeVisualizer = () => {
               </div>
             )}
           </div>
+
+          {/* Compact Canvas Legend & Shortcut Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-t border-slate-800/70 text-[10px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block" /> Active Probe
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block" /> Traversed Path
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" /> Target / Delete / Imbalance
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block" /> Match / Successor
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block" /> Predecessor
+              </span>
+            </div>
+            <div className="hidden md:flex items-center gap-2 font-mono text-slate-500">
+              <span>Space: Play/Pause</span>
+              <span>·</span>
+              <span>←/→: Step</span>
+              <span>·</span>
+              <span>Ctrl+Z/Y: Undo/Redo</span>
+            </div>
+          </div>
         </main>
 
         {/* =================================================================== */}
@@ -1944,6 +3658,10 @@ const BinaryTreeVisualizer = () => {
               {[
                 { key: "traversal", label: "Traversal Player", icon: "bi-play-circle" },
                 { key: "lca", label: "LCA Calculator", icon: "bi-share" },
+                { key: "floorceil", label: "Floor & Ceil", icon: "bi-arrows-expand" },
+                { key: "kth", label: "K-th Smallest", icon: "bi-sort-numeric-down" },
+                { key: "range", label: "Range [L, R]", icon: "bi-brackets" },
+                { key: "analytics", label: "Diagnostics & Export", icon: "bi-graph-up" },
                 { key: "rules", label: "Task Rules Guide", icon: "bi-journal-text" },
                 { key: "code", label: "C Code Blueprint", icon: "bi-code-slash" },
               ].map((tab) => (
@@ -2072,11 +3790,221 @@ const BinaryTreeVisualizer = () => {
                       >
                         Compute LCA
                       </button>
+                      <button
+                        onClick={() => {
+                          const n1 = parseInt(lcaInputs.n1, 10);
+                          const n2 = parseInt(lcaInputs.n2, 10);
+                          if (isNaN(n1) || isNaN(n2)) return;
+                          const lca = findLCA(root, n1, n2);
+                          setLcaResult(lca ? lca.value : "None");
+                          const steps = generateAnimatedLCASteps(root, n1, n2);
+                          setOpMutatesTree(false);
+                          setOpSteps(steps);
+                          setOpStepIdx(0);
+                          setIsOpPlaying(true);
+                          setFeedback({ text: `Animating LCA(${n1}, ${n2}) split-point search...`, type: "info" });
+                        }}
+                        className="px-3 py-1 bg-sky-600/80 hover:bg-sky-500 text-white text-xs font-semibold rounded-xl cursor-pointer"
+                      >
+                        ▶️ Animate LCA
+                      </button>
                       {lcaResult !== null && (
                         <span className="text-xs font-semibold text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-xl border border-emerald-800/60">
                           LCA = {lcaResult}
                         </span>
                       )}
+                    </div>
+                  </div>
+                )}
+
+                {/* 2b. Floor & Ceil Finder */}
+                {bottomTab === "floorceil" && (
+                  <div className="p-1 space-y-2">
+                    <p className="text-xs text-slate-400">
+                      Find <strong>Floor(x)</strong> (largest key &le; x) and <strong>Ceil(x)</strong> (smallest key &ge; x) in O(h) time:
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input
+                        type="number"
+                        value={floorCeilInput}
+                        onChange={(e) => setFloorCeilInput(e.target.value)}
+                        placeholder="Target x..."
+                        className="w-28 bg-slate-950/80 border border-slate-800 rounded-xl px-2.5 py-1 text-xs text-white font-mono"
+                      />
+                      <button
+                        onClick={() => {
+                          const x = parseInt(floorCeilInput, 10);
+                          if (isNaN(x)) return;
+                          const steps = generateAnimatedFloorCeilSteps(root, x);
+                          setOpMutatesTree(false);
+                          setOpSteps(steps);
+                          setOpStepIdx(0);
+                          setIsOpPlaying(true);
+                          setFeedback({ text: `Animating Floor & Ceil search for x = ${x}...`, type: "info" });
+                        }}
+                        className="px-3 py-1 bg-gradient-to-r from-purple-500 to-emerald-500 text-white text-xs font-semibold rounded-xl cursor-pointer"
+                      >
+                        ▶️ Animate Floor &amp; Ceil
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2c. K-th Smallest Explorer */}
+                {bottomTab === "kth" && (
+                  <div className="p-1 space-y-2">
+                    <p className="text-xs text-slate-400">
+                      Find the <strong>k-th smallest</strong> key by counting steps along sorted Inorder traversal (1 &le; k &le; {metrics.total}):
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input
+                        type="number"
+                        min={1}
+                        max={Math.max(1, metrics.total)}
+                        value={kthInput}
+                        onChange={(e) => setKthInput(e.target.value)}
+                        placeholder="k..."
+                        className="w-24 bg-slate-950/80 border border-slate-800 rounded-xl px-2.5 py-1 text-xs text-white font-mono"
+                      />
+                      <button
+                        onClick={() => {
+                          const k = parseInt(kthInput, 10);
+                          if (isNaN(k)) return;
+                          const steps = generateAnimatedKthSmallestSteps(root, k);
+                          setOpMutatesTree(false);
+                          setOpSteps(steps);
+                          setOpStepIdx(0);
+                          setIsOpPlaying(true);
+                          setFeedback({ text: `Animating ${k}-th smallest Inorder search...`, type: "info" });
+                        }}
+                        className="px-3 py-1 bg-sky-600/80 hover:bg-sky-500 text-white text-xs font-semibold rounded-xl cursor-pointer"
+                      >
+                        ▶️ Animate K-th Smallest
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2d. Pruned Range Query [L, R] */}
+                {bottomTab === "range" && (
+                  <div className="p-1 space-y-2">
+                    <p className="text-xs text-slate-400">
+                      Find all keys within closed interval <strong>[L, R]</strong> using BST pruning (O(h + k) time):
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input
+                        type="number"
+                        value={rangeInputs.low}
+                        onChange={(e) => setRangeInputs({ ...rangeInputs, low: e.target.value })}
+                        placeholder="Low (L)"
+                        className="w-24 bg-slate-950/80 border border-slate-800 rounded-xl px-2.5 py-1 text-xs text-white font-mono"
+                      />
+                      <span className="text-slate-500 text-xs font-mono">to</span>
+                      <input
+                        type="number"
+                        value={rangeInputs.high}
+                        onChange={(e) => setRangeInputs({ ...rangeInputs, high: e.target.value })}
+                        placeholder="High (R)"
+                        className="w-24 bg-slate-950/80 border border-slate-800 rounded-xl px-2.5 py-1 text-xs text-white font-mono"
+                      />
+                      <button
+                        onClick={handleRunRangeQuery}
+                        className="px-3 py-1 bg-gradient-to-r from-sky-500 to-emerald-500 text-white text-xs font-semibold rounded-xl cursor-pointer"
+                      >
+                        ▶️ Animate Range [L, R]
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2e. Tree Diagnostics, Serialization & Export */}
+                {bottomTab === "analytics" && (
+                  <div className="p-1 space-y-3 text-xs">
+                    {/* Structural Metrics Row */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      <div className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2 flex items-center justify-between">
+                        <div>
+                          <span className="text-[10px] text-slate-400 block">Diameter (Edges)</span>
+                          <span className="text-sm font-bold font-mono text-amber-300">{metrics.diameter.edges}</span>
+                        </div>
+                        <button
+                          onClick={handleHighlightDiameter}
+                          className="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[10px] font-semibold cursor-pointer"
+                        >
+                          Highlight
+                        </button>
+                      </div>
+                      <div className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2">
+                        <span className="text-[10px] text-slate-400 block">Leaves / Internal</span>
+                        <span className="text-sm font-bold font-mono text-emerald-300">
+                          {metrics.leaves} <span className="text-slate-500 font-normal">/ {metrics.internals}</span>
+                        </span>
+                      </div>
+                      <div className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2">
+                        <span className="text-[10px] text-slate-400 block">Min / Max Keys</span>
+                        <span className="text-sm font-bold font-mono text-sky-300">
+                          {metrics.min} <span className="text-slate-500 font-normal">/</span> {metrics.max}
+                        </span>
+                      </div>
+                      <div className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2 flex items-center justify-between">
+                        <div>
+                          <span className="text-[10px] text-slate-400 block">Vector Diagram</span>
+                          <span className="text-[11px] font-semibold text-slate-200">Crisp SVG</span>
+                        </div>
+                        <button
+                          onClick={handleExportSVG}
+                          disabled={!root}
+                          className="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-500/40 text-[11px] font-semibold disabled:opacity-40 cursor-pointer flex items-center gap-1"
+                        >
+                          <i className="bi bi-download"></i>
+                          <span>SVG</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Preorder '#' Serialization & Reconstruct */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                      <div className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5 space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-semibold text-slate-300">
+                            Preorder Stream (with &lsquo;#&rsquo; nulls)
+                          </span>
+                          <button
+                            onClick={() => {
+                              navigator.clipboard?.writeText(metrics.preorderStr);
+                              setFeedback({ text: "Copied Preorder stream to clipboard!", type: "success" });
+                            }}
+                            className="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 cursor-pointer"
+                          >
+                            Copy Stream
+                          </button>
+                        </div>
+                        <div className="font-mono text-[11px] text-emerald-300 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-800 overflow-x-auto whitespace-nowrap">
+                          {metrics.preorderStr}
+                        </div>
+                      </div>
+
+                      <div className="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5 space-y-1.5">
+                        <span className="text-[11px] font-semibold text-slate-300 block">
+                          Import / Reconstruct Tree from Preorder Stream
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={importStream}
+                            onChange={(e) => setImportStream(e.target.value)}
+                            onKeyDown={(e) => e.key === "Enter" && handleImportPreorder()}
+                            placeholder="e.g. 50,30,20,#,#,40,#,#,70,#,#"
+                            className="flex-1 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-white font-mono placeholder-slate-500 focus:outline-none focus:border-sky-500/60"
+                          />
+                          <button
+                            onClick={handleImportPreorder}
+                            className="px-3 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer shrink-0"
+                          >
+                            Build
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -2105,9 +4033,8 @@ const BinaryTreeVisualizer = () => {
                 )}
 
                 {/* 4. C Code Reference */}
-                {bottomTab === "code" && (
-                  <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-[11px] font-mono text-sky-300">
-                    <pre className="overflow-x-auto leading-relaxed">{`// BST Node Lookup & Insertion (O(log N) average)
+                {bottomTab === "code" && (() => {
+                  const blueprintCode = `// BST Node Lookup & Insertion (O(log N) average)
 TreeNode* insert(TreeNode* root, int key) {
     if (root == NULL) return new TreeNode(key);
     if (key < root->val) root->left = insert(root->left, key);
@@ -2129,9 +4056,79 @@ TreeNode* deleteNode(TreeNode* root, int key) {
         root->right = deleteNode(root->right, succ->val);
     }
     return root;
-}`}</pre>
-                  </div>
-                )}
+}
+
+// BST Inorder Successor (O(h) Time, O(1) Space)
+TreeNode* inorderSuccessor(TreeNode* root, int key) {
+    TreeNode *succ = NULL, *curr = root;
+    while (curr != NULL && curr->val != key) {
+        if (key < curr->val) {
+            succ = curr;        // Save left-turn ancestor candidate
+            curr = curr->left;
+        } else {
+            curr = curr->right;
+        }
+    }
+    if (curr == NULL) return NULL;
+    if (curr->right != NULL) {  // Case 1: Min of right subtree
+        curr = curr->right;
+        while (curr->left != NULL) curr = curr->left;
+        return curr;
+    }
+    return succ;                // Case 2: Lowest left-turn ancestor
+}
+
+// BST Inorder Predecessor (O(h) Time, O(1) Space)
+TreeNode* inorderPredecessor(TreeNode* root, int key) {
+    TreeNode *pred = NULL, *curr = root;
+    while (curr != NULL && curr->val != key) {
+        if (key > curr->val) {
+            pred = curr;        // Save right-turn ancestor candidate
+            curr = curr->right;
+        } else {
+            curr = curr->left;
+        }
+    }
+    if (curr == NULL) return NULL;
+    if (curr->left != NULL) {   // Case 1: Max of left subtree
+        curr = curr->left;
+        while (curr->right != NULL) curr = curr->right;
+        return curr;
+    }
+    return pred;                // Case 2: Lowest right-turn ancestor
+}
+
+// AVL Single Right Rotation (LL Fix) & Left Rotation (RR Fix)
+TreeNode* rightRotate(TreeNode* y) {
+    TreeNode* x = y->left;
+    TreeNode* T2 = x->right;
+    x->right = y;
+    y->left = T2;
+    return x;
+}
+
+// BST Safe Key Update (Never overwrite node->val directly!)
+TreeNode* updateKey(TreeNode* root, int oldKey, int newKey) {
+    root = deleteNode(root, oldKey);
+    root = insert(root, newKey);
+    return root;
+}`;
+                  return (
+                    <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-[11px] font-mono text-sky-300 space-y-2">
+                      <div className="flex items-center justify-between border-b border-slate-800/80 pb-1.5">
+                        <span className="text-[11px] text-slate-400">Production C/C++ BST &amp; AVL Reference</span>
+                        <button
+                          onClick={() => handleCopyCode(blueprintCode)}
+                          className="px-2.5 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[10px] font-semibold cursor-pointer flex items-center gap-1"
+                        >
+                          <i className={`bi ${copiedCode ? "bi-check2" : "bi-clipboard"}`}></i>
+                          <span>{copiedCode ? "Copied!" : "Copy C Code"}</span>
+                        </button>
+                      </div>
+                      <pre className="overflow-x-auto leading-relaxed">{blueprintCode}</pre>
+                    </div>
+                  );
+                })()}
               </motion.div>
             )}
           </AnimatePresence>
@@ -2155,7 +4152,20 @@ TreeNode* deleteNode(TreeNode* root, int key) {
                   </div>
                   <div>
                     <h3 className="text-xs font-semibold text-white">Node Inspector</h3>
-                    <p className="text-[10px] text-slate-400">Level {selectedNode.level}</p>
+                    <p className="text-[10px] text-slate-400">
+                      Level {selectedNode.level} &middot; BF{" "}
+                      <span
+                        className={`font-mono font-semibold ${
+                          Math.abs(selectedNode.balanceFactor || 0) > 1
+                            ? "text-rose-400"
+                            : Math.abs(selectedNode.balanceFactor || 0) === 1
+                            ? "text-amber-300"
+                            : "text-emerald-300"
+                        }`}
+                      >
+                        {selectedNode.balanceFactor > 0 ? `+${selectedNode.balanceFactor}` : selectedNode.balanceFactor ?? 0}
+                      </span>
+                    </p>
                   </div>
                 </div>
                 <button
@@ -2185,30 +4195,62 @@ TreeNode* deleteNode(TreeNode* root, int key) {
                 </div>
               </div>
 
-              <div className="flex gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5">
                 <button
                   onClick={() => {
-                    const steps = generateAnimatedDeleteSteps(root, selectedNode.value, deleteStrategy);
+                    const steps = avlMode
+                      ? generateAnimatedAVLDeleteSteps(root, selectedNode.value, deleteStrategy)
+                      : generateAnimatedDeleteSteps(root, selectedNode.value, deleteStrategy);
+                    setOpMutatesTree(true);
                     setOpSteps(steps);
                     setOpStepIdx(0);
                     setIsOpPlaying(true);
                     setSelectedNode(null);
                   }}
-                  className="flex-1 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-semibold transition cursor-pointer"
+                  className="py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-semibold transition cursor-pointer"
                 >
                   Delete
                 </button>
                 <button
                   onClick={() => {
                     const steps = generateAnimatedSearchSteps(root, selectedNode.value);
+                    setOpMutatesTree(false);
                     setOpSteps(steps);
                     setOpStepIdx(0);
                     setIsOpPlaying(true);
                     setSelectedNode(null);
                   }}
-                  className="flex-1 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 hover:text-white border border-sky-500/30 text-xs font-semibold transition cursor-pointer"
+                  className="py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 hover:text-white border border-sky-500/30 text-xs font-semibold transition cursor-pointer"
                 >
                   Search
+                </button>
+                <button
+                  onClick={() => {
+                    const steps = generateAnimatedSuccessorSteps(root, selectedNode.value);
+                    setOpMutatesTree(false);
+                    setOpSteps(steps);
+                    setOpStepIdx(0);
+                    setIsOpPlaying(true);
+                    setSelectedNode(null);
+                  }}
+                  className="py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 hover:text-white border border-emerald-500/30 text-xs font-semibold transition cursor-pointer"
+                  title="Animate finding Inorder Successor of this node"
+                >
+                  Successor
+                </button>
+                <button
+                  onClick={() => {
+                    const steps = generateAnimatedPredecessorSteps(root, selectedNode.value);
+                    setOpMutatesTree(false);
+                    setOpSteps(steps);
+                    setOpStepIdx(0);
+                    setIsOpPlaying(true);
+                    setSelectedNode(null);
+                  }}
+                  className="py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 hover:text-white border border-purple-500/30 text-xs font-semibold transition cursor-pointer"
+                  title="Animate finding Inorder Predecessor of this node"
+                >
+                  Predecessor
                 </button>
               </div>
             </motion.div>

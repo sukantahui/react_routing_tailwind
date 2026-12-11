@@ -2391,6 +2391,9 @@
   .min-w-\[80px\] {
     min-width: 80px;
   }
+  .min-w-\[84px\] {
+    min-width: 84px;
+  }
   .min-w-\[85px\] {
     min-width: 85px;
   }
@@ -10957,6 +10960,12 @@
       background-color: color-mix(in oklab, var(--color-sky-600) 30%, transparent);
     }
   }
+  .bg-sky-600\/80 {
+    background-color: color-mix(in srgb, oklch(58.8% 0.158 241.966) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-600) 80%, transparent);
+    }
+  }
   .bg-sky-700 {
     background-color: var(--color-sky-700);
   }
@@ -11507,6 +11516,12 @@
     background-color: color-mix(in srgb, oklch(70.4% 0.14 182.503) 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-teal-500) 20%, transparent);
+    }
+  }
+  .bg-teal-500\/25 {
+    background-color: color-mix(in srgb, oklch(70.4% 0.14 182.503) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-teal-500) 25%, transparent);
     }
   }
   .bg-teal-500\/30 {
@@ -14307,6 +14322,11 @@
   }
   .via-purple-300 {
     --tw-gradient-via: var(--color-purple-300);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .via-purple-400 {
+    --tw-gradient-via: var(--color-purple-400);
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
@@ -20642,6 +20662,12 @@
     --tw-shadow-color: oklch(94.5% 0.129 101.54);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, var(--color-yellow-200) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .shadow-yellow-400\/50 {
+    --tw-shadow-color: color-mix(in srgb, oklch(85.2% 0.199 91.936) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-yellow-400) 50%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
   .ring-amber-300 {
@@ -28489,6 +28515,14 @@
       }
     }
   }
+  .hover\:from-teal-400 {
+    &:hover {
+      @media (hover: hover) {
+        --tw-gradient-from: var(--color-teal-400);
+        --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+      }
+    }
+  }
   .hover\:from-teal-500 {
     &:hover {
       @media (hover: hover) {
@@ -28981,6 +29015,14 @@
     &:hover {
       @media (hover: hover) {
         --tw-gradient-to: var(--color-teal-700);
+        --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+      }
+    }
+  }
+  .hover\:to-violet-500 {
+    &:hover {
+      @media (hover: hover) {
+        --tw-gradient-to: var(--color-violet-500);
         --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
       }
     }
@@ -31692,6 +31734,14 @@
       border-color: var(--color-teal-400);
     }
   }
+  .focus\:border-teal-400\/70 {
+    &:focus {
+      border-color: color-mix(in srgb, oklch(77.7% 0.152 181.912) 70%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-teal-400) 70%, transparent);
+      }
+    }
+  }
   .focus\:border-teal-500 {
     &:focus {
       border-color: var(--color-teal-500);
@@ -33526,6 +33576,11 @@
   .sm\:w-36 {
     @media (width >= 40rem) {
       width: calc(var(--spacing) * 36);
+    }
+  }
+  .sm\:w-40 {
+    @media (width >= 40rem) {
+      width: calc(var(--spacing) * 40);
     }
   }
   .sm\:w-48 {

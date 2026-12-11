@@ -161,12 +161,12 @@ int main(void) {
     printf("  Mentor: Sukanta Hui · Barrackpore Lab Demonstration            \n");
     printf("=================================================================\n\n");
 
-    // Construct Sample Binary Tree:
-    //         50
-    //       /    \
-    //     30      70
-    //    /  \    /  \
-    //   20  40  60  80
+    /* Construct Sample Binary Tree:
+             50
+           /    \
+         30      70
+        /  \    /  \
+       20  40  60  80 */
     TreeNode* root = createNode(50);
     root->left = createNode(30);
     root->right = createNode(70);
