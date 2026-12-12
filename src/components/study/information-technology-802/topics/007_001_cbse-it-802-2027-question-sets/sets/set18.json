@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-SET-18",
+  "title": "CBSE Class XII IT (802) 2027 Question Set 18 — E-Governance Municipal Seva Portal",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII Information Technology (802) 2027 Curriculum: Employability Skills, MySQL RDBMS (E-Governance Municipal Seva Portal), Web Applications & E-Governance, Java Programming & NetBeans Swing GUI, WIL Project Management",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions divided into Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total: 30 Marks).",
+    "Section B: Part 1 Short Answer (6/10 × 2 = 12M), Part 2 Application & Java Programming (3/5 × 4 = 12M), and Part 3 Multi-Table SQL Case Study (6 × 1 = 6M) (Total: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Standard)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In spreadsheet software (Calc/Excel), which keyboard shortcut saves the active workbook immediately?\n(a) `Ctrl + P`\n(b) `Ctrl + S`\n(c) `Ctrl + Z`\n(d) `Ctrl + X`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `Ctrl + S`**\n\n**Explanation:** `Ctrl + S` saves the current document.",
+          "hint": "S for Save."
+        },
+        {
+          "q": "ii) In a spreadsheet cell formula, what symbol MUST every formula or function begin with?\n(a) `#`\n(b) `$`\n(c) `=`\n(d) `@`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `=`**\n\n**Explanation:** Formulas start with an equals sign `=`, e.g., `=SUM(A1:A10)`.",
+          "hint": "Equals operator."
+        },
+        {
+          "q": "iii) Which shortcut in LibreOffice Impress / PowerPoint launches the slideshow from the very first slide?\n(a) `F2`\n(b) `F5`\n(c) `Ctrl + F1`\n(d) `Alt + F4`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `F5`**\n\n**Explanation:** `F5` starts full-screen slideshow presentation from slide 1.",
+          "hint": "Function key F5."
+        },
+        {
+          "q": "iv) In spreadsheets, a cell reference written as `$B$5` is an example of:\n(a) Relative referencing\n(b) Absolute referencing\n(c) Mixed referencing\n(d) Circular referencing",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Absolute referencing**\n\n**Explanation:** Placing `$` before both column (`B`) and row (`5`) locks the cell address when copied.",
+          "hint": "Both column and row are locked with $."
+        },
+        {
+          "q": "v) Which presentation view displays miniature thumbnails of all slides on one screen for easy reordering?\n(a) Normal View\n(b) Slide Sorter View\n(c) Notes Page View\n(d) Reading View",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Slide Sorter View**\n\n**Explanation:** Slide Sorter displays slides side-by-side as thumbnails so you can drag, copy, or delete slides quickly.",
+          "hint": "Used for sorting/reordering slide thumbnails."
+        },
+        {
+          "q": "vi) What term describes a detailed formal document outlining a startup's goals, target market, operations, and financial forecasts?\n(a) Pitch Invoice\n(b) Business Plan\n(c) Balance Receipt\n(d) Tax Voucher",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Business Plan**\n\n**Explanation:** A Business Plan acts as the strategic roadmap for launching and scaling a venture.",
+          "hint": "Strategic blueprint for a business."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – RDBMS & MySQL Fundamentals",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which clause sorts SQL query output from highest value to lowest value?\n(a) `SORT BY col DESC`\n(b) `ORDER BY col DESC`\n(c) `GROUP BY col DESC`\n(d) `ASC`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ORDER BY col DESC`**",
+          "hint": "ORDER BY ... DESC."
+        },
+        {
+          "q": "ii) What is returned by `SELECT ROUND(45.678, 1);` in MySQL?\n(a) `45.6`\n(b) `45.7`\n(c) `46.0`\n(d) `45.68`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `45.7`**\n\n**Explanation:** Rounding to 1 decimal place inspects the 2nd decimal digit `7 >= 5`, rounding `6` up to `7`.",
+          "hint": "One digit after decimal point."
+        },
+        {
+          "q": "iii) Which constraint enforces Referential Integrity between parent and child tables?\n(a) `FOREIGN KEY`\n(b) `AUTO_INCREMENT`\n(c) `CHECK`\n(d) `UNIQUE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `FOREIGN KEY`**",
+          "hint": "Links child row to parent primary key."
+        },
+        {
+          "q": "iv) If a table has 6 columns and 12 rows, deleting 2 rows and adding 1 column changes `(Degree, Cardinality)` to:\n(a) `(7, 10)`\n(b) `(10, 7)`\n(c) `(6, 10)`\n(d) `(7, 12)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(7, 10)`**\n\n**Explanation:** Degree = `6 + 1 = 7` columns; Cardinality = `12 - 2 = 10` rows.",
+          "hint": "Columns +1, Rows -2."
+        },
+        {
+          "q": "v) Which SQL statement permanently removes the table `TEMP_LOG` including both schema and rows?\n(a) `DELETE FROM TEMP_LOG;`\n(b) `DROP TABLE TEMP_LOG;`\n(c) `TRUNCATE TABLE TEMP_LOG;`\n(d) `REMOVE TABLE TEMP_LOG;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `DROP TABLE TEMP_LOG;`**",
+          "hint": "DROP destroys schema + data."
+        },
+        {
+          "q": "vi) In relational databases, the number of columns (attributes) in a table is called its:\n(a) Cardinality\n(b) Degree\n(c) Domain\n(d) Tuple",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Degree**\n\n**Explanation:** Degree = Number of columns; Cardinality = Number of rows (tuples).",
+          "hint": "Columns = Degree."
+        },
+        {
+          "q": "vii) Which SQL command belongs to DDL (Data Definition Language)?\n(a) `UPDATE`\n(b) `INSERT`\n(c) `CREATE TABLE`\n(d) `DELETE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `CREATE TABLE`**\n\n**Explanation:** `CREATE`, `ALTER`, `DROP`, and `TRUNCATE` define/modify table schemas (DDL).",
+          "hint": "Defines structure."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, JVM & Control Structures",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Which keyword creates a compile-time/runtime constant variable whose value cannot be reassigned?\n(a) `static`\n(b) `const`\n(c) `final`\n(d) `void`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `final`**",
+          "hint": "Standard Java modifier for constants."
+        },
+        {
+          "q": "ii) What does `x %= 7;` mean when initially `x = 25`?\n(a) `x` becomes `3`\n(b) `x` becomes `4`\n(c) `x` becomes `7`\n(d) `x` becomes `1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `x` becomes `4`**\n\n**Explanation:** `25 % 7 = 4`.",
+          "hint": "Remainder of 25 / 7."
+        },
+        {
+          "q": "iii) Which method converts `\"45.8\"` into a primitive `double` in Java?\n(a) `Integer.parseInt()`\n(b) `Double.parseDouble()`\n(c) `String.valueOf()`\n(d) `Double.toString()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `Double.parseDouble()`**",
+          "hint": "Wrapper class Double parsing method."
+        },
+        {
+          "q": "iv) How many times will `for (int i = 2; i <= 10; i += 3)` execute?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `3`**\n\n**Explanation:** Values of `i`: `2, 5, 8`. Next `11 > 10` exits (`3` passes).",
+          "hint": "i = 2, 5, 8."
+        },
+        {
+          "q": "v) What is printed by `System.out.println(10 + 5 + \"IT\" + 8 + 0 + 2);`?\n(a) `15IT10`\n(b) `15IT802`\n(c) `105IT802`\n(d) `15IT102`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `15IT802`**\n\n**Explanation:** `10 + 5 = 15` (addition), then `\"IT\"` turns subsequent `+` into concatenation (`\"15IT802\"`).",
+          "hint": "Addition before String, concatenation after."
+        },
+        {
+          "q": "vi) Which jump statement skips only the current iteration of a loop and jumps to the next pass?\n(a) `break`\n(b) `continue`\n(c) `return`\n(d) `System.exit(0)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `continue`**",
+          "hint": "Continues to next pass."
+        },
+        {
+          "q": "vii) What is the output of `Math.pow(2, 4) + Math.sqrt(81)`?\n(a) `25.0`\n(b) `25`\n(c) `17.0`\n(d) `24.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `25.0`**\n\n**Explanation:** `16.0 + 9.0 = 25.0`.",
+          "hint": "2^4 = 16.0, sqrt(81) = 9.0."
+        },
+        {
+          "q": "viii) Which operator checks logical AND with short-circuit evaluation in Java?\n(a) `&`\n(b) `&&`\n(c) `||`\n(d) `!=`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `&&`**",
+          "hint": "Double ampersand."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – OOP, Arrays, Strings, Threads & Swing GUI",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which two ways exist in Java to create a new Thread?\n(a) Extending `Thread` OR implementing `Runnable`\n(b) Extending `String` OR implementing `Scanner`\n(c) Extending `Arrays` OR overriding `main`\n(d) Extending `Exception` OR implementing `Math`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Extending `Thread` OR implementing `Runnable`**",
+          "hint": "Thread class or Runnable interface."
+        },
+        {
+          "q": "ii) Which NetBeans Swing control allows multiple independent options to be checked simultaneously?\n(a) `JRadioButton` inside `ButtonGroup`\n(b) `JCheckBox`\n(c) `JLabel`\n(d) `JButton`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `JCheckBox`**\n\n**Explanation:** Checkboxes allow multi-select toggles, whereas grouped radio buttons enforce single choice.",
+          "hint": "Checkboxes support multiple selections."
+        },
+        {
+          "q": "iii) Which `try-catch-finally` block executes even if an exception is caught or thrown inside `try`?\n(a) Only `try`\n(b) `finally`\n(c) Only `catch`\n(d) None of them",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `finally`**",
+          "hint": "Guaranteed cleanup block."
+        },
+        {
+          "q": "iv) How is length obtained for an array `arr` vs a String `s` in Java?\n(a) `arr.length()` and `s.length`\n(b) `arr.length` (property) and `s.length()` (method)\n(c) Both use `.size()`\n(d) Both use `.length()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `arr.length` (property) and `s.length()` (method)**",
+          "hint": "Property without () vs method with ()."
+        },
+        {
+          "q": "v) Which exception is thrown by `Integer.parseInt(\"ABC\")`?\n(a) `ArithmeticException`\n(b) `NumberFormatException`\n(c) `ArrayIndexOutOfBoundsException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `NumberFormatException`**",
+          "hint": "Invalid numeric string format."
+        },
+        {
+          "q": "vi) Which method on a `Thread` object pauses the current thread for `500` milliseconds?\n(a) `Thread.sleep(500);`\n(b) `Thread.pause(500);`\n(c) `Thread.halt(500);`\n(d) `Thread.delay(500);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Thread.sleep(500);`**",
+          "hint": "Static method sleep(ms)."
+        },
+        {
+          "q": "vii) What is returned by `\"Computer\".indexOf('m')`?\n(a) `1`\n(b) `2`\n(c) `3`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `2`**\n\n**Explanation:** `C(0) o(1) m(2)`.",
+          "hint": "0-based index."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Web Applications, E-Governance & WIL",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Uncontrolled addition of unapproved features into an active IT project without adjusting time or budget is called:\n(a) Code Refactoring\n(b) Scope Creep\n(c) Regression Testing\n(d) Data Normalization",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Scope Creep**\n\n**Explanation:** Scope creep threatens deadlines and resource budgets.",
+          "hint": "Uncontrolled expansion of project scope."
+        },
+        {
+          "q": "ii) Which visual chart shows project tasks as horizontal bars plotted against calendar start/end dates and dependencies?\n(a) Pie Chart\n(b) Gantt Chart\n(c) Scatter Plot\n(d) ER Diagram",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Gantt Chart**\n\n**Explanation:** Gantt charts track schedule baselines, task durations, and milestones.",
+          "hint": "Project scheduling bar chart."
+        },
+        {
+          "q": "iii) Online filing of income tax returns (`incometax.gov.in`) by a citizen is an example of which e-Governance interaction model?\n(a) G2C (Government-to-Citizen)\n(b) C2C\n(c) B2E\n(d) P2P",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) G2C (Government-to-Citizen)**\n\n**Explanation:** Tax portals allow government agencies to deliver direct digital services to individual citizens.",
+          "hint": "Government to Citizen."
+        },
+        {
+          "q": "iv) Identify which portal is dedicated strictly to Indian Railway ticket booking:\n(a) `parivahan.gov.in`\n(b) `irctc.co.in`\n(c) `passportindia.gov.in`\n(d) `swayam.gov.in`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `irctc.co.in`**\n\n**Explanation:** IRCTC handles official online train ticket booking and tourism services.",
+          "hint": "Indian Railway Catering and Tourism Corporation."
+        },
+        {
+          "q": "v) State whether True or False: \"A software project milestone has zero duration and marks completion of a major phase.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**\n\n**Explanation:** Milestones are key checkpoint markers (duration = 0 days) indicating phase completion.",
+          "hint": "Checkpoints take zero days."
+        },
+        {
+          "q": "vi) Which of the following is a valid **Back-end** technology for a dynamic web portal?\n(a) MySQL Server / Java Servlet\n(b) CSS Grid\n(c) HTML5 Canvas\n(d) Google Chrome",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) MySQL Server / Java Servlet**\n\n**Explanation:** Back-end runs on the server and manages business logic and database persistence.",
+          "hint": "Server-side & database."
+        },
+        {
+          "q": "vii) Which activity takes place in **Stage 4 (Testing & Deployment)** of web application development?\n(a) Conducting UAT, bug fixing, and hosting on a live server\n(b) Interviewing stakeholders for goals\n(c) Sketching paper wireframes\n(d) Writing initial ER diagrams",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Conducting UAT, bug fixing, and hosting on a live server**\n\n**Explanation:** Stage 4 validates reliability and publishes the tested application into production.",
+          "hint": "Final QA & live launch."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability Skills] Write steps to protect a spreadsheet workbook with a password and explain why slide master formatting improves presentation design.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Spreadsheet Protection:** `Tools / Review -> Protect Sheet / Protect Document` or `File -> Save As -> Save with Password` prevents unauthorized edits.\n- **Slide Master:** Updates common headers, logos, fonts, and footer dates consistently across all slides from a single template.",
+          "hint": "Save with Password / Protect Sheet + Slide Master consistency."
+        },
+        {
+          "q": "7. Rewrite the following Java `if-else-if` ladder using an equivalent `switch-case` construct:\n```java\nchar planCode = 'A';\nString msg = \"\";\nif (planCode == 'A') {\n    msg = \"Annual Plan: ₹ 4800\";\n} else if (planCode == 'H') {\n    msg = \"Half-Yearly: ₹ 2600\";\n} else if (planCode == 'Q') {\n    msg = \"Quarterly: ₹ 1400\";\n} else {\n    msg = \"Monthly Trial\";\n}\n```",
+          "marks": 2,
+          "answer": "**Equivalent `switch` Construct:**\n```java\nchar planCode = 'A';\nString msg = \"\";\nswitch (planCode) {\n    case 'A':\n        msg = \"Annual Plan: ₹ 4800\";\n        break;\n    case 'H':\n        msg = \"Half-Yearly: ₹ 2600\";\n        break;\n    case 'Q':\n        msg = \"Quarterly: ₹ 1400\";\n        break;\n    default:\n        msg = \"Monthly Trial\";\n        break;\n}\n```",
+          "hint": "Switch directly on `planCode` and include `break;` in every case."
+        },
+        {
+          "q": "8. [RDBMS Concepts] State the difference between `COUNT(*)` and `COUNT(ColumnName)` in MySQL when the column contains `NULL`s.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`COUNT(*)`:** Counts ALL rows in the table regardless of `NULL` values.\n- **`COUNT(ColumnName)`:** Counts ONLY rows where `ColumnName` is **NOT `NULL`**.",
+          "hint": "Total rows vs non-NULL entries."
+        },
+        {
+          "q": "9. [MySQL DDL] Write MySQL statements for the **E-Governance Municipal Seva Portal** module to:\n(a) Create a database named `DB_SET_18` and switch into it.\n(b) Add a new column `PinCode CHAR(6)` to table `WARD_OFFICE`.",
+          "marks": 2,
+          "answer": "```sql\n-- (a)\nCREATE DATABASE DB_SET_18;\nUSE DB_SET_18;\n\n-- (b)\nALTER TABLE WARD_OFFICE ADD PinCode CHAR(6);\n```",
+          "hint": "CREATE DATABASE + USE, followed by ALTER TABLE WARD_OFFICE ADD ..."
+        },
+        {
+          "q": "10. Trace and write the exact console output of the following Java snippet:\n```java\nint sum = 0;\nfor (int i = 4; i <= 16; i += 4) {\n    if (i == 8) continue;\n    sum += (i * 2);\n}\nSystem.out.println(\"Output Sum = \" + sum);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Output Sum = 64`\n\n**Step-by-Step Dry Run:**\n- `i = 4`: `sum += 8` → `8`\n- `i = 8`: triggers `continue;` (skipped)\n- `i = 12`: `sum += 24` → `32`\n- `i = 16`: `sum += 32` → `64`\nLoop terminates when `i` becomes `20`.",
+          "hint": "Skip i = 8; add 2*i for remaining steps (4, 12, 16)."
+        },
+        {
+          "q": "11. [Employability Skills] Define **Intrinsic Motivation** and **Self-Awareness**, and explain how they help a Class XII student prepare for Board exams.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Intrinsic Motivation:** Inner curiosity and pride in learning without external rewards.\n- **Self-Awareness:** Recognizing one's own academic strengths, weak topics, and emotional stress triggers.\n- **Impact:** Helps students design focused revision schedules independently and stay consistent without last-minute panic.",
+          "hint": "Inner drive + understanding strengths and weaknesses."
+        },
+        {
+          "q": "12. [Web Security & E-Commerce] State two security precautions while performing an online payment for **E-Governance Municipal Seva Portal**, and explain the role of an e-Commerce Shopping Cart.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Two Precautions:** Verify `https://` with padlock icon before entering card/UPI credentials, and avoid public Wi-Fi or saving card passwords on shared machines.\n- **Shopping Cart:** Temporary digital container tracking selected items/services, quantity changes, discounts, taxes, and checkout summary.",
+          "hint": "HTTPS + no public Wi-Fi + virtual checkout container."
+        },
+        {
+          "q": "13. [SQL Queries & Aggregates] Explain the difference between `DELETE` and `TRUNCATE` (or `DROP`) commands in SQL.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`DELETE` (DML):** Removes filtered or all rows row-by-row (`WHERE` supported) and can be rolled back in transactions.\n- **`TRUNCATE` (DDL):** Quickly clears all rows without `WHERE` while keeping the empty table schema.\n- **`DROP` (DDL):** Permanently deletes both data rows AND table definition.",
+          "hint": "DML row removal vs DDL structural reset/drop."
+        },
+        {
+          "q": "14. [Java Exceptions & Assertions] Differentiate between `throw` vs `try-catch-finally` OR state why `NumberFormatException` occurs in Java GUI fields like `Integer.parseInt(jTextField1.getText())`.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- `try` wraps risky code, `catch` intercepts thrown runtime errors safely, and `finally` always executes cleanup logic.\n- **`NumberFormatException`:** Occurs when non-numeric characters (e.g., `\"ABC\"` or empty `\"\"`) are passed to `Integer.parseInt()` or `Double.parseDouble()`.",
+          "hint": "Non-digit string parsing triggers NumberFormatException."
+        },
+        {
+          "q": "15. [Work-Integrated Learning & SDLC] List the 4 sequential stages of the Web Application Development Life Cycle and identify the stage where ER diagrams and UI wireframes are produced.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Stage 1: Requirement Gathering & Feasibility\n2. Stage 2: **Design Phase** *(ER Diagrams, Database Schemas & UI Wireframes)*\n3. Stage 3: Implementation / Coding\n4. Stage 4: Testing, Deployment & Maintenance.",
+          "hint": "Design Phase creates ER schemas and UI mockups."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java GUI, Programming & Project Management",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Municipal Tax Payment]\nDesign the Java Swing `ActionPerformed` event handler for the **Municipal Tax Payment** form under **E-Governance Municipal Seva Portal** with:\n- Input text field: `txtTaxDue`\n- Grouped Radio Buttons: `rbEarlyRebate (10% Rebate)`, `rbRegularDue (0% Rebate)`\n- Optional Add-On CheckBox: `chkWaterCess (Adds ₹ 200)`\n- Result field: `txtNetTax`\nWrite clean Java event-handler code with `try-catch` number validation and `JOptionPane` alerts.",
+          "marks": 4,
+          "answer": "**Model Java Swing Handler:**\n```java\nprivate void btnCalculateActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        String input = txtTaxDue.getText().trim();\n        if (input.isEmpty()) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Please enter a numeric value!\", \"Empty Field\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n\n        double baseAmount = Double.parseDouble(input);\n        if (baseAmount < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Input cannot be negative!\", \"Invalid Input\",\n                javax.swing.JOptionPane.ERROR_MESSAGE);\n            return;\n        }\n\n        double adjusted = baseAmount;\n        if (rbEarlyRebate.isSelected()) {\n            adjusted = baseAmount * 0.90; // Apply primary concession/adjustment\n        } else if (rbRegularDue.isSelected()) {\n            adjusted = baseAmount;\n        }\n\n        double addon = chkWaterCess.isSelected() ? 200.0 : 0.0;\n        double finalTotal = adjusted + addon;\n        txtNetTax.setText(String.format(\"₹ %.2f\", finalTotal));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this,\n            \"Enter valid digits only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse `txtTaxDue.getText()`, check `rbEarlyRebate.isSelected()` and `chkWaterCess.isSelected()`, and display in `txtNetTax`."
+        },
+        {
+          "q": "17. [String Analytics Utility – E-Governance Municipal Seva Portal]\nWrite a Java program that accepts a feedback line from a **E-Governance Municipal Seva Portal** user using `Scanner.nextLine()` and computes:\n(a) Total Vowels (case-insensitive)\n(b) Total Digits\n(c) Total Spaces\n(d) Reversed string display.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\nimport java.util.Scanner;\n\npublic class FeedbackStringAnalyzer {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter feedback text: \");\n        String text = sc.nextLine();\n\n        int vowels = 0, digits = 0, spaces = 0;\n        String reversed = \"\";\n\n        for (int i = 0; i < text.length(); i++) {\n            char ch = text.charAt(i);\n            char low = Character.toLowerCase(ch);\n            if (low == 'a' || low == 'e' || low == 'i' || low == 'o' || low == 'u') vowels++;\n            else if (Character.isDigit(ch)) digits++;\n            else if (Character.isWhitespace(ch)) spaces++;\n            reversed = ch + reversed;\n        }\n\n        System.out.println(\"Vowels   : \" + vowels);\n        System.out.println(\"Digits   : \" + digits);\n        System.out.println(\"Spaces   : \" + spaces);\n        System.out.println(\"Reversed : \" + reversed);\n        sc.close();\n    }\n}\n```",
+          "hint": "Use Character.toLowerCase(), isDigit(), isWhitespace() across text.length()."
+        },
+        {
+          "q": "18. [Arrays Utility & Loop Conversion – E-Governance Municipal Seva Portal]\n(a) Write a Java program to declare an array of 5 integer scores, sort it in ascending order using `Arrays.sort()`, and search for a user-entered value using `Arrays.binarySearch()`. Display whether it was found.\n(b) Rewrite `for (int k = 10; k <= 50; k += 10) sum += k;` using a `do-while` loop.",
+          "marks": 4,
+          "answer": "**Model Solution:**\n\n**(a)**\n```java\nimport java.util.Arrays;\nimport java.util.Scanner;\n\npublic class ArraySortSearch {\n    public static void main(String[] args) {\n        int[] scores = {45, 18, 92, 67, 30};\n        Arrays.sort(scores);\n        System.out.println(\"Sorted: \" + Arrays.toString(scores));\n\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter score to search: \");\n        int target = sc.nextInt();\n        int idx = Arrays.binarySearch(scores, target);\n\n        if (idx >= 0)\n            System.out.println(\"Found at sorted index: \" + idx);\n        else\n            System.out.println(\"Score not found.\");\n        sc.close();\n    }\n}\n```\n\n**(b) Equivalent `do-while`:**\n```java\nint k = 10;\ndo {\n    sum += k;\n    k += 10;\n} while (k <= 50);\n```",
+          "hint": "Remember Arrays.sort() before Arrays.binarySearch()."
+        },
+        {
+          "q": "19. [OOP Methods & Overloading – E-Governance Municipal Seva Portal]\nWrite a Java class `BillCalculator` demonstrating **Method Overloading** with two overloaded `computePay()` methods:\n1. `double computePay(double amount)` → applies standard `18% GST`\n2. `double computePay(double amount, double discPercent)` → applies discount first, then adds `18% GST`\nInclude a `main()` method calling both versions.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\npublic class BillCalculator {\n    public double computePay(double amount) {\n        return amount * 1.18;\n    }\n\n    public double computePay(double amount, double discPercent) {\n        double afterDisc = amount - (amount * discPercent / 100.0);\n        return afterDisc * 1.18;\n    }\n\n    public static void main(String[] args) {\n        BillCalculator bc = new BillCalculator();\n        System.out.println(\"Standard Bill = ₹ \" + bc.computePay(1000.0));\n        System.out.println(\"Discounted Bill (10% off) = ₹ \" + bc.computePay(1000.0, 10.0));\n    }\n}\n```",
+          "hint": "Same method name computePay with 1 vs 2 double parameters."
+        },
+        {
+          "q": "20. [Project Management & WIL Case Analysis]\nA team of Class XII IT interns is building an online portal for **E-Governance Municipal Seva Portal**.\n(a) Differentiate between a **Project** and **Routine Operations**.\n(b) Explain **Project Charter**, **Gantt Chart**, and **Scope Creep** in the context of their portal.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a) Project vs Routine Operations:** A Project is a temporary endeavor with a fixed start/end date delivering a unique product; routine operations are repetitive ongoing workflows.\n\n**(b) Key Project Terms:**\n1. **Project Charter:** Official initiation document authorizing the portal and naming its project manager.\n2. **Gantt Chart:** Horizontal timeline bar chart mapping tasks, milestones, and dependencies across sprint weeks.\n3. **Scope Creep:** Uncontrolled expansion of extra unapproved features without extending budget or deadlines.",
+          "hint": "Temporary unique endeavor vs ongoing work; Charter, Gantt, Scope Creep."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (E-Governance Municipal Seva Portal)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `WARD_OFFICE`:\n| WardNo | ZoneName | Officer | StaffCount |\n| :--- | :--- | :--- | :--- |\n| W01 | North Zone | S. Banerjee | 14 |\n| W02 | Central Zone | R. Ghosh | 18 |\n| W03 | South Zone | M. Roy | 12 |\n| W04 | Riverfront | A. Kundu | 10 |\n\nTable `SEVA_REQUEST`:\n| ReqID | WardNo | Citizen | ServiceType | Fee |\n| :--- | :--- | :--- | :--- | :--- |\n| SR1 | W01 | Tapan Das | Birth Cert | 100 |\n| SR2 | W02 | Rita Paul | Property Tax | 1500 |\n| SR3 | W01 | Soma Sen | Trade License | 800 |\n| SR4 | W03 | Bikash Kar | Property Tax | 1200 |\n\ni) Display `ZoneName` and `Officer` from `WARD_OFFICE` where `StaffCount >= 12` ordered by `StaffCount` descending.",
+          "marks": 1,
+          "answer": "```sql\nSELECT ZoneName, Officer FROM WARD_OFFICE WHERE StaffCount >= 12 ORDER BY StaffCount DESC;\n```",
+          "hint": "StaffCount >= 12 ORDER BY StaffCount DESC."
+        },
+        {
+          "q": "ii) Display `ServiceType` and `SUM(Fee)` collected for each service in `SEVA_REQUEST`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT ServiceType, SUM(Fee) FROM SEVA_REQUEST GROUP BY ServiceType;\n```\n*(Birth Cert: 100, Property Tax: 2700, Trade License: 800.)*",
+          "hint": "GROUP BY ServiceType."
+        },
+        {
+          "q": "iii) Equi-Join both tables to show `ReqID`, `Citizen`, `ZoneName`, and `Fee`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT S.ReqID, S.Citizen, W.ZoneName, S.Fee\nFROM SEVA_REQUEST S, WARD_OFFICE W\nWHERE S.WardNo = W.WardNo;\n```",
+          "hint": "Join on WardNo."
+        },
+        {
+          "q": "iv) Display service requests where `ServiceType` starts with `'Property'` or `'Trade'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM SEVA_REQUEST WHERE ServiceType LIKE 'Property%' OR ServiceType LIKE 'Trade%';\n```",
+          "hint": "Two LIKE clauses."
+        },
+        {
+          "q": "v) Delete service requests with `Fee < 200` from `SEVA_REQUEST`.",
+          "marks": 1,
+          "answer": "```sql\nDELETE FROM SEVA_REQUEST WHERE Fee < 200;\n```",
+          "hint": "DELETE FROM ... WHERE Fee < 200."
+        },
+        {
+          "q": "vi) Predict output: `SELECT SUM(StaffCount) FROM WARD_OFFICE;`",
+          "marks": 1,
+          "answer": "**Output:** `54` *(`14 + 18 + 12 + 10 = 54`.)*",
+          "hint": "Sum all 4 StaffCount entries."
+        }
+      ]
+    }
+  ]
+}

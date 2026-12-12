@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-SET-11",
+  "title": "CBSE Class XII IT (802) 2027 Question Set 11 — Express Logistics & Parcel Hub",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII Information Technology (802) 2027 Curriculum: Employability Skills, MySQL RDBMS (Express Logistics & Parcel Hub), Web Applications & E-Governance, Java Programming & NetBeans Swing GUI, WIL Project Management",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions divided into Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total: 30 Marks).",
+    "Section B: Part 1 Short Answer (6/10 × 2 = 12M), Part 2 Application & Java Programming (3/5 × 4 = 12M), and Part 3 Multi-Table SQL Case Study (6 × 1 = 6M) (Total: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Standard)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) A professional role in designing solar microgrids, EV batteries, or zero-waste logistics is categorized as a:\n(a) Legacy Job\n(b) Green Job\n(c) Manual Job\n(d) Offline Job",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Green Job**\n\n**Explanation:** Green jobs actively contribute to preserving or restoring environmental quality and reducing carbon footprints.",
+          "hint": "Sustainability-focused employment."
+        },
+        {
+          "q": "ii) Under the 4Rs & 1U environmental waste principle, what does **\"Upcycle\"** mean?\n(a) Throwing electronics in landfills\n(b) Converting waste materials into new products of higher value or utility\n(c) Burning plastic waste\n(d) Buying double packaging",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Converting waste materials into new products of higher value or utility**\n\n**Explanation:** Upcycling creatively transforms discarded items into higher-value products without destroying raw integrity.",
+          "hint": "Creating higher quality utility out of discarded waste."
+        },
+        {
+          "q": "iii) Which practice directly reduces **e-Waste** in a school computer laboratory?\n(a) Upgrading RAM/SSDs and donating functional older PCs for reuse\n(b) Burning obsolete monitors\n(c) Dumping batteries in municipal garbage\n(d) Replacing keyboards every month",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Upgrading RAM/SSDs and donating functional older PCs for reuse**\n\n**Explanation:** Extending hardware lifespans and donating or certified recycling prevents toxic heavy metals from polluting soil and groundwater.",
+          "hint": "Extend lifecycle & reuse safely."
+        },
+        {
+          "q": "iv) Installing automated LED motion sensors and solar rooftop panels in IT offices primarily improves:\n(a) Energy Efficiency & Carbon Footprint Reduction\n(b) E-Commerce Checkout Latency\n(c) Database Cardinality\n(d) Syntax Compilation Speed",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Energy Efficiency & Carbon Footprint Reduction**\n\n**Explanation:** Clean renewable generation and smart LED cut non-renewable grid consumption.",
+          "hint": "Clean energy efficiency."
+        },
+        {
+          "q": "v) Which form of communication involves gestures, facial expressions, posture, and eye contact without spoken or written words?\n(a) Verbal Communication\n(b) Non-Verbal Communication\n(c) Written Communication\n(d) Mass Communication",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Non-Verbal Communication**\n\n**Explanation:** Body language, eye contact, tone pitch, and posture convey messages non-verbally.",
+          "hint": "Silent cues like posture and eye contact."
+        },
+        {
+          "q": "vi) In active listening (`RESPECT` / `RASA`), what does the initial letter \"A\" in RASA stand for?\n(a) Argue\n(b) Appreciate / Acknowledge\n(c) Avoid\n(d) Assume",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Appreciate / Acknowledge**\n\n**Explanation:** Julian Treasure's RASA model stands for Receive, Appreciate, Summarize, and Ask.",
+          "hint": "Receive, Appreciate, Summarize, Ask."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – RDBMS & MySQL Fundamentals",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which SQL operator tests whether a column value lies within an inclusive range `[low, high]`?\n(a) `IN`\n(b) `LIKE`\n(c) `BETWEEN ... AND ...`\n(d) `RANGE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `BETWEEN ... AND ...`**\n\n**Explanation:** `BETWEEN a AND b` matches values `>= a` and `<= b`.",
+          "hint": "Inclusive bounds check."
+        },
+        {
+          "q": "ii) In MySQL, what does `DECIMAL(6, 2)` allow as its maximum positive value?\n(a) `999999.99`\n(b) `9999.99`\n(c) `999.99`\n(d) `99999.99`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `9999.99`**\n\n**Explanation:** Precision `6` total digits minus scale `2` decimal digits leaves `4` integer digits before the decimal point.",
+          "hint": "6 total digits, 2 after decimal = 4 before."
+        },
+        {
+          "q": "iii) Which SQL clause filters groups created by `GROUP BY` using an aggregate condition?\n(a) `WHERE`\n(b) `HAVING`\n(c) `ORDER BY`\n(d) `DISTINCT`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `HAVING`**\n\n**Explanation:** `WHERE` filters individual rows before grouping; `HAVING` filters grouped aggregate summaries.",
+          "hint": "Used after GROUP BY."
+        },
+        {
+          "q": "iv) Why does `SELECT * FROM EMP WHERE Bonus = NULL;` fail to match `NULL` rows in SQL?\n(a) `NULL` is unknown, so `= NULL` evaluates to UNKNOWN; use `IS NULL`\n(b) `NULL` equals `0` in SQL\n(c) MySQL forbids checking `NULL`\n(d) `==` must be used instead of `=`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `NULL` is unknown, so `= NULL` evaluates to UNKNOWN; use `IS NULL`**",
+          "hint": "NULL cannot be compared with =."
+        },
+        {
+          "q": "v) Which wildcard in SQL `LIKE` matches **exactly one** single character?\n(a) `%`\n(b) `_` (underscore)\n(c) `*`\n(d) `?`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `_` (underscore)**\n\n**Explanation:** `%` matches zero or more characters; `_` matches exactly one character.",
+          "hint": "Underscore = 1 char."
+        },
+        {
+          "q": "vi) What is a **Candidate Key** that is NOT selected as the Primary Key called?\n(a) Foreign Key\n(b) Alternate Key\n(c) Composite Key\n(d) Duplicate Key",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Alternate Key**",
+          "hint": "Remaining candidate keys."
+        },
+        {
+          "q": "vii) Which SQL constraint guarantees that a column cannot accept `NULL` values?\n(a) `UNIQUE`\n(b) `NOT NULL`\n(c) `DEFAULT`\n(d) `CHECK`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `NOT NULL`**",
+          "hint": "Forbids NULL."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, JVM & Control Structures",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) What executes platform-independent `.class` bytecode on the host OS in Java?\n(a) `javac`\n(b) JVM (Java Virtual Machine)\n(c) JDK Editor\n(d) javadoc",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) JVM (Java Virtual Machine)**",
+          "hint": "Runtime bytecode engine."
+        },
+        {
+          "q": "ii) What is the output of `System.out.println(15 / 4 + \" \" + 15.0 / 4);`?\n(a) `3 3`\n(b) `3 3.75`\n(c) `3.75 3.75`\n(d) `3.0 3.75`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `3 3.75`**\n\n**Explanation:** `15 / 4` performs integer division (`3`), while `15.0 / 4` performs double division (`3.75`).",
+          "hint": "Integer division vs double division."
+        },
+        {
+          "q": "iii) What is the value of `y` after `int x = 6; int y = ++x * 2 + x--;`?\n(a) `21`\n(b) `20`\n(c) `19`\n(d) `22`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `21`**\n\n**Explanation:** `++x` makes `x = 7`, `7 * 2 = 14`. Then `x--` uses `7` (then `x = 6`). `14 + 7 = 21`.",
+          "hint": "14 + 7."
+        },
+        {
+          "q": "iv) Which statement guarantees its loop body runs at least once even if the test condition is false?\n(a) `for`\n(b) `while`\n(c) `do-while`\n(d) `switch`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `do-while`**",
+          "hint": "Exit-controlled loop."
+        },
+        {
+          "q": "v) Which primitive type is disallowed as a `switch` selector in Java?\n(a) `int`\n(b) `char`\n(c) `double`\n(d) `byte`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `double`**\n\n**Explanation:** Floating-point types (`float`, `double`) are invalid in `switch`.",
+          "hint": "Floating-point is not allowed."
+        },
+        {
+          "q": "vi) What is the return value of `Math.ceil(-3.2)` in Java?\n(a) `-4.0`\n(b) `-3.0`\n(c) `3.0`\n(d) `-3`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `-3.0`**\n\n**Explanation:** Ceiling returns the smallest `double` >= `-3.2`, which is `-3.0`.",
+          "hint": "Moves right on the number line toward zero."
+        },
+        {
+          "q": "vii) Which keyword creates a compile-time/runtime constant variable whose value cannot be reassigned?\n(a) `static`\n(b) `const`\n(c) `final`\n(d) `void`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `final`**",
+          "hint": "Standard Java modifier for constants."
+        },
+        {
+          "q": "viii) What does `x %= 7;` mean when initially `x = 25`?\n(a) `x` becomes `3`\n(b) `x` becomes `4`\n(c) `x` becomes `7`\n(d) `x` becomes `1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `x` becomes `4`**\n\n**Explanation:** `25 % 7 = 4`.",
+          "hint": "Remainder of 25 / 7."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – OOP, Arrays, Strings, Threads & Swing GUI",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which two ways exist in Java to create a new Thread?\n(a) Extending `Thread` OR implementing `Runnable`\n(b) Extending `String` OR implementing `Scanner`\n(c) Extending `Arrays` OR overriding `main`\n(d) Extending `Exception` OR implementing `Math`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Extending `Thread` OR implementing `Runnable`**",
+          "hint": "Thread class or Runnable interface."
+        },
+        {
+          "q": "ii) Which NetBeans Swing control allows multiple independent options to be checked simultaneously?\n(a) `JRadioButton` inside `ButtonGroup`\n(b) `JCheckBox`\n(c) `JLabel`\n(d) `JButton`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `JCheckBox`**\n\n**Explanation:** Checkboxes allow multi-select toggles, whereas grouped radio buttons enforce single choice.",
+          "hint": "Checkboxes support multiple selections."
+        },
+        {
+          "q": "iii) Which `try-catch-finally` block executes even if an exception is caught or thrown inside `try`?\n(a) Only `try`\n(b) `finally`\n(c) Only `catch`\n(d) None of them",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `finally`**",
+          "hint": "Guaranteed cleanup block."
+        },
+        {
+          "q": "iv) How is length obtained for an array `arr` vs a String `s` in Java?\n(a) `arr.length()` and `s.length`\n(b) `arr.length` (property) and `s.length()` (method)\n(c) Both use `.size()`\n(d) Both use `.length()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `arr.length` (property) and `s.length()` (method)**",
+          "hint": "Property without () vs method with ()."
+        },
+        {
+          "q": "v) Which exception is thrown by `Integer.parseInt(\"ABC\")`?\n(a) `ArithmeticException`\n(b) `NumberFormatException`\n(c) `ArrayIndexOutOfBoundsException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `NumberFormatException`**",
+          "hint": "Invalid numeric string format."
+        },
+        {
+          "q": "vi) Which method on a `Thread` object pauses the current thread for `500` milliseconds?\n(a) `Thread.sleep(500);`\n(b) `Thread.pause(500);`\n(c) `Thread.halt(500);`\n(d) `Thread.delay(500);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Thread.sleep(500);`**",
+          "hint": "Static method sleep(ms)."
+        },
+        {
+          "q": "vii) What is returned by `\"Computer\".indexOf('m')`?\n(a) `1`\n(b) `2`\n(c) `3`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `2`**\n\n**Explanation:** `C(0) o(1) m(2)`.",
+          "hint": "0-based index."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Web Applications, E-Governance & WIL",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which portal serves as the unified official single-window website for the Government of India?\n(a) `india.gov.in`\n(b) `amazon.in`\n(c) `coursera.org`\n(d) `wikipedia.org`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `india.gov.in`**\n\n**Explanation:** `india.gov.in` is the National Portal of India aggregating G2C services across ministries and states.",
+          "hint": "National Portal of India."
+        },
+        {
+          "q": "ii) Which Indian digital portal enables citizens to store and verify digitally signed driving licenses, Aadhaar, and CBSE certificates?\n(a) IRCTC\n(b) DigiLocker\n(c) GeM\n(d) MyGov",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) DigiLocker**\n\n**Explanation:** DigiLocker under Digital India issues paperless verified documents directly from issuers.",
+          "hint": "Digital document wallet."
+        },
+        {
+          "q": "iii) In the 4 Stages of Web Application Development, gathering SRS requirements, feasibility, and user roles occurs in:\n(a) Requirement Gathering & Planning\n(b) Coding Phase\n(c) Deployment Phase\n(d) Maintenance Phase",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Requirement Gathering & Planning**\n\n**Explanation:** Stage 1 establishes what the web application must achieve and what constraints exist.",
+          "hint": "Very first stage of development."
+        },
+        {
+          "q": "iv) Which protocol guarantees encrypted communication between a user's browser and an online banking or shopping website?\n(a) HTTP\n(b) HTTPS\n(c) FTP\n(d) TELNET",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) HTTPS**\n\n**Explanation:** HTTPS uses SSL/TLS encryption to protect passwords, OTPs, and card numbers in transit.",
+          "hint": "Look for the S (Secure) padlock."
+        },
+        {
+          "q": "v) Which e-Commerce model describes a portal like `ebay.com` or `olx.in` where one individual consumer sells directly to another?\n(a) B2B\n(b) B2C\n(c) C2C (Consumer-to-Consumer)\n(d) G2G",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) C2C (Consumer-to-Consumer)**\n\n**Explanation:** C2C connects private individuals to buy and sell used or handcrafted goods.",
+          "hint": "Consumer to Consumer."
+        },
+        {
+          "q": "vi) What does **WIL** stand for in the CBSE vocational Information Technology curriculum?\n(a) Web Interface Layer\n(b) Work-Integrated Learning\n(c) Wireless Intranet Link\n(d) World Information Literacy",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Work-Integrated Learning**\n\n**Explanation:** WIL couples academic study with real workplace internships and project practice.",
+          "hint": "Academic study + workplace experience."
+        },
+        {
+          "q": "vii) Uncontrolled addition of unapproved features into an active IT project without adjusting time or budget is called:\n(a) Code Refactoring\n(b) Scope Creep\n(c) Regression Testing\n(d) Data Normalization",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Scope Creep**\n\n**Explanation:** Scope creep threatens deadlines and resource budgets.",
+          "hint": "Uncontrolled expansion of project scope."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability Skills] Differentiate between **Hearing** and **Active Listening** with one workplace benefit of active listening.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Hearing:** Automatic physical perception of sound waves without focused mental attention.\n- **Active Listening:** Deliberate concentration to understand, interpret, remember, and respond thoughtfully to the speaker.\n- **Benefit:** Eliminates requirement misunderstandings and builds trust between IT developers and clients.",
+          "hint": "Passive sound perception vs intentional comprehension."
+        },
+        {
+          "q": "7. Rewrite the following Java `if-else-if` ladder using an equivalent `switch-case` construct:\n```java\nchar tierCode = 'P';\nString msg = \"\";\nif (tierCode == 'P') {\n    msg = \"Platinum Priority: 20%\";\n} else if (tierCode == 'G') {\n    msg = \"Gold Member: 12%\";\n} else if (tierCode == 'S') {\n    msg = \"Silver Card: 5%\";\n} else {\n    msg = \"Standard Guest\";\n}\n```",
+          "marks": 2,
+          "answer": "**Equivalent `switch` Construct:**\n```java\nchar tierCode = 'P';\nString msg = \"\";\nswitch (tierCode) {\n    case 'P':\n        msg = \"Platinum Priority: 20%\";\n        break;\n    case 'G':\n        msg = \"Gold Member: 12%\";\n        break;\n    case 'S':\n        msg = \"Silver Card: 5%\";\n        break;\n    default:\n        msg = \"Standard Guest\";\n        break;\n}\n```",
+          "hint": "Switch directly on `tierCode` and include `break;` in every case."
+        },
+        {
+          "q": "8. [RDBMS Concepts] What is **Referential Integrity**? Explain the role of `ON DELETE CASCADE` on a Foreign Key.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Referential Integrity:** Ensures a Foreign Key value in a child table must match an existing Primary Key value in its parent table (preventing orphan records).\n- **`ON DELETE CASCADE`:** Automatically deletes matching dependent child rows whenever a parent row is deleted.",
+          "hint": "Prevents orphan child rows."
+        },
+        {
+          "q": "9. [MySQL DDL] Write MySQL statements for the **Express Logistics & Parcel Hub** module to:\n(a) Create a database named `DB_SET_11` and switch into it.\n(b) Add a new column `ZonePin CHAR(6)` to table `HUB_LIST`.",
+          "marks": 2,
+          "answer": "```sql\n-- (a)\nCREATE DATABASE DB_SET_11;\nUSE DB_SET_11;\n\n-- (b)\nALTER TABLE HUB_LIST ADD ZonePin CHAR(6);\n```",
+          "hint": "CREATE DATABASE + USE, followed by ALTER TABLE HUB_LIST ADD ..."
+        },
+        {
+          "q": "10. Trace and write the exact console output of the following Java snippet:\n```java\nint sum = 0;\nfor (int i = 2; i <= 11; i += 3) {\n    if (i == 5) continue;\n    sum += (i * 2);\n}\nSystem.out.println(\"Output Sum = \" + sum);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Output Sum = 42`\n\n**Step-by-Step Dry Run:**\n- `i = 2`: `sum += 4` → `4`\n- `i = 5`: triggers `continue;` (skipped)\n- `i = 8`: `sum += 16` → `20`\n- `i = 11`: `sum += 22` → `42`\nLoop terminates when `i` becomes `14`.",
+          "hint": "Skip i = 5; add 2*i for remaining steps (2, 8, 11)."
+        },
+        {
+          "q": "11. [Employability Skills] List two key functions of an **Entrepreneur** in generating economic growth and innovation.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. **Innovation & Problem Solving:** Introduces novel tech products or streamlined services to meet unmet market needs.\n2. **Employment Generation & Capital Creation:** Creates skilled jobs in local communities and circulates wealth.",
+          "hint": "Job creation + innovation."
+        },
+        {
+          "q": "12. [Web Security & E-Commerce] State two security precautions while performing an online payment for **Express Logistics & Parcel Hub**, and explain the role of an e-Commerce Shopping Cart.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Two Precautions:** Verify `https://` with padlock icon before entering card/UPI credentials, and avoid public Wi-Fi or saving card passwords on shared machines.\n- **Shopping Cart:** Temporary digital container tracking selected items/services, quantity changes, discounts, taxes, and checkout summary.",
+          "hint": "HTTPS + no public Wi-Fi + virtual checkout container."
+        },
+        {
+          "q": "13. [SQL Queries & Aggregates] Distinguish between `PRIMARY KEY` and `UNIQUE` constraints in MySQL.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`PRIMARY KEY`:** Uniquely identifies each row, **forbids `NULL`** values, and only **ONE** Primary Key is allowed per table.\n- **`UNIQUE`:** Prevents duplicate non-null values, **permits `NULL`** values, and a table may have multiple `UNIQUE` columns.",
+          "hint": "NULL handling and count limit per table."
+        },
+        {
+          "q": "14. [Java Exceptions & Assertions] Differentiate between `throw` vs `try-catch-finally` OR state why `NumberFormatException` occurs in Java GUI fields like `Integer.parseInt(jTextField1.getText())`.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- `try` wraps risky code, `catch` intercepts thrown runtime errors safely, and `finally` always executes cleanup logic.\n- **`NumberFormatException`:** Occurs when non-numeric characters (e.g., `\"ABC\"` or empty `\"\"`) are passed to `Integer.parseInt()` or `Double.parseDouble()`.",
+          "hint": "Non-digit string parsing triggers NumberFormatException."
+        },
+        {
+          "q": "15. [Work-Integrated Learning & SDLC] List the 4 sequential stages of the Web Application Development Life Cycle and identify the stage where ER diagrams and UI wireframes are produced.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Stage 1: Requirement Gathering & Feasibility\n2. Stage 2: **Design Phase** *(ER Diagrams, Database Schemas & UI Wireframes)*\n3. Stage 3: Implementation / Coding\n4. Stage 4: Testing, Deployment & Maintenance.",
+          "hint": "Design Phase creates ER schemas and UI mockups."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java GUI, Programming & Project Management",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Courier Shipment Tariff Calc]\nDesign the Java Swing `ActionPerformed` event handler for the **Courier Shipment Tariff Calc** form under **Express Logistics & Parcel Hub** with:\n- Input text field: `txtParcelCost`\n- Grouped Radio Buttons: `rbAirCargo (25% Surcharge)`, `rbSurface (Standard Cost)`\n- Optional Add-On CheckBox: `chkFragileWrap (Adds ₹ 120)`\n- Result field: `txtFreightTotal`\nWrite clean Java event-handler code with `try-catch` number validation and `JOptionPane` alerts.",
+          "marks": 4,
+          "answer": "**Model Java Swing Handler:**\n```java\nprivate void btnCalculateActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        String input = txtParcelCost.getText().trim();\n        if (input.isEmpty()) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Please enter a numeric value!\", \"Empty Field\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n\n        double baseAmount = Double.parseDouble(input);\n        if (baseAmount < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Input cannot be negative!\", \"Invalid Input\",\n                javax.swing.JOptionPane.ERROR_MESSAGE);\n            return;\n        }\n\n        double adjusted = baseAmount;\n        if (rbAirCargo.isSelected()) {\n            adjusted = baseAmount * 0.90; // Apply primary concession/adjustment\n        } else if (rbSurface.isSelected()) {\n            adjusted = baseAmount;\n        }\n\n        double addon = chkFragileWrap.isSelected() ? 120.0 : 0.0;\n        double finalTotal = adjusted + addon;\n        txtFreightTotal.setText(String.format(\"₹ %.2f\", finalTotal));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this,\n            \"Enter valid digits only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse `txtParcelCost.getText()`, check `rbAirCargo.isSelected()` and `chkFragileWrap.isSelected()`, and display in `txtFreightTotal`."
+        },
+        {
+          "q": "17. [OOP & Constructor Overloading – Express Logistics & Parcel Hub]\nDesign a Java class `ServiceRecord` for **Express Logistics & Parcel Hub** having private fields `recordId` (`int`) and `fee` (`double`), a default constructor, a parameterized constructor, and a method `applyTax(double gstRate)` that returns the tax-inclusive amount. Write `main()` to demonstrate both constructors.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\npublic class ServiceRecord {\n    private int recordId;\n    private double fee;\n\n    public ServiceRecord() {\n        this.recordId = 0;\n        this.fee = 500.0;\n    }\n\n    public ServiceRecord(int recordId, double fee) {\n        this.recordId = recordId;\n        this.fee = fee;\n    }\n\n    public double applyTax(double gstRate) {\n        return fee + (fee * gstRate / 100.0);\n    }\n\n    public static void main(String[] args) {\n        ServiceRecord defRec = new ServiceRecord();\n        ServiceRecord customRec = new ServiceRecord(150, 2500.0);\n        System.out.println(\"Default Total (18% GST) = ₹ \" + defRec.applyTax(18.0));\n        System.out.println(\"Custom Total  (18% GST) = ₹ \" + customRec.applyTax(18.0));\n    }\n}\n```",
+          "hint": "Encapsulate private fields and overload constructors with and without parameters."
+        },
+        {
+          "q": "18. [Arrays Utility & Loop Conversion – Express Logistics & Parcel Hub]\n(a) Write a Java program to declare an array of 5 integer scores, sort it in ascending order using `Arrays.sort()`, and search for a user-entered value using `Arrays.binarySearch()`. Display whether it was found.\n(b) Rewrite `for (int k = 10; k <= 50; k += 10) sum += k;` using a `do-while` loop.",
+          "marks": 4,
+          "answer": "**Model Solution:**\n\n**(a)**\n```java\nimport java.util.Arrays;\nimport java.util.Scanner;\n\npublic class ArraySortSearch {\n    public static void main(String[] args) {\n        int[] scores = {45, 18, 92, 67, 30};\n        Arrays.sort(scores);\n        System.out.println(\"Sorted: \" + Arrays.toString(scores));\n\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter score to search: \");\n        int target = sc.nextInt();\n        int idx = Arrays.binarySearch(scores, target);\n\n        if (idx >= 0)\n            System.out.println(\"Found at sorted index: \" + idx);\n        else\n            System.out.println(\"Score not found.\");\n        sc.close();\n    }\n}\n```\n\n**(b) Equivalent `do-while`:**\n```java\nint k = 10;\ndo {\n    sum += k;\n    k += 10;\n} while (k <= 50);\n```",
+          "hint": "Remember Arrays.sort() before Arrays.binarySearch()."
+        },
+        {
+          "q": "19. [OOP Methods & Overloading – Express Logistics & Parcel Hub]\nWrite a Java class `BillCalculator` demonstrating **Method Overloading** with two overloaded `computePay()` methods:\n1. `double computePay(double amount)` → applies standard `18% GST`\n2. `double computePay(double amount, double discPercent)` → applies discount first, then adds `18% GST`\nInclude a `main()` method calling both versions.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\npublic class BillCalculator {\n    public double computePay(double amount) {\n        return amount * 1.18;\n    }\n\n    public double computePay(double amount, double discPercent) {\n        double afterDisc = amount - (amount * discPercent / 100.0);\n        return afterDisc * 1.18;\n    }\n\n    public static void main(String[] args) {\n        BillCalculator bc = new BillCalculator();\n        System.out.println(\"Standard Bill = ₹ \" + bc.computePay(1000.0));\n        System.out.println(\"Discounted Bill (10% off) = ₹ \" + bc.computePay(1000.0, 10.0));\n    }\n}\n```",
+          "hint": "Same method name computePay with 1 vs 2 double parameters."
+        },
+        {
+          "q": "20. [Project Management & WIL Case Analysis]\nA team of Class XII IT interns is building an online portal for **Express Logistics & Parcel Hub**.\n(a) Differentiate between a **Project** and **Routine Operations**.\n(b) Explain **Project Charter**, **Gantt Chart**, and **Scope Creep** in the context of their portal.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a) Project vs Routine Operations:** A Project is a temporary endeavor with a fixed start/end date delivering a unique product; routine operations are repetitive ongoing workflows.\n\n**(b) Key Project Terms:**\n1. **Project Charter:** Official initiation document authorizing the portal and naming its project manager.\n2. **Gantt Chart:** Horizontal timeline bar chart mapping tasks, milestones, and dependencies across sprint weeks.\n3. **Scope Creep:** Uncontrolled expansion of extra unapproved features without extending budget or deadlines.",
+          "hint": "Temporary unique endeavor vs ongoing work; Charter, Gantt, Scope Creep."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Express Logistics & Parcel Hub)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `HUB_LIST`:\n| HubID | HubCity | Manager | DailyCap |\n| :--- | :--- | :--- | :--- |\n| H1 | Kolkata | Rajesh | 5000 |\n| H2 | Delhi | Pooja | 7000 |\n| H3 | Mumbai | Farhan | 6500 |\n| H4 | Bengaluru | Kavya | 6000 |\n\nTable `PARCEL_LOG`:\n| Waybill | HubID | WeightKg | Charge | Status |\n| :--- | :--- | :--- | :--- | :--- |\n| WB01 | H1 | 4 | 320 | Delivered |\n| WB02 | H2 | 10 | 750 | InTransit |\n| WB03 | H1 | 2 | 180 | Delivered |\n| WB04 | H3 | 6 | 480 | Pending |\n\ni) Display all hubs with `DailyCap > 6000` from `HUB_LIST`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM HUB_LIST WHERE DailyCap > 6000;\n```\n*(Delhi and Mumbai.)*",
+          "hint": "Filter DailyCap > 6000."
+        },
+        {
+          "q": "ii) Display `Status` and `COUNT(*)` for parcels in `PARCEL_LOG`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT Status, COUNT(*) FROM PARCEL_LOG GROUP BY Status;\n```\n*(Delivered: 2, InTransit: 1, Pending: 1.)*",
+          "hint": "GROUP BY Status."
+        },
+        {
+          "q": "iii) Using Equi-Join, display `Waybill`, `HubCity`, `WeightKg`, and `Charge` for `Delivered` parcels.",
+          "marks": 1,
+          "answer": "```sql\nSELECT P.Waybill, H.HubCity, P.WeightKg, P.Charge\nFROM PARCEL_LOG P, HUB_LIST H\nWHERE P.HubID = H.HubID AND P.Status = 'Delivered';\n```",
+          "hint": "Join on HubID AND Status = 'Delivered'."
+        },
+        {
+          "q": "iv) Update `Status` of `Waybill = 'WB02'` to `'Delivered'` in `PARCEL_LOG`.",
+          "marks": 1,
+          "answer": "```sql\nUPDATE PARCEL_LOG SET Status = 'Delivered' WHERE Waybill = 'WB02';\n```",
+          "hint": "UPDATE ... SET Status = 'Delivered'."
+        },
+        {
+          "q": "v) Display hubs from `HUB_LIST` whose `HubCity` ends with `'a'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM HUB_LIST WHERE HubCity LIKE '%a';\n```\n*(Kolkata)*",
+          "hint": "LIKE '%a'."
+        },
+        {
+          "q": "vi) Predict output: `SELECT SUM(Charge) FROM PARCEL_LOG WHERE HubID = 'H1';`",
+          "marks": 1,
+          "answer": "**Output:** `500` *(`320 + 180 = 500`.)*",
+          "hint": "Add charges for WB01 and WB03."
+        }
+      ]
+    }
+  ]
+}

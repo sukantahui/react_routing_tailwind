@@ -1229,6 +1229,88 @@
           "badge": "IT 802 Board Test Paper Master"
         }
       ]
+    },
+    {
+      "segmentId": "segment-7-cbse-it-802-2027-question-bank",
+      "title": "Segment 7 – CBSE IT (802) 2027 Standard Practice Question Sets",
+      "level": "Board Examination Scope (2027 Standard)",
+      "summary": "Full-length 60-mark, 3-hour CBSE Class XII Information Technology (Code 802) 2027 Standard Practice Question Sets covering Employability Skills (Unit 1–5), Relational Databases & MySQL Joins, Operating Web-Based Applications & 4 Stages, Core Java & NetBeans Swing GUI Event Handling, and Work-Integrated Learning (WIL) with revealable step-by-step answers.",
+      "modules": [
+        {
+          "moduleId": "it-802-2027-question-sets",
+          "slug": "007_001_cbse-it-802-2027-question-sets",
+          "title": "CBSE Class XII IT (802) 2027 Question Paper Bank (20 Full Sets)",
+          "level": "Board Examination Scope",
+          "difficulty": "Intermediate to Advanced",
+          "difficultyIndex": 18,
+          "estimatedHours": 60,
+          "summary": "20 full-length 60-mark question sets meticulously patterned on the CBSE Class XII IT (802) 2027 Examination Standard: Section A Objective (30 Marks across Q1–Q5) and Section B Subjective (30 Marks across Short Answers, Swing GUI, Java Programming, and Multi-Table SQL Case Studies) with on-demand answers.",
+          "tags": [
+            "cbse-it-802",
+            "2027-standard",
+            "question-sets",
+            "employability-skills",
+            "mysql-joins",
+            "swing-gui",
+            "java-programming"
+          ],
+          "topics": [
+            "Question Set 1 — Digital Healthcare & Telemedicine (2027 Standard, 60 Marks)",
+            "Question Set 2 — Smart School Library Circulation (2027 Standard, 60 Marks)",
+            "Question Set 3 — E-Commerce Retail & Order Processing (2027 Standard, 60 Marks)",
+            "Question Set 4 — Indian Railways Reservation System (2027 Standard, 60 Marks)",
+            "Question Set 5 — Aviation & Flight Dispatch Control (2027 Standard, 60 Marks)",
+            "Question Set 6 — University Examination & Scholarship Portal (2027 Standard, 60 Marks)",
+            "Question Set 7 — Hospitality & Resort Management (2027 Standard, 60 Marks)",
+            "Question Set 8 — Academic Coaching & Fee Tracking (2027 Standard, 60 Marks)",
+            "Question Set 9 — Core Banking & Ledger Audit (2027 Standard, 60 Marks)",
+            "Question Set 10 — Pharmacy Inventory & Stock Control (2027 Standard, 60 Marks)",
+            "Question Set 11 — Express Logistics & Parcel Hub (2027 Standard, 60 Marks)",
+            "Question Set 12 — Multiplex Cinema & Seat Reservation (2027 Standard, 60 Marks)",
+            "Question Set 13 — Public City Library Membership (2027 Standard, 60 Marks)",
+            "Question Set 14 — Green Tech EV Charging Infrastructure (2027 Standard, 60 Marks)",
+            "Question Set 15 — Hospitality Restaurant POS System (2027 Standard, 60 Marks)",
+            "Question Set 16 — Sports Academy & Performance Tracking (2027 Standard, 60 Marks)",
+            "Question Set 17 — Automated Grocery Warehouse Supply (2027 Standard, 60 Marks)",
+            "Question Set 18 — E-Governance Municipal Seva Portal (2027 Standard, 60 Marks)",
+            "Question Set 19 — Work-Integrated Learning (WIL) Agile Sprints (2027 Standard, 60 Marks)",
+            "Question Set 20 — Enterprise HR & Payroll Management (2027 Standard, 60 Marks)"
+          ],
+          "learningOutcomes": [
+            "Solve 20 full 60-mark CBSE Class XII IT (802) 2027 standard papers across diverse industry database domains",
+            "Master all 5 Employability Skills units alongside Core Java, NetBeans Swing GUI, Threads, and Assertions",
+            "Execute multi-table MySQL Equi-Joins, GROUP BY, HAVING, LIKE, IS NULL, and DDL/DML queries with high precision",
+            "Prepare confidently under official 3-hour board examination rules with toggleable model answers"
+          ],
+          "prerequisites": [
+            "001_005_multi-table-relational-queries-and-joins",
+            "004_004_multithreading-assertions-and-exception-handling",
+            "005_001_work-integrated-learning-and-project-characteristics"
+          ],
+          "miniProjects": [
+            "20-Set CBSE IT (802) 2027 Pre-Board Mock Examination Portfolio"
+          ],
+          "exercises": {
+            "mcq": 700,
+            "coding": 120,
+            "projects": 20
+          },
+          "assessment": {
+            "type": "20 Full-Length 60-Mark CBSE Class XII IT (802) 2027 Mock Papers",
+            "passScore": 85
+          },
+          "teachingFlow": [
+            "CBSE 2027 Marking Blueprint (30M + 30M)",
+            "Employability & Web Portal Objective Drills",
+            "Java Output Traces & Control Conversions",
+            "Swing GUI & Binary Search / OOP Programming",
+            "Multi-Table MySQL Case Study Solving"
+          ],
+          "previousModule": "005_001_work-integrated-learning-and-project-characteristics",
+          "nextModule": null,
+          "badge": "CBSE IT (802) 2027 Readiness Master"
+        }
+      ]
     }
   ]
 }

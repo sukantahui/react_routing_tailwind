@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-SET-09",
+  "title": "CBSE Class XII IT (802) 2027 Question Set 9 — Core Banking & Ledger Audit",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII Information Technology (802) 2027 Curriculum: Employability Skills, MySQL RDBMS (Core Banking & Ledger Audit), Web Applications & E-Governance, Java Programming & NetBeans Swing GUI, WIL Project Management",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions divided into Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total: 30 Marks).",
+    "Section B: Part 1 Short Answer (6/10 × 2 = 12M), Part 2 Application & Java Programming (3/5 × 4 = 12M), and Part 3 Multi-Table SQL Case Study (6 × 1 = 6M) (Total: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Standard)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which quality enables an entrepreneur to bounce back quickly after a product launch failure?\n(a) Complacency\n(b) Perseverance / Resilience\n(c) Hesitation\n(d) Rigidness",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Perseverance / Resilience**\n\n**Explanation:** Resilient entrepreneurs treat setbacks as feedback, iterate, and persist toward viability.",
+          "hint": "Persistence after setbacks."
+        },
+        {
+          "q": "ii) Entrepreneurs who launch sustainable startups specifically to solve environmental or community challenges are called:\n(a) Franchise Operators\n(b) Social Entrepreneurs\n(c) Passive Investors\n(d) Arbitrage Traders",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Social Entrepreneurs**\n\n**Explanation:** Social entrepreneurs create value focused on social, civic, or environmental impact alongside sustainability.",
+          "hint": "Mission-driven societal impact."
+        },
+        {
+          "q": "iii) Which stage in the entrepreneurship lifecycle comes immediately AFTER idea generation and feasibility evaluation?\n(a) Winding down\n(b) Startup Execution & Business Plan Launch\n(c) Retirement\n(d) Merger termination",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Startup Execution & Business Plan Launch**\n\n**Explanation:** Once feasibility is validated, the venture prepares a business plan, mobilizes capital, and executes launch.",
+          "hint": "Moving from validated concept to launch."
+        },
+        {
+          "q": "iv) Calculating whether expected venture revenues cover fixed and variable costs identifies the:\n(a) Loss ceiling\n(b) Break-Even Point (BEP)\n(c) Inflation Index\n(d) Tax Slab",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Break-Even Point (BEP)**\n\n**Explanation:** At Break-Even Point, Total Revenue equals Total Cost (zero net profit/loss).",
+          "hint": "Revenue = Cost point."
+        },
+        {
+          "q": "v) A professional role in designing solar microgrids, EV batteries, or zero-waste logistics is categorized as a:\n(a) Legacy Job\n(b) Green Job\n(c) Manual Job\n(d) Offline Job",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Green Job**\n\n**Explanation:** Green jobs actively contribute to preserving or restoring environmental quality and reducing carbon footprints.",
+          "hint": "Sustainability-focused employment."
+        },
+        {
+          "q": "vi) Under the 4Rs & 1U environmental waste principle, what does **\"Upcycle\"** mean?\n(a) Throwing electronics in landfills\n(b) Converting waste materials into new products of higher value or utility\n(c) Burning plastic waste\n(d) Buying double packaging",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Converting waste materials into new products of higher value or utility**\n\n**Explanation:** Upcycling creatively transforms discarded items into higher-value products without destroying raw integrity.",
+          "hint": "Creating higher quality utility out of discarded waste."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – RDBMS & MySQL Fundamentals",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What is returned by `SELECT ROUND(45.678, 1);` in MySQL?\n(a) `45.6`\n(b) `45.7`\n(c) `46.0`\n(d) `45.68`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `45.7`**\n\n**Explanation:** Rounding to 1 decimal place inspects the 2nd decimal digit `7 >= 5`, rounding `6` up to `7`.",
+          "hint": "One digit after decimal point."
+        },
+        {
+          "q": "ii) Which constraint enforces Referential Integrity between parent and child tables?\n(a) `FOREIGN KEY`\n(b) `AUTO_INCREMENT`\n(c) `CHECK`\n(d) `UNIQUE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `FOREIGN KEY`**",
+          "hint": "Links child row to parent primary key."
+        },
+        {
+          "q": "iii) If a table has 6 columns and 12 rows, deleting 2 rows and adding 1 column changes `(Degree, Cardinality)` to:\n(a) `(7, 10)`\n(b) `(10, 7)`\n(c) `(6, 10)`\n(d) `(7, 12)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(7, 10)`**\n\n**Explanation:** Degree = `6 + 1 = 7` columns; Cardinality = `12 - 2 = 10` rows.",
+          "hint": "Columns +1, Rows -2."
+        },
+        {
+          "q": "iv) Which SQL statement permanently removes the table `TEMP_LOG` including both schema and rows?\n(a) `DELETE FROM TEMP_LOG;`\n(b) `DROP TABLE TEMP_LOG;`\n(c) `TRUNCATE TABLE TEMP_LOG;`\n(d) `REMOVE TABLE TEMP_LOG;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `DROP TABLE TEMP_LOG;`**",
+          "hint": "DROP destroys schema + data."
+        },
+        {
+          "q": "v) In relational databases, the number of columns (attributes) in a table is called its:\n(a) Cardinality\n(b) Degree\n(c) Domain\n(d) Tuple",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Degree**\n\n**Explanation:** Degree = Number of columns; Cardinality = Number of rows (tuples).",
+          "hint": "Columns = Degree."
+        },
+        {
+          "q": "vi) Which SQL command belongs to DDL (Data Definition Language)?\n(a) `UPDATE`\n(b) `INSERT`\n(c) `CREATE TABLE`\n(d) `DELETE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `CREATE TABLE`**\n\n**Explanation:** `CREATE`, `ALTER`, `DROP`, and `TRUNCATE` define/modify table schemas (DDL).",
+          "hint": "Defines structure."
+        },
+        {
+          "q": "vii) Which SQL operator tests whether a column value lies within an inclusive range `[low, high]`?\n(a) `IN`\n(b) `LIKE`\n(c) `BETWEEN ... AND ...`\n(d) `RANGE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `BETWEEN ... AND ...`**\n\n**Explanation:** `BETWEEN a AND b` matches values `>= a` and `<= b`.",
+          "hint": "Inclusive bounds check."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, JVM & Control Structures",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) How many times will `for (int i = 2; i <= 10; i += 3)` execute?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `3`**\n\n**Explanation:** Values of `i`: `2, 5, 8`. Next `11 > 10` exits (`3` passes).",
+          "hint": "i = 2, 5, 8."
+        },
+        {
+          "q": "ii) What is printed by `System.out.println(10 + 5 + \"IT\" + 8 + 0 + 2);`?\n(a) `15IT10`\n(b) `15IT802`\n(c) `105IT802`\n(d) `15IT102`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `15IT802`**\n\n**Explanation:** `10 + 5 = 15` (addition), then `\"IT\"` turns subsequent `+` into concatenation (`\"15IT802\"`).",
+          "hint": "Addition before String, concatenation after."
+        },
+        {
+          "q": "iii) Which jump statement skips only the current iteration of a loop and jumps to the next pass?\n(a) `break`\n(b) `continue`\n(c) `return`\n(d) `System.exit(0)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `continue`**",
+          "hint": "Continues to next pass."
+        },
+        {
+          "q": "iv) What is the output of `Math.pow(2, 4) + Math.sqrt(81)`?\n(a) `25.0`\n(b) `25`\n(c) `17.0`\n(d) `24.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `25.0`**\n\n**Explanation:** `16.0 + 9.0 = 25.0`.",
+          "hint": "2^4 = 16.0, sqrt(81) = 9.0."
+        },
+        {
+          "q": "v) Which operator checks logical AND with short-circuit evaluation in Java?\n(a) `&`\n(b) `&&`\n(c) `||`\n(d) `!=`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `&&`**",
+          "hint": "Double ampersand."
+        },
+        {
+          "q": "vi) What happens if `break` is omitted after a matched `case` in `switch`?\n(a) Compile error\n(b) Execution falls through into subsequent cases\n(c) Program terminates\n(d) Runtime exception",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Execution falls through into subsequent cases**",
+          "hint": "Fall-through behavior."
+        },
+        {
+          "q": "vii) What executes platform-independent `.class` bytecode on the host OS in Java?\n(a) `javac`\n(b) JVM (Java Virtual Machine)\n(c) JDK Editor\n(d) javadoc",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) JVM (Java Virtual Machine)**",
+          "hint": "Runtime bytecode engine."
+        },
+        {
+          "q": "viii) What is the output of `System.out.println(15 / 4 + \" \" + 15.0 / 4);`?\n(a) `3 3`\n(b) `3 3.75`\n(c) `3.75 3.75`\n(d) `3.0 3.75`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `3 3.75`**\n\n**Explanation:** `15 / 4` performs integer division (`3`), while `15.0 / 4` performs double division (`3.75`).",
+          "hint": "Integer division vs double division."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – OOP, Arrays, Strings, Threads & Swing GUI",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which keyword inherits a superclass in Java?\n(a) `implements`\n(b) `extends`\n(c) `inherits`\n(d) `super`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `extends`**\n\n**Explanation:** Classes extend superclasses (`class Sub extends Base`) and implement interfaces (`implements Runnable`).",
+          "hint": "Class inheritance uses extends."
+        },
+        {
+          "q": "ii) In Java, what is returned by `\"Information\".substring(2, 6)`?\n(a) `\"form\"`\n(b) `\"forma\"`\n(c) `\"nfor\"`\n(d) `\"orma\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"form\"`**\n\n**Explanation:** Characters at indices `2, 3, 4, 5`: `f(2) o(3) r(4) m(5)` (`6` is exclusive).",
+          "hint": "Indices 2 to 5."
+        },
+        {
+          "q": "iii) Which method of `java.util.Arrays` searches a **sorted** array in `O(log N)` time?\n(a) `Arrays.sort()`\n(b) `Arrays.binarySearch()`\n(c) `Arrays.fill()`\n(d) `Arrays.equals()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `Arrays.binarySearch()`**",
+          "hint": "Requires pre-sorted array."
+        },
+        {
+          "q": "iv) Why are `assert` statements disabled by default in the Java runtime?\n(a) To prevent compilation errors\n(b) To avoid runtime overhead and preserve production performance\n(c) Java does not support debugging\n(d) Only administrators can enable them in Windows",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) To avoid runtime overhead and preserve production performance**\n\n**Explanation:** Enable with `-ea` (`-enableassertions`) during testing.",
+          "hint": "Performance optimization in production."
+        },
+        {
+          "q": "v) Which two ways exist in Java to create a new Thread?\n(a) Extending `Thread` OR implementing `Runnable`\n(b) Extending `String` OR implementing `Scanner`\n(c) Extending `Arrays` OR overriding `main`\n(d) Extending `Exception` OR implementing `Math`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Extending `Thread` OR implementing `Runnable`**",
+          "hint": "Thread class or Runnable interface."
+        },
+        {
+          "q": "vi) Which NetBeans Swing control allows multiple independent options to be checked simultaneously?\n(a) `JRadioButton` inside `ButtonGroup`\n(b) `JCheckBox`\n(c) `JLabel`\n(d) `JButton`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `JCheckBox`**\n\n**Explanation:** Checkboxes allow multi-select toggles, whereas grouped radio buttons enforce single choice.",
+          "hint": "Checkboxes support multiple selections."
+        },
+        {
+          "q": "vii) Which `try-catch-finally` block executes even if an exception is caught or thrown inside `try`?\n(a) Only `try`\n(b) `finally`\n(c) Only `catch`\n(d) None of them",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `finally`**",
+          "hint": "Guaranteed cleanup block."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Web Applications, E-Governance & WIL",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Identify which portal is dedicated strictly to Indian Railway ticket booking:\n(a) `parivahan.gov.in`\n(b) `irctc.co.in`\n(c) `passportindia.gov.in`\n(d) `swayam.gov.in`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `irctc.co.in`**\n\n**Explanation:** IRCTC handles official online train ticket booking and tourism services.",
+          "hint": "Indian Railway Catering and Tourism Corporation."
+        },
+        {
+          "q": "ii) State whether True or False: \"A software project milestone has zero duration and marks completion of a major phase.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**\n\n**Explanation:** Milestones are key checkpoint markers (duration = 0 days) indicating phase completion.",
+          "hint": "Checkpoints take zero days."
+        },
+        {
+          "q": "iii) Which of the following is a valid **Back-end** technology for a dynamic web portal?\n(a) MySQL Server / Java Servlet\n(b) CSS Grid\n(c) HTML5 Canvas\n(d) Google Chrome",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) MySQL Server / Java Servlet**\n\n**Explanation:** Back-end runs on the server and manages business logic and database persistence.",
+          "hint": "Server-side & database."
+        },
+        {
+          "q": "iv) Which activity takes place in **Stage 4 (Testing & Deployment)** of web application development?\n(a) Conducting UAT, bug fixing, and hosting on a live server\n(b) Interviewing stakeholders for goals\n(c) Sketching paper wireframes\n(d) Writing initial ER diagrams",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Conducting UAT, bug fixing, and hosting on a live server**\n\n**Explanation:** Stage 4 validates reliability and publishes the tested application into production.",
+          "hint": "Final QA & live launch."
+        },
+        {
+          "q": "v) Name ONE major **disadvantage/risk** of E-Commerce for businesses or consumers.\n(a) Unlimited geographical reach\n(b) 24x7 storefront availability\n(c) Cyber security breaches & inability to physically inspect goods before delivery\n(d) Reduced brick-and-mortar rent",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Cyber security breaches & inability to physically inspect goods before delivery**",
+          "hint": "Security risk & lack of physical touch."
+        },
+        {
+          "q": "vi) Which Government of India portal hosts **MOOCs** and free online courses for students and teachers?\n(a) SWAYAM (`swayam.gov.in`)\n(b) GeM\n(c) GSTN\n(d) UMANG",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) SWAYAM (`swayam.gov.in`)**\n\n**Explanation:** SWAYAM delivers interactive academic MOOCs from Class IX to postgraduate levels.",
+          "hint": "Study Webs of Active-Learning for Young Aspiring Minds."
+        },
+        {
+          "q": "vii) Which portal serves as the unified official single-window website for the Government of India?\n(a) `india.gov.in`\n(b) `amazon.in`\n(c) `coursera.org`\n(d) `wikipedia.org`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `india.gov.in`**\n\n**Explanation:** `india.gov.in` is the National Portal of India aggregating G2C services across ministries and states.",
+          "hint": "National Portal of India."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability Skills] Explain why **Adaptability** and **Time Management** are critical self-management skills for a software intern.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Adaptability:** Enables an intern to adopt evolving tools, framework updates, and shifting client requirements smoothly.\n- **Time Management:** Ensures sprint tasks, debugging, and daily logbooks are prioritized via Pomodoro / checklists without missing deadlines.",
+          "hint": "Handling change smoothly + prioritizing sprint deadlines."
+        },
+        {
+          "q": "7. Rewrite the following Java `if-else-if` ladder using an equivalent `switch-case` construct:\n```java\nint payMode = 10;\nString msg = \"\";\nif (payMode == 10) {\n    msg = \"UPI Instant Settlement\";\n} else if (payMode == 20) {\n    msg = \"Debit/Credit Card\";\n} else if (payMode == 30) {\n    msg = \"Net Banking\";\n} else {\n    msg = \"Cash Counter\";\n}\n```",
+          "marks": 2,
+          "answer": "**Equivalent `switch` Construct:**\n```java\nint payMode = 10;\nString msg = \"\";\nswitch (payMode) {\n    case 10:\n        msg = \"UPI Instant Settlement\";\n        break;\n    case 20:\n        msg = \"Debit/Credit Card\";\n        break;\n    case 30:\n        msg = \"Net Banking\";\n        break;\n    default:\n        msg = \"Cash Counter\";\n        break;\n}\n```",
+          "hint": "Switch directly on `payMode` and include `break;` in every case."
+        },
+        {
+          "q": "8. [RDBMS Concepts] Explain the difference between `DELETE` and `TRUNCATE` (or `DROP`) commands in SQL.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`DELETE` (DML):** Removes filtered or all rows row-by-row (`WHERE` supported) and can be rolled back in transactions.\n- **`TRUNCATE` (DDL):** Quickly clears all rows without `WHERE` while keeping the empty table schema.\n- **`DROP` (DDL):** Permanently deletes both data rows AND table definition.",
+          "hint": "DML row removal vs DDL structural reset/drop."
+        },
+        {
+          "q": "9. [MySQL DDL] Write MySQL statements for the **Core Banking & Ledger Audit** module to:\n(a) Create a database named `DB_SET_9` and switch into it.\n(b) Add a new column `IFSC_Code CHAR(11)` to table `CUST_ACCOUNT`.",
+          "marks": 2,
+          "answer": "```sql\n-- (a)\nCREATE DATABASE DB_SET_9;\nUSE DB_SET_9;\n\n-- (b)\nALTER TABLE CUST_ACCOUNT ADD IFSC_Code CHAR(11);\n```",
+          "hint": "CREATE DATABASE + USE, followed by ALTER TABLE CUST_ACCOUNT ADD ..."
+        },
+        {
+          "q": "10. Trace and write the exact console output of the following Java snippet:\n```java\nint sum = 0;\nfor (int i = 5; i <= 17; i += 4) {\n    if (i == 9) continue;\n    sum += (i * 2);\n}\nSystem.out.println(\"Output Sum = \" + sum);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Output Sum = 70`\n\n**Step-by-Step Dry Run:**\n- `i = 5`: `sum += 10` → `10`\n- `i = 9`: triggers `continue;` (skipped)\n- `i = 13`: `sum += 26` → `36`\n- `i = 17`: `sum += 34` → `70`\nLoop terminates when `i` becomes `21`.",
+          "hint": "Skip i = 9; add 2*i for remaining steps (5, 13, 17)."
+        },
+        {
+          "q": "11. [Employability Skills] Expand the acronym **SMART** for goal setting and give one example of a SMART academic goal for IT (802).",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **S**pecific, **M**easurable, **A**chievable, **R**elevant, **T**ime-bound.\n- **Example:** \"I will solve 5 multi-table SQL join queries and 3 Java programs daily for the next 20 days to score 95%+ in the IT (802) Pre-Board exam.\"",
+          "hint": "Specific, Measurable, Achievable, Relevant, Time-bound."
+        },
+        {
+          "q": "12. [Web Security & E-Commerce] State two security precautions while performing an online payment for **Core Banking & Ledger Audit**, and explain the role of an e-Commerce Shopping Cart.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Two Precautions:** Verify `https://` with padlock icon before entering card/UPI credentials, and avoid public Wi-Fi or saving card passwords on shared machines.\n- **Shopping Cart:** Temporary digital container tracking selected items/services, quantity changes, discounts, taxes, and checkout summary.",
+          "hint": "HTTPS + no public Wi-Fi + virtual checkout container."
+        },
+        {
+          "q": "13. [SQL Queries & Aggregates] State the difference between `COUNT(*)` and `COUNT(ColumnName)` in MySQL when the column contains `NULL`s.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`COUNT(*)`:** Counts ALL rows in the table regardless of `NULL` values.\n- **`COUNT(ColumnName)`:** Counts ONLY rows where `ColumnName` is **NOT `NULL`**.",
+          "hint": "Total rows vs non-NULL entries."
+        },
+        {
+          "q": "14. [Java Exceptions & Assertions] Differentiate between `throw` vs `try-catch-finally` OR state why `NumberFormatException` occurs in Java GUI fields like `Integer.parseInt(jTextField1.getText())`.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- `try` wraps risky code, `catch` intercepts thrown runtime errors safely, and `finally` always executes cleanup logic.\n- **`NumberFormatException`:** Occurs when non-numeric characters (e.g., `\"ABC\"` or empty `\"\"`) are passed to `Integer.parseInt()` or `Double.parseDouble()`.",
+          "hint": "Non-digit string parsing triggers NumberFormatException."
+        },
+        {
+          "q": "15. [Work-Integrated Learning & SDLC] List the 4 sequential stages of the Web Application Development Life Cycle and identify the stage where ER diagrams and UI wireframes are produced.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Stage 1: Requirement Gathering & Feasibility\n2. Stage 2: **Design Phase** *(ER Diagrams, Database Schemas & UI Wireframes)*\n3. Stage 3: Implementation / Coding\n4. Stage 4: Testing, Deployment & Maintenance.",
+          "hint": "Design Phase creates ER schemas and UI mockups."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java GUI, Programming & Project Management",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Fixed Deposit Maturity Calc]\nDesign the Java Swing `ActionPerformed` event handler for the **Fixed Deposit Maturity Calc** form under **Core Banking & Ledger Audit** with:\n- Input text field: `txtPrincipal`\n- Grouped Radio Buttons: `rbSeniorRate (8% Annual Interest)`, `rbRegularRate (6.5% Annual Interest)`\n- Optional Add-On CheckBox: `chkAutoRenewBonus (Adds ₹ 500)`\n- Result field: `txtMaturityAmt`\nWrite clean Java event-handler code with `try-catch` number validation and `JOptionPane` alerts.",
+          "marks": 4,
+          "answer": "**Model Java Swing Handler:**\n```java\nprivate void btnCalculateActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        String input = txtPrincipal.getText().trim();\n        if (input.isEmpty()) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Please enter a numeric value!\", \"Empty Field\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n\n        double baseAmount = Double.parseDouble(input);\n        if (baseAmount < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Input cannot be negative!\", \"Invalid Input\",\n                javax.swing.JOptionPane.ERROR_MESSAGE);\n            return;\n        }\n\n        double adjusted = baseAmount;\n        if (rbSeniorRate.isSelected()) {\n            adjusted = baseAmount * 0.90; // Apply primary concession/adjustment\n        } else if (rbRegularRate.isSelected()) {\n            adjusted = baseAmount;\n        }\n\n        double addon = chkAutoRenewBonus.isSelected() ? 500.0 : 0.0;\n        double finalTotal = adjusted + addon;\n        txtMaturityAmt.setText(String.format(\"₹ %.2f\", finalTotal));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this,\n            \"Enter valid digits only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse `txtPrincipal.getText()`, check `rbSeniorRate.isSelected()` and `chkAutoRenewBonus.isSelected()`, and display in `txtMaturityAmt`."
+        },
+        {
+          "q": "17. [Binary Search on Domain IDs – Core Banking & Ledger Audit]\nWrite a complete Java program storing 8 sorted integer IDs `{140, 152, 164, 176, 188, 200, 212, 224}` for **Core Banking & Ledger Audit**. Accept a target key from the user via `Scanner` and locate it using the **Binary Search** algorithm (without library shortcuts), printing its 0-based index or a not-found message.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\nimport java.util.Scanner;\n\npublic class DomainBinarySearch {\n    public static void main(String[] args) {\n        int[] ids = {140, 152, 164, 176, 188, 200, 212, 224};\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter ID to search: \");\n        int key = sc.nextInt();\n\n        int low = 0, high = ids.length - 1, pos = -1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (ids[mid] == key) {\n                pos = mid;\n                break;\n            } else if (ids[mid] < key) {\n                low = mid + 1;\n            } else {\n                high = mid - 1;\n            }\n        }\n\n        if (pos != -1)\n            System.out.println(\"ID \" + key + \" found at index \" + pos);\n        else\n            System.out.println(\"ID \" + key + \" not found.\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Compare key with mid; narrow low = mid + 1 or high = mid - 1."
+        },
+        {
+          "q": "18. [Arrays Utility & Loop Conversion – Core Banking & Ledger Audit]\n(a) Write a Java program to declare an array of 5 integer scores, sort it in ascending order using `Arrays.sort()`, and search for a user-entered value using `Arrays.binarySearch()`. Display whether it was found.\n(b) Rewrite `for (int k = 10; k <= 50; k += 10) sum += k;` using a `do-while` loop.",
+          "marks": 4,
+          "answer": "**Model Solution:**\n\n**(a)**\n```java\nimport java.util.Arrays;\nimport java.util.Scanner;\n\npublic class ArraySortSearch {\n    public static void main(String[] args) {\n        int[] scores = {45, 18, 92, 67, 30};\n        Arrays.sort(scores);\n        System.out.println(\"Sorted: \" + Arrays.toString(scores));\n\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter score to search: \");\n        int target = sc.nextInt();\n        int idx = Arrays.binarySearch(scores, target);\n\n        if (idx >= 0)\n            System.out.println(\"Found at sorted index: \" + idx);\n        else\n            System.out.println(\"Score not found.\");\n        sc.close();\n    }\n}\n```\n\n**(b) Equivalent `do-while`:**\n```java\nint k = 10;\ndo {\n    sum += k;\n    k += 10;\n} while (k <= 50);\n```",
+          "hint": "Remember Arrays.sort() before Arrays.binarySearch()."
+        },
+        {
+          "q": "19. [OOP Methods & Overloading – Core Banking & Ledger Audit]\nWrite a Java class `BillCalculator` demonstrating **Method Overloading** with two overloaded `computePay()` methods:\n1. `double computePay(double amount)` → applies standard `18% GST`\n2. `double computePay(double amount, double discPercent)` → applies discount first, then adds `18% GST`\nInclude a `main()` method calling both versions.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\npublic class BillCalculator {\n    public double computePay(double amount) {\n        return amount * 1.18;\n    }\n\n    public double computePay(double amount, double discPercent) {\n        double afterDisc = amount - (amount * discPercent / 100.0);\n        return afterDisc * 1.18;\n    }\n\n    public static void main(String[] args) {\n        BillCalculator bc = new BillCalculator();\n        System.out.println(\"Standard Bill = ₹ \" + bc.computePay(1000.0));\n        System.out.println(\"Discounted Bill (10% off) = ₹ \" + bc.computePay(1000.0, 10.0));\n    }\n}\n```",
+          "hint": "Same method name computePay with 1 vs 2 double parameters."
+        },
+        {
+          "q": "20. [Project Management & WIL Case Analysis]\nA team of Class XII IT interns is building an online portal for **Core Banking & Ledger Audit**.\n(a) Differentiate between a **Project** and **Routine Operations**.\n(b) Explain **Project Charter**, **Gantt Chart**, and **Scope Creep** in the context of their portal.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a) Project vs Routine Operations:** A Project is a temporary endeavor with a fixed start/end date delivering a unique product; routine operations are repetitive ongoing workflows.\n\n**(b) Key Project Terms:**\n1. **Project Charter:** Official initiation document authorizing the portal and naming its project manager.\n2. **Gantt Chart:** Horizontal timeline bar chart mapping tasks, milestones, and dependencies across sprint weeks.\n3. **Scope Creep:** Uncontrolled expansion of extra unapproved features without extending budget or deadlines.",
+          "hint": "Temporary unique endeavor vs ongoing work; Charter, Gantt, Scope Creep."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Core Banking & Ledger Audit)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `CUST_ACCOUNT`:\n| AccNo | HolderName | Branch | Balance |\n| :--- | :--- | :--- | :--- |\n| 9001 | Subhash Bose | Barrackpore | 85000 |\n| 9002 | Ritu Verma | Kolkata | 42000 |\n| 9003 | Amitabh Ray | Barrackpore | 64000 |\n| 9004 | Koyel Mitra | Naihati | 31000 |\n\nTable `BANK_TXN`:\n| TxnID | AccNo | TxnType | Amount | TxnDate |\n| :--- | :--- | :--- | :--- | :--- |\n| T11 | 9001 | Deposit | 15000 | 2027-01-12 |\n| T12 | 9002 | Withdraw | 5000 | 2027-01-14 |\n| T13 | 9001 | Withdraw | 8000 | 2027-01-18 |\n| T14 | 9003 | Deposit | 12000 | 2027-01-20 |\n\ni) Display `HolderName` and `Balance` of customers at `'Barrackpore'` branch having `Balance > 65000`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT HolderName, Balance FROM CUST_ACCOUNT WHERE Branch = 'Barrackpore' AND Balance > 65000;\n```\n*(Returns `Subhash Bose | 85000`.)*",
+          "hint": "Use AND condition."
+        },
+        {
+          "q": "ii) Display `Branch` and `SUM(Balance)` for every bank branch.",
+          "marks": 1,
+          "answer": "```sql\nSELECT Branch, SUM(Balance) FROM CUST_ACCOUNT GROUP BY Branch;\n```\n*(Barrackpore: 149000, Kolkata: 42000, Naihati: 31000.)*",
+          "hint": "GROUP BY Branch."
+        },
+        {
+          "q": "iii) Equi-Join `CUST_ACCOUNT` and `BANK_TXN` to display `TxnID`, `HolderName`, `TxnType`, and `Amount`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT T.TxnID, C.HolderName, T.TxnType, T.Amount\nFROM BANK_TXN T, CUST_ACCOUNT C\nWHERE T.AccNo = C.AccNo;\n```",
+          "hint": "Join on T.AccNo = C.AccNo."
+        },
+        {
+          "q": "iv) Display total `Deposit` amount processed in `BANK_TXN`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Amount) FROM BANK_TXN WHERE TxnType = 'Deposit';\n```\n*(`15000 + 12000 = 27000`.)*",
+          "hint": "Filter TxnType = 'Deposit'."
+        },
+        {
+          "q": "v) Add column `PAN_No CHAR(10)` with `UNIQUE` constraint to `CUST_ACCOUNT`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE CUST_ACCOUNT ADD PAN_No CHAR(10) UNIQUE;\n```",
+          "hint": "ALTER TABLE ... ADD PAN_No CHAR(10) UNIQUE;"
+        },
+        {
+          "q": "vi) Predict output: `SELECT MAX(Balance) - MIN(Balance) FROM CUST_ACCOUNT;`",
+          "marks": 1,
+          "answer": "**Output:** `54000` *(`85000 - 31000 = 54000`.)*",
+          "hint": "85000 - 31000."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-SET-10",
+  "title": "CBSE Class XII IT (802) 2027 Question Set 10 — Pharmacy Inventory & Stock Control",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII Information Technology (802) 2027 Curriculum: Employability Skills, MySQL RDBMS (Pharmacy Inventory & Stock Control), Web Applications & E-Governance, Java Programming & NetBeans Swing GUI, WIL Project Management",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions divided into Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total: 30 Marks).",
+    "Section B: Part 1 Short Answer (6/10 × 2 = 12M), Part 2 Application & Java Programming (3/5 × 4 = 12M), and Part 3 Multi-Table SQL Case Study (6 × 1 = 6M) (Total: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Standard)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which stage in the entrepreneurship lifecycle comes immediately AFTER idea generation and feasibility evaluation?\n(a) Winding down\n(b) Startup Execution & Business Plan Launch\n(c) Retirement\n(d) Merger termination",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Startup Execution & Business Plan Launch**\n\n**Explanation:** Once feasibility is validated, the venture prepares a business plan, mobilizes capital, and executes launch.",
+          "hint": "Moving from validated concept to launch."
+        },
+        {
+          "q": "ii) Calculating whether expected venture revenues cover fixed and variable costs identifies the:\n(a) Loss ceiling\n(b) Break-Even Point (BEP)\n(c) Inflation Index\n(d) Tax Slab",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Break-Even Point (BEP)**\n\n**Explanation:** At Break-Even Point, Total Revenue equals Total Cost (zero net profit/loss).",
+          "hint": "Revenue = Cost point."
+        },
+        {
+          "q": "iii) A professional role in designing solar microgrids, EV batteries, or zero-waste logistics is categorized as a:\n(a) Legacy Job\n(b) Green Job\n(c) Manual Job\n(d) Offline Job",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Green Job**\n\n**Explanation:** Green jobs actively contribute to preserving or restoring environmental quality and reducing carbon footprints.",
+          "hint": "Sustainability-focused employment."
+        },
+        {
+          "q": "iv) Under the 4Rs & 1U environmental waste principle, what does **\"Upcycle\"** mean?\n(a) Throwing electronics in landfills\n(b) Converting waste materials into new products of higher value or utility\n(c) Burning plastic waste\n(d) Buying double packaging",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Converting waste materials into new products of higher value or utility**\n\n**Explanation:** Upcycling creatively transforms discarded items into higher-value products without destroying raw integrity.",
+          "hint": "Creating higher quality utility out of discarded waste."
+        },
+        {
+          "q": "v) Which practice directly reduces **e-Waste** in a school computer laboratory?\n(a) Upgrading RAM/SSDs and donating functional older PCs for reuse\n(b) Burning obsolete monitors\n(c) Dumping batteries in municipal garbage\n(d) Replacing keyboards every month",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Upgrading RAM/SSDs and donating functional older PCs for reuse**\n\n**Explanation:** Extending hardware lifespans and donating or certified recycling prevents toxic heavy metals from polluting soil and groundwater.",
+          "hint": "Extend lifecycle & reuse safely."
+        },
+        {
+          "q": "vi) Installing automated LED motion sensors and solar rooftop panels in IT offices primarily improves:\n(a) Energy Efficiency & Carbon Footprint Reduction\n(b) E-Commerce Checkout Latency\n(c) Database Cardinality\n(d) Syntax Compilation Speed",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Energy Efficiency & Carbon Footprint Reduction**\n\n**Explanation:** Clean renewable generation and smart LED cut non-renewable grid consumption.",
+          "hint": "Clean energy efficiency."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – RDBMS & MySQL Fundamentals",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which SQL statement permanently removes the table `TEMP_LOG` including both schema and rows?\n(a) `DELETE FROM TEMP_LOG;`\n(b) `DROP TABLE TEMP_LOG;`\n(c) `TRUNCATE TABLE TEMP_LOG;`\n(d) `REMOVE TABLE TEMP_LOG;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `DROP TABLE TEMP_LOG;`**",
+          "hint": "DROP destroys schema + data."
+        },
+        {
+          "q": "ii) In relational databases, the number of columns (attributes) in a table is called its:\n(a) Cardinality\n(b) Degree\n(c) Domain\n(d) Tuple",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Degree**\n\n**Explanation:** Degree = Number of columns; Cardinality = Number of rows (tuples).",
+          "hint": "Columns = Degree."
+        },
+        {
+          "q": "iii) Which SQL command belongs to DDL (Data Definition Language)?\n(a) `UPDATE`\n(b) `INSERT`\n(c) `CREATE TABLE`\n(d) `DELETE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `CREATE TABLE`**\n\n**Explanation:** `CREATE`, `ALTER`, `DROP`, and `TRUNCATE` define/modify table schemas (DDL).",
+          "hint": "Defines structure."
+        },
+        {
+          "q": "iv) Which SQL operator tests whether a column value lies within an inclusive range `[low, high]`?\n(a) `IN`\n(b) `LIKE`\n(c) `BETWEEN ... AND ...`\n(d) `RANGE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `BETWEEN ... AND ...`**\n\n**Explanation:** `BETWEEN a AND b` matches values `>= a` and `<= b`.",
+          "hint": "Inclusive bounds check."
+        },
+        {
+          "q": "v) In MySQL, what does `DECIMAL(6, 2)` allow as its maximum positive value?\n(a) `999999.99`\n(b) `9999.99`\n(c) `999.99`\n(d) `99999.99`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `9999.99`**\n\n**Explanation:** Precision `6` total digits minus scale `2` decimal digits leaves `4` integer digits before the decimal point.",
+          "hint": "6 total digits, 2 after decimal = 4 before."
+        },
+        {
+          "q": "vi) Which SQL clause filters groups created by `GROUP BY` using an aggregate condition?\n(a) `WHERE`\n(b) `HAVING`\n(c) `ORDER BY`\n(d) `DISTINCT`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `HAVING`**\n\n**Explanation:** `WHERE` filters individual rows before grouping; `HAVING` filters grouped aggregate summaries.",
+          "hint": "Used after GROUP BY."
+        },
+        {
+          "q": "vii) Why does `SELECT * FROM EMP WHERE Bonus = NULL;` fail to match `NULL` rows in SQL?\n(a) `NULL` is unknown, so `= NULL` evaluates to UNKNOWN; use `IS NULL`\n(b) `NULL` equals `0` in SQL\n(c) MySQL forbids checking `NULL`\n(d) `==` must be used instead of `=`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `NULL` is unknown, so `= NULL` evaluates to UNKNOWN; use `IS NULL`**",
+          "hint": "NULL cannot be compared with =."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, JVM & Control Structures",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) What is the output of `Math.pow(2, 4) + Math.sqrt(81)`?\n(a) `25.0`\n(b) `25`\n(c) `17.0`\n(d) `24.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `25.0`**\n\n**Explanation:** `16.0 + 9.0 = 25.0`.",
+          "hint": "2^4 = 16.0, sqrt(81) = 9.0."
+        },
+        {
+          "q": "ii) Which operator checks logical AND with short-circuit evaluation in Java?\n(a) `&`\n(b) `&&`\n(c) `||`\n(d) `!=`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `&&`**",
+          "hint": "Double ampersand."
+        },
+        {
+          "q": "iii) What happens if `break` is omitted after a matched `case` in `switch`?\n(a) Compile error\n(b) Execution falls through into subsequent cases\n(c) Program terminates\n(d) Runtime exception",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Execution falls through into subsequent cases**",
+          "hint": "Fall-through behavior."
+        },
+        {
+          "q": "iv) What executes platform-independent `.class` bytecode on the host OS in Java?\n(a) `javac`\n(b) JVM (Java Virtual Machine)\n(c) JDK Editor\n(d) javadoc",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) JVM (Java Virtual Machine)**",
+          "hint": "Runtime bytecode engine."
+        },
+        {
+          "q": "v) What is the output of `System.out.println(15 / 4 + \" \" + 15.0 / 4);`?\n(a) `3 3`\n(b) `3 3.75`\n(c) `3.75 3.75`\n(d) `3.0 3.75`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `3 3.75`**\n\n**Explanation:** `15 / 4` performs integer division (`3`), while `15.0 / 4` performs double division (`3.75`).",
+          "hint": "Integer division vs double division."
+        },
+        {
+          "q": "vi) What is the value of `y` after `int x = 6; int y = ++x * 2 + x--;`?\n(a) `21`\n(b) `20`\n(c) `19`\n(d) `22`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `21`**\n\n**Explanation:** `++x` makes `x = 7`, `7 * 2 = 14`. Then `x--` uses `7` (then `x = 6`). `14 + 7 = 21`.",
+          "hint": "14 + 7."
+        },
+        {
+          "q": "vii) Which statement guarantees its loop body runs at least once even if the test condition is false?\n(a) `for`\n(b) `while`\n(c) `do-while`\n(d) `switch`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `do-while`**",
+          "hint": "Exit-controlled loop."
+        },
+        {
+          "q": "viii) Which primitive type is disallowed as a `switch` selector in Java?\n(a) `int`\n(b) `char`\n(c) `double`\n(d) `byte`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `double`**\n\n**Explanation:** Floating-point types (`float`, `double`) are invalid in `switch`.",
+          "hint": "Floating-point is not allowed."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – OOP, Arrays, Strings, Threads & Swing GUI",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which method of `java.util.Arrays` searches a **sorted** array in `O(log N)` time?\n(a) `Arrays.sort()`\n(b) `Arrays.binarySearch()`\n(c) `Arrays.fill()`\n(d) `Arrays.equals()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `Arrays.binarySearch()`**",
+          "hint": "Requires pre-sorted array."
+        },
+        {
+          "q": "ii) Why are `assert` statements disabled by default in the Java runtime?\n(a) To prevent compilation errors\n(b) To avoid runtime overhead and preserve production performance\n(c) Java does not support debugging\n(d) Only administrators can enable them in Windows",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) To avoid runtime overhead and preserve production performance**\n\n**Explanation:** Enable with `-ea` (`-enableassertions`) during testing.",
+          "hint": "Performance optimization in production."
+        },
+        {
+          "q": "iii) Which two ways exist in Java to create a new Thread?\n(a) Extending `Thread` OR implementing `Runnable`\n(b) Extending `String` OR implementing `Scanner`\n(c) Extending `Arrays` OR overriding `main`\n(d) Extending `Exception` OR implementing `Math`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Extending `Thread` OR implementing `Runnable`**",
+          "hint": "Thread class or Runnable interface."
+        },
+        {
+          "q": "iv) Which NetBeans Swing control allows multiple independent options to be checked simultaneously?\n(a) `JRadioButton` inside `ButtonGroup`\n(b) `JCheckBox`\n(c) `JLabel`\n(d) `JButton`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `JCheckBox`**\n\n**Explanation:** Checkboxes allow multi-select toggles, whereas grouped radio buttons enforce single choice.",
+          "hint": "Checkboxes support multiple selections."
+        },
+        {
+          "q": "v) Which `try-catch-finally` block executes even if an exception is caught or thrown inside `try`?\n(a) Only `try`\n(b) `finally`\n(c) Only `catch`\n(d) None of them",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `finally`**",
+          "hint": "Guaranteed cleanup block."
+        },
+        {
+          "q": "vi) How is length obtained for an array `arr` vs a String `s` in Java?\n(a) `arr.length()` and `s.length`\n(b) `arr.length` (property) and `s.length()` (method)\n(c) Both use `.size()`\n(d) Both use `.length()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `arr.length` (property) and `s.length()` (method)**",
+          "hint": "Property without () vs method with ()."
+        },
+        {
+          "q": "vii) Which exception is thrown by `Integer.parseInt(\"ABC\")`?\n(a) `ArithmeticException`\n(b) `NumberFormatException`\n(c) `ArrayIndexOutOfBoundsException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `NumberFormatException`**",
+          "hint": "Invalid numeric string format."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Web Applications, E-Governance & WIL",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which activity takes place in **Stage 4 (Testing & Deployment)** of web application development?\n(a) Conducting UAT, bug fixing, and hosting on a live server\n(b) Interviewing stakeholders for goals\n(c) Sketching paper wireframes\n(d) Writing initial ER diagrams",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Conducting UAT, bug fixing, and hosting on a live server**\n\n**Explanation:** Stage 4 validates reliability and publishes the tested application into production.",
+          "hint": "Final QA & live launch."
+        },
+        {
+          "q": "ii) Name ONE major **disadvantage/risk** of E-Commerce for businesses or consumers.\n(a) Unlimited geographical reach\n(b) 24x7 storefront availability\n(c) Cyber security breaches & inability to physically inspect goods before delivery\n(d) Reduced brick-and-mortar rent",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Cyber security breaches & inability to physically inspect goods before delivery**",
+          "hint": "Security risk & lack of physical touch."
+        },
+        {
+          "q": "iii) Which Government of India portal hosts **MOOCs** and free online courses for students and teachers?\n(a) SWAYAM (`swayam.gov.in`)\n(b) GeM\n(c) GSTN\n(d) UMANG",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) SWAYAM (`swayam.gov.in`)**\n\n**Explanation:** SWAYAM delivers interactive academic MOOCs from Class IX to postgraduate levels.",
+          "hint": "Study Webs of Active-Learning for Young Aspiring Minds."
+        },
+        {
+          "q": "iv) Which portal serves as the unified official single-window website for the Government of India?\n(a) `india.gov.in`\n(b) `amazon.in`\n(c) `coursera.org`\n(d) `wikipedia.org`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `india.gov.in`**\n\n**Explanation:** `india.gov.in` is the National Portal of India aggregating G2C services across ministries and states.",
+          "hint": "National Portal of India."
+        },
+        {
+          "q": "v) Which Indian digital portal enables citizens to store and verify digitally signed driving licenses, Aadhaar, and CBSE certificates?\n(a) IRCTC\n(b) DigiLocker\n(c) GeM\n(d) MyGov",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) DigiLocker**\n\n**Explanation:** DigiLocker under Digital India issues paperless verified documents directly from issuers.",
+          "hint": "Digital document wallet."
+        },
+        {
+          "q": "vi) In the 4 Stages of Web Application Development, gathering SRS requirements, feasibility, and user roles occurs in:\n(a) Requirement Gathering & Planning\n(b) Coding Phase\n(c) Deployment Phase\n(d) Maintenance Phase",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Requirement Gathering & Planning**\n\n**Explanation:** Stage 1 establishes what the web application must achieve and what constraints exist.",
+          "hint": "Very first stage of development."
+        },
+        {
+          "q": "vii) Which protocol guarantees encrypted communication between a user's browser and an online banking or shopping website?\n(a) HTTP\n(b) HTTPS\n(c) FTP\n(d) TELNET",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) HTTPS**\n\n**Explanation:** HTTPS uses SSL/TLS encryption to protect passwords, OTPs, and card numbers in transit.",
+          "hint": "Look for the S (Secure) padlock."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability Skills] Describe two common misconceptions (myths) about **Entrepreneurship** and state the reality.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. **Myth 1:** \"Entrepreneurs are born, not made.\" **Reality:** Entrepreneurial planning, financial analysis, and resilience are learnable skills.\n2. **Myth 2:** \"You need huge venture capital to start.\" **Reality:** Many startups launch lean (bootstrapped) by validating an MVP first.",
+          "hint": "Learnable skillset + lean bootstrapping."
+        },
+        {
+          "q": "7. Rewrite the following Java `if-else-if` ladder using an equivalent `switch-case` construct:\n```java\nchar statusFlag = 'C';\nString msg = \"\";\nif (statusFlag == 'C') {\n    msg = \"Confirmed\";\n} else if (statusFlag == 'P') {\n    msg = \"Pending Verification\";\n} else if (statusFlag == 'X') {\n    msg = \"Cancelled\";\n} else {\n    msg = \"Unknown Status\";\n}\n```",
+          "marks": 2,
+          "answer": "**Equivalent `switch` Construct:**\n```java\nchar statusFlag = 'C';\nString msg = \"\";\nswitch (statusFlag) {\n    case 'C':\n        msg = \"Confirmed\";\n        break;\n    case 'P':\n        msg = \"Pending Verification\";\n        break;\n    case 'X':\n        msg = \"Cancelled\";\n        break;\n    default:\n        msg = \"Unknown Status\";\n        break;\n}\n```",
+          "hint": "Switch directly on `statusFlag` and include `break;` in every case."
+        },
+        {
+          "q": "8. [RDBMS Concepts] Differentiate between `WHERE` and `HAVING` clauses in SQL with a concise syntax example.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** *before* grouping (`SELECT * FROM EMP WHERE Salary > 30000;`). Cannot take aggregate functions.\n- **`HAVING`:** Filters **grouped rows** *after* `GROUP BY` using aggregate conditions (`SELECT Dept, COUNT(*) FROM EMP GROUP BY Dept HAVING COUNT(*) > 3;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "9. [MySQL DDL] Write MySQL statements for the **Pharmacy Inventory & Stock Control** module to:\n(a) Create a database named `DB_SET_10` and switch into it.\n(b) Add a new column `BatchLot VARCHAR(15)` to table `MED_STOCK`.",
+          "marks": 2,
+          "answer": "```sql\n-- (a)\nCREATE DATABASE DB_SET_10;\nUSE DB_SET_10;\n\n-- (b)\nALTER TABLE MED_STOCK ADD BatchLot VARCHAR(15);\n```",
+          "hint": "CREATE DATABASE + USE, followed by ALTER TABLE MED_STOCK ADD ..."
+        },
+        {
+          "q": "10. Trace and write the exact console output of the following Java snippet:\n```java\nint sum = 0;\nfor (int i = 6; i <= 12; i += 2) {\n    if (i == 8) continue;\n    sum += (i * 2);\n}\nSystem.out.println(\"Output Sum = \" + sum);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Output Sum = 56`\n\n**Step-by-Step Dry Run:**\n- `i = 6`: `sum += 12` → `12`\n- `i = 8`: triggers `continue;` (skipped)\n- `i = 10`: `sum += 20` → `32`\n- `i = 12`: `sum += 24` → `56`\nLoop terminates when `i` becomes `14`.",
+          "hint": "Skip i = 8; add 2*i for remaining steps (6, 10, 12)."
+        },
+        {
+          "q": "11. [Employability Skills] In spreadsheet software (Calc/Excel), explain the difference between **Relative** (`A1`) and **Absolute** (`$A$1`) cell references.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Relative (`A1`):** Automatically adjusts row and column coordinates when dragged or copied to another cell.\n- **Absolute (`$A$1`):** Remains locked onto cell `A1` across copy/fill operations (ideal for fixed tax rates or discount percentages).",
+          "hint": "Changes on copy vs locked with $."
+        },
+        {
+          "q": "12. [Web Security & E-Commerce] State two security precautions while performing an online payment for **Pharmacy Inventory & Stock Control**, and explain the role of an e-Commerce Shopping Cart.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Two Precautions:** Verify `https://` with padlock icon before entering card/UPI credentials, and avoid public Wi-Fi or saving card passwords on shared machines.\n- **Shopping Cart:** Temporary digital container tracking selected items/services, quantity changes, discounts, taxes, and checkout summary.",
+          "hint": "HTTPS + no public Wi-Fi + virtual checkout container."
+        },
+        {
+          "q": "13. [SQL Queries & Aggregates] Differentiate between `CHAR(n)` and `VARCHAR(n)` data types in MySQL with a suitable example.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`CHAR(n)`:** Fixed-length character string; always reserves `n` bytes by right-padding spaces (e.g. `Gender CHAR(1)`, `PinCode CHAR(6)`).\n- **`VARCHAR(n)`:** Variable-length string; allocates only actual character bytes used + length prefix (e.g. `StudentName VARCHAR(50)`, `Email VARCHAR(80)`).",
+          "hint": "Fixed padded length vs variable storage."
+        },
+        {
+          "q": "14. [Java Exceptions & Assertions] Differentiate between `throw` vs `try-catch-finally` OR state why `NumberFormatException` occurs in Java GUI fields like `Integer.parseInt(jTextField1.getText())`.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- `try` wraps risky code, `catch` intercepts thrown runtime errors safely, and `finally` always executes cleanup logic.\n- **`NumberFormatException`:** Occurs when non-numeric characters (e.g., `\"ABC\"` or empty `\"\"`) are passed to `Integer.parseInt()` or `Double.parseDouble()`.",
+          "hint": "Non-digit string parsing triggers NumberFormatException."
+        },
+        {
+          "q": "15. [Work-Integrated Learning & SDLC] List the 4 sequential stages of the Web Application Development Life Cycle and identify the stage where ER diagrams and UI wireframes are produced.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Stage 1: Requirement Gathering & Feasibility\n2. Stage 2: **Design Phase** *(ER Diagrams, Database Schemas & UI Wireframes)*\n3. Stage 3: Implementation / Coding\n4. Stage 4: Testing, Deployment & Maintenance.",
+          "hint": "Design Phase creates ER schemas and UI mockups."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java GUI, Programming & Project Management",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Pharmacy Billing Counter]\nDesign the Java Swing `ActionPerformed` event handler for the **Pharmacy Billing Counter** form under **Pharmacy Inventory & Stock Control** with:\n- Input text field: `txtMedBill`\n- Grouped Radio Buttons: `rbInsuranceCard (20% Off)`, `rbCashBuyer (5% Off)`\n- Optional Add-On CheckBox: `chkHomeDelivery (Adds ₹ 60)`\n- Result field: `txtNetBill`\nWrite clean Java event-handler code with `try-catch` number validation and `JOptionPane` alerts.",
+          "marks": 4,
+          "answer": "**Model Java Swing Handler:**\n```java\nprivate void btnCalculateActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        String input = txtMedBill.getText().trim();\n        if (input.isEmpty()) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Please enter a numeric value!\", \"Empty Field\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n\n        double baseAmount = Double.parseDouble(input);\n        if (baseAmount < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Input cannot be negative!\", \"Invalid Input\",\n                javax.swing.JOptionPane.ERROR_MESSAGE);\n            return;\n        }\n\n        double adjusted = baseAmount;\n        if (rbInsuranceCard.isSelected()) {\n            adjusted = baseAmount * 0.90; // Apply primary concession/adjustment\n        } else if (rbCashBuyer.isSelected()) {\n            adjusted = baseAmount;\n        }\n\n        double addon = chkHomeDelivery.isSelected() ? 60.0 : 0.0;\n        double finalTotal = adjusted + addon;\n        txtNetBill.setText(String.format(\"₹ %.2f\", finalTotal));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this,\n            \"Enter valid digits only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse `txtMedBill.getText()`, check `rbInsuranceCard.isSelected()` and `chkHomeDelivery.isSelected()`, and display in `txtNetBill`."
+        },
+        {
+          "q": "17. [String Analytics Utility – Pharmacy Inventory & Stock Control]\nWrite a Java program that accepts a feedback line from a **Pharmacy Inventory & Stock Control** user using `Scanner.nextLine()` and computes:\n(a) Total Vowels (case-insensitive)\n(b) Total Digits\n(c) Total Spaces\n(d) Reversed string display.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\nimport java.util.Scanner;\n\npublic class FeedbackStringAnalyzer {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter feedback text: \");\n        String text = sc.nextLine();\n\n        int vowels = 0, digits = 0, spaces = 0;\n        String reversed = \"\";\n\n        for (int i = 0; i < text.length(); i++) {\n            char ch = text.charAt(i);\n            char low = Character.toLowerCase(ch);\n            if (low == 'a' || low == 'e' || low == 'i' || low == 'o' || low == 'u') vowels++;\n            else if (Character.isDigit(ch)) digits++;\n            else if (Character.isWhitespace(ch)) spaces++;\n            reversed = ch + reversed;\n        }\n\n        System.out.println(\"Vowels   : \" + vowels);\n        System.out.println(\"Digits   : \" + digits);\n        System.out.println(\"Spaces   : \" + spaces);\n        System.out.println(\"Reversed : \" + reversed);\n        sc.close();\n    }\n}\n```",
+          "hint": "Use Character.toLowerCase(), isDigit(), isWhitespace() across text.length()."
+        },
+        {
+          "q": "18. [Arrays Utility & Loop Conversion – Pharmacy Inventory & Stock Control]\n(a) Write a Java program to declare an array of 5 integer scores, sort it in ascending order using `Arrays.sort()`, and search for a user-entered value using `Arrays.binarySearch()`. Display whether it was found.\n(b) Rewrite `for (int k = 10; k <= 50; k += 10) sum += k;` using a `do-while` loop.",
+          "marks": 4,
+          "answer": "**Model Solution:**\n\n**(a)**\n```java\nimport java.util.Arrays;\nimport java.util.Scanner;\n\npublic class ArraySortSearch {\n    public static void main(String[] args) {\n        int[] scores = {45, 18, 92, 67, 30};\n        Arrays.sort(scores);\n        System.out.println(\"Sorted: \" + Arrays.toString(scores));\n\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter score to search: \");\n        int target = sc.nextInt();\n        int idx = Arrays.binarySearch(scores, target);\n\n        if (idx >= 0)\n            System.out.println(\"Found at sorted index: \" + idx);\n        else\n            System.out.println(\"Score not found.\");\n        sc.close();\n    }\n}\n```\n\n**(b) Equivalent `do-while`:**\n```java\nint k = 10;\ndo {\n    sum += k;\n    k += 10;\n} while (k <= 50);\n```",
+          "hint": "Remember Arrays.sort() before Arrays.binarySearch()."
+        },
+        {
+          "q": "19. [OOP Methods & Overloading – Pharmacy Inventory & Stock Control]\nWrite a Java class `BillCalculator` demonstrating **Method Overloading** with two overloaded `computePay()` methods:\n1. `double computePay(double amount)` → applies standard `18% GST`\n2. `double computePay(double amount, double discPercent)` → applies discount first, then adds `18% GST`\nInclude a `main()` method calling both versions.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\npublic class BillCalculator {\n    public double computePay(double amount) {\n        return amount * 1.18;\n    }\n\n    public double computePay(double amount, double discPercent) {\n        double afterDisc = amount - (amount * discPercent / 100.0);\n        return afterDisc * 1.18;\n    }\n\n    public static void main(String[] args) {\n        BillCalculator bc = new BillCalculator();\n        System.out.println(\"Standard Bill = ₹ \" + bc.computePay(1000.0));\n        System.out.println(\"Discounted Bill (10% off) = ₹ \" + bc.computePay(1000.0, 10.0));\n    }\n}\n```",
+          "hint": "Same method name computePay with 1 vs 2 double parameters."
+        },
+        {
+          "q": "20. [Project Management & WIL Case Analysis]\nA team of Class XII IT interns is building an online portal for **Pharmacy Inventory & Stock Control**.\n(a) Differentiate between a **Project** and **Routine Operations**.\n(b) Explain **Project Charter**, **Gantt Chart**, and **Scope Creep** in the context of their portal.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a) Project vs Routine Operations:** A Project is a temporary endeavor with a fixed start/end date delivering a unique product; routine operations are repetitive ongoing workflows.\n\n**(b) Key Project Terms:**\n1. **Project Charter:** Official initiation document authorizing the portal and naming its project manager.\n2. **Gantt Chart:** Horizontal timeline bar chart mapping tasks, milestones, and dependencies across sprint weeks.\n3. **Scope Creep:** Uncontrolled expansion of extra unapproved features without extending budget or deadlines.",
+          "hint": "Temporary unique endeavor vs ongoing work; Charter, Gantt, Scope Creep."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Pharmacy Inventory & Stock Control)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `MED_STOCK`:\n| MedID | MedName | Type | StripPrice |\n| :--- | :--- | :--- | :--- |\n| M01 | Paracetamol | Tablet | 30 |\n| M02 | Azithral | Tablet | 120 |\n| M03 | CoughRelief | Syrup | 145 |\n| M04 | VitC Boost | Capsule | 95 |\n\nTable `PHARM_BILL`:\n| InvNo | MedID | Patient | Strips | TotalPaid |\n| :--- | :--- | :--- | :--- | :--- |\n| B71 | M01 | Rahul | 4 | 120 |\n| B72 | M03 | Anita | 2 | 290 |\n| B73 | M02 | Kabir | 1 | 120 |\n| B74 | M01 | Shreya | 5 | 150 |\n\ni) Display `MedName` and `StripPrice` of medicines priced below `Rs. 130` sorted by price ascending.",
+          "marks": 1,
+          "answer": "```sql\nSELECT MedName, StripPrice FROM MED_STOCK WHERE StripPrice < 130 ORDER BY StripPrice ASC;\n```",
+          "hint": "StripPrice < 130 ORDER BY StripPrice ASC."
+        },
+        {
+          "q": "ii) Display medicine `Type` and average `StripPrice` grouped by `Type`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT Type, AVG(StripPrice) FROM MED_STOCK GROUP BY Type;\n```\n*(Tablet: 75.0, Syrup: 145.0, Capsule: 95.0.)*",
+          "hint": "GROUP BY Type."
+        },
+        {
+          "q": "iii) Perform an Equi-Join to show `InvNo`, `Patient`, `MedName`, and `TotalPaid`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT P.InvNo, P.Patient, M.MedName, P.TotalPaid\nFROM PHARM_BILL P, MED_STOCK M\nWHERE P.MedID = M.MedID;\n```",
+          "hint": "Join on MedID."
+        },
+        {
+          "q": "iv) Display medicines from `MED_STOCK` whose `MedName` has `'a'` as its second character (`_a%`).",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM MED_STOCK WHERE MedName LIKE '_a%';\n```\n*(Matches `Paracetamol`.)*",
+          "hint": "Underscore matches 1 character."
+        },
+        {
+          "q": "v) Display total strips sold for `MedID = 'M01'` in `PHARM_BILL`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Strips) FROM PHARM_BILL WHERE MedID = 'M01';\n```\n*(`4 + 5 = 9`.)*",
+          "hint": "SUM(Strips) WHERE MedID = 'M01'."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(*) FROM MED_STOCK;` and name the Foreign Key of `PHARM_BILL`.",
+          "marks": 1,
+          "answer": "**Output:** `4`\n**Foreign Key of `PHARM_BILL`:** `MedID`.",
+          "hint": "4 rows in MED_STOCK."
+        }
+      ]
+    }
+  ]
+}

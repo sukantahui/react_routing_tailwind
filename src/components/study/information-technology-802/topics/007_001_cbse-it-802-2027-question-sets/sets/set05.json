@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-SET-05",
+  "title": "CBSE Class XII IT (802) 2027 Question Set 5 — Aviation & Flight Dispatch Control",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII Information Technology (802) 2027 Curriculum: Employability Skills, MySQL RDBMS (Aviation & Flight Dispatch Control), Web Applications & E-Governance, Java Programming & NetBeans Swing GUI, WIL Project Management",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions divided into Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total: 30 Marks).",
+    "Section B: Part 1 Short Answer (6/10 × 2 = 12M), Part 2 Application & Java Programming (3/5 × 4 = 12M), and Part 3 Multi-Table SQL Case Study (6 × 1 = 6M) (Total: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Standard)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which stress-management technique focuses on keeping one's thoughts anchored in the present moment calmly?\n(a) Procrastination\n(b) Mindfulness Meditation\n(c) Multitasking overload\n(d) Emotional suppression",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Mindfulness Meditation**\n\n**Explanation:** Mindfulness lowers anxiety and boosts focus by maintaining non-judgmental present-moment awareness.",
+          "hint": "Present-moment awareness technique."
+        },
+        {
+          "q": "ii) In the Big Five (OCEAN) personality model, which trait reflects reliability, organization, and self-discipline?\n(a) Openness\n(b) Conscientiousness\n(c) Extraversion\n(d) Neuroticism",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Conscientiousness**\n\n**Explanation:** Conscientious individuals are organized, dependable, and goal-oriented.",
+          "hint": "Starts with C in OCEAN."
+        },
+        {
+          "q": "iii) In spreadsheet software (Calc/Excel), which keyboard shortcut saves the active workbook immediately?\n(a) `Ctrl + P`\n(b) `Ctrl + S`\n(c) `Ctrl + Z`\n(d) `Ctrl + X`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `Ctrl + S`**\n\n**Explanation:** `Ctrl + S` saves the current document.",
+          "hint": "S for Save."
+        },
+        {
+          "q": "iv) In a spreadsheet cell formula, what symbol MUST every formula or function begin with?\n(a) `#`\n(b) `$`\n(c) `=`\n(d) `@`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `=`**\n\n**Explanation:** Formulas start with an equals sign `=`, e.g., `=SUM(A1:A10)`.",
+          "hint": "Equals operator."
+        },
+        {
+          "q": "v) Which shortcut in LibreOffice Impress / PowerPoint launches the slideshow from the very first slide?\n(a) `F2`\n(b) `F5`\n(c) `Ctrl + F1`\n(d) `Alt + F4`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `F5`**\n\n**Explanation:** `F5` starts full-screen slideshow presentation from slide 1.",
+          "hint": "Function key F5."
+        },
+        {
+          "q": "vi) In spreadsheets, a cell reference written as `$B$5` is an example of:\n(a) Relative referencing\n(b) Absolute referencing\n(c) Mixed referencing\n(d) Circular referencing",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Absolute referencing**\n\n**Explanation:** Placing `$` before both column (`B`) and row (`5`) locks the cell address when copied.",
+          "hint": "Both column and row are locked with $."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – RDBMS & MySQL Fundamentals",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If a table has 6 columns and 12 rows, deleting 2 rows and adding 1 column changes `(Degree, Cardinality)` to:\n(a) `(7, 10)`\n(b) `(10, 7)`\n(c) `(6, 10)`\n(d) `(7, 12)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(7, 10)`**\n\n**Explanation:** Degree = `6 + 1 = 7` columns; Cardinality = `12 - 2 = 10` rows.",
+          "hint": "Columns +1, Rows -2."
+        },
+        {
+          "q": "ii) Which SQL statement permanently removes the table `TEMP_LOG` including both schema and rows?\n(a) `DELETE FROM TEMP_LOG;`\n(b) `DROP TABLE TEMP_LOG;`\n(c) `TRUNCATE TABLE TEMP_LOG;`\n(d) `REMOVE TABLE TEMP_LOG;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `DROP TABLE TEMP_LOG;`**",
+          "hint": "DROP destroys schema + data."
+        },
+        {
+          "q": "iii) In relational databases, the number of columns (attributes) in a table is called its:\n(a) Cardinality\n(b) Degree\n(c) Domain\n(d) Tuple",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Degree**\n\n**Explanation:** Degree = Number of columns; Cardinality = Number of rows (tuples).",
+          "hint": "Columns = Degree."
+        },
+        {
+          "q": "iv) Which SQL command belongs to DDL (Data Definition Language)?\n(a) `UPDATE`\n(b) `INSERT`\n(c) `CREATE TABLE`\n(d) `DELETE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `CREATE TABLE`**\n\n**Explanation:** `CREATE`, `ALTER`, `DROP`, and `TRUNCATE` define/modify table schemas (DDL).",
+          "hint": "Defines structure."
+        },
+        {
+          "q": "v) Which SQL operator tests whether a column value lies within an inclusive range `[low, high]`?\n(a) `IN`\n(b) `LIKE`\n(c) `BETWEEN ... AND ...`\n(d) `RANGE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `BETWEEN ... AND ...`**\n\n**Explanation:** `BETWEEN a AND b` matches values `>= a` and `<= b`.",
+          "hint": "Inclusive bounds check."
+        },
+        {
+          "q": "vi) In MySQL, what does `DECIMAL(6, 2)` allow as its maximum positive value?\n(a) `999999.99`\n(b) `9999.99`\n(c) `999.99`\n(d) `99999.99`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `9999.99`**\n\n**Explanation:** Precision `6` total digits minus scale `2` decimal digits leaves `4` integer digits before the decimal point.",
+          "hint": "6 total digits, 2 after decimal = 4 before."
+        },
+        {
+          "q": "vii) Which SQL clause filters groups created by `GROUP BY` using an aggregate condition?\n(a) `WHERE`\n(b) `HAVING`\n(c) `ORDER BY`\n(d) `DISTINCT`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `HAVING`**\n\n**Explanation:** `WHERE` filters individual rows before grouping; `HAVING` filters grouped aggregate summaries.",
+          "hint": "Used after GROUP BY."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, JVM & Control Structures",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) What is the output of `Math.pow(2, 4) + Math.sqrt(81)`?\n(a) `25.0`\n(b) `25`\n(c) `17.0`\n(d) `24.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `25.0`**\n\n**Explanation:** `16.0 + 9.0 = 25.0`.",
+          "hint": "2^4 = 16.0, sqrt(81) = 9.0."
+        },
+        {
+          "q": "ii) Which operator checks logical AND with short-circuit evaluation in Java?\n(a) `&`\n(b) `&&`\n(c) `||`\n(d) `!=`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `&&`**",
+          "hint": "Double ampersand."
+        },
+        {
+          "q": "iii) What happens if `break` is omitted after a matched `case` in `switch`?\n(a) Compile error\n(b) Execution falls through into subsequent cases\n(c) Program terminates\n(d) Runtime exception",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Execution falls through into subsequent cases**",
+          "hint": "Fall-through behavior."
+        },
+        {
+          "q": "iv) What executes platform-independent `.class` bytecode on the host OS in Java?\n(a) `javac`\n(b) JVM (Java Virtual Machine)\n(c) JDK Editor\n(d) javadoc",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) JVM (Java Virtual Machine)**",
+          "hint": "Runtime bytecode engine."
+        },
+        {
+          "q": "v) What is the output of `System.out.println(15 / 4 + \" \" + 15.0 / 4);`?\n(a) `3 3`\n(b) `3 3.75`\n(c) `3.75 3.75`\n(d) `3.0 3.75`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `3 3.75`**\n\n**Explanation:** `15 / 4` performs integer division (`3`), while `15.0 / 4` performs double division (`3.75`).",
+          "hint": "Integer division vs double division."
+        },
+        {
+          "q": "vi) What is the value of `y` after `int x = 6; int y = ++x * 2 + x--;`?\n(a) `21`\n(b) `20`\n(c) `19`\n(d) `22`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `21`**\n\n**Explanation:** `++x` makes `x = 7`, `7 * 2 = 14`. Then `x--` uses `7` (then `x = 6`). `14 + 7 = 21`.",
+          "hint": "14 + 7."
+        },
+        {
+          "q": "vii) Which statement guarantees its loop body runs at least once even if the test condition is false?\n(a) `for`\n(b) `while`\n(c) `do-while`\n(d) `switch`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `do-while`**",
+          "hint": "Exit-controlled loop."
+        },
+        {
+          "q": "viii) Which primitive type is disallowed as a `switch` selector in Java?\n(a) `int`\n(b) `char`\n(c) `double`\n(d) `byte`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `double`**\n\n**Explanation:** Floating-point types (`float`, `double`) are invalid in `switch`.",
+          "hint": "Floating-point is not allowed."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – OOP, Arrays, Strings, Threads & Swing GUI",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which `try-catch-finally` block executes even if an exception is caught or thrown inside `try`?\n(a) Only `try`\n(b) `finally`\n(c) Only `catch`\n(d) None of them",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `finally`**",
+          "hint": "Guaranteed cleanup block."
+        },
+        {
+          "q": "ii) How is length obtained for an array `arr` vs a String `s` in Java?\n(a) `arr.length()` and `s.length`\n(b) `arr.length` (property) and `s.length()` (method)\n(c) Both use `.size()`\n(d) Both use `.length()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `arr.length` (property) and `s.length()` (method)**",
+          "hint": "Property without () vs method with ()."
+        },
+        {
+          "q": "iii) Which exception is thrown by `Integer.parseInt(\"ABC\")`?\n(a) `ArithmeticException`\n(b) `NumberFormatException`\n(c) `ArrayIndexOutOfBoundsException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `NumberFormatException`**",
+          "hint": "Invalid numeric string format."
+        },
+        {
+          "q": "iv) Which method on a `Thread` object pauses the current thread for `500` milliseconds?\n(a) `Thread.sleep(500);`\n(b) `Thread.pause(500);`\n(c) `Thread.halt(500);`\n(d) `Thread.delay(500);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Thread.sleep(500);`**",
+          "hint": "Static method sleep(ms)."
+        },
+        {
+          "q": "v) What is returned by `\"Computer\".indexOf('m')`?\n(a) `1`\n(b) `2`\n(c) `3`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `2`**\n\n**Explanation:** `C(0) o(1) m(2)`.",
+          "hint": "0-based index."
+        },
+        {
+          "q": "vi) Why is `String` called **immutable** in Java?\n(a) It cannot be printed twice\n(b) Once created, its character contents cannot be altered in-place\n(c) It cannot hold numbers\n(d) It has zero length",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Once created, its character contents cannot be altered in-place**\n\n**Explanation:** Methods like `replace()` or `concat()` return a brand new `String` object.",
+          "hint": "Returns new String objects on transformation."
+        },
+        {
+          "q": "vii) Which OOP principle hides internal data fields using `private` and exposes controlled getter/setter methods?\n(a) Polymorphism\n(b) Encapsulation\n(c) Inheritance\n(d) Multithreading",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Encapsulation**",
+          "hint": "Data hiding + controlled access."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Web Applications, E-Governance & WIL",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which activity takes place in **Stage 4 (Testing & Deployment)** of web application development?\n(a) Conducting UAT, bug fixing, and hosting on a live server\n(b) Interviewing stakeholders for goals\n(c) Sketching paper wireframes\n(d) Writing initial ER diagrams",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Conducting UAT, bug fixing, and hosting on a live server**\n\n**Explanation:** Stage 4 validates reliability and publishes the tested application into production.",
+          "hint": "Final QA & live launch."
+        },
+        {
+          "q": "ii) Name ONE major **disadvantage/risk** of E-Commerce for businesses or consumers.\n(a) Unlimited geographical reach\n(b) 24x7 storefront availability\n(c) Cyber security breaches & inability to physically inspect goods before delivery\n(d) Reduced brick-and-mortar rent",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Cyber security breaches & inability to physically inspect goods before delivery**",
+          "hint": "Security risk & lack of physical touch."
+        },
+        {
+          "q": "iii) Which Government of India portal hosts **MOOCs** and free online courses for students and teachers?\n(a) SWAYAM (`swayam.gov.in`)\n(b) GeM\n(c) GSTN\n(d) UMANG",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) SWAYAM (`swayam.gov.in`)**\n\n**Explanation:** SWAYAM delivers interactive academic MOOCs from Class IX to postgraduate levels.",
+          "hint": "Study Webs of Active-Learning for Young Aspiring Minds."
+        },
+        {
+          "q": "iv) Which portal serves as the unified official single-window website for the Government of India?\n(a) `india.gov.in`\n(b) `amazon.in`\n(c) `coursera.org`\n(d) `wikipedia.org`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `india.gov.in`**\n\n**Explanation:** `india.gov.in` is the National Portal of India aggregating G2C services across ministries and states.",
+          "hint": "National Portal of India."
+        },
+        {
+          "q": "v) Which Indian digital portal enables citizens to store and verify digitally signed driving licenses, Aadhaar, and CBSE certificates?\n(a) IRCTC\n(b) DigiLocker\n(c) GeM\n(d) MyGov",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) DigiLocker**\n\n**Explanation:** DigiLocker under Digital India issues paperless verified documents directly from issuers.",
+          "hint": "Digital document wallet."
+        },
+        {
+          "q": "vi) In the 4 Stages of Web Application Development, gathering SRS requirements, feasibility, and user roles occurs in:\n(a) Requirement Gathering & Planning\n(b) Coding Phase\n(c) Deployment Phase\n(d) Maintenance Phase",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Requirement Gathering & Planning**\n\n**Explanation:** Stage 1 establishes what the web application must achieve and what constraints exist.",
+          "hint": "Very first stage of development."
+        },
+        {
+          "q": "vii) Which protocol guarantees encrypted communication between a user's browser and an online banking or shopping website?\n(a) HTTP\n(b) HTTPS\n(c) FTP\n(d) TELNET",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) HTTPS**\n\n**Explanation:** HTTPS uses SSL/TLS encryption to protect passwords, OTPs, and card numbers in transit.",
+          "hint": "Look for the S (Secure) padlock."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability Skills] In spreadsheet software (Calc/Excel), explain the difference between **Relative** (`A1`) and **Absolute** (`$A$1`) cell references.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Relative (`A1`):** Automatically adjusts row and column coordinates when dragged or copied to another cell.\n- **Absolute (`$A$1`):** Remains locked onto cell `A1` across copy/fill operations (ideal for fixed tax rates or discount percentages).",
+          "hint": "Changes on copy vs locked with $."
+        },
+        {
+          "q": "7. Rewrite the following Java `if-else-if` ladder using an equivalent `switch-case` construct:\n```java\nchar statusFlag = 'C';\nString msg = \"\";\nif (statusFlag == 'C') {\n    msg = \"Confirmed\";\n} else if (statusFlag == 'P') {\n    msg = \"Pending Verification\";\n} else if (statusFlag == 'X') {\n    msg = \"Cancelled\";\n} else {\n    msg = \"Unknown Status\";\n}\n```",
+          "marks": 2,
+          "answer": "**Equivalent `switch` Construct:**\n```java\nchar statusFlag = 'C';\nString msg = \"\";\nswitch (statusFlag) {\n    case 'C':\n        msg = \"Confirmed\";\n        break;\n    case 'P':\n        msg = \"Pending Verification\";\n        break;\n    case 'X':\n        msg = \"Cancelled\";\n        break;\n    default:\n        msg = \"Unknown Status\";\n        break;\n}\n```",
+          "hint": "Switch directly on `statusFlag` and include `break;` in every case."
+        },
+        {
+          "q": "8. [RDBMS Concepts] What is **Referential Integrity**? Explain the role of `ON DELETE CASCADE` on a Foreign Key.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Referential Integrity:** Ensures a Foreign Key value in a child table must match an existing Primary Key value in its parent table (preventing orphan records).\n- **`ON DELETE CASCADE`:** Automatically deletes matching dependent child rows whenever a parent row is deleted.",
+          "hint": "Prevents orphan child rows."
+        },
+        {
+          "q": "9. [MySQL DDL] Write MySQL statements for the **Aviation & Flight Dispatch Control** module to:\n(a) Create a database named `DB_SET_5` and switch into it.\n(b) Add a new column `HangarNo VARCHAR(10)` to table `AIRCRAFT_REG`.",
+          "marks": 2,
+          "answer": "```sql\n-- (a)\nCREATE DATABASE DB_SET_5;\nUSE DB_SET_5;\n\n-- (b)\nALTER TABLE AIRCRAFT_REG ADD HangarNo VARCHAR(10);\n```",
+          "hint": "CREATE DATABASE + USE, followed by ALTER TABLE AIRCRAFT_REG ADD ..."
+        },
+        {
+          "q": "10. Trace and write the exact console output of the following Java snippet:\n```java\nint sum = 0;\nfor (int i = 6; i <= 15; i += 3) {\n    if (i == 9) continue;\n    sum += (i * 2);\n}\nSystem.out.println(\"Output Sum = \" + sum);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Output Sum = 66`\n\n**Step-by-Step Dry Run:**\n- `i = 6`: `sum += 12` → `12`\n- `i = 9`: triggers `continue;` (skipped)\n- `i = 12`: `sum += 24` → `36`\n- `i = 15`: `sum += 30` → `66`\nLoop terminates when `i` becomes `18`.",
+          "hint": "Skip i = 9; add 2*i for remaining steps (6, 12, 15)."
+        },
+        {
+          "q": "11. [Employability Skills] Describe two common misconceptions (myths) about **Entrepreneurship** and state the reality.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. **Myth 1:** \"Entrepreneurs are born, not made.\" **Reality:** Entrepreneurial planning, financial analysis, and resilience are learnable skills.\n2. **Myth 2:** \"You need huge venture capital to start.\" **Reality:** Many startups launch lean (bootstrapped) by validating an MVP first.",
+          "hint": "Learnable skillset + lean bootstrapping."
+        },
+        {
+          "q": "12. [Web Security & E-Commerce] State two security precautions while performing an online payment for **Aviation & Flight Dispatch Control**, and explain the role of an e-Commerce Shopping Cart.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Two Precautions:** Verify `https://` with padlock icon before entering card/UPI credentials, and avoid public Wi-Fi or saving card passwords on shared machines.\n- **Shopping Cart:** Temporary digital container tracking selected items/services, quantity changes, discounts, taxes, and checkout summary.",
+          "hint": "HTTPS + no public Wi-Fi + virtual checkout container."
+        },
+        {
+          "q": "13. [SQL Queries & Aggregates] Distinguish between `PRIMARY KEY` and `UNIQUE` constraints in MySQL.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`PRIMARY KEY`:** Uniquely identifies each row, **forbids `NULL`** values, and only **ONE** Primary Key is allowed per table.\n- **`UNIQUE`:** Prevents duplicate non-null values, **permits `NULL`** values, and a table may have multiple `UNIQUE` columns.",
+          "hint": "NULL handling and count limit per table."
+        },
+        {
+          "q": "14. [Java Exceptions & Assertions] Differentiate between `throw` vs `try-catch-finally` OR state why `NumberFormatException` occurs in Java GUI fields like `Integer.parseInt(jTextField1.getText())`.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- `try` wraps risky code, `catch` intercepts thrown runtime errors safely, and `finally` always executes cleanup logic.\n- **`NumberFormatException`:** Occurs when non-numeric characters (e.g., `\"ABC\"` or empty `\"\"`) are passed to `Integer.parseInt()` or `Double.parseDouble()`.",
+          "hint": "Non-digit string parsing triggers NumberFormatException."
+        },
+        {
+          "q": "15. [Work-Integrated Learning & SDLC] List the 4 sequential stages of the Web Application Development Life Cycle and identify the stage where ER diagrams and UI wireframes are produced.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Stage 1: Requirement Gathering & Feasibility\n2. Stage 2: **Design Phase** *(ER Diagrams, Database Schemas & UI Wireframes)*\n3. Stage 3: Implementation / Coding\n4. Stage 4: Testing, Deployment & Maintenance.",
+          "hint": "Design Phase creates ER schemas and UI mockups."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java GUI, Programming & Project Management",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Airline Excess Baggage Desk]\nDesign the Java Swing `ActionPerformed` event handler for the **Airline Excess Baggage Desk** form under **Aviation & Flight Dispatch Control** with:\n- Input text field: `txtExtraKg (₹ 400/kg)`\n- Grouped Radio Buttons: `rbBusinessClass (25% Rebate)`, `rbEconomy (Standard Rate)`\n- Optional Add-On CheckBox: `chkPriorityTag (Adds ₹ 300)`\n- Result field: `txtBaggageFee`\nWrite clean Java event-handler code with `try-catch` number validation and `JOptionPane` alerts.",
+          "marks": 4,
+          "answer": "**Model Java Swing Handler:**\n```java\nprivate void btnCalculateActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        String input = txtExtraKg.getText().trim();\n        if (input.isEmpty()) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Please enter a numeric value!\", \"Empty Field\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n\n        double baseAmount = Double.parseDouble(input) * 400.0; // ₹400 per kg\n        if (baseAmount < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Input cannot be negative!\", \"Invalid Input\",\n                javax.swing.JOptionPane.ERROR_MESSAGE);\n            return;\n        }\n\n        double adjusted = baseAmount;\n        if (rbBusinessClass.isSelected()) {\n            adjusted = baseAmount * 0.90; // Apply primary concession/adjustment\n        } else if (rbEconomy.isSelected()) {\n            adjusted = baseAmount;\n        }\n\n        double addon = chkPriorityTag.isSelected() ? 300.0 : 0.0;\n        double finalTotal = adjusted + addon;\n        txtBaggageFee.setText(String.format(\"₹ %.2f\", finalTotal));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this,\n            \"Enter valid digits only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse `txtExtraKg.getText()`, check `rbBusinessClass.isSelected()` and `chkPriorityTag.isSelected()`, and display in `txtBaggageFee`."
+        },
+        {
+          "q": "17. [Binary Search on Domain IDs – Aviation & Flight Dispatch Control]\nWrite a complete Java program storing 8 sorted integer IDs `{120, 132, 144, 156, 168, 180, 192, 204}` for **Aviation & Flight Dispatch Control**. Accept a target key from the user via `Scanner` and locate it using the **Binary Search** algorithm (without library shortcuts), printing its 0-based index or a not-found message.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\nimport java.util.Scanner;\n\npublic class DomainBinarySearch {\n    public static void main(String[] args) {\n        int[] ids = {120, 132, 144, 156, 168, 180, 192, 204};\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter ID to search: \");\n        int key = sc.nextInt();\n\n        int low = 0, high = ids.length - 1, pos = -1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (ids[mid] == key) {\n                pos = mid;\n                break;\n            } else if (ids[mid] < key) {\n                low = mid + 1;\n            } else {\n                high = mid - 1;\n            }\n        }\n\n        if (pos != -1)\n            System.out.println(\"ID \" + key + \" found at index \" + pos);\n        else\n            System.out.println(\"ID \" + key + \" not found.\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Compare key with mid; narrow low = mid + 1 or high = mid - 1."
+        },
+        {
+          "q": "18. [Arrays Utility & Loop Conversion – Aviation & Flight Dispatch Control]\n(a) Write a Java program to declare an array of 5 integer scores, sort it in ascending order using `Arrays.sort()`, and search for a user-entered value using `Arrays.binarySearch()`. Display whether it was found.\n(b) Rewrite `for (int k = 10; k <= 50; k += 10) sum += k;` using a `do-while` loop.",
+          "marks": 4,
+          "answer": "**Model Solution:**\n\n**(a)**\n```java\nimport java.util.Arrays;\nimport java.util.Scanner;\n\npublic class ArraySortSearch {\n    public static void main(String[] args) {\n        int[] scores = {45, 18, 92, 67, 30};\n        Arrays.sort(scores);\n        System.out.println(\"Sorted: \" + Arrays.toString(scores));\n\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter score to search: \");\n        int target = sc.nextInt();\n        int idx = Arrays.binarySearch(scores, target);\n\n        if (idx >= 0)\n            System.out.println(\"Found at sorted index: \" + idx);\n        else\n            System.out.println(\"Score not found.\");\n        sc.close();\n    }\n}\n```\n\n**(b) Equivalent `do-while`:**\n```java\nint k = 10;\ndo {\n    sum += k;\n    k += 10;\n} while (k <= 50);\n```",
+          "hint": "Remember Arrays.sort() before Arrays.binarySearch()."
+        },
+        {
+          "q": "19. [OOP Methods & Overloading – Aviation & Flight Dispatch Control]\nWrite a Java class `BillCalculator` demonstrating **Method Overloading** with two overloaded `computePay()` methods:\n1. `double computePay(double amount)` → applies standard `18% GST`\n2. `double computePay(double amount, double discPercent)` → applies discount first, then adds `18% GST`\nInclude a `main()` method calling both versions.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\npublic class BillCalculator {\n    public double computePay(double amount) {\n        return amount * 1.18;\n    }\n\n    public double computePay(double amount, double discPercent) {\n        double afterDisc = amount - (amount * discPercent / 100.0);\n        return afterDisc * 1.18;\n    }\n\n    public static void main(String[] args) {\n        BillCalculator bc = new BillCalculator();\n        System.out.println(\"Standard Bill = ₹ \" + bc.computePay(1000.0));\n        System.out.println(\"Discounted Bill (10% off) = ₹ \" + bc.computePay(1000.0, 10.0));\n    }\n}\n```",
+          "hint": "Same method name computePay with 1 vs 2 double parameters."
+        },
+        {
+          "q": "20. [Project Management & WIL Case Analysis]\nA team of Class XII IT interns is building an online portal for **Aviation & Flight Dispatch Control**.\n(a) Differentiate between a **Project** and **Routine Operations**.\n(b) Explain **Project Charter**, **Gantt Chart**, and **Scope Creep** in the context of their portal.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a) Project vs Routine Operations:** A Project is a temporary endeavor with a fixed start/end date delivering a unique product; routine operations are repetitive ongoing workflows.\n\n**(b) Key Project Terms:**\n1. **Project Charter:** Official initiation document authorizing the portal and naming its project manager.\n2. **Gantt Chart:** Horizontal timeline bar chart mapping tasks, milestones, and dependencies across sprint weeks.\n3. **Scope Creep:** Uncontrolled expansion of extra unapproved features without extending budget or deadlines.",
+          "hint": "Temporary unique endeavor vs ongoing work; Charter, Gantt, Scope Creep."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Aviation & Flight Dispatch Control)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `AIRCRAFT_REG`:\n| CraftCode | Model | Capacity | FuelBurn |\n| :--- | :--- | :--- | :--- |\n| AC01 | Airbus A320 | 180 | 2400 |\n| AC02 | Boeing 737 | 189 | 2600 |\n| AC03 | ATR 72 | 72 | 900 |\n| AC04 | Airbus A321 | 220 | 2900 |\n\nTable `FLIGHT_LEG`:\n| FlightNo | CraftCode | Sector | Passengers | DelayMins |\n| :--- | :--- | :--- | :--- | :--- |\n| 6E102 | AC01 | CCU-DEL | 165 | 0 |\n| 6E205 | AC02 | CCU-BOM | 175 | 15 |\n| 6E310 | AC03 | CCU-IXB | 68 | NULL |\n| 6E418 | AC01 | DEL-BLR | 172 | 10 |\n\ni) List `Model` and `Capacity` from `AIRCRAFT_REG` where `Capacity >= 180` ordered descending by `Capacity`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT Model, Capacity FROM AIRCRAFT_REG WHERE Capacity >= 180 ORDER BY Capacity DESC;\n```",
+          "hint": "Filter Capacity >= 180."
+        },
+        {
+          "q": "ii) Display `FlightNo` and `Sector` for flights with `DelayMins` equal to `NULL`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT FlightNo, Sector FROM FLIGHT_LEG WHERE DelayMins IS NULL;\n```\n*(Returns `6E310 | CCU-IXB`.)*",
+          "hint": "IS NULL."
+        },
+        {
+          "q": "iii) Using Equi-Join, display `FlightNo`, `Model`, and `Passengers` for flights carried by `Airbus A320` or `Boeing 737`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT F.FlightNo, A.Model, F.Passengers\nFROM FLIGHT_LEG F, AIRCRAFT_REG A\nWHERE F.CraftCode = A.CraftCode AND A.Model IN ('Airbus A320', 'Boeing 737');\n```",
+          "hint": "Join on CraftCode with IN (...)."
+        },
+        {
+          "q": "iv) Compute average `FuelBurn` of all `Airbus%` aircraft in `AIRCRAFT_REG`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT AVG(FuelBurn) FROM AIRCRAFT_REG WHERE Model LIKE 'Airbus%';\n```\n*(`(2400 + 2900) / 2 = 2650.0`.)*",
+          "hint": "LIKE 'Airbus%'."
+        },
+        {
+          "q": "v) Add a new column `PilotCode VARCHAR(12)` to `FLIGHT_LEG`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE FLIGHT_LEG ADD PilotCode VARCHAR(12);\n```",
+          "hint": "ALTER TABLE ... ADD."
+        },
+        {
+          "q": "vi) Predict output: `SELECT SUM(Passengers) FROM FLIGHT_LEG WHERE CraftCode = 'AC01';`",
+          "marks": 1,
+          "answer": "**Output:** `337` *(`165 + 172 = 337`.)*",
+          "hint": "Add Passengers for 6E102 and 6E418."
+        }
+      ]
+    }
+  ]
+}

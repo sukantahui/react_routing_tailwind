@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-SET-13",
+  "title": "CBSE Class XII IT (802) 2027 Question Set 13 — Public City Library Membership",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII Information Technology (802) 2027 Curriculum: Employability Skills, MySQL RDBMS (Public City Library Membership), Web Applications & E-Governance, Java Programming & NetBeans Swing GUI, WIL Project Management",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions divided into Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total: 30 Marks).",
+    "Section B: Part 1 Short Answer (6/10 × 2 = 12M), Part 2 Application & Java Programming (3/5 × 4 = 12M), and Part 3 Multi-Table SQL Case Study (6 × 1 = 6M) (Total: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Standard)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which form of communication involves gestures, facial expressions, posture, and eye contact without spoken or written words?\n(a) Verbal Communication\n(b) Non-Verbal Communication\n(c) Written Communication\n(d) Mass Communication",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Non-Verbal Communication**\n\n**Explanation:** Body language, eye contact, tone pitch, and posture convey messages non-verbally.",
+          "hint": "Silent cues like posture and eye contact."
+        },
+        {
+          "q": "ii) In active listening (`RESPECT` / `RASA`), what does the initial letter \"A\" in RASA stand for?\n(a) Argue\n(b) Appreciate / Acknowledge\n(c) Avoid\n(d) Assume",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Appreciate / Acknowledge**\n\n**Explanation:** Julian Treasure's RASA model stands for Receive, Appreciate, Summarize, and Ask.",
+          "hint": "Receive, Appreciate, Summarize, Ask."
+        },
+        {
+          "q": "iii) Which of the following is a **Semantic Barrier** to effective communication?\n(a) Loud traffic noise outside the office\n(b) Unclear technical jargon and ambiguous words\n(c) Faulty microphone cable\n(d) Slow internet speed",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Unclear technical jargon and ambiguous words**\n\n**Explanation:** Semantic barriers arise from language misunderstandings, jargon, or words carrying multiple meanings.",
+          "hint": "Semantic relates to meaning of words."
+        },
+        {
+          "q": "iv) Which sentence is in the **Passive Voice**?\n(a) The developer fixed the SQL bug.\n(b) The SQL bug was fixed by the developer.\n(c) The developer is testing the API.\n(d) Fix the SQL bug immediately.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) The SQL bug was fixed by the developer.**\n\n**Explanation:** In passive voice, the object receiving the action (`The SQL bug`) occupies the subject position.",
+          "hint": "Subject receives the action (was fixed by...)."
+        },
+        {
+          "q": "v) Which stage in the communication cycle confirms to the sender that the message has been received and understood?\n(a) Encoding\n(b) Channel\n(c) Feedback\n(d) Noise",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Feedback**\n\n**Explanation:** Feedback closes the communication loop by validating comprehension.",
+          "hint": "Receiver's response back to sender."
+        },
+        {
+          "q": "vi) Self-motivation driven by internal personal satisfaction rather than external rewards is known as:\n(a) Extrinsic Motivation\n(b) Intrinsic Motivation\n(c) Peer Pressure\n(d) Fear Motivation",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Intrinsic Motivation**\n\n**Explanation:** Intrinsic motivation comes from inner fulfillment, curiosity, and enjoyment of mastering a skill.",
+          "hint": "Internal drive."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – RDBMS & MySQL Fundamentals",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which SQL constraint guarantees that a column cannot accept `NULL` values?\n(a) `UNIQUE`\n(b) `NOT NULL`\n(c) `DEFAULT`\n(d) `CHECK`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `NOT NULL`**",
+          "hint": "Forbids NULL."
+        },
+        {
+          "q": "ii) Which clause sorts SQL query output from highest value to lowest value?\n(a) `SORT BY col DESC`\n(b) `ORDER BY col DESC`\n(c) `GROUP BY col DESC`\n(d) `ASC`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ORDER BY col DESC`**",
+          "hint": "ORDER BY ... DESC."
+        },
+        {
+          "q": "iii) What is returned by `SELECT ROUND(45.678, 1);` in MySQL?\n(a) `45.6`\n(b) `45.7`\n(c) `46.0`\n(d) `45.68`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `45.7`**\n\n**Explanation:** Rounding to 1 decimal place inspects the 2nd decimal digit `7 >= 5`, rounding `6` up to `7`.",
+          "hint": "One digit after decimal point."
+        },
+        {
+          "q": "iv) Which constraint enforces Referential Integrity between parent and child tables?\n(a) `FOREIGN KEY`\n(b) `AUTO_INCREMENT`\n(c) `CHECK`\n(d) `UNIQUE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `FOREIGN KEY`**",
+          "hint": "Links child row to parent primary key."
+        },
+        {
+          "q": "v) If a table has 6 columns and 12 rows, deleting 2 rows and adding 1 column changes `(Degree, Cardinality)` to:\n(a) `(7, 10)`\n(b) `(10, 7)`\n(c) `(6, 10)`\n(d) `(7, 12)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `(7, 10)`**\n\n**Explanation:** Degree = `6 + 1 = 7` columns; Cardinality = `12 - 2 = 10` rows.",
+          "hint": "Columns +1, Rows -2."
+        },
+        {
+          "q": "vi) Which SQL statement permanently removes the table `TEMP_LOG` including both schema and rows?\n(a) `DELETE FROM TEMP_LOG;`\n(b) `DROP TABLE TEMP_LOG;`\n(c) `TRUNCATE TABLE TEMP_LOG;`\n(d) `REMOVE TABLE TEMP_LOG;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `DROP TABLE TEMP_LOG;`**",
+          "hint": "DROP destroys schema + data."
+        },
+        {
+          "q": "vii) In relational databases, the number of columns (attributes) in a table is called its:\n(a) Cardinality\n(b) Degree\n(c) Domain\n(d) Tuple",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Degree**\n\n**Explanation:** Degree = Number of columns; Cardinality = Number of rows (tuples).",
+          "hint": "Columns = Degree."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, JVM & Control Structures",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Which keyword creates a compile-time/runtime constant variable whose value cannot be reassigned?\n(a) `static`\n(b) `const`\n(c) `final`\n(d) `void`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `final`**",
+          "hint": "Standard Java modifier for constants."
+        },
+        {
+          "q": "ii) What does `x %= 7;` mean when initially `x = 25`?\n(a) `x` becomes `3`\n(b) `x` becomes `4`\n(c) `x` becomes `7`\n(d) `x` becomes `1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `x` becomes `4`**\n\n**Explanation:** `25 % 7 = 4`.",
+          "hint": "Remainder of 25 / 7."
+        },
+        {
+          "q": "iii) Which method converts `\"45.8\"` into a primitive `double` in Java?\n(a) `Integer.parseInt()`\n(b) `Double.parseDouble()`\n(c) `String.valueOf()`\n(d) `Double.toString()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `Double.parseDouble()`**",
+          "hint": "Wrapper class Double parsing method."
+        },
+        {
+          "q": "iv) How many times will `for (int i = 2; i <= 10; i += 3)` execute?\n(a) `2`\n(b) `3`\n(c) `4`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `3`**\n\n**Explanation:** Values of `i`: `2, 5, 8`. Next `11 > 10` exits (`3` passes).",
+          "hint": "i = 2, 5, 8."
+        },
+        {
+          "q": "v) What is printed by `System.out.println(10 + 5 + \"IT\" + 8 + 0 + 2);`?\n(a) `15IT10`\n(b) `15IT802`\n(c) `105IT802`\n(d) `15IT102`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `15IT802`**\n\n**Explanation:** `10 + 5 = 15` (addition), then `\"IT\"` turns subsequent `+` into concatenation (`\"15IT802\"`).",
+          "hint": "Addition before String, concatenation after."
+        },
+        {
+          "q": "vi) Which jump statement skips only the current iteration of a loop and jumps to the next pass?\n(a) `break`\n(b) `continue`\n(c) `return`\n(d) `System.exit(0)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `continue`**",
+          "hint": "Continues to next pass."
+        },
+        {
+          "q": "vii) What is the output of `Math.pow(2, 4) + Math.sqrt(81)`?\n(a) `25.0`\n(b) `25`\n(c) `17.0`\n(d) `24.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `25.0`**\n\n**Explanation:** `16.0 + 9.0 = 25.0`.",
+          "hint": "2^4 = 16.0, sqrt(81) = 9.0."
+        },
+        {
+          "q": "viii) Which operator checks logical AND with short-circuit evaluation in Java?\n(a) `&`\n(b) `&&`\n(c) `||`\n(d) `!=`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `&&`**",
+          "hint": "Double ampersand."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – OOP, Arrays, Strings, Threads & Swing GUI",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which exception is thrown by `Integer.parseInt(\"ABC\")`?\n(a) `ArithmeticException`\n(b) `NumberFormatException`\n(c) `ArrayIndexOutOfBoundsException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `NumberFormatException`**",
+          "hint": "Invalid numeric string format."
+        },
+        {
+          "q": "ii) Which method on a `Thread` object pauses the current thread for `500` milliseconds?\n(a) `Thread.sleep(500);`\n(b) `Thread.pause(500);`\n(c) `Thread.halt(500);`\n(d) `Thread.delay(500);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Thread.sleep(500);`**",
+          "hint": "Static method sleep(ms)."
+        },
+        {
+          "q": "iii) What is returned by `\"Computer\".indexOf('m')`?\n(a) `1`\n(b) `2`\n(c) `3`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `2`**\n\n**Explanation:** `C(0) o(1) m(2)`.",
+          "hint": "0-based index."
+        },
+        {
+          "q": "iv) Why is `String` called **immutable** in Java?\n(a) It cannot be printed twice\n(b) Once created, its character contents cannot be altered in-place\n(c) It cannot hold numbers\n(d) It has zero length",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Once created, its character contents cannot be altered in-place**\n\n**Explanation:** Methods like `replace()` or `concat()` return a brand new `String` object.",
+          "hint": "Returns new String objects on transformation."
+        },
+        {
+          "q": "v) Which OOP principle hides internal data fields using `private` and exposes controlled getter/setter methods?\n(a) Polymorphism\n(b) Encapsulation\n(c) Inheritance\n(d) Multithreading",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Encapsulation**",
+          "hint": "Data hiding + controlled access."
+        },
+        {
+          "q": "vi) What is true about a Java **Constructor**?\n(a) Must specify `void` return type\n(b) Shares the exact class name and has NO return type\n(c) Runs only when called with dot operator manually\n(d) Cannot be overloaded",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Shares the exact class name and has NO return type**",
+          "hint": "Automatically invoked during `new`."
+        },
+        {
+          "q": "vii) Which keyword inherits a superclass in Java?\n(a) `implements`\n(b) `extends`\n(c) `inherits`\n(d) `super`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `extends`**\n\n**Explanation:** Classes extend superclasses (`class Sub extends Base`) and implement interfaces (`implements Runnable`).",
+          "hint": "Class inheritance uses extends."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Web Applications, E-Governance & WIL",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Uncontrolled addition of unapproved features into an active IT project without adjusting time or budget is called:\n(a) Code Refactoring\n(b) Scope Creep\n(c) Regression Testing\n(d) Data Normalization",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Scope Creep**\n\n**Explanation:** Scope creep threatens deadlines and resource budgets.",
+          "hint": "Uncontrolled expansion of project scope."
+        },
+        {
+          "q": "ii) Which visual chart shows project tasks as horizontal bars plotted against calendar start/end dates and dependencies?\n(a) Pie Chart\n(b) Gantt Chart\n(c) Scatter Plot\n(d) ER Diagram",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Gantt Chart**\n\n**Explanation:** Gantt charts track schedule baselines, task durations, and milestones.",
+          "hint": "Project scheduling bar chart."
+        },
+        {
+          "q": "iii) Online filing of income tax returns (`incometax.gov.in`) by a citizen is an example of which e-Governance interaction model?\n(a) G2C (Government-to-Citizen)\n(b) C2C\n(c) B2E\n(d) P2P",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) G2C (Government-to-Citizen)**\n\n**Explanation:** Tax portals allow government agencies to deliver direct digital services to individual citizens.",
+          "hint": "Government to Citizen."
+        },
+        {
+          "q": "iv) Identify which portal is dedicated strictly to Indian Railway ticket booking:\n(a) `parivahan.gov.in`\n(b) `irctc.co.in`\n(c) `passportindia.gov.in`\n(d) `swayam.gov.in`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `irctc.co.in`**\n\n**Explanation:** IRCTC handles official online train ticket booking and tourism services.",
+          "hint": "Indian Railway Catering and Tourism Corporation."
+        },
+        {
+          "q": "v) State whether True or False: \"A software project milestone has zero duration and marks completion of a major phase.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**\n\n**Explanation:** Milestones are key checkpoint markers (duration = 0 days) indicating phase completion.",
+          "hint": "Checkpoints take zero days."
+        },
+        {
+          "q": "vi) Which of the following is a valid **Back-end** technology for a dynamic web portal?\n(a) MySQL Server / Java Servlet\n(b) CSS Grid\n(c) HTML5 Canvas\n(d) Google Chrome",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) MySQL Server / Java Servlet**\n\n**Explanation:** Back-end runs on the server and manages business logic and database persistence.",
+          "hint": "Server-side & database."
+        },
+        {
+          "q": "vii) Which activity takes place in **Stage 4 (Testing & Deployment)** of web application development?\n(a) Conducting UAT, bug fixing, and hosting on a live server\n(b) Interviewing stakeholders for goals\n(c) Sketching paper wireframes\n(d) Writing initial ER diagrams",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Conducting UAT, bug fixing, and hosting on a live server**\n\n**Explanation:** Stage 4 validates reliability and publishes the tested application into production.",
+          "hint": "Final QA & live launch."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability Skills] Define **Intrinsic Motivation** and **Self-Awareness**, and explain how they help a Class XII student prepare for Board exams.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Intrinsic Motivation:** Inner curiosity and pride in learning without external rewards.\n- **Self-Awareness:** Recognizing one's own academic strengths, weak topics, and emotional stress triggers.\n- **Impact:** Helps students design focused revision schedules independently and stay consistent without last-minute panic.",
+          "hint": "Inner drive + understanding strengths and weaknesses."
+        },
+        {
+          "q": "7. Rewrite the following Java `if-else-if` ladder using an equivalent `switch-case` construct:\n```java\nchar planCode = 'A';\nString msg = \"\";\nif (planCode == 'A') {\n    msg = \"Annual Plan: ₹ 4800\";\n} else if (planCode == 'H') {\n    msg = \"Half-Yearly: ₹ 2600\";\n} else if (planCode == 'Q') {\n    msg = \"Quarterly: ₹ 1400\";\n} else {\n    msg = \"Monthly Trial\";\n}\n```",
+          "marks": 2,
+          "answer": "**Equivalent `switch` Construct:**\n```java\nchar planCode = 'A';\nString msg = \"\";\nswitch (planCode) {\n    case 'A':\n        msg = \"Annual Plan: ₹ 4800\";\n        break;\n    case 'H':\n        msg = \"Half-Yearly: ₹ 2600\";\n        break;\n    case 'Q':\n        msg = \"Quarterly: ₹ 1400\";\n        break;\n    default:\n        msg = \"Monthly Trial\";\n        break;\n}\n```",
+          "hint": "Switch directly on `planCode` and include `break;` in every case."
+        },
+        {
+          "q": "8. [RDBMS Concepts] Differentiate between `CHAR(n)` and `VARCHAR(n)` data types in MySQL with a suitable example.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`CHAR(n)`:** Fixed-length character string; always reserves `n` bytes by right-padding spaces (e.g. `Gender CHAR(1)`, `PinCode CHAR(6)`).\n- **`VARCHAR(n)`:** Variable-length string; allocates only actual character bytes used + length prefix (e.g. `StudentName VARCHAR(50)`, `Email VARCHAR(80)`).",
+          "hint": "Fixed padded length vs variable storage."
+        },
+        {
+          "q": "9. [MySQL DDL] Write MySQL statements for the **Public City Library Membership** module to:\n(a) Create a database named `DB_SET_13` and switch into it.\n(b) Add a new column `MemCard VARCHAR(15)` to table `MEMBER_REG`.",
+          "marks": 2,
+          "answer": "```sql\n-- (a)\nCREATE DATABASE DB_SET_13;\nUSE DB_SET_13;\n\n-- (b)\nALTER TABLE MEMBER_REG ADD MemCard VARCHAR(15);\n```",
+          "hint": "CREATE DATABASE + USE, followed by ALTER TABLE MEMBER_REG ADD ..."
+        },
+        {
+          "q": "10. Trace and write the exact console output of the following Java snippet:\n```java\nint sum = 0;\nfor (int i = 4; i <= 10; i += 2) {\n    if (i == 6) continue;\n    sum += (i * 2);\n}\nSystem.out.println(\"Output Sum = \" + sum);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Output Sum = 44`\n\n**Step-by-Step Dry Run:**\n- `i = 4`: `sum += 8` → `8`\n- `i = 6`: triggers `continue;` (skipped)\n- `i = 8`: `sum += 16` → `24`\n- `i = 10`: `sum += 20` → `44`\nLoop terminates when `i` becomes `12`.",
+          "hint": "Skip i = 6; add 2*i for remaining steps (4, 8, 10)."
+        },
+        {
+          "q": "11. [Employability Skills] Write steps to protect a spreadsheet workbook with a password and explain why slide master formatting improves presentation design.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Spreadsheet Protection:** `Tools / Review -> Protect Sheet / Protect Document` or `File -> Save As -> Save with Password` prevents unauthorized edits.\n- **Slide Master:** Updates common headers, logos, fonts, and footer dates consistently across all slides from a single template.",
+          "hint": "Save with Password / Protect Sheet + Slide Master consistency."
+        },
+        {
+          "q": "12. [Web Security & E-Commerce] State two security precautions while performing an online payment for **Public City Library Membership**, and explain the role of an e-Commerce Shopping Cart.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Two Precautions:** Verify `https://` with padlock icon before entering card/UPI credentials, and avoid public Wi-Fi or saving card passwords on shared machines.\n- **Shopping Cart:** Temporary digital container tracking selected items/services, quantity changes, discounts, taxes, and checkout summary.",
+          "hint": "HTTPS + no public Wi-Fi + virtual checkout container."
+        },
+        {
+          "q": "13. [SQL Queries & Aggregates] Differentiate between `WHERE` and `HAVING` clauses in SQL with a concise syntax example.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** *before* grouping (`SELECT * FROM EMP WHERE Salary > 30000;`). Cannot take aggregate functions.\n- **`HAVING`:** Filters **grouped rows** *after* `GROUP BY` using aggregate conditions (`SELECT Dept, COUNT(*) FROM EMP GROUP BY Dept HAVING COUNT(*) > 3;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "14. [Java Exceptions & Assertions] Differentiate between `throw` vs `try-catch-finally` OR state why `NumberFormatException` occurs in Java GUI fields like `Integer.parseInt(jTextField1.getText())`.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- `try` wraps risky code, `catch` intercepts thrown runtime errors safely, and `finally` always executes cleanup logic.\n- **`NumberFormatException`:** Occurs when non-numeric characters (e.g., `\"ABC\"` or empty `\"\"`) are passed to `Integer.parseInt()` or `Double.parseDouble()`.",
+          "hint": "Non-digit string parsing triggers NumberFormatException."
+        },
+        {
+          "q": "15. [Work-Integrated Learning & SDLC] List the 4 sequential stages of the Web Application Development Life Cycle and identify the stage where ER diagrams and UI wireframes are produced.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Stage 1: Requirement Gathering & Feasibility\n2. Stage 2: **Design Phase** *(ER Diagrams, Database Schemas & UI Wireframes)*\n3. Stage 3: Implementation / Coding\n4. Stage 4: Testing, Deployment & Maintenance.",
+          "hint": "Design Phase creates ER schemas and UI mockups."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java GUI, Programming & Project Management",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – City Library Annual Renewal]\nDesign the Java Swing `ActionPerformed` event handler for the **City Library Annual Renewal** form under **Public City Library Membership** with:\n- Input text field: `txtPlanBase`\n- Grouped Radio Buttons: `rbThreeYear (20% Discount)`, `rbOneYear (Standard)`\n- Optional Add-On CheckBox: `chkRFIDCard (Adds ₹ 100)`\n- Result field: `txtRenewalAmt`\nWrite clean Java event-handler code with `try-catch` number validation and `JOptionPane` alerts.",
+          "marks": 4,
+          "answer": "**Model Java Swing Handler:**\n```java\nprivate void btnCalculateActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        String input = txtPlanBase.getText().trim();\n        if (input.isEmpty()) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Please enter a numeric value!\", \"Empty Field\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n\n        double baseAmount = Double.parseDouble(input);\n        if (baseAmount < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Input cannot be negative!\", \"Invalid Input\",\n                javax.swing.JOptionPane.ERROR_MESSAGE);\n            return;\n        }\n\n        double adjusted = baseAmount;\n        if (rbThreeYear.isSelected()) {\n            adjusted = baseAmount * 0.90; // Apply primary concession/adjustment\n        } else if (rbOneYear.isSelected()) {\n            adjusted = baseAmount;\n        }\n\n        double addon = chkRFIDCard.isSelected() ? 100.0 : 0.0;\n        double finalTotal = adjusted + addon;\n        txtRenewalAmt.setText(String.format(\"₹ %.2f\", finalTotal));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this,\n            \"Enter valid digits only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse `txtPlanBase.getText()`, check `rbThreeYear.isSelected()` and `chkRFIDCard.isSelected()`, and display in `txtRenewalAmt`."
+        },
+        {
+          "q": "17. [Binary Search on Domain IDs – Public City Library Membership]\nWrite a complete Java program storing 8 sorted integer IDs `{160, 172, 184, 196, 208, 220, 232, 244}` for **Public City Library Membership**. Accept a target key from the user via `Scanner` and locate it using the **Binary Search** algorithm (without library shortcuts), printing its 0-based index or a not-found message.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\nimport java.util.Scanner;\n\npublic class DomainBinarySearch {\n    public static void main(String[] args) {\n        int[] ids = {160, 172, 184, 196, 208, 220, 232, 244};\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter ID to search: \");\n        int key = sc.nextInt();\n\n        int low = 0, high = ids.length - 1, pos = -1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (ids[mid] == key) {\n                pos = mid;\n                break;\n            } else if (ids[mid] < key) {\n                low = mid + 1;\n            } else {\n                high = mid - 1;\n            }\n        }\n\n        if (pos != -1)\n            System.out.println(\"ID \" + key + \" found at index \" + pos);\n        else\n            System.out.println(\"ID \" + key + \" not found.\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Compare key with mid; narrow low = mid + 1 or high = mid - 1."
+        },
+        {
+          "q": "18. [Arrays Utility & Loop Conversion – Public City Library Membership]\n(a) Write a Java program to declare an array of 5 integer scores, sort it in ascending order using `Arrays.sort()`, and search for a user-entered value using `Arrays.binarySearch()`. Display whether it was found.\n(b) Rewrite `for (int k = 10; k <= 50; k += 10) sum += k;` using a `do-while` loop.",
+          "marks": 4,
+          "answer": "**Model Solution:**\n\n**(a)**\n```java\nimport java.util.Arrays;\nimport java.util.Scanner;\n\npublic class ArraySortSearch {\n    public static void main(String[] args) {\n        int[] scores = {45, 18, 92, 67, 30};\n        Arrays.sort(scores);\n        System.out.println(\"Sorted: \" + Arrays.toString(scores));\n\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter score to search: \");\n        int target = sc.nextInt();\n        int idx = Arrays.binarySearch(scores, target);\n\n        if (idx >= 0)\n            System.out.println(\"Found at sorted index: \" + idx);\n        else\n            System.out.println(\"Score not found.\");\n        sc.close();\n    }\n}\n```\n\n**(b) Equivalent `do-while`:**\n```java\nint k = 10;\ndo {\n    sum += k;\n    k += 10;\n} while (k <= 50);\n```",
+          "hint": "Remember Arrays.sort() before Arrays.binarySearch()."
+        },
+        {
+          "q": "19. [OOP Methods & Overloading – Public City Library Membership]\nWrite a Java class `BillCalculator` demonstrating **Method Overloading** with two overloaded `computePay()` methods:\n1. `double computePay(double amount)` → applies standard `18% GST`\n2. `double computePay(double amount, double discPercent)` → applies discount first, then adds `18% GST`\nInclude a `main()` method calling both versions.",
+          "marks": 4,
+          "answer": "**Model Java Program:**\n```java\npublic class BillCalculator {\n    public double computePay(double amount) {\n        return amount * 1.18;\n    }\n\n    public double computePay(double amount, double discPercent) {\n        double afterDisc = amount - (amount * discPercent / 100.0);\n        return afterDisc * 1.18;\n    }\n\n    public static void main(String[] args) {\n        BillCalculator bc = new BillCalculator();\n        System.out.println(\"Standard Bill = ₹ \" + bc.computePay(1000.0));\n        System.out.println(\"Discounted Bill (10% off) = ₹ \" + bc.computePay(1000.0, 10.0));\n    }\n}\n```",
+          "hint": "Same method name computePay with 1 vs 2 double parameters."
+        },
+        {
+          "q": "20. [Project Management & WIL Case Analysis]\nA team of Class XII IT interns is building an online portal for **Public City Library Membership**.\n(a) Differentiate between a **Project** and **Routine Operations**.\n(b) Explain **Project Charter**, **Gantt Chart**, and **Scope Creep** in the context of their portal.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a) Project vs Routine Operations:** A Project is a temporary endeavor with a fixed start/end date delivering a unique product; routine operations are repetitive ongoing workflows.\n\n**(b) Key Project Terms:**\n1. **Project Charter:** Official initiation document authorizing the portal and naming its project manager.\n2. **Gantt Chart:** Horizontal timeline bar chart mapping tasks, milestones, and dependencies across sprint weeks.\n3. **Scope Creep:** Uncontrolled expansion of extra unapproved features without extending budget or deadlines.",
+          "hint": "Temporary unique endeavor vs ongoing work; Charter, Gantt, Scope Creep."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Public City Library Membership)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `MEMBER_REG`:\n| MemID | MemName | PlanType | AnnualFee |\n| :--- | :--- | :--- | :--- |\n| L01 | Indrajeet | Gold | 1500 |\n| L02 | Anwesha | Silver | 900 |\n| L03 | Sayan | Gold | 1500 |\n| L04 | Moumita | Basic | 500 |\n\nTable `FINE_RECORD`:\n| FineID | MemID | LateDays | FinePaid | Status |\n| :--- | :--- | :--- | :--- | :--- |\n| F01 | L01 | 5 | 50 | Cleared |\n| F02 | L02 | 12 | NULL | Pending |\n| F03 | L04 | 8 | 80 | Cleared |\n| F04 | L01 | 3 | 30 | Cleared |\n\ni) Display `MemName` and `PlanType` of members whose `AnnualFee >= 900`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT MemName, PlanType FROM MEMBER_REG WHERE AnnualFee >= 900;\n```",
+          "hint": "AnnualFee >= 900."
+        },
+        {
+          "q": "ii) List `FineID` and `MemID` where `FinePaid` is `NULL`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT FineID, MemID FROM FINE_RECORD WHERE FinePaid IS NULL;\n```",
+          "hint": "IS NULL check."
+        },
+        {
+          "q": "iii) Equi-Join to show `MemName`, `PlanType`, and `FinePaid` for cleared fines (`Status = 'Cleared'`).",
+          "marks": 1,
+          "answer": "```sql\nSELECT M.MemName, M.PlanType, F.FinePaid\nFROM MEMBER_REG M, FINE_RECORD F\nWHERE M.MemID = F.MemID AND F.Status = 'Cleared';\n```",
+          "hint": "Join on MemID."
+        },
+        {
+          "q": "iv) Display `PlanType` and `COUNT(*)` from `MEMBER_REG`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT PlanType, COUNT(*) FROM MEMBER_REG GROUP BY PlanType;\n```",
+          "hint": "GROUP BY PlanType."
+        },
+        {
+          "q": "v) Delete cleared fine records where `FinePaid < 40` from `FINE_RECORD`.",
+          "marks": 1,
+          "answer": "```sql\nDELETE FROM FINE_RECORD WHERE FinePaid < 40;\n```",
+          "hint": "DELETE FROM FINE_RECORD WHERE FinePaid < 40;"
+        },
+        {
+          "q": "vi) Predict output: `SELECT SUM(FinePaid) FROM FINE_RECORD;`",
+          "marks": 1,
+          "answer": "**Output:** `160` *(`50 + 80 + 30 = 160`.)*",
+          "hint": "Ignores NULL."
+        }
+      ]
+    }
+  ]
+}
