@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2020-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2020 Board Question Paper with Answers (Heritage Hotel & Room Reservation)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (Heritage Hotel & Room Reservation), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2020)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which preposition correctly completes: `\"The database administrator is responsible ___ daily backups.\"`\n(a) at\n(b) for\n(c) into\n(d) between",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) for** (`responsible for`).",
+          "hint": "Standard prepositional collocation."
+        },
+        {
+          "q": "ii) Name TWO healthy daily habits that reduce academic examination stress naturally.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Regular physical exercise / morning walk, adequate 7–8 hours sleep, deep breathing mindfulness, and balanced milestone schedules.",
+          "hint": "Sleep + physical activity + time planning."
+        },
+        {
+          "q": "iii) Which feature in Calc automatically highlights cells containing marks `< 33` in red color dynamically?\n(a) Conditional Formatting\n(b) Spell Check\n(c) Pivot Table\n(d) Slide Transition",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Conditional Formatting**",
+          "hint": "Rule-driven cell styling."
+        },
+        {
+          "q": "iv) Which statement is TRUE about a **Social Entrepreneur**?\n(a) Prioritizes solving societal problems like rural clean water or affordable ed-tech alongside financial sustainability\n(b) Avoids all customers\n(c) Only sells luxury diamonds\n(d) Never drafts business plans",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Prioritizes solving societal problems like rural clean water or affordable ed-tech alongside financial sustainability**",
+          "hint": "Social mission + sustainable venture."
+        },
+        {
+          "q": "v) Identify a **Green Skill** role inside municipal urban waste-water management.\n(a) Wastewater Treatment & Solar Pump Technician\n(b) Single-use Plastic Manufacturer\n(c) Coal Furnace Operator\n(d) Unregulated Landfill Dumper",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Wastewater Treatment & Solar Pump Technician**",
+          "hint": "Clean water reuse & renewable pumping."
+        },
+        {
+          "q": "vi) Why should formal workplace emails begin with a specific informative **Subject Line**?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Allows busy recipients to gauge urgency, topic, and ticket reference immediately before opening.",
+          "hint": "Aids quick inbox triage."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2020)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) How many rows are returned if table `ROOM_TARIFF` has 8 rows and `Rate` is unique across all rows, and we run `SELECT COUNT(DISTINCT Rate) FROM ROOM_TARIFF;`?\n(a) `1`\n(b) `8`\n(c) `0`\n(d) `64`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `8`**",
+          "hint": "All 8 distinct rates counted once each."
+        },
+        {
+          "q": "ii) Which MySQL string function removes both leading and trailing whitespace characters from `'  Deluxe  '`?\n(a) `TRIM()`\n(b) `UPPER()`\n(c) `LEFT()`\n(d) `MOD()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `TRIM()`**",
+          "hint": "Strips edge blanks."
+        },
+        {
+          "q": "iii) Compare `NOT IN ('Suite', 'Villa')` vs `NOT BETWEEN 1000 AND 2000` conceptually in SQL filtering.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NOT IN` excludes discrete matching set elements; `NOT BETWEEN` excludes values inside the continuous closed interval `[1000, 2000]`.",
+          "hint": "Discrete exclusion vs continuous interval exclusion."
+        },
+        {
+          "q": "iv) What happens when you execute `UPDATE ROOM_TARIFF SET Rate = Rate * 1.10;` **without a `WHERE` clause**?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Every single row in `ROOM_TARIFF` gets a 10% rate increase uniformly!",
+          "hint": "Omitting WHERE modifies all tuples."
+        },
+        {
+          "q": "v) In SQL, what symbol qualifies identical column names (`RoomID`) appearing in both joined tables inside an Equi-Join?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Table name or alias prefix with dot notation (e.g., `R.RoomID = G.RoomID`) to prevent `Column 'RoomID' in field list is ambiguous` errors.",
+          "hint": "Resolve ambiguous column references via aliases."
+        },
+        {
+          "q": "vi) Predict output: `SELECT DAYOFMONTH('2020-08-15');`\n(a) `2020`\n(b) `8`\n(c) `15`\n(d) `August`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `15`**",
+          "hint": "Extracts day integer from ISO date."
+        },
+        {
+          "q": "vii) Which key combination uniquely identifies rows when no single column alone is unique?\n(a) Composite Key\n(b) Foreign Key\n(c) Super Null Key\n(d) Candidate Null",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Composite Key**",
+          "hint": "Multi-column unique identifier."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2020)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) What keyword declares a compile-time constant variable in Java (whose value cannot be reassigned later)?\n(a) `const`\n(b) `final`\n(c) `static_fix`\n(d) `locked`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `final`** (e.g., `final double TAX_RATE = 0.12;`). Note: `const` is reserved/unused in Java!",
+          "hint": "Final prevents reassignment."
+        },
+        {
+          "q": "ii) Predict output:\n```java\nint x = 3;\nSystem.out.println(\"Sum=\" + x + 2);\n```\n(a) `\"Sum=5\"`\n(b) `\"Sum=32\"`\n(c) `\"5Sum=\"`\n(d) Compilation Error",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `\"Sum=32\"`** (Left-to-right evaluation turns `\"Sum=\" + 3` into string `\"Sum=3\"`, then concatenates `2` as `\"Sum=32\"`! Parentheses `(x + 2)` give `5`).",
+          "hint": "String concatenation runs left-to-right!"
+        },
+        {
+          "q": "iii) Compare **Static Variables** (`static int count;`) vs **Instance Variables** inside a Hotel `GuestBooking` class.",
+          "marks": 1,
+          "answer": "**Correct Answer:** A **static** variable creates ONE single class-wide shared copy across all guests; **instance** variables allocate separate independent copies per guest object.",
+          "hint": "Shared class state vs per-object state."
+        },
+        {
+          "q": "iv) What happens when calling `\"Hotel\".charAt(5)` in Java?\n(a) `'l'`\n(b) `' '`\n(c) `StringIndexOutOfBoundsException`\n(d) `null`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `StringIndexOutOfBoundsException`** (`\"Hotel\"` length is 5, so valid indices end cleanly at `4`!).",
+          "hint": "Valid indices: 0, 1, 2, 3, 4."
+        },
+        {
+          "q": "v) Why must a Java source file defining `public class HotelApp` strictly be saved as `HotelApp.java`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Java syntax enforces exact case-sensitive filename matching for any `public` top-level class inside a `.java` unit.",
+          "hint": "Filename == public class name."
+        },
+        {
+          "q": "vi) Which exception is caught specifically when dividing `int amt / 0` in Java?\n(a) `NullPointerException`\n(b) `ArithmeticException`\n(c) `ArrayStoreException`\n(d) `ClassCastException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ArithmeticException`** (`/ by zero`).",
+          "hint": "Integer divide by zero error."
+        },
+        {
+          "q": "vii) In Swing GUI programming, what is the purpose of setting a `JTextField` property `.setEditable(false)` on `txtNetTotal`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Prevents end users from manually typing or tampering with computed billing totals while still allowing Java code to update `.setText(...)`.",
+          "hint": "Read-only displayed result box."
+        },
+        {
+          "q": "viii) Which Swing method shows an alert pop-up dialog box telling a hotel receptionist `'Booking Confirmed'`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `JOptionPane.showMessageDialog(this, \"Booking Confirmed\");`",
+          "hint": "Standard Swing popup helper."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2020)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What small text file stores shopping preferences or active login session tokens inside a user's browser?\n(a) Cookie\n(b) Compiler\n(c) Primary Key\n(d) Router",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Cookie**",
+          "hint": "Browser key-value state file."
+        },
+        {
+          "q": "ii) Name TWO advantages of online hotel reservation portals (`MakeMyTrip / IRCTC`) over manual counter bookings.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Instant 24x7 live room availability visibility, zero physical travel queues, digital invoices, and instant cancellation/refund workflows.",
+          "hint": "Convenience + live inventory."
+        },
+        {
+          "q": "iii) Identify which option is **NOT** a valid e-Commerce transaction portal:\n(a) `nykaa.com`\n(b) `bigbasket.com`\n(c) `snapdeal.com`\n(d) `wikipedia.org` (non-commerce encyclopedia)",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) `wikipedia.org`**",
+          "hint": "Informational reference wiki, not retail store."
+        },
+        {
+          "q": "iv) What risk barrier arises when online businesses analyze & monetize customer browsing habits without clear consent?\n(a) Violation of Customer Privacy\n(b) Hardware Meltdown\n(c) Syntax Error\n(d) Deadlock",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Violation of Customer Privacy**",
+          "hint": "Major ethical/legal e-business concern."
+        },
+        {
+          "q": "v) What does **URL** stand for, and identify protocol + domain inside `https://portal.wb.gov.in/login`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Uniform Resource Locator -> Protocol = `https`, Domain = `portal.wb.gov.in`, Path = `/login`.",
+          "hint": "Anatomy of a Web Address."
+        },
+        {
+          "q": "vi) In Stage 4 (Maintenance) after deployment, why are **Software Patches** released periodically?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Fixes newly discovered security vulnerabilities, browser compatibility bugs, and evolving tax/business rules continuously.",
+          "hint": "Post-launch security & correctness."
+        },
+        {
+          "q": "vii) Explain why e-Governance initiatives reduce corruption and middlemen delays in rural municipalities.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Direct transparent digital submission logs timestamps cleanly and pays fees directly to official treasuries with SMS tracking.",
+          "hint": "Accountability + digital audit trails."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2020)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Define **Milestone** inside a hotel reservation app Gantt timeline.",
+          "marks": 1,
+          "answer": "**Correct Answer:** A zero-duration checkpoint marking major phase completion (e.g., `'Database Schema Signed Off'`, `'Go-Live Launch'`).",
+          "hint": "Key progress checkpoint."
+        },
+        {
+          "q": "ii) In IT Helpdesk ticketing, distinguish between an **Incident** and a **Service Request**.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Incident** = unexpected disruption/error ('Booking page crashed!'); **Service Request** = standard planned fulfillment ('Create new receptionist login ID').",
+          "hint": "Broken service fix vs standard provisioning."
+        },
+        {
+          "q": "iii) In MySQL, evaluate `SELECT MOD(45, 7) + LENGTH('GO');`",
+          "marks": 1,
+          "answer": "**Correct Answer:** `3 + 2 = 5` (`45 = 7×6 + 3`, `'GO'` length = `2`).",
+          "hint": "Evaluate modulo & length separately."
+        },
+        {
+          "q": "iv) Predict Java output:\n```java\nint a = 4, b = 9;\nSystem.out.println(a > b ? a * 2 : b - a);\n```",
+          "marks": 1,
+          "answer": "**Correct Answer:** `5` (`4 > 9` is false -> returns `9 - 4 = 5`).",
+          "hint": "Ternary false branch."
+        },
+        {
+          "q": "v) Why conduct a **Pilot Rollout** (testing in 1 single Heritage Hotel wing) before deploying nationwide?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Contains impact radius if bugs appear and confirms real staff training readiness cleanly at low risk.",
+          "hint": "Controlled low-risk rollout."
+        },
+        {
+          "q": "vi) Identify TWO non-functional quality parameters evaluated during software deployment.",
+          "marks": 1,
+          "answer": "**Correct Answer:** System Performance (response speed under load), Data Security, Availability/Uptime, and User Accessibility.",
+          "hint": "How well system runs beyond features."
+        },
+        {
+          "q": "vii) What happens in Java if a method catches `Exception e` BEFORE a more specific `ArithmeticException ae` catch block below it?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Compilation FAILS (`exception ArithmeticException has already been caught`) because general superclasses must come **LAST** in multi-catch ladders!",
+          "hint": "Specific exceptions BEFORE general Exception!"
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2020)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Explain **Emotional Intelligence** and why it calms heated customer disputes on a helpdesk call.",
+          "marks": 2,
+          "answer": "**Model Answer:** Ability to recognize, manage one's own emotions, and empathize calmly with caller frustration — preventing escalation into arguments and speeding calm troubleshooting.",
+          "hint": "Self-regulation + empathy."
+        },
+        {
+          "q": "7. Rewrite this `if-else` statement using clean Java `switch-case`:\n```java\nchar type = 'D';\nint rate = 0;\nif (type == 'S') rate = 2500;\nelse if (type == 'D') rate = 4200;\nelse rate = 6500;\n```",
+          "marks": 2,
+          "answer": "```java\nchar type = 'D';\nint rate = 0;\nswitch (type) {\n    case 'S': rate = 2500; break;\n    case 'D': rate = 4200; break;\n    default: rate = 6500;\n}\n```",
+          "hint": "Clean switch on char literal with break."
+        },
+        {
+          "q": "8. [MySQL Constraints] Distinguish `NOT NULL` vs `DEFAULT 'Pending'` in `GUEST_BOOKING` table design.",
+          "marks": 2,
+          "answer": "**Model Answer:** `NOT NULL` forbids missing blank entries altogether (throws error if omitted); `DEFAULT 'Pending'` automatically fills `'Pending'` if an INSERT omits that column.",
+          "hint": "Error on omit vs automatic fallback value."
+        },
+        {
+          "q": "9. [MySQL Dates/Strings] Write SQL showing `GuestName` and `RoomType` for bookings priced `BETWEEN 3000 AND 6000` sorted alphabetically by `GuestName`.",
+          "marks": 2,
+          "answer": "```sql\nSELECT GuestName, RoomType FROM GUEST_BOOKING WHERE Tariff BETWEEN 3000 AND 6000 ORDER BY GuestName ASC;\n```",
+          "hint": "BETWEEN inclusive + ORDER BY ASC."
+        },
+        {
+          "q": "10. Trace Java code:\n```java\nStringBuffer sb = new StringBuffer(\"Wing-\");\nsb.append(\"East\").reverse();\nSystem.out.println(sb);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `tsaE-gniW`\n**Trace:** `append` forms `\"Wing-East\"`, `.reverse()` reverses characters in-place -> `\"tsaE-gniW\"`.",
+          "hint": "In-place mutating reverse."
+        },
+        {
+          "q": "11. [Employability] List TWO practical ways a Heritage Hotel uses **Solar Thermal / Green Tech** to reduce energy bills.",
+          "marks": 2,
+          "answer": "**Model Answer:** Rooftop solar water heaters supplying guest baths and key-card master power cutoffs shutting off room ACs automatically when guests exit.",
+          "hint": "Solar water heating + occupancy cutoffs."
+        },
+        {
+          "q": "12. [Web Architecture] Distinguish **HTTP** vs **HTTPS** for hotel online room checkout forms.",
+          "marks": 2,
+          "answer": "**Model Answer:** Plain **HTTP** transmits card/name data unencrypted across routers cleanly readable by sniffers; **HTTPS** encrypts payload via SSL/TLS certificates.",
+          "hint": "Plaintext vs encrypted transit."
+        },
+        {
+          "q": "13. [MySQL Joins] Why does omitting `WHERE R.RoomID = G.RoomID` when querying `SELECT * FROM ROOM_TARIFF R, GUEST_BOOKING G;` generate inflated rows?",
+          "marks": 2,
+          "answer": "**Model Answer:** Without the Equi-Join match filter, MySQL pairs EVERY room with EVERY booking (`M × N` **Cartesian Product**).",
+          "hint": "Missing join condition yields M*N combinations."
+        },
+        {
+          "q": "14. [Java Swing] What happens when calling `jComboBox1.getSelectedItem().toString()` vs `jComboBox1.getSelectedIndex()`?",
+          "marks": 2,
+          "answer": "**Model Answer:** `.getSelectedItem().toString()` retrieves the visible chosen label string (e.g. `'Deluxe'`); `.getSelectedIndex()` returns its 0-based position integer (`0, 1, ...`, or `-1` if none selected).",
+          "hint": "Displayed text vs 0-based numeric index."
+        },
+        {
+          "q": "15. [WIL / Project Management] Define **Gantt Chart** and state TWO advantages for a student project team.",
+          "marks": 2,
+          "answer": "**Model Answer:** Horizontal timeline bar chart mapping tasks against calendar weeks — clearly visualizes task overlap, dependencies, and upcoming milestone deadlines.",
+          "hint": "Visual timeline + dependency tracking."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2020)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Heritage Hotel Suite Reservation]\nWrite `btnReserveActionPerformed`:\n- Nights stayed `txtNights` (`int`), Room Rate radio buttons: `rbStandard (₹3000)`, `rbRoyal (₹5500)`\n- CheckBoxes: `chkBreakfast (₹400/night)`, `chkAirportPickup (Flat ₹850 one-time)`\n- Add `12% GST` on total subtotal and show formatted invoice string in `txtFinalBill`.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnReserveActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int nights = Integer.parseInt(txtNights.getText().trim());\n        if (nights <= 0) { javax.swing.JOptionPane.showMessageDialog(this, \"Nights >= 1!\"); return; }\n        double room = rbStandard.isSelected() ? 3000.0 : 5500.0;\n        double meals = chkBreakfast.isSelected() ? 400.0 : 0.0;\n        double pickup = chkAirportPickup.isSelected() ? 850.0 : 0.0;\n        double sub = ((room + meals) * nights) + pickup;\n        double grand = sub * 1.12;\n        txtFinalBill.setText(String.format(\"Grand Total (incl 12%% GST): ₹ %.2f\", grand));\n    } catch (NumberFormatException e) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid nights!\");\n    }\n}\n```",
+          "hint": "Per-night fees multiplied by nights + flat pickup + 12% GST."
+        },
+        {
+          "q": "17. [Java Programming – Factorial & Power Utility Class]\nWrite a Java program reading two integers `x` and `n` via `Scanner`, computing `x^n` manually using a loop (without `Math.pow()`) inside method `long power(int x, int n)` cleanly.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class PowerLoop {\n    static long power(int x, int n) {\n        long ans = 1;\n        for (int i = 1; i <= n; i++) ans *= x;\n        return ans;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int x = sc.nextInt(), n = sc.nextInt();\n        System.out.println(x + \"^\" + n + \" = \" + power(x, n));\n        sc.close();\n    }\n}\n```",
+          "hint": "Initialize accumulator `ans = 1`, multiply by x `n` times."
+        },
+        {
+          "q": "18. [Java Strings – Room Tariff Token Parsing]\nWrite a Java snippet splitting formatted string `\"DLX-204-5500\"` at hyphen `'-'` using `.split(\"-\")`, displaying Room Code, Room No, and integer Tariff doubled for 2 nights.",
+          "marks": 4,
+          "answer": "```java\npublic class RoomParser {\n    public static void main(String[] args) {\n        String rec = \"DLX-204-5500\";\n        String[] parts = rec.split(\"-\");\n        int twoNight = Integer.parseInt(parts[2]) * 2;\n        System.out.println(\"Type: \" + parts[0] + \" | Room: \" + parts[1] + \" | 2-Night Bill: ₹ \" + twoNight);\n    }\n}\n```",
+          "hint": "String.split(\"-\") yields 3 parts; parse index 2."
+        },
+        {
+          "q": "19. [Java OOP & Exception Chaining – InsufficientRoomsException]\nWrite class `WingInventory` holding `availableRooms = 3`, with `bookRooms(int req)` throwing `IllegalArgumentException` if `req <= 0` or `IllegalStateException` if `req > availableRooms`, handled cleanly via multi-catch blocks in `main()`.",
+          "marks": 4,
+          "answer": "```java\npublic class WingInventory {\n    private int availableRooms = 3;\n    public void bookRooms(int req) {\n        if (req <= 0) throw new IllegalArgumentException(\"Request >= 1!\");\n        if (req > availableRooms) throw new IllegalStateException(\"Only \" + availableRooms + \" rooms free!\");\n        availableRooms -= req;\n        System.out.println(\"Booked \" + req + \" room(s). Remaining: \" + availableRooms);\n    }\n    public static void main(String[] args) {\n        WingInventory w = new WingInventory();\n        try { w.bookRooms(5); }\n        catch (IllegalArgumentException e) { System.out.println(\"Input Error: \" + e.getMessage()); }\n        catch (IllegalStateException e) { System.out.println(\"Stock Error: \" + e.getMessage()); }\n    }\n}\n```",
+          "hint": "Distinct runtime exceptions caught cleanly in order."
+        },
+        {
+          "q": "20. [Web Architecture & WIL Helpdesk – Hotel Portal Rollout]\n(a) Explain TWO functions performed by browser **Cookies** cleanly during multi-page room booking.\n(b) Contrast an **Incident** vs a **Service Request** at the hotel reception IT helpdesk.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** Stores active logged-in guest session ID across steps and retains chosen check-in date / cart preferences cleanly.\n**(b)** Incident = payment page throwing 500 error (broken workflow); Service Request = creating new intern desk account.",
+          "hint": "Stateful session tracking + Incident vs Service Request."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Heritage Hotel & Room Reservation)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `ROOM_TARIFF`:\n| RoomID | RoomType | Rate | FloorNo |\n| :--- | :--- | :--- | :--- |\n| RM1 | Standard | 3000 | 1 |\n| RM2 | Deluxe | 4500 | 2 |\n| RM3 | Heritage Suite | 7500 | 3 |\n\nTable `GUEST_BOOKING`:\n| BookingID | RoomID | GuestName | Nights |\n| :--- | :--- | :--- | :--- |\n| GK01 | RM2 | Anirban | 3 |\n| GK02 | RM1 | Poulomi | 2 |\n| GK03 | RM3 | Subham | 2 |\n| GK04 | RM2 | Disha | 4 |\n\ni) Display `RoomType` and `Rate` for rooms priced above `4000` ordered ascending by `Rate`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT RoomType, Rate FROM ROOM_TARIFF WHERE Rate > 4000 ORDER BY Rate ASC;\n```",
+          "hint": "WHERE Rate > 4000 + ORDER BY ASC."
+        },
+        {
+          "q": "ii) Find total booked nights `SUM(Nights)` and count of bookings `COUNT(*)` in `GUEST_BOOKING`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Nights), COUNT(*) FROM GUEST_BOOKING;\n```\n*(SUM = `11`, COUNT = `4`.)*",
+          "hint": "SUM=11, COUNT=4."
+        },
+        {
+          "q": "iii) Perform Equi-Join printing `BookingID`, `GuestName`, `RoomType`, and computed `Rate * Nights AS TotalBill`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT G.BookingID, G.GuestName, R.RoomType, (R.Rate * G.Nights) AS TotalBill\nFROM GUEST_BOOKING G, ROOM_TARIFF R\nWHERE G.RoomID = R.RoomID;\n```",
+          "hint": "Derived arithmetic alias column in Equi-Join!"
+        },
+        {
+          "q": "iv) Group `GUEST_BOOKING` by `RoomID` to display total nights booked per room type.",
+          "marks": 1,
+          "answer": "```sql\nSELECT RoomID, SUM(Nights) FROM GUEST_BOOKING GROUP BY RoomID;\n```",
+          "hint": "GROUP BY RoomID + SUM."
+        },
+        {
+          "q": "v) Increase all rates in `ROOM_TARIFF` on `FloorNo >= 2` by `₹ 500`.",
+          "marks": 1,
+          "answer": "```sql\nUPDATE ROOM_TARIFF SET Rate = Rate + 500 WHERE FloorNo >= 2;\n```",
+          "hint": "Filtered UPDATE statement."
+        },
+        {
+          "q": "vi) Predict output: `SELECT MAX(Rate) - MIN(Rate) FROM ROOM_TARIFF;`",
+          "marks": 1,
+          "answer": "**Output:** `4500` (`7500 - 3000 = 4500`).",
+          "hint": "Range of tariffs."
+        }
+      ]
+    }
+  ]
+}

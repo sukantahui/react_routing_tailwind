@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2017-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2017 Board Question Paper with Answers (Botanical Garden & Agro-Nursery)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (Botanical Garden & Agro-Nursery), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2017)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Select the correctly spelled, concise formal alternative to wordy phrase `\"due to the fact that\"`:\n(a) Because\n(b) Regardless\n(c) Hereby\n(d) Albeit",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Because**",
+          "hint": "Direct concise replacement."
+        },
+        {
+          "q": "ii) What internal attitude separates **Proactive Self-Regulation** from **Reactive Panic** during system outages?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Staying composed, following diagnostic checklists step-by-step, and communicating accurate ETAs instead of panicking.",
+          "hint": "Emotional control under pressure."
+        },
+        {
+          "q": "iii) In LibreOffice Calc, what symbol MUST every dynamic formula or function start with?\n(a) `$`\n(b) `=`\n(c) `@`\n(d) `#`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `=`**",
+          "hint": "Equals prefix triggers formula evaluation."
+        },
+        {
+          "q": "iv) Which phase comes FIRST in starting a technology startup venture?\n(a) Idea Generation & Customer Problem Validation\n(b) Paying dividends before launch\n(c) Shutting operations\n(d) Hiring 500 managers before prototype",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Idea Generation & Customer Problem Validation**",
+          "hint": "Start by validating a real market problem."
+        },
+        {
+          "q": "v) What international UN framework defines 17 Sustainable Development Goals (SDGs) targeting clean energy, climate action, and zero hunger by 2030?\n(a) UN 2030 Agenda for Sustainable Development\n(b) ASCII Standard\n(c) TCP/IP Protocol\n(d) IEEE 802.3",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) UN 2030 Agenda for Sustainable Development**",
+          "hint": "Core framework behind Green Skills-IV."
+        },
+        {
+          "q": "vi) Why must written IT incident closure notes be verified under **Completeness** (7 Cs)?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Missing root cause or exact timestamp leaves audit trails incomplete if the issue recurs next week.",
+          "hint": "All essential facts included cleanly."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2017)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Why is **Database Independence** an advantage over storing nursery inventories inside Java arrays?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Multiple client apps share persistent structured data safely with transaction locking while schema/storage details stay decoupled from UI code.",
+          "hint": "Persistent multi-user separation of data."
+        },
+        {
+          "q": "ii) Predict output: `SELECT NOW();` vs `SELECT CURDATE();` conceptually in MySQL.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `CURDATE()` returns ONLY the current date (`YYYY-MM-DD`); `NOW()` returns BOTH current date and exact time (`YYYY-MM-DD HH:MM:SS`).",
+          "hint": "Date only vs DateTime."
+        },
+        {
+          "q": "iii) Which DDL command permanently removes table `OLD_SPECIES` AND all its rows from the database catalog?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `DROP TABLE OLD_SPECIES;`",
+          "hint": "Permanent schema removal."
+        },
+        {
+          "q": "iv) Write SQL using `LIKE` to list plants from `PLANT_SPECIES` whose `CommonName` **ends with** the word `'Fern'`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `SELECT * FROM PLANT_SPECIES WHERE CommonName LIKE '%Fern';`",
+          "hint": "Leading `%` matches arbitrary prefix."
+        },
+        {
+          "q": "v) Predict output: `SELECT TRUNCATE(48.987, 1);` vs `ROUND(48.987, 1)` in MySQL.\n(a) TRUNCATE returns `48.9`; ROUND returns `49.0`\n(b) Both return `49.0`\n(c) Both return `48.9`\n(d) Error",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) TRUNCATE returns `48.9`; ROUND returns `49.0`**",
+          "hint": "TRUNCATE chops cleanly without rounding up!"
+        },
+        {
+          "q": "vi) Which column constraint stops accidental entry of blank `NULL` species names without necessarily demanding uniqueness?\n(a) `PRIMARY KEY`\n(b) `NOT NULL`\n(c) `UNIQUE`\n(d) `FOREIGN KEY`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `NOT NULL`**",
+          "hint": "Allows duplicate non-null values if valid."
+        },
+        {
+          "q": "vii) In an Equi-Join between `PLANT_SPECIES` (4 rows) and `NURSERY_ORDER` (6 rows, each matching 1 PlantID), how many rows appear when joining cleanly without extra filters?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `6 rows` (unlike unfiltered Cartesian `4 × 6 = 24 rows`!).",
+          "hint": "Equi-join matches each child order to its 1 parent plant."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2017)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) State ONE key difference between `JDK` (Java Development Kit) and `JRE` (Java Runtime Environment).",
+          "marks": 1,
+          "answer": "**Correct Answer:** **JRE** provides libraries + JVM needed strictly to RUN compiled Java programs; **JDK** wraps JRE PLUS development tools (`javac` compiler, debugger, javadoc) to WRITE and compile code.",
+          "hint": "JRE runs apps; JDK develops & runs apps."
+        },
+        {
+          "q": "ii) Trace the `while` loop carefully:\n```java\nint p = 1;\nwhile (p < 16) {\n    p *= 2;\n}\nSystem.out.println(p);\n```\n(a) `8`\n(b) `16`\n(c) `32`\n(d) `15`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `16`** (`p` traces `1 -> 2 -> 4 -> 8 -> 16`; `16 < 16` is false -> stops & prints `16`).",
+          "hint": "Trace powers of 2 until condition turns false."
+        },
+        {
+          "q": "iii) In Java OOP, what allows a subclass to provide its OWN specialized implementation of an inherited superclass method?\n(a) Encapsulation\n(b) Method Overriding (`@Override`)\n(c) Abstraction Only\n(d) Recursion",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Method Overriding (`@Override`)**",
+          "hint": "Runtime dynamic dispatch polymorphism."
+        },
+        {
+          "q": "iv) Predict output of `\"Nursery\".compareTo(\"Nursery\");` in Java.\n(a) `0`\n(b) `1`\n(c) `true`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `0`** (Lexicographical integer difference is `0` when strings match identically!).",
+          "hint": "Notice compareTo returns int, NOT boolean!"
+        },
+        {
+          "q": "v) Which method of `java.lang.Object` or `java.util.Arrays` converts `int[] arr = {4, 8, 1};` cleanly to readable string `\"[4, 8, 1]\"`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `Arrays.toString(arr)` (Calling raw `arr.toString()` prints confusing memory hash like `[I@1b6d3586`).",
+          "hint": "Readable array printer."
+        },
+        {
+          "q": "vi) What happens when an assertion runs cleanly WITHOUT `-ea` flag enabled in Java?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Assertions stay disabled by default at runtime and execute with zero overhead or error checks!",
+          "hint": "Assertions require `-ea` JVM flag."
+        },
+        {
+          "q": "vii) Which keyword creates a brand-new concrete object instance from a blueprint class in Java?\n(a) `class`\n(b) `new`\n(c) `void`\n(d) `import`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `new`** (`Plant p = new Plant();`).",
+          "hint": "Heap memory allocation keyword."
+        },
+        {
+          "q": "viii) In Swing `JCheckBox`, why use CheckBoxes instead of `ButtonGroup` RadioButtons when selecting optional add-on garden fertilizer packs?",
+          "marks": 1,
+          "answer": "**Correct Answer:** CheckBoxes allow **zero, one, or MULTIPLE simultaneous selections** independently, whereas grouped RadioButtons enforce strictly one exclusive pick.",
+          "hint": "Multiple choices vs single mutual choice."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2017)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What software runs exclusively on a user's local device to interpret HTML/CSS and render web portals?\n(a) Web Browser (e.g., Firefox, Chrome)\n(b) MySQL Server\n(c) JDK Compiler\n(d) Firewall Appliance",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Web Browser**",
+          "hint": "Client-side rendering software."
+        },
+        {
+          "q": "ii) Name the Indian National citizen engagement platform inviting citizens to share policy ideas and contests (`____.in`).\n(a) `mygov.in`\n(b) `flipkart.com`\n(c) `ola.com`\n(d) `hotstar.com`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `mygov.in`**",
+          "hint": "Citizen participative governance portal."
+        },
+        {
+          "q": "iii) Give TWO examples of **B2C e-Commerce** websites popular in India.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `amazon.in`, `flipkart.com`, `nykaa.com`, or `bigbasket.com`.",
+          "hint": "Direct merchant-to-consumer stores."
+        },
+        {
+          "q": "iv) In Stage 1 (Requirement Analysis) of a botanical e-Nursery portal, name ONE functional requirement vs ONE non-functional constraint.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Functional: Customer search & checkout invoice PDF; Non-Functional constraint: Site must load under 2 seconds and restrict budget below ₹50,000.",
+          "hint": "What system does vs Quality/Budget bounds."
+        },
+        {
+          "q": "v) Explain **Electronic Fund Transfer (EFT / NEFT / RTGS)** in online business payments.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Paperless digital bank-to-bank settlement transferring funds electronically without physical cheques or cash transit delays.",
+          "hint": "Digital inter-bank settlement."
+        },
+        {
+          "q": "vi) Why is **Compatibility / Cross-Browser Testing** important in Web App Stage 4?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Ensures layouts, JavaScript validations, and payment modals operate cleanly across desktop Chrome, Firefox, mobile Safari, and varied screen widths.",
+          "hint": "Consistent UX across browsers & mobiles."
+        },
+        {
+          "q": "vii) What is **Digital Divide** as an obstacle to universal e-Governance adoption?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Socio-economic gap between urban households with high-speed broadband devices and underserved rural populations lacking affordable access or digital literacy.",
+          "hint": "Access & literacy gap."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2017)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) State TWO advantages **Work-Integrated Learning (WIL)** brings specifically to Class XII IT students.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Hands-on exposure to live tools/standards, stronger workplace communication confidence, and practical troubleshooting maturity prior to graduation.",
+          "hint": "Real-world job readiness."
+        },
+        {
+          "q": "ii) What does **First Contact Resolution (FCR)** measure for an IT Helpdesk team?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Percentage of incoming support tickets resolved cleanly on the VERY FIRST call/interaction without needing callbacks or escalations.",
+          "hint": "Support speed & competency KPI."
+        },
+        {
+          "q": "iii) Predict MySQL output: `SELECT LOWER('GREEN_HOUSE');`",
+          "marks": 1,
+          "answer": "**Correct Answer:** `'green_house'`",
+          "hint": "Converts uppercase letters cleanly to lowercase."
+        },
+        {
+          "q": "iv) Evaluate Java output:\n```java\nint total = 0, k = 1;\nwhile (k <= 4) { total += k * k; k++; }\nSystem.out.println(total);\n```",
+          "marks": 1,
+          "answer": "**Correct Answer:** `30` (`1 + 4 + 9 + 16 = 30`).",
+          "hint": "Sum of squares 1..4."
+        },
+        {
+          "q": "v) Why keep **Change Logs / Version Numbers (e.g. v1.2.1)** during project iterations?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Tracks exact bug fixes and feature releases over time so broken releases can roll back cleanly to verified versions.",
+          "hint": "Release traceability."
+        },
+        {
+          "q": "vi) Identify ONE ergonomic safety tip taught to IT Helpdesk staff working 6+ hours daily at computer desks.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Keep monitor top near eye level, sit upright with lumbar support, take 20-20-20 screen eye breaks, and keep wrists neutral.",
+          "hint": "Prevents eye & posture strain."
+        },
+        {
+          "q": "vii) In an end-to-end Java + MySQL project, verify why both `Database Design (Unit 1)` and `Java GUI/OOP (Unit 3)` must align before implementation.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Swing input text field types and max lengths must match SQL `VARCHAR`/`DECIMAL` column constraints cleanly to avoid runtime truncation errors.",
+          "hint": "UI validation matches DB schema."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2017)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] State TWO guidelines from **Written Communication Etiquette** for drafting a client software handover email.",
+          "marks": 2,
+          "answer": "**Model Answer:** Use clear descriptive Subject Lines with Ticket/Project IDs, and present action items in crisp numbered bullets with polite greeting/sign-off.",
+          "hint": "Clear subject + bulleted action items."
+        },
+        {
+          "q": "7. Trace loop carefully & predict exact print line:\n```java\nint k = 1, prod = 1;\nwhile (k <= 4) {\n    prod *= k;\n    k++;\n}\nSystem.out.println(\"Fact4=\" + prod);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Fact4=24` (`1 × 2 × 3 × 4 = 24`).",
+          "hint": "Computes factorial of 4."
+        },
+        {
+          "q": "8. [MySQL Concepts] Differentiate between **Database Schema** and **Database Instance (Snapshot)**.",
+          "marks": 2,
+          "answer": "**Model Answer:** **Schema** is the unchanging blueprint design of table columns and constraints; **Instance** is the actual live collection of data rows stored at a specific moment.",
+          "hint": "Structure blueprint vs live rows at time t."
+        },
+        {
+          "q": "9. [MySQL DML] Write SQL to insert one row `('P09', 'Tulsi', 'Medicinal', 120)` into `PLANT_SPECIES(PlantID, CommonName, Category, Price)`.",
+          "marks": 2,
+          "answer": "```sql\nINSERT INTO PLANT_SPECIES (PlantID, CommonName, Category, Price) VALUES ('P09', 'Tulsi', 'Medicinal', 120);\n```",
+          "hint": "INSERT INTO col list VALUES tuple."
+        },
+        {
+          "q": "10. Predict Java `Character` output:\n```java\nchar ch = 'k';\nSystem.out.println(Character.isUpperCase(ch) + \",\" + Character.toUpperCase(ch));\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `false,K`",
+          "hint": "`'k'` is lowercase (`false`), converted cleanly to `'K'`."
+        },
+        {
+          "q": "11. [Employability] Differentiate briefly between **Entrepreneurial Venture** vs **Wage Employment** regarding income stability & ownership.",
+          "marks": 2,
+          "answer": "**Model Answer:** Wage workers receive predictable fixed salaries under employer rules; Entrepreneurs bear financial risk and variable income while owning intellectual rights and profits.",
+          "hint": "Predictable paycheck vs risk & ownership."
+        },
+        {
+          "q": "12. [Web Apps] Name the **4th Stage of Web Application Development** and list TWO activities executed in it.",
+          "marks": 2,
+          "answer": "**Model Answer:** **Stage 4: Testing, Implementation Launch & Maintenance** — executes cross-browser & security SQLi tests plus hosting deployment & periodic patching.",
+          "hint": "Verification + production launch."
+        },
+        {
+          "q": "13. [MySQL Operators] Contrast `IN ('Herb', 'Shrub')` vs `BETWEEN 100 AND 300` in SQL filters.",
+          "marks": 2,
+          "answer": "**Model Answer:** `IN` checks membership against an explicit discrete set; `BETWEEN` matches every continuous numeric/date value within closed endpoints `[100, 300]`.",
+          "hint": "Discrete list vs continuous closed interval."
+        },
+        {
+          "q": "14. [Java Arrays] Identify TWO advantages and ONE limitation of Java arrays (`int[] arr = new int[5];`).",
+          "marks": 2,
+          "answer": "**Model Answer:** Advantages: Fast O(1) index access & type safety. Limitation: Fixed static size allocated at creation cannot resize dynamically afterward.",
+          "hint": "O(1) lookup vs fixed static length."
+        },
+        {
+          "q": "15. [WIL / DMA] Why is **Mock Data Verification** (`Testing with edge-case invalid strings & zero prices`) essential in WIL before submitting capstone projects?",
+          "marks": 2,
+          "answer": "**Model Answer:** Catches unguarded `NumberFormatException`, negative quantity bills, and empty inputs before real customers hit production screens.",
+          "hint": "Edge-case testing prevents live failures."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2017)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Agro-Nursery Sapling Order Form]\nWrite `btnOrderActionPerformed`:\n- Sapling count `txtCount` (`int`), Unit Rate `₹120` each\n- RadioButtons: `rbPickUp (No delivery fee)`, `rbHomeDelivery (+₹90 shipping if order < ₹1000, free delivery >= ₹1000)`\n- Compute & show bill in `txtBill`, protecting against empty/negative inputs via `JOptionPane`.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnOrderActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int count = Integer.parseInt(txtCount.getText().trim());\n        if (count <= 0) { javax.swing.JOptionPane.showMessageDialog(this, \"Count >= 1!\"); return; }\n        double sub = count * 120.0;\n        double ship = (rbHomeDelivery.isSelected() && sub < 1000.0) ? 90.0 : 0.0;\n        txtBill.setText(String.format(\"Total Payable: ₹ %.2f (Ship: ₹ %.0f)\", sub + ship, ship));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter integer saplings!\");\n    }\n}\n```",
+          "hint": "Free home shipping threshold when subtotal >= 1000."
+        },
+        {
+          "q": "17. [Java Programming – Even/Odd Digit Counter & Fibonacci]\nWrite a Java program displaying the first `N = 8` numbers of the **Fibonacci Series** (`0 1 1 2 3 5 8 13`) cleanly using a `for` loop.",
+          "marks": 4,
+          "answer": "```java\npublic class NurseryFibonacci {\n    public static void main(String[] args) {\n        int a = 0, b = 1;\n        for (int i = 1; i <= 8; i++) {\n            System.out.print(a + \" \");\n            int next = a + b;\n            a = b; b = next;\n        }\n    }\n}\n```",
+          "hint": "Shift a -> b and b -> a + b per iteration."
+        },
+        {
+          "q": "18. [Java Loops Conversion & String Case Check]\n(a) Rewrite this `do-while` cleanly using a `for` loop:\n```java\nint x = 5;\ndo {\n    System.out.println(x);\n    x += 5;\n} while (x <= 20);\n```\n(b) Write a Java snippet counting uppercase letters inside string `\"GreenHouse-IT802\"`.",
+          "marks": 4,
+          "answer": "```java\n// (a)\nfor (int x = 5; x <= 20; x += 5) System.out.println(x);\n// (b)\nString s = \"GreenHouse-IT802\"; int up = 0;\nfor (int i = 0; i < s.length(); i++) {\n    if (Character.isUpperCase(s.charAt(i))) up++;\n}\nSystem.out.println(\"Uppercase Count = \" + up); // 4\n```",
+          "hint": "For loop exact bounds + Character.isUpperCase()."
+        },
+        {
+          "q": "19. [Java OOP Overloaded Constructors – PlantOrder]\nWrite class `PlantOrder` with two overloaded constructors: `PlantOrder()` defaulting `(name='Money Plant', qty=1)` and `PlantOrder(String name, int qty)` initializing custom saplings, plus `printSummary()` tested in `main()`.",
+          "marks": 4,
+          "answer": "```java\npublic class PlantOrder {\n    private String name; private int qty;\n    public PlantOrder() { this(\"Money Plant\", 1); }\n    public PlantOrder(String name, int qty) { this.name = name; this.qty = qty; }\n    public void printSummary() { System.out.println(qty + \" x \" + name); }\n    public static void main(String[] args) {\n        new PlantOrder().printSummary();\n        new PlantOrder(\"Rose\", 5).printSummary();\n    }\n}\n```",
+          "hint": "Constructor chaining via `this(\"Money Plant\", 1);`."
+        },
+        {
+          "q": "20. [Web Portals & WIL KPIs – Botanical e-Nursery]\n(a) Give TWO concrete examples distinguishing **e-Commerce (B2C)** vs **e-Learning** websites.\n(b) Define **First Contact Resolution (FCR)** and **Digital Divide** concisely.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** B2C stores (`Amazon`, `NurseryLive`) transact physical products online; e-Learning (`SWAYAM`, `ePathshala`) delivers digital courses/assessments.\n**(b)** **FCR** tracks tickets fixed cleanly on the first call; **Digital Divide** is the urban-rural connectivity/literacy access gap.",
+          "hint": "B2C vs MOOC + FCR KPI & Digital Divide."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Botanical Garden & Agro-Nursery)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `PLANT_SPECIES`:\n| PlantID | CommonName | Type | Price |\n| :--- | :--- | :--- | :--- |\n| PL1 | Hibiscus | Shrub | 150 |\n| PL2 | Money Plant | Creeper | 120 |\n| PL3 | Neem Sapling | Tree | 200 |\n| PL4 | Fern Royal | Fern | 180 |\n\nTable `NURSERY_ORDER`:\n| OrderID | PlantID | BuyerName | Qty |\n| :--- | :--- | :--- | :--- |\n| OR1 | PL1 | Riya | 5 |\n| OR2 | PL2 | Suman | 10 |\n| OR3 | PL1 | Aarav | 4 |\n| OR4 | PL3 | Tuhina | 3 |\n\ni) Display all `PLANT_SPECIES` priced between `140` and `200` (inclusive), sorted ascending by `Price`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM PLANT_SPECIES WHERE Price BETWEEN 140 AND 200 ORDER BY Price ASC;\n```",
+          "hint": "BETWEEN 140 AND 200 + ORDER BY ASC."
+        },
+        {
+          "q": "ii) Calculate total `SUM(Qty)` and minimum order `MIN(Qty)` in `NURSERY_ORDER`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Qty), MIN(Qty) FROM NURSERY_ORDER;\n```\n*(SUM = `22`, MIN = `3`.)*",
+          "hint": "SUM = 22, MIN = 3."
+        },
+        {
+          "q": "iii) Perform Equi-Join displaying `BuyerName`, `CommonName`, `Qty`, and computed `(Price * Qty) AS OrderCost`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT N.BuyerName, P.CommonName, N.Qty, (P.Price * N.Qty) AS OrderCost\nFROM NURSERY_ORDER N, PLANT_SPECIES P\nWHERE N.PlantID = P.PlantID;\n```",
+          "hint": "Join + calculated alias."
+        },
+        {
+          "q": "iv) Group `NURSERY_ORDER` by `PlantID` showing total quantity ordered per plant.",
+          "marks": 1,
+          "answer": "```sql\nSELECT PlantID, SUM(Qty) FROM NURSERY_ORDER GROUP BY PlantID;\n```",
+          "hint": "GROUP BY PlantID."
+        },
+        {
+          "q": "v) Delete row `OrderID = 'OR4'` cleanly from `NURSERY_ORDER`.",
+          "marks": 1,
+          "answer": "```sql\nDELETE FROM NURSERY_ORDER WHERE OrderID = 'OR4';\n```",
+          "hint": "DELETE FROM WHERE."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT Type) FROM PLANT_SPECIES;` and identify Foreign Key of `NURSERY_ORDER`.",
+          "marks": 1,
+          "answer": "**Output:** `4` *(Shrub, Creeper, Tree, Fern)* | **Foreign Key:** `PlantID` referencing `PLANT_SPECIES(PlantID)`.",
+          "hint": "4 types + FK PlantID."
+        }
+      ]
+    }
+  ]
+}

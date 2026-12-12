@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2018-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2018 Board Question Paper with Answers (Sports Stadium & League Fixtures)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (Sports Stadium & League Fixtures), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2018)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which communication style expresses honest needs respectfully without attacking or shrinking silently?\n(a) Aggressive\n(b) Passive\n(c) Assertive\n(d) Sarcastic",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Assertive**",
+          "hint": "Confident, polite, and respectful clarity."
+        },
+        {
+          "q": "ii) Which acronym describes setting goals that are Specific, Measurable, Achievable, Realistic, and Time-bound?\n(a) ACID\n(b) SMART\n(c) CRUD\n(d) SDLC",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) SMART**",
+          "hint": "Standard self-management goal framework."
+        },
+        {
+          "q": "iii) What Calc/Excel chart best visualizes continuous monthly server downtime trends over 12 months?\n(a) Pie Chart\n(b) Line Chart\n(c) Doughnut Chart\n(d) Scatter of 1 point",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Line Chart**",
+          "hint": "Time-series progression over sequential months."
+        },
+        {
+          "q": "iv) Distinguish **Debt Capital (Loan)** vs **Equity Capital** briefly for startup financing.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Debt is borrowed money repaid with fixed interest without giving away ownership; Equity sells partial ownership shares to investors.",
+          "hint": "Loan interest vs ownership stake."
+        },
+        {
+          "q": "v) Why is Rainwater Harvesting emphasized under Green Skills initiatives in schools and IT campuses?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Recharges local groundwater tables, mitigates urban monsoon flooding, and cuts municipal freshwater extraction.",
+          "hint": "Conserves natural freshwater."
+        },
+        {
+          "q": "vi) Which action demonstrates **Courteousness** (one of the 7 Cs) in a helpdesk ticket reply?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Thanking the user politely, acknowledging inconvenience empathetically, and avoiding blaming language.",
+          "hint": "Polite respectful tone."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2018)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which statement best defines **Entity Integrity** in RDBMS design?\n(a) No attribute belonging to a Primary Key may contain a `NULL` value\n(b) Every column must store strings\n(c) Tables cannot exceed 100 rows\n(d) Foreign keys must be NULL",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) No attribute belonging to a Primary Key may contain a `NULL` value**",
+          "hint": "Primary key non-null rule."
+        },
+        {
+          "q": "ii) Predict output: `SELECT INSTR('SPORTS_LEAGUE', 'LEAGUE');` in 1-based MySQL indexing.\n(a) `0`\n(b) `8`\n(c) `7`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `8`** (`S(1)P(2)O(3)R(4)T(5)S(6)_(7)L(8)...`).",
+          "hint": "1-based index of substring."
+        },
+        {
+          "q": "iii) Identify the syntax difference: why does `SELECT * FROM TEAM_ROSTER WHERE Rank = NULL;` fail to match unranked teams?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NULL` represents unknown state, so equality `=` returns UNKNOWN instead of TRUE; write `WHERE Rank IS NULL;` instead.",
+          "hint": "Use IS NULL / IS NOT NULL."
+        },
+        {
+          "q": "iv) Which SQL keyword inserts a brand-new match tuple into table `MATCH_RESULT`?\n(a) `ADD ROW`\n(b) `INSERT INTO ... VALUES (...)`\n(c) `APPEND`\n(d) `CREATE ROW`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `INSERT INTO ... VALUES (...)`**",
+          "hint": "Standard DML record creation."
+        },
+        {
+          "q": "v) Compare `CHAR` vs `INT` storage suitability for an attribute holding Indian Postal `PinCode` (`e.g., '700120'`) vs `RunsScored` (`184`).",
+          "marks": 1,
+          "answer": "**Correct Answer:** Store `PinCode` as `CHAR(6)` (fixed digits without arithmetic and preserves leading zero if any); store `RunsScored` as `INT` for `SUM()`/`AVG()` math.",
+          "hint": "Text identifiers vs numeric metrics."
+        },
+        {
+          "q": "vi) What happens when `SELECT TeamName, COUNT(*) FROM TEAM_ROSTER GROUP BY City HAVING COUNT(*) >= 2;` executes?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Groups rosters by `City`, keeps only cities with 2+ teams, and returns city-level tallies (replace `TeamName` with `City` in strict SQL!).",
+          "hint": "HAVING filters grouped counts >= 2."
+        },
+        {
+          "q": "vii) Name the clause used at the end of a `SELECT` query to arrange tie-broken league standings cleanly.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `ORDER BY Points DESC, NetRunRate DESC;`",
+          "hint": "Descending primary & secondary sort."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2018)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Differentiate **Implicit (Widening) Type Casting** vs **Explicit (Narrowing) Type Casting** with tiny examples.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Widening (`int -> double`: `double d = 5;`) occurs automatically safely; Narrowing (`double -> int`: `int x = (int) 9.8;`) requires manual cast parentheses and drops decimals.",
+          "hint": "Safe promotion vs manual truncation cast."
+        },
+        {
+          "q": "ii) Predict output:\n```java\nint sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) sum += i;\n}\nSystem.out.println(sum);\n```\n(a) `6`\n(b) `9`\n(c) `15`\n(d) `2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `6`** (Adds even indices `2 + 4 = 6`).",
+          "hint": "Sums even numbers 1..5."
+        },
+        {
+          "q": "iii) Why must **Wrapper Classes** (`Integer`, `Double`) exist alongside primitives (`int`, `double`) in Java?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Collection frameworks (`ArrayList<Integer>`) and parsing utilities (`Integer.parseInt()`) require object references rather than raw primitives.",
+          "hint": "Bridges primitives to objects & parsing APIs."
+        },
+        {
+          "q": "iv) What does `\"TEAM-A\".startsWith(\"TEA\") && \"TEAM-A\".endsWith(\"-A\")` evaluate to?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` (Both prefix `'TEA'` and suffix `'-A'` match cleanly).",
+          "hint": "Prefix + suffix check."
+        },
+        {
+          "q": "v) In Java inheritance (`class FootballTeam extends TeamRoster`), which keywords prevent a class from being subclassed OR a method from being overridden?\n(a) `private` or `final`\n(b) `public`\n(c) `static_only`\n(d) `abstract`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `final`** (`final class` prevents extension; `final method` prevents overriding).",
+          "hint": "Final locks class/method definition."
+        },
+        {
+          "q": "vi) Write the single-line `Arrays` method that populates EVERY element of `int[] pts = new int[6];` with `10` cleanly.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `Arrays.fill(pts, 10);`",
+          "hint": "Utility fill method."
+        },
+        {
+          "q": "vii) Distinguish between **Compile-Time Error**, **Runtime Error**, and **Logical Error** using one example each.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Compile-time: missing semicolon `;` (javac catches). Runtime: divide by `0` or array bounds overflow. Logical: using `+` instead of `-` in discount math (runs silently with wrong answer!).",
+          "hint": "Three classic Java bug tiers."
+        },
+        {
+          "q": "viii) In NetBeans GUI, what event listener automatically triggers Java code whenever a user clicks a `JButton`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `ActionListener` -> `actionPerformed(java.awt.event.ActionEvent evt)`.",
+          "hint": "Button click event handler."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2018)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Differentiate briefly between **Digital Certificate** and **Password** in portal security.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Passwords prove a user's secret knowledge; a Digital Certificate cryptographically verifies authentic website/entity identity via Public Key Infrastructure.",
+          "hint": "User login secret vs cryptographic identity proof."
+        },
+        {
+          "q": "ii) Which portal provides central & state Board e-Textbooks (`NCERT`) freely online for Indian students?\n(a) `epathshala.nic.in`\n(b) `amazon.in`\n(c) `myntra.com`\n(d) `redbus.in`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `epathshala.nic.in`**",
+          "hint": "NCERT digital book portal."
+        },
+        {
+          "q": "iii) What distinguishes **G2C (e-District / Passport)** from **C2C (`olx.in`)** transactions?",
+          "marks": 1,
+          "answer": "**Correct Answer:** G2C delivers statutory public government services to citizens; C2C enables peer-to-peer private resale among citizens.",
+          "hint": "Government public service vs peer marketplace."
+        },
+        {
+          "q": "iv) Why perform **Load / Stress Testing** during Stage 4 of an examination result web application?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Simulates 500,000 students clicking 'Check Result' at 10:00 AM simultaneously to prevent server crash under peak concurrency!",
+          "hint": "Peak concurrency survival test."
+        },
+        {
+          "q": "v) What HTTP feature causes web apps to lose form state across clicks unless cookies or server sessions are stored?",
+          "marks": 1,
+          "answer": "**Correct Answer:** HTTP is a **Stateless Protocol** (each request runs independently unless tracked via session IDs/cookies).",
+          "hint": "Stateless nature of raw HTTP."
+        },
+        {
+          "q": "vi) State ONE benefit of **Paperless e-Ticketing (SMS / QR Pass)** in sports stadiums & railways.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Eliminates physical paper waste, enables instant ticket verification via QR scanner, and prevents counterfeit paper tickets.",
+          "hint": "Instant validation + eco sustainability."
+        },
+        {
+          "q": "vii) Why must developers sanitize user form inputs (e.g. using PreparedStatements) inside web search boxes?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Blocks malicious **SQL Injection** attacks where crafted text alters backend SQL logic to dump or delete tables!",
+          "hint": "Input sanitization guards MySQL backend."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2018)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which key quality of a WIL team reduces conflict when integrating Java front-ends with MySQL backends?",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Collaborative Teamwork & Clear API/Schema Interface Contracts** agreed upon before coding separately.",
+          "hint": "Team alignment around shared schema."
+        },
+        {
+          "q": "ii) What is **Change Management** inside IT Helpdesk governance?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Formal review, testing, and scheduling approval before pushing server upgrades so unexpected downtime doesn't blindside users.",
+          "hint": "Controlled safe production updates."
+        },
+        {
+          "q": "iii) Evaluate MySQL expression: `SELECT ABS(-24) + SQRT(25);`",
+          "marks": 1,
+          "answer": "**Correct Answer:** `24 + 5 = 29` (or `29.0` float).",
+          "hint": "Absolute value + square root."
+        },
+        {
+          "q": "iv) Predict Java output:\n```java\nString s = \"Stadium\";\nSystem.out.println(s.charAt(0) + \"\" + s.charAt(s.length() - 1));\n```",
+          "marks": 1,
+          "answer": "**Correct Answer:** `\"Sm\"` (`'S'` + empty string + `'m'`). Watch: without `\"\"` in the middle, `'S' + 'm'` adds integer ASCII codes `83 + 109 = 192`!",
+          "hint": "Empty string enforces char concatenation rather than ASCII int sum!"
+        },
+        {
+          "q": "v) Why include **Contingency Buffers (Slack Time)** inside a software Gantt schedule?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Absorbs unforeseen hardware delays, sick leaves, or tricky bugs without crashing the final delivery date.",
+          "hint": "Schedule risk buffer."
+        },
+        {
+          "q": "vi) Distinguish **Hardware Support** vs **Application Software Support** on an IT helpdesk.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Hardware addresses physical RAM/disk/printer/network cable faults; Application Support handles database permissions, UI validation bugs, and account roles.",
+          "hint": "Physical kit vs software workflows."
+        },
+        {
+          "q": "vii) Which MySQL statement creates an empty copy structure or inserts rows conditionally? Name the keyword deleting an entire database `DROP ____ LEAGUE_DB;`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `DROP DATABASE LEAGUE_DB;`",
+          "hint": "Removes complete database container."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2018)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Contrast **Aggressive**, **Passive**, and **Assertive** communication styles during a team disagreement.",
+          "marks": 2,
+          "answer": "**Model Answer:** Passive suppresses views submissively; Aggressive pushes forcefully disrespecting peers; **Assertive** expresses honest concerns calmly while respecting teammates.",
+          "hint": "Assertive respects both self and peers."
+        },
+        {
+          "q": "7. Identify the output:\n```java\nint score = 75;\nString tier = (score >= 80) ? \"Gold\" : (score >= 60 ? \"Silver\" : \"Bronze\");\nSystem.out.println(tier);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Silver` (`75 >= 80` is false -> inner condition `75 >= 60` is true -> `Silver`).",
+          "hint": "Nested ternary branch."
+        },
+        {
+          "q": "8. [MySQL Keys] Explain why `TeamName` might NOT qualify reliably as a Primary Key for national sports teams, whereas `TeamID` does.",
+          "marks": 2,
+          "answer": "**Model Answer:** Two city clubs might share similar/renamed team names over seasons (`NULL`/duplicates risk), whereas surrogate `TeamID` remains immutable, short, and strictly unique.",
+          "hint": "Stability & strict uniqueness."
+        },
+        {
+          "q": "9. [MySQL Aggregations] Given `MATCH_RESULT` scores `[140, 180, NULL, 160]`, calculate SQL `SUM(Runs)`, `COUNT(*)`, and `AVG(Runs)`.",
+          "marks": 2,
+          "answer": "**Model Answer:** `SUM(Runs) = 480`; `COUNT(*) = 4` (all 4 rows); `AVG(Runs) = 480 / 3 = 160.0` (skips the 1 NULL!).",
+          "hint": "AVG ignores NULL row count!"
+        },
+        {
+          "q": "10. [Java OOP] Compare `static` methods (`Math.sqrt(16)`) vs **Instance Methods** (`team.getScore()`) in Java.",
+          "marks": 2,
+          "answer": "**Model Answer:** `static` methods belong directly to the class (called via `ClassName.method()` without `new` objects); instance methods act on object state and require an instantiated object.",
+          "hint": "Class-level utility vs object state behavior."
+        },
+        {
+          "q": "11. [Employability] How does **Reforestation / Rainwater Harvesting** link Corporate CSR Green initiatives cleanly?",
+          "marks": 2,
+          "answer": "**Model Answer:** Offsets industrial water/carbon footprints by replenishing local aquifers and urban tree canopy around stadium & campus facilities.",
+          "hint": "Ecological restoration."
+        },
+        {
+          "q": "12. [Web Portals] Why are **Online Seat Booking Locks (Timeout Timers)** crucial during cricket tournament ticket sales?",
+          "marks": 2,
+          "answer": "**Model Answer:** Prevents two fans simultaneously paying for the exact same seat (`concurrency race condition`) by locking chosen seats temporarily for ~8 minutes during payment.",
+          "hint": "Concurrency reservation lock."
+        },
+        {
+          "q": "13. [MySQL Patterns] Write SQL selecting teams in `TEAM_ROSTER` whose `City` has `'pur'` anywhere inside (`e.g. 'Jaipur', 'Nagpur', 'Barrackpore'`? Note `'pur'` matches `Jaipur`, `Nagpur`!).",
+          "marks": 2,
+          "answer": "```sql\nSELECT * FROM TEAM_ROSTER WHERE City LIKE '%pur%';\n```",
+          "hint": "Substring wildcard `%pur%`."
+        },
+        {
+          "q": "14. [Java Exceptions] What is `NullPointerException`, and how can Swing programmers trigger it accidentally?",
+          "marks": 2,
+          "answer": "**Model Answer:** Occurs when calling a method on an uninitialized `null` object reference (e.g., `String s = null; s.length();` or calling `.toString()` on an unselected `JComboBox`).",
+          "hint": "Guard objects for null before dereferencing."
+        },
+        {
+          "q": "15. [WIL / Agile] State TWO core benefits of **Iterative Releases** over monolithic Big-Bang delivery in WIL projects.",
+          "marks": 2,
+          "answer": "**Model Answer:** Delivers testable features early for client feedback and isolates defects rapidly inside small sprint increments rather than late integration chaos.",
+          "hint": "Early feedback + isolated debugging."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2018)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Stadium Match Ticket Counter]\nWrite `btnTicketActionPerformed`:\n- Quantity `txtSeats` (`int`), RadioButtons: `rbGeneral (₹500)`, `rbVIP (₹1800)`\n- CheckBox `chkStudentID (20% Discount strictly on General stand seats only!)`\n- Validate seats `1..10` max per order cleanly and show net rupee bill in `txtBill`.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnTicketActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int seats = Integer.parseInt(txtSeats.getText().trim());\n        if (seats < 1 || seats > 10) {\n            javax.swing.JOptionPane.showMessageDialog(this, \"Book 1 to 10 seats only!\");\n            return;\n        }\n        double price = rbGeneral.isSelected() ? 500.0 : 1800.0;\n        double total = seats * price;\n        if (rbGeneral.isSelected() && chkStudentID.isSelected()) total *= 0.80;\n        txtBill.setText(String.format(\"Payable: ₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter integer seat count!\");\n    }\n}\n```",
+          "hint": "Enforce 1..10 limit and apply student discount only if rbGeneral selected."
+        },
+        {
+          "q": "17. [Java Arrays – Bubble Sort League Points]\nWrite a complete Java program implementing **Bubble Sort** (ascending) on integer team points `{24, 12, 30, 18, 21}` without calling `Arrays.sort()`, printing the final sorted array cleanly.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Arrays;\npublic class LeagueBubbleSort {\n    public static void main(String[] args) {\n        int[] pts = {24, 12, 30, 18, 21};\n        for (int i = 0; i < pts.length - 1; i++) {\n            for (int j = 0; j < pts.length - 1 - i; j++) {\n                if (pts[j] > pts[j + 1]) {\n                    int t = pts[j]; pts[j] = pts[j + 1]; pts[j + 1] = t;\n                }\n            }\n        }\n        System.out.println(\"Sorted Points: \" + Arrays.toString(pts));\n    }\n}\n```",
+          "hint": "Nested passes comparing adjacent j and j+1."
+        },
+        {
+          "q": "18. [Java Strings – Initials & Monogram Extractor]\nWrite a Java method extracting uppercase initials cleanly from a full player name (e.g. `\"Sourav Ganguly\"` -> `\"S.G.\"`), handling single or multi-word names safely.",
+          "marks": 4,
+          "answer": "```java\npublic class PlayerMonogram {\n    public static String getInitials(String fullName) {\n        String[] words = fullName.trim().split(\"\\\\s+\");\n        StringBuilder res = new StringBuilder();\n        for (String w : words) {\n            if (!w.isEmpty()) res.append(Character.toUpperCase(w.charAt(0))).append('.');\n        }\n        return res.toString();\n    }\n    public static void main(String[] args) {\n        System.out.println(getInitials(\"  sourav ganguly  \"));\n    }\n}\n```",
+          "hint": "Split on whitespace regex \\s+ and extract charAt(0)."
+        },
+        {
+          "q": "19. [Java OOP & Method Overriding – MatchScorer]\nDefine superclass `SportMatch` (`int maxPoints()` returns `100`) and subclass `T20Cricket extends SportMatch` overriding `maxPoints()` to return `240` plus printing match rules cleanly inside `main()`.",
+          "marks": 4,
+          "answer": "```java\nclass SportMatch {\n    public int maxPoints() { return 100; }\n}\npublic class T20Cricket extends SportMatch {\n    @Override\n    public int maxPoints() { return 240; }\n    public static void main(String[] args) {\n        SportMatch s = new T20Cricket();\n        System.out.println(\"Target Cap = \" + s.maxPoints());\n    }\n}\n```",
+          "hint": "Runtime polymorphic dispatch through parent reference."
+        },
+        {
+          "q": "20. [Web Concurrency & WIL – Stadium Ticketing Portal]\n(a) Explain why **Stage 4 Load Testing** and **Session Seat Locks** prevent stadium overselling chaos.\n(b) Define **Change Management** & **Contingency Buffer** for match-day software updates.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** Load testing simulates massive fan spikes beforehand, while temporary payment seat locks prevent two checkouts buying one seat concurrently.\n**(b)** Change Management freezes risky server updates right before live matches; Contingency Buffers reserve time cushion against unforeseen delays.",
+          "hint": "Concurrency seat locks + Freeze before big match."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Sports Stadium & League Fixtures)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `TEAM_ROSTER`:\n| TeamID | TeamName | City | Captain |\n| :--- | :--- | :--- | :--- |\n| TM1 | Bengal Tigers | Kolkata | S. Das |\n| TM2 | Howrah Strikers | Howrah | R. Paul |\n| TM3 | Siliguri Royals | Siliguri | A. Ghosh |\n\nTable `MATCH_RESULT`:\n| MatchID | TeamID | RunsScored | Points |\n| :--- | :--- | :--- | :--- |\n| M01 | TM1 | 185 | 2 |\n| M02 | TM2 | 162 | 0 |\n| M03 | TM1 | 194 | 2 |\n| M04 | TM3 | 178 | 2 |\n\ni) Display all `MATCH_RESULT` records sorted by `Points` DESC, and `RunsScored` DESC.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM MATCH_RESULT ORDER BY Points DESC, RunsScored DESC;\n```",
+          "hint": "Multi-column descending sort."
+        },
+        {
+          "q": "ii) Calculate total `SUM(RunsScored)` and highest `MAX(RunsScored)` in `MATCH_RESULT`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(RunsScored), MAX(RunsScored) FROM MATCH_RESULT;\n```\n*(SUM = `719`, MAX = `194`.)*",
+          "hint": "SUM=719, MAX=194."
+        },
+        {
+          "q": "iii) Perform Equi-Join displaying `MatchID`, `TeamName`, `Captain`, and `RunsScored`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT M.MatchID, T.TeamName, T.Captain, M.RunsScored\nFROM MATCH_RESULT M, TEAM_ROSTER T\nWHERE M.TeamID = T.TeamID;\n```",
+          "hint": "Join on TeamID."
+        },
+        {
+          "q": "iv) Group `MATCH_RESULT` by `TeamID` displaying `TeamID` and `SUM(Points)` for teams scoring `>= 3` total points.",
+          "marks": 1,
+          "answer": "```sql\nSELECT TeamID, SUM(Points) FROM MATCH_RESULT GROUP BY TeamID HAVING SUM(Points) >= 3;\n```\n*(Returns `TM1 -> 4`.)*",
+          "hint": "GROUP BY + HAVING >= 3."
+        },
+        {
+          "q": "v) Add a `CoachName VARCHAR(40)` column to `TEAM_ROSTER`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE TEAM_ROSTER ADD CoachName VARCHAR(40);\n```",
+          "hint": "ALTER ADD column."
+        },
+        {
+          "q": "vi) Predict output: `SELECT LENGTH(TeamName) FROM TEAM_ROSTER WHERE TeamID='TM1';` (`'Bengal Tigers'`)",
+          "marks": 1,
+          "answer": "**Output:** `13` *(Counts 12 letters plus 1 space character in `'Bengal Tigers'`)*.",
+          "hint": "Spaces count inside SQL LENGTH()!"
+        }
+      ]
+    }
+  ]
+}

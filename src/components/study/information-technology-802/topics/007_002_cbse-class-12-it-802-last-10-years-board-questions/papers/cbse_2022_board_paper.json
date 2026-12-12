@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2022-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2022 Board Question Paper with Answers (University Entrance & Hostel Portal)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (University Entrance & Hostel Portal), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2022)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which type of sentence expresses sudden strong emotion such as `\"Alas! The server crashed right before backup!\"`?\n(a) Assertive\n(b) Interrogative\n(c) Exclamatory\n(d) Imperative",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Exclamatory**",
+          "hint": "Ends with exclamation mark conveying surprise/emotion."
+        },
+        {
+          "q": "ii) Which emotional skill involves recognizing your own triggers (anger, impatience) before speaking to an upset customer?\n(a) Self-Awareness & Emotional Intelligence\n(b) Physical Agility\n(c) Syntax Parsing\n(d) Data Compression",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Self-Awareness & Emotional Intelligence**",
+          "hint": "Knowing and regulating inner emotions."
+        },
+        {
+          "q": "iii) In LibreOffice Impress, what keyboard shortcut launches a full-screen slide show starting strictly from the **current slide**?\n(a) `F5`\n(b) `Shift + F5`\n(c) `Ctrl + S`\n(d) `Alt + F4`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `Shift + F5`** (`F5` starts from Slide 1).",
+          "hint": "Shift modifies Slide Show start."
+        },
+        {
+          "q": "iv) Differentiate between **Wage Employment** and **Self-Employment (Entrepreneurship)** in one line.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Wage employees work for an employer for fixed salary; Entrepreneurs create and own ventures accepting both financial profit and risk.",
+          "hint": "Salary earner vs venture founder."
+        },
+        {
+          "q": "v) What toxic heavy metals in discarded CRT monitors and motherboards justify formal e-waste recycling?\n(a) Lead, Mercury, and Cadmium\n(b) Sodium and Oxygen only\n(c) Nitrogen gas\n(d) Distilled water",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Lead, Mercury, and Cadmium**",
+          "hint": "Hazardous electronics toxins leaching into groundwater."
+        },
+        {
+          "q": "vi) Name the **7 Cs** principle violated if a helpdesk email takes 4 paragraphs to tell a user simply to restart Wi-Fi.\n(a) Conciseness\n(b) Courteousness\n(c) Completeness\n(d) Correctness",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Conciseness**",
+          "hint": "Communicating crisply without wordy fluff."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2022)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In relational terminology, what does **Domain** specify for an attribute column?",
+          "marks": 1,
+          "answer": "**Correct Answer:** The set of all legal permissible values an attribute may take (e.g., Grade ∈ `{'A', 'B', 'C', 'D'}` or Fee > 0).",
+          "hint": "Permissible value pool of column."
+        },
+        {
+          "q": "ii) Which SQL command adds a `UNIQUE` constraint or new column `Mobile CHAR(10)` to an already existing table `STUDENT_ADMIT`?\n(a) `MODIFY TABLE`\n(b) `ALTER TABLE STUDENT_ADMIT ADD Mobile CHAR(10);`\n(c) `UPDATE STUDENT_ADMIT ADD ...`\n(d) `CREATE COLUMN`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ALTER TABLE STUDENT_ADMIT ADD Mobile CHAR(10);`**",
+          "hint": "DDL column addition."
+        },
+        {
+          "q": "iii) Predict output: `SELECT SUBSTR('UNIVERSITY', 4, 4);` in 1-based MySQL indexing.\n(a) `'VERS'`\n(b) `'IVER'`\n(c) `'RSIT'`\n(d) `'UNIV'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'VERS'`** (`1:U, 2:N, 3:I, 4:V, 5:E, 6:R, 7:S` -> 4 chars starting position 4 = `'VERS'`).",
+          "hint": "MySQL SUBSTR uses 1-based indexing!"
+        },
+        {
+          "q": "iv) Which SQL join retains ONLY rows matching identical values across a specified equality column condition (`T1.BlockID = T2.BlockID`)?\n(a) Cartesian Join\n(b) Equi-Join / Inner Join\n(c) Self Cross Join\n(d) Union",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Equi-Join / Inner Join**",
+          "hint": "Matches parent-child foreign key pairs."
+        },
+        {
+          "q": "v) Can a single relational table contain MORE THAN ONE `PRIMARY KEY` constraint?\n(a) No — at most ONE Primary Key (though that one key may span composite columns)\n(b) Yes — up to 5 Primary Keys per table\n(c) Yes — one per row\n(d) Only in DDL updates",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) No — at most ONE Primary Key (though that one key may span composite columns)**",
+          "hint": "Single primary key per table rule."
+        },
+        {
+          "q": "vi) What result does `SELECT AVG(MessFee)` produce on rows `[2000, NULL, 4000]` in MySQL?\n(a) `2000`\n(b) `3000`\n(c) `NULL`\n(d) `Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `3000`** (`(2000 + 4000) / 2 = 3000`; SQL aggregates automatically skip `NULL` rows!).",
+          "hint": "Divides sum by 2 non-NULL rows!"
+        },
+        {
+          "q": "vii) Write the SQL pattern using `LIKE` matching hostel names containing `'North'` anywhere inside the string.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `WHERE BlockName LIKE '%North%'`.",
+          "hint": "Surrounding `%` matches substring anywhere."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2022)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Compare primitive data type `int` (4 bytes) vs `long` (8 bytes) regarding integer range limits.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `int` stores ~±2.14 billion (32-bit signed); `long` stores massive 64-bit integers (append `L` literal suffix like `9876543210L`).",
+          "hint": "32-bit vs 64-bit signed integer."
+        },
+        {
+          "q": "ii) Trace the `for` loop count:\n```java\nfor (int i = 20; i > 0; i -= 6) {\n    System.out.print(i + \" \");\n}\n```",
+          "marks": 1,
+          "answer": "**Correct Answer:** `20 14 8 2 ` (Executes 4 times; stops when `i` becomes `-4 <= 0`).",
+          "hint": "Track decrements cleanly: 20, 14, 8, 2."
+        },
+        {
+          "q": "iii) State the key difference between a Java `abstract class` and an `interface` (classic OOP rule).",
+          "marks": 1,
+          "answer": "**Correct Answer:** A class can `extends` only ONE abstract class (supporting concrete state + constructors), whereas a class can `implements` MULTIPLE interfaces simultaneously (multiple inheritance of behavior).",
+          "hint": "Single class extension vs multi-interface implementation."
+        },
+        {
+          "q": "iv) What does `\"Student\".concat(\"Portal\").length()` evaluate to in Java?\n(a) `13`\n(b) `12`\n(c) `7`\n(d) `6`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `13`** (`\"StudentPortal\"` has 7 + 6 = 13 characters; note `.length()` uses parentheses on Strings!).",
+          "hint": "String length() uses parens; array length doesn't!"
+        },
+        {
+          "q": "v) What is an **Unchecked (Runtime) Exception** vs **Checked Exception** in Java?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Checked exceptions (`IOException`, `SQLException`) MUST be caught or declared via `throws` at compile time; Unchecked exceptions (`ArithmeticException`, `NullPointerException`) derive from `RuntimeException` and occur at runtime.",
+          "hint": "Compile-enforced vs RuntimeException."
+        },
+        {
+          "q": "vi) Predict output if `Arrays.binarySearch(new int[]{10, 20, 30, 40}, 30)` executes.\n(a) `2`\n(b) `3`\n(c) `30`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (`30` sits at 0-based index `2`).",
+          "hint": "Returns matching 0-based index."
+        },
+        {
+          "q": "vii) In NetBeans Swing GUI, how do you programmatically mark a CheckBox `chkHostel` as unchecked?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `chkHostel.setSelected(false);` (and check state via `chkHostel.isSelected()`).",
+          "hint": "Boolean setter/getter."
+        },
+        {
+          "q": "viii) What does `this` keyword refer to inside a Java class constructor or setter method?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Explicit reference to the **current active object instance**, commonly disambiguating field `this.roll = roll;` from local parameter `roll`.",
+          "hint": "Current instance self-reference."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2022)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Identify the **C2C (Consumer-to-Consumer)** marketplace example among:\n(a) `olx.in` / `ebay.com`\n(b) `uidai.gov.in`\n(c) `alibaba.com` bulk factory\n(d) `icicibank.com`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `olx.in` / `ebay.com`**",
+          "hint": "Individual citizen selling directly to peer citizen."
+        },
+        {
+          "q": "ii) Which portal manages India's 12-digit **Aadhaar** biometric identity updates and e-Aadhaar downloads?\n(a) `uidai.gov.in`\n(b) `indiapost.gov.in`\n(c) `zomato.com`\n(d) `udemy.com`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `uidai.gov.in`**",
+          "hint": "Unique Identification Authority of India."
+        },
+        {
+          "q": "iii) State ONE key economic advantage of e-Business for a Barrackpore craft seller over a purely physical storefront.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Gains 24x7 pan-India/global storefront reach at tiny overhead without renting expensive city-center showrooms.",
+          "hint": "Lower fixed overhead + wider reach."
+        },
+        {
+          "q": "iv) What does **Digital Signature / SSL Certificate** guarantee to a student filling a university entrance payment form?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Authenticates the genuine server identity (issued by a trusted Certificate Authority) and encrypts card data cleanly.",
+          "hint": "Identity + Transit Encryption."
+        },
+        {
+          "q": "v) Define **Client-Side Validation** vs **Server-Side Validation** in Web Forms.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Client-side checks quick empty/format errors instantly inside browser JavaScript; Server-side re-verifies business rules & prevents malicious bypasses inside backend Java/DB code.",
+          "hint": "UX speed vs Security guarantee."
+        },
+        {
+          "q": "vi) During Stage 4 of developing a Hostel Allotment App, what is **Beta Testing / UAT (User Acceptance Testing)**?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Allowing a sample group of real students & wardens to test live workflows and spot usability bugs prior to campus-wide rollout.",
+          "hint": "Real-user pre-launch verification."
+        },
+        {
+          "q": "vii) Name TWO popular modern Web Browsers used to access e-Governance web apps.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Mozilla Firefox, Google Chrome, Microsoft Edge, Apple Safari, or Opera.",
+          "hint": "Standard client web browsers."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2022)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which ticket priority (**P1 Critical / P2 High / P3 Low**) should a helpdesk assign if the ENTIRE university admission server goes offline during exam registration?",
+          "marks": 1,
+          "answer": "**Correct Answer:** **P1 – Critical / Urgent** (widespread business-stopping outage affecting hundreds simultaneously).",
+          "hint": "Impact × Urgency prioritization."
+        },
+        {
+          "q": "ii) Differentiate **Verification** vs **Validation** in IT Project Testing briefly.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Verification** checks 'Are we building the product right?' (specs/code audits); **Validation** checks 'Are we building the right product?' (live user acceptance testing).",
+          "hint": "Spec conformance vs real user fit."
+        },
+        {
+          "q": "iii) In MySQL `SELECT ... FROM STUDENT_ADMIT`, why is `LIKE '%Sharma'` NOT identical to `= 'Sharma'`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `= 'Sharma'` matches exact `'Sharma'` only; `LIKE '%Sharma'` matches `'Ananya Sharma'`, `'Rahul Sharma'`, and `'Sharma'`!",
+          "hint": "Wildcard suffix matching."
+        },
+        {
+          "q": "iv) In Java Strings, what does `\"Hostel-A\".toUpperCase().equals(\"HOSTEL-A\")` return?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` cleanly (`\"HOSTEL-A\".equals(\"HOSTEL-A\")`).",
+          "hint": "Case-normalized string comparison."
+        },
+        {
+          "q": "v) Name TWO interpersonal soft skills vital for a **Domestic IT Helpdesk Assistant** dealing with non-technical callers.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Patience / active listening without interrupting, and translating technical jargon cleanly into simple step-by-step instructions.",
+          "hint": "Empathy + clear plain instructions."
+        },
+        {
+          "q": "vi) What risk arises if only ONE team member knows all MySQL backup scripts inside an internship project (`Single Point of Failure`)?",
+          "marks": 1,
+          "answer": "**Correct Answer:** If that person falls sick or leaves, daily operations stall completely! Prevent via cross-training and shared runbooks.",
+          "hint": "Bus factor / knowledge sharing."
+        },
+        {
+          "q": "vii) In Java OOP, why mark sensitive class balances `private double balance;` instead of `public`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Forces deposits/withdrawals through validating methods so external callers cannot illegally set `balance = -50000;` directly!",
+          "hint": "Enforces invariant validation."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2022)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Name and briefly explain any TWO of the **7 Cs of Effective Communication**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. **Conciseness:** Express full meaning cleanly without redundant fluff.\n2. **Completeness:** Include all necessary facts (`HostelID`, due date, fee amount) so readers take action without follow-up questions.",
+          "hint": "Crisp & complete facts."
+        },
+        {
+          "q": "7. Convert the following `while` loop into a clean `for` loop:\n```java\nint r = 10, tot = 0;\nwhile (r >= 2) {\n    tot += r;\n    r -= 2;\n}\n```",
+          "marks": 2,
+          "answer": "```java\nint tot = 0;\nfor (int r = 10; r >= 2; r -= 2) {\n    tot += r;\n}\n```",
+          "hint": "Pack init, condition, update inside for header."
+        },
+        {
+          "q": "8. [MySQL DDL] Compare `TRUNCATE TABLE TEMP_ROOM;` vs `DELETE FROM TEMP_ROOM WHERE Block = 'East';`.",
+          "marks": 2,
+          "answer": "**Model Answer:** `TRUNCATE` is DDL that wipes ALL rows instantly resetting auto-increment without filtering; `DELETE ... WHERE` is DML removing selective rows cleanly via conditions.",
+          "hint": "Full fast DDL wipe vs selective DML delete."
+        },
+        {
+          "q": "9. [MySQL Queries] Write a SQL query selecting all students from `STUDENT_ADMIT` whose `Name` has `'a'` as the **second letter** (`e.g. 'Ramesh', 'Kavita'`).",
+          "marks": 2,
+          "answer": "```sql\nSELECT * FROM STUDENT_ADMIT WHERE Name LIKE '_a%';\n```",
+          "hint": "One underscore + 'a' + '%'."
+        },
+        {
+          "q": "10. Trace Java array output:\n```java\nint[] scores = {8, 3, 11, 5};\njava.util.Arrays.sort(scores);\nSystem.out.println(scores[1] + \"-\" + java.util.Arrays.binarySearch(scores, 11));\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `5-3`\n**Trace:** Sorted = `{3, 5, 8, 11}` -> `scores[1] = 5`; `11` sits at sorted index `3`.",
+          "hint": "Sort yields {3,5,8,11}."
+        },
+        {
+          "q": "11. [Employability] Give TWO examples of how an Educational Campus saves power under **ICT Green Practices**.",
+          "marks": 2,
+          "answer": "**Model Answer:** Enabling auto-sleep / dark screens on inactive lab PCs and replacing legacy desktop towers with energy-efficient thin-clients or laptops.",
+          "hint": "Sleep policies + energy-efficient hardware."
+        },
+        {
+          "q": "12. [Web Portals] Distinguish **B2B** vs **C2C** e-Commerce models with one genuine Indian example each.",
+          "marks": 2,
+          "answer": "**Model Answer:** **B2B** (`IndiaMART`, bulk wholesale supply to hostel mess); **C2C** (`OLX`, graduating students reselling used bicycles/textbooks directly to incoming freshmen).",
+          "hint": "Business-to-Business vs Consumer-to-Consumer."
+        },
+        {
+          "q": "13. [MySQL Aggregates] State the rule governing non-aggregated columns inside a `SELECT` list containing `GROUP BY BlockID`.",
+          "marks": 2,
+          "answer": "**Model Answer:** Every column in `SELECT` that is NOT wrapped inside an aggregate (`COUNT`, `SUM`, `AVG`, `MAX`, `MIN`) must appear in the `GROUP BY` clause.",
+          "hint": "Standard SQL grouping consistency rule."
+        },
+        {
+          "q": "14. [Java OOP] Differentiate **Default (No-Arg) Constructor** vs **Parameterized Constructor** with one short code snippet.",
+          "marks": 2,
+          "answer": "**Model Answer:** Default constructor (`Student() {}`) initializes objects to standard defaults; Parameterized (`Student(int r, String n)`) initializes custom attributes upon `new` creation.",
+          "hint": "No arguments vs customized initialization arguments."
+        },
+        {
+          "q": "15. [WIL / DMA] Why is **Scope Baseline Sign-off** vital before starting Stage 3 coding in a University Hostel project?",
+          "marks": 2,
+          "answer": "**Model Answer:** Establishes agreed features upfront so last-minute unapproved additions (**Scope Creep**) cannot silently derail hostel allotment deadlines.",
+          "hint": "Prevents unauthorized scope creep."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2022)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Hostel Mess Subscription Calculator]\nDesign `btnMessFeeActionPerformed`:\n- Months text field `txtMonths` (`int`)\n- RadioButtons: `rbVeg (₹2800/month)`, `rbNonVeg (₹3600/month)`\n- CheckBox: `chkLaundry (₹450/month extra)`\n- Apply `10%` annual discount automatically if `months >= 10`! Display formatted rupee output inside `txtTotal` with error checks.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnMessFeeActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int months = Integer.parseInt(txtMonths.getText().trim());\n        if (months <= 0 || months > 12) {\n            javax.swing.JOptionPane.showMessageDialog(this, \"Months must be 1 to 12!\");\n            return;\n        }\n        double monthly = rbVeg.isSelected() ? 2800.0 : 3600.0;\n        if (chkLaundry.isSelected()) monthly += 450.0;\n        double total = monthly * months;\n        if (months >= 10) total *= 0.90;\n        txtTotal.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException e) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter integer months!\");\n    }\n}\n```",
+          "hint": "Compute monthly sum * months, apply 10% concession when >= 10."
+        },
+        {
+          "q": "17. [Java String Manipulation – Hostel Code Formatter & Vowel Count]\nWrite a Java program accepting a student's name via `Scanner`, counting total **vowels (`a, e, i, o, u`)** case-insensitively, and printing the string reversed using `StringBuffer`.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class VowelReverse {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter Name: \");\n        String name = sc.nextLine().trim(), lower = name.toLowerCase();\n        int v = 0;\n        for (int i = 0; i < lower.length(); i++) {\n            char c = lower.charAt(i);\n            if (c=='a' || c=='e' || c=='i' || c=='o' || c=='u') v++;\n        }\n        System.out.println(\"Vowels = \" + v + \" | Reversed = \" + new StringBuffer(name).reverse());\n        sc.close();\n    }\n}\n```",
+          "hint": "Lowercase check avoids duplicate uppercase checks; StringBuffer reverses cleanly."
+        },
+        {
+          "q": "18. [Java 2D Arrays – Block Electricity Meter Reading]\nWrite a Java program holding a `2×3` integer array `units = {{120, 145, 110}, {200, 185, 215}}` representing 2 hostel blocks across 3 months. Compute and print the total units consumed per block row.",
+          "marks": 4,
+          "answer": "```java\npublic class BlockElectricity {\n    public static void main(String[] args) {\n        int[][] units = {{120, 145, 110}, {200, 185, 215}};\n        for (int r = 0; r < units.length; r++) {\n            int rowSum = 0;\n            for (int c = 0; c < units[r].length; c++) rowSum += units[r][c];\n            System.out.println(\"Block \" + (r + 1) + \" Total = \" + rowSum + \" kWh\");\n        }\n    }\n}\n```",
+          "hint": "Nested loop over row and column indices."
+        },
+        {
+          "q": "19. [Java OOP Abstract Class – ScholarshipPolicy]\nWrite an `abstract class HostelWaiver` with an abstract method `double discountPct()`, extended by `MeritWaiver` (returns `50.0`) and `SportsWaiver` (returns `25.0`). Print fee waiver amounts on `₹20000` inside `main()`.",
+          "marks": 4,
+          "answer": "```java\nabstract class HostelWaiver {\n    abstract double discountPct();\n    public void printNetFee(double base) {\n        System.out.println(\"Payable Fee = ₹ \" + (base * (1.0 - discountPct() / 100.0)));\n    }\n}\nclass MeritWaiver extends HostelWaiver { double discountPct() { return 50.0; } }\nclass SportsWaiver extends HostelWaiver { double discountPct() { return 25.0; } }\npublic class WaiverDemo {\n    public static void main(String[] args) {\n        new MeritWaiver().printNetFee(20000);\n        new SportsWaiver().printNetFee(20000);\n    }\n}\n```",
+          "hint": "Abstract template pattern combining concrete base calculation + subclass discount."
+        },
+        {
+          "q": "20. [WIL & Online Safety – University Admission Portal]\n(a) Classify Ticket Priority (**P1 / P2 / P3**) cleanly for: (i) Hostel server down on allotment morning, (ii) Single student's room printer jam.\n(b) Contrast **Client-Side JavaScript check** vs **Server-Side Java/SQL check** before storing marks.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** (i) Server down = **P1 Critical** (entire campus blocked); (ii) Single printer jam = **P3 Low / P2 Localized**.\n**(b)** Client-side gives fast instant form feedback inside browser; Server-side re-validates cleanly on backend so attackers bypassing browser JS cannot corrupt database records.",
+          "hint": "P1 vs P3 prioritization + dual-layer validation."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (University Entrance & Hostel Portal)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `HOSTEL_BLOCK`:\n| BlockID | BlockName | Capacity | MessFee |\n| :--- | :--- | :--- | :--- |\n| HB1 | Tagore Wing | 120 | 3200 |\n| HB2 | Vivekananda Wing | 150 | 3500 |\n| HB3 | Sarojini Wing | 100 | 3000 |\n\nTable `STUDENT_ADMIT`:\n| RollID | BlockID | StudentName | City |\n| :--- | :--- | :--- | :--- |\n| 101 | HB1 | Debangshu | Barrackpore |\n| 102 | HB2 | Swadeep | Naihati |\n| 103 | HB1 | Tuhina | Kolkata |\n| 104 | HB3 | Mahima | Ichapur |\n\ni) Display blocks with `Capacity BETWEEN 100 AND 130` from `HOSTEL_BLOCK`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM HOSTEL_BLOCK WHERE Capacity BETWEEN 100 AND 130;\n```",
+          "hint": "Inclusive BETWEEN range."
+        },
+        {
+          "q": "ii) Find total student capacity `SUM(Capacity)` across all blocks.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Capacity) FROM HOSTEL_BLOCK;\n```\n*(Returns `370`.)*",
+          "hint": "Sum of Capacity column."
+        },
+        {
+          "q": "iii) Perform Equi-Join listing `StudentName`, `BlockName`, and `MessFee` for students from `'Barrackpore'` or `'Kolkata'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT S.StudentName, H.BlockName, H.MessFee\nFROM STUDENT_ADMIT S, HOSTEL_BLOCK H\nWHERE S.BlockID = H.BlockID AND S.City IN ('Barrackpore', 'Kolkata');\n```",
+          "hint": "Join + IN list."
+        },
+        {
+          "q": "iv) Count how many admitted students stay in each `BlockID`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT BlockID, COUNT(*) FROM STUDENT_ADMIT GROUP BY BlockID;\n```",
+          "hint": "GROUP BY BlockID."
+        },
+        {
+          "q": "v) Add a `NOT NULL` column `WardenPhone CHAR(10)` with default `'0000000000'` to `HOSTEL_BLOCK`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE HOSTEL_BLOCK ADD WardenPhone CHAR(10) NOT NULL DEFAULT '0000000000';\n```",
+          "hint": "ALTER ADD with constraint & default."
+        },
+        {
+          "q": "vi) Predict output: `SELECT LEFT(BlockName, 6) FROM HOSTEL_BLOCK WHERE BlockID = 'HB1';` and name the Foreign Key of `STUDENT_ADMIT`.",
+          "marks": 1,
+          "answer": "**Output:** `'Tagore'` | **Foreign Key:** `BlockID`.",
+          "hint": "Substring left 6 + FK."
+        }
+      ]
+    }
+  ]
+}

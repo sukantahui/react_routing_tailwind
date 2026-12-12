@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2023-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2023 Board Question Paper with Answers (Airport Flight Dispatch & Boarding)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (Airport Flight Dispatch & Boarding), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2023)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In English grammar parts of speech, words like `'Quickly'`, `'Carefully'`, and `'Online'` when modifying verbs are called:\n(a) Pronouns\n(b) Adverbs\n(c) Interjections\n(d) Conjunctions",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Adverbs**",
+          "hint": "Modifies how/when/where an action happens."
+        },
+        {
+          "q": "ii) Distinguish briefly between **Eustress** and **Distress** in Self-Management skills.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Eustress** is positive motivating stress before an exam/deadline that sharpens focus; **Distress** is overwhelming negative anxiety harming health and productivity.",
+          "hint": "Good stress vs harmful stress."
+        },
+        {
+          "q": "iii) Which file extension is created by default when saving a spreadsheet in LibreOffice Calc?\n(a) `.odt`\n(b) `.ods`\n(c) `.odp`\n(d) `.exe`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `.ods` (OpenDocument Spreadsheet)**\n\n(`.odt` = Writer text document; `.odp` = Impress presentation.)",
+          "hint": "S for Spreadsheet."
+        },
+        {
+          "q": "iv) What risk-handling strategy does an entrepreneur apply when starting with a low-budget Minimum Viable Product (MVP) before scaling?\n(a) Reckless Gambling\n(b) Calculated Risk-Taking\n(c) Avoidance\n(d) Monopoly Pricing",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Calculated Risk-Taking**",
+          "hint": "Testing market feasibility before full capital commitment."
+        },
+        {
+          "q": "v) How does double-sided (duplex) printing contribute to Green Skills in corporate offices?\n(a) Cuts paper pulp demand, deforestation, and energy consumption by nearly 50%\n(b) Uses more toner intentionally\n(c) Doubles e-waste\n(d) Slows servers down",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Cuts paper pulp demand, deforestation, and energy consumption by nearly 50%**",
+          "hint": "Paper conservation practice."
+        },
+        {
+          "q": "vi) Which listening attitude matches **Receiving** in active listening?\n(a) Checking phone notifications while client speaks\n(b) Putting distractions away and paying undivided attention\n(c) Finishing the caller's sentence\n(d) Arguing immediately",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Putting distractions away and paying undivided attention**",
+          "hint": "First step of active listening."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2023)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Define **Alternate Key** cleanly with respect to Candidate Keys.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Alternate Keys are all Candidate Keys that were NOT selected as the table's single Primary Key (`Alternate = Candidate - Primary`).",
+          "hint": "Backup unique keys."
+        },
+        {
+          "q": "ii) Which MySQL datatype stores fractional currency like `99999.95` most accurately without binary floating-point rounding drift?\n(a) `DECIMAL(7, 2)`\n(b) `FLOAT`\n(c) `INT(7)`\n(d) `CHAR(7)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `DECIMAL(7, 2)`** (7 total digits, 2 after decimal).",
+          "hint": "Exact fixed-point financial type."
+        },
+        {
+          "q": "iii) What does `SELECT LENGTH('Helpdesk');` return in MySQL?\n(a) `7`\n(b) `8`\n(c) `9`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `8`** (`H-e-l-p-d-e-s-k` = 8 characters).",
+          "hint": "Counts string byte/character count."
+        },
+        {
+          "q": "iv) Which SQL statement removes ONLY row `TicketID = 402` from table `PASSENGER_MANIFEST` without deleting other passengers?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `DELETE FROM PASSENGER_MANIFEST WHERE TicketID = 402;`",
+          "hint": "DML filtered deletion."
+        },
+        {
+          "q": "v) Compare `WHERE Age BETWEEN 18 AND 25` vs `WHERE Age >= 18 AND Age <= 25` in MySQL.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Identical! `BETWEEN` is strictly **inclusive** of both lower bound `18` and upper bound `25`.",
+          "hint": "Inclusive endpoints."
+        },
+        {
+          "q": "vi) What does `SELECT MAX(Fare) - MIN(Fare) FROM FLIGHT_ROUTE;` compute in a single SQL expression?",
+          "marks": 1,
+          "answer": "**Correct Answer:** The statistical **Range** (difference between highest and lowest flight ticket fares).",
+          "hint": "Difference of extremes."
+        },
+        {
+          "q": "vii) Name the clause used in MySQL immediately after `GROUP BY Airline` to return only airlines operating **more than 4 flights**.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `HAVING COUNT(*) > 4`.",
+          "hint": "Post-group aggregate filter."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2023)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Which bytecode compiler command translates `FlightApp.java` into `FlightApp.class`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `javac FlightApp.java` (`javac` compiles source; `java` runs bytecode).",
+          "hint": "`javac` compiles; `java` launches JVM."
+        },
+        {
+          "q": "ii) Evaluate Java expression: `boolean b = (10 > 5) && !(4 == 4);`\n(a) `true`\n(b) `false`\n(c) Compilation Error\n(d) `1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `false`** (`true && !(true)` -> `true && false` -> `false`).",
+          "hint": "Logical NOT flips `true` to `false`."
+        },
+        {
+          "q": "iii) Contrast `break;` vs `continue;` inside a Java `for` loop.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `break;` terminates the entire enclosing loop immediately; `continue;` skips ONLY remaining statements in the current iteration and jumps to the next step/update.",
+          "hint": "Exit whole loop vs skip current iteration."
+        },
+        {
+          "q": "iv) Can a Java **Constructor** specify a return type such as `void` or `int`?\n(a) No — constructors have exact class name and NO return type (not even `void`)\n(b) Yes — always `void`\n(c) Must return `int`\n(d) Only if `static`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) No — constructors have exact class name and NO return type (not even `void`)** (Adding `void` turns it into a normal method!).",
+          "hint": "No return type permitted on constructors."
+        },
+        {
+          "q": "v) Write ONE Java statement importing ALL utility classes (`Scanner`, `Arrays`, `ArrayList`) cleanly.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `import java.util.*;`",
+          "hint": "Wildcard package import."
+        },
+        {
+          "q": "vi) Predict console output:\n```java\nint[] a = {3, 6, 9, 12};\nSystem.out.println(a.length + a[2]);\n```\n(a) `13`\n(b) `10`\n(c) `15`\n(d) `12`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `13`** (`a.length = 4`, `a[2] = 9` -> `4 + 9 = 13`).",
+          "hint": "Array length property (no parens!) + 0-indexed element 2."
+        },
+        {
+          "q": "vii) Which `Thread` lifecycle state occurs immediately after calling `Thread.sleep(2000);`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Timed Waiting / Blocked (Sleeping)** state for 2000 milliseconds before returning to Runnable.",
+          "hint": "Temporarily pauses current thread cleanly."
+        },
+        {
+          "q": "viii) What Swing method extracts the currently typed String from a text input box named `txtGate`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `txtGate.getText()` (Note: `.trim()` is commonly chained afterward to strip spaces).",
+          "hint": "Swing getter method."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2023)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which e-Governance model connects two distinct government departments digitally (e.g., Central Income Tax syncing data with State Transport Registry)?\n(a) G2C\n(b) G2G (Government-to-Government)\n(c) B2C\n(d) C2C",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) G2G (Government-to-Government)**",
+          "hint": "Inter-department government sharing."
+        },
+        {
+          "q": "ii) Give ONE reason e-Commerce portals warn customers strictly during peak festival sales (Big Billion Days / Puja Offers).",
+          "marks": 1,
+          "answer": "**Correct Answer:** Sudden **Traffic Spikes** overload unprepared web/database servers causing timeouts unless load-balanced cleanly.",
+          "hint": "High concurrency peak server crashes."
+        },
+        {
+          "q": "iii) What distinguishes **Internet** vs **Intranet** in an airline ticketing & crew scheduling enterprise?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Public passenger booking runs over the global **Internet**; internal crew rosters & aircraft logs run inside a private password-gated **Intranet**.",
+          "hint": "Public network vs private enterprise network."
+        },
+        {
+          "q": "iv) Name the Government of India portal hosting citizen job matching and career counseling (`National Career Service`).\n(a) `ncs.gov.in`\n(b) `irctc.co.in`\n(c) `nykaa.com`\n(d) `olx.in`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ncs.gov.in`**",
+          "hint": "National Career Service portal."
+        },
+        {
+          "q": "v) Which Stage of Web Development includes writing HTML forms, Java Servlets/backend APIs, and MySQL table creation?\n(a) Requirement Phase\n(b) Implementation / Coding Phase\n(c) Retirement Phase\n(d) Ideation Phase",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Implementation / Coding Phase (Stage 3)**",
+          "hint": "Translating design into working code."
+        },
+        {
+          "q": "vi) Explain what an **e-Commerce Shopping Cart** tracks across multiple browsing pages using HTTP sessions.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Stores chosen product SKUs, selected quantities, applied promo discounts, taxes, and cumulative payable subtotal before payment.",
+          "hint": "Stateful pre-checkout container."
+        },
+        {
+          "q": "vii) Why verify a sender email domain carefully (`@onlinesbi.sbi` vs `@onlinesbi-winprize99.ru`) before clicking urgent KYC links?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Protects against fraudulent **Spoofed Phishing Domains** crafted to imitate trusted banks.",
+          "hint": "Domain spoofing detection."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2023)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which **Work Breakdown Structure (WBS)** technique helps a flight dispatch IT team plan accurately?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Breaking one massive project deliverable down hierarchically into smaller manageable tasks so hours, dependencies, and owners can be estimated reliably.",
+          "hint": "Divide large project into modular sub-tasks."
+        },
+        {
+          "q": "ii) What distinguishes **Knowledge Base (FAQ Documentation)** inside Helpdesk operations?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Self-service searchable repository of past recurring errors & step-by-step fixes allowing L1 staff (and users) to solve common problems rapidly without escalating.",
+          "hint": "Reusable institutional troubleshooting memory."
+        },
+        {
+          "q": "iii) Predict MySQL output: `SELECT COUNT(*) FROM PASSENGER_MANIFEST;` vs `SELECT COUNT(MealPref) ...` if 10 passengers total exist and 3 left `MealPref` `NULL`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `COUNT(*)` returns `10`; `COUNT(MealPref)` returns `7` (ignores the 3 NULLs).",
+          "hint": "Row count vs non-null column count."
+        },
+        {
+          "q": "iv) In Java OOP, what happens if a child class inherits an `abstract` method without implementing it (assuming child is NOT abstract)?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Compilation fails (`class must either be declared abstract or implement abstract method`).",
+          "hint": "Concrete subclasses must implement abstract contracts."
+        },
+        {
+          "q": "v) Identify ONE Green Skill duty of a Domestic IT Helpdesk Assistant decommissioning outdated office monitors.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Handing e-waste strictly to government-authorized e-waste recyclers instead of municipal landfills and wiping storage drives beforehand.",
+          "hint": "Safe data wipe + certified e-waste disposal."
+        },
+        {
+          "q": "vi) What is **Critical Path** in project scheduling conceptually?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Longest sequence of dependent project tasks dictating minimum total project duration — any delay along the critical path delays final delivery!",
+          "hint": "Zero-slack bottleneck task chain."
+        },
+        {
+          "q": "vii) Explain why **Post-Implementation Review (Retrospective)** adds value after releasing software.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Reviews budget adherence, escaped defects, and team lessons learned to improve estimation accuracy on subsequent projects.",
+          "hint": "Continuous organizational learning."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2023)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Distinguish **Active Listening** vs **Passive Hearing**, giving one workplace benefit.",
+          "marks": 2,
+          "answer": "**Model Answer:** Passive hearing registers sound unintentionally; Active listening focuses attention, clarifies queries via paraphrasing, and records details accurately — cutting repeat helpdesk calls.",
+          "hint": "Intentional comprehension vs passive sound."
+        },
+        {
+          "q": "7. Trace output of this Java nested loop:\n```java\nfor (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= i; j++) {\n        System.out.print(j);\n    }\n    System.out.print(\" \");\n}\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `1 12 123 `\n(Inner loop prints `1..i` per outer pass `i = 1, 2, 3`).",
+          "hint": "Triangular numeric pattern inline."
+        },
+        {
+          "q": "8. [MySQL Functions] Write output of BOTH expressions:\n`(a) SELECT ROUND(472.648, 2);`\n`(b) SELECT TRUNCATE(472.648, 1);`",
+          "marks": 2,
+          "answer": "**Output:** `(a) 472.65` (rounded up at 8 >= 5)  |  `(b) 472.6` (chopped cleanly without rounding!).",
+          "hint": "Round vs chop."
+        },
+        {
+          "q": "9. [MySQL Queries] Write a SQL statement displaying `FlightID` and average fare for cities averaging above `₹5000`, sorted highest average first.",
+          "marks": 2,
+          "answer": "```sql\nSELECT FlightID, AVG(Fare) FROM PASSENGER_MANIFEST GROUP BY FlightID HAVING AVG(Fare) > 5000 ORDER BY AVG(Fare) DESC;\n```",
+          "hint": "GROUP BY + HAVING + ORDER BY DESC."
+        },
+        {
+          "q": "10. [Java OOP] Why does a class with `private` attributes use public `getGate()` / `setGate()` accessor methods instead of `public String gate;`?",
+          "marks": 2,
+          "answer": "**Model Answer:** Enforces **Encapsulation**, allowing setters to validate rules (e.g., rejecting empty/invalid gate strings) while shielding raw state.",
+          "hint": "Controlled access + validation."
+        },
+        {
+          "q": "11. [Employability] Explain the **E** and **S** aspects of **Entrepreneurial Self-Confidence & Adaptability** when shifting flights software online.",
+          "marks": 2,
+          "answer": "**Model Answer:** Self-confidence inspires team belief through tight deadlines, while adaptability pivots architecture calmly when airline rules or peak loads change.",
+          "hint": "Belief + responsive agility."
+        },
+        {
+          "q": "12. [Web Portals] Compare **Static HTML Page** vs **Dynamic Portal** using an Airport Live Flight Status board.",
+          "marks": 2,
+          "answer": "**Model Answer:** Static pages display fixed hardcoded schedules needing manual edits; Dynamic portals query live MySQL flight databases refreshing delays/gates in real time.",
+          "hint": "Fixed content vs DB-driven updates."
+        },
+        {
+          "q": "13. [MySQL NULL] Why does `SELECT * FROM FLIGHT_ROUTE WHERE DelayMins <> 0;` miss flights where `DelayMins` is `NULL`?",
+          "marks": 2,
+          "answer": "**Model Answer:** Any comparison (`=`, `<>`, `<`) against `NULL` yields UNKNOWN rather than TRUE in SQL; explicitly check `OR DelayMins IS NULL` when needed.",
+          "hint": "Three-valued SQL logic skips NULL."
+        },
+        {
+          "q": "14. [Java Assertions] State TWO rules regarding Java `assert` statements and explain `-ea`.",
+          "marks": 2,
+          "answer": "**Model Answer:** Syntax: `assert condition : message;`. Disabled by default at runtime until explicitly enabled via JVM flag `java -ea ClassName`; throws `AssertionError` if false.",
+          "hint": "Enabled via -ea flag for testing."
+        },
+        {
+          "q": "15. [WIL / SDLC] Identify ONE **Routine Operational** task and ONE **Distinct Project** inside an Airport IT Department.",
+          "marks": 2,
+          "answer": "**Model Answer:** Routine Operation: Daily crew login password resets and printer checks. Project: Designing & launching a brand-new automated QR Boarding Portal by Q4.",
+          "hint": "Ongoing routine vs temporary deliverable."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2023)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Airport Baggage Excess Calculator]\nWrite Swing event code for `btnBagFeeActionPerformed`:\n- Input weight `txtKg` (`double`), CheckBox `chkPriority (₹400 extra)`\n- Rule: First `15.0 kg` free allowance; excess weight costs `₹350 per extra kg`!\n- Validate non-numeric & negative weight cleanly via `JOptionPane`, displaying final amount inside `txtPayable`.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnBagFeeActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        double kg = Double.parseDouble(txtKg.getText().trim());\n        if (kg < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this, \"Weight cannot be negative!\");\n            return;\n        }\n        double excess = Math.max(0.0, kg - 15.0);\n        double total = (excess * 350.0) + (chkPriority.isSelected() ? 400.0 : 0.0);\n        txtPayable.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException e) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid baggage kg!\");\n    }\n}\n```",
+          "hint": "Free 15 kg allowance + ₹350/kg excess + optional priority fee."
+        },
+        {
+          "q": "17. [Java Programming – Digit Sum & PNR Checksum]\nWrite a Java program accepting a 6-digit integer flight PNR via `Scanner`, computing the **sum of its digits** and checking whether the digit sum is divisible by `9` (valid checksum PNR) using a `while` loop.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class PnrChecksum {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter PNR number: \");\n        int pnr = sc.nextInt(), sum = 0, temp = pnr;\n        while (temp > 0) {\n            sum += temp % 10;\n            temp /= 10;\n        }\n        System.out.println(\"Digit Sum = \" + sum + (sum % 9 == 0 ? \" (VALID PNR)\" : \" (CHECKSUM FAIL)\"));\n        sc.close();\n    }\n}\n```",
+          "hint": "Modulus 10 extracts digit; divide 10 drops last digit."
+        },
+        {
+          "q": "18. [Java Switch-Case & Loops – Runway Assignment]\n(a) Rewrite this `if-else-if` cleanly using `switch`:\n```java\nString terminal = \"T2\";\nString gate = \"\";\nif (terminal.equals(\"T1\")) gate = \"Domestic North\";\nelse if (terminal.equals(\"T2\")) gate = \"International\";\nelse gate = \"Cargo Hub\";\n```\n(b) Predict exact output of `for(int k=2; k<=16; k*=2) System.out.print(k + \",\");`.",
+          "marks": 4,
+          "answer": "```java\n// (a) Switch on String (Java 7+)\nString terminal = \"T2\", gate = \"\";\nswitch (terminal) {\n    case \"T1\": gate = \"Domestic North\"; break;\n    case \"T2\": gate = \"International\"; break;\n    default: gate = \"Cargo Hub\";\n}\n```\n**(b) Console Output:** `2,4,8,16,`",
+          "hint": "Switch on String + trace doubling loop."
+        },
+        {
+          "q": "19. [Java OOP & Interface – Alertable Interface]\nDefine `interface FlightAlert { void sendAlert(String msg); }` implemented by two classes `SmsAlert` and `DisplayBoardAlert`, demonstrating interface polymorphism inside `main()`.",
+          "marks": 4,
+          "answer": "```java\ninterface FlightAlert { void sendAlert(String msg); }\nclass SmsAlert implements FlightAlert {\n    public void sendAlert(String msg) { System.out.println(\"[SMS SENT]: \" + msg); }\n}\nclass DisplayBoardAlert implements FlightAlert {\n    public void sendAlert(String msg) { System.out.println(\"[BOARD]: \" + msg); }\n}\npublic class AlertTest {\n    public static void main(String[] args) {\n        FlightAlert a1 = new SmsAlert(), a2 = new DisplayBoardAlert();\n        a1.sendAlert(\"Flight 6E-204 Gate B4\");\n        a2.sendAlert(\"Flight 6E-204 Boarding\");\n    }\n}\n```",
+          "hint": "Interface variable binds both implementing behaviors cleanly."
+        },
+        {
+          "q": "20. [E-Governance & Green IT Helpdesk – Airport Systems]\n(a) Distinguish **Intranet** (ATC flight logs) vs **Internet** (Passenger booking app) security concerns.\n(b) Describe TWO Green Helpdesk actions when decommissioning 40 old airport boarding terminal PCs safely.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** Public Internet portals need DDoS protection, CAPTCHA & HTTPS against worldwide threats; internal Intranets require role-based access, VPN isolation, and strict database privileges.\n**(b)** (1) Wipe/sanitize storage drives containing passenger PII; (2) Route monitors/PCs strictly through certified e-waste recyclers rather than landfill.",
+          "hint": "Public Internet vs Internal Intranet + safe e-waste."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Airport Flight Dispatch & Boarding)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `FLIGHT_ROUTE`:\n| FlightID | Airline | Origin | Dest |\n| :--- | :--- | :--- | :--- |\n| F301 | IndiGo | Kolkata | Delhi |\n| F302 | Air India | Kolkata | Mumbai |\n| F303 | Vistara | Delhi | Bengaluru |\n| F304 | IndiGo | Kolkata | Chennai |\n\nTable `PASSENGER_MANIFEST`:\n| TicketID | FlightID | PassengerName | Fare |\n| :--- | :--- | :--- | :--- |\n| TK1 | F301 | Ananya | 5400 |\n| TK2 | F302 | Rohit | 6200 |\n| TK3 | F301 | Vikram | 5600 |\n| TK4 | F304 | Meera | 4800 |\n\ni) Display all routes departing from `'Kolkata'` operated by `'IndiGo'` in `FLIGHT_ROUTE`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM FLIGHT_ROUTE WHERE Origin = 'Kolkata' AND Airline = 'IndiGo';\n```",
+          "hint": "Compound AND filter."
+        },
+        {
+          "q": "ii) Display total revenue `SUM(Fare)` and average fare `AVG(Fare)` from `PASSENGER_MANIFEST`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Fare), AVG(Fare) FROM PASSENGER_MANIFEST;\n```\n*(SUM = `22000`, AVG = `5500.0`.)*",
+          "hint": "SUM 22000, AVG 5500."
+        },
+        {
+          "q": "iii) Perform an Equi-Join printing `PassengerName`, `Airline`, `Dest`, and `Fare` for passengers paying `> 5000`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT P.PassengerName, F.Airline, F.Dest, P.Fare\nFROM PASSENGER_MANIFEST P, FLIGHT_ROUTE F\nWHERE P.FlightID = F.FlightID AND P.Fare > 5000;\n```",
+          "hint": "Equi-Join + Fare > 5000."
+        },
+        {
+          "q": "iv) Show passenger count and total fare per `FlightID` using `GROUP BY FlightID`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT FlightID, COUNT(*), SUM(Fare) FROM PASSENGER_MANIFEST GROUP BY FlightID;\n```",
+          "hint": "Grouped count & sum."
+        },
+        {
+          "q": "v) Delete passenger record `TicketID = 'TK4'` cleanly from `PASSENGER_MANIFEST`.",
+          "marks": 1,
+          "answer": "```sql\nDELETE FROM PASSENGER_MANIFEST WHERE TicketID = 'TK4';\n```",
+          "hint": "DML DELETE with WHERE."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT Airline) FROM FLIGHT_ROUTE;` and `SELECT LOWER(Dest) FROM FLIGHT_ROUTE WHERE FlightID='F302';`",
+          "marks": 1,
+          "answer": "**Outputs:** `3` *(IndiGo, Air India, Vistara)* and `'mumbai'`.",
+          "hint": "Distinct airline count + LOWER."
+        }
+      ]
+    }
+  ]
+}

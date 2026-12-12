@@ -1140,7 +1140,15 @@
       "summary": "Authentic solved question papers and school mock examination sets for CBSE Class XII Information Technology (Subject Code: 802), including Army Public School Barrackpore Half Yearly Solved Paper, CBSE Board Specimen Papers, and Pre-Board Mock Exams with step-by-step solutions, marking criteria, and printable test formats.",
       "allocatedHours": 25,
       "visibility": "admin-teacher",
-      "allowedRoles": ["Admin", "Teacher", "Developer", "Owner", "Manager", "Faculty", "Instructor"],
+      "allowedRoles": [
+        "Admin",
+        "Teacher",
+        "Developer",
+        "Owner",
+        "Manager",
+        "Faculty",
+        "Instructor"
+      ],
       "requiresAuth": true,
       "modules": [
         {
@@ -1152,7 +1160,15 @@
           "difficultyIndex": 18,
           "estimatedHours": 25,
           "visibility": "admin-teacher",
-          "allowedRoles": ["Admin", "Teacher", "Developer", "Owner", "Manager", "Faculty", "Instructor"],
+          "allowedRoles": [
+            "Admin",
+            "Teacher",
+            "Developer",
+            "Owner",
+            "Manager",
+            "Faculty",
+            "Instructor"
+          ],
           "requiresAuth": true,
           "summary": "Full solved examination papers for CBSE Class XII Information Technology (802) covering Army Public School Barrackpore Half Yearly Examination (Set-C), Official CBSE Sample Question Papers, and Pre-Board Mock Papers with marking schemes, step-by-step solutions, interactive answer toggles, and printable question papers.",
           "tags": [
@@ -1232,9 +1248,9 @@
     },
     {
       "segmentId": "segment-7-cbse-it-802-2027-question-bank",
-      "title": "Segment 7 – CBSE IT (802) 2027 Standard Practice Question Sets",
+      "title": "Segment 7 – CBSE IT (802) 2027 Practice Sets & Last 10 Years Board Papers",
       "level": "Board Examination Scope (2027 Standard)",
-      "summary": "Full-length 60-mark, 3-hour CBSE Class XII Information Technology (Code 802) 2027 Standard Practice Question Sets covering Employability Skills (Unit 1–5), Relational Databases & MySQL Joins, Operating Web-Based Applications & 4 Stages, Core Java & NetBeans Swing GUI Event Handling, and Work-Integrated Learning (WIL) with revealable step-by-step answers.",
+      "summary": "Comprehensive Board Examination preparation hub for CBSE Class XII Information Technology (Code 802 · Skill Education · Domestic IT Helpdesk Assistant): Module 1 provides 20 full-length 60-mark 2027 Standard Practice Sets, and Module 2 provides the Last 10 Years CBSE Board Question Papers (2017–2026) with step-by-step solved answers across RDBMS MySQL, Operating Web-Based Applications, Java Programming, and WIL (DMA).",
       "modules": [
         {
           "moduleId": "it-802-2027-question-sets",
@@ -1307,8 +1323,73 @@
             "Multi-Table MySQL Case Study Solving"
           ],
           "previousModule": "005_001_work-integrated-learning-and-project-characteristics",
-          "nextModule": null,
+          "nextModule": "007_002_cbse-class-12-it-802-last-10-years-board-questions",
           "badge": "CBSE IT (802) 2027 Readiness Master"
+        },
+        {
+          "moduleId": "it-802-last-10-years-board-questions",
+          "slug": "007_002_cbse-class-12-it-802-last-10-years-board-questions",
+          "title": "Last 10 Years CBSE Class XII IT (802) Board Question Papers with Answers (2017–2026)",
+          "level": "Board Examination Archives (PYQ 2017–2026)",
+          "difficulty": "Board Standard",
+          "difficultyIndex": 19,
+          "estimatedHours": 30,
+          "summary": "Complete 10-year CBSE Class XII Information Technology (Code 802 · Skill Education) Past Board Question Paper archive from 2026 back to 2017 (560 unique questions across 10 × 60-mark papers) covering Employability Skills, Database Concepts & MySQL Joins, Operating Web-Based Applications, Core Java & Swing GUI, and Work-Integrated Learning (DMA) with interactive answers and hint-free print mode.",
+          "tags": [
+            "cbse-it-802",
+            "last-10-years",
+            "pyq-2017-2026",
+            "domestic-it-helpdesk-assistant",
+            "rdbms-mysql",
+            "java-programming",
+            "web-applications",
+            "wil-dma"
+          ],
+          "topics": [
+            "CBSE Class XII IT (802) 2026 Solved Board Paper — Hospital Pharmacy & Diagnostics (60 Marks)",
+            "CBSE Class XII IT (802) 2025 Solved Board Paper — Smart Metro Rail & Passenger Card (60 Marks)",
+            "CBSE Class XII IT (802) 2024 Solved Board Paper — National Digital Library & Archive (60 Marks)",
+            "CBSE Class XII IT (802) 2023 Solved Board Paper — Airport Flight Dispatch & Boarding (60 Marks)",
+            "CBSE Class XII IT (802) 2022 Solved Board Paper — University Entrance & Hostel Portal (60 Marks)",
+            "CBSE Class XII IT (802) 2021 Solved Board Paper — Cooperative Bank & Fixed Deposit Desk (60 Marks)",
+            "CBSE Class XII IT (802) 2020 Solved Board Paper — Heritage Hotel & Room Reservation (60 Marks)",
+            "CBSE Class XII IT (802) 2019 Solved Board Paper — Express Freight & Parcel Dispatch (60 Marks)",
+            "CBSE Class XII IT (802) 2018 Solved Board Paper — Sports Stadium & League Fixtures (60 Marks)",
+            "CBSE Class XII IT (802) 2017 Solved Board Paper — Botanical Garden & Agro-Nursery (60 Marks)"
+          ],
+          "learningOutcomes": [
+            "Master recurring CBSE Class XII IT (802) 10-year board exam trends from 2017 through 2026",
+            "Write accurate MySQL DDL, DML, aggregate queries, and multi-table Equi-Joins under exam conditions",
+            "Solve Java OOP, Strings, Arrays, Multithreading, Exception Handling, and NetBeans Swing GUI tasks cleanly",
+            "Audit web application stages, cyber hygiene, and Work-Integrated Learning (WIL/DMA) helpdesk practices"
+          ],
+          "prerequisites": [
+            "001_005_multi-table-relational-queries-and-joins",
+            "002_003_four-stages-of-web-application-development",
+            "004_004_multithreading-assertions-and-exception-handling",
+            "005_001_work-integrated-learning-and-project-characteristics"
+          ],
+          "miniProjects": [
+            "10-Year CBSE IT (802) Trend & Marking Scheme Portfolio"
+          ],
+          "exercises": {
+            "mcq": 350,
+            "shortAnswer": 100,
+            "coding": 110,
+            "projects": 10
+          },
+          "assessment": {
+            "type": "10 Yearly 60-Mark CBSE Board Papers (2017–2026) with Answers",
+            "passScore": 85
+          },
+          "teachingFlow": [
+            "2026–2024 Recent Board Papers",
+            "2023–2020 Core Java & Multi-Table SQL PYQs",
+            "2019–2017 Foundational Web, Java & RDBMS Archives"
+          ],
+          "previousModule": "007_001_cbse-it-802-2027-question-sets",
+          "nextModule": null,
+          "badge": "CBSE IT (802) 10-Year Board Archive"
         }
       ]
     }

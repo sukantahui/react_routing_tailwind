@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2021-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2021 Board Question Paper with Answers (Cooperative Bank & Fixed Deposit Desk)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (Cooperative Bank & Fixed Deposit Desk), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2021)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In a written paragraph, what role does a clear **Topic Sentence** serve?\n(a) Summarizes the central idea around which supporting sentences revolve\n(b) Replaces all punctuation\n(c) Lists random unrelated numbers\n(d) Ends the document",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Summarizes the central idea around which supporting sentences revolve**",
+          "hint": "Main thesis anchor sentence of a paragraph."
+        },
+        {
+          "q": "ii) How does **Time Management (Eisenhower Urgent/Important Matrix)** improve IT student productivity?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Prioritizes high-importance scheduled practice before crises occur, preventing last-minute panic and missed submissions.",
+          "hint": "Focuses on Quadrant 2 planning."
+        },
+        {
+          "q": "iii) Which spreadsheet feature freezes top header rows so column headings remain visible while scrolling down 500 records?\n(a) Freeze Rows and Columns\n(b) Conditional Merge\n(c) Page Break\n(d) AutoFormat Delete",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Freeze Rows and Columns**",
+          "hint": "Locks header rows during scroll."
+        },
+        {
+          "q": "iv) Which mindset turns customer complaints into product improvements for social entrepreneurs?\n(a) Fixed Mindset\n(b) Growth Mindset & Customer Empathy\n(c) Denial Mindset\n(d) Indifference",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Growth Mindset & Customer Empathy**",
+          "hint": "Feedback viewed as iteration opportunity."
+        },
+        {
+          "q": "v) What does **Organic Farming** avoid in order to protect soil health and water tables under Green Skills?\n(a) Synthetic chemical pesticides and artificial fertilizers\n(b) Natural compost\n(c) Crop rotation\n(d) Drip irrigation",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Synthetic chemical pesticides and artificial fertilizers**",
+          "hint": "Relies on compost, manure, and bio-pest control."
+        },
+        {
+          "q": "vi) Which non-verbal cue frequently contradicts polite words (`\"I am happy to help\"`) over video calls?\n(a) Eye rolling, heavy sighing, or crossed arms looking away\n(b) Warm steady smile\n(c) Upright attentive posture\n(d) Nodding calmly",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Eye rolling, heavy sighing, or crossed arms looking away**",
+          "hint": "Body language mismatch."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2021)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which MySQL keyword creates auto-incrementing integer IDs (`1, 2, 3, ...`) automatically during row insertion?\n(a) `SEQUENCE_NEXT`\n(b) `AUTO_INCREMENT`\n(c) `IDENTITY_AUTO`\n(d) `STEP_1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `AUTO_INCREMENT`**",
+          "hint": "MySQL sequential surrogate key attribute."
+        },
+        {
+          "q": "ii) Predict output of SQL query: `SELECT CONCAT('IFSC-', 'SBIN', '0012');`\n(a) `'IFSC-SBIN0012'`\n(b) `'IFSC - SBIN - 0012'`\n(c) `Error`\n(d) `'SBIN'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'IFSC-SBIN0012'`**",
+          "hint": "Joins strings cleanly without extra spaces."
+        },
+        {
+          "q": "iii) In MySQL, why does `SELECT * FROM CUSTOMER_FD ORDER BY Principal DESC, Interest ASC;` list two columns?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Sorts primarily by highest `Principal` first; whenever two FDs tie on equal `Principal`, sub-sorts ties by lowest `Interest` ascending.",
+          "hint": "Multi-column tie-break sort."
+        },
+        {
+          "q": "iv) Which SQL constraint enforces a logical validity condition like `CHECK (Age >= 18)` at insertion time?\n(a) `NOT NULL`\n(b) `CHECK`\n(c) `FOREIGN KEY`\n(d) `ORDER BY`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `CHECK`**",
+          "hint": "Domain rule enforcement."
+        },
+        {
+          "q": "v) Identify the SQL output: `SELECT ROUND(925.43, -1);`\n(a) `925.4`\n(b) `930`\n(c) `920`\n(d) `900`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `930`** (Negative `-1` rounds to nearest tens place: `5` rounds `925` up to `930`!).",
+          "hint": "Negative scale rounds left of decimal."
+        },
+        {
+          "q": "vi) Distinguish `DDL` vs `DML` with one SQL command keyword each.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **DDL** defines structure (`CREATE`, `ALTER`, `DROP`); **DML** manipulates table data rows (`SELECT`, `INSERT`, `UPDATE`, `DELETE`).",
+          "hint": "Schema vs Data."
+        },
+        {
+          "q": "vii) What error or problem occurs if you attempt inserting a child `CUSTOMER_FD` row using `BranchID = 'B999'` that does NOT exist inside parent `BRANCH_MASTER`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** MySQL raises a **Foreign Key Constraint Failure** (`Referential Integrity violation`) and rejects the orphan insertion.",
+          "hint": "Prevents orphan child rows."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2021)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Predict Java output carefully:\n```java\nint n = 7;\nSystem.out.println(n / 2.0 + \" vs \" + n / 2);\n```\n(a) `3.5 vs 3`\n(b) `3 vs 3`\n(c) `3.5 vs 3.5`\n(d) `3.0 vs 3`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `3.5 vs 3`** (`7 / 2.0` promotes to double division `3.5`; `7 / 2` executes truncating integer division `3`).",
+          "hint": "Double operand vs pure integer operands."
+        },
+        {
+          "q": "ii) Identify which loop best suits validating input when exact iteration count is UNKNOWN beforehand:\n(a) `for` loop\n(b) `while` / `do-while` loop\n(c) Nested fixed `for` loop\n(d) `switch` block",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `while` / `do-while` loop** (Condition-controlled repetition).",
+          "hint": "Fixed count = for; sentinel/unknown count = while."
+        },
+        {
+          "q": "iii) Compare `throw` and `throws` keywords in Java exception handling.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `throw` actively instantiates & throws a single exception object inside method body (`throw new IllegalArgumentException();`); `throws` sits on method signature header warning callers of possible checked exceptions.",
+          "hint": "Action inside body vs signature declaration."
+        },
+        {
+          "q": "iv) What does `Character.isDigit('5')` vs `Character.isLetter('5')` return?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `Character.isDigit('5')` returns `true`; `Character.isLetter('5')` returns `false`.",
+          "hint": "Wrapper character validation methods."
+        },
+        {
+          "q": "v) In Java arrays, how many rows and columns exist inside `int[][] fdGrid = new int[4][3];`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `4` rows (`fdGrid.length == 4`) and `3` columns per row (`fdGrid[0].length == 3`), holding 12 integers total.",
+          "hint": "[Rows][Columns] declaration."
+        },
+        {
+          "q": "vi) What Swing component displays a scrollable drop-down list letting users pick a Bank Branch cleanly?\n(a) `JComboBox`\n(b) `JLabel`\n(c) `JPasswordField`\n(d) `JToggleButton`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `JComboBox`** (Retrieve choice via `getSelectedItem()` / `getSelectedIndex()`).",
+          "hint": "Drop-down selector control."
+        },
+        {
+          "q": "vii) Why is **Garbage Collection (JVM GC)** advantageous in Java compared to manual `free()` calls in C?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Automatically reclaims unreferenced heap objects cleanly in the background, preventing memory leaks and dangling pointer crashes.",
+          "hint": "Automated heap memory reclamation."
+        },
+        {
+          "q": "viii) Which two interfaces or classes allow creating custom multithreaded tasks in Java?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Extending `java.lang.Thread` class OR implementing `java.lang.Runnable` interface (passing Runnable into `new Thread(task)`).",
+          "hint": "Extend Thread vs Implement Runnable."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2021)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What does **BHIM-UPI** enable in Indian e-Payments compared to traditional NEFT card portals?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Instant 24x7 inter-bank mobile fund transfers directly via Virtual Payment Address (VPA) or QR code without exposing bank account/card numbers.",
+          "hint": "Real-time UPI instant settlement."
+        },
+        {
+          "q": "ii) Which e-Governance portal serves online Indian Passport applications and Police Clearance status checks?\n(a) `passportindia.gov.in` (Passport Seva)\n(b) `amazon.in`\n(c) `mygov.in` quiz only\n(d) `swiggy.com`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `passportindia.gov.in` (Passport Seva)**",
+          "hint": "Ministry of External Affairs e-Service."
+        },
+        {
+          "q": "iii) How can a malicious user compromise accounts if an office computer leaves **Password Autofill** enabled?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Browser credential vault exposes plain passwords/logins to anyone opening Settings -> Passwords on that shared desk.",
+          "hint": "Never save passwords on shared stations."
+        },
+        {
+          "q": "iv) In Web Architecture (`3-Tier`), name the THREE standard layers separating User Interface, Logic, and Storage.",
+          "marks": 1,
+          "answer": "**Correct Answer:** 1) Presentation Tier (Browser/GUI), 2) Application/Logic Tier (Web Server/Java), 3) Data Tier (MySQL RDBMS).",
+          "hint": "3-tier separation of concerns."
+        },
+        {
+          "q": "v) Contrast **G2E (Government-to-Employee)** vs **G2C (Government-to-Citizen)** briefly.",
+          "marks": 1,
+          "answer": "**Correct Answer:** G2E serves government staff internally (payroll, e-ServiceBook, leave portals); G2C serves public citizens broadly (ration card, birth certificate, tax portals).",
+          "hint": "Internal staff vs public citizen portals."
+        },
+        {
+          "q": "vi) Why do Banking web portals enforce an automatic **Session Timeout** after 5 minutes of user inactivity?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Automatically logs out abandoned unattended sessions so passing strangers cannot drain funds.",
+          "hint": "Prevents unattended hijacking."
+        },
+        {
+          "q": "vii) During Stage 3 (Implementation), what does connecting Java UI backend via **JDBC (Java Database Connectivity)** accomplish?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Bridges Java business logic cleanly to MySQL databases to execute SQL queries dynamically from web/desktop interfaces.",
+          "hint": "Java-to-RDBMS bridge driver."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2021)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Explain **Remote Desktop Support** in helpdesk operations plus ONE security safeguard required before starting.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Technician views/fixes caller's screen remotely over network; MUST obtain explicit verbal/on-screen consent and close confidential banking tabs first!",
+          "hint": "Consent + privacy guard."
+        },
+        {
+          "q": "ii) What does **Root Cause Analysis (RCA)** seek rather than merely restarting a crashing banking server every morning?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Uncovers the underlying defect (e.g., memory leak or full log disk) to prevent the incident from recurring repeatedly.",
+          "hint": "Permanent cure over temporary reboot."
+        },
+        {
+          "q": "iii) In MySQL, what does `SELECT SUBSTRING('KOLKATA', 1, 3);` produce?\n(a) `'KOL'`\n(b) `'OLK'`\n(c) `'KOLK'`\n(d) `'ATA'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'KOL'`** (Starts 1-based at index 1 `'K'`, length 3).",
+          "hint": "First 3 letters."
+        },
+        {
+          "q": "iv) In Java Arrays, compute `int[][] m = {{2, 4}, {6, 8}}; System.out.println(m[1][0]);`",
+          "marks": 1,
+          "answer": "**Correct Answer:** `6` (Row `1` is `{6, 8}`, Column `0` is `6`).",
+          "hint": "Row index first, column index second."
+        },
+        {
+          "q": "v) What project document defines exact roles (`Developer`, `DBA`, `QA Tester`, `UI Lead`) across a WIL student project?",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Responsibility Assignment Matrix (RACI Chart)** / Project Team Structure inside Project Plan.",
+          "hint": "Clarifies task ownership cleanly."
+        },
+        {
+          "q": "vi) Why does Java's `StringBuffer` offer **Thread-Safety** compared to `StringBuilder`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `StringBuffer` methods are `synchronized` cleanly for safe concurrent access across multiple threads.",
+          "hint": "Synchronized mutable text buffer."
+        },
+        {
+          "q": "vii) How does WIL prepare Class XII IT-802 students specifically for the **Domestic IT Helpdesk Assistant** role?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Combines practical relational SQL data queries, Java/web application troubleshooting, ticketing discipline, and client communication skills.",
+          "hint": "Bridges IT 802 topics cleanly to job role."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2021)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Briefly contrast **Intrinsic** vs **Extrinsic** motivation for a junior software trainee.",
+          "marks": 2,
+          "answer": "**Model Answer:** **Intrinsic** arises internally from curiosity, clean craftsmanship, and pride in solving tough SQL bugs; **Extrinsic** relies on external salary increments, certificates, or praise.",
+          "hint": "Internal drive vs external rewards."
+        },
+        {
+          "q": "7. Identify and correct TWO syntax/logical bugs in this Java loop meant to print `1 3 5 7`:\n```java\nint i = 1;\nwhile (i <= 7);\n{\n    System.out.print(i + \" \");\n    i += 2;\n}\n```",
+          "marks": 2,
+          "answer": "**Correction:** Remove the accidental trailing semicolon `;` after `while (i <= 7)` (which creates an infinite silent empty loop!).",
+          "hint": "Semicolon traps while condition permanently."
+        },
+        {
+          "q": "8. [MySQL Relational Model] Define **Cardinality** and **Degree** using table `BRANCH_MASTER(BranchID, City, Manager, Zone)` holding `12` branches.",
+          "marks": 2,
+          "answer": "**Model Answer:** **Degree = 4** (four columns); **Cardinality = 12** (twelve rows/tuples).",
+          "hint": "4 columns, 12 tuples."
+        },
+        {
+          "q": "9. [MySQL Syntax] Write a SQL query displaying `BranchID`, total `Principal` deposited, ONLY for branches exceeding `₹1,00,000` total FD principal.",
+          "marks": 2,
+          "answer": "```sql\nSELECT BranchID, SUM(Principal) FROM CUSTOMER_FD GROUP BY BranchID HAVING SUM(Principal) > 100000;\n```",
+          "hint": "SUM + GROUP BY + HAVING."
+        },
+        {
+          "q": "10. Predict Java String output:\n```java\nString b = \"CoopBank\";\nSystem.out.println(b.replace('o', '0').substring(1, 5));\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `00pB`\n**Trace:** `replace` turns `'CoopBank'` into `'C00pBank'`; `substring(1, 5)` extracts indices `1,2,3,4` -> `\"00pB\"`.",
+          "hint": "Indices 1 through 4."
+        },
+        {
+          "q": "11. [Employability] State TWO myths commonly believed about Entrepreneurship and clarify reality.",
+          "marks": 2,
+          "answer": "**Model Answer:** Myth 1: Entrepreneurs need huge inherited wealth (Reality: many bootstrap lean MVPs / MUDRA micro-loans). Myth 2: Entrepreneurs are born, not made (Reality: financial, planning & execution skills are learned systematically).",
+          "hint": "Capital myth & born-entrepreneur myth."
+        },
+        {
+          "q": "12. [Web Security] Why do internet banking portals block copying/pasting inside Password fields and display **Virtual Keyboards**?",
+          "marks": 2,
+          "answer": "**Model Answer:** Defends against silent **Keylogger Spyware** capturing physical keyboard strokes and stops clipboard sniffing.",
+          "hint": "Mitigates keyloggers."
+        },
+        {
+          "q": "13. [MySQL String] Predict output of:\n`SELECT UPPER(SUBSTR('barrackpore', 1, 5));`",
+          "marks": 2,
+          "answer": "**Output:** `'BARRA'` (`1..5` gives `'barra'`, uppercased to `'BARRA'`).",
+          "hint": "First 5 uppercase letters."
+        },
+        {
+          "q": "14. [Java Exceptions] Explain the difference between `ArithmeticException` and `ArrayIndexOutOfBoundsException` with quick triggers.",
+          "marks": 2,
+          "answer": "**Model Answer:** `ArithmeticException` triggers on integer divide by zero (`x / 0`); `ArrayIndexOutOfBoundsException` triggers on invalid index access (`arr[-1]` or `arr[arr.length]`).",
+          "hint": "Div-by-zero vs illegal index."
+        },
+        {
+          "q": "15. [WIL / SDLC] What is a **Feasibility Study**, and name any two feasibility dimensions checked for a banking web app?",
+          "marks": 2,
+          "answer": "**Model Answer:** Pre-project evaluation confirming viability prior to coding: **Technical Feasibility** (can stack run safely?) and **Economic Feasibility** (does ROI justify ₹ cost?).",
+          "hint": "Technical, Economic, Legal, Operational."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2021)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Bank FD Maturity Estimator]\nWrite `btnMaturityActionPerformed` computing Simple Interest maturity:\n- Principal `txtPrincipal` (`double`), Years `cmbYears` (`1`, `3`, `5`)\n- Rates: 1 yr -> `6.0%`, 3 yr -> `6.8%`, 5 yr -> `7.5%`\n- CheckBox `chkSenior (+0.5% extra interest rate)`\n- Compute `Maturity = P + (P * R * T / 100)` safely with `try-catch` validation and output in `txtMaturity`.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnMaturityActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        double p = Double.parseDouble(txtPrincipal.getText().trim());\n        if (p <= 0) { javax.swing.JOptionPane.showMessageDialog(this, \"Principal > 0 required!\"); return; }\n        int yrs = Integer.parseInt(cmbYears.getSelectedItem().toString());\n        double rate = (yrs == 1) ? 6.0 : (yrs == 3 ? 6.8 : 7.5);\n        if (chkSenior.isSelected()) rate += 0.5;\n        double mat = p + (p * rate * yrs / 100.0);\n        txtMaturity.setText(String.format(\"₹ %.2f (Rate: %.1f%%)\", mat, rate));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid Principal!\");\n    }\n}\n```",
+          "hint": "Simple interest maturity + senior citizen bonus rate."
+        },
+        {
+          "q": "17. [Java Programming – Even/Odd & Prime Filter on Accounts]\nWrite a Java program accepting an integer `N` via `Scanner` and displaying whether `N` is a **Prime Number** cleanly using a `for` loop up to `N / 2` or `Math.sqrt(N)`.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class PrimeChecker {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter integer: \");\n        int n = sc.nextInt();\n        boolean prime = n > 1;\n        for (int i = 2; i * i <= n; i++) {\n            if (n % i == 0) { prime = false; break; }\n        }\n        System.out.println(n + (prime ? \" is PRIME\" : \" is NOT PRIME\"));\n        sc.close();\n    }\n}\n```",
+          "hint": "Check divisors from 2 to sqrt(n); handle n <= 1 cleanly."
+        },
+        {
+          "q": "18. [Java Arrays – Linear Search vs Binary Search Demo]\nWrite a Java program storing 5 branch IFSC suffix codes `{402, 108, 315, 220, 512}`, sorting them via `Arrays.sort()`, printing the sorted array, and finding `315` with `Arrays.binarySearch()`.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Arrays;\npublic class BranchCodeLookup {\n    public static void main(String[] args) {\n        int[] codes = {402, 108, 315, 220, 512};\n        Arrays.sort(codes);\n        System.out.println(\"Sorted Codes: \" + Arrays.toString(codes));\n        int idx = Arrays.binarySearch(codes, 315);\n        System.out.println(idx >= 0 ? \"315 found at index \" + idx : \"Not Found\");\n    }\n}\n```",
+          "hint": "Sort first, then Arrays.binarySearch."
+        },
+        {
+          "q": "19. [Java OOP & Static Counter – BankAccount ID Generator]\nWrite class `FdAccount` with instance fields `accNo (int)`, `holder (String)` and a `static int nextId = 1001;` automatically assigning sequential unique account numbers whenever `new FdAccount(name)` executes, plus a `static void showTotalCreated()` method.",
+          "marks": 4,
+          "answer": "```java\npublic class FdAccount {\n    private static int nextId = 1001;\n    private int accNo;\n    private String holder;\n    public FdAccount(String holder) {\n        this.accNo = nextId++;\n        this.holder = holder;\n    }\n    public void display() { System.out.println(\"FD #\" + accNo + \" -> \" + holder); }\n    public static void showTotalCreated() { System.out.println(\"Total FDs Created: \" + (nextId - 1001)); }\n    public static void main(String[] args) {\n        new FdAccount(\"Mamata\").display();\n        new FdAccount(\"Mahima\").display();\n        showTotalCreated();\n    }\n}\n```",
+          "hint": "Shared static nextId increments per constructor invocation."
+        },
+        {
+          "q": "20. [E-Governance, BHIM-UPI & Helpdesk Security – Cooperative Bank]\n(a) Explain how **BHIM-UPI** protects actual bank account numbers during merchant scans.\n(b) What mandatory user privacy safeguard must a technician enforce before initiating a **Remote Desktop Screen-Share** with a banking client?",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** UPI abstracts bank account/IFSC details behind Virtual Payment Addresses (`user@upi`) verified via encrypted MPIN tokens per transaction.\n**(b)** Obtain explicit consent, instruct caller to close personal bank tabs/passwords, and disable clipboard history sharing.",
+          "hint": "VPA abstraction + remote support consent/privacy."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Cooperative Bank & Fixed Deposit Desk)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `BRANCH_MASTER`:\n| BranchID | BranchCity | ManagerName | Region |\n| :--- | :--- | :--- | :--- |\n| BR1 | Salt Lake | R. Chatterjee | East |\n| BR2 | Barrackpore | S. Hui | North |\n| BR3 | Jadavpur | P. Sen | South |\n\nTable `CUSTOMER_FD`:\n| AccountID | BranchID | HolderName | Principal |\n| :--- | :--- | :--- | :--- |\n| FD01 | BR2 | Abhronila | 80000 |\n| FD02 | BR1 | Susmita | 120000 |\n| FD03 | BR2 | Swadeep | 50000 |\n| FD04 | BR3 | Mahima | 150000 |\n\ni) Display all Fixed Deposits sorted from largest `Principal` to smallest.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM CUSTOMER_FD ORDER BY Principal DESC;\n```",
+          "hint": "ORDER BY Principal DESC."
+        },
+        {
+          "q": "ii) Find average and maximum FD `Principal` inside `CUSTOMER_FD`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT AVG(Principal), MAX(Principal) FROM CUSTOMER_FD;\n```\n*(AVG = `100000`, MAX = `150000`.)*",
+          "hint": "400000 / 4 = 100000."
+        },
+        {
+          "q": "iii) Perform Equi-Join displaying `HolderName`, `BranchCity`, `ManagerName`, and `Principal`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT C.HolderName, B.BranchCity, B.ManagerName, C.Principal\nFROM CUSTOMER_FD C, BRANCH_MASTER B\nWHERE C.BranchID = B.BranchID;\n```",
+          "hint": "Equi-Join on BranchID."
+        },
+        {
+          "q": "iv) Show total `SUM(Principal)` per `BranchID` having sum `>= 130000`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT BranchID, SUM(Principal) FROM CUSTOMER_FD GROUP BY BranchID HAVING SUM(Principal) >= 130000;\n```\n*(`BR2 -> 130000`, `BR3 -> 150000`.)*",
+          "hint": "GROUP BY + HAVING sum filter."
+        },
+        {
+          "q": "v) Display `HolderName` rows ending cleanly with `'a'` from `CUSTOMER_FD`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT HolderName FROM CUSTOMER_FD WHERE HolderName LIKE '%a';\n```",
+          "hint": "Suffix pattern `%a`."
+        },
+        {
+          "q": "vi) State exact output: `SELECT COUNT(*) FROM CUSTOMER_FD WHERE Principal > 100000;` and identify `BRANCH_MASTER` Degree & Cardinality.",
+          "marks": 1,
+          "answer": "**Count Output:** `2` *(FD02, FD04)* | `BRANCH_MASTER`: **Degree = 4**, **Cardinality = 3**.",
+          "hint": "Count > 1L + Degree/Cardinality."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2026-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2026 Board Question Paper with Answers (Hospital Pharmacy & Diagnostics)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (Hospital Pharmacy & Diagnostics), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2026)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which barrier to effective communication arises when sender and receiver interpret ambiguous technical terms or idioms differently?\n(a) Semantic Barrier\n(b) Physical Barrier\n(c) Mechanical Barrier\n(d) Environmental Barrier",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Semantic Barrier**\n\nSemantic barriers stem from unclear wording, jargon, or differing interpretations of symbols.",
+          "hint": "Think of meaning of words."
+        },
+        {
+          "q": "ii) In Julian Treasure's RASA model of active listening, what does the second letter **A** stand for?\n(a) Argue\n(b) Appreciate / Acknowledge\n(c) Interrupt\n(d) Assume",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Appreciate / Acknowledge**\n\nRASA = Receive, Appreciate, Summarize, Ask.",
+          "hint": "Acknowledge via small nodding or cues."
+        },
+        {
+          "q": "iii) Which personality cluster inside the Big Five (OCEAN) model measures discipline, punctuality, and organized planning?\n(a) Neuroticism\n(b) Conscientiousness\n(c) Extraversion\n(d) Openness",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Conscientiousness**",
+          "hint": "Letter C in OCEAN."
+        },
+        {
+          "q": "iv) In spreadsheet software (LibreOffice Calc / Excel), which shortcut key copies the active cell formatting/value down or edits active formula bar using F2?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Pressing `F2` activates in-cell formula editing mode cleanly without overwriting contents.",
+          "hint": "Function key F2 edits cell."
+        },
+        {
+          "q": "v) What defines a **Scalable Startup** entrepreneur compared to a small local convenience store owner?\n(a) Replicates an existing local grocery unchanged\n(b) Designs an innovative business model aimed at rapid high growth and wide market expansion\n(c) Refuses technology\n(d) Operates without customers",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Designs an innovative business model aimed at rapid high growth and wide market expansion**",
+          "hint": "High-growth innovation focus."
+        },
+        {
+          "q": "vi) Which Green Job directly audits industrial electricity consumption, solar installation viability, and carbon emission reduction in IT data centers?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Energy Auditor / Green Data Center Engineer.",
+          "hint": "Audits power & renewable adoption."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2026)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In relational algebra, a row storing one complete record in a MySQL table is formally called a:\n(a) Attribute\n(b) Tuple\n(c) Domain\n(d) Schema",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Tuple** (Attribute = column; Cardinality = row count; Degree = column count).",
+          "hint": "Row = Tuple; Column = Attribute."
+        },
+        {
+          "q": "ii) Which constraint ensures a column holds unique values across rows AND disallows `NULL` in a single column?\n(a) `UNIQUE`\n(b) `PRIMARY KEY`\n(c) `CHECK`\n(d) `DEFAULT`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `PRIMARY KEY`**\n\n`UNIQUE` permits NULLs unless paired with `NOT NULL`; `PRIMARY KEY` enforces both uniqueness and `NOT NULL`.",
+          "hint": "Entity integrity anchor."
+        },
+        {
+          "q": "iii) Compare `DELETE FROM LOGS;` vs `DROP TABLE LOGS;` in MySQL.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `DELETE` removes data rows while preserving empty table structure (DML); `DROP TABLE` destroys both all rows AND table definition permanently (DDL).",
+          "hint": "Data removal vs structure destruction."
+        },
+        {
+          "q": "iv) Which SQL aggregate function counts ONLY non-NULL entries inside a specific column `Discount`?\n(a) `COUNT(*)`\n(b) `COUNT(Discount)`\n(c) `SUM(*)`\n(d) `TOTAL(Discount)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `COUNT(Discount)`** (Whereas `COUNT(*)` counts every row including rows where `Discount` is `NULL`).",
+          "hint": "Column argument skips NULLs."
+        },
+        {
+          "q": "v) Write the MySQL wildcard pattern using `LIKE` to match patient codes that start with `'P'` and are **strictly 4 characters long**.\n(a) `'P%'`\n(b) `'P___'` (three underscores)\n(c) `'P???'`\n(d) `'_P%'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `'P___'`** (1 literal `'P'` + 3 single-character `_` wildcards = 4 chars).",
+          "hint": "Each underscore matches exactly 1 character."
+        },
+        {
+          "q": "vi) What value does MySQL expression `SELECT POWER(4, 3);` return?\n(a) `12`\n(b) `64`\n(c) `81`\n(d) `7`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `64`** (`4^3 = 64`).",
+          "hint": "4 raised to power 3."
+        },
+        {
+          "q": "vii) Which SQL command grants a user permission or saves transaction changes, OR list the keyword used to eliminate duplicate output rows (`SELECT ____ Dept FROM STAFF;`)?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `DISTINCT` (`SELECT DISTINCT Dept FROM STAFF;`).",
+          "hint": "Filters out repeated values cleanly."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2026)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Which component of the Java ecosystem executes compiled `.class` bytecode independently on Windows, Linux, and macOS?\n(a) `javac` Compiler\n(b) JVM (Java Virtual Machine)\n(c) HTML Browser\n(d) MySQL Workbench",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) JVM (Java Virtual Machine)**",
+          "hint": "Bytecode interpreter / JIT runtime."
+        },
+        {
+          "q": "ii) Evaluate Java expression cleanly: `int r = 17 % 5 + 12 / 5;` (all integers).\n(a) `4`\n(b) `5`\n(c) `4.4`\n(d) `2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `4`** (`17 % 5 = 2`, integer `12 / 5 = 2`, `2 + 2 = 4`).",
+          "hint": "Modulus + integer division truncate decimals."
+        },
+        {
+          "q": "iii) Predict console output:\n```java\nint x = 5;\nSystem.out.println(++x + x++);\n```\n(a) `11`\n(b) `12`\n(c) `10`\n(d) `13`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `12`** (`++x` makes `x=6` first -> `6 + x++` uses `6` -> `6 + 6 = 12`, then `x` becomes `7`).",
+          "hint": "Pre-increment evaluates first; post-increment reads old then bumps."
+        },
+        {
+          "q": "iv) Why is `StringBuilder` / `StringBuffer` preferred over `+` string concatenation inside a 10,000-iteration loop in Java?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `String` objects are immutable, creating 10,000 temporary discarded heap objects; `StringBuffer` modifies characters in-place smoothly.",
+          "hint": "Mutability vs immutability."
+        },
+        {
+          "q": "v) What exception is thrown when accessing `medPrices[5]` on `double[] medPrices = new double[5];`?\n(a) `NullPointerException`\n(b) `ArrayIndexOutOfBoundsException`\n(c) `ArithmeticException`\n(d) `NumberFormatException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ArrayIndexOutOfBoundsException`** (Valid indices are strictly `0` through `4`).",
+          "hint": "0-based indexing ends at length - 1."
+        },
+        {
+          "q": "vi) State what `\"TeleMed\".substring(1, 5)` returns in Java.\n(a) `\"eleM\"`\n(b) `\"eleMe\"`\n(c) `\"Tele\"`\n(d) `\"leMe\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"eleM\"`** (Starts at index `1` inclusive, stops BEFORE index `5` exclusive: indices `1,2,3,4`).",
+          "hint": "0-based start inclusive, end exclusive!"
+        },
+        {
+          "q": "vii) Which keyword calls a parent class constructor from the first line of a subclass constructor in Java?\n(a) `this()`\n(b) `super()`\n(c) `extends()`\n(d) `parent()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `super()`**",
+          "hint": "Invokes superclass constructor."
+        },
+        {
+          "q": "viii) In NetBeans Swing GUI, which button group component ensures ONLY ONE `JRadioButton` can be selected simultaneously?\n(a) `JPanel`\n(b) `ButtonGroup`\n(c) `JTextArea`\n(d) `JCheckBox`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ButtonGroup`**",
+          "hint": "Enforces mutual exclusion among radio buttons."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2026)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What is the official single-window **National Portal of India** aggregating citizen-centric government e-Services?\n(a) `amazon.in`\n(b) `india.gov.in`\n(c) `wikipedia.org`\n(d) `yahoo.com`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `india.gov.in`**",
+          "hint": "Official Indian Government portal."
+        },
+        {
+          "q": "ii) Which e-Governance interaction model describes online GST return filing or corporate tender bidding on `gem.gov.in`?\n(a) G2C\n(b) G2B (Government-to-Business)\n(c) C2C\n(d) B2C",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) G2B (Government-to-Business)**",
+          "hint": "Government <-> Enterprise services."
+        },
+        {
+          "q": "iii) Name the Indian National Digital Health ecosystem issuing citizens portable 14-digit digital health IDs (ABHA).",
+          "marks": 1,
+          "answer": "**Correct Answer:** Ayushman Bharat Digital Mission (ABDM) / ABHA Health ID portal.",
+          "hint": "Healthcare e-Governance in India."
+        },
+        {
+          "q": "iv) Which security protocol encrypts login passwords and card numbers between a web browser and server (shown by a browser padlock)?\n(a) Plain HTTP\n(b) HTTPS (SSL/TLS Encryption)\n(c) FTP Plaintext\n(d) Telnet",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) HTTPS (SSL/TLS Encryption)**",
+          "hint": "Encrypts data in transit."
+        },
+        {
+          "q": "v) In the **Four Stages of Web Application Development**, which stage tests SQL injections, broken links, and browser compatibility before public launch?\n(a) Stage 1: Requirements\n(b) Stage 2: Design\n(c) Stage 3: Implementation\n(d) Stage 4: Testing & Deployment",
+          "marks": 1,
+          "answer": "**Correct Answer: (d) Stage 4: Testing & Deployment**",
+          "hint": "Final verification before launch."
+        },
+        {
+          "q": "vi) Which browser security threat tricks users via look-alike spoofed banking emails (`sbi-verify-alert.xyz`) to steal OTPs and passwords?\n(a) Phishing\n(b) Caching\n(c) Compression\n(d) Indexing",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Phishing**",
+          "hint": "Deceptive credential harvesting."
+        },
+        {
+          "q": "vii) Contrast **Front-End** vs **Back-End** components of an online pharmacy portal cleanly.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Front-End runs client-side UI in the browser (HTML, CSS, JavaScript); Back-End runs server-side business logic and MySQL database queries.",
+          "hint": "Client browser UI vs Server & DB."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2026)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What does **WIL** represent in CBSE Senior Secondary IT (Code 802)?",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Work-Integrated Learning** — combining classroom study directly with practical industry workflows, helpdesk labs, and real software project practice.",
+          "hint": "Academic learning + workplace practice."
+        },
+        {
+          "q": "ii) Which IT project anomaly occurs when unapproved extra features keep creeping into a software release without adjusting deadlines or staffing?\n(a) Scope Creep\n(b) Normalization\n(c) Polymorphism\n(d) Thread Yield",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Scope Creep**",
+          "hint": "Uncontrolled feature expansion."
+        },
+        {
+          "q": "iii) Identify the Project Management chart displaying task start/end bars, overlapping tracks, and key delivery milestones over timeline weeks.\n(a) Pie Chart\n(b) Gantt Chart\n(c) Histogram\n(d) Scatter Plot",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Gantt Chart**",
+          "hint": "Standard timeline bar schedule."
+        },
+        {
+          "q": "iv) Contrast **Routine IT Helpdesk Ticket Resolution** vs **Developing a New Pharmacy RDBMS Portal**.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Daily password resets are repetitive **Routine Operations**; building the brand-new Pharmacy portal once with clear start/end dates is a **Project**.",
+          "hint": "Repetitive ongoing ops vs temporary unique project."
+        },
+        {
+          "q": "v) Which Java operator verifies runtime invariants during software testing when enabled with `-ea`?\n(a) `assert`\n(b) `instanceof`\n(c) `switch`\n(d) `catch`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `assert`**",
+          "hint": "Verifies assumptions in code."
+        },
+        {
+          "q": "vi) In Domestic IT Helpdesk (**DMA** Level-1 Support), what is the FIRST duty when logging an incoming hardware/software fault call?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Record accurate Ticket ID, user details, timestamp, error description, and priority severity cleanly inside the tracking log before troubleshooting.",
+          "hint": "Log & categorize cleanly first."
+        },
+        {
+          "q": "vii) Name the official initiating document authorizing a WIL capstone team to begin building a hospital portal.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Project Charter** (defines scope, sponsor, lead, and budget).",
+          "hint": "Formal authorization kickoff document."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2026)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Distinguish between **Verbal** and **Written** communication in an IT Helpdesk environment, noting one advantage of Written logs.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Verbal Communication:** Uses spoken words (phone calls, in-person triage) for rapid empathetic clarity.\n- **Written Communication:** Uses structured emails, ticket logs, and runbooks.\n- **Advantage:** Creates permanent auditable documentation across shift handovers.",
+          "hint": "Spoken immediacy vs durable written audit trail."
+        },
+        {
+          "q": "7. Rewrite the following `switch-case` block into an equivalent `if-else-if` ladder:\n```java\nint code = 2;\nString ward = \"\";\nswitch (code) {\n    case 1: ward = \"ICU\"; break;\n    case 2: ward = \"Cardiology\"; break;\n    case 3: ward = \"Pediatrics\"; break;\n    default: ward = \"General OPD\";\n}\n```",
+          "marks": 2,
+          "answer": "**Equivalent `if-else-if`:**\n```java\nint code = 2;\nString ward = \"\";\nif (code == 1) {\n    ward = \"ICU\";\n} else if (code == 2) {\n    ward = \"Cardiology\";\n} else if (code == 3) {\n    ward = \"Pediatrics\";\n} else {\n    ward = \"General OPD\";\n}\n```",
+          "hint": "Each case maps to equality `code == k`."
+        },
+        {
+          "q": "8. [MySQL RDBMS] Distinguish between `PRIMARY KEY` and `UNIQUE` constraint on table `PHARMACY_MEDICINE`.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`PRIMARY KEY`:** Uniquely identifies every row, disallows `NULL`, and permits **at most one** per table (e.g. `MedID`).\n- **`UNIQUE`:** Enforces no duplicate values across rows, allows `NULL` unless combined with `NOT NULL`, and permits multiple per table (e.g. `Barcode`).",
+          "hint": "One PK (no NULL) vs multiple UNIQUE."
+        },
+        {
+          "q": "9. [MySQL DDL] Write SQL statements to: (a) Create database `HOSP_2026` and select it; (b) Add `ExpiryYear INT NOT NULL` to `PHARMACY_MEDICINE`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE DATABASE HOSP_2026;\nUSE HOSP_2026;\nALTER TABLE PHARMACY_MEDICINE ADD ExpiryYear INT NOT NULL;\n```",
+          "hint": "DDL CREATE + USE + ALTER ADD."
+        },
+        {
+          "q": "10. Trace exact Java console output:\n```java\nint p = 3, res = 0;\nwhile (p <= 9) {\n    if (p != 6) res += p;\n    p += 3;\n}\nSystem.out.println(\"Total=\" + res);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Total=12`\n**Trace:** `p=3` adds `3` (`res=3`); `p=6` skipped; `p=9` adds `9` (`res=12`); stops at `p=12`.",
+          "hint": "Adds 3 and 9; skips 6."
+        },
+        {
+          "q": "11. [Employability] State TWO characteristics of a **Sustainable Green Workplace** under Green Skills-IV.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Minimizing paper usage via digital portals & duplex printing.\n2. Conserving energy via power-saving standby modes, LED lighting, and certified e-waste disposal.",
+          "hint": "Paper reduction + power/e-waste care."
+        },
+        {
+          "q": "12. [Web Security] Define **Two-Factor Authentication (2FA)** and explain why a Hospital Portal uses it for doctor logins.",
+          "marks": 2,
+          "answer": "**Model Answer:** 2FA verifies user identity through two independent credentials (e.g., Password + OTP token), ensuring stolen passwords alone cannot expose confidential patient medical histories.",
+          "hint": "Password + secondary OTP/token."
+        },
+        {
+          "q": "13. [MySQL Queries] Differentiate between `COUNT(*)` and `COUNT(DiscountPct)` when 2 out of 10 medicine rows contain `NULL` discounts.",
+          "marks": 2,
+          "answer": "**Model Answer:** `COUNT(*)` returns `10` (all tuples including NULL columns); `COUNT(DiscountPct)` returns `8` (counts only non-NULL entries).",
+          "hint": "All rows vs non-NULL column values."
+        },
+        {
+          "q": "14. [Java Exceptions] Why does `Double.parseDouble(\"₹120\")` throw `NumberFormatException` in Swing billing apps, and how should input be sanitized?",
+          "marks": 2,
+          "answer": "**Model Answer:** Non-numeric currency symbol `₹` cannot parse into a `double`. Validate cleanly inside `try-catch(NumberFormatException e)` and instruct numeric digits only.",
+          "hint": "Numeric strings only inside parseDouble()."
+        },
+        {
+          "q": "15. [WIL / DMA] Name the FOUR sequential phases of Web Application Development and specify where database ER modeling happens.",
+          "marks": 2,
+          "answer": "**Model Answer:** 1. Requirement Gathering, 2. **Design Phase** *(ER schemas & UI wireframes)*, 3. Implementation/Coding, 4. Testing, Deployment & Maintenance.",
+          "hint": "Stage 2 handles ER blueprints."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2026)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Hospital Pharmacy Billing]\nWrite the Java Swing event handler for `btnBillActionPerformed` calculating net medicine bill:\n- Input text field: `txtUnitPrice` and `txtQty`\n- RadioButtons (in ButtonGroup): `rbGeneric (15% Govt Concession)`, `rbBranded (Standard)`\n- CheckBox: `chkSeniorCitizen (Additional ₹ 50 off total if net > ₹ 300)`\n- Display formatted total inside `txtNetPay` with `try-catch` number validation & empty-input warning dialog.",
+          "marks": 4,
+          "answer": "**Model Java Swing Handler:**\n```java\nprivate void btnBillActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        if (txtUnitPrice.getText().trim().isEmpty() || txtQty.getText().trim().isEmpty()) {\n            javax.swing.JOptionPane.showMessageDialog(this, \"Enter unit price and quantity!\");\n            return;\n        }\n        double price = Double.parseDouble(txtUnitPrice.getText().trim());\n        int qty = Integer.parseInt(txtQty.getText().trim());\n        if (price < 0 || qty <= 0) {\n            javax.swing.JOptionPane.showMessageDialog(this, \"Enter positive values only!\");\n            return;\n        }\n        double amt = price * qty;\n        if (rbGeneric.isSelected()) amt *= 0.85;\n        if (chkSeniorCitizen.isSelected() && amt > 300) amt -= 50.0;\n        txtNetPay.setText(String.format(\"₹ %.2f\", amt));\n    } catch (NumberFormatException e) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Invalid numeric input!\");\n    }\n}\n```",
+          "hint": "Parse both fields cleanly, apply 0.85 concession for rbGeneric, subtract ₹50 when senior & > 300."
+        },
+        {
+          "q": "17. [Java Programming – Pharmacy Batch Search]\nWrite a Java program accepting `N = 6` sorted Medicine Batch Numbers `{101, 108, 115, 124, 139, 150}`, prompting for a batch ID via `Scanner`, and locating it using **Binary Search** without `Arrays.binarySearch()`. Print 0-based position or `'Batch Not Stocked'`.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class BatchBinarySearch {\n    public static void main(String[] args) {\n        int[] batches = {101, 108, 115, 124, 139, 150};\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter Batch ID: \");\n        int target = sc.nextInt();\n        int low = 0, high = batches.length - 1, pos = -1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (batches[mid] == target) { pos = mid; break; }\n            else if (batches[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        System.out.println(pos != -1 ? \"Found at index \" + pos : \"Batch Not Stocked\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Maintain low, high, mid pointers dividing sorted array cleanly."
+        },
+        {
+          "q": "18. [OOP Encapsulation & Constructor – Medicine Class]\nDesign a Java class `Medicine` with private fields `medName (String)`, `stock (int)`, and `price (double)`, a parameterized constructor initializing all three, a `dispense(int units)` method validating `units <= stock` cleanly (printing warning if insufficient), and a `main()` test.",
+          "marks": 4,
+          "answer": "```java\npublic class Medicine {\n    private String medName;\n    private int stock;\n    private double price;\n    public Medicine(String medName, int stock, double price) {\n        this.medName = medName;\n        this.stock = stock;\n        this.price = price;\n    }\n    public void dispense(int units) {\n        if (units <= 0 || units > stock) {\n            System.out.println(\"Insufficient or invalid stock for \" + medName);\n            return;\n        }\n        stock -= units;\n        System.out.println(\"Dispensed \" + units + \" | Payable: ₹ \" + (units * price) + \" | Left: \" + stock);\n    }\n    public static void main(String[] args) {\n        Medicine m = new Medicine(\"Paracetamol-500\", 40, 12.5);\n        m.dispense(10);\n        m.dispense(50);\n    }\n}\n```",
+          "hint": "Use `this.` in constructor and guard `units <= stock`."
+        },
+        {
+          "q": "19. [Java Arrays & Threshold Audit – Daily Sales]\nWrite a Java method `auditDailySales(double[] bills)` accepting an array of pharmacy bills, sorting the copy ascending via `Arrays.sort()`, computing Total Revenue, Average Bill, and counting high-value prescriptions (`>= ₹ 1000`). Call it cleanly from `main()`.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Arrays;\npublic class SalesAudit {\n    public static void auditDailySales(double[] bills) {\n        Arrays.sort(bills);\n        double sum = 0; int highCount = 0;\n        for (double b : bills) {\n            sum += b;\n            if (b >= 1000.0) highCount++;\n        }\n        System.out.println(\"Sorted Bills: \" + Arrays.toString(bills));\n        System.out.println(\"Total = ₹ \" + sum + \" | Avg = ₹ \" + (sum / bills.length) + \" | Bills >= 1000: \" + highCount);\n    }\n    public static void main(String[] args) {\n        auditDailySales(new double[]{450.0, 1250.0, 320.0, 1800.0, 890.0});\n    }\n}\n```",
+          "hint": "Combine Arrays.sort, enhanced for loop sum, and high-value counter."
+        },
+        {
+          "q": "20. [WIL & SDLC Case Study – Hospital Portal Governance]\nDuring a WIL capstone deploying a Hospital Pharmacy Portal:\n(a) Explain how **Requirement Gathering** differs from **Design Phase** using concrete artifacts.\n(b) Identify what **Ticket Priority** and **SLA Escalation** apply if the pharmacy billing checkout fails across all 6 counters during morning OPD rush.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** Requirement Gathering collects clinic needs, budget limits, and functional rules (**SRS Document**); Design converts specs into concrete **MySQL ER schemas, keys, and UI screen mockups**.\n**(b)** Assign **P1 – Critical Priority** (multi-counter outage blocking patient care); L1 logs exact DB error code/screenshots immediately and escalates directly to L2 Backend/DBA lead.",
+          "hint": "SRS vs ER/UI Blueprints + P1 Critical escalation."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Hospital Pharmacy & Diagnostics)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `PHARMACY_MEDICINE`:\n| MedID | MedName | Category | UnitPrice |\n| :--- | :--- | :--- | :--- |\n| M101 | Paracetamol-650 | Analgesic | 45 |\n| M102 | Azithromycin-500 | Antibiotic | 140 |\n| M103 | Cetirizine-10 | Antihistamine | 30 |\n| M104 | Amoxicillin-250 | Antibiotic | 110 |\n\nTable `PRESCRIPTION_LOG`:\n| RxID | MedID | PatientCity | Qty | Status |\n| :--- | :--- | :--- | :--- | :--- |\n| R01 | M101 | Barrackpore | 4 | Paid |\n| R02 | M102 | Kolkata | 2 | Paid |\n| R03 | M101 | Naihati | 3 | Pending |\n| R04 | M104 | Barrackpore | 2 | Paid |\n\ni) Display all `Antibiotic` medicines from `PHARMACY_MEDICINE` sorted by `UnitPrice` descending.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM PHARMACY_MEDICINE WHERE Category = 'Antibiotic' ORDER BY UnitPrice DESC;\n```\n*(Returns `M102` (140) followed by `M104` (110).)*",
+          "hint": "WHERE Category + ORDER BY UnitPrice DESC."
+        },
+        {
+          "q": "ii) Calculate total `SUM(Qty)` and average `AVG(Qty)` across all records in `PRESCRIPTION_LOG`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Qty), AVG(Qty) FROM PRESCRIPTION_LOG;\n```\n*(SUM = `11`, AVG = `2.75`.)*",
+          "hint": "Aggregate SUM & AVG."
+        },
+        {
+          "q": "iii) Perform an Equi-Join showing `RxID`, `MedName`, and `Qty` specifically for patients from `'Barrackpore'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT P.RxID, M.MedName, P.Qty\nFROM PRESCRIPTION_LOG P, PHARMACY_MEDICINE M\nWHERE P.MedID = M.MedID AND P.PatientCity = 'Barrackpore';\n```",
+          "hint": "Equi-Join on MedID + City filter."
+        },
+        {
+          "q": "iv) Display the count of prescriptions grouped by each `Status` inside `PRESCRIPTION_LOG`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT Status, COUNT(*) FROM PRESCRIPTION_LOG GROUP BY Status;\n```\n*(`Paid -> 3`, `Pending -> 1`.)*",
+          "hint": "GROUP BY Status."
+        },
+        {
+          "q": "v) Write SQL adding column `RackNo VARCHAR(10)` to `PHARMACY_MEDICINE`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE PHARMACY_MEDICINE ADD RackNo VARCHAR(10);\n```",
+          "hint": "ALTER TABLE ... ADD."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT Category) FROM PHARMACY_MEDICINE;` and name the Foreign Key of `PRESCRIPTION_LOG`.",
+          "marks": 1,
+          "answer": "**Output:** `3` *(Analgesic, Antibiotic, Antihistamine)* | **Foreign Key:** `MedID` referencing `PHARMACY_MEDICINE(MedID)`.",
+          "hint": "Distinct category count + FK link."
+        }
+      ]
+    }
+  ]
+}

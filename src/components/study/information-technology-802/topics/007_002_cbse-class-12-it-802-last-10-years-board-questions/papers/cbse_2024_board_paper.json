@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2024-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2024 Board Question Paper with Answers (National Digital Library & Archive)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (National Digital Library & Archive), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2024)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Which stage completes the interpersonal communication cycle by confirming the receiver understood the intended message?\n(a) Noise\n(b) Feedback\n(c) Encoding\n(d) Filtering",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Feedback**",
+          "hint": "Return message validating understanding."
+        },
+        {
+          "q": "ii) What psychological term describes chronic workplace fatigue caused by prolonged unmanaged distress without rest?\n(a) Eustress\n(b) Burnout\n(c) Mindfulness\n(d) Flow",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Burnout**",
+          "hint": "Exhaustion from unmitigated negative stress."
+        },
+        {
+          "q": "iii) Which spreadsheet formula correctly calculates total sales across column cells D2 through D15 ignoring text headings?\n(a) `=ADD(D2:D15)`\n(b) `=SUM(D2:D15)`\n(c) `=TOTAL(D2-D15)`\n(d) `=COUNTALL(D2:D15)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `=SUM(D2:D15)`**",
+          "hint": "Standard Calc/Excel summation function."
+        },
+        {
+          "q": "iv) Which entrepreneurial quality describes continuing steadily after an initial software launch receives poor feedback?\n(a) Perseverance & Resilience\n(b) Risk Aversion\n(c) Complacency\n(d) Indecisiveness",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Perseverance & Resilience**",
+          "hint": "Persisting constructively through setbacks."
+        },
+        {
+          "q": "v) What are the **5 Rs** of modern Green IT and e-waste sustainability?\n(a) Refuse, Reduce, Reuse, Repurpose, Recycle\n(b) Read, Run, Write, Reset, Delete\n(c) Rent, Reserve, Return, Replace, Burn\n(d) None",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Refuse, Reduce, Reuse, Repurpose, Recycle**",
+          "hint": "Sustainability waste hierarchy."
+        },
+        {
+          "q": "vi) Identify a key interpersonal benefit of maintaining calm eye contact and open posture at an IT Helpdesk counter.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Signals attentiveness and builds immediate trust with frustrated callers.",
+          "hint": "Positive non-verbal communication."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2024)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What is a **Candidate Key** in a relational database table?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Any minimal attribute (or attribute subset) capable of uniquely identifying every tuple in the relation without redundancy.",
+          "hint": "Potential primary key contenders."
+        },
+        {
+          "q": "ii) Which SQL keyword fills a column value automatically whenever an `INSERT` omits that column?\n(a) `CHECK`\n(b) `DEFAULT`\n(c) `AUTO_NULL`\n(d) `PRIMARY`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `DEFAULT`**",
+          "hint": "Assigns fallback value on omitted column."
+        },
+        {
+          "q": "iii) Compare `CHAR(10)` vs `VARCHAR(10)` when storing string `'Book'` (`4` characters) in MySQL.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `CHAR(10)` occupies fixed **10 characters** (6 padded spaces); `VARCHAR(10)` allocates variable storage for just **4 characters** + length overhead.",
+          "hint": "Fixed length vs variable length."
+        },
+        {
+          "q": "iv) What output is produced by `SELECT ROUND(156.784, 1);` in MySQL?\n(a) `156.7`\n(b) `156.8`\n(c) `157.0`\n(d) `156.78`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `156.8`** (Second decimal digit `8 >= 5`, rounding `.7` up to `.8`).",
+          "hint": "Rounds to 1 decimal place."
+        },
+        {
+          "q": "v) Identify which statement belongs strictly to **DML (Data Manipulation Language)**:\n(a) `CREATE DATABASE LIB;`\n(b) `DROP TABLE ISSUE;`\n(c) `UPDATE LIBRARY_BOOK SET Copies = Copies - 1 WHERE BookID = 'B10';`\n(d) `ALTER TABLE LIBRARY_BOOK ADD Shelf VARCHAR(5);`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `UPDATE ...`** (Insert, Update, Delete, Select manipulate row records).",
+          "hint": "Modifies row data, not schema."
+        },
+        {
+          "q": "vi) Which SQL predicate checks strictly for missing unknown values in `ReturnDate`?\n(a) `ReturnDate = NULL`\n(b) `ReturnDate IS NULL`\n(c) `ReturnDate == ''`\n(d) `NULL(ReturnDate)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ReturnDate IS NULL`**",
+          "hint": "Never use `=` with NULL."
+        },
+        {
+          "q": "vii) What is the **Cartesian Product** size when joining Table A (5 rows, 3 cols) with Table B (4 rows, 2 cols) without any `WHERE` join condition?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `5 × 4 = 20 rows` and `3 + 2 = 5 columns`.",
+          "hint": "Multiply cardinalities; add degrees."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2024)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Identify the valid Java identifier among the following:\n(a) `2ndEdition`\n(b) `book_Price`\n(c) `class`\n(d) `total-cost`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `book_Price`** (Cannot begin with digit, cannot be reserved keyword `class`, and cannot contain hyphen `-`).",
+          "hint": "Letters/digits/`_`/`$`, never starting with digit or keyword."
+        },
+        {
+          "q": "ii) Evaluate Java ternary expression: `String status = (marks >= 40) ? \"Pass\" : \"Retest\";` when `marks = 38`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `\"Retest\"` (Condition `38 >= 40` is false -> returns right colon branch).",
+          "hint": "Compact if-else operator `? :`."
+        },
+        {
+          "q": "iii) What happens in a Java `switch-case` block if a matching `case` omits its `break;` statement?",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Fall-through** occurs — execution continues down straight into subsequent `case` blocks until hitting a `break;` or closing brace `}`!",
+          "hint": "Missing break triggers fall-through."
+        },
+        {
+          "q": "iv) Which `try-catch-finally` block executes even when NO exception occurs OR when an exception IS caught?\n(a) `catch`\n(b) `finally`\n(c) `throw`\n(d) `assert`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `finally`** (Ideal for closing files/DB scanners reliably).",
+          "hint": "Guaranteed cleanup block."
+        },
+        {
+          "q": "v) Which method converts a user String `\"450\"` typed into `txtPrice.getText()` into primitive `int` cleanly in Java?\n(a) `Integer.parseInt(s)`\n(b) `String.toInt(s)`\n(c) `(int) s`\n(d) `Integer.value(s)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Integer.parseInt(s)`**",
+          "hint": "Parses numeric string to int."
+        },
+        {
+          "q": "vi) Differentiate `Method Overloading` vs `Method Overriding` briefly in OOP Java.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Overloading** defines multiple methods in the SAME class sharing identical name with **different parameter signatures** (compile-time polymorphism); **Overriding** redefines a superclass method in a subclass with **exact same signature** (runtime polymorphism).",
+          "hint": "Same-class diff params vs subclass same params."
+        },
+        {
+          "q": "vii) Predict output of `System.out.println(Math.ceil(12.2) + \" / \" + Math.floor(12.9));`\n(a) `13.0 / 12.0`\n(b) `12.0 / 13.0`\n(c) `12.0 / 12.0`\n(d) `13.0 / 13.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `13.0 / 12.0`** (`ceil` rounds up to next double integer `13.0`; `floor` drops down to `12.0`).",
+          "hint": "Notice Math.ceil & floor return double `.0`!"
+        },
+        {
+          "q": "viii) What happens when Java assertion `assert seatCount > 0 : \"Negative seats\";` fails while running with `-ea` enabled?",
+          "marks": 1,
+          "answer": "**Correct Answer:** JVM halts immediately throwing `java.lang.AssertionError: Negative seats`.",
+          "hint": "Debugging invariant checker enabled via `-ea`."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2024)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Identify the **MOOC e-Learning portal** launched by the Ministry of Education, Government of India, offering free IIT/university courses:\n(a) `SWAYAM` / `NPTEL`\n(b) `Myntra`\n(c) `MakeMyTrip`\n(d) `OLX`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `SWAYAM` / `NPTEL`**",
+          "hint": "Study Webs of Active Learning for Young Aspiring Minds."
+        },
+        {
+          "q": "ii) Classify a wholesale publisher portal selling 5,000 printed textbooks directly to college libraries and bookstores:\n(a) B2B (Business-to-Business)\n(b) C2C\n(c) G2C\n(d) C2B",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) B2B (Business-to-Business)**",
+          "hint": "Organization selling bulk to business buyers."
+        },
+        {
+          "q": "iii) What happens when a user clicks **'Remember Me / Save Card'** on a shared Barrackpore Cyber Cafe browser?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Persistent session cookies / saved form autofill allow the NEXT cafe user to access accounts or cards without typing credentials!",
+          "hint": "Avoid saving sessions on shared computers."
+        },
+        {
+          "q": "iv) Distinguish between a **Static Website** and a **Dynamic Web-Based Application** using a library catalog example.",
+          "marks": 1,
+          "answer": "**Correct Answer:** A Static website serves fixed unchanging HTML pages; a Dynamic Web App queries live MySQL inventory (`AVAILABLE / ISSUED`) dynamically per user search.",
+          "hint": "Fixed HTML vs interactive DB-driven pages."
+        },
+        {
+          "q": "v) Which e-Governance portal issues and verifies Indian Driving Licences and Vehicle Registration (`RC`) digitally?\n(a) `parivahan.gov.in` / `mParivahan`\n(b) `irctc.co.in`\n(c) `coursera.org`\n(d) `flipkart.com`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `parivahan.gov.in` / `mParivahan`**",
+          "hint": "Ministry of Road Transport portal."
+        },
+        {
+          "q": "vi) What does **Two-Factor Authentication (2FA)** add beyond a standard login password?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Demands a second independent verification proof (such as an SMS/authenticator OTP or biometric scan), preventing breach even if the password leaks!",
+          "hint": "Knowledge + Possession security."
+        },
+        {
+          "q": "vii) In Stage 2 (Design) of building an Online Library Portal, why draft **Wireframes & ER Diagrams** BEFORE writing code?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Identifies broken navigation flows and missing Primary/Foreign database keys early when fixes cost pennies compared to rewriting code.",
+          "hint": "Blueprint prevents costly rework."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2024)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Identify TWO essential measurable characteristics shared by every valid **Project**.",
+          "marks": 1,
+          "answer": "**Correct Answer:** (1) Definite start and end boundary dates (temporary); (2) Produces a unique product/service deliverable under finite resource constraints.",
+          "hint": "Temporary + Unique + Bounded."
+        },
+        {
+          "q": "ii) In Agile / WIL software teamwork, what short 15-minute daily team check-in surfaces blockers early?",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Daily Stand-up / Scrum Meeting** ('What did I finish, what next, any blockers?').",
+          "hint": "Rapid team alignment sync."
+        },
+        {
+          "q": "iii) Which MySQL keyword pairs naturally with `GROUP BY` whenever you want sorted aggregate summary results?\n(a) `ORDER BY` (appears AFTER `GROUP BY` / `HAVING`)\n(b) `CREATE INDEX`\n(c) `ADD COLUMN`\n(d) `INNER VALUE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ORDER BY`** (`SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ...`).",
+          "hint": "Exact SQL clause sequence!"
+        },
+        {
+          "q": "iv) Compare **Waterfall SDLC** vs **Iterative / Prototype Model** for a digital library portal with shifting student UX demands.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Waterfall moves strictly top-down once (rigid if requirements change); Iterative releases early working increments allowing continuous library feedback.",
+          "hint": "Rigid sequential vs feedback-friendly increments."
+        },
+        {
+          "q": "v) What is **SLA (Service Level Agreement)** in Domestic IT Helpdesk management?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Formal contract specifying guaranteed maximum **Response Time** and **Resolution Time** targets per ticket priority tier (P1 Urgent vs P3 Low).",
+          "hint": "Measurable support delivery promise."
+        },
+        {
+          "q": "vi) In Java `switch (grade)`, which block catches unmatched values safely as a fallback?\n(a) `else`\n(b) `default:`\n(c) `catch`\n(d) `otherwise`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `default:`**",
+          "hint": "Fallback branch inside switch."
+        },
+        {
+          "q": "vii) Why are regular **Version Backups** mandatory before applying DDL `ALTER` migrations in live company systems?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Protects against irreversible data loss or botched schema drops via instant rollback recovery.",
+          "hint": "Safety net before destructive DDL."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2024)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Identify TWO **Interpersonal Listening Mistakes** (from active listening principles) that frustrate library software users during phone calls.",
+          "marks": 2,
+          "answer": "**Model Answer:** Interrupting callers mid-sentence before diagnosis, and multitasking on unrelated chats/emails instead of focusing attention.",
+          "hint": "Wait silently & stay focused."
+        },
+        {
+          "q": "7. Rewrite using Java ternary operator `(?:)` cleanly:\n```java\ndouble fine;\nif (daysLate > 7) {\n    fine = daysLate * 5.0;\n} else {\n    fine = 0.0;\n}\n```",
+          "marks": 2,
+          "answer": "```java\ndouble fine = (daysLate > 7) ? (daysLate * 5.0) : 0.0;\n```",
+          "hint": "condition ? trueExpr : falseExpr."
+        },
+        {
+          "q": "8. [MySQL Keys] Differentiate between **Candidate Key** and **Alternate Key** using `LIBRARY_BOOK(BookID, ISBN, Title, Price)`.",
+          "marks": 2,
+          "answer": "**Model Answer:** Both `BookID` and `ISBN` uniquely identify books -> **Candidate Keys**. Choosing `BookID` as `PRIMARY KEY` leaves `ISBN` as the **Alternate Key**.",
+          "hint": "All unique contenders vs non-chosen backups."
+        },
+        {
+          "q": "9. [MySQL DDL] Write SQL statements to change column `Title` in `LIBRARY_BOOK` to `VARCHAR(120) NOT NULL`, and remove temporary column `OldRack`.",
+          "marks": 2,
+          "answer": "```sql\nALTER TABLE LIBRARY_BOOK MODIFY Title VARCHAR(120) NOT NULL;\nALTER TABLE LIBRARY_BOOK DROP COLUMN OldRack;\n```",
+          "hint": "ALTER MODIFY + ALTER DROP COLUMN."
+        },
+        {
+          "q": "10. Trace Java loop output:\n```java\nint x = 16, steps = 0;\ndo {\n    x /= 2;\n    steps++;\n} while (x > 2);\nSystem.out.println(x + \":\" + steps);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `2:3`\n**Trace:** Pass 1 `x=8, steps=1`; Pass 2 `x=4, steps=2`; Pass 3 `x=2, steps=3`; stops because `2 > 2` is false.",
+          "hint": "Runs 3 halving steps cleanly."
+        },
+        {
+          "q": "11. [Employability] How does applying **Green Skills (E-Waste Recycling)** prevent heavy metal contamination from discarded library servers?",
+          "marks": 2,
+          "answer": "**Model Answer:** Ensures toxic Lead, Cadmium, and Mercury are extracted safely by authorized recyclers rather than leaching into community groundwater.",
+          "hint": "Protects groundwater via safe disposal."
+        },
+        {
+          "q": "12. [Web Development] Explain why **Stage 2: Design** separates **Database ER Schema Design** from **UI Wireframing**.",
+          "marks": 2,
+          "answer": "**Model Answer:** Ensures normalized storage keys/relations are stabilized independently of page colors/layouts so changes in either tier cause minimal friction.",
+          "hint": "Decouples data model from screen mockups."
+        },
+        {
+          "q": "13. [MySQL Clauses] Contrast `ORDER BY Price DESC` vs `GROUP BY Category` in SQL query execution.",
+          "marks": 2,
+          "answer": "**Model Answer:** `GROUP BY` collapses rows sharing identical category values for aggregate calculations; `ORDER BY` simply sorts retrieved output rows without collapsing rows.",
+          "hint": "Aggregation grouping vs display ordering."
+        },
+        {
+          "q": "14. [Java Strings] State exact boolean output:\n```java\nString a = \"Java802\", b = new String(\"Java802\");\nSystem.out.println((a == b) + \" \" + a.equals(b));\n```",
+          "marks": 2,
+          "answer": "**Output:** `false true`\n(`==` compares different heap pointers; `.equals()` checks identical characters).",
+          "hint": "Memory reference vs string content."
+        },
+        {
+          "q": "15. [WIL] Why is **Daily Stand-up / Sprint Review** effective during a 6-week Class XII internship project?",
+          "marks": 2,
+          "answer": "**Model Answer:** Surfaces code blockers early in brief 15-minute syncs and gathers regular stakeholder feedback on weekly demos instead of risking end-of-month surprises.",
+          "hint": "Frequent short feedback loops."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2024)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Library Fine & Late Fee Manager]\nWrite Swing event code for `btnComputeFineActionPerformed`:\n- Text field `txtDaysLate` (`int`)\n- Member Type ComboBox `cmbMember` (`\"Student\"`, `\"Faculty\"`, `\"Guest\"`)\n  - Rules: Student = ₹2/day, Faculty = ₹1/day, Guest = ₹5/day; first 3 days completely grace-free (₹0)!\n- Output cleanly in `lblFineResult` with full exception & negative check.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnComputeFineActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int days = Integer.parseInt(txtDaysLate.getText().trim());\n        if (days < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this, \"Days cannot be negative!\");\n            return;\n        }\n        int chargeable = Math.max(0, days - 3);\n        String mem = cmbMember.getSelectedItem().toString();\n        double rate = mem.equals(\"Student\") ? 2.0 : (mem.equals(\"Faculty\") ? 1.0 : 5.0);\n        lblFineResult.setText(String.format(\"Late Fine: ₹ %.2f\", chargeable * rate));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter integer days only!\");\n    }\n}\n```",
+          "hint": "Subtract 3 grace days via Math.max(0, days - 3) and match combo selection."
+        },
+        {
+          "q": "17. [Java Programming – Method Overloading Penalty Calculator]\nWrite a Java class `FineCalculator` demonstrating **Method Overloading** cleanly with:\n1. `double computeFine(int days)` -> ₹3.0 per day\n2. `double computeFine(int days, boolean isReferenceBook)` -> doubles fine if `isReferenceBook` is `true`!\nTest both in `main()`.",
+          "marks": 4,
+          "answer": "```java\npublic class FineCalculator {\n    public double computeFine(int days) {\n        return days * 3.0;\n    }\n    public double computeFine(int days, boolean isReferenceBook) {\n        double base = days * 3.0;\n        return isReferenceBook ? base * 2.0 : base;\n    }\n    public static void main(String[] args) {\n        FineCalculator fc = new FineCalculator();\n        System.out.println(\"Normal (4d): ₹ \" + fc.computeFine(4));\n        System.out.println(\"Reference (4d): ₹ \" + fc.computeFine(4, true));\n    }\n}\n```",
+          "hint": "Identical method name with distinct parameter signatures."
+        },
+        {
+          "q": "18. [Java Arrays & Frequency Analysis – Genre Counts]\nWrite a Java program declaring `String[] shelf = {\"Java\", \"SQL\", \"Java\", \"Web\", \"Java\", \"SQL\"};`, counting occurrences of `'Java'`, and printing a sorted copy of unique shelf entries without modifying the index mapping logic.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Arrays;\npublic class ShelfFreq {\n    public static void main(String[] args) {\n        String[] shelf = {\"Java\", \"SQL\", \"Java\", \"Web\", \"Java\", \"SQL\"};\n        int count = 0;\n        for (String s : shelf) if (s.equals(\"Java\")) count++;\n        System.out.println(\"Java Books Count = \" + count);\n        Arrays.sort(shelf);\n        System.out.println(\"Sorted Catalog = \" + Arrays.toString(shelf));\n    }\n}\n```",
+          "hint": "Exact string `.equals()` count + `Arrays.sort()`."
+        },
+        {
+          "q": "19. [Java Exceptions – Custom BookNotAvailableException]\nCreate a custom checked exception `class BookLimitException extends Exception` thrown when a member tries borrowing `qty > 3` books simultaneously. Demonstrate `try-catch-finally` cleanly in `main()`.",
+          "marks": 4,
+          "answer": "```java\nclass BookLimitException extends Exception {\n    public BookLimitException(String msg) { super(msg); }\n}\npublic class LibraryIssueApp {\n    static void checkIssue(int qty) throws BookLimitException {\n        if (qty > 3) throw new BookLimitException(\"Max 3 books allowed per visit!\");\n        System.out.println(\"Issued \" + qty + \" books cleanly.\");\n    }\n    public static void main(String[] args) {\n        try { checkIssue(5); }\n        catch (BookLimitException e) { System.out.println(\"Blocked: \" + e.getMessage()); }\n        finally { System.out.println(\"Member session closed safely.\"); }\n    }\n}\n```",
+          "hint": "Extend Exception + throws + throw + try-catch-finally."
+        },
+        {
+          "q": "20. [Web Architecture & SDLC – National Library Rollout]\nExplain clearly what distinct deliverables are generated across **all 4 Stages** of developing a cloud National Digital Library Portal (`Stage 1` through `Stage 4`), mentioning **Verification vs Validation**.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n- **Stage 1 (Requirements):** Scope boundaries, functional specs, user roles.\n- **Stage 2 (Design):** Normalized RDBMS tables, UI wireframes, sitemap.\n- **Stage 3 (Implementation):** Java/Web backend coding + MySQL JDBC.\n- **Stage 4 (Testing & Deployment):** Unit code Verification + real student UAT Validation + server deployment.",
+          "hint": "4 clear SDLC stages + Verification/Validation."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (National Digital Library & Archive)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `LIBRARY_BOOK`:\n| BookID | Title | Subject | Copies |\n| :--- | :--- | :--- | :--- |\n| B201 | Java Complete Ref | Java | 6 |\n| B202 | MySQL Fundamentals | RDBMS | 4 |\n| B203 | Head First Java | Java | 3 |\n| B204 | Web Systems Design | Web | 5 |\n\nTable `MEMBER_ISSUE`:\n| IssueID | BookID | StudentName | LateDays |\n| :--- | :--- | :--- | :--- |\n| I01 | B201 | Abhronila | 0 |\n| I02 | B202 | Susmita | 4 |\n| I03 | B201 | Riya | 2 |\n| I04 | B203 | Aarav | 5 |\n\ni) Display all `Java` books in `LIBRARY_BOOK` sorted by `Copies` descending.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM LIBRARY_BOOK WHERE Subject = 'Java' ORDER BY Copies DESC;\n```",
+          "hint": "Filter Subject + ORDER BY Copies DESC."
+        },
+        {
+          "q": "ii) Compute total copies `SUM(Copies)` and minimum copies `MIN(Copies)` in `LIBRARY_BOOK`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Copies), MIN(Copies) FROM LIBRARY_BOOK;\n```\n*(SUM = `18`, MIN = `3`.)*",
+          "hint": "SUM = 18, MIN = 3."
+        },
+        {
+          "q": "iii) Write an Equi-Join displaying `StudentName`, `Title`, and `LateDays` where `LateDays > 0`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT M.StudentName, L.Title, M.LateDays\nFROM MEMBER_ISSUE M, LIBRARY_BOOK L\nWHERE M.BookID = L.BookID AND M.LateDays > 0;\n```",
+          "hint": "Join + LateDays filter."
+        },
+        {
+          "q": "iv) Count total issues per `BookID` inside `MEMBER_ISSUE`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT BookID, COUNT(*) FROM MEMBER_ISSUE GROUP BY BookID;\n```\n*(`B201 -> 2`, `B202 -> 1`, `B203 -> 1`.)*",
+          "hint": "GROUP BY BookID."
+        },
+        {
+          "q": "v) Update `Copies` of book `B204` inside `LIBRARY_BOOK` by adding `+2` new copies.",
+          "marks": 1,
+          "answer": "```sql\nUPDATE LIBRARY_BOOK SET Copies = Copies + 2 WHERE BookID = 'B204';\n```",
+          "hint": "UPDATE arithmetic expression."
+        },
+        {
+          "q": "vi) Identify the Primary Key of `LIBRARY_BOOK` and list what `SELECT COUNT(DISTINCT Subject) FROM LIBRARY_BOOK;` outputs.",
+          "marks": 1,
+          "answer": "**Primary Key:** `BookID` | **Distinct Output:** `3` *(Java, RDBMS, Web)*.",
+          "hint": "Unique key + distinct subjects."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2019-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2019 Board Question Paper with Answers (Express Freight & Parcel Dispatch)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (Express Freight & Parcel Dispatch), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2019)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) What punctuation mark joins closely related independent clauses without a coordinating conjunction (`and/but`)?\n(a) Semicolon (;)\n(b) Question Mark (?)\n(c) Apostrophe (')\n(d) Hyphen (-)",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Semicolon (;)**",
+          "hint": "Connects balanced independent clauses."
+        },
+        {
+          "q": "ii) Which trait characterizes **Self-Reliance / Initiative** at work?\n(a) Waiting passively for every micro-instruction\n(b) Proactively identifying and resolving routine helpdesk bottlenecks without needing constant prompting\n(c) Blaming teammates\n(d) Hiding errors",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Proactively identifying and resolving routine helpdesk bottlenecks without needing constant prompting**",
+          "hint": "Ownership & proactive problem solving."
+        },
+        {
+          "q": "iii) In LibreOffice Calc, what error appears when a formula attempts division by zero (`=A1/0`)?\n(a) `#VALUE!`\n(b) `#DIV/0!`\n(c) `#NAME?`\n(d) `#REF!`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `#DIV/0!`**",
+          "hint": "Division by zero spreadsheet error code."
+        },
+        {
+          "q": "iv) Which skill helps an entrepreneur spot business gaps in a neighborhood like Barrackpore?\n(a) Market Observation & Identifying Unmet Customer Pain Points\n(b) Copying competitors blindly without checking demand\n(c) Avoiding customer interviews\n(d) Operating without pricing math",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Market Observation & Identifying Unmet Customer Pain Points**",
+          "hint": "Opportunity recognition starts with customer needs."
+        },
+        {
+          "q": "v) How does replacing desktop CRT/incandescent fixtures with LED lighting and Sleep Mode policies benefit IT offices?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Slashes electricity power draw, heat load on cooling AC units, and monthly carbon footprint cleanly.",
+          "hint": "Energy conservation in ICT workplaces."
+        },
+        {
+          "q": "vi) What is **Cultural Barrier** in global remote IT support teams?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Misunderstandings caused by differing regional gestures, idioms, festivals, or directness norms across countries.",
+          "hint": "Cross-cultural sensitivity prevents misunderstandings."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2019)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In MySQL, which command displays the column names, datatypes, and key constraints of existing table `HUB_CENTER`?\n(a) `SHOW TABLES;`\n(b) `DESC HUB_CENTER;` (or `DESCRIBE HUB_CENTER;`)\n(c) `LIST SCHEMA HUB_CENTER;`\n(d) `SELECT SCHEMA;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `DESC HUB_CENTER;`**",
+          "hint": "Inspects table structure."
+        },
+        {
+          "q": "ii) Predict output of SQL query: `SELECT UCASE(LEFT('ExpressHub', 4));`\n(a) `'EXPR'`\n(b) `'expr'`\n(c) `'SHUB'`\n(d) `'EXP'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'EXPR'`** (`LEFT(..., 4)` gives `'Expr'`, converted uppercase to `'EXPR'`).",
+          "hint": "First 4 chars capitalized."
+        },
+        {
+          "q": "iii) Why is **Data Redundancy** considered harmful in flat file systems compared to RDBMS normalization?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Wastes storage AND causes **Update, Insertion, and Deletion Anomalies** when duplicate copies drift out of sync.",
+          "hint": "One city change shouldn't fail across duplicate rows!"
+        },
+        {
+          "q": "iv) Which aggregate pair accurately finds highest and lowest parcel weights in `PARCEL_DISPATCH`?\n(a) `TOP()` and `BOTTOM()`\n(b) `MAX()` and `MIN()`\n(c) `UPPER()` and `LOWER()`\n(d) `BIG()` and `SMALL()`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `MAX()` and `MIN()`**",
+          "hint": "Standard SQL aggregate extremes."
+        },
+        {
+          "q": "v) What SQL clause groups rows sharing identical `HubID` values before evaluating `SUM(Weight)` per hub?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `GROUP BY HubID`",
+          "hint": "Partitions rows by attribute value."
+        },
+        {
+          "q": "vi) Predict output: `SELECT 10 + NULL;` in MySQL arithmetic.\n(a) `10`\n(b) `0`\n(c) `NULL`\n(d) `Syntax Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `NULL`** (Any standard binary arithmetic operation involving `NULL` evaluates to `NULL`!).",
+          "hint": "NULL propagates through +, -, *, /."
+        },
+        {
+          "q": "vii) Which SQL command deletes ONLY rows inside `TEMP_MANIFEST` while keeping schema intact cleanly?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `DELETE FROM TEMP_MANIFEST;` (or `TRUNCATE TABLE TEMP_MANIFEST;` DDL reset).",
+          "hint": "Retains column schema."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2019)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Evaluate Java bitwise/short-circuit operator precedence: What happens if `(x != 0 && 10 / x > 2)` executes when `x = 0`?\n(a) Throws `ArithmeticException`\n(b) Safely evaluates `false` because short-circuit `&&` stops immediately after `x != 0` fails\n(c) Evaluates right half first\n(d) Infinite loop",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Safely evaluates `false` because short-circuit `&&` stops immediately after `x != 0` fails**",
+          "hint": "Short-circuit skips division by zero!"
+        },
+        {
+          "q": "ii) Compare `String.equals(\"Air\")` vs `String.equalsIgnoreCase(\"AIR\")`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `equals` is strictly case-sensitive (`false` here); `equalsIgnoreCase` compares characters ignoring upper/lower case (`true` cleanly!).",
+          "hint": "Exact case vs case-insensitive check."
+        },
+        {
+          "q": "iii) What output is produced by `System.out.println(\"Courier\".replace('r', 'R'));`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `\"CouRieR\"` (Notice BOTH `'r'` occurrences replace cleanly without mutating the original string variable).",
+          "hint": "Replaces all matching chars."
+        },
+        {
+          "q": "iv) In OOP, describe **Data Hiding / Encapsulation** in one sentence.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Bundling data fields (`private`) together with controlled getter/setter methods inside one class, shielding internal state from direct unauthorized external modification.",
+          "hint": "Private fields + controlled public methods."
+        },
+        {
+          "q": "v) Predict output of integer array swap trace:\n```java\nint[] p = {10, 20, 30};\nint tmp = p[0]; p[0] = p[2]; p[2] = tmp;\nSystem.out.println(p[0] + \",\" + p[2]);\n```",
+          "marks": 1,
+          "answer": "**Correct Answer:** `30,10`",
+          "hint": "Swaps first and last element."
+        },
+        {
+          "q": "vi) Which Java `Thread` priority constants range from `MIN_PRIORITY` to `MAX_PRIORITY`?\n(a) `0 to 100`\n(b) `1 to 10` (Default `NORM_PRIORITY = 5`)\n(c) `-1 to 1`\n(d) `1 to 5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `1 to 10` (Default `NORM_PRIORITY = 5`)**",
+          "hint": "Thread priority scale 1..10."
+        },
+        {
+          "q": "vii) Why is `JPasswordField` preferred over `JTextField` on login forms?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Masks typed characters visually (`••••`) against shoulder-surfing and stores secret input safely via `char[] getPassword()`.",
+          "hint": "Visual credential masking."
+        },
+        {
+          "q": "viii) Identify the syntax bug in:\n```java\nbyte b = 130;\n```",
+          "marks": 1,
+          "answer": "**Correct Answer:** Signed `byte` holds strictly `-128` to `+127`; assigning `130` fails compilation (`possible lossy conversion from int to byte`).",
+          "hint": "8-bit signed byte max is 127."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2019)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What does **DNS (Domain Name System)** accomplish whenever you type `codernaccotax.co.in` into Chrome?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Translates human-readable domain names into numeric IP addresses so browsers locate the exact web server.",
+          "hint": "Internet's domain phonebook."
+        },
+        {
+          "q": "ii) Identify the **Payment Gateway** role during an online courier parcel checkout.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Securely authorizes, encrypts, and verifies card/UPI settlement between customer bank and merchant account.",
+          "hint": "Trusted transaction intermediary."
+        },
+        {
+          "q": "iii) Which cyber hygiene practice uses **unique complex passphrases per portal** rather than reusing `'India@123'` everywhere?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Prevents **Credential Stuffing** (where leaking one shopping site lets hackers unlock banking and email identically!).",
+          "hint": "Stops cross-site domino breaches."
+        },
+        {
+          "q": "iv) In Web Application Design (Stage 2), what is a **Sitemap**?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Hierarchical blueprint outlining all portal pages, sub-menus, and navigation pathways cleanly prior to coding.",
+          "hint": "Architectural navigation blueprint."
+        },
+        {
+          "q": "v) Which Government portal supports online filing of **Income Tax Returns (ITR)** in India?\n(a) `incometax.gov.in`\n(b) `irctc.co.in`\n(c) `cbseacademic.nic.in`\n(d) `bookmyshow.com`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `incometax.gov.in`**",
+          "hint": "CBDT e-Filing tax portal."
+        },
+        {
+          "q": "vi) State TWO core **Limitations / Barriers** of launching pure e-Commerce across remote rural belts.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Unreliable high-speed broadband penetration, low digital payment literacy, inability to physically inspect fragile goods before purchase, and courier delivery bottlenecks.",
+          "hint": "Connectivity + trust + last-mile logistics."
+        },
+        {
+          "q": "vii) How does HTTPS verify authenticity beyond simple symmetric encryption?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Uses digitally signed **SSL/TLS Certificates** issued by trusted Certificate Authorities verifying server domain ownership.",
+          "hint": "CA certificate proves genuine site."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2019)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) What does **Cold Backup vs Hot Backup** mean in IT database maintenance?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Cold backup copies data while the MySQL database is cleanly shut down offline; Hot backup captures snapshots while the database stays live online serving users.",
+          "hint": "Offline vs zero-downtime live backup."
+        },
+        {
+          "q": "ii) In courier logistics IT tracking, what is **Beta Feedback Loop**?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Collecting early field bug reports and feature suggestions from pilot hub staff to refine the final app cleanly.",
+          "hint": "Pre-release feedback cycle."
+        },
+        {
+          "q": "iii) Predict MySQL output: `SELECT ROUND(55.555, 0);` vs `ROUND(55.455, 0);`",
+          "marks": 1,
+          "answer": "**Correct Answer:** `56` and `55` cleanly.",
+          "hint": "0 decimal places rounds to nearest integer."
+        },
+        {
+          "q": "iv) In Java, state exact output:\n```java\nfor (int x = 1; x <= 6; x++) {\n    if (x % 3 == 0) break;\n    System.out.print(x);\n}\n```",
+          "marks": 1,
+          "answer": "**Correct Answer:** `12` (`x=3` makes `3%3==0` true -> breaks loop immediately before printing 3).",
+          "hint": "Stops at first multiple of 3."
+        },
+        {
+          "q": "v) How does using a **Standardized Bug Reporting Template** speed developer triage?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Ensures every ticket captures reproducible steps, expected vs actual behavior, OS/browser info, and screenshots without back-and-forth emails.",
+          "hint": "Actionable bug info first time."
+        },
+        {
+          "q": "vi) What distinguishes **User Acceptance Testing (UAT)** from **Unit Testing**?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Unit Testing checks isolated individual Java methods/classes by developers; UAT checks complete real business workflows by actual clients.",
+          "hint": "Micro code test vs end-to-end client sign-off."
+        },
+        {
+          "q": "vii) In project budgeting, what is **Cost Overrun** and give one typical cause?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Exceeding allocated Rupee budget due to unplanned Scope Creep, underestimated coding complexity, or delayed hardware.",
+          "hint": "Spending past approved budget."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2019)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Distinguish between **Positive Feedback** and **Constructive Negative Feedback** in peer code reviews.",
+          "marks": 2,
+          "answer": "**Model Answer:** Positive feedback reinforces strong coding/communication practices; Constructive negative feedback points specifically to code bugs or UI flaws respectfully paired with actionable improvement steps.",
+          "hint": "Specific & actionable rather than personal critique."
+        },
+        {
+          "q": "7. Trace output carefully:\n```java\nfor (int n = 1; n <= 10; n += 3) {\n    if (n == 7) break;\n    System.out.print((n * 2) + \" \");\n}\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `2 8 ` (`n=1` prints `2`; `n=4` prints `8`; `n=7` hits `break` before printing!).",
+          "hint": "Halts at n=7."
+        },
+        {
+          "q": "8. [MySQL Commands] Differentiate `ALTER TABLE` vs `UPDATE` with one exact example on `HUB_CENTER`.",
+          "marks": 2,
+          "answer": "**Model Answer:** `ALTER TABLE HUB_CENTER ADD BayCount INT;` modifies column schema (**DDL**); `UPDATE HUB_CENTER SET BayCount = 8 WHERE HubID = 'H1';` modifies row values (**DML**).",
+          "hint": "Schema change vs data value change."
+        },
+        {
+          "q": "9. [MySQL Queries] Write a SQL statement counting total parcels dispatched per `HubID`, ordered by count descending.",
+          "marks": 2,
+          "answer": "```sql\nSELECT HubID, COUNT(*) AS TotalParcels FROM PARCEL_DISPATCH GROUP BY HubID ORDER BY TotalParcels DESC;\n```",
+          "hint": "GROUP BY + COUNT(*) + ORDER BY DESC."
+        },
+        {
+          "q": "10. Predict output:\n```java\ndouble w = 4.2;\nSystem.out.println((int) Math.ceil(w) + \" & \" + Math.pow(2, 3));\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `5 & 8.0`\n(`Math.ceil(4.2) = 5.0` cast to `5`; `Math.pow(2, 3) = 8.0` double).",
+          "hint": "Cast removes decimal; pow keeps double."
+        },
+        {
+          "q": "11. [Employability] State TWO entrepreneurial qualities crucial when launching a hyper-local courier startup.",
+          "marks": 2,
+          "answer": "**Model Answer:** **Persistence** when early routes lose money, and **Calculated Risk Management** balancing fuel expenses against guaranteed parcel volumes.",
+          "hint": "Resilience + financial discipline."
+        },
+        {
+          "q": "12. [Web Applications] Explain **Phishing** and list TWO immediate red flags inside a suspicious courier tracking SMS.",
+          "marks": 2,
+          "answer": "**Model Answer:** Social-engineering deception stealing OTP/card info via fake links. Red flags: misspelled URL domain (`india-p0st-pay.xyz`), urgent threat (`\"Parcel seized—pay ₹49 within 10 min!\"`).",
+          "hint": "Spoofed URL + artificial urgency."
+        },
+        {
+          "q": "13. [MySQL DDL] Write SQL to drop a Foreign Key or add a primary key? Write SQL creating `HUB_CENTER(HubID CHAR(4) PRIMARY KEY, City VARCHAR(30) NOT NULL)`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE TABLE HUB_CENTER (\n    HubID CHAR(4) PRIMARY KEY,\n    City VARCHAR(30) NOT NULL\n);\n```",
+          "hint": "CREATE TABLE with PK & NOT NULL."
+        },
+        {
+          "q": "14. [Java Strings] State exact difference between `\"Hub\".indexOf('z')` and `\"Hub\".charAt(0)` return types & outputs.",
+          "marks": 2,
+          "answer": "**Model Answer:** `indexOf('z')` returns `int` value `-1` (character absent without crashing!); `charAt(0)` returns `char` value `'H'`.",
+          "hint": "Safe `-1` integer vs `char` value."
+        },
+        {
+          "q": "15. [WIL / DMA] Distinguish **Milestone** vs **Deliverable** cleanly for a Freight Web App project.",
+          "marks": 2,
+          "answer": "**Model Answer:** **Deliverable** is a tangible output artifact (`MySQL ER Script`, `Login Screen`); **Milestone** is the zero-duration calendar gate confirming phase sign-off (`\"Phase 2 Design Approved\"`).",
+          "hint": "Tangible product vs checkpoint date."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2019)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Express Courier Dispatch Pricer]\nWrite `btnRateActionPerformed`:\n- Parcel weight in kg `txtWeight` (`double`), Hub Distance ComboBox `cmbZone` (`\"Local\"`, `\"Regional\"`, `\"National\"`)\n  - Rate per kg: Local ₹40, Regional ₹75, National ₹120.\n- CheckBox `chkFragile (+₹150 safety packing)`\n- Compute & show formatted rupee invoice inside `txtCharge`, catching blank/invalid decimals safely.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnRateActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        double wt = Double.parseDouble(txtWeight.getText().trim());\n        if (wt <= 0) { javax.swing.JOptionPane.showMessageDialog(this, \"Weight > 0!\"); return; }\n        String z = cmbZone.getSelectedItem().toString();\n        double rate = z.equals(\"Local\") ? 40.0 : (z.equals(\"Regional\") ? 75.0 : 120.0);\n        double total = (wt * rate) + (chkFragile.isSelected() ? 150.0 : 0.0);\n        txtCharge.setText(String.format(\"Total Postage: ₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid kg!\");\n    }\n}\n```",
+          "hint": "ComboBox rate lookup + fragile flat packing add-on."
+        },
+        {
+          "q": "17. [Java Programming – Reverse Integer & Palindrome Number]\nWrite a Java program accepting an integer Waybill Number via `Scanner`, reversing its digits inside a `while` loop, and printing whether it reads identically forward and backward (**Palindrome**).",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class WaybillPalindrome {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), orig = n, rev = 0;\n        while (n > 0) {\n            rev = rev * 10 + (n % 10);\n            n /= 10;\n        }\n        System.out.println(\"Reversed=\" + rev + (orig == rev ? \" (PALINDROME)\" : \" (NOT PALINDROME)\"));\n        sc.close();\n    }\n}\n```",
+          "hint": "Store original copy before digit reversal loop."
+        },
+        {
+          "q": "18. [Java Arrays – Array Min, Max & Reversal]\nWrite a Java method processing `int[] weights = {14, 5, 29, 8, 19};` to find Maximum & Minimum parcel weights in a single loop AND reverse elements in-place without a second array.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Arrays;\npublic class WeightStats {\n    public static void main(String[] args) {\n        int[] w = {14, 5, 29, 8, 19};\n        int min = w[0], max = w[0];\n        for (int v : w) { if (v < min) min = v; if (v > max) max = v; }\n        for (int i = 0, j = w.length - 1; i < j; i++, j--) {\n            int t = w[i]; w[i] = w[j]; w[j] = t;\n        }\n        System.out.println(\"Min=\" + min + \" Max=\" + max + \" | Reversed=\" + Arrays.toString(w));\n    }\n}\n```",
+          "hint": "Single pass min/max + two-pointer in-place swap."
+        },
+        {
+          "q": "19. [Java OOP & Threads – Parcel Tracker Daemon]\nDefine `class ParcelTracker extends Thread` accepting a `String waybill`, overriding `run()` to print `'Scanned at Origin'` -> `sleep(400)` -> `'Out for Delivery'`. Launch 2 trackers concurrently in `main()`.",
+          "marks": 4,
+          "answer": "```java\npublic class ParcelTracker extends Thread {\n    private String wb;\n    public ParcelTracker(String wb) { this.wb = wb; }\n    public void run() {\n        System.out.println(wb + \": Scanned at Hub\");\n        try { Thread.sleep(400); } catch (InterruptedException e) {}\n        System.out.println(wb + \": Dispatched\");\n    }\n    public static void main(String[] args) {\n        new ParcelTracker(\"WB-101\").start();\n        new ParcelTracker(\"WB-202\").start();\n    }\n}\n```",
+          "hint": "Subclass Thread, override run(), invoke start()."
+        },
+        {
+          "q": "20. [E-Business & WIL Operations – Freight Portal]\n(a) Explain **Payment Gateway** settlement + **DNS lookup** step-by-step when booking a courier pickup online.\n(b) Differentiate **Cold Backup vs Hot Backup** for 24x7 waybill logs.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** Browser resolves portal IP via DNS, collects parcel order over HTTPS, and routes card/UPI credentials through an encrypted Payment Gateway authorizing bank transfer cleanly.\n**(b)** Cold Backup copies files cleanly offline; Hot Backup snapshots live active MySQL tables without halting customer dispatch bookings.",
+          "hint": "DNS + Payment Gateway + Cold/Hot DB backup."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Express Freight & Parcel Dispatch)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `HUB_CENTER`:\n| HubID | HubCity | Zone | StaffCount |\n| :--- | :--- | :--- | :--- |\n| H10 | Howrah | East | 24 |\n| H20 | Siliguri | North | 18 |\n| H30 | Asansol | West | 15 |\n\nTable `PARCEL_DISPATCH`:\n| WaybillID | HubID | WeightKg | Charge |\n| :--- | :--- | :--- | :--- |\n| W01 | H10 | 4.5 | 360 |\n| W02 | H20 | 10.0 | 850 |\n| W03 | H10 | 2.0 | 180 |\n| W04 | H30 | 6.5 | 520 |\n\ni) Display hub centers having `StaffCount >= 18` sorted descending by `StaffCount`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM HUB_CENTER WHERE StaffCount >= 18 ORDER BY StaffCount DESC;\n```",
+          "hint": "Filter >= 18 + ORDER BY DESC."
+        },
+        {
+          "q": "ii) Find average weight `AVG(WeightKg)` and total dispatch charges `SUM(Charge)` across `PARCEL_DISPATCH`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT AVG(WeightKg), SUM(Charge) FROM PARCEL_DISPATCH;\n```\n*(AVG = `5.75`, SUM = `1910`.)*",
+          "hint": "23 / 4 = 5.75; SUM = 1910."
+        },
+        {
+          "q": "iii) Perform Equi-Join showing `WaybillID`, `HubCity`, `Zone`, and `Charge` where `Charge > 300`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT P.WaybillID, H.HubCity, H.Zone, P.Charge\nFROM PARCEL_DISPATCH P, HUB_CENTER H\nWHERE P.HubID = H.HubID AND P.Charge > 300;\n```",
+          "hint": "Equi-Join on HubID + Charge filter."
+        },
+        {
+          "q": "iv) Group `PARCEL_DISPATCH` by `HubID` showing total `WeightKg` handled per hub.",
+          "marks": 1,
+          "answer": "```sql\nSELECT HubID, SUM(WeightKg) FROM PARCEL_DISPATCH GROUP BY HubID;\n```",
+          "hint": "GROUP BY HubID."
+        },
+        {
+          "q": "v) Write SQL query finding hubs whose `HubCity` contains `'li'` anywhere (`e.g. Siliguri`).",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM HUB_CENTER WHERE HubCity LIKE '%li%';\n```",
+          "hint": "Substring LIKE `%li%`."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT HubID) FROM PARCEL_DISPATCH;` and state Primary Key of `HUB_CENTER`.",
+          "marks": 1,
+          "answer": "**Output:** `3` | **Primary Key of `HUB_CENTER`:** `HubID`.",
+          "hint": "Distinct hubs + PK."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "paperId": "CBSE-2025-XII-IT802-SOLVED",
+  "title": "CBSE Class XII Information Technology (Code 802) – 2025 Board Question Paper with Answers (Smart Metro Rail & Passenger Card)",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "CBSE Class XII IT (802) Skill Education Syllabus (2026–2027 aligned): Employability Skills, Database Concepts – RDBMS MySQL (Smart Metro Rail & Passenger Card), Operating Web-Based Applications, Java Programming, and Work Integrated Learning – IT (DMA)",
+  "instructions": [
+    "Please read the instructions carefully before attempting the paper.",
+    "This Question Paper contains 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java & Application Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks).",
+    "Follow standard Java SE and MySQL syntax conventions throughout."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (Board Paper 2025)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) Identify the sentence written in the **Passive Voice**:\n(a) Riya optimized the SQL join query.\n(b) The SQL join query was optimized by Riya.\n(c) Riya is testing Java threads.\n(d) Optimize the SQL join now.",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) The SQL join query was optimized by Riya.**",
+          "hint": "Object becomes grammatical subject with 'was ... by'."
+        },
+        {
+          "q": "ii) Which SMART goal letter ensures a Domestic IT Helpdesk target specifies an exact completion deadline?\n(a) Specific\n(b) Measurable\n(c) Time-bound\n(d) Achievable",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) Time-bound**\n\nEvery SMART goal includes a deadline (e.g., resolve L1 tickets within 2 hours).",
+          "hint": "Letter T in SMART."
+        },
+        {
+          "q": "iii) In presentation software (LibreOffice Impress), which view displays all thumbnails together on one screen for fast slide reordering?\n(a) Normal View\n(b) Slide Sorter View\n(c) Notes View\n(d) Reading View",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Slide Sorter View**",
+          "hint": "Grid thumbnail overview."
+        },
+        {
+          "q": "iv) What type of motivation drives an employee who masters MySQL indexing purely out of personal pride and curiosity?\n(a) Extrinsic Motivation\n(b) Intrinsic Motivation\n(c) Financial Coercion\n(d) Fear Avoidance",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Intrinsic Motivation**",
+          "hint": "Driven internally rather than cash bonus."
+        },
+        {
+          "q": "v) Which government scheme empowers micro/small service entrepreneurs in India with collateral-free bank loans up to ₹10–20 Lakhs?\n(a) Pradhan Mantri MUDRA Yojana (PMMY)\n(b) FASTag Toll Scheme\n(c) DigiYatra\n(d) Aarogya Setu",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Pradhan Mantri MUDRA Yojana (PMMY)**",
+          "hint": "Micro Units Development & Refinance Agency."
+        },
+        {
+          "q": "vi) Name TWO renewable clean energy sources promoted under India's National Action Plan on Climate Change.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Solar energy (photovoltaic) and Wind energy.",
+          "hint": "Zero greenhouse-gas generation."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (2025)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If relation `METRO_STATION` has **6 columns** and **42 rows**, state its Degree and Cardinality.\n(a) Degree = 42, Cardinality = 6\n(b) Degree = 6, Cardinality = 42\n(c) Degree = 6, Cardinality = 6\n(d) Degree = 252, Cardinality = 6",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Degree = 6, Cardinality = 42**",
+          "hint": "Degree = Columns; Cardinality = Rows."
+        },
+        {
+          "q": "ii) Which SQL command modifies an existing column's datatype from `VARCHAR(20)` to `VARCHAR(50)` in MySQL?\n(a) `UPDATE TABLE ...`\n(b) `ALTER TABLE ... MODIFY ...`\n(c) `CHANGE DATA ...`\n(d) `INSERT COLUMN ...`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ALTER TABLE ... MODIFY ...`**",
+          "hint": "DDL schema alteration."
+        },
+        {
+          "q": "iii) Which clause sorts query output rows in **descending** numerical order?\n(a) `GROUP BY col DESC`\n(b) `ORDER BY col DESC`\n(c) `SORT BY col DOWN`\n(d) `HAVING DESC`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `ORDER BY col DESC`**",
+          "hint": "ORDER BY default is ASC; specify DESC."
+        },
+        {
+          "q": "iv) In MySQL, what happens if table `CARD` has Primary Key `(CardNo)` and `TRIP` stores `CardNo` referencing `CARD(CardNo)`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `TRIP.CardNo` acts as a **Foreign Key** enforcing **Referential Integrity** against `CARD`.",
+          "hint": "Links child rows to valid parent key."
+        },
+        {
+          "q": "v) Predict output of MySQL function: `SELECT MOD(29, 6);`\n(a) `4`\n(b) `5`\n(c) `4.83`\n(d) `1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `5`** (Remainder of `29 / 6`: `6 × 4 = 24`, remainder `5`).",
+          "hint": "Integer remainder modulo."
+        },
+        {
+          "q": "vi) Which operator concisely replaces multiple OR equality checks like `Zone = 'Blue' OR Zone = 'Green' OR Zone = 'Yellow'`?\n(a) `Zone IN ('Blue', 'Green', 'Yellow')`\n(b) `Zone BETWEEN ('Blue', 'Yellow')`\n(c) `Zone LIKE 'Blue|Green'`\n(d) `Zone HAS (...)`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `Zone IN ('Blue', 'Green', 'Yellow')`**",
+          "hint": "Set membership check."
+        },
+        {
+          "q": "vii) Why does `SELECT City, Fare FROM TRIP GROUP BY City;` normally error or mislead in strict SQL unless `Fare` is aggregated?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Non-grouped columns in `SELECT` must be wrapped inside aggregate functions like `SUM(Fare)` or `AVG(Fare)`.",
+          "hint": "Match GROUP BY columns with aggregates."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Java Programming, Arrays, OOP & Strings (2025)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) What is the bit size and default value of a `boolean` vs `double` instance variable in a Java class?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `boolean` defaults to `false` (1 bit logical); `double` occupies 64 bits (8 bytes) and defaults to `0.0`.",
+          "hint": "Instance field defaults."
+        },
+        {
+          "q": "ii) How many times does the loop body execute?\n```java\nint c = 10;\ndo {\n    c += 5;\n} while (c < 10);\n```\n(a) `0`\n(b) `1`\n(c) `2`\n(d) Infinite",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `1`** (`do-while` is exit-controlled, always running the body at least once before testing false condition).",
+          "hint": "Exit-controlled loop runs >= 1 time."
+        },
+        {
+          "q": "iii) Compare `s1 == s2` vs `s1.equals(s2)` for two Java `String` objects created using `new String(\"Metro\")`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `==` compares **memory heap references** (`false` for two `new String` objects); `.equals()` compares actual **character content** (`true`).",
+          "hint": "Reference equality vs content equality."
+        },
+        {
+          "q": "iv) Which `java.util.Arrays` precondition MUST hold strictly BEFORE calling `Arrays.binarySearch(arr, key)`?\n(a) Array `arr` must be sorted in ascending order\n(b) Array length must be prime\n(c) All elements must be Strings\n(d) Key must exist inside array",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Array `arr` must be sorted in ascending order** (`Arrays.sort(arr)` first!).",
+          "hint": "Unsorted binary search gives undefined result."
+        },
+        {
+          "q": "v) Which access modifier restricts a Java class variable strictly within its own declaring class ONLY (highest encapsulation)?\n(a) `public`\n(b) `protected`\n(c) `private`\n(d) package-default",
+          "marks": 1,
+          "answer": "**Correct Answer: (c) `private`**",
+          "hint": "Accessible exclusively inside own class."
+        },
+        {
+          "q": "vi) Predict output:\n```java\nString code = \"DMRC-2025\";\nSystem.out.println(code.toLowerCase().indexOf('c'));\n```\n(a) `3`\n(b) `4`\n(c) `-1`\n(d) `2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `3`** (`\"dmrc-2025\"`: indices `d(0), m(1), r(2), c(3)`).",
+          "hint": "First converts lowercase, then finds `'c'` at index 3."
+        },
+        {
+          "q": "vii) Which Java package houses `JTextField`, `JCheckBox`, `JOptionPane`, and `JComboBox` GUI controls?\n(a) `java.awt.sql`\n(b) `javax.swing`\n(c) `java.util.io`\n(d) `java.lang.gui`",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) `javax.swing`**",
+          "hint": "Standard Swing GUI package."
+        },
+        {
+          "q": "viii) What keyword starts execution of a new `Thread` object cleanly concurrently (`t.____()`) rather than running `run()` synchronously?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `t.start();` (spawns OS/JVM thread and invokes `run()` asynchronously).",
+          "hint": "`start()` launches new thread; `run()` runs on caller thread."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (2025)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) Which Indian e-Governance mobile super-app (`UMANG`) stands for Unified Mobile Application for New-age Governance?\n(a) `UMANG` (integrating EPFO, Passport, PAN, DigiLocker services in one app)\n(b) `SWAYAM`\n(c) `eBay`\n(d) `Netflix`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `UMANG`**",
+          "hint": "Unified citizen mobile platform."
+        },
+        {
+          "q": "ii) Classify **ONDC / Flipkart / Amazon** retail shopping between enterprise merchants and individual shoppers:\n(a) B2B\n(b) B2C (Business-to-Consumer)\n(c) C2C\n(d) G2G",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) B2C (Business-to-Consumer)**",
+          "hint": "Retail company -> individual shopper."
+        },
+        {
+          "q": "iii) What are TWO precautions commuters should take while recharging a Metro SmartCard online via public internet?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Verify `https://` padlock URL cleanly, never use public unencrypted Wi-Fi, never share OTPs/CVV, and prefer official portal apps.",
+          "hint": "HTTPS + private network + guard OTP."
+        },
+        {
+          "q": "iv) Which online ticketing portal exclusively operates Indian Railways e-Ticket reservations?\n(a) `irctc.co.in`\n(b) `parivahan.gov.in`\n(c) `swayam.gov.in`\n(d) `ncs.gov.in`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `irctc.co.in`**",
+          "hint": "Indian Railway Catering and Tourism Corporation."
+        },
+        {
+          "q": "v) What role does a **Web Server** (like Apache Tomcat / Nginx) perform when handling HTTP requests?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Receives incoming browser HTTP requests, invokes server-side Java/application logic + database lookups, and streams HTML/JSON responses back.",
+          "hint": "Middleware serving client requests."
+        },
+        {
+          "q": "vi) Which technology blocks automated bots from spamming online ticket queues by asking users to read distorted text or select traffic lights?\n(a) CAPTCHA\n(b) SQL Join\n(c) Bitwise Shift\n(d) Margin Call",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) CAPTCHA**",
+          "hint": "Completely Automated Public Turing test."
+        },
+        {
+          "q": "vii) Name Stage 1 of the Web Application Development Life Cycle and list TWO key deliverables produced during it.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Stage 1: Requirement Definition Phase** — delivers Project Scope Statement, Functional Feature List, and Constraints / Feasibility study.",
+          "hint": "Scope & requirement gathering."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL / DMA) & Mixed (2025)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) State the **Triple Constraint (Project Triangle)** governing every IT software project.",
+          "marks": 1,
+          "answer": "**Correct Answer:** **Scope**, **Time (Schedule)**, and **Cost (Resources)** — altering one side unavoidably pressures the remaining two!",
+          "hint": "Scope – Time – Cost triangle."
+        },
+        {
+          "q": "ii) When a Level-1 Domestic IT Helpdesk agent cannot fix a core database server outage within SLA limits, what structured workflow follows?\n(a) Delete the user's account\n(b) **Ticket Escalation** cleanly to Level-2 / Database Engineer with full diagnostic notes\n(c) Close ticket silently\n(d) Unplug all cables",
+          "marks": 1,
+          "answer": "**Correct Answer: (b) Ticket Escalation** cleanly to Level-2 / Specialist",
+          "hint": "Escalate unresolved complex issues systematically."
+        },
+        {
+          "q": "iii) Which SQL command deletes ONLY duplicate-free distinct records conceptually? Explain what `TRUNCATE TABLE SMARTCARD_TRIP;` executes in MySQL.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `TRUNCATE TABLE` is a fast DDL command removing ALL rows from `SMARTCARD_TRIP` while preserving its empty table structure cleanly.",
+          "hint": "Removes all rows via DDL reset."
+        },
+        {
+          "q": "iv) Explain what **Feasibility Study** checks before signing off on a Metro SmartCard IT project.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Evaluates whether the proposed app is **Technically**, **Economically**, **Legally**, and **Operationally** viable within constraints.",
+          "hint": "Can we build it profitably & safely?"
+        },
+        {
+          "q": "v) What Java exception triggers when converting empty text `\"\"` from `jTextField1` via `Integer.parseInt()`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NumberFormatException` (Prevent cleanly by checking `.trim().isEmpty()` + `try-catch`).",
+          "hint": "Blank string cannot parse as integer."
+        },
+        {
+          "q": "vi) Define **Stakeholder** in a WIL IT software deployment.",
+          "marks": 1,
+          "answer": "**Correct Answer:** Any person or group directly affected by or influencing project outcomes — end users, project sponsors, helpdesk team, and management.",
+          "hint": "All impacted parties."
+        },
+        {
+          "q": "vii) Why must developers maintain a clean **User Manual & Technical Documentation** at WIL project handover?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Enables future helpdesk technicians and administrators to operate, patch, and maintain the system smoothly after initial interns rotate out.",
+          "hint": "Smooth operational continuity."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (2025)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability] Explain **7 Cs – Clarity and Concreteness** for writing IT support escalation summaries.",
+          "marks": 2,
+          "answer": "**Model Answer:** **Clarity** focuses on one clear goal using jargon-free words; **Concreteness** supports claims with exact error codes, timestamps, and reproducible metrics.",
+          "hint": "Clear single point + exact concrete facts."
+        },
+        {
+          "q": "7. Convert the following Java `for` loop into an equivalent `while` loop:\n```java\nint fareSum = 0;\nfor (int s = 5; s <= 25; s += 5) {\n    fareSum += s;\n}\n```",
+          "marks": 2,
+          "answer": "```java\nint fareSum = 0;\nint s = 5;\nwhile (s <= 25) {\n    fareSum += s;\n    s += 5;\n}\n```",
+          "hint": "Init before while; increment inside loop body."
+        },
+        {
+          "q": "8. [MySQL RDBMS] What is a **Foreign Key**, and how does it prevent invalid `StationID` entries in `SMARTCARD_TRIP`?",
+          "marks": 2,
+          "answer": "**Model Answer:** A Foreign Key links a child attribute (`TRIP.StationID`) to a parent Primary Key (`METRO_STATION.StationID`), enforcing **Referential Integrity** so trips cannot reference non-existent stations.",
+          "hint": "Parent-child referential integrity."
+        },
+        {
+          "q": "9. [MySQL DML] Write SQL commands to: (a) Increase fare by 10% for `Zone = 'Red'` in `SMARTCARD_TRIP`; (b) Delete cancelled trips where `Status = 'VOID'`.",
+          "marks": 2,
+          "answer": "```sql\nUPDATE SMARTCARD_TRIP SET Fare = Fare * 1.10 WHERE Zone = 'Red';\nDELETE FROM SMARTCARD_TRIP WHERE Status = 'VOID';\n```",
+          "hint": "UPDATE SET WHERE + DELETE FROM WHERE."
+        },
+        {
+          "q": "10. Trace Java output:\n```java\nString line = \"KOL-METRO\";\nSystem.out.println(line.substring(4).toLowerCase() + \"#\" + line.length());\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `metro#9`\n**Trace:** `substring(4)` returns `\"METRO\"`, `.toLowerCase()` -> `\"metro\"`, length of `\"KOL-METRO\"` = `9`.",
+          "hint": "Substring from index 4 to end."
+        },
+        {
+          "q": "11. [Employability] List TWO distinct internal barriers to **Entrepreneurship** and one way to overcome them.",
+          "marks": 2,
+          "answer": "**Model Answer:** Fear of financial failure & lack of self-confidence/planning. Overcome via small pilot MVP validation, structured business plans, and mentor feedback.",
+          "hint": "Confidence + MVP validation."
+        },
+        {
+          "q": "12. [Web Apps] Distinguish **G2C** and **B2C** e-Governance/e-Commerce portals using Metro & DigiLocker examples.",
+          "marks": 2,
+          "answer": "**Model Answer:** **G2C** (`DigiLocker`, `Parivahan`) connects citizens to public government services; **B2C** (`Amazon`, Metro private app booking) connects retail vendors directly to consumers.",
+          "hint": "Public citizen portal vs retail consumer app."
+        },
+        {
+          "q": "13. [MySQL Functions] Predict output of:\n`SELECT CONCAT(LEFT('BARRACKPORE', 4), '-', LENGTH('RAIL'));`",
+          "marks": 2,
+          "answer": "**Output:** `BARR-4`\n**Trace:** `LEFT(..., 4)` = `'BARR'`, `LENGTH('RAIL')` = `4`.",
+          "hint": "Concatenates substring and integer length."
+        },
+        {
+          "q": "14. [Java Multithreading] Explain the exact difference between calling `t.start()` vs `t.run()` directly on a `Thread` object.",
+          "marks": 2,
+          "answer": "**Model Answer:** `t.start()` allocates a brand-new concurrent execution stack inside JVM before calling `run()`; `t.run()` executes sequentially inside the main caller thread without concurrency.",
+          "hint": "Concurrent thread spawn vs ordinary method call."
+        },
+        {
+          "q": "15. [WIL / DMA] Define **Ticket Escalation** in Domestic IT Helpdesk workflows and state when Level-1 escalates to Level-2.",
+          "marks": 2,
+          "answer": "**Model Answer:** Handing an unresolved technical issue to specialist engineers when L1 troubleshooting steps fail or SLA severity requires privileged server/DB access.",
+          "hint": "Handover with full diagnostic notes."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Programming, Swing GUI & WIL Case (2025)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Metro SmartCard Recharge & Pass]\nDesign Swing `btnCalcActionPerformed` logic computing Metro journey fare:\n- Distance text field: `txtKm` (`double` km)\n- RadioButtons: `rbToken (Base ₹10 + ₹4/km)`, `rbSmartCard (10% discount on computed fare)`\n- CheckBox: `chkPeakHour (Add ₹5 surcharge)`\n- Output in `txtTotalFare` wrapped with negative/non-numeric exception validation.",
+          "marks": 4,
+          "answer": "```java\nprivate void btnCalcActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        double km = Double.parseDouble(txtKm.getText().trim());\n        if (km <= 0) {\n            javax.swing.JOptionPane.showMessageDialog(this, \"Distance must be > 0 km!\");\n            return;\n        }\n        double fare = 10.0 + (km * 4.0);\n        if (rbSmartCard.isSelected()) fare *= 0.90;\n        if (chkPeakHour.isSelected()) fare += 5.0;\n        txtTotalFare.setText(String.format(\"₹ %.2f\", fare));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid km digits!\");\n    }\n}\n```",
+          "hint": "Base 10 + 4*km, discount 10% for SmartCard, then add ₹5 if peak checked."
+        },
+        {
+          "q": "17. [Java String Validation – SmartCard Serial Check]\nWrite a Java program reading a Metro SmartCard string code from `Scanner` (e.g., `\"MET202509\"`). Validate: (1) exact length `== 9`, (2) starts with `\"MET\"`, and (3) remaining 6 characters are all digits using `Character.isDigit()`. Print `'VALID CARD'` or specific failure reason.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class CardValidator {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter SmartCard Code: \");\n        String code = sc.nextLine().trim();\n        boolean ok = code.length() == 9 && code.startsWith(\"MET\");\n        for (int i = 3; ok && i < code.length(); i++) {\n            if (!Character.isDigit(code.charAt(i))) ok = false;\n        }\n        System.out.println(ok ? \"VALID CARD\" : \"INVALID CARD FORMAT\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Check length 9, prefix MET, and digits across indices 3..8."
+        },
+        {
+          "q": "18. [Java Loops & Multithreading – Automated Station Display]\n(a) Write a class implementing `Runnable` whose `run()` method prints 3 station announcements separated by `Thread.sleep(500);` (catch `InterruptedException`).\n(b) Convert `for (int st = 10; st >= 2; st -= 2) System.out.print(st + \" \");` into a `do-while` loop.",
+          "marks": 4,
+          "answer": "```java\n// (a)\npublic class StationBoard implements Runnable {\n    public void run() {\n        String[] stops = {\"Dakshineswar\", \"Baranagar\", \"Shyambazar\"};\n        for (String s : stops) {\n            System.out.println(\"Next Stop: \" + s);\n            try { Thread.sleep(500); } catch (InterruptedException e) { break; }\n        }\n    }\n    public static void main(String[] args) {\n        new Thread(new StationBoard()).start();\n    }\n}\n// (b) do-while\nint st = 10;\ndo {\n    System.out.print(st + \" \");\n    st -= 2;\n} while (st >= 2);\n```",
+          "hint": "Implements Runnable + try/catch Thread.sleep + start()."
+        },
+        {
+          "q": "19. [Java OOP Inheritance – Commuter Pass Hierarchy]\nDefine base class `MetroPass` with `holderName` and `displayInfo()`, plus subclass `StudentMetroPass extends MetroPass` adding `collegeId` and overriding `displayInfo()` using `super.displayInfo()`. Test in `main()`.",
+          "marks": 4,
+          "answer": "```java\nclass MetroPass {\n    protected String holderName;\n    public MetroPass(String holderName) { this.holderName = holderName; }\n    public void displayInfo() { System.out.println(\"Holder: \" + holderName); }\n}\npublic class StudentMetroPass extends MetroPass {\n    private String collegeId;\n    public StudentMetroPass(String h, String id) {\n        super(h); this.collegeId = id;\n    }\n    @Override\n    public void displayInfo() {\n        super.displayInfo();\n        System.out.println(\"Concession College ID: \" + collegeId);\n    }\n    public static void main(String[] args) {\n        new StudentMetroPass(\"Swadeep\", \"BKP-2025\").displayInfo();\n    }\n}\n```",
+          "hint": "Demonstrates inheritance, super(), and @Override."
+        },
+        {
+          "q": "20. [Web Safety & WIL Governance – Metro Recharge Gateway]\n(a) State THREE cyber safety checks before approving live UPI/Card checkout on the Metro Web Portal.\n(b) Explain **Triple Constraint** impact if stakeholders demand QR facial-recognition turnstiles mid-way without increasing budget.",
+          "marks": 4,
+          "answer": "**Model Answer:**\n**(a)** Verify `https://` SSL CA badge, sanitize inputs via PreparedStatements (zero SQL Injection), and enable 2FA OTP / rate-limiting.\n**(b)** Adding unbudgeted features expands **Scope**, which forces either **Time delays** or **Cost/Quality strain** under the Scope–Time–Cost triangle.",
+          "hint": "HTTPS + SQLi defense + 2FA; Scope impacts Time/Cost."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table SQL Case Study (Smart Metro Rail & Passenger Card)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions based on the relational tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `METRO_STATION`:\n| StationID | StationName | LineColor | ZoneNo |\n| :--- | :--- | :--- | :--- |\n| S01 | Dakshineswar | Blue | 1 |\n| S02 | Esplanade | Blue | 2 |\n| S03 | Salt Lake Sec-V | Green | 3 |\n| S04 | Howrah Maidan | Green | 2 |\n\nTable `SMARTCARD_TRIP`:\n| TripID | StationID | CardHolder | FarePaid |\n| :--- | :--- | :--- | :--- |\n| T10 | S01 | Swadeep | 25 |\n| T11 | S02 | Mahima | 15 |\n| T12 | S01 | Tuhina | 25 |\n| T13 | S03 | Debangshu | 30 |\n\ni) Display all `Green` line stations from `METRO_STATION` ordered alphabetically by `StationName`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM METRO_STATION WHERE LineColor = 'Green' ORDER BY StationName ASC;\n```",
+          "hint": "Filter LineColor + ORDER BY ASC."
+        },
+        {
+          "q": "ii) Find the highest fare `MAX(FarePaid)` and total collection `SUM(FarePaid)` in `SMARTCARD_TRIP`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT MAX(FarePaid), SUM(FarePaid) FROM SMARTCARD_TRIP;\n```\n*(MAX = `30`, SUM = `95`.)*",
+          "hint": "MAX and SUM on FarePaid."
+        },
+        {
+          "q": "iii) Write an Equi-Join displaying `CardHolder`, `StationName`, and `FarePaid` for all logged trips.",
+          "marks": 1,
+          "answer": "```sql\nSELECT T.CardHolder, M.StationName, T.FarePaid\nFROM SMARTCARD_TRIP T, METRO_STATION M\nWHERE T.StationID = M.StationID;\n```",
+          "hint": "Join on T.StationID = M.StationID."
+        },
+        {
+          "q": "iv) Group `SMARTCARD_TRIP` by `StationID` displaying `StationID` and trip count ONLY for stations having `COUNT(*) >= 2`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT StationID, COUNT(*) FROM SMARTCARD_TRIP GROUP BY StationID HAVING COUNT(*) >= 2;\n```\n*(Returns `S01 -> 2`.)*",
+          "hint": "GROUP BY + HAVING COUNT(*) >= 2."
+        },
+        {
+          "q": "v) Modify `CardHolder` datatype in `SMARTCARD_TRIP` to `VARCHAR(50)`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE SMARTCARD_TRIP MODIFY CardHolder VARCHAR(50);\n```",
+          "hint": "ALTER TABLE MODIFY."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT LineColor) FROM METRO_STATION;` and state `CardHolder` starting with `'S'` query.",
+          "marks": 1,
+          "answer": "**Distinct Count:** `2` *(Blue, Green)* | **Pattern:** `SELECT * FROM SMARTCARD_TRIP WHERE CardHolder LIKE 'S%';`",
+          "hint": "Distinct count + LIKE 'S%' prefix."
+        }
+      ]
+    }
+  ]
+}
