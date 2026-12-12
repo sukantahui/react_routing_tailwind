@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Municipal Water Supply` workplace training (Set 21), which Employability concept best matches: *\"Launching presentation slideshow directly from the current slide\"*?\n(a) Impress `Shift + F5`\n(b) Social Entrepreneurship\n(c) Passive Voice\n(d) Intrinsic Motivation",
+          "q": "i) In `Municipal Water Supply` workplace training (Set 21), which Employability concept best matches: *\"Launching presentation slideshow directly from the current slide\"*?\n(a) Impress `Shift + F5`\n(b) Social Entrepreneurship\n(c) Agreeableness (OCEAN)\n(d) Impress Slide Master",
           "marks": 1,
           "answer": "**Correct Answer: (a) Impress `Shift + F5`**",
           "hint": "Starts at active slide."
@@ -31,10 +31,10 @@
           "hint": "Mission + revenue."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Passive Voice** in Set 21:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `sentence emphasizing action receiver (`the patch was applied by riya.`)` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Agreeableness (OCEAN)** in Set 21:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `cooperative patience when guiding anxious non-technical callers` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Passive Voice actively implements (`Sentence emphasizing action receiver (`The patch was applied by Riya.`)`) rather than avoiding it!",
-          "hint": "Recall definition of Passive Voice."
+          "answer": "**Correct Answer: (b)** — Agreeableness (OCEAN) actively implements (`Cooperative patience when guiding anxious non-technical callers`) rather than avoiding it!",
+          "hint": "Recall definition of Agreeableness (OCEAN)."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D25` inside `Municipal Water Supply` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 21): \"Intrinsic Motivation directly focuses on: Inner curiosity and pride in solving tough bugs cleanly.\"",
+          "q": "vi) State whether True or False (Set 21): \"Impress Slide Master directly focuses on: Applying uniform institute logo and footer across all slides once.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Self-driven pride."
+          "hint": "Global template styling."
         }
       ]
     },
@@ -172,7 +172,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 21 – Municipal Water Supply), which service/concept aligns with: *Spoofed look-alike login links stealing user credentials & OTPs*?\n(a) Phishing Attack\n(b) Stage 4: Testing & Deploy\n(c) `epathshala.nic.in`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 21 – Municipal Water Supply), which service/concept aligns with: *Spoofed look-alike login links stealing user credentials & OTPs*?\n(a) Phishing Attack\n(b) Stage 4: Testing & Deploy\n(c) Incognito / Private Mode\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) Phishing Attack**",
           "hint": "Fake credential lure."
@@ -184,10 +184,10 @@
           "hint": "Stage 4 SDLC."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`epathshala.nic.in`** vulnerabilities in `Municipal Water Supply` transactions:\n(a) Apply NCERT portal offering free digital school textbooks across India\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **Incognito / Private Mode** vulnerabilities in `Municipal Water Supply` transactions:\n(a) Apply Preventing saved passwords & session cookies on shared public kiosks\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `epathshala.nic.in`: NCERT portal offering free digital school textbooks across India.",
-          "hint": "Digital textbooks."
+          "answer": "**Correct Answer: (a)** — Incognito / Private Mode: Preventing saved passwords & session cookies on shared public kiosks.",
+          "hint": "Shared kiosk safety."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Municipal Water Supply` live website (Set 21): where does MySQL `TREAT_PLANT` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **G2E Model** when deployed cleanly on an online `Municipal Water Supply` checkout site:\n(a) Internal civil-servant payroll & e-ServiceBook portals\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Cross-Browser Compatibility** when deployed cleanly on an online `Municipal Water Supply` checkout site:\n(a) Verifying layout & JS scripts cleanly across Firefox, Chrome, and Edge\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Internal civil-servant payroll & e-ServiceBook portals**",
-          "hint": "Govt <-> Employee."
+          "answer": "**Correct Answer: (a) Verifying layout & JS scripts cleanly across Firefox, Chrome, and Edge**",
+          "hint": "Multi-browser QA."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Municipal Water Supply` portals?",
@@ -223,7 +223,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Municipal Water Supply` WIL internship practice (Set 21), which DMA/Project term matches: *Isolated Java method testing by developers vs live workflow client approval*?\n(a) Unit Testing vs UAT\n(b) Standard Bug Template\n(c) Ticket Escalation (L1 → L2)\n(d) Array Bubble Sort",
+          "q": "i) In `Municipal Water Supply` WIL internship practice (Set 21), which DMA/Project term matches: *Isolated Java method testing by developers vs live workflow client approval*?\n(a) Unit Testing vs UAT\n(b) Standard Bug Template\n(c) SLA Breach Warning Alert\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Unit Testing vs UAT**",
           "hint": "Method vs full workflow."
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Ticket Escalation (L1 → L2)**:\n(a) Handing unresolved complex tickets cleanly with logs to specialist engineers\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **SLA Breach Warning Alert**:\n(a) Automated notification triggered at 75% SLA elapsed time prior to breach\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Handing unresolved complex tickets cleanly with logs to specialist engineers**",
-          "hint": "Higher-tier transfer."
+          "answer": "**Correct Answer: (a) Automated notification triggered at 75% SLA elapsed time prior to breach**",
+          "hint": "Proactive deadline guard."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Municipal Water Supply` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Municipal Water Supply` validation (Set 21), state exact output of `Character.isDigit('0')` and `Character.isLetter('a')`.",
+          "q": "vii) In `Municipal Water Supply` validation (Set 21), state exact output of `Character.isDigit('0')` and `Character.isLetter('U')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Municipal Water Supply] Explain **Calc `#DIV/0!` Error** and give ONE workplace advantage related to **Active Listening (RASA)**.",
+          "q": "6. [Employability – Municipal Water Supply] Explain **Calc `#DIV/0!` Error** and give ONE workplace advantage related to **Physical Noise Barrier**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Calc `#DIV/0!` Error:** Formula dividing a cell value cleanly by zero.\n- **Active Listening (RASA) Benefit:** Supports `receive, appreciate, summarize, and ask during client triage` cleanly inside helpdesk & team collaboration.",
-          "hint": "Division by zero. + Four active listening stages."
+          "answer": "**Model Answer:**\n- **Calc `#DIV/0!` Error:** Formula dividing a cell value cleanly by zero.\n- **Physical Noise Barrier Benefit:** Supports `loud server room hum disrupting phone troubleshooting calls` cleanly inside helpdesk & team collaboration.",
+          "hint": "Division by zero. + Environmental interference."
         },
         {
           "q": "7. Rewrite this `Municipal Water Supply` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_21 = 3;\nString tier = \"\";\nif (code_21 == 1) tier = \"Express\";\nelse if (code_21 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_21 & txtRate_21, multiply by 0.8 if rbPriority selected, add ₹150 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Niven / Harshad Number Check (Set 21)]\nWrite a Java program checking if an entered invoice ID (`e.g. 18`, `24`) is a **Harshad (Niven) Number** — cleanly divisible by the sum of its own digits.",
+          "q": "17. [Java Programming – Iterative Factorial & Method Guard (Set 21)]\nWrite a Java method `long factorial(int n)` validating `n >= 0` safely before returning `n!` for **Municipal Water Supply** permutations.",
           "marks": 4,
-          "answer": "```java\nimport java.util.Scanner;\npublic class HarshadSet21 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), t = n, dSum = 0;\n        while (t > 0) { dSum += t % 10; t /= 10; }\n        System.out.println(dSum > 0 && n % dSum == 0 ? \"Harshad Valid\" : \"Not Harshad\");\n        sc.close();\n    }\n}\n```",
-          "hint": "Check n % digit_sum == 0."
+          "answer": "```java\npublic class FactSet21 {\n    static long factorial(int n) {\n        if (n < 0) throw new IllegalArgumentException(\"Negative not allowed\");\n        long f = 1; for (int i = 2; i <= n; i++) f *= i; return f;\n    }\n    public static void main(String[] args) { System.out.println(\"6! = \" + factorial(6)); }\n}\n```",
+          "hint": "Use long accumulator initialized to 1; guard n < 0."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Municipal Water Supply]\n(a) Write a Java class `FeeCompute_21` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 40, 60}` using `Arrays.sort()` and locating `40` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Municipal Water Supply]\n(a) Write a Java class `FeeCompute_21` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 120, 60}` using `Arrays.sort()` and locating `120` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_21 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 40, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 40);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_21 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 120, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 120);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

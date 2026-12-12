@@ -7,7 +7,7 @@ export default function Topic12() {
     <ProbableSetView
       paperData={paperData}
       setNumber={13}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Green Skills & Entrepreneurship MUDRA + Abstract Class OOP + BETWEEN clause (Tested 2017, 2022, 2025, 2026)"}
     />
   );

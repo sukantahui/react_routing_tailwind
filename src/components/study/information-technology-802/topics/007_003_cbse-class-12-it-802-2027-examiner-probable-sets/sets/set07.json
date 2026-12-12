@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`DigiLocker / NAD`** when deployed cleanly on an online `EV Charging Stations` checkout site:\n(a) Cloud repository for digitally signed academic marksheets and certificates\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **OTP Expiry Window** when deployed cleanly on an online `EV Charging Stations` checkout site:\n(a) Single-use time-bound verification token expiring within minutes\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Cloud repository for digitally signed academic marksheets and certificates**",
-          "hint": "Digital certificates."
+          "answer": "**Correct Answer: (a) Single-use time-bound verification token expiring within minutes**",
+          "hint": "Short-lived credential."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `EV Charging Stations` portals?",
@@ -355,9 +355,9 @@
           "hint": "Track distinct max1 & max2 cleanly avoiding ties."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – EV Charging Stations]\n(a) Write a Java class `FeeCompute_7` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 26, 60}` using `Arrays.sort()` and locating `26` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – EV Charging Stations]\n(a) Write a Java class `FeeCompute_7` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 106, 60}` using `Arrays.sort()` and locating `106` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_7 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 26, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 26);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_7 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 106, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 106);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

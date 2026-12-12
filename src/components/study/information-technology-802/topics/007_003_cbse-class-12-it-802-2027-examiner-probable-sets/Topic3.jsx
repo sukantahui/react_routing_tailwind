@@ -7,7 +7,7 @@ export default function Topic3() {
     <ProbableSetView
       paperData={paperData}
       setNumber={4}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Method Overloading + DDL ALTER/MODIFY + WIL Triple Constraint (Tested 2018, 2022, 2024, 2026)"}
     />
   );

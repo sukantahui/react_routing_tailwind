@@ -19,22 +19,22 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Campus Placement Desk` workplace training (Set 28), which Employability concept best matches: *\"Building sustainable ventures solving rural clean water or ed-tech gaps\"*?\n(a) Social Entrepreneurship\n(b) Passive Voice\n(c) Intrinsic Motivation\n(d) LibreOffice Calc `=SUM()`",
+          "q": "i) In `Campus Placement Desk` workplace training (Set 28), which Employability concept best matches: *\"Building sustainable ventures solving rural clean water or ed-tech gaps\"*?\n(a) Social Entrepreneurship\n(b) Agreeableness (OCEAN)\n(c) Impress Slide Master\n(d) Water Harvesting Green Habit",
           "marks": 1,
           "answer": "**Correct Answer: (a) Social Entrepreneurship**",
           "hint": "Mission + revenue."
         },
         {
-          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Campus Placement Desk` ticket `#428` applying **Passive Voice**. Which practice aligns cleanly?\n(a) Sentence emphasizing action receiver (`The patch was applied by Riya.`)\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Campus Placement Desk` ticket `#428` applying **Agreeableness (OCEAN)**. Which practice aligns cleanly?\n(a) Cooperative patience when guiding anxious non-technical callers\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Sentence emphasizing action receiver (`The patch was applied by Riya.`)**",
-          "hint": "Object receives verb."
+          "answer": "**Correct Answer: (a) Cooperative patience when guiding anxious non-technical callers**",
+          "hint": "Letter A in Big Five."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Intrinsic Motivation** in Set 28:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `inner curiosity and pride in solving tough bugs cleanly` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Impress Slide Master** in Set 28:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `applying uniform institute logo and footer across all slides once` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Intrinsic Motivation actively implements (`Inner curiosity and pride in solving tough bugs cleanly`) rather than avoiding it!",
-          "hint": "Recall definition of Intrinsic Motivation."
+          "answer": "**Correct Answer: (b)** — Impress Slide Master actively implements (`Applying uniform institute logo and footer across all slides once`) rather than avoiding it!",
+          "hint": "Recall definition of Impress Slide Master."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D32` inside `Campus Placement Desk` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 28): \"LibreOffice Calc `=SUM()` directly focuses on: Summing numeric cell ranges while ignoring header strings.\"",
+          "q": "vi) State whether True or False (Set 28): \"Water Harvesting Green Habit directly focuses on: Implementing campus greywater reuse and rain catchments cleanly.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Spreadsheet sum."
+          "hint": "Water stewardship."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 28 – Campus Placement Desk), which service/concept aligns with: *Designing relational ER schemas, UI wireframes & site navigation maps*?\n(a) Stage 2: Design\n(b) `uidai.gov.in`\n(c) G2E Model\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 28 – Campus Placement Desk), which service/concept aligns with: *Designing relational ER schemas, UI wireframes & site navigation maps*?\n(a) Stage 2: Design\n(b) Cross-Site Scripting (XSS)\n(c) Cross-Browser Compatibility\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) Stage 2: Design**",
           "hint": "Stage 2 SDLC."
         },
         {
-          "q": "ii) A developer preparing `Campus Placement Desk` portal completes *Portal managing 12-digit Aadhaar updates and e-Aadhaar PDFs*. Name this Web concept:\n(a) `uidai.gov.in`\n(b) Stage 2: Design\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `Campus Placement Desk` portal completes *Injecting malicious `<script>` tags neutralized by HTML escaping output*. Name this Web concept:\n(a) Cross-Site Scripting (XSS)\n(b) Stage 2: Design\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `uidai.gov.in`**",
-          "hint": "Aadhaar portal."
+          "answer": "**Correct Answer: (a) Cross-Site Scripting (XSS)**",
+          "hint": "Escape untrusted HTML."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **G2E Model** vulnerabilities in `Campus Placement Desk` transactions:\n(a) Apply Internal civil-servant payroll & e-ServiceBook portals\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **Cross-Browser Compatibility** vulnerabilities in `Campus Placement Desk` transactions:\n(a) Apply Verifying layout & JS scripts cleanly across Firefox, Chrome, and Edge\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — G2E Model: Internal civil-servant payroll & e-ServiceBook portals.",
-          "hint": "Govt <-> Employee."
+          "answer": "**Correct Answer: (a)** — Cross-Browser Compatibility: Verifying layout & JS scripts cleanly across Firefox, Chrome, and Edge.",
+          "hint": "Multi-browser QA."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Campus Placement Desk` live website (Set 28): where does MySQL `COMPANY_DRIVE` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **Two-Factor Auth (2FA)** when deployed cleanly on an online `Campus Placement Desk` checkout site:\n(a) Password PLUS OTP/biometric secondary identity check\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **`UMANG` App** when deployed cleanly on an online `Campus Placement Desk` checkout site:\n(a) Unified citizen mobile super-app combining EPFO, Passport & PAN services\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Password PLUS OTP/biometric secondary identity check**",
-          "hint": "Dual verification."
+          "answer": "**Correct Answer: (a) Unified citizen mobile super-app combining EPFO, Passport & PAN services**",
+          "hint": "Unified e-Gov mobile."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Campus Placement Desk` portals?",
@@ -223,16 +223,16 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Campus Placement Desk` WIL internship practice (Set 28), which DMA/Project term matches: *Reserved schedule days absorbing hardware failure or sick-leave delays*?\n(a) Contingency Slack Buffer\n(b) Routine Operation vs Project\n(c) Stakeholder Management\n(d) Array Bubble Sort",
+          "q": "i) In `Campus Placement Desk` WIL internship practice (Set 28), which DMA/Project term matches: *Reserved schedule days absorbing hardware failure or sick-leave delays*?\n(a) Contingency Slack Buffer\n(b) Staging vs Production Server\n(c) Dependency Blocking Tracker\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Contingency Slack Buffer**",
           "hint": "Timeline risk cushion."
         },
         {
-          "q": "ii) When managing `Campus Placement Desk` helpdesk queues, applying **Routine Operation vs Project** achieves:\n(a) Ongoing daily password resets (Operation) vs finite-date portal build (Project)\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "q": "ii) When managing `Campus Placement Desk` helpdesk queues, applying **Staging vs Production Server** achieves:\n(a) Pre-release mirror environment testing patches safely before live traffic\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Ongoing daily password resets (Operation) vs finite-date portal build (Project)**",
-          "hint": "Perpetual vs Temporary."
+          "answer": "**Correct Answer: (a) Pre-release mirror environment testing patches safely before live traffic**",
+          "hint": "Isolated test mirror."
         },
         {
           "q": "iii) Evaluate Java ternary output for `Campus Placement Desk` triage: `int score = (37 > 8) ? (37 - 8) : (37 + 8);`\n(a) `29`\n(b) `45`\n(c) `0`\n(d) `4`",
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Stakeholder Management**:\n(a) Engaging sponsors, end users & IT staff impacted by project outcomes\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Dependency Blocking Tracker**:\n(a) Flagging external vendor/API delays before they delay critical path tasks\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Engaging sponsors, end users & IT staff impacted by project outcomes**",
-          "hint": "Key project people."
+          "answer": "**Correct Answer: (a) Flagging external vendor/API delays before they delay critical path tasks**",
+          "hint": "Upstream risk log."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Campus Placement Desk` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Campus Placement Desk` validation (Set 28), state exact output of `Character.isDigit('7')` and `Character.isLetter('h')`.",
+          "q": "vii) In `Campus Placement Desk` validation (Set 28), state exact output of `Character.isDigit('7')` and `Character.isLetter('b')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Campus Placement Desk] Explain **Non-Verbal Communication** and give ONE workplace advantage related to **Topic Sentence**.",
+          "q": "6. [Employability – Campus Placement Desk] Explain **Verbal vs Written Clarity** and give ONE workplace advantage related to **Calc VLOOKUP()**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Non-Verbal Communication:** Posture, eye contact, and facial expressions without spoken words.\n- **Topic Sentence Benefit:** Supports `sentence summarizing the central idea of a written support paragraph` cleanly inside helpdesk & team collaboration.",
-          "hint": "Silent physical cues. + Paragraph thesis."
+          "answer": "**Model Answer:**\n- **Verbal vs Written Clarity:** Using plain structured sentences and bullet steps for shift handovers.\n- **Calc VLOOKUP() Benefit:** Supports `fetching matching salary or tariff rate from a reference table column` cleanly inside helpdesk & team collaboration.",
+          "hint": "Structured clarity. + Vertical key lookup."
         },
         {
           "q": "7. Rewrite this `Campus Placement Desk` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_28 = 1;\nString tier = \"\";\nif (code_28 == 1) tier = \"Express\";\nelse if (code_28 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -310,10 +310,10 @@
           "hint": "Certified e-waste disposal + sleep/duplex savings."
         },
         {
-          "q": "12. [Web Apps – Campus Placement Desk] Explain **`DigiLocker / NAD`** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "q": "12. [Web Apps – Campus Placement Desk] Explain **OTP Expiry Window** and distinguish **Static Website** vs **Dynamic Web Application**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **`DigiLocker / NAD`:** Cloud repository for digitally signed academic marksheets and certificates.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `COMPANY_DRIVE` data per request.",
-          "hint": "Digital certificates."
+          "answer": "**Model Answer:**\n- **OTP Expiry Window:** Single-use time-bound verification token expiring within minutes.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `COMPANY_DRIVE` data per request.",
+          "hint": "Short-lived credential."
         },
         {
           "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `STUDENT_OFFER` column `Amount` (`SUM(Amount)` vs single-row filter).",
@@ -328,10 +328,10 @@
           "hint": "Count characters (`8`); letters cause NumberFormatException."
         },
         {
-          "q": "15. [WIL / DMA – Campus Placement Desk] Explain **Project Charter** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "q": "15. [WIL / DMA – Campus Placement Desk] Explain **L3 Engineering Escalation** cleanly and verify how it improves delivery reliability in capstone projects.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Project Charter:** Formal initiating document authorizing scope, budget & project lead.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
-          "hint": "Official kickoff doc."
+          "answer": "**Model Answer:**\n- **L3 Engineering Escalation:** Forwarding confirmed kernel/SQL schema defects from L2 to core developers.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Deep code escalation."
         }
       ]
     },
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_28 & txtRate_28, multiply by 0.9 if rbPriority selected, add ₹250 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Prime Range Printer (10 to 50) (Set 28)]\nWrite a Java program finding and counting all **Prime Numbers** cleanly between `10` and `50` inside helper `isPrime(int x)`.",
+          "q": "17. [Java Programming – Selection Sort Ascending Records (Set 28)]\nWrite a Java program sorting 5 **Campus Placement Desk** metrics `{74, 29, 91, 45, 62}` in **ascending order** using **Selection Sort**.",
           "marks": 4,
-          "answer": "```java\npublic class PrimeRangeSet28 {\n    static boolean isPrime(int x) {\n        if (x < 2) return false;\n        for (int d = 2; d * d <= x; d++) if (x % d == 0) return false;\n        return true;\n    }\n    public static void main(String[] args) {\n        for (int k = 10; k <= 50; k++) if (isPrime(k)) System.out.print(k + \" \");\n    }\n}\n```",
-          "hint": "Test divisibility cleanly up to sqrt(x)."
+          "answer": "```java\nimport java.util.Arrays;\npublic class SelectSortSet28 {\n    public static void main(String[] args) {\n        int[] a = {74, 29, 91, 45, 62};\n        for (int i = 0; i < a.length - 1; i++) {\n            int minIdx = i;\n            for (int j = i + 1; j < a.length; j++) if (a[j] < a[minIdx]) minIdx = j;\n            int tmp = a[i]; a[i] = a[minIdx]; a[minIdx] = tmp;\n        }\n        System.out.println(Arrays.toString(a));\n    }\n}\n```",
+          "hint": "Pick smallest index across remaining suffix and swap once per pass."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Campus Placement Desk]\n(a) Write a Java class `FeeCompute_28` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 47, 60}` using `Arrays.sort()` and locating `47` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Campus Placement Desk]\n(a) Write a Java class `FeeCompute_28` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 127, 60}` using `Arrays.sort()` and locating `127` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_28 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 47, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 47);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_28 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 127, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 127);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

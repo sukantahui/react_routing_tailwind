@@ -1250,7 +1250,7 @@
       "segmentId": "segment-7-cbse-it-802-2027-question-bank",
       "title": "Segment 7 – CBSE IT (802) 2027 Practice Sets, 10-Year PYQs & Examiner Probable Bank",
       "level": "Board Examination Scope (2027 Standard)",
-      "summary": "Complete CBSE Class XII Information Technology (Code 802 · Skill Education · Domestic IT Helpdesk Assistant) Board Examination Hub: Module 1 (20 Sets, 2027 Standard), Module 2 (Last 10 Years CBSE Board Papers 2017–2026), and Module 3 (30 Examiner Probable Question Sets for 2027 predicted directly from 2017–2026 PYQ trend analysis).",
+      "summary": "Complete CBSE Class XII Information Technology (Code 802 · Skill Education · Domestic IT Helpdesk Assistant) Board Examination Hub: Module 1 (20 Sets, 2027 Standard), Module 2 (Last 10 Years CBSE Board Papers 2017–2026), and Module 3 (50 Examiner Probable Question Sets for 2027 predicted directly from 2017–2026 PYQ trend analysis).",
       "modules": [
         {
           "moduleId": "it-802-2027-question-sets",
@@ -1394,17 +1394,17 @@
         {
           "moduleId": "it-802-2027-examiner-probable-sets",
           "slug": "007_003_cbse-class-12-it-802-2027-examiner-probable-sets",
-          "title": "30 Probable Question Sets for 2027 CBSE IT (802) Examiners (PYQ-Predicted with Answers)",
+          "title": "50 Probable Question Sets for 2027 CBSE IT (802) Examiners (PYQ-Predicted with Answers)",
           "level": "2027 Examiner Prediction (PYQ Trend Analysis)",
           "difficulty": "Board Examination Probable",
           "difficultyIndex": 20,
-          "estimatedHours": 75,
-          "summary": "30 full-length 60-mark, 3-hour probable question sets curated for CBSE Class XII Information Technology (Code 802) 2027 Examiners — strictly predicted from 2017–2026 Previous Year Question recurrence trends across Database Concepts (RDBMS MySQL Joins & Aggregates), Operating Web-Based Applications, Core Java & Swing GUI, and Work-Integrated Learning (DMA) with complete step-by-step solutions (1,680 unique Q&As).",
+          "estimatedHours": 125,
+          "summary": "50 full-length 60-mark, 3-hour probable question sets curated for CBSE Class XII Information Technology (Code 802) 2027 Examiners — strictly predicted from 2017–2026 Previous Year Question recurrence trends across Database Concepts (RDBMS MySQL Joins & Aggregates), Operating Web-Based Applications, Core Java & Swing GUI, and Work-Integrated Learning (DMA) with complete step-by-step solutions (2,800 unique Q&As).",
           "tags": [
             "cbse-it-802",
             "2027-examiner-sets",
             "pyq-predicted",
-            "30-probable-sets",
+            "50-probable-sets",
             "domestic-it-helpdesk-assistant",
             "rdbms-mysql",
             "java-programming",
@@ -1441,12 +1441,32 @@
             "2027 Examiner Probable Set 27 — Dairy Cold-Chain Hub (PYQ-Predicted, 60 Marks)",
             "2027 Examiner Probable Set 28 — Campus Placement Desk (PYQ-Predicted, 60 Marks)",
             "2027 Examiner Probable Set 29 — Disaster Relief Grid (PYQ-Predicted, 60 Marks)",
-            "2027 Examiner Probable Set 30 — Skill India Assessment (PYQ-Predicted, 60 Marks)"
+            "2027 Examiner Probable Set 30 — Skill India Assessment (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 31 — FinTech UPI Settlement (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 32 — Smart Agro Irrigation (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 33 — Aviation MRO Hangar (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 34 — Textile Garment QC (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 35 — Cold Storage Logistics (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 36 — Metro Feeder Rail (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 37 — Cybersecurity SOC Desk (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 38 — Pharmacy Supply Chain (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 39 — Micro-Insurance Claims (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 40 — Biometric Attendance Grid (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 41 — Clean Energy Wind Farm (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 42 — E-Court Case Docket (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 43 — Hostel Mess Inventory (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 44 — Fleet GPS Dispatch (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 45 — Museum Restoration Lab (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 46 — Cooperative Bank Kiosk (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 47 — Robotics STEM Lab (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 48 — Flood Early Warning (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 49 — Smart Waste Sorting (PYQ-Predicted, 60 Marks)",
+            "2027 Examiner Probable Set 50 — National Scholarship Desk (PYQ-Predicted, 60 Marks)"
           ],
           "learningOutcomes": [
-            "Examine 30 full 60-mark 2027 Board probable question papers predicted from 10-year (2017–2026) CBSE IT (802) trends",
+            "Examine 50 full 60-mark 2027 Board probable question papers predicted from 10-year (2017–2026) CBSE IT (802) trends",
             "Master recurring high-weightage RDBMS Equi-Joins, GROUP BY/HAVING, Constraints, and MySQL functions",
-            "Practice 30 distinct NetBeans Swing GUI handlers, 15 classic Java algorithms, OOP overloading/inheritance, Threads & Exceptions",
+            "Practice 50 distinct NetBeans Swing GUI handlers, 25 classic Java algorithms, OOP overloading/inheritance, Threads & Exceptions",
             "Reinforce Web Application Stages 1–4, cyber safety, Employability Skills, and WIL Helpdesk governance"
           ],
           "prerequisites": [
@@ -1454,26 +1474,28 @@
             "007_002_cbse-class-12-it-802-last-10-years-board-questions"
           ],
           "miniProjects": [
-            "30-Set 2027 CBSE IT (802) Examiner Prediction & Solution Dossier"
+            "50-Set 2027 CBSE IT (802) Examiner Prediction & Solution Dossier"
           ],
           "exercises": {
-            "mcq": 1050,
-            "shortAnswer": 300,
-            "coding": 330,
-            "projects": 30
+            "mcq": 1750,
+            "shortAnswer": 500,
+            "coding": 550,
+            "projects": 50
           },
           "assessment": {
-            "type": "30 Probable 60-Mark Sets for 2027 Examiners (PYQ-Predicted)",
+            "type": "50 Probable 60-Mark Sets for 2027 Examiners (PYQ-Predicted)",
             "passScore": 85
           },
           "teachingFlow": [
             "Sets 1–10: High-Frequency PYQ Blueprint Predictions",
             "Sets 11–20: Core Java Algorithms, Swing GUI & Exceptions Focus",
-            "Sets 21–30: Full-Syllabus WIL, RDBMS Joins & Final Examiner Mocks"
+            "Sets 21–30: Full-Syllabus WIL, RDBMS Joins & Final Examiner Mocks",
+            "Sets 31–40: Emerging Industry Digital Systems, Agro/FinTech/SOC & Validation Drills",
+            "Sets 41–50: Complete Examiner Reserve Sets (DP/Matrix/String/Join Grand Revision)"
           ],
           "previousModule": "007_002_cbse-class-12-it-802-last-10-years-board-questions",
           "nextModule": null,
-          "badge": "2027 Examiner Probable Bank (30 Sets)"
+          "badge": "2027 Examiner Probable Bank (50 Sets)"
         }
       ]
     }

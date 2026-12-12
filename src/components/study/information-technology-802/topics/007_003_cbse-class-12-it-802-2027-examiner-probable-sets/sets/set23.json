@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Drone Survey Mapping` workplace training (Set 23), which Employability concept best matches: *\"Highlighting red cells dynamically when marks drop below 33\"*?\n(a) Calc Conditional Formatting\n(b) UN 17 SDGs (Green Skills)\n(c) Completeness (7 Cs)\n(d) SMART Goal – Time-bound",
+          "q": "i) In `Drone Survey Mapping` workplace training (Set 23), which Employability concept best matches: *\"Highlighting red cells dynamically when marks drop below 33\"*?\n(a) Calc Conditional Formatting\n(b) UN 17 SDGs (Green Skills)\n(c) Pomodoro Time-Boxing\n(d) Bootstrapping Venture",
           "marks": 1,
           "answer": "**Correct Answer: (a) Calc Conditional Formatting**",
           "hint": "Rule-based color."
@@ -31,10 +31,10 @@
           "hint": "UN 2030 Goals."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Completeness (7 Cs)** in Set 23:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `including ticket id, exact timestamps, and next action in replies` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Pomodoro Time-Boxing** in Set 23:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `focused 25-minute troubleshooting sprints with 5-minute resets` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Completeness (7 Cs) actively implements (`Including Ticket ID, exact timestamps, and next action in replies`) rather than avoiding it!",
-          "hint": "Recall definition of Completeness (7 Cs)."
+          "answer": "**Correct Answer: (b)** — Pomodoro Time-Boxing actively implements (`Focused 25-minute troubleshooting sprints with 5-minute resets`) rather than avoiding it!",
+          "hint": "Recall definition of Pomodoro Time-Boxing."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D27` inside `Drone Survey Mapping` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 23): \"SMART Goal – Time-bound directly focuses on: Anchoring targets to definite deadlines (`Resolve within 4 hours`).\"",
+          "q": "vi) State whether True or False (Set 23): \"Bootstrapping Venture directly focuses on: Launching a micro IT support service using internal savings without external equity.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Fixed deadline T."
+          "hint": "Self-funded growth."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 23 – Drone Survey Mapping), which service/concept aligns with: *Password PLUS OTP/biometric secondary identity check*?\n(a) Two-Factor Auth (2FA)\n(b) `DigiLocker / NAD`\n(c) `ncs.gov.in`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 23 – Drone Survey Mapping), which service/concept aligns with: *Password PLUS OTP/biometric secondary identity check*?\n(a) Two-Factor Auth (2FA)\n(b) OTP Expiry Window\n(c) `gst.gov.in` Portal\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) Two-Factor Auth (2FA)**",
           "hint": "Dual verification."
         },
         {
-          "q": "ii) A developer preparing `Drone Survey Mapping` portal completes *Cloud repository for digitally signed academic marksheets and certificates*. Name this Web concept:\n(a) `DigiLocker / NAD`\n(b) Two-Factor Auth (2FA)\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `Drone Survey Mapping` portal completes *Single-use time-bound verification token expiring within minutes*. Name this Web concept:\n(a) OTP Expiry Window\n(b) Two-Factor Auth (2FA)\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `DigiLocker / NAD`**",
-          "hint": "Digital certificates."
+          "answer": "**Correct Answer: (a) OTP Expiry Window**",
+          "hint": "Short-lived credential."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`ncs.gov.in`** vulnerabilities in `Drone Survey Mapping` transactions:\n(a) Apply National Career Service employment & internship matching portal\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **`gst.gov.in` Portal** vulnerabilities in `Drone Survey Mapping` transactions:\n(a) Apply National GST indirect tax filing and e-Way bill B2B portal\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `ncs.gov.in`: National Career Service employment & internship matching portal.",
-          "hint": "Career portal."
+          "answer": "**Correct Answer: (a)** — `gst.gov.in` Portal: National GST indirect tax filing and e-Way bill B2B portal.",
+          "hint": "GST e-Filing."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Drone Survey Mapping` live website (Set 23): where does MySQL `DRONE_FLEET` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **C2C E-Commerce** when deployed cleanly on an online `Drone Survey Mapping` checkout site:\n(a) Peer resale platforms (`olx.in`) connecting individual citizens\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **SSL Certificate Renewal** when deployed cleanly on an online `Drone Survey Mapping` checkout site:\n(a) Maintaining active CA TLS certificates so browsers do not show security warnings\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Peer resale platforms (`olx.in`) connecting individual citizens**",
-          "hint": "Consumer <-> Consumer."
+          "answer": "**Correct Answer: (a) Maintaining active CA TLS certificates so browsers do not show security warnings**",
+          "hint": "Prevents HTTPS warnings."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Drone Survey Mapping` portals?",
@@ -223,16 +223,16 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Drone Survey Mapping` WIL internship practice (Set 23), which DMA/Project term matches: *Closing confidential user banking tabs cleanly with consent before screen-share*?\n(a) Remote Support Privacy\n(b) Work-Integrated Learning (WIL)\n(c) Priority P1 Critical\n(d) Array Bubble Sort",
+          "q": "i) In `Drone Survey Mapping` WIL internship practice (Set 23), which DMA/Project term matches: *Closing confidential user banking tabs cleanly with consent before screen-share*?\n(a) Remote Support Privacy\n(b) MoM (Minutes of Meeting)\n(c) Post-Implementation Review\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Remote Support Privacy**",
           "hint": "User privacy protection."
         },
         {
-          "q": "ii) When managing `Drone Survey Mapping` helpdesk queues, applying **Work-Integrated Learning (WIL)** achieves:\n(a) Integrating formal classroom theory with real industry helpdesk/project experience\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "q": "ii) When managing `Drone Survey Mapping` helpdesk queues, applying **MoM (Minutes of Meeting)** achieves:\n(a) Concise written record of stakeholder decisions, owners, and deadlines\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Integrating formal classroom theory with real industry helpdesk/project experience**",
-          "hint": "Study + Workplace."
+          "answer": "**Correct Answer: (a) Concise written record of stakeholder decisions, owners, and deadlines**",
+          "hint": "Accountability transcript."
         },
         {
           "q": "iii) Evaluate Java ternary output for `Drone Survey Mapping` triage: `int score = (32 > 7) ? (32 - 7) : (32 + 7);`\n(a) `25`\n(b) `39`\n(c) `0`\n(d) `2`",
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Priority P1 Critical**:\n(a) Campus-wide server crash halting live exams or checkouts simultaneously\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Post-Implementation Review**:\n(a) Formal project closure audit checking KPI wins and lessons learned\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Campus-wide server crash halting live exams or checkouts simultaneously**",
-          "hint": "Highest urgency/impact."
+          "answer": "**Correct Answer: (a) Formal project closure audit checking KPI wins and lessons learned**",
+          "hint": "Post-launch retrospective."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Drone Survey Mapping` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Drone Survey Mapping` validation (Set 23), state exact output of `Character.isDigit('2')` and `Character.isLetter('c')`.",
+          "q": "vii) In `Drone Survey Mapping` validation (Set 23), state exact output of `Character.isDigit('2')` and `Character.isLetter('W')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Drone Survey Mapping] Explain **Scalable Startup** and give ONE workplace advantage related to **Passive Voice**.",
+          "q": "6. [Employability – Drone Survey Mapping] Explain **Scalable Startup** and give ONE workplace advantage related to **Agreeableness (OCEAN)**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Scalable Startup:** Innovation venture built for rapid broad-market growth.\n- **Passive Voice Benefit:** Supports `sentence emphasizing action receiver (`the patch was applied by riya.`)` cleanly inside helpdesk & team collaboration.",
-          "hint": "High-growth tech model. + Object receives verb."
+          "answer": "**Model Answer:**\n- **Scalable Startup:** Innovation venture built for rapid broad-market growth.\n- **Agreeableness (OCEAN) Benefit:** Supports `cooperative patience when guiding anxious non-technical callers` cleanly inside helpdesk & team collaboration.",
+          "hint": "High-growth tech model. + Letter A in Big Five."
         },
         {
           "q": "7. Rewrite this `Drone Survey Mapping` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_23 = 2;\nString tier = \"\";\nif (code_23 == 1) tier = \"Express\";\nelse if (code_23 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_23 & txtRate_23, multiply by 0.85 if rbPriority selected, add ₹250 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Matrix Main & Anti-Diagonal Sum (Set 23)]\nWrite a Java program summing BOTH the primary diagonal and secondary anti-diagonal elements across a `3×3` **Drone Survey Mapping** grid cleanly.",
+          "q": "17. [Java Programming – Linear Search with Sentinel Exit (Set 23)]\nWrite a Java program searching for code `222` inside an unsorted **Drone Survey Mapping** array returning its exact index or `-1`.",
           "marks": 4,
-          "answer": "```java\npublic class MatrixDiagSet23 {\n    public static void main(String[] args) {\n        int[][] m = {{10, 2, 5}, {4, 20, 6}, {7, 8, 30}};\n        int d1 = 0, d2 = 0, n = m.length;\n        for (int i = 0; i < n; i++) { d1 += m[i][i]; d2 += m[i][n - 1 - i]; }\n        System.out.println(\"Main=\" + d1 + \" Secondary=\" + d2);\n    }\n}\n```",
-          "hint": "Main m[i][i]; Secondary m[i][n-1-i]."
+          "answer": "```java\npublic class LinearSet23 {\n    static int findIdx(int[] a, int key) {\n        for (int i = 0; i < a.length; i++) if (a[i] == key) return i;\n        return -1;\n    }\n    public static void main(String[] args) {\n        int[] a = {105, 222, 312, 418};\n        System.out.println(\"Index = \" + findIdx(a, 222));\n    }\n}\n```",
+          "hint": "Return immediately on match; fallback to -1."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Drone Survey Mapping]\n(a) Write a Java class `FeeCompute_23` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 42, 60}` using `Arrays.sort()` and locating `42` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Drone Survey Mapping]\n(a) Write a Java class `FeeCompute_23` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 122, 60}` using `Arrays.sort()` and locating `122` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_23 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 42, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 42);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_23 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 122, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 122);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

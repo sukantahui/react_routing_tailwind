@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Vocational Skill Center` workplace training (Set 16), which Employability concept best matches: *\"Exhaustion from chronic unmanaged workplace stress without rest\"*?\n(a) Distress / Burnout\n(b) Calc Conditional Formatting\n(c) UN 17 SDGs (Green Skills)\n(d) Completeness (7 Cs)",
+          "q": "i) In `Vocational Skill Center` workplace training (Set 16), which Employability concept best matches: *\"Exhaustion from chronic unmanaged workplace stress without rest\"*?\n(a) Distress / Burnout\n(b) Calc Conditional Formatting\n(c) UN 17 SDGs (Green Skills)\n(d) Pomodoro Time-Boxing",
           "marks": 1,
           "answer": "**Correct Answer: (a) Distress / Burnout**",
           "hint": "Harmful overload."
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 16): \"Completeness (7 Cs) directly focuses on: Including Ticket ID, exact timestamps, and next action in replies.\"",
+          "q": "vi) State whether True or False (Set 16): \"Pomodoro Time-Boxing directly focuses on: Focused 25-minute troubleshooting sprints with 5-minute resets.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Zero omitted facts."
+          "hint": "Structured focus cycle."
         }
       ]
     },
@@ -172,7 +172,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 16 – Vocational Skill Center), which service/concept aligns with: *Internal civil-servant payroll & e-ServiceBook portals*?\n(a) G2E Model\n(b) DNS Lookup\n(c) `parivahan.gov.in`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 16 – Vocational Skill Center), which service/concept aligns with: *Internal civil-servant payroll & e-ServiceBook portals*?\n(a) G2E Model\n(b) DNS Lookup\n(c) HTML5 Client Validation\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) G2E Model**",
           "hint": "Govt <-> Employee."
@@ -184,10 +184,10 @@
           "hint": "Internet phonebook."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`parivahan.gov.in`** vulnerabilities in `Vocational Skill Center` transactions:\n(a) Apply Official Ministry portal managing Driving Licences and Vehicle RC\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **HTML5 Client Validation** vulnerabilities in `Vocational Skill Center` transactions:\n(a) Apply Checking `required` and `type=\"email\"` in browser before form submit\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `parivahan.gov.in`: Official Ministry portal managing Driving Licences and Vehicle RC.",
-          "hint": "Transport e-Gov."
+          "answer": "**Correct Answer: (a)** — HTML5 Client Validation: Checking `required` and `type=\"email\"` in browser before form submit.",
+          "hint": "Pre-submit UI check."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Vocational Skill Center` live website (Set 16): where does MySQL `TRADE_COURSE` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`ncs.gov.in`** when deployed cleanly on an online `Vocational Skill Center` checkout site:\n(a) National Career Service employment & internship matching portal\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **`gst.gov.in` Portal** when deployed cleanly on an online `Vocational Skill Center` checkout site:\n(a) National GST indirect tax filing and e-Way bill B2B portal\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) National Career Service employment & internship matching portal**",
-          "hint": "Career portal."
+          "answer": "**Correct Answer: (a) National GST indirect tax filing and e-Way bill B2B portal**",
+          "hint": "GST e-Filing."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Vocational Skill Center` portals?",
@@ -223,7 +223,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Vocational Skill Center` WIL internship practice (Set 16), which DMA/Project term matches: *Brief 15-minute daily team check surfacing blockers early*?\n(a) Daily Stand-up (Agile)\n(b) Change Management\n(c) Project Charter\n(d) Array Bubble Sort",
+          "q": "i) In `Vocational Skill Center` WIL internship practice (Set 16), which DMA/Project term matches: *Brief 15-minute daily team check surfacing blockers early*?\n(a) Daily Stand-up (Agile)\n(b) Change Management\n(c) L3 Engineering Escalation\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Daily Stand-up (Agile)**",
           "hint": "Quick Agile sync."
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Project Charter**:\n(a) Formal initiating document authorizing scope, budget & project lead\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **L3 Engineering Escalation**:\n(a) Forwarding confirmed kernel/SQL schema defects from L2 to core developers\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Formal initiating document authorizing scope, budget & project lead**",
-          "hint": "Official kickoff doc."
+          "answer": "**Correct Answer: (a) Forwarding confirmed kernel/SQL schema defects from L2 to core developers**",
+          "hint": "Deep code escalation."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Vocational Skill Center` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_16 & txtRate_16, multiply by 0.9 if rbPriority selected, add ₹150 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Binary Search on Sorted IDs (Set 16)]\nWrite a Java program for **Vocational Skill Center** storing 7 sorted IDs `{115, 127, 140, 155, 173, 187, 205}` and finding a user-entered target via manual **Binary Search**.",
+          "q": "17. [Java Programming – Insertion Sort Ascending Array (Set 16)]\nWrite a Java program sorting 5 **Vocational Skill Center** SLA timings `{48, 19, 63, 27, 35}` in ascending order using **Insertion Sort**.",
           "marks": 4,
-          "answer": "```java\nimport java.util.Scanner;\npublic class SearchSet16 {\n    public static void main(String[] args) {\n        int[] ids = {115, 127, 140, 155, 173, 187, 205};\n        Scanner sc = new Scanner(System.in);\n        int key = sc.nextInt(), low = 0, high = ids.length - 1, pos = -1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (ids[mid] == key) { pos = mid; break; }\n            else if (ids[mid] < key) low = mid + 1;\n            else high = mid - 1;\n        }\n        System.out.println(pos >= 0 ? \"Index: \" + pos : \"Not Found\");\n        sc.close();\n    }\n}\n```",
-          "hint": "Maintain low, high, mid binary search pointers."
+          "answer": "```java\nimport java.util.Arrays;\npublic class InsertSortSet16 {\n    public static void main(String[] args) {\n        int[] a = {48, 19, 63, 27, 35};\n        for (int i = 1; i < a.length; i++) {\n            int key = a[i], j = i - 1;\n            while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; j--; }\n            a[j + 1] = key;\n        }\n        System.out.println(Arrays.toString(a));\n    }\n}\n```",
+          "hint": "Shift larger sorted elements right and insert key."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Vocational Skill Center]\n(a) Write a Java class `FeeCompute_16` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 35, 60}` using `Arrays.sort()` and locating `35` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Vocational Skill Center]\n(a) Write a Java class `FeeCompute_16` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 115, 60}` using `Arrays.sort()` and locating `115` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_16 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 35, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 35);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_16 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 115, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 115);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

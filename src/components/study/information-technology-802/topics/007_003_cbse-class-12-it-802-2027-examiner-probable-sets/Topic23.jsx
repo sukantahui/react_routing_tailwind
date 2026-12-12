@@ -7,7 +7,7 @@ export default function Topic23() {
     <ProbableSetView
       paperData={paperData}
       setNumber={24}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"G2B Port Customs Portal + Java Custom Exception + Alter Table DDL (Tested 2017, 2020, 2023, 2026)"}
     />
   );

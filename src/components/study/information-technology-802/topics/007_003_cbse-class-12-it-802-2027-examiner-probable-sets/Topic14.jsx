@@ -7,7 +7,7 @@ export default function Topic14() {
     <ProbableSetView
       paperData={paperData}
       setNumber={15}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Bubble Sort implementation + SQL MOD/LENGTH + Phishing domain detection (Tested 2018, 2021, 2023, 2025)"}
     />
   );

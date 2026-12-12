@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Renewable Solar Roof` workplace training (Set 13), which Employability concept best matches: *\"External performance bonuses, trophies, or grades\"*?\n(a) Extrinsic Motivation\n(b) Calc `.ods` Extension\n(c) Calculated Risk MVP\n(d) Feedback Step",
+          "q": "i) In `Renewable Solar Roof` workplace training (Set 13), which Employability concept best matches: *\"External performance bonuses, trophies, or grades\"*?\n(a) Extrinsic Motivation\n(b) Calc `.ods` Extension\n(c) Calculated Risk MVP\n(d) Extraversion (OCEAN)",
           "marks": 1,
           "answer": "**Correct Answer: (a) Extrinsic Motivation**",
           "hint": "External reward."
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 13): \"Feedback Step directly focuses on: Receiver confirming comprehension back to the sender to close communication.\"",
+          "q": "vi) State whether True or False (Set 13): \"Extraversion (OCEAN) directly focuses on: Sociable energy when onboarding groups at helpdesk workshops.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Verifies understanding."
+          "hint": "Letter E in Big Five."
         }
       ]
     },
@@ -172,7 +172,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 13 – Renewable Solar Roof), which service/concept aligns with: *Government-to-Business procurement & GST tender interaction*?\n(a) G2B Model (`gem.gov.in`)\n(b) CAPTCHA Verification\n(c) `india.gov.in`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 13 – Renewable Solar Roof), which service/concept aligns with: *Government-to-Business procurement & GST tender interaction*?\n(a) G2B Model (`gem.gov.in`)\n(b) CAPTCHA Verification\n(c) BHIM / UPI Rail\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) G2B Model (`gem.gov.in`)**",
           "hint": "Govt <-> Enterprise."
@@ -184,10 +184,10 @@
           "hint": "Bot filter."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`india.gov.in`** vulnerabilities in `Renewable Solar Roof` transactions:\n(a) Apply Official single-window National Portal of India\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **BHIM / UPI Rail** vulnerabilities in `Renewable Solar Roof` transactions:\n(a) Apply NPCI real-time instant bank transfer protocol using Virtual Payment Address\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `india.gov.in`: Official single-window National Portal of India.",
-          "hint": "National Portal."
+          "answer": "**Correct Answer: (a)** — BHIM / UPI Rail: NPCI real-time instant bank transfer protocol using Virtual Payment Address.",
+          "hint": "NPCI real-time payment."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Renewable Solar Roof` live website (Set 13): where does MySQL `PANEL_MODEL` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`passportindia.gov.in`** when deployed cleanly on an online `Renewable Solar Roof` checkout site:\n(a) Passport Seva portal processing online passport renewals & police verification\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Browser Cache Clear** when deployed cleanly on an online `Renewable Solar Roof` checkout site:\n(a) Flushing stale local JS/CSS bundles after portal patch deployments\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Passport Seva portal processing online passport renewals & police verification**",
-          "hint": "Passport portal."
+          "answer": "**Correct Answer: (a) Flushing stale local JS/CSS bundles after portal patch deployments**",
+          "hint": "Refreshes cached UI."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Renewable Solar Roof` portals?",
@@ -355,9 +355,9 @@
           "hint": "Test divisibility cleanly up to sqrt(x)."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Renewable Solar Roof]\n(a) Write a Java class `FeeCompute_13` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 32, 60}` using `Arrays.sort()` and locating `32` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Renewable Solar Roof]\n(a) Write a Java class `FeeCompute_13` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 112, 60}` using `Arrays.sort()` and locating `112` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_13 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 32, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 32);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_13 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 112, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 112);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

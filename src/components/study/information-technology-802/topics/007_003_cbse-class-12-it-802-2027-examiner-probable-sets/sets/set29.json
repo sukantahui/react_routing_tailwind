@@ -19,22 +19,22 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Disaster Relief Grid` workplace training (Set 29), which Employability concept best matches: *\"Refuse, Reduce, Reuse, Repurpose, and Recycle electronics\"*?\n(a) 5 Rs of Green IT\n(b) Conciseness (7 Cs)\n(c) Extrinsic Motivation\n(d) Calc `.ods` Extension",
+          "q": "i) In `Disaster Relief Grid` workplace training (Set 29), which Employability concept best matches: *\"Refuse, Reduce, Reuse, Repurpose, and Recycle electronics\"*?\n(a) 5 Rs of Green IT\n(b) Self-Awareness (Self-Mgt)\n(c) Business Feasibility Plan\n(d) SMART Goal – Measurable",
           "marks": 1,
           "answer": "**Correct Answer: (a) 5 Rs of Green IT**",
           "hint": "E-waste hierarchy."
         },
         {
-          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Disaster Relief Grid` ticket `#429` applying **Conciseness (7 Cs)**. Which practice aligns cleanly?\n(a) Delivering crisp exact solutions without unnecessary filler text\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Disaster Relief Grid` ticket `#429` applying **Self-Awareness (Self-Mgt)**. Which practice aligns cleanly?\n(a) Identifying personal technical blind spots to seek timely peer review\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Delivering crisp exact solutions without unnecessary filler text**",
-          "hint": "Clear brief message."
+          "answer": "**Correct Answer: (a) Identifying personal technical blind spots to seek timely peer review**",
+          "hint": "Reflective insight."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Extrinsic Motivation** in Set 29:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `external performance bonuses, trophies, or grades` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Business Feasibility Plan** in Set 29:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `documenting revenue projections, break-even cost & user demand pre-launch` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Extrinsic Motivation actively implements (`External performance bonuses, trophies, or grades`) rather than avoiding it!",
-          "hint": "Recall definition of Extrinsic Motivation."
+          "answer": "**Correct Answer: (b)** — Business Feasibility Plan actively implements (`Documenting revenue projections, break-even cost & user demand pre-launch`) rather than avoiding it!",
+          "hint": "Recall definition of Business Feasibility Plan."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D33` inside `Disaster Relief Grid` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 29): \"Calc `.ods` Extension directly focuses on: Default OpenDocument Spreadsheet file extension.\"",
+          "q": "vi) State whether True or False (Set 29): \"SMART Goal – Measurable directly focuses on: Quantifying targets numerically (`Close 95% tickets under 4 hours`).\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "S = Spreadsheet."
+          "hint": "Quantifiable KPI M."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 29 – Disaster Relief Grid), which service/concept aligns with: *Coding front-end forms, Java APIs, and MySQL database queries*?\n(a) Stage 3: Implementation\n(b) `passportindia.gov.in`\n(c) B2C E-Commerce\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 29 – Disaster Relief Grid), which service/concept aligns with: *Coding front-end forms, Java APIs, and MySQL database queries*?\n(a) Stage 3: Implementation\n(b) Browser Cache Clear\n(c) Web Hosting & Domain DNS\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) Stage 3: Implementation**",
           "hint": "Stage 3 SDLC."
         },
         {
-          "q": "ii) A developer preparing `Disaster Relief Grid` portal completes *Passport Seva portal processing online passport renewals & police verification*. Name this Web concept:\n(a) `passportindia.gov.in`\n(b) Stage 3: Implementation\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `Disaster Relief Grid` portal completes *Flushing stale local JS/CSS bundles after portal patch deployments*. Name this Web concept:\n(a) Browser Cache Clear\n(b) Stage 3: Implementation\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `passportindia.gov.in`**",
-          "hint": "Passport portal."
+          "answer": "**Correct Answer: (a) Browser Cache Clear**",
+          "hint": "Refreshes cached UI."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **B2C E-Commerce** vulnerabilities in `Disaster Relief Grid` transactions:\n(a) Apply Merchant stores (`amazon.in`, `nykaa.com`) selling directly to shoppers\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **Web Hosting & Domain DNS** vulnerabilities in `Disaster Relief Grid` transactions:\n(a) Apply Deploying production WAR/build artifacts onto cloud IP mapped to domain\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — B2C E-Commerce: Merchant stores (`amazon.in`, `nykaa.com`) selling directly to shoppers.",
-          "hint": "Retail -> Consumer."
+          "answer": "**Correct Answer: (a)** — Web Hosting & Domain DNS: Deploying production WAR/build artifacts onto cloud IP mapped to domain.",
+          "hint": "Live web publication."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Disaster Relief Grid` live website (Set 29): where does MySQL `SUPPLY_DEPOT` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **Browser Cookie** when deployed cleanly on an online `Disaster Relief Grid` checkout site:\n(a) Tiny key-value client file retaining login session state across HTTP requests\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **`parivahan.gov.in`** when deployed cleanly on an online `Disaster Relief Grid` checkout site:\n(a) Official Ministry portal managing Driving Licences and Vehicle RC\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Tiny key-value client file retaining login session state across HTTP requests**",
-          "hint": "Stateless HTTP memory."
+          "answer": "**Correct Answer: (a) Official Ministry portal managing Driving Licences and Vehicle RC**",
+          "hint": "Transport e-Gov."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Disaster Relief Grid` portals?",
@@ -223,16 +223,16 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Disaster Relief Grid` WIL internship practice (Set 29), which DMA/Project term matches: *Logging steps-to-reproduce, expected vs actual & screenshots consistently*?\n(a) Standard Bug Template\n(b) Service Level Agreement (SLA)\n(c) Daily Stand-up (Agile)\n(d) Array Bubble Sort",
+          "q": "i) In `Disaster Relief Grid` WIL internship practice (Set 29), which DMA/Project term matches: *Logging steps-to-reproduce, expected vs actual & screenshots consistently*?\n(a) Standard Bug Template\n(b) Regression Testing\n(c) Clean Workspace Hygiene\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Standard Bug Template**",
           "hint": "Actionable bug ticket."
         },
         {
-          "q": "ii) When managing `Disaster Relief Grid` helpdesk queues, applying **Service Level Agreement (SLA)** achieves:\n(a) Contract specifying max response & resolution times per ticket severity\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "q": "ii) When managing `Disaster Relief Grid` helpdesk queues, applying **Regression Testing** achieves:\n(a) Re-verifying old working modules cleanly after adding a new code patch\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Contract specifying max response & resolution times per ticket severity**",
-          "hint": "Committed support time."
+          "answer": "**Correct Answer: (a) Re-verifying old working modules cleanly after adding a new code patch**",
+          "hint": "Zero unintended breaks."
         },
         {
           "q": "iii) Evaluate Java ternary output for `Disaster Relief Grid` triage: `int score = (38 > 5) ? (38 - 5) : (38 + 5);`\n(a) `33`\n(b) `43`\n(c) `0`\n(d) `2`",
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Daily Stand-up (Agile)**:\n(a) Brief 15-minute daily team check surfacing blockers early\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Clean Workspace Hygiene**:\n(a) Locking screen (`Win+L`) when stepping away from active DB admin consoles\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Brief 15-minute daily team check surfacing blockers early**",
-          "hint": "Quick Agile sync."
+          "answer": "**Correct Answer: (a) Locking screen (`Win+L`) when stepping away from active DB admin consoles**",
+          "hint": "Physical access lock."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Disaster Relief Grid` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Disaster Relief Grid` validation (Set 29), state exact output of `Character.isDigit('8')` and `Character.isLetter('i')`.",
+          "q": "vii) In `Disaster Relief Grid` validation (Set 29), state exact output of `Character.isDigit('8')` and `Character.isLetter('c')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Disaster Relief Grid] Explain **Semantic Barrier** and give ONE workplace advantage related to **Conscientiousness (OCEAN)**.",
+          "q": "6. [Employability – Disaster Relief Grid] Explain **Cultural Communication Barrier** and give ONE workplace advantage related to **Calc Absolute Reference ($A$1)**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Semantic Barrier:** Misunderstanding caused by technical jargon or double-meaning words.\n- **Conscientiousness (OCEAN) Benefit:** Supports `organized, punctual, disciplined workplace work ethic` cleanly inside helpdesk & team collaboration.",
-          "hint": "Word-meaning barrier. + Letter C in Big Five."
+          "answer": "**Model Answer:**\n- **Cultural Communication Barrier:** Dialect or cultural norms distorting ticket escalation intent.\n- **Calc Absolute Reference ($A$1) Benefit:** Supports `locking cell coordinates with `$` before dragging formulas down rows` cleanly inside helpdesk & team collaboration.",
+          "hint": "Cultural context gap. + Dollar lock coordinate."
         },
         {
           "q": "7. Rewrite this `Disaster Relief Grid` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_29 = 2;\nString tier = \"\";\nif (code_29 == 1) tier = \"Express\";\nelse if (code_29 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -310,10 +310,10 @@
           "hint": "Certified e-waste disposal + sleep/duplex savings."
         },
         {
-          "q": "12. [Web Apps – Disaster Relief Grid] Explain **`UMANG` App** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "q": "12. [Web Apps – Disaster Relief Grid] Explain **HTTP Status 404 vs 500** and distinguish **Static Website** vs **Dynamic Web Application**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **`UMANG` App:** Unified citizen mobile super-app combining EPFO, Passport & PAN services.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `SUPPLY_DEPOT` data per request.",
-          "hint": "Unified e-Gov mobile."
+          "answer": "**Model Answer:**\n- **HTTP Status 404 vs 500:** Missing route Not Found (`404`) versus unhandled server crash (`500`).\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `SUPPLY_DEPOT` data per request.",
+          "hint": "Client missing vs Server error."
         },
         {
           "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `DISPATCH_TRUCK` column `Amount` (`SUM(Amount)` vs single-row filter).",
@@ -328,10 +328,10 @@
           "hint": "Count characters (`8`); letters cause NumberFormatException."
         },
         {
-          "q": "15. [WIL / DMA – Disaster Relief Grid] Explain **Gantt Chart** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "q": "15. [WIL / DMA – Disaster Relief Grid] Explain **MTTR (Mean Time to Resolve)** cleanly and verify how it improves delivery reliability in capstone projects.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Gantt Chart:** Horizontal timeline bar visual tracking tasks, overlap & milestones.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
-          "hint": "Schedule bar chart."
+          "answer": "**Model Answer:**\n- **MTTR (Mean Time to Resolve):** Average elapsed minutes from ticket creation to verified user closure.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Helpdesk speed metric."
         }
       ]
     },
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_29 & txtRate_29, multiply by 0.85 if rbPriority selected, add ₹300 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Case-Toggle Character Converter (Set 29)]\nWrite a Java snippet iterating across a **Disaster Relief Grid** code string `\"It-802_Desk\"` and flipping every uppercase letter lowercase and lowercase uppercase without `replace()`.",
+          "q": "17. [Java Programming – Armstrong Number Validator (Set 29)]\nWrite a Java program reading a 3-digit ticket code from `Scanner` (e.g., `153`, `370`) and checking if it is an **Armstrong Number** (sum of cubes of digits equals original number).",
           "marks": 4,
-          "answer": "```java\npublic class ToggleCaseSet29 {\n    public static void main(String[] args) {\n        String s = \"It-802_Desk\"; StringBuilder out = new StringBuilder();\n        for (char c : s.toCharArray()) {\n            if (Character.isUpperCase(c)) out.append(Character.toLowerCase(c));\n            else if (Character.isLowerCase(c)) out.append(Character.toUpperCase(c));\n            else out.append(c);\n        }\n        System.out.println(out);\n    }\n}\n```",
-          "hint": "Use Character.isUpperCase / isLowerCase / toUpperCase / toLowerCase."
+          "answer": "```java\nimport java.util.Scanner;\npublic class ArmstrongSet29 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), orig = n, sum = 0;\n        while (n > 0) { int d = n % 10; sum += d * d * d; n /= 10; }\n        System.out.println(sum == orig ? \"Armstrong Number\" : \"Not Armstrong\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Extract digits via % 10, cube each digit, sum into accumulator."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Disaster Relief Grid]\n(a) Write a Java class `FeeCompute_29` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 48, 60}` using `Arrays.sort()` and locating `48` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Disaster Relief Grid]\n(a) Write a Java class `FeeCompute_29` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 128, 60}` using `Arrays.sort()` and locating `128` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_29 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 48, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 48);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_29 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 128, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 128);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

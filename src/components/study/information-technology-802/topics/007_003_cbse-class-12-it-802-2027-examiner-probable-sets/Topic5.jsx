@@ -7,7 +7,7 @@ export default function Topic5() {
     <ProbableSetView
       paperData={paperData}
       setNumber={6}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Swing Radio/CheckBox discount + Arrays.sort & binarySearch + Equi-Join (Tested 2018, 2021, 2024)"}
     />
   );

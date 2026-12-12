@@ -7,7 +7,7 @@ export default function Topic22() {
     <ProbableSetView
       paperData={paperData}
       setNumber={23}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Verification vs Validation + Java Array In-Place Reversal + NULL handling (Tested 2018, 2021, 2024, 2026)"}
     />
   );

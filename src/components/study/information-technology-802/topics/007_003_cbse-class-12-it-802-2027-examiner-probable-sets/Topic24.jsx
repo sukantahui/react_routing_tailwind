@@ -7,7 +7,7 @@ export default function Topic24() {
     <ProbableSetView
       paperData={paperData}
       setNumber={25}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"ePathshala/Web Stage 1-2 + Java Fibonacci/Armstrong + Cardinality/Degree (Tested 2019, 2022, 2025)"}
     />
   );

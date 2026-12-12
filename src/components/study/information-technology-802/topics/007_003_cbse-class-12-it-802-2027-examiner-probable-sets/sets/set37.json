@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-PROB-SET-37",
+  "title": "CBSE Class XII IT (802) 2027 Examiner Probable Set 37 – Cybersecurity SOC Desk",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "2027 Examiner PYQ-Trend Prediction (Phishing/HTTPS/2FA Defenses + Runnable Thread Logging + SQL ORDER BY Multi (2027 Trend Predictor)) | Syllabus: CBSE Class XII IT (802) Skill Education (RDBMS MySQL, Web Applications, Core Java & Swing GUI, WIL / DMA)",
+  "instructions": [
+    "Please read all instructions carefully before attempting this 2027 Examiner Probable Examination Set.",
+    "This paper consists of 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java/Swing/WIL Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Trend Set 37)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Cybersecurity SOC Desk` workplace training (Set 37), which Employability concept best matches: *\"Focused 25-minute troubleshooting sprints with 5-minute resets\"*?\n(a) Pomodoro Time-Boxing\n(b) Bootstrapping Venture\n(c) Non-Verbal Communication\n(d) Courteousness (7 Cs)",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Pomodoro Time-Boxing**",
+          "hint": "Structured focus cycle."
+        },
+        {
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Cybersecurity SOC Desk` ticket `#437` applying **Bootstrapping Venture**. Which practice aligns cleanly?\n(a) Launching a micro IT support service using internal savings without external equity\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Launching a micro IT support service using internal savings without external equity**",
+          "hint": "Self-funded growth."
+        },
+        {
+          "q": "iii) Identify the **FALSE** statement regarding **Non-Verbal Communication** in Set 37:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `posture, eye contact, and facial expressions without spoken words` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "marks": 1,
+          "answer": "**Correct Answer: (b)** — Non-Verbal Communication actively implements (`Posture, eye contact, and facial expressions without spoken words`) rather than avoiding it!",
+          "hint": "Recall definition of Non-Verbal Communication."
+        },
+        {
+          "q": "iv) Look at the spreadsheet audit cell `D41` inside `Cybersecurity SOC Desk` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `100`** (`SUM()` cleanly ignores text cells like `'NA'`).",
+          "hint": "Calc SUM ignores text values in range."
+        },
+        {
+          "q": "v) Which Indian Green IT habit cuts monitor standby waste during overnight `Cybersecurity SOC Desk` shifts?\n(a) Enabling automated OS Sleep/Power-off policy\n(b) Leaving high-brightness CRT monitors running 24x7\n(c) Printing duplicate single-sided draft PDFs\n(d) Dumping dead batteries in wet municipal garbage",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Enabling automated OS Sleep/Power-off policy**",
+          "hint": "Power conservation in Green Skills."
+        },
+        {
+          "q": "vi) State whether True or False (Set 37): \"Courteousness (7 Cs) directly focuses on: Polite, non-blaming helpdesk tone soothing upset users.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**",
+          "hint": "Respectful tone."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (Set 37)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If `ANALYST_POD` in Set 37 holds `4` attributes and `205` tuples, what are its **Degree** and **Cardinality**?\n(a) Degree = 4, Cardinality = 205\n(b) Degree = 205, Cardinality = 4\n(c) Degree = 209, Cardinality = 205\n(d) Degree = 4, Cardinality = 4",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Degree = 4, Cardinality = 205**",
+          "hint": "Degree = columns; Cardinality = rows."
+        },
+        {
+          "q": "ii) In MySQL table `ALERT_QUEUE`, what largest positive value fits column `Charge DECIMAL(6, 2)`?\n(a) `9999.99`\n(b) `999999.99`\n(c) `99.9`\n(d) `6.2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `9999.99`** (4 integer digits + 2 decimal places).",
+          "hint": "6 total digits minus 2 decimals = 4 integer digits."
+        },
+        {
+          "q": "iii) Predict exact MySQL output: `SELECT MOD(143, 7);`\n(a) `3`\n(b) `20`\n(c) `4`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `3`** (`143 = 7 × 20 + 3`).",
+          "hint": "Integer division remainder."
+        },
+        {
+          "q": "iv) Evaluate MySQL 1-based string function: `SELECT SUBSTR('ANALYST_POD', 2, 3);`\n(a) `'NAL'`\n(b) `'ALY'`\n(c) `'ANA'`\n(d) `Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'NAL'`** (1-based start position `2`, `3` characters).",
+          "hint": "MySQL indexes start at 1."
+        },
+        {
+          "q": "v) Which `LIKE` pattern matches `PodID` codes starting with `'X'` and strictly `3` characters long?\n(a) `'X__'`\n(b) `'X%'`\n(c) `'__X'`\n(d) `'X*'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'X__'`**",
+          "hint": "1 literal char + 2 underscores."
+        },
+        {
+          "q": "vi) Evaluate MySQL output: `SELECT ROUND(183.74, 1);`\n(a) `183.7`\n(b) `183.74`\n(c) `183.0`\n(d) `184.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `183.7`**",
+          "hint": "Rounds to 1 decimal place cleanly."
+        },
+        {
+          "q": "vii) In `ALERT_QUEUE`, why must missing values in `Remarks` be filtered using `Remarks IS NULL` rather than `Remarks = NULL`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NULL` signifies an unknown value; `= NULL` evaluates to `UNKNOWN`, never `TRUE` — only `IS NULL` matches missing cells.",
+          "hint": "Three-valued SQL NULL logic."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, OOP, Strings & Arrays (Set 37)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Evaluate Java integer expression cleanly (`int`): `int v = 86 % 3 + 86 / 3;`\n(a) `30`\n(b) `32`\n(c) `4`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `30`** (`86%3=2`, integer `86/3=28`, sum=`30`).",
+          "hint": "Modulus + truncating integer division."
+        },
+        {
+          "q": "ii) Predict Java console output:\n```java\nint k = 40;\nSystem.out.println(++k + k++);\n```\n(a) `82`\n(b) `81`\n(c) `83`\n(d) `80`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `82`** (`++k` yields `41` + post `k++` reads `41`).",
+          "hint": "Pre-increment then post-increment."
+        },
+        {
+          "q": "iii) State output of `\"Port37X\".substring(1, 4)` in 0-based Java Strings.\n(a) `\"ort\"`\n(b) `\"ort3\"`\n(c) `\"Por\"`\n(d) `\"Err\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"ort\"`** (start `1` inclusive to `4` exclusive).",
+          "hint": "0-based end index is exclusive."
+        },
+        {
+          "q": "iv) Predict loop output in `Cybersecurity SOC Desk` trace (Set 37):\n```java\nint total = 0;\nfor (int i = 1; i <= 3; i++) total += (i * 2);\nSystem.out.println(total);\n```\n(a) `12`\n(b) `14`\n(c) `6`\n(d) `6`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `12`**",
+          "hint": "Add 2*i for i = 1..3."
+        },
+        {
+          "q": "v) Given sorted Java array `int[] a = {46, 61, 76, 91};`, what does `Arrays.binarySearch(a, 76)` return?\n(a) `2`\n(b) `3`\n(c) `76`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (0-based index of 3rd element).",
+          "hint": "0-based index location."
+        },
+        {
+          "q": "vi) Which exception triggers when trying to index `a[4]` on that 4-element `Cybersecurity SOC Desk` array (`new int[4]`)?\n(a) `ArrayIndexOutOfBoundsException`\n(b) `NumberFormatException`\n(c) `ArithmeticException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ArrayIndexOutOfBoundsException`**",
+          "hint": "Valid indices stop at length - 1 = 3."
+        },
+        {
+          "q": "vii) Inside `ANALYST_POD` Java helper class (Set 37), which keyword links a subclass constructor straight to its parent class constructor?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `super(...)`",
+          "hint": "Calls superclass constructor."
+        },
+        {
+          "q": "viii) In Swing forms for `Cybersecurity SOC Desk`, why place grouped `JRadioButton` controls inside a `ButtonGroup`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Guarantees strictly **mutually exclusive** single selection among linked radio buttons.",
+          "hint": "Only one radio selectable at once."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (Set 37)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In CBSE IT-802 Web portals (Set 37 – Cybersecurity SOC Desk), which service/concept aligns with: *Injecting malicious `<script>` tags neutralized by HTML escaping output*?\n(a) Cross-Site Scripting (XSS)\n(b) Cross-Browser Compatibility\n(c) `SWAYAM / NPTEL`\n(d) HTML `<marquee>` tag",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Cross-Site Scripting (XSS)**",
+          "hint": "Escape untrusted HTML."
+        },
+        {
+          "q": "ii) A developer preparing `Cybersecurity SOC Desk` portal completes *Verifying layout & JS scripts cleanly across Firefox, Chrome, and Edge*. Name this Web concept:\n(a) Cross-Browser Compatibility\n(b) Cross-Site Scripting (XSS)\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Cross-Browser Compatibility**",
+          "hint": "Multi-browser QA."
+        },
+        {
+          "q": "iii) Identify which cyber safeguard prevents **`SWAYAM / NPTEL`** vulnerabilities in `Cybersecurity SOC Desk` transactions:\n(a) Apply Government of India free MOOC e-Learning portal by Ministry of Education\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** — `SWAYAM / NPTEL`: Government of India free MOOC e-Learning portal by Ministry of Education.",
+          "hint": "Free national MOOCs."
+        },
+        {
+          "q": "iv) Compare Front-End vs Back-End inside `Cybersecurity SOC Desk` live website (Set 37): where does MySQL `ANALYST_POD` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Back-End Server Tier**",
+          "hint": "Persistent databases live on backend servers."
+        },
+        {
+          "q": "v) Identify the role of **`incometax.gov.in`** when deployed cleanly on an online `Cybersecurity SOC Desk` checkout site:\n(a) Official CBDT e-Filing tax return portal\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Official CBDT e-Filing tax return portal**",
+          "hint": "ITR portal."
+        },
+        {
+          "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Cybersecurity SOC Desk` portals?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Attackers on open shared Wi-Fi can sniff unencrypted traffic or perform Man-in-the-Middle session hijacking.",
+          "hint": "Public open Wi-Fi eavesdropping risk."
+        },
+        {
+          "q": "vii) Name the web protocol shown by `https://` ensuring encrypted SSL/TLS transfer for `Cybersecurity SOC Desk` logins.",
+          "marks": 1,
+          "answer": "**Correct Answer:** HTTPS (HyperText Transfer Protocol Secure).",
+          "hint": "S = Secure via TLS/SSL."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL/DMA) & Mixed (Set 37)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Cybersecurity SOC Desk` WIL internship practice (Set 37), which DMA/Project term matches: *Re-verifying old working modules cleanly after adding a new code patch*?\n(a) Regression Testing\n(b) Dependency Blocking Tracker\n(c) Gantt Chart\n(d) Array Bubble Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Regression Testing**",
+          "hint": "Zero unintended breaks."
+        },
+        {
+          "q": "ii) When managing `Cybersecurity SOC Desk` helpdesk queues, applying **Dependency Blocking Tracker** achieves:\n(a) Flagging external vendor/API delays before they delay critical path tasks\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Flagging external vendor/API delays before they delay critical path tasks**",
+          "hint": "Upstream risk log."
+        },
+        {
+          "q": "iii) Evaluate Java ternary output for `Cybersecurity SOC Desk` triage: `int score = (46 > 5) ? (46 - 5) : (46 + 5);`\n(a) `41`\n(b) `51`\n(c) `0`\n(d) `2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `41`** (`46 > 5` is true -> subtracts `46 - 5`).",
+          "hint": "True takes left expression after ?."
+        },
+        {
+          "q": "iv) What MySQL command resets ALL tuples in temporary staging table `TMP_ALERT_QUEUE` quickly via DDL while retaining columns?\n(a) `TRUNCATE TABLE TMP_ALERT_QUEUE;`\n(b) `DROP DATABASE CYBE;`\n(c) `SELECT * FROM TMP_ALERT_QUEUE;`\n(d) `ALTER TABLE DROP PK;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `TRUNCATE TABLE TMP_ALERT_QUEUE;`**",
+          "hint": "Truncate wipes rows while preserving schema."
+        },
+        {
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Gantt Chart**:\n(a) Horizontal timeline bar visual tracking tasks, overlap & milestones\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Horizontal timeline bar visual tracking tasks, overlap & milestones**",
+          "hint": "Schedule bar chart."
+        },
+        {
+          "q": "vi) Which JVM runtime flag MUST developers pass when launching `Cybersecurity SOC Desk` tests (`java ____ AuditApp`) to activate `assert` statements?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `-ea` (or `-enableassertions`).",
+          "hint": "Enable Assertions flag."
+        },
+        {
+          "q": "vii) In `Cybersecurity SOC Desk` validation (Set 37), state exact output of `Character.isDigit('6')` and `Character.isLetter('k')`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` and `true` respectively.",
+          "hint": "Digit char is numeric; alphabetic char is letter."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (Set 37)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability – Cybersecurity SOC Desk] Explain **Calc VLOOKUP()** and give ONE workplace advantage related to **Water Harvesting Green Habit**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Calc VLOOKUP():** Fetching matching salary or tariff rate from a reference table column.\n- **Water Harvesting Green Habit Benefit:** Supports `implementing campus greywater reuse and rain catchments cleanly` cleanly inside helpdesk & team collaboration.",
+          "hint": "Vertical key lookup. + Water stewardship."
+        },
+        {
+          "q": "7. Rewrite this `Cybersecurity SOC Desk` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_37 = 1;\nString tier = \"\";\nif (code_37 == 1) tier = \"Express\";\nelse if (code_37 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
+          "marks": 2,
+          "answer": "```java\nint code_37 = 1;\nString tier = \"\";\nswitch (code_37) {\n    case 1: tier = \"Express\"; break;\n    case 2: tier = \"Standard\"; break;\n    default: tier = \"Economy\";\n}\n```",
+          "hint": "Switch on code variable with explicit break statements."
+        },
+        {
+          "q": "8. [MySQL RDBMS – `ANALYST_POD`] Differentiate between **Primary Key** (`PodID`) and **Foreign Key** (`PodID` in `ALERT_QUEUE`) with one rule each.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Primary Key (`ANALYST_POD.PodID`):** Uniquely identifies parent rows cleanly without duplicates or `NULL` (**Entity Integrity**).\n- **Foreign Key (`ALERT_QUEUE.PodID`):** Links child tuples back to parent `ANALYST_POD` guaranteeing no orphan references exist (**Referential Integrity**).",
+          "hint": "Entity uniqueness vs parent-child referential link."
+        },
+        {
+          "q": "9. [MySQL DDL – Cybersecurity SOC Desk] Write SQL queries to: (a) Create database `DB_ANAL_37` and select it; (b) Add `AuditNote VARCHAR(30) NOT NULL` to `ANALYST_POD`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE DATABASE DB_ANAL_37;\nUSE DB_ANAL_37;\nALTER TABLE ANALYST_POD ADD AuditNote VARCHAR(30) NOT NULL;\n```",
+          "hint": "CREATE DATABASE + USE + ALTER TABLE ... ADD."
+        },
+        {
+          "q": "10. Trace and print exact Java console output (Set 37):\n```java\nint tot = 0;\nfor (int x = 2; x <= 8; x += 2) {\n    if (x == 4) continue;\n    tot += (x * 2);\n}\nSystem.out.println(\"Res=\" + tot);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Res=32`\n**Trace:** Loops `2..8` step `2`, skipping `x = 4` via `continue`, summing `x * 2` cleanly to `32`.",
+          "hint": "Skip x = 4; accumulate remaining 2*x."
+        },
+        {
+          "q": "11. [Employability Green Skills] Give TWO concrete ways `Cybersecurity SOC Desk` offices practice **E-Waste & Energy Sustainability**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Route obsolete IT terminals exclusively through government-certified e-waste recyclers instead of landfills.\n2. Enforce duplex (2-sided) printing & automated monitor sleep timers cleanly.",
+          "hint": "Certified e-waste disposal + sleep/duplex savings."
+        },
+        {
+          "q": "12. [Web Apps – Cybersecurity SOC Desk] Explain **`gst.gov.in` Portal** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`gst.gov.in` Portal:** National GST indirect tax filing and e-Way bill B2B portal.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `ANALYST_POD` data per request.",
+          "hint": "GST e-Filing."
+        },
+        {
+          "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `ALERT_QUEUE` column `Amount` (`SUM(Amount)` vs single-row filter).",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** prior to grouping (`SELECT * FROM ALERT_QUEUE WHERE Amount > 500;`).\n- **`HAVING`:** Filters **grouped summary sets** post-`GROUP BY` (`SELECT PodID, SUM(Amount) FROM ALERT_QUEUE GROUP BY PodID HAVING SUM(Amount) > 1500;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "14. [Java Exceptions & Strings] Compute `\"ANALY_37\".length()` and explain why `Integer.parseInt(\"ANALY_37\")` throws `NumberFormatException`.",
+          "marks": 2,
+          "answer": "**Length Output:** `8`\n**Explanation:** Non-digit letters in `\"ANALY_37\"` cannot parse into an integer primitive, throwing `NumberFormatException` unless caught inside `try-catch`.",
+          "hint": "Count characters (`8`); letters cause NumberFormatException."
+        },
+        {
+          "q": "15. [WIL / DMA – Cybersecurity SOC Desk] Explain **Runbook Drill / Mock Recovery** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Runbook Drill / Mock Recovery:** Periodic timed DB restore rehearsal proving backups actually boot cleanly.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Tested backup proof."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Swing GUI, Programming & WIL Case (Set 37)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Cybersecurity SOC Desk Portal (2027 Probable)]\nWrite the Java Swing event handler `btnProcessActionPerformed` for the **Cybersecurity SOC Desk** billing window:\n- Text fields: `txtUnits_37` (`int` quantity/units) and `txtRate_37` (`double` unit charge; default ₹100)\n- RadioButtons (inside ButtonGroup): `rbPriority_37` (10% Member Concession), `rbStandard_37` (Standard)\n- CheckBox: `chkServiceAddon_37` (Adds flat ₹200 digital processing pack)\n- Compute net bill cleanly inside `txtTotal_37` using `try-catch` (`NumberFormatException`) and negative-value `JOptionPane` guard.",
+          "marks": 4,
+          "answer": "**Model Java Swing Event Handler:**\n```java\nprivate void btnProcessActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int units = Integer.parseInt(txtUnits_37.getText().trim());\n        double unitRate = Double.parseDouble(txtRate_37.getText().trim());\n        if (units <= 0 || unitRate < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Enter positive units and non-negative rate!\", \"Validation Error\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n        double total = units * unitRate;\n        if (rbPriority_37.isSelected()) total *= 0.9;\n        if (chkServiceAddon_37.isSelected()) total += 200.0;\n        txtTotal_37.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid numbers only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse txtUnits_37 & txtRate_37, multiply by 0.9 if rbPriority selected, add ₹200 if add-on checked."
+        },
+        {
+          "q": "17. [Java Programming – Word-by-Word Reverse Sentence (Set 37)]\nWrite a Java snippet accepting a multi-word **Cybersecurity SOC Desk** log note cleanly via `Scanner` and printing words in **reverse order** without reversing characters inside words.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class ReverseWordsSet37 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().trim().split(\"\\\\s+\");\n        for (int i = words.length - 1; i >= 0; i--) System.out.print(words[i] + \" \");\n        sc.close();\n    }\n}\n```",
+          "hint": "Split string on whitespace and loop index backward."
+        },
+        {
+          "q": "18. [OOP Overloading & Arrays Utility – Cybersecurity SOC Desk]\n(a) Write a Java class `FeeCompute_37` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 136, 60}` using `Arrays.sort()` and locating `136` using `Arrays.binarySearch()`.",
+          "marks": 4,
+          "answer": "**(a)**\n```java\npublic class FeeCompute_37 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 136, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 136);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
+        },
+        {
+          "q": "19. [Multithreading & Exception Guard – Cybersecurity SOC Desk]\nWrite a Java class `TaskWorker_37 implements Runnable` whose `run()` method prints 3 progress steps for **Cybersecurity SOC Desk** separated by `Thread.sleep(300)` inside a proper `try-catch(InterruptedException)` + `finally` completion block. Start it cleanly from `main()`.",
+          "marks": 4,
+          "answer": "```java\npublic class TaskWorker_37 implements Runnable {\n    public void run() {\n        try {\n            for (int step = 1; step <= 3; step++) {\n                System.out.println(\"Cybersecurity SOC Desk Step \" + step + \"/3\");\n                Thread.sleep(300);\n            }\n        } catch (InterruptedException e) {\n            System.out.println(\"Interrupted safely\");\n        } finally {\n            System.out.println(\"Worker cleanup complete.\");\n        }\n    }\n    public static void main(String[] args) { new Thread(new TaskWorker_37()).start(); }\n}\n```",
+          "hint": "Implement Runnable, wrap sleep inside try-catch-finally, launch via new Thread(...).start()."
+        },
+        {
+          "q": "20. [WIL Project Governance & Web Safety – Cybersecurity SOC Desk (2027 Trend)]\nA Class XII IT-802 WIL squad builds an online **Cybersecurity SOC Desk** management portal:\n(a) Explain clearly how **Project Charter**, **Gantt Chart**, and **Scope Creep** apply to their rollout.\n(b) State TWO web security controls protecting live user forms (preventing SQL Injection & Credential Theft).",
+          "marks": 4,
+          "answer": "**(a) Project Management Applied to Cybersecurity SOC Desk:**\n1. **Project Charter:** Formal kickoff document defining scope limits, milestones, and sponsor approval.\n2. **Gantt Chart:** Timeline bar schedule displaying overlapping DB schema, Java coding, and UAT weeks.\n3. **Scope Creep:** Risk of unapproved extra modules breaking the fixed deadline & budget.\n\n**(b) Two Mandatory Web Security Controls:** Enforce **HTTPS (SSL/TLS)** + 2FA OTP login against phishing/sniffing, and sanitize DB inputs via parameterized PreparedStatements against **SQL Injection**.",
+          "hint": "Define Charter, Gantt, Scope Creep + HTTPS/2FA + SQL Injection sanitization."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table MySQL Case Study (Cybersecurity SOC Desk)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions on the two related tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `ANALYST_POD`:\n| PodID | Name | Severity | MttrMins |\n| :--- | :--- | :--- | :--- |\n| AP1 | SOC-Alpha | Critical | 15 |\n| AP2 | SOC-Beta | High | 30 |\n| AP3 | SOC-Gamma | Critical | 15 |\n| AP4 | SOC-Delta | Medium | 60 |\n\nTable `ALERT_QUEUE`:\n| AlertID | PodID | BranchSite | Amount |\n| :--- | :--- | :--- | :--- |\n| AQ1 | AP1 | SaltLake | 12 |\n| AQ2 | AP2 | NewTown | 28 |\n| AQ3 | AP1 | Kolkata | 14 |\n| AQ4 | AP4 | Durgapur | 49 |\n\ni) Display all records from `ANALYST_POD` where `Severity = 'Critical'` ordered descending by `MttrMins`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM ANALYST_POD WHERE Severity = 'Critical' ORDER BY MttrMins DESC;\n```",
+          "hint": "WHERE Severity + ORDER BY MttrMins DESC."
+        },
+        {
+          "q": "ii) Display total `SUM(Amount)` and `AVG(Amount)` across all rows in `ALERT_QUEUE`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Amount), AVG(Amount) FROM ALERT_QUEUE;\n```\n*(SUM = `103`, AVG = `25.75`.)*",
+          "hint": "SUM = 103, AVG = 25.75."
+        },
+        {
+          "q": "iii) Perform an Equi-Join to show `AlertID`, `Name`, and `Amount` specifically where `BranchSite = 'SaltLake'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT C.AlertID, P.Name, C.Amount\nFROM ALERT_QUEUE C, ANALYST_POD P\nWHERE C.PodID = P.PodID AND C.BranchSite = 'SaltLake';\n```",
+          "hint": "Equi-join on PodID + filter BranchSite."
+        },
+        {
+          "q": "iv) Display the count of transactions grouped per `PodID` from `ALERT_QUEUE`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT PodID, COUNT(*) FROM ALERT_QUEUE GROUP BY PodID;\n```",
+          "hint": "Use GROUP BY PodID."
+        },
+        {
+          "q": "v) Write SQL adding a column `Remarks_37 VARCHAR(40)` to `ANALYST_POD`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE ANALYST_POD ADD Remarks_37 VARCHAR(40);\n```",
+          "hint": "ALTER TABLE ... ADD ..."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT Severity) FROM ANALYST_POD;` and identify the Foreign Key of `ALERT_QUEUE`.",
+          "marks": 1,
+          "answer": "**Output:** `3` distinct values | **Foreign Key of `ALERT_QUEUE`:** `PodID` referencing `ANALYST_POD(PodID)`.",
+          "hint": "Distinct groups = 3; Foreign key = PodID."
+        }
+      ]
+    }
+  ]
+}

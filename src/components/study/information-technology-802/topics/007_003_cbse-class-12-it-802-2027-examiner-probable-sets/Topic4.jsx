@@ -7,7 +7,7 @@ export default function Topic4() {
     <ProbableSetView
       paperData={paperData}
       setNumber={5}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Aggregate AVG(NULL) rules + 2D array sums + B2B portal checks (Tested 2017, 2020, 2023, 2026)"}
     />
   );

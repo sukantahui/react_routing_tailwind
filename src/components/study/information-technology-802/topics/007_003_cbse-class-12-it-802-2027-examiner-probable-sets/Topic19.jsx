@@ -7,7 +7,7 @@ export default function Topic19() {
     <ProbableSetView
       paperData={paperData}
       setNumber={20}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Self-Management Eustress vs Distress + Java Interface polymorphism + SUBSTR (Tested 2018, 2020, 2023)"}
     />
   );

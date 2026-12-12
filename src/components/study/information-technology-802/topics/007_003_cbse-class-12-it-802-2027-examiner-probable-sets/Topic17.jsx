@@ -7,7 +7,7 @@ export default function Topic17() {
     <ProbableSetView
       paperData={paperData}
       setNumber={18}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"B2B Wholesale portal + Constructor Overloading + LIKE '_' wildcard (Tested 2017, 2021, 2024, 2025)"}
     />
   );

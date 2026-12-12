@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`india.gov.in`** when deployed cleanly on an online `Digital Cinema Multiplex` checkout site:\n(a) Official single-window National Portal of India\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **BHIM / UPI Rail** when deployed cleanly on an online `Digital Cinema Multiplex` checkout site:\n(a) NPCI real-time instant bank transfer protocol using Virtual Payment Address\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Official single-window National Portal of India**",
-          "hint": "National Portal."
+          "answer": "**Correct Answer: (a) NPCI real-time instant bank transfer protocol using Virtual Payment Address**",
+          "hint": "NPCI real-time payment."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Digital Cinema Multiplex` portals?",
@@ -355,9 +355,9 @@
           "hint": "Check n % digit_sum == 0."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Digital Cinema Multiplex]\n(a) Write a Java class `FeeCompute_6` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 25, 60}` using `Arrays.sort()` and locating `25` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Digital Cinema Multiplex]\n(a) Write a Java class `FeeCompute_6` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 105, 60}` using `Arrays.sort()` and locating `105` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_6 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 25, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 25);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_6 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 105, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 105);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `IT Helpdesk Ticketing` workplace training (Set 14), which Employability concept best matches: *\"Anchoring targets to definite deadlines (`Resolve within 4 hours`)\"*?\n(a) SMART Goal – Time-bound\n(b) Impress `Shift + F5`\n(c) Social Entrepreneurship\n(d) Passive Voice",
+          "q": "i) In `IT Helpdesk Ticketing` workplace training (Set 14), which Employability concept best matches: *\"Anchoring targets to definite deadlines (`Resolve within 4 hours`)\"*?\n(a) SMART Goal – Time-bound\n(b) Impress `Shift + F5`\n(c) Social Entrepreneurship\n(d) Agreeableness (OCEAN)",
           "marks": 1,
           "answer": "**Correct Answer: (a) SMART Goal – Time-bound**",
           "hint": "Fixed deadline T."
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 14): \"Passive Voice directly focuses on: Sentence emphasizing action receiver (`The patch was applied by Riya.`).\"",
+          "q": "vi) State whether True or False (Set 14): \"Agreeableness (OCEAN) directly focuses on: Cooperative patience when guiding anxious non-technical callers.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Object receives verb."
+          "hint": "Letter A in Big Five."
         }
       ]
     },
@@ -172,7 +172,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 14 – IT Helpdesk Ticketing), which service/concept aligns with: *Government-to-Citizen municipal property tax & birth registration online*?\n(a) G2C Model\n(b) Two-Factor Auth (2FA)\n(c) `DigiLocker / NAD`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 14 – IT Helpdesk Ticketing), which service/concept aligns with: *Government-to-Citizen municipal property tax & birth registration online*?\n(a) G2C Model\n(b) Two-Factor Auth (2FA)\n(c) OTP Expiry Window\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) G2C Model**",
           "hint": "Govt <-> Citizen."
@@ -184,10 +184,10 @@
           "hint": "Dual verification."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`DigiLocker / NAD`** vulnerabilities in `IT Helpdesk Ticketing` transactions:\n(a) Apply Cloud repository for digitally signed academic marksheets and certificates\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **OTP Expiry Window** vulnerabilities in `IT Helpdesk Ticketing` transactions:\n(a) Apply Single-use time-bound verification token expiring within minutes\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `DigiLocker / NAD`: Cloud repository for digitally signed academic marksheets and certificates.",
-          "hint": "Digital certificates."
+          "answer": "**Correct Answer: (a)** — OTP Expiry Window: Single-use time-bound verification token expiring within minutes.",
+          "hint": "Short-lived credential."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `IT Helpdesk Ticketing` live website (Set 14): where does MySQL `SUPPORT_AGENT` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`epathshala.nic.in`** when deployed cleanly on an online `IT Helpdesk Ticketing` checkout site:\n(a) NCERT portal offering free digital school textbooks across India\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Incognito / Private Mode** when deployed cleanly on an online `IT Helpdesk Ticketing` checkout site:\n(a) Preventing saved passwords & session cookies on shared public kiosks\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) NCERT portal offering free digital school textbooks across India**",
-          "hint": "Digital textbooks."
+          "answer": "**Correct Answer: (a) Preventing saved passwords & session cookies on shared public kiosks**",
+          "hint": "Shared kiosk safety."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `IT Helpdesk Ticketing` portals?",
@@ -223,7 +223,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `IT Helpdesk Ticketing` WIL internship practice (Set 14), which DMA/Project term matches: *Checking Technical, Economic, Operational & Legal viability pre-launch*?\n(a) Feasibility Study\n(b) Root Cause Analysis (RCA)\n(c) Work-Integrated Learning (WIL)\n(d) Array Bubble Sort",
+          "q": "i) In `IT Helpdesk Ticketing` WIL internship practice (Set 14), which DMA/Project term matches: *Checking Technical, Economic, Operational & Legal viability pre-launch*?\n(a) Feasibility Study\n(b) Root Cause Analysis (RCA)\n(c) MoM (Minutes of Meeting)\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Feasibility Study**",
           "hint": "Viability verification."
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Work-Integrated Learning (WIL)**:\n(a) Integrating formal classroom theory with real industry helpdesk/project experience\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **MoM (Minutes of Meeting)**:\n(a) Concise written record of stakeholder decisions, owners, and deadlines\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Integrating formal classroom theory with real industry helpdesk/project experience**",
-          "hint": "Study + Workplace."
+          "answer": "**Correct Answer: (a) Concise written record of stakeholder decisions, owners, and deadlines**",
+          "hint": "Accountability transcript."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `IT Helpdesk Ticketing` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -355,9 +355,9 @@
           "hint": "Use Character.isUpperCase / isLowerCase / toUpperCase / toLowerCase."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – IT Helpdesk Ticketing]\n(a) Write a Java class `FeeCompute_14` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 33, 60}` using `Arrays.sort()` and locating `33` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – IT Helpdesk Ticketing]\n(a) Write a Java class `FeeCompute_14` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 113, 60}` using `Arrays.sort()` and locating `113` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_14 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 33, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 33);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_14 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 113, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 113);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

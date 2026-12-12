@@ -7,7 +7,7 @@ export default function Topic27() {
     <ProbableSetView
       paperData={paperData}
       setNumber={28}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Communication 7 Cs + National Career Service `ncs.gov.in` + Java Array Merge/Stats (Tested 2019, 2022, 2024, 2026)"}
     />
   );

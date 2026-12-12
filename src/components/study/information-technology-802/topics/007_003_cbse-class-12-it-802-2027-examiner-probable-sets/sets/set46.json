@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-PROB-SET-46",
+  "title": "CBSE Class XII IT (802) 2027 Examiner Probable Set 46 – Cooperative Bank Kiosk",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "2027 Examiner PYQ-Trend Prediction (Secure Online Banking Hygiene + Method Overloading GST + GROUP BY HAVING (2027 Trend Predictor)) | Syllabus: CBSE Class XII IT (802) Skill Education (RDBMS MySQL, Web Applications, Core Java & Swing GUI, WIL / DMA)",
+  "instructions": [
+    "Please read all instructions carefully before attempting this 2027 Examiner Probable Examination Set.",
+    "This paper consists of 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java/Swing/WIL Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Trend Set 46)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Cooperative Bank Kiosk` workplace training (Set 46), which Employability concept best matches: *\"Distinct service edge setting an IT product apart from rivals\"*?\n(a) USP (Unique Selling Prop)\n(b) Active Listening (RASA)\n(c) Topic Sentence\n(d) Emotional Intelligence",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) USP (Unique Selling Prop)**",
+          "hint": "Competitive differentiation."
+        },
+        {
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Cooperative Bank Kiosk` ticket `#446` applying **Active Listening (RASA)**. Which practice aligns cleanly?\n(a) Receive, Appreciate, Summarize, and Ask during client triage\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Receive, Appreciate, Summarize, and Ask during client triage**",
+          "hint": "Four active listening stages."
+        },
+        {
+          "q": "iii) Identify the **FALSE** statement regarding **Topic Sentence** in Set 46:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `sentence summarizing the central idea of a written support paragraph` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "marks": 1,
+          "answer": "**Correct Answer: (b)** — Topic Sentence actively implements (`Sentence summarizing the central idea of a written support paragraph`) rather than avoiding it!",
+          "hint": "Recall definition of Topic Sentence."
+        },
+        {
+          "q": "iv) Look at the spreadsheet audit cell `D50` inside `Cooperative Bank Kiosk` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `100`** (`SUM()` cleanly ignores text cells like `'NA'`).",
+          "hint": "Calc SUM ignores text values in range."
+        },
+        {
+          "q": "v) Which Indian Green IT habit cuts monitor standby waste during overnight `Cooperative Bank Kiosk` shifts?\n(a) Enabling automated OS Sleep/Power-off policy\n(b) Leaving high-brightness CRT monitors running 24x7\n(c) Printing duplicate single-sided draft PDFs\n(d) Dumping dead batteries in wet municipal garbage",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Enabling automated OS Sleep/Power-off policy**",
+          "hint": "Power conservation in Green Skills."
+        },
+        {
+          "q": "vi) State whether True or False (Set 46): \"Emotional Intelligence directly focuses on: Recognizing inner stress triggers calmly before replying to callers.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**",
+          "hint": "Regulating emotion."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (Set 46)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If `KIOSK_BOOTH` in Set 46 holds `5` attributes and `250` tuples, what are its **Degree** and **Cardinality**?\n(a) Degree = 5, Cardinality = 250\n(b) Degree = 250, Cardinality = 5\n(c) Degree = 255, Cardinality = 250\n(d) Degree = 5, Cardinality = 5",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Degree = 5, Cardinality = 250**",
+          "hint": "Degree = columns; Cardinality = rows."
+        },
+        {
+          "q": "ii) In MySQL table `PASSBOOK_TXN`, what largest positive value fits column `Charge DECIMAL(6, 3)`?\n(a) `999.999`\n(b) `999999.999`\n(c) `99.9`\n(d) `6.3`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `999.999`** (3 integer digits + 3 decimal places).",
+          "hint": "6 total digits minus 3 decimals = 3 integer digits."
+        },
+        {
+          "q": "iii) Predict exact MySQL output: `SELECT MOD(170, 6);`\n(a) `2`\n(b) `28`\n(c) `3`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (`170 = 6 × 28 + 2`).",
+          "hint": "Integer division remainder."
+        },
+        {
+          "q": "iv) Evaluate MySQL 1-based string function: `SELECT SUBSTR('KIOSK_BOOTH', 2, 3);`\n(a) `'IOS'`\n(b) `'OSK'`\n(c) `'KIO'`\n(d) `Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'IOS'`** (1-based start position `2`, `3` characters).",
+          "hint": "MySQL indexes start at 1."
+        },
+        {
+          "q": "v) Which `LIKE` pattern matches `KioskID` codes starting with `'X'` and strictly `3` characters long?\n(a) `'X__'`\n(b) `'X%'`\n(c) `'__X'`\n(d) `'X*'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'X__'`**",
+          "hint": "1 literal char + 2 underscores."
+        },
+        {
+          "q": "vi) Evaluate MySQL output: `SELECT ROUND(194.09, 1);`\n(a) `194.1`\n(b) `194.09`\n(c) `194.0`\n(d) `195.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `194.1`**",
+          "hint": "Rounds to 1 decimal place cleanly."
+        },
+        {
+          "q": "vii) In `PASSBOOK_TXN`, why must missing values in `Remarks` be filtered using `Remarks IS NULL` rather than `Remarks = NULL`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NULL` signifies an unknown value; `= NULL` evaluates to `UNKNOWN`, never `TRUE` — only `IS NULL` matches missing cells.",
+          "hint": "Three-valued SQL NULL logic."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, OOP, Strings & Arrays (Set 46)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Evaluate Java integer expression cleanly (`int`): `int v = 104 % 4 + 104 / 4;`\n(a) `26`\n(b) `28`\n(c) `0`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `26`** (`104%4=0`, integer `104/4=26`, sum=`26`).",
+          "hint": "Modulus + truncating integer division."
+        },
+        {
+          "q": "ii) Predict Java console output:\n```java\nint k = 49;\nSystem.out.println(++k + k++);\n```\n(a) `100`\n(b) `99`\n(c) `101`\n(d) `98`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `100`** (`++k` yields `50` + post `k++` reads `50`).",
+          "hint": "Pre-increment then post-increment."
+        },
+        {
+          "q": "iii) State output of `\"Port46X\".substring(2, 5)` in 0-based Java Strings.\n(a) `\"rt4\"`\n(b) `\"rt46\"`\n(c) `\"Por\"`\n(d) `\"Err\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"rt4\"`** (start `2` inclusive to `5` exclusive).",
+          "hint": "0-based end index is exclusive."
+        },
+        {
+          "q": "iv) Predict loop output in `Cooperative Bank Kiosk` trace (Set 46):\n```java\nint total = 0;\nfor (int i = 1; i <= 3; i++) total += (i * 2);\nSystem.out.println(total);\n```\n(a) `12`\n(b) `14`\n(c) `6`\n(d) `6`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `12`**",
+          "hint": "Add 2*i for i = 1..3."
+        },
+        {
+          "q": "v) Given sorted Java array `int[] a = {55, 70, 85, 100};`, what does `Arrays.binarySearch(a, 85)` return?\n(a) `2`\n(b) `3`\n(c) `85`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (0-based index of 3rd element).",
+          "hint": "0-based index location."
+        },
+        {
+          "q": "vi) Which exception triggers when trying to index `a[4]` on that 4-element `Cooperative Bank Kiosk` array (`new int[4]`)?\n(a) `ArrayIndexOutOfBoundsException`\n(b) `NumberFormatException`\n(c) `ArithmeticException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ArrayIndexOutOfBoundsException`**",
+          "hint": "Valid indices stop at length - 1 = 3."
+        },
+        {
+          "q": "vii) Inside `KIOSK_BOOTH` Java helper class (Set 46), which keyword links a subclass constructor straight to its parent class constructor?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `super(...)`",
+          "hint": "Calls superclass constructor."
+        },
+        {
+          "q": "viii) In Swing forms for `Cooperative Bank Kiosk`, why place grouped `JRadioButton` controls inside a `ButtonGroup`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Guarantees strictly **mutually exclusive** single selection among linked radio buttons.",
+          "hint": "Only one radio selectable at once."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (Set 46)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In CBSE IT-802 Web portals (Set 46 – Cooperative Bank Kiosk), which service/concept aligns with: *Verifying layout & JS scripts cleanly across Firefox, Chrome, and Edge*?\n(a) Cross-Browser Compatibility\n(b) `SWAYAM / NPTEL`\n(c) G2C Model\n(d) HTML `<marquee>` tag",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Cross-Browser Compatibility**",
+          "hint": "Multi-browser QA."
+        },
+        {
+          "q": "ii) A developer preparing `Cooperative Bank Kiosk` portal completes *Government of India free MOOC e-Learning portal by Ministry of Education*. Name this Web concept:\n(a) `SWAYAM / NPTEL`\n(b) Cross-Browser Compatibility\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `SWAYAM / NPTEL`**",
+          "hint": "Free national MOOCs."
+        },
+        {
+          "q": "iii) Identify which cyber safeguard prevents **G2C Model** vulnerabilities in `Cooperative Bank Kiosk` transactions:\n(a) Apply Government-to-Citizen municipal property tax & birth registration online\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** — G2C Model: Government-to-Citizen municipal property tax & birth registration online.",
+          "hint": "Govt <-> Citizen."
+        },
+        {
+          "q": "iv) Compare Front-End vs Back-End inside `Cooperative Bank Kiosk` live website (Set 46): where does MySQL `KIOSK_BOOTH` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Back-End Server Tier**",
+          "hint": "Persistent databases live on backend servers."
+        },
+        {
+          "q": "v) Identify the role of **Phishing Attack** when deployed cleanly on an online `Cooperative Bank Kiosk` checkout site:\n(a) Spoofed look-alike login links stealing user credentials & OTPs\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Spoofed look-alike login links stealing user credentials & OTPs**",
+          "hint": "Fake credential lure."
+        },
+        {
+          "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Cooperative Bank Kiosk` portals?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Attackers on open shared Wi-Fi can sniff unencrypted traffic or perform Man-in-the-Middle session hijacking.",
+          "hint": "Public open Wi-Fi eavesdropping risk."
+        },
+        {
+          "q": "vii) Name the web protocol shown by `https://` ensuring encrypted SSL/TLS transfer for `Cooperative Bank Kiosk` logins.",
+          "marks": 1,
+          "answer": "**Correct Answer:** HTTPS (HyperText Transfer Protocol Secure).",
+          "hint": "S = Secure via TLS/SSL."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL/DMA) & Mixed (Set 46)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Cooperative Bank Kiosk` WIL internship practice (Set 46), which DMA/Project term matches: *Locking screen (`Win+L`) when stepping away from active DB admin consoles*?\n(a) Clean Workspace Hygiene\n(b) Gantt Chart\n(c) Incident vs Service Request\n(d) Array Bubble Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Clean Workspace Hygiene**",
+          "hint": "Physical access lock."
+        },
+        {
+          "q": "ii) When managing `Cooperative Bank Kiosk` helpdesk queues, applying **Gantt Chart** achieves:\n(a) Horizontal timeline bar visual tracking tasks, overlap & milestones\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Horizontal timeline bar visual tracking tasks, overlap & milestones**",
+          "hint": "Schedule bar chart."
+        },
+        {
+          "q": "iii) Evaluate Java ternary output for `Cooperative Bank Kiosk` triage: `int score = (55 > 6) ? (55 - 6) : (55 + 6);`\n(a) `49`\n(b) `61`\n(c) `0`\n(d) `4`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `49`** (`55 > 6` is true -> subtracts `55 - 6`).",
+          "hint": "True takes left expression after ?."
+        },
+        {
+          "q": "iv) What MySQL command resets ALL tuples in temporary staging table `TMP_PASSBOOK_TXN` quickly via DDL while retaining columns?\n(a) `TRUNCATE TABLE TMP_PASSBOOK_TXN;`\n(b) `DROP DATABASE COOP;`\n(c) `SELECT * FROM TMP_PASSBOOK_TXN;`\n(d) `ALTER TABLE DROP PK;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `TRUNCATE TABLE TMP_PASSBOOK_TXN;`**",
+          "hint": "Truncate wipes rows while preserving schema."
+        },
+        {
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Incident vs Service Request**:\n(a) Broken service error (`Crash!`) vs routine planned request (`New account`)\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Broken service error (`Crash!`) vs routine planned request (`New account`)**",
+          "hint": "Outage vs standard setup."
+        },
+        {
+          "q": "vi) Which JVM runtime flag MUST developers pass when launching `Cooperative Bank Kiosk` tests (`java ____ AuditApp`) to activate `assert` statements?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `-ea` (or `-enableassertions`).",
+          "hint": "Enable Assertions flag."
+        },
+        {
+          "q": "vii) In `Cooperative Bank Kiosk` validation (Set 46), state exact output of `Character.isDigit('5')` and `Character.isLetter('t')`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` and `true` respectively.",
+          "hint": "Digit char is numeric; alphabetic char is letter."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (Set 46)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability – Cooperative Bank Kiosk] Explain **Water Harvesting Green Habit** and give ONE workplace advantage related to **Courteousness (7 Cs)**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Water Harvesting Green Habit:** Implementing campus greywater reuse and rain catchments cleanly.\n- **Courteousness (7 Cs) Benefit:** Supports `polite, non-blaming helpdesk tone soothing upset users` cleanly inside helpdesk & team collaboration.",
+          "hint": "Water stewardship. + Respectful tone."
+        },
+        {
+          "q": "7. Rewrite this `Cooperative Bank Kiosk` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_46 = 1;\nString tier = \"\";\nif (code_46 == 1) tier = \"Express\";\nelse if (code_46 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
+          "marks": 2,
+          "answer": "```java\nint code_46 = 1;\nString tier = \"\";\nswitch (code_46) {\n    case 1: tier = \"Express\"; break;\n    case 2: tier = \"Standard\"; break;\n    default: tier = \"Economy\";\n}\n```",
+          "hint": "Switch on code variable with explicit break statements."
+        },
+        {
+          "q": "8. [MySQL RDBMS – `KIOSK_BOOTH`] Differentiate between **Primary Key** (`KioskID`) and **Foreign Key** (`KioskID` in `PASSBOOK_TXN`) with one rule each.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Primary Key (`KIOSK_BOOTH.KioskID`):** Uniquely identifies parent rows cleanly without duplicates or `NULL` (**Entity Integrity**).\n- **Foreign Key (`PASSBOOK_TXN.KioskID`):** Links child tuples back to parent `KIOSK_BOOTH` guaranteeing no orphan references exist (**Referential Integrity**).",
+          "hint": "Entity uniqueness vs parent-child referential link."
+        },
+        {
+          "q": "9. [MySQL DDL – Cooperative Bank Kiosk] Write SQL queries to: (a) Create database `DB_KIOS_46` and select it; (b) Add `AuditNote VARCHAR(30) NOT NULL` to `KIOSK_BOOTH`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE DATABASE DB_KIOS_46;\nUSE DB_KIOS_46;\nALTER TABLE KIOSK_BOOTH ADD AuditNote VARCHAR(30) NOT NULL;\n```",
+          "hint": "CREATE DATABASE + USE + ALTER TABLE ... ADD."
+        },
+        {
+          "q": "10. Trace and print exact Java console output (Set 46):\n```java\nint tot = 0;\nfor (int x = 2; x <= 8; x += 2) {\n    if (x == 4) continue;\n    tot += (x * 2);\n}\nSystem.out.println(\"Res=\" + tot);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Res=32`\n**Trace:** Loops `2..8` step `2`, skipping `x = 4` via `continue`, summing `x * 2` cleanly to `32`.",
+          "hint": "Skip x = 4; accumulate remaining 2*x."
+        },
+        {
+          "q": "11. [Employability Green Skills] Give TWO concrete ways `Cooperative Bank Kiosk` offices practice **E-Waste & Energy Sustainability**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Route obsolete IT terminals exclusively through government-certified e-waste recyclers instead of landfills.\n2. Enforce duplex (2-sided) printing & automated monitor sleep timers cleanly.",
+          "hint": "Certified e-waste disposal + sleep/duplex savings."
+        },
+        {
+          "q": "12. [Web Apps – Cooperative Bank Kiosk] Explain **Accessibility (`alt` & Contrast)** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Accessibility (`alt` & Contrast):** Providing screen-reader tags & readable text on public citizen portals.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `KIOSK_BOOTH` data per request.",
+          "hint": "Inclusive UX compliance."
+        },
+        {
+          "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `PASSBOOK_TXN` column `Amount` (`SUM(Amount)` vs single-row filter).",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** prior to grouping (`SELECT * FROM PASSBOOK_TXN WHERE Amount > 500;`).\n- **`HAVING`:** Filters **grouped summary sets** post-`GROUP BY` (`SELECT KioskID, SUM(Amount) FROM PASSBOOK_TXN GROUP BY KioskID HAVING SUM(Amount) > 1500;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "14. [Java Exceptions & Strings] Compute `\"KIOSK_46\".length()` and explain why `Integer.parseInt(\"KIOSK_46\")` throws `NumberFormatException`.",
+          "marks": 2,
+          "answer": "**Length Output:** `8`\n**Explanation:** Non-digit letters in `\"KIOSK_46\"` cannot parse into an integer primitive, throwing `NumberFormatException` unless caught inside `try-catch`.",
+          "hint": "Count characters (`8`); letters cause NumberFormatException."
+        },
+        {
+          "q": "15. [WIL / DMA – Cooperative Bank Kiosk] Explain **Work-Integrated Learning (WIL)** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Work-Integrated Learning (WIL):** Integrating formal classroom theory with real industry helpdesk/project experience.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Study + Workplace."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Swing GUI, Programming & WIL Case (Set 46)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Cooperative Bank Kiosk Portal (2027 Probable)]\nWrite the Java Swing event handler `btnProcessActionPerformed` for the **Cooperative Bank Kiosk** billing window:\n- Text fields: `txtUnits_46` (`int` quantity/units) and `txtRate_46` (`double` unit charge; default ₹250)\n- RadioButtons (inside ButtonGroup): `rbPriority_46` (10% Member Concession), `rbStandard_46` (Standard)\n- CheckBox: `chkServiceAddon_46` (Adds flat ₹150 digital processing pack)\n- Compute net bill cleanly inside `txtTotal_46` using `try-catch` (`NumberFormatException`) and negative-value `JOptionPane` guard.",
+          "marks": 4,
+          "answer": "**Model Java Swing Event Handler:**\n```java\nprivate void btnProcessActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int units = Integer.parseInt(txtUnits_46.getText().trim());\n        double unitRate = Double.parseDouble(txtRate_46.getText().trim());\n        if (units <= 0 || unitRate < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Enter positive units and non-negative rate!\", \"Validation Error\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n        double total = units * unitRate;\n        if (rbPriority_46.isSelected()) total *= 0.9;\n        if (chkServiceAddon_46.isSelected()) total += 150.0;\n        txtTotal_46.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid numbers only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse txtUnits_46 & txtRate_46, multiply by 0.9 if rbPriority selected, add ₹150 if add-on checked."
+        },
+        {
+          "q": "17. [Java Programming – Iterative Factorial & Method Guard (Set 46)]\nWrite a Java method `long factorial(int n)` validating `n >= 0` safely before returning `n!` for **Cooperative Bank Kiosk** permutations.",
+          "marks": 4,
+          "answer": "```java\npublic class FactSet46 {\n    static long factorial(int n) {\n        if (n < 0) throw new IllegalArgumentException(\"Negative not allowed\");\n        long f = 1; for (int i = 2; i <= n; i++) f *= i; return f;\n    }\n    public static void main(String[] args) { System.out.println(\"6! = \" + factorial(6)); }\n}\n```",
+          "hint": "Use long accumulator initialized to 1; guard n < 0."
+        },
+        {
+          "q": "18. [OOP Overloading & Arrays Utility – Cooperative Bank Kiosk]\n(a) Write a Java class `FeeCompute_46` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 145, 60}` using `Arrays.sort()` and locating `145` using `Arrays.binarySearch()`.",
+          "marks": 4,
+          "answer": "**(a)**\n```java\npublic class FeeCompute_46 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 145, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 145);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
+        },
+        {
+          "q": "19. [Multithreading & Exception Guard – Cooperative Bank Kiosk]\nWrite a Java class `TaskWorker_46 implements Runnable` whose `run()` method prints 3 progress steps for **Cooperative Bank Kiosk** separated by `Thread.sleep(300)` inside a proper `try-catch(InterruptedException)` + `finally` completion block. Start it cleanly from `main()`.",
+          "marks": 4,
+          "answer": "```java\npublic class TaskWorker_46 implements Runnable {\n    public void run() {\n        try {\n            for (int step = 1; step <= 3; step++) {\n                System.out.println(\"Cooperative Bank Kiosk Step \" + step + \"/3\");\n                Thread.sleep(300);\n            }\n        } catch (InterruptedException e) {\n            System.out.println(\"Interrupted safely\");\n        } finally {\n            System.out.println(\"Worker cleanup complete.\");\n        }\n    }\n    public static void main(String[] args) { new Thread(new TaskWorker_46()).start(); }\n}\n```",
+          "hint": "Implement Runnable, wrap sleep inside try-catch-finally, launch via new Thread(...).start()."
+        },
+        {
+          "q": "20. [WIL Project Governance & Web Safety – Cooperative Bank Kiosk (2027 Trend)]\nA Class XII IT-802 WIL squad builds an online **Cooperative Bank Kiosk** management portal:\n(a) Explain clearly how **Project Charter**, **Gantt Chart**, and **Scope Creep** apply to their rollout.\n(b) State TWO web security controls protecting live user forms (preventing SQL Injection & Credential Theft).",
+          "marks": 4,
+          "answer": "**(a) Project Management Applied to Cooperative Bank Kiosk:**\n1. **Project Charter:** Formal kickoff document defining scope limits, milestones, and sponsor approval.\n2. **Gantt Chart:** Timeline bar schedule displaying overlapping DB schema, Java coding, and UAT weeks.\n3. **Scope Creep:** Risk of unapproved extra modules breaking the fixed deadline & budget.\n\n**(b) Two Mandatory Web Security Controls:** Enforce **HTTPS (SSL/TLS)** + 2FA OTP login against phishing/sniffing, and sanitize DB inputs via parameterized PreparedStatements against **SQL Injection**.",
+          "hint": "Define Charter, Gantt, Scope Creep + HTTPS/2FA + SQL Injection sanitization."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table MySQL Case Study (Cooperative Bank Kiosk)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions on the two related tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `KIOSK_BOOTH`:\n| KioskID | Name | ServiceCat | LimitAmt |\n| :--- | :--- | :--- | :--- |\n| KB1 | AEPS-Point-01 | Biometric | 10000 |\n| KB2 | MicroATM-02 | CardPIN | 25000 |\n| KB3 | SHG-Desk-03 | Biometric | 15000 |\n| KB4 | Remit-Kiosk-04 | NEFT | 50000 |\n\nTable `PASSBOOK_TXN`:\n| TxnRef | KioskID | VillageTown | Amount |\n| :--- | :--- | :--- | :--- |\n| PT1 | KB1 | Habra | 8500 |\n| PT2 | KB4 | Basirhat | 22000 |\n| PT3 | KB1 | Bangaon | 6200 |\n| PT4 | KB2 | Taki | 14500 |\n\ni) Display all records from `KIOSK_BOOTH` where `ServiceCat = 'Biometric'` ordered descending by `LimitAmt`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM KIOSK_BOOTH WHERE ServiceCat = 'Biometric' ORDER BY LimitAmt DESC;\n```",
+          "hint": "WHERE ServiceCat + ORDER BY LimitAmt DESC."
+        },
+        {
+          "q": "ii) Display total `SUM(Amount)` and `AVG(Amount)` across all rows in `PASSBOOK_TXN`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Amount), AVG(Amount) FROM PASSBOOK_TXN;\n```\n*(SUM = `51200`, AVG = `12800.0`.)*",
+          "hint": "SUM = 51200, AVG = 12800.0."
+        },
+        {
+          "q": "iii) Perform an Equi-Join to show `TxnRef`, `Name`, and `Amount` specifically where `VillageTown = 'Habra'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT C.TxnRef, P.Name, C.Amount\nFROM PASSBOOK_TXN C, KIOSK_BOOTH P\nWHERE C.KioskID = P.KioskID AND C.VillageTown = 'Habra';\n```",
+          "hint": "Equi-join on KioskID + filter VillageTown."
+        },
+        {
+          "q": "iv) Display the count of transactions grouped per `KioskID` from `PASSBOOK_TXN`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT KioskID, COUNT(*) FROM PASSBOOK_TXN GROUP BY KioskID;\n```",
+          "hint": "Use GROUP BY KioskID."
+        },
+        {
+          "q": "v) Write SQL adding a column `Remarks_46 VARCHAR(40)` to `KIOSK_BOOTH`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE KIOSK_BOOTH ADD Remarks_46 VARCHAR(40);\n```",
+          "hint": "ALTER TABLE ... ADD ..."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT ServiceCat) FROM KIOSK_BOOTH;` and identify the Foreign Key of `PASSBOOK_TXN`.",
+          "marks": 1,
+          "answer": "**Output:** `3` distinct values | **Foreign Key of `PASSBOOK_TXN`:** `KioskID` referencing `KIOSK_BOOTH(KioskID)`.",
+          "hint": "Distinct groups = 3; Foreign key = KioskID."
+        }
+      ]
+    }
+  ]
+}

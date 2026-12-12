@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Heritage Museum Archive` workplace training (Set 12), which Employability concept best matches: *\"Inner curiosity and pride in solving tough bugs cleanly\"*?\n(a) Intrinsic Motivation\n(b) LibreOffice Calc `=SUM()`\n(c) Scalable Startup\n(d) Active Listening (RASA)",
+          "q": "i) In `Heritage Museum Archive` workplace training (Set 12), which Employability concept best matches: *\"Inner curiosity and pride in solving tough bugs cleanly\"*?\n(a) Intrinsic Motivation\n(b) LibreOffice Calc `=SUM()`\n(c) Scalable Startup\n(d) Physical Noise Barrier",
           "marks": 1,
           "answer": "**Correct Answer: (a) Intrinsic Motivation**",
           "hint": "Self-driven pride."
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 12): \"Active Listening (RASA) directly focuses on: Receive, Appreciate, Summarize, and Ask during client triage.\"",
+          "q": "vi) State whether True or False (Set 12): \"Physical Noise Barrier directly focuses on: Loud server room hum disrupting phone troubleshooting calls.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Four active listening stages."
+          "hint": "Environmental interference."
         }
       ]
     },
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`uidai.gov.in`** when deployed cleanly on an online `Heritage Museum Archive` checkout site:\n(a) Portal managing 12-digit Aadhaar updates and e-Aadhaar PDFs\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Cross-Site Scripting (XSS)** when deployed cleanly on an online `Heritage Museum Archive` checkout site:\n(a) Injecting malicious `<script>` tags neutralized by HTML escaping output\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Portal managing 12-digit Aadhaar updates and e-Aadhaar PDFs**",
-          "hint": "Aadhaar portal."
+          "answer": "**Correct Answer: (a) Injecting malicious `<script>` tags neutralized by HTML escaping output**",
+          "hint": "Escape untrusted HTML."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Heritage Museum Archive` portals?",
@@ -355,9 +355,9 @@
           "hint": "Split string on whitespace and loop index backward."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Heritage Museum Archive]\n(a) Write a Java class `FeeCompute_12` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 31, 60}` using `Arrays.sort()` and locating `31` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Heritage Museum Archive]\n(a) Write a Java class `FeeCompute_12` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 111, 60}` using `Arrays.sort()` and locating `111` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_12 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 31, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 31);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_12 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 111, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 111);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

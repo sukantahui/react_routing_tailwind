@@ -19,22 +19,22 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Dairy Cold-Chain Hub` workplace training (Set 27), which Employability concept best matches: *\"Launching a lean pilot prototype to test real market demand safely\"*?\n(a) Calculated Risk MVP\n(b) Feedback Step\n(c) Conscientiousness (OCEAN)\n(d) Eisenhower Priority Matrix",
+          "q": "i) In `Dairy Cold-Chain Hub` workplace training (Set 27), which Employability concept best matches: *\"Launching a lean pilot prototype to test real market demand safely\"*?\n(a) Calculated Risk MVP\n(b) Extraversion (OCEAN)\n(c) Calc Absolute Reference ($A$1)\n(d) Certified E-Waste Recycler",
           "marks": 1,
           "answer": "**Correct Answer: (a) Calculated Risk MVP**",
           "hint": "Controlled testing."
         },
         {
-          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Dairy Cold-Chain Hub` ticket `#427` applying **Feedback Step**. Which practice aligns cleanly?\n(a) Receiver confirming comprehension back to the sender to close communication\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Dairy Cold-Chain Hub` ticket `#427` applying **Extraversion (OCEAN)**. Which practice aligns cleanly?\n(a) Sociable energy when onboarding groups at helpdesk workshops\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Receiver confirming comprehension back to the sender to close communication**",
-          "hint": "Verifies understanding."
+          "answer": "**Correct Answer: (a) Sociable energy when onboarding groups at helpdesk workshops**",
+          "hint": "Letter E in Big Five."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Conscientiousness (OCEAN)** in Set 27:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `organized, punctual, disciplined workplace work ethic` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Calc Absolute Reference ($A$1)** in Set 27:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `locking cell coordinates with `$` before dragging formulas down rows` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Conscientiousness (OCEAN) actively implements (`Organized, punctual, disciplined workplace work ethic`) rather than avoiding it!",
-          "hint": "Recall definition of Conscientiousness (OCEAN)."
+          "answer": "**Correct Answer: (b)** — Calc Absolute Reference ($A$1) actively implements (`Locking cell coordinates with `$` before dragging formulas down rows`) rather than avoiding it!",
+          "hint": "Recall definition of Calc Absolute Reference ($A$1)."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D31` inside `Dairy Cold-Chain Hub` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 27): \"Eisenhower Priority Matrix directly focuses on: Sorting Important/Urgent duties before trivial crises build up.\"",
+          "q": "vi) State whether True or False (Set 27): \"Certified E-Waste Recycler directly focuses on: Handing retired monitors cleanly to CPCB-authorized dismantling agencies.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Urgent vs Important."
+          "hint": "Safe electronics disposal."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 27 – Dairy Cold-Chain Hub), which service/concept aligns with: *Gathering project scope, functional features & budget limitations*?\n(a) Stage 1: Requirements\n(b) `irctc.co.in`\n(c) G2G Model\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 27 – Dairy Cold-Chain Hub), which service/concept aligns with: *Gathering project scope, functional features & budget limitations*?\n(a) Stage 1: Requirements\n(b) Form POST vs GET\n(c) Beta / Pilot Testing\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) Stage 1: Requirements**",
           "hint": "Stage 1 SDLC."
         },
         {
-          "q": "ii) A developer preparing `Dairy Cold-Chain Hub` portal completes *Official portal operating Indian Railways passenger ticket reservations*. Name this Web concept:\n(a) `irctc.co.in`\n(b) Stage 1: Requirements\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `Dairy Cold-Chain Hub` portal completes *Submitting sensitive login fields cleanly inside POST body instead of URL*. Name this Web concept:\n(a) Form POST vs GET\n(b) Stage 1: Requirements\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `irctc.co.in`**",
-          "hint": "Rail e-Ticketing."
+          "answer": "**Correct Answer: (a) Form POST vs GET**",
+          "hint": "Hides payload from URL."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **G2G Model** vulnerabilities in `Dairy Cold-Chain Hub` transactions:\n(a) Apply Inter-departmental government data sync (Tax <-> Transport)\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **Beta / Pilot Testing** vulnerabilities in `Dairy Cold-Chain Hub` transactions:\n(a) Apply Controlled live release to sample district users before nationwide go-live\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — G2G Model: Inter-departmental government data sync (Tax <-> Transport).",
-          "hint": "Govt <-> Govt."
+          "answer": "**Correct Answer: (a)** — Beta / Pilot Testing: Controlled live release to sample district users before nationwide go-live.",
+          "hint": "Gradual rollout QA."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Dairy Cold-Chain Hub` live website (Set 27): where does MySQL `CHILL_UNIT` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **CAPTCHA Verification** when deployed cleanly on an online `Dairy Cold-Chain Hub` checkout site:\n(a) Distorted visual test blocking automated ticket/login bots\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **`DigiLocker / NAD`** when deployed cleanly on an online `Dairy Cold-Chain Hub` checkout site:\n(a) Cloud repository for digitally signed academic marksheets and certificates\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Distorted visual test blocking automated ticket/login bots**",
-          "hint": "Bot filter."
+          "answer": "**Correct Answer: (a) Cloud repository for digitally signed academic marksheets and certificates**",
+          "hint": "Digital certificates."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Dairy Cold-Chain Hub` portals?",
@@ -223,16 +223,16 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Dairy Cold-Chain Hub` WIL internship practice (Set 27), which DMA/Project term matches: *Structured pilot tester defect feedback prior to public release*?\n(a) Beta UAT Feedback\n(b) Triple Constraint Triangle\n(c) Feasibility Study\n(d) Array Bubble Sort",
+          "q": "i) In `Dairy Cold-Chain Hub` WIL internship practice (Set 27), which DMA/Project term matches: *Structured pilot tester defect feedback prior to public release*?\n(a) Beta UAT Feedback\n(b) Point-in-Time Recovery (PITR)\n(c) Kanban Work-In-Progress Limit\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Beta UAT Feedback**",
           "hint": "Pre-release polish."
         },
         {
-          "q": "ii) When managing `Dairy Cold-Chain Hub` helpdesk queues, applying **Triple Constraint Triangle** achieves:\n(a) Interlocking balance among Scope, Time Schedule, and Rupee Cost\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "q": "ii) When managing `Dairy Cold-Chain Hub` helpdesk queues, applying **Point-in-Time Recovery (PITR)** achieves:\n(a) Replaying MySQL binary logs after full backup to restore exact pre-crash state\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Interlocking balance among Scope, Time Schedule, and Rupee Cost**",
-          "hint": "Scope-Time-Cost."
+          "answer": "**Correct Answer: (a) Replaying MySQL binary logs after full backup to restore exact pre-crash state**",
+          "hint": "Minimal data-loss restore."
         },
         {
           "q": "iii) Evaluate Java ternary output for `Dairy Cold-Chain Hub` triage: `int score = (36 > 7) ? (36 - 7) : (36 + 7);`\n(a) `29`\n(b) `43`\n(c) `0`\n(d) `2`",
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Feasibility Study**:\n(a) Checking Technical, Economic, Operational & Legal viability pre-launch\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Kanban Work-In-Progress Limit**:\n(a) Capping active concurrent tasks so team finishes work before starting new work\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Checking Technical, Economic, Operational & Legal viability pre-launch**",
-          "hint": "Viability verification."
+          "answer": "**Correct Answer: (a) Capping active concurrent tasks so team finishes work before starting new work**",
+          "hint": "Prevents context switching."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Dairy Cold-Chain Hub` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Dairy Cold-Chain Hub` validation (Set 27), state exact output of `Character.isDigit('6')` and `Character.isLetter('g')`.",
+          "q": "vii) In `Dairy Cold-Chain Hub` validation (Set 27), state exact output of `Character.isDigit('6')` and `Character.isLetter('a')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Dairy Cold-Chain Hub] Explain **UN 17 SDGs (Green Skills)** and give ONE workplace advantage related to **Assertive Style**.",
+          "q": "6. [Employability – Dairy Cold-Chain Hub] Explain **UN 17 SDGs (Green Skills)** and give ONE workplace advantage related to **Calc AutoFilter**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **UN 17 SDGs (Green Skills):** Global 2030 clean energy, climate action & zero-hunger agenda.\n- **Assertive Style Benefit:** Supports `expressing honest viewpoints respectfully without aggression or silence` cleanly inside helpdesk & team collaboration.",
-          "hint": "UN 2030 Goals. + Balanced confidence."
+          "answer": "**Model Answer:**\n- **UN 17 SDGs (Green Skills):** Global 2030 clean energy, climate action & zero-hunger agenda.\n- **Calc AutoFilter Benefit:** Supports `displaying subset rows matching a chosen category without deleting rows` cleanly inside helpdesk & team collaboration.",
+          "hint": "UN 2030 Goals. + Non-destructive row filter."
         },
         {
           "q": "7. Rewrite this `Dairy Cold-Chain Hub` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_27 = 3;\nString tier = \"\";\nif (code_27 == 1) tier = \"Express\";\nelse if (code_27 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -310,10 +310,10 @@
           "hint": "Certified e-waste disposal + sleep/duplex savings."
         },
         {
-          "q": "12. [Web Apps – Dairy Cold-Chain Hub] Explain **`india.gov.in`** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "q": "12. [Web Apps – Dairy Cold-Chain Hub] Explain **BHIM / UPI Rail** and distinguish **Static Website** vs **Dynamic Web Application**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **`india.gov.in`:** Official single-window National Portal of India.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `CHILL_UNIT` data per request.",
-          "hint": "National Portal."
+          "answer": "**Model Answer:**\n- **BHIM / UPI Rail:** NPCI real-time instant bank transfer protocol using Virtual Payment Address.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `CHILL_UNIT` data per request.",
+          "hint": "NPCI real-time payment."
         },
         {
           "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `MILK_BATCH` column `Amount` (`SUM(Amount)` vs single-row filter).",
@@ -328,10 +328,10 @@
           "hint": "Count characters (`8`); letters cause NumberFormatException."
         },
         {
-          "q": "15. [WIL / DMA – Dairy Cold-Chain Hub] Explain **Scope Creep** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "q": "15. [WIL / DMA – Dairy Cold-Chain Hub] Explain **Severity vs Priority** cleanly and verify how it improves delivery reliability in capstone projects.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Scope Creep:** Unapproved feature additions slipping into projects without extending time/budget.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
-          "hint": "Uncontrolled expansion."
+          "answer": "**Model Answer:**\n- **Severity vs Priority:** Technical crash impact (`Severity`) versus business urgency order (`Priority`).\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Impact vs urgency."
         }
       ]
     },
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_27 & txtRate_27, multiply by 0.8 if rbPriority selected, add ₹200 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Word-by-Word Reverse Sentence (Set 27)]\nWrite a Java snippet accepting a multi-word **Dairy Cold-Chain Hub** log note cleanly via `Scanner` and printing words in **reverse order** without reversing characters inside words.",
+          "q": "17. [Java Programming – Bubble Sort Descending Costs (Set 27)]\nWrite a Java program sorting 5 **Dairy Cold-Chain Hub** fee values `{420, 190, 560, 310, 480}` in **descending order** via **Bubble Sort** without library sort calls.",
           "marks": 4,
-          "answer": "```java\nimport java.util.Scanner;\npublic class ReverseWordsSet27 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String[] words = sc.nextLine().trim().split(\"\\\\s+\");\n        for (int i = words.length - 1; i >= 0; i--) System.out.print(words[i] + \" \");\n        sc.close();\n    }\n}\n```",
-          "hint": "Split string on whitespace and loop index backward."
+          "answer": "```java\nimport java.util.Arrays;\npublic class BubbleDescSet27 {\n    public static void main(String[] args) {\n        int[] arr = {420, 190, 560, 310, 480};\n        for (int i = 0; i < arr.length - 1; i++) {\n            for (int j = 0; j < arr.length - 1 - i; j++) {\n                if (arr[j] < arr[j + 1]) {\n                    int t = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = t;\n                }\n            }\n        }\n        System.out.println(Arrays.toString(arr));\n    }\n}\n```",
+          "hint": "Swap whenever arr[j] < arr[j + 1] for descending."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Dairy Cold-Chain Hub]\n(a) Write a Java class `FeeCompute_27` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 46, 60}` using `Arrays.sort()` and locating `46` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Dairy Cold-Chain Hub]\n(a) Write a Java class `FeeCompute_27` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 126, 60}` using `Arrays.sort()` and locating `126` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_27 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 46, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 46);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_27 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 126, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 126);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

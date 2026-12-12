@@ -19,22 +19,22 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `District Library Van` workplace training (Set 25), which Employability concept best matches: *\"Collateral-free micro-enterprise loans up to ₹10–20 Lakhs in India\"*?\n(a) PM MUDRA Yojana (PMMY)\n(b) Semantic Barrier\n(c) Assertive Style\n(d) Distress / Burnout",
+          "q": "i) In `District Library Van` workplace training (Set 25), which Employability concept best matches: *\"Collateral-free micro-enterprise loans up to ₹10–20 Lakhs in India\"*?\n(a) PM MUDRA Yojana (PMMY)\n(b) Cultural Communication Barrier\n(c) Calc AutoFilter\n(d) USP (Unique Selling Prop)",
           "marks": 1,
           "answer": "**Correct Answer: (a) PM MUDRA Yojana (PMMY)**",
           "hint": "Small business credit."
         },
         {
-          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `District Library Van` ticket `#425` applying **Semantic Barrier**. Which practice aligns cleanly?\n(a) Misunderstanding caused by technical jargon or double-meaning words\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `District Library Van` ticket `#425` applying **Cultural Communication Barrier**. Which practice aligns cleanly?\n(a) Dialect or cultural norms distorting ticket escalation intent\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Misunderstanding caused by technical jargon or double-meaning words**",
-          "hint": "Word-meaning barrier."
+          "answer": "**Correct Answer: (a) Dialect or cultural norms distorting ticket escalation intent**",
+          "hint": "Cultural context gap."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Assertive Style** in Set 25:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `expressing honest viewpoints respectfully without aggression or silence` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Calc AutoFilter** in Set 25:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `displaying subset rows matching a chosen category without deleting rows` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Assertive Style actively implements (`Expressing honest viewpoints respectfully without aggression or silence`) rather than avoiding it!",
-          "hint": "Recall definition of Assertive Style."
+          "answer": "**Correct Answer: (b)** — Calc AutoFilter actively implements (`Displaying subset rows matching a chosen category without deleting rows`) rather than avoiding it!",
+          "hint": "Recall definition of Calc AutoFilter."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D29` inside `District Library Van` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 25): \"Distress / Burnout directly focuses on: Exhaustion from chronic unmanaged workplace stress without rest.\"",
+          "q": "vi) State whether True or False (Set 25): \"USP (Unique Selling Prop) directly focuses on: Distinct service edge setting an IT product apart from rivals.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Harmful overload."
+          "hint": "Competitive differentiation."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 25 – District Library Van), which service/concept aligns with: *Translating domain name strings into numeric server IP addresses*?\n(a) DNS Lookup\n(b) `parivahan.gov.in`\n(c) G2B Model (`gem.gov.in`)\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 25 – District Library Van), which service/concept aligns with: *Translating domain name strings into numeric server IP addresses*?\n(a) DNS Lookup\n(b) HTML5 Client Validation\n(c) `scholarships.gov.in` (NSP)\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) DNS Lookup**",
           "hint": "Internet phonebook."
         },
         {
-          "q": "ii) A developer preparing `District Library Van` portal completes *Official Ministry portal managing Driving Licences and Vehicle RC*. Name this Web concept:\n(a) `parivahan.gov.in`\n(b) DNS Lookup\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `District Library Van` portal completes *Checking `required` and `type=\"email\"` in browser before form submit*. Name this Web concept:\n(a) HTML5 Client Validation\n(b) DNS Lookup\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `parivahan.gov.in`**",
-          "hint": "Transport e-Gov."
+          "answer": "**Correct Answer: (a) HTML5 Client Validation**",
+          "hint": "Pre-submit UI check."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **G2B Model (`gem.gov.in`)** vulnerabilities in `District Library Van` transactions:\n(a) Apply Government-to-Business procurement & GST tender interaction\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **`scholarships.gov.in` (NSP)** vulnerabilities in `District Library Van` transactions:\n(a) Apply Centralized e-Gov portal disbursing student DBT scholarships cleanly\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — G2B Model (`gem.gov.in`): Government-to-Business procurement & GST tender interaction.",
-          "hint": "Govt <-> Enterprise."
+          "answer": "**Correct Answer: (a)** — `scholarships.gov.in` (NSP): Centralized e-Gov portal disbursing student DBT scholarships cleanly.",
+          "hint": "NSP DBT portal."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `District Library Van` live website (Set 25): where does MySQL `VAN_UNIT` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **HTTPS (SSL/TLS)** when deployed cleanly on an online `District Library Van` checkout site:\n(a) Encrypted padlock protocol securing passwords & card checkouts in transit\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Accessibility (`alt` & Contrast)** when deployed cleanly on an online `District Library Van` checkout site:\n(a) Providing screen-reader tags & readable text on public citizen portals\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Encrypted padlock protocol securing passwords & card checkouts in transit**",
-          "hint": "Encrypted web link."
+          "answer": "**Correct Answer: (a) Providing screen-reader tags & readable text on public citizen portals**",
+          "hint": "Inclusive UX compliance."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `District Library Van` portals?",
@@ -223,16 +223,16 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `District Library Van` WIL internship practice (Set 25), which DMA/Project term matches: *Only one intern knowing MySQL backup steps (cured via shared documentation)*?\n(a) Single Point of Failure\n(b) Project Charter\n(c) Milestone Checkpoint\n(d) Array Bubble Sort",
+          "q": "i) In `District Library Van` WIL internship practice (Set 25), which DMA/Project term matches: *Only one intern knowing MySQL backup steps (cured via shared documentation)*?\n(a) Single Point of Failure\n(b) L3 Engineering Escalation\n(c) Runbook Drill / Mock Recovery\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Single Point of Failure**",
           "hint": "Cross-training guard."
         },
         {
-          "q": "ii) When managing `District Library Van` helpdesk queues, applying **Project Charter** achieves:\n(a) Formal initiating document authorizing scope, budget & project lead\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "q": "ii) When managing `District Library Van` helpdesk queues, applying **L3 Engineering Escalation** achieves:\n(a) Forwarding confirmed kernel/SQL schema defects from L2 to core developers\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Formal initiating document authorizing scope, budget & project lead**",
-          "hint": "Official kickoff doc."
+          "answer": "**Correct Answer: (a) Forwarding confirmed kernel/SQL schema defects from L2 to core developers**",
+          "hint": "Deep code escalation."
         },
         {
           "q": "iii) Evaluate Java ternary output for `District Library Van` triage: `int score = (34 > 5) ? (34 - 5) : (34 + 5);`\n(a) `29`\n(b) `39`\n(c) `0`\n(d) `2`",
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Milestone Checkpoint**:\n(a) Zero-duration marker signaling formal completion of a major project phase\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Runbook Drill / Mock Recovery**:\n(a) Periodic timed DB restore rehearsal proving backups actually boot cleanly\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Zero-duration marker signaling formal completion of a major project phase**",
-          "hint": "Phase sign-off gate."
+          "answer": "**Correct Answer: (a) Periodic timed DB restore rehearsal proving backups actually boot cleanly**",
+          "hint": "Tested backup proof."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `District Library Van` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `District Library Van` validation (Set 25), state exact output of `Character.isDigit('4')` and `Character.isLetter('e')`.",
+          "q": "vii) In `District Library Van` validation (Set 25), state exact output of `Character.isDigit('4')` and `Character.isLetter('Y')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – District Library Van] Explain **Social Entrepreneurship** and give ONE workplace advantage related to **Completeness (7 Cs)**.",
+          "q": "6. [Employability – District Library Van] Explain **Social Entrepreneurship** and give ONE workplace advantage related to **Pomodoro Time-Boxing**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Social Entrepreneurship:** Building sustainable ventures solving rural clean water or ed-tech gaps.\n- **Completeness (7 Cs) Benefit:** Supports `including ticket id, exact timestamps, and next action in replies` cleanly inside helpdesk & team collaboration.",
-          "hint": "Mission + revenue. + Zero omitted facts."
+          "answer": "**Model Answer:**\n- **Social Entrepreneurship:** Building sustainable ventures solving rural clean water or ed-tech gaps.\n- **Pomodoro Time-Boxing Benefit:** Supports `focused 25-minute troubleshooting sprints with 5-minute resets` cleanly inside helpdesk & team collaboration.",
+          "hint": "Mission + revenue. + Structured focus cycle."
         },
         {
           "q": "7. Rewrite this `District Library Van` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_25 = 1;\nString tier = \"\";\nif (code_25 == 1) tier = \"Express\";\nelse if (code_25 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_25 & txtRate_25, multiply by 0.9 if rbPriority selected, add ₹350 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Decimal to Binary String Loop (Set 25)]\nWrite a Java program converting a positive integer flag number `N` from **District Library Van** into its Binary representation manually via `% 2` and `/ 2`.",
+          "q": "17. [Java Programming – Binary String to Decimal Converter (Set 25)]\nWrite a Java program converting an 8-bit **District Library Van** binary flag string `\"101101\"` into its decimal integer value without `Integer.parseInt(s, 2)`.",
           "marks": 4,
-          "answer": "```java\nimport java.util.Scanner;\npublic class DecToBinSet25 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        StringBuilder bin = new StringBuilder();\n        while (n > 0) { bin.insert(0, n % 2); n /= 2; }\n        System.out.println(bin.length() > 0 ? bin : \"0\");\n        sc.close();\n    }\n}\n```",
-          "hint": "Prepend remainders n % 2 into StringBuilder."
+          "answer": "```java\npublic class BinToDecSet25 {\n    public static void main(String[] args) {\n        String b = \"101101\"; int dec = 0;\n        for (int i = 0; i < b.length(); i++) dec = dec * 2 + (b.charAt(i) - '0');\n        System.out.println(\"Decimal = \" + dec);\n    }\n}\n```",
+          "hint": "Horner's method: dec = dec * 2 + (ch - '0')."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – District Library Van]\n(a) Write a Java class `FeeCompute_25` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 44, 60}` using `Arrays.sort()` and locating `44` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – District Library Van]\n(a) Write a Java class `FeeCompute_25` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 124, 60}` using `Arrays.sort()` and locating `124` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_25 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 44, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 44);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_25 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 124, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 124);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

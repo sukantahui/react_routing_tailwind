@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Blood Bank Inventory` workplace training (Set 10), which Employability concept best matches: *\"Sentence summarizing the central idea of a written support paragraph\"*?\n(a) Topic Sentence\n(b) Emotional Intelligence\n(c) Calc `#DIV/0!` Error\n(d) Non-Verbal Communication",
+          "q": "i) In `Blood Bank Inventory` workplace training (Set 10), which Employability concept best matches: *\"Sentence summarizing the central idea of a written support paragraph\"*?\n(a) Topic Sentence\n(b) Emotional Intelligence\n(c) Calc `#DIV/0!` Error\n(d) Verbal vs Written Clarity",
           "marks": 1,
           "answer": "**Correct Answer: (a) Topic Sentence**",
           "hint": "Paragraph thesis."
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 10): \"Non-Verbal Communication directly focuses on: Posture, eye contact, and facial expressions without spoken words.\"",
+          "q": "vi) State whether True or False (Set 10): \"Verbal vs Written Clarity directly focuses on: Using plain structured sentences and bullet steps for shift handovers.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Silent physical cues."
+          "hint": "Structured clarity."
         }
       ]
     },
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`SWAYAM / NPTEL`** when deployed cleanly on an online `Blood Bank Inventory` checkout site:\n(a) Government of India free MOOC e-Learning portal by Ministry of Education\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Server-Side Re-Validation** when deployed cleanly on an online `Blood Bank Inventory` checkout site:\n(a) Mandatory Java/SQL checks on server because browser HTML can be bypassed\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Government of India free MOOC e-Learning portal by Ministry of Education**",
-          "hint": "Free national MOOCs."
+          "answer": "**Correct Answer: (a) Mandatory Java/SQL checks on server because browser HTML can be bypassed**",
+          "hint": "Trusted backend guard."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Blood Bank Inventory` portals?",
@@ -355,9 +355,9 @@
           "hint": "Prepend remainders n % 2 into StringBuilder."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Blood Bank Inventory]\n(a) Write a Java class `FeeCompute_10` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 29, 60}` using `Arrays.sort()` and locating `29` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Blood Bank Inventory]\n(a) Write a Java class `FeeCompute_10` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 109, 60}` using `Arrays.sort()` and locating `109` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_10 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 29, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 29);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_10 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 109, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 109);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

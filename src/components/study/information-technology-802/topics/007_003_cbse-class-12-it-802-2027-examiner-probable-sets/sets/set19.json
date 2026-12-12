@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Telecom Fiber Broadband` workplace training (Set 19), which Employability concept best matches: *\"Summing numeric cell ranges while ignoring header strings\"*?\n(a) LibreOffice Calc `=SUM()`\n(b) Scalable Startup\n(c) Active Listening (RASA)\n(d) Topic Sentence",
+          "q": "i) In `Telecom Fiber Broadband` workplace training (Set 19), which Employability concept best matches: *\"Summing numeric cell ranges while ignoring header strings\"*?\n(a) LibreOffice Calc `=SUM()`\n(b) Scalable Startup\n(c) Physical Noise Barrier\n(d) Calc VLOOKUP()",
           "marks": 1,
           "answer": "**Correct Answer: (a) LibreOffice Calc `=SUM()`**",
           "hint": "Spreadsheet sum."
@@ -31,10 +31,10 @@
           "hint": "High-growth tech model."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Active Listening (RASA)** in Set 19:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `receive, appreciate, summarize, and ask during client triage` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Physical Noise Barrier** in Set 19:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `loud server room hum disrupting phone troubleshooting calls` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Active Listening (RASA) actively implements (`Receive, Appreciate, Summarize, and Ask during client triage`) rather than avoiding it!",
-          "hint": "Recall definition of Active Listening (RASA)."
+          "answer": "**Correct Answer: (b)** — Physical Noise Barrier actively implements (`Loud server room hum disrupting phone troubleshooting calls`) rather than avoiding it!",
+          "hint": "Recall definition of Physical Noise Barrier."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D23` inside `Telecom Fiber Broadband` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 19): \"Topic Sentence directly focuses on: Sentence summarizing the central idea of a written support paragraph.\"",
+          "q": "vi) State whether True or False (Set 19): \"Calc VLOOKUP() directly focuses on: Fetching matching salary or tariff rate from a reference table column.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Paragraph thesis."
+          "hint": "Vertical key lookup."
         }
       ]
     },
@@ -172,7 +172,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 19 – Telecom Fiber Broadband), which service/concept aligns with: *Bulk wholesale procurement (`indiamart`) between enterprises*?\n(a) B2B E-Commerce\n(b) Stage 2: Design\n(c) `uidai.gov.in`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 19 – Telecom Fiber Broadband), which service/concept aligns with: *Bulk wholesale procurement (`indiamart`) between enterprises*?\n(a) B2B E-Commerce\n(b) Stage 2: Design\n(c) Cross-Site Scripting (XSS)\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) B2B E-Commerce**",
           "hint": "Company <-> Company."
@@ -184,10 +184,10 @@
           "hint": "Stage 2 SDLC."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`uidai.gov.in`** vulnerabilities in `Telecom Fiber Broadband` transactions:\n(a) Apply Portal managing 12-digit Aadhaar updates and e-Aadhaar PDFs\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **Cross-Site Scripting (XSS)** vulnerabilities in `Telecom Fiber Broadband` transactions:\n(a) Apply Injecting malicious `<script>` tags neutralized by HTML escaping output\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `uidai.gov.in`: Portal managing 12-digit Aadhaar updates and e-Aadhaar PDFs.",
-          "hint": "Aadhaar portal."
+          "answer": "**Correct Answer: (a)** — Cross-Site Scripting (XSS): Injecting malicious `<script>` tags neutralized by HTML escaping output.",
+          "hint": "Escape untrusted HTML."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Telecom Fiber Broadband` live website (Set 19): where does MySQL `FIBER_PLAN` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **G2C Model** when deployed cleanly on an online `Telecom Fiber Broadband` checkout site:\n(a) Government-to-Citizen municipal property tax & birth registration online\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **ER Diagram Mapping** when deployed cleanly on an online `Telecom Fiber Broadband` checkout site:\n(a) Translating entities and foreign keys visually into normalized tables\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Government-to-Citizen municipal property tax & birth registration online**",
-          "hint": "Govt <-> Citizen."
+          "answer": "**Correct Answer: (a) Translating entities and foreign keys visually into normalized tables**",
+          "hint": "Database blueprint."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Telecom Fiber Broadband` portals?",
@@ -223,7 +223,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Telecom Fiber Broadband` WIL internship practice (Set 19), which DMA/Project term matches: *Longest sequence of dependent tasks setting minimum project duration*?\n(a) Critical Path Method\n(b) Beta UAT Feedback\n(c) Routine Operation vs Project\n(d) Array Bubble Sort",
+          "q": "i) In `Telecom Fiber Broadband` WIL internship practice (Set 19), which DMA/Project term matches: *Longest sequence of dependent tasks setting minimum project duration*?\n(a) Critical Path Method\n(b) Beta UAT Feedback\n(c) Staging vs Production Server\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Critical Path Method**",
           "hint": "Zero-slack chain."
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Routine Operation vs Project**:\n(a) Ongoing daily password resets (Operation) vs finite-date portal build (Project)\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Staging vs Production Server**:\n(a) Pre-release mirror environment testing patches safely before live traffic\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Ongoing daily password resets (Operation) vs finite-date portal build (Project)**",
-          "hint": "Perpetual vs Temporary."
+          "answer": "**Correct Answer: (a) Pre-release mirror environment testing patches safely before live traffic**",
+          "hint": "Isolated test mirror."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Telecom Fiber Broadband` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Telecom Fiber Broadband] Explain **Calc Freeze Panes** and give ONE workplace advantage related to **Non-Verbal Communication**.",
+          "q": "6. [Employability – Telecom Fiber Broadband] Explain **Calc Freeze Panes** and give ONE workplace advantage related to **Verbal vs Written Clarity**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Calc Freeze Panes:** Locking top header rows visible while scrolling 500 records.\n- **Non-Verbal Communication Benefit:** Supports `posture, eye contact, and facial expressions without spoken words` cleanly inside helpdesk & team collaboration.",
-          "hint": "Header freeze. + Silent physical cues."
+          "answer": "**Model Answer:**\n- **Calc Freeze Panes:** Locking top header rows visible while scrolling 500 records.\n- **Verbal vs Written Clarity Benefit:** Supports `using plain structured sentences and bullet steps for shift handovers` cleanly inside helpdesk & team collaboration.",
+          "hint": "Header freeze. + Structured clarity."
         },
         {
           "q": "7. Rewrite this `Telecom Fiber Broadband` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_19 = 1;\nString tier = \"\";\nif (code_19 == 1) tier = \"Express\";\nelse if (code_19 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_19 & txtRate_19, multiply by 0.9 if rbPriority selected, add ₹300 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Armstrong Number Validator (Set 19)]\nWrite a Java program reading a 3-digit ticket code from `Scanner` (e.g., `153`, `370`) and checking if it is an **Armstrong Number** (sum of cubes of digits equals original number).",
+          "q": "17. [Java Programming – Fibonacci Series Generator (First N Terms) (Set 19)]\nWrite a Java method printing the first `N` Fibonacci numbers cleanly for **Telecom Fiber Broadband** load-step testing (`N = 8 -> 0 1 1 2 3 5 8 13`).",
           "marks": 4,
-          "answer": "```java\nimport java.util.Scanner;\npublic class ArmstrongSet19 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), orig = n, sum = 0;\n        while (n > 0) { int d = n % 10; sum += d * d * d; n /= 10; }\n        System.out.println(sum == orig ? \"Armstrong Number\" : \"Not Armstrong\");\n        sc.close();\n    }\n}\n```",
-          "hint": "Extract digits via % 10, cube each digit, sum into accumulator."
+          "answer": "```java\npublic class FiboSet19 {\n    public static void main(String[] args) {\n        int n = 8, a = 0, b = 1;\n        for (int i = 1; i <= n; i++) {\n            System.out.print(a + \" \");\n            int nxt = a + b; a = b; b = nxt;\n        }\n    }\n}\n```",
+          "hint": "Shift (a, b) -> (b, a + b) for N iterations."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Telecom Fiber Broadband]\n(a) Write a Java class `FeeCompute_19` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 38, 60}` using `Arrays.sort()` and locating `38` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Telecom Fiber Broadband]\n(a) Write a Java class `FeeCompute_19` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 118, 60}` using `Arrays.sort()` and locating `118` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_19 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 38, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 38);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_19 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 118, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 118);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

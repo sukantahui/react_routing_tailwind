@@ -7,7 +7,7 @@ export default function Topic28() {
     <ProbableSetView
       paperData={paperData}
       setNumber={29}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Critical Path & Gantt Milestones + Java Thread.sleep + Equi-Join filter (Tested 2018, 2021, 2025, 2026)"}
     />
   );

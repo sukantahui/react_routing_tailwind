@@ -7,7 +7,7 @@ export default function Topic0() {
     <ProbableSetView
       paperData={paperData}
       setNumber={1}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"High-weightage RDBMS Equi-Joins + Swing concession validation + Thread lifecycle (Tested 2018, 2021, 2024, 2026)"}
     />
   );

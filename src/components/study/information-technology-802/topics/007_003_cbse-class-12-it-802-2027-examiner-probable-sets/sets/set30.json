@@ -19,22 +19,22 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Skill India Assessment` workplace training (Set 30), which Employability concept best matches: *\"Global 2030 clean energy, climate action & zero-hunger agenda\"*?\n(a) UN 17 SDGs (Green Skills)\n(b) Completeness (7 Cs)\n(c) SMART Goal – Time-bound\n(d) Impress `Shift + F5`",
+          "q": "i) In `Skill India Assessment` workplace training (Set 30), which Employability concept best matches: *\"Global 2030 clean energy, climate action & zero-hunger agenda\"*?\n(a) UN 17 SDGs (Green Skills)\n(b) Pomodoro Time-Boxing\n(c) Bootstrapping Venture\n(d) Non-Verbal Communication",
           "marks": 1,
           "answer": "**Correct Answer: (a) UN 17 SDGs (Green Skills)**",
           "hint": "UN 2030 Goals."
         },
         {
-          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Skill India Assessment` ticket `#430` applying **Completeness (7 Cs)**. Which practice aligns cleanly?\n(a) Including Ticket ID, exact timestamps, and next action in replies\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Skill India Assessment` ticket `#430` applying **Pomodoro Time-Boxing**. Which practice aligns cleanly?\n(a) Focused 25-minute troubleshooting sprints with 5-minute resets\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Including Ticket ID, exact timestamps, and next action in replies**",
-          "hint": "Zero omitted facts."
+          "answer": "**Correct Answer: (a) Focused 25-minute troubleshooting sprints with 5-minute resets**",
+          "hint": "Structured focus cycle."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **SMART Goal – Time-bound** in Set 30:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `anchoring targets to definite deadlines (`resolve within 4 hours`)` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Bootstrapping Venture** in Set 30:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `launching a micro it support service using internal savings without external equity` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — SMART Goal – Time-bound actively implements (`Anchoring targets to definite deadlines (`Resolve within 4 hours`)`) rather than avoiding it!",
-          "hint": "Recall definition of SMART Goal – Time-bound."
+          "answer": "**Correct Answer: (b)** — Bootstrapping Venture actively implements (`Launching a micro IT support service using internal savings without external equity`) rather than avoiding it!",
+          "hint": "Recall definition of Bootstrapping Venture."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D34` inside `Skill India Assessment` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 30): \"Impress `Shift + F5` directly focuses on: Launching presentation slideshow directly from the current slide.\"",
+          "q": "vi) State whether True or False (Set 30): \"Non-Verbal Communication directly focuses on: Posture, eye contact, and facial expressions without spoken words.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Starts at active slide."
+          "hint": "Silent physical cues."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 30 – Skill India Assessment), which service/concept aligns with: *Load/stress checks, cross-browser QA & live server rollout*?\n(a) Stage 4: Testing & Deploy\n(b) `epathshala.nic.in`\n(c) C2C E-Commerce\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 30 – Skill India Assessment), which service/concept aligns with: *Load/stress checks, cross-browser QA & live server rollout*?\n(a) Stage 4: Testing & Deploy\n(b) Incognito / Private Mode\n(c) SSL Certificate Renewal\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) Stage 4: Testing & Deploy**",
           "hint": "Stage 4 SDLC."
         },
         {
-          "q": "ii) A developer preparing `Skill India Assessment` portal completes *NCERT portal offering free digital school textbooks across India*. Name this Web concept:\n(a) `epathshala.nic.in`\n(b) Stage 4: Testing & Deploy\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `Skill India Assessment` portal completes *Preventing saved passwords & session cookies on shared public kiosks*. Name this Web concept:\n(a) Incognito / Private Mode\n(b) Stage 4: Testing & Deploy\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `epathshala.nic.in`**",
-          "hint": "Digital textbooks."
+          "answer": "**Correct Answer: (a) Incognito / Private Mode**",
+          "hint": "Shared kiosk safety."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **C2C E-Commerce** vulnerabilities in `Skill India Assessment` transactions:\n(a) Apply Peer resale platforms (`olx.in`) connecting individual citizens\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **SSL Certificate Renewal** vulnerabilities in `Skill India Assessment` transactions:\n(a) Apply Maintaining active CA TLS certificates so browsers do not show security warnings\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — C2C E-Commerce: Peer resale platforms (`olx.in`) connecting individual citizens.",
-          "hint": "Consumer <-> Consumer."
+          "answer": "**Correct Answer: (a)** — SSL Certificate Renewal: Maintaining active CA TLS certificates so browsers do not show security warnings.",
+          "hint": "Prevents HTTPS warnings."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Skill India Assessment` live website (Set 30): where does MySQL `EXAM_CENTER` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **DNS Lookup** when deployed cleanly on an online `Skill India Assessment` checkout site:\n(a) Translating domain name strings into numeric server IP addresses\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **`SWAYAM / NPTEL`** when deployed cleanly on an online `Skill India Assessment` checkout site:\n(a) Government of India free MOOC e-Learning portal by Ministry of Education\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Translating domain name strings into numeric server IP addresses**",
-          "hint": "Internet phonebook."
+          "answer": "**Correct Answer: (a) Government of India free MOOC e-Learning portal by Ministry of Education**",
+          "hint": "Free national MOOCs."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Skill India Assessment` portals?",
@@ -223,16 +223,16 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Skill India Assessment` WIL internship practice (Set 30), which DMA/Project term matches: *Maintaining semantic release tags (`v1.2.1`) for clean rollback capability*?\n(a) Audit Version Log\n(b) Ticket Escalation (L1 → L2)\n(c) WBS (Work Breakdown)\n(d) Array Bubble Sort",
+          "q": "i) In `Skill India Assessment` WIL internship practice (Set 30), which DMA/Project term matches: *Maintaining semantic release tags (`v1.2.1`) for clean rollback capability*?\n(a) Audit Version Log\n(b) SLA Breach Warning Alert\n(c) Feedback Loop Retrospective\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Audit Version Log**",
           "hint": "Traceable release history."
         },
         {
-          "q": "ii) When managing `Skill India Assessment` helpdesk queues, applying **Ticket Escalation (L1 → L2)** achieves:\n(a) Handing unresolved complex tickets cleanly with logs to specialist engineers\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "q": "ii) When managing `Skill India Assessment` helpdesk queues, applying **SLA Breach Warning Alert** achieves:\n(a) Automated notification triggered at 75% SLA elapsed time prior to breach\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Handing unresolved complex tickets cleanly with logs to specialist engineers**",
-          "hint": "Higher-tier transfer."
+          "answer": "**Correct Answer: (a) Automated notification triggered at 75% SLA elapsed time prior to breach**",
+          "hint": "Proactive deadline guard."
         },
         {
           "q": "iii) Evaluate Java ternary output for `Skill India Assessment` triage: `int score = (39 > 6) ? (39 - 6) : (39 + 6);`\n(a) `33`\n(b) `45`\n(c) `0`\n(d) `4`",
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **WBS (Work Breakdown)**:\n(a) Dividing complex deliverables cleanly into small estimable sub-tasks\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Feedback Loop Retrospective**:\n(a) Recurring sprint review refining communication & troubleshooting workflows\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Dividing complex deliverables cleanly into small estimable sub-tasks**",
-          "hint": "Hierarchical decomposition."
+          "answer": "**Correct Answer: (a) Recurring sprint review refining communication & troubleshooting workflows**",
+          "hint": "Continuous process improvement."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Skill India Assessment` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Skill India Assessment` validation (Set 30), state exact output of `Character.isDigit('9')` and `Character.isLetter('j')`.",
+          "q": "vii) In `Skill India Assessment` validation (Set 30), state exact output of `Character.isDigit('9')` and `Character.isLetter('d')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Skill India Assessment] Explain **Active Listening (RASA)** and give ONE workplace advantage related to **Intrinsic Motivation**.",
+          "q": "6. [Employability – Skill India Assessment] Explain **Physical Noise Barrier** and give ONE workplace advantage related to **Impress Slide Master**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Active Listening (RASA):** Receive, Appreciate, Summarize, and Ask during client triage.\n- **Intrinsic Motivation Benefit:** Supports `inner curiosity and pride in solving tough bugs cleanly` cleanly inside helpdesk & team collaboration.",
-          "hint": "Four active listening stages. + Self-driven pride."
+          "answer": "**Model Answer:**\n- **Physical Noise Barrier:** Loud server room hum disrupting phone troubleshooting calls.\n- **Impress Slide Master Benefit:** Supports `applying uniform institute logo and footer across all slides once` cleanly inside helpdesk & team collaboration.",
+          "hint": "Environmental interference. + Global template styling."
         },
         {
           "q": "7. Rewrite this `Skill India Assessment` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_30 = 3;\nString tier = \"\";\nif (code_30 == 1) tier = \"Express\";\nelse if (code_30 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -310,10 +310,10 @@
           "hint": "Certified e-waste disposal + sleep/duplex savings."
         },
         {
-          "q": "12. [Web Apps – Skill India Assessment] Explain **`parivahan.gov.in`** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "q": "12. [Web Apps – Skill India Assessment] Explain **HTML5 Client Validation** and distinguish **Static Website** vs **Dynamic Web Application**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **`parivahan.gov.in`:** Official Ministry portal managing Driving Licences and Vehicle RC.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `EXAM_CENTER` data per request.",
-          "hint": "Transport e-Gov."
+          "answer": "**Model Answer:**\n- **HTML5 Client Validation:** Checking `required` and `type=\"email\"` in browser before form submit.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `EXAM_CENTER` data per request.",
+          "hint": "Pre-submit UI check."
         },
         {
           "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `ASSESS_SCORE` column `Amount` (`SUM(Amount)` vs single-row filter).",
@@ -328,10 +328,10 @@
           "hint": "Count characters (`8`); letters cause NumberFormatException."
         },
         {
-          "q": "15. [WIL / DMA – Skill India Assessment] Explain **Triple Constraint Triangle** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "q": "15. [WIL / DMA – Skill India Assessment] Explain **Point-in-Time Recovery (PITR)** cleanly and verify how it improves delivery reliability in capstone projects.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Triple Constraint Triangle:** Interlocking balance among Scope, Time Schedule, and Rupee Cost.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
-          "hint": "Scope-Time-Cost."
+          "answer": "**Model Answer:**\n- **Point-in-Time Recovery (PITR):** Replaying MySQL binary logs after full backup to restore exact pre-crash state.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Minimal data-loss restore."
         }
       ]
     },
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_30 & txtRate_30, multiply by 0.8 if rbPriority selected, add ₹350 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Duplicate Count Frequency Scan (Set 30)]\nWrite a Java program accepting a target score and counting exact occurrences inside array `{85, 90, 72, 85, 96, 85, 78}` cleanly.",
+          "q": "17. [Java Programming – Perfect Number Audit (Set 30)]\nWrite a Java program verifying whether a given positive integer `n` in **Skill India Assessment** (`e.g., 6, 28`) is a **Perfect Number** (sum of proper divisors excluding itself equals `n`).",
           "marks": 4,
-          "answer": "```java\nimport java.util.Scanner;\npublic class FreqCountSet30 {\n    public static void main(String[] args) {\n        int[] arr = {85, 90, 72, 85, 96, 85, 78};\n        Scanner sc = new Scanner(System.in);\n        int key = sc.nextInt(), cnt = 0;\n        for (int v : arr) if (v == key) cnt++;\n        System.out.println(\"Occurrences = \" + cnt);\n        sc.close();\n    }\n}\n```",
-          "hint": "Linear pass counting exact matches."
+          "answer": "```java\nimport java.util.Scanner;\npublic class PerfectNumSet30 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), sum = 0;\n        for (int i = 1; i <= n / 2; i++) if (n % i == 0) sum += i;\n        System.out.println(n > 0 && sum == n ? \"Perfect Number\" : \"Not Perfect\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Loop divisors 1 to n/2."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Skill India Assessment]\n(a) Write a Java class `FeeCompute_30` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 49, 60}` using `Arrays.sort()` and locating `49` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Skill India Assessment]\n(a) Write a Java class `FeeCompute_30` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 129, 60}` using `Arrays.sort()` and locating `129` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_30 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 49, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 49);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_30 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 129, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 129);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

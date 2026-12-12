@@ -7,7 +7,7 @@ export default function Topic8() {
     <ProbableSetView
       paperData={paperData}
       setNumber={9}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"3-Tier Web Architecture + Custom Exceptions + GROUP BY aggregate totals (Tested 2019, 2023, 2025, 2026)"}
     />
   );

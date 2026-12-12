@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `E-Learning MOOC Portal` workplace training (Set 11), which Employability concept best matches: *\"Organized, punctual, disciplined workplace work ethic\"*?\n(a) Conscientiousness (OCEAN)\n(b) Eisenhower Priority Matrix\n(c) PM MUDRA Yojana (PMMY)\n(d) Semantic Barrier",
+          "q": "i) In `E-Learning MOOC Portal` workplace training (Set 11), which Employability concept best matches: *\"Organized, punctual, disciplined workplace work ethic\"*?\n(a) Conscientiousness (OCEAN)\n(b) Eisenhower Priority Matrix\n(c) PM MUDRA Yojana (PMMY)\n(d) Cultural Communication Barrier",
           "marks": 1,
           "answer": "**Correct Answer: (a) Conscientiousness (OCEAN)**",
           "hint": "Letter C in Big Five."
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 11): \"Semantic Barrier directly focuses on: Misunderstanding caused by technical jargon or double-meaning words.\"",
+          "q": "vi) State whether True or False (Set 11): \"Cultural Communication Barrier directly focuses on: Dialect or cultural norms distorting ticket escalation intent.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Word-meaning barrier."
+          "hint": "Cultural context gap."
         }
       ]
     },
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`irctc.co.in`** when deployed cleanly on an online `E-Learning MOOC Portal` checkout site:\n(a) Official portal operating Indian Railways passenger ticket reservations\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Form POST vs GET** when deployed cleanly on an online `E-Learning MOOC Portal` checkout site:\n(a) Submitting sensitive login fields cleanly inside POST body instead of URL\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Official portal operating Indian Railways passenger ticket reservations**",
-          "hint": "Rail e-Ticketing."
+          "answer": "**Correct Answer: (a) Submitting sensitive login fields cleanly inside POST body instead of URL**",
+          "hint": "Hides payload from URL."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `E-Learning MOOC Portal` portals?",
@@ -355,9 +355,9 @@
           "hint": "Compare digit sum s against digit product p."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – E-Learning MOOC Portal]\n(a) Write a Java class `FeeCompute_11` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 30, 60}` using `Arrays.sort()` and locating `30` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – E-Learning MOOC Portal]\n(a) Write a Java class `FeeCompute_11` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 110, 60}` using `Arrays.sort()` and locating `110` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_11 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 30, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 30);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_11 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 110, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 110);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

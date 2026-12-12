@@ -7,7 +7,7 @@ export default function Topic29() {
     <ProbableSetView
       paperData={paperData}
       setNumber={30}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Full Grand Synthesis: All 4 IT-802 Units + Binary Search + Swing Try-Catch + Multi-Table SQL (2027 Flagship Predictor)"}
     />
   );

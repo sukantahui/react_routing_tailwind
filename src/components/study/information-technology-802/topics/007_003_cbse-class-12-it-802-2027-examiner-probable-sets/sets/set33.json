@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-PROB-SET-33",
+  "title": "CBSE Class XII IT (802) 2027 Examiner Probable Set 33 – Aviation MRO Hangar",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "2027 Examiner PYQ-Trend Prediction (P1 Maintenance SLA + Custom Exception Guards + DDL MODIFY Column (2027 Trend Predictor)) | Syllabus: CBSE Class XII IT (802) Skill Education (RDBMS MySQL, Web Applications, Core Java & Swing GUI, WIL / DMA)",
+  "instructions": [
+    "Please read all instructions carefully before attempting this 2027 Examiner Probable Examination Set.",
+    "This paper consists of 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java/Swing/WIL Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Trend Set 33)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Aviation MRO Hangar` workplace training (Set 33), which Employability concept best matches: *\"Loud server room hum disrupting phone troubleshooting calls\"*?\n(a) Physical Noise Barrier\n(b) Calc VLOOKUP()\n(c) Carbon Footprint Reduction\n(d) Feedback Step",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Physical Noise Barrier**",
+          "hint": "Environmental interference."
+        },
+        {
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Aviation MRO Hangar` ticket `#433` applying **Calc VLOOKUP()**. Which practice aligns cleanly?\n(a) Fetching matching salary or tariff rate from a reference table column\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Fetching matching salary or tariff rate from a reference table column**",
+          "hint": "Vertical key lookup."
+        },
+        {
+          "q": "iii) Identify the **FALSE** statement regarding **Carbon Footprint Reduction** in Set 33:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `consolidating idle servers and scheduling sleep modes to curb kwh waste` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "marks": 1,
+          "answer": "**Correct Answer: (b)** — Carbon Footprint Reduction actively implements (`Consolidating idle servers and scheduling sleep modes to curb kWh waste`) rather than avoiding it!",
+          "hint": "Recall definition of Carbon Footprint Reduction."
+        },
+        {
+          "q": "iv) Look at the spreadsheet audit cell `D37` inside `Aviation MRO Hangar` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `100`** (`SUM()` cleanly ignores text cells like `'NA'`).",
+          "hint": "Calc SUM ignores text values in range."
+        },
+        {
+          "q": "v) Which Indian Green IT habit cuts monitor standby waste during overnight `Aviation MRO Hangar` shifts?\n(a) Enabling automated OS Sleep/Power-off policy\n(b) Leaving high-brightness CRT monitors running 24x7\n(c) Printing duplicate single-sided draft PDFs\n(d) Dumping dead batteries in wet municipal garbage",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Enabling automated OS Sleep/Power-off policy**",
+          "hint": "Power conservation in Green Skills."
+        },
+        {
+          "q": "vi) State whether True or False (Set 33): \"Feedback Step directly focuses on: Receiver confirming comprehension back to the sender to close communication.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**",
+          "hint": "Verifies understanding."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (Set 33)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If `AIRCRAFT_BAY` in Set 33 holds `4` attributes and `185` tuples, what are its **Degree** and **Cardinality**?\n(a) Degree = 4, Cardinality = 185\n(b) Degree = 185, Cardinality = 4\n(c) Degree = 189, Cardinality = 185\n(d) Degree = 4, Cardinality = 4",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Degree = 4, Cardinality = 185**",
+          "hint": "Degree = columns; Cardinality = rows."
+        },
+        {
+          "q": "ii) In MySQL table `INSPECT_JOB`, what largest positive value fits column `Charge DECIMAL(8, 2)`?\n(a) `999999.99`\n(b) `99999999.99`\n(c) `99.9`\n(d) `8.2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `999999.99`** (6 integer digits + 2 decimal places).",
+          "hint": "8 total digits minus 2 decimals = 6 integer digits."
+        },
+        {
+          "q": "iii) Predict exact MySQL output: `SELECT MOD(131, 8);`\n(a) `3`\n(b) `16`\n(c) `4`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `3`** (`131 = 8 × 16 + 3`).",
+          "hint": "Integer division remainder."
+        },
+        {
+          "q": "iv) Evaluate MySQL 1-based string function: `SELECT SUBSTR('AIRCRAFT_BAY', 4, 3);`\n(a) `'CRA'`\n(b) `'RAF'`\n(c) `'AIR'`\n(d) `Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'CRA'`** (1-based start position `4`, `3` characters).",
+          "hint": "MySQL indexes start at 1."
+        },
+        {
+          "q": "v) Which `LIKE` pattern matches `BayCode` codes starting with `'X'` and strictly `5` characters long?\n(a) `'X____'`\n(b) `'X%'`\n(c) `'____X'`\n(d) `'X*'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'X____'`**",
+          "hint": "1 literal char + 4 underscores."
+        },
+        {
+          "q": "vi) Evaluate MySQL output: `SELECT ROUND(179.14, 1);`\n(a) `179.1`\n(b) `179.14`\n(c) `179.0`\n(d) `180.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `179.1`**",
+          "hint": "Rounds to 1 decimal place cleanly."
+        },
+        {
+          "q": "vii) In `INSPECT_JOB`, why must missing values in `Remarks` be filtered using `Remarks IS NULL` rather than `Remarks = NULL`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NULL` signifies an unknown value; `= NULL` evaluates to `UNKNOWN`, never `TRUE` — only `IS NULL` matches missing cells.",
+          "hint": "Three-valued SQL NULL logic."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, OOP, Strings & Arrays (Set 33)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Evaluate Java integer expression cleanly (`int`): `int v = 78 % 3 + 78 / 3;`\n(a) `26`\n(b) `28`\n(c) `0`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `26`** (`78%3=0`, integer `78/3=26`, sum=`26`).",
+          "hint": "Modulus + truncating integer division."
+        },
+        {
+          "q": "ii) Predict Java console output:\n```java\nint k = 36;\nSystem.out.println(++k + k++);\n```\n(a) `74`\n(b) `73`\n(c) `75`\n(d) `72`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `74`** (`++k` yields `37` + post `k++` reads `37`).",
+          "hint": "Pre-increment then post-increment."
+        },
+        {
+          "q": "iii) State output of `\"Port33X\".substring(1, 4)` in 0-based Java Strings.\n(a) `\"ort\"`\n(b) `\"ort3\"`\n(c) `\"Por\"`\n(d) `\"Err\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"ort\"`** (start `1` inclusive to `4` exclusive).",
+          "hint": "0-based end index is exclusive."
+        },
+        {
+          "q": "iv) Predict loop output in `Aviation MRO Hangar` trace (Set 33):\n```java\nint total = 0;\nfor (int i = 1; i <= 5; i++) total += (i * 2);\nSystem.out.println(total);\n```\n(a) `30`\n(b) `32`\n(c) `15`\n(d) `10`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `30`**",
+          "hint": "Add 2*i for i = 1..5."
+        },
+        {
+          "q": "v) Given sorted Java array `int[] a = {42, 57, 72, 87};`, what does `Arrays.binarySearch(a, 72)` return?\n(a) `2`\n(b) `3`\n(c) `72`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (0-based index of 3rd element).",
+          "hint": "0-based index location."
+        },
+        {
+          "q": "vi) Which exception triggers when trying to index `a[4]` on that 4-element `Aviation MRO Hangar` array (`new int[4]`)?\n(a) `ArrayIndexOutOfBoundsException`\n(b) `NumberFormatException`\n(c) `ArithmeticException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ArrayIndexOutOfBoundsException`**",
+          "hint": "Valid indices stop at length - 1 = 3."
+        },
+        {
+          "q": "vii) Inside `AIRCRAFT_BAY` Java helper class (Set 33), which keyword links a subclass constructor straight to its parent class constructor?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `super(...)`",
+          "hint": "Calls superclass constructor."
+        },
+        {
+          "q": "viii) In Swing forms for `Aviation MRO Hangar`, why place grouped `JRadioButton` controls inside a `ButtonGroup`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Guarantees strictly **mutually exclusive** single selection among linked radio buttons.",
+          "hint": "Only one radio selectable at once."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (Set 33)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In CBSE IT-802 Web portals (Set 33 – Aviation MRO Hangar), which service/concept aligns with: *Missing route Not Found (`404`) versus unhandled server crash (`500`)*?\n(a) HTTP Status 404 vs 500\n(b) `mca.gov.in` Portal\n(c) `india.gov.in`\n(d) HTML `<marquee>` tag",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) HTTP Status 404 vs 500**",
+          "hint": "Client missing vs Server error."
+        },
+        {
+          "q": "ii) A developer preparing `Aviation MRO Hangar` portal completes *Ministry of Corporate Affairs digital company & DIN filing gateway*. Name this Web concept:\n(a) `mca.gov.in` Portal\n(b) HTTP Status 404 vs 500\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `mca.gov.in` Portal**",
+          "hint": "Corporate G2B filings."
+        },
+        {
+          "q": "iii) Identify which cyber safeguard prevents **`india.gov.in`** vulnerabilities in `Aviation MRO Hangar` transactions:\n(a) Apply Official single-window National Portal of India\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** — `india.gov.in`: Official single-window National Portal of India.",
+          "hint": "National Portal."
+        },
+        {
+          "q": "iv) Compare Front-End vs Back-End inside `Aviation MRO Hangar` live website (Set 33): where does MySQL `AIRCRAFT_BAY` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Back-End Server Tier**",
+          "hint": "Persistent databases live on backend servers."
+        },
+        {
+          "q": "v) Identify the role of **`passportindia.gov.in`** when deployed cleanly on an online `Aviation MRO Hangar` checkout site:\n(a) Passport Seva portal processing online passport renewals & police verification\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Passport Seva portal processing online passport renewals & police verification**",
+          "hint": "Passport portal."
+        },
+        {
+          "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Aviation MRO Hangar` portals?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Attackers on open shared Wi-Fi can sniff unencrypted traffic or perform Man-in-the-Middle session hijacking.",
+          "hint": "Public open Wi-Fi eavesdropping risk."
+        },
+        {
+          "q": "vii) Name the web protocol shown by `https://` ensuring encrypted SSL/TLS transfer for `Aviation MRO Hangar` logins.",
+          "marks": 1,
+          "answer": "**Correct Answer:** HTTPS (HyperText Transfer Protocol Secure).",
+          "hint": "S = Secure via TLS/SSL."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL/DMA) & Mixed (Set 33)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Aviation MRO Hangar` WIL internship practice (Set 33), which DMA/Project term matches: *Forwarding confirmed kernel/SQL schema defects from L2 to core developers*?\n(a) L3 Engineering Escalation\n(b) Checklist Handover Sign-Off\n(c) Exit & Knowledge Transfer\n(d) Array Bubble Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) L3 Engineering Escalation**",
+          "hint": "Deep code escalation."
+        },
+        {
+          "q": "ii) When managing `Aviation MRO Hangar` helpdesk queues, applying **Checklist Handover Sign-Off** achieves:\n(a) Formal stakeholder signature confirming acceptance of production deliverables\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Formal stakeholder signature confirming acceptance of production deliverables**",
+          "hint": "Closure confirmation."
+        },
+        {
+          "q": "iii) Evaluate Java ternary output for `Aviation MRO Hangar` triage: `int score = (42 > 5) ? (42 - 5) : (42 + 5);`\n(a) `37`\n(b) `47`\n(c) `0`\n(d) `2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `37`** (`42 > 5` is true -> subtracts `42 - 5`).",
+          "hint": "True takes left expression after ?."
+        },
+        {
+          "q": "iv) What MySQL command resets ALL tuples in temporary staging table `TMP_INSPECT_JOB` quickly via DDL while retaining columns?\n(a) `TRUNCATE TABLE TMP_INSPECT_JOB;`\n(b) `DROP DATABASE AVIA;`\n(c) `SELECT * FROM TMP_INSPECT_JOB;`\n(d) `ALTER TABLE DROP PK;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `TRUNCATE TABLE TMP_INSPECT_JOB;`**",
+          "hint": "Truncate wipes rows while preserving schema."
+        },
+        {
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Exit & Knowledge Transfer**:\n(a) Organized internship wrap-up documenting credentials, scripts & open tickets\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Organized internship wrap-up documenting credentials, scripts & open tickets**",
+          "hint": "Clean intern handover."
+        },
+        {
+          "q": "vi) Which JVM runtime flag MUST developers pass when launching `Aviation MRO Hangar` tests (`java ____ AuditApp`) to activate `assert` statements?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `-ea` (or `-enableassertions`).",
+          "hint": "Enable Assertions flag."
+        },
+        {
+          "q": "vii) In `Aviation MRO Hangar` validation (Set 33), state exact output of `Character.isDigit('2')` and `Character.isLetter('g')`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` and `true` respectively.",
+          "hint": "Digit char is numeric; alphabetic char is letter."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (Set 33)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability – Aviation MRO Hangar] Explain **Self-Awareness (Self-Mgt)** and give ONE workplace advantage related to **Stand-Up India Scheme**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Self-Awareness (Self-Mgt):** Identifying personal technical blind spots to seek timely peer review.\n- **Stand-Up India Scheme Benefit:** Supports `institutional bank credit facilitating sc/st & women-led greenfield enterprises` cleanly inside helpdesk & team collaboration.",
+          "hint": "Reflective insight. + Inclusive enterprise loan."
+        },
+        {
+          "q": "7. Rewrite this `Aviation MRO Hangar` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_33 = 3;\nString tier = \"\";\nif (code_33 == 1) tier = \"Express\";\nelse if (code_33 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
+          "marks": 2,
+          "answer": "```java\nint code_33 = 3;\nString tier = \"\";\nswitch (code_33) {\n    case 1: tier = \"Express\"; break;\n    case 2: tier = \"Standard\"; break;\n    default: tier = \"Economy\";\n}\n```",
+          "hint": "Switch on code variable with explicit break statements."
+        },
+        {
+          "q": "8. [MySQL RDBMS – `AIRCRAFT_BAY`] Differentiate between **Primary Key** (`BayCode`) and **Foreign Key** (`BayCode` in `INSPECT_JOB`) with one rule each.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Primary Key (`AIRCRAFT_BAY.BayCode`):** Uniquely identifies parent rows cleanly without duplicates or `NULL` (**Entity Integrity**).\n- **Foreign Key (`INSPECT_JOB.BayCode`):** Links child tuples back to parent `AIRCRAFT_BAY` guaranteeing no orphan references exist (**Referential Integrity**).",
+          "hint": "Entity uniqueness vs parent-child referential link."
+        },
+        {
+          "q": "9. [MySQL DDL – Aviation MRO Hangar] Write SQL queries to: (a) Create database `DB_AIRC_33` and select it; (b) Add `AuditNote VARCHAR(30) NOT NULL` to `AIRCRAFT_BAY`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE DATABASE DB_AIRC_33;\nUSE DB_AIRC_33;\nALTER TABLE AIRCRAFT_BAY ADD AuditNote VARCHAR(30) NOT NULL;\n```",
+          "hint": "CREATE DATABASE + USE + ALTER TABLE ... ADD."
+        },
+        {
+          "q": "10. Trace and print exact Java console output (Set 33):\n```java\nint tot = 0;\nfor (int x = 4; x <= 16; x += 2) {\n    if (x == 6) continue;\n    tot += (x * 2);\n}\nSystem.out.println(\"Res=\" + tot);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Res=128`\n**Trace:** Loops `4..16` step `2`, skipping `x = 6` via `continue`, summing `x * 2` cleanly to `128`.",
+          "hint": "Skip x = 6; accumulate remaining 2*x."
+        },
+        {
+          "q": "11. [Employability Green Skills] Give TWO concrete ways `Aviation MRO Hangar` offices practice **E-Waste & Energy Sustainability**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Route obsolete IT terminals exclusively through government-certified e-waste recyclers instead of landfills.\n2. Enforce duplex (2-sided) printing & automated monitor sleep timers cleanly.",
+          "hint": "Certified e-waste disposal + sleep/duplex savings."
+        },
+        {
+          "q": "12. [Web Apps – Aviation MRO Hangar] Explain **Cross-Site Scripting (XSS)** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Cross-Site Scripting (XSS):** Injecting malicious `<script>` tags neutralized by HTML escaping output.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `AIRCRAFT_BAY` data per request.",
+          "hint": "Escape untrusted HTML."
+        },
+        {
+          "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `INSPECT_JOB` column `Amount` (`SUM(Amount)` vs single-row filter).",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** prior to grouping (`SELECT * FROM INSPECT_JOB WHERE Amount > 500;`).\n- **`HAVING`:** Filters **grouped summary sets** post-`GROUP BY` (`SELECT BayCode, SUM(Amount) FROM INSPECT_JOB GROUP BY BayCode HAVING SUM(Amount) > 1500;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "14. [Java Exceptions & Strings] Compute `\"AIRCR_33\".length()` and explain why `Integer.parseInt(\"AIRCR_33\")` throws `NumberFormatException`.",
+          "marks": 2,
+          "answer": "**Length Output:** `8`\n**Explanation:** Non-digit letters in `\"AIRCR_33\"` cannot parse into an integer primitive, throwing `NumberFormatException` unless caught inside `try-catch`.",
+          "hint": "Count characters (`8`); letters cause NumberFormatException."
+        },
+        {
+          "q": "15. [WIL / DMA – Aviation MRO Hangar] Explain **SLA Breach Warning Alert** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **SLA Breach Warning Alert:** Automated notification triggered at 75% SLA elapsed time prior to breach.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Proactive deadline guard."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Swing GUI, Programming & WIL Case (Set 33)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Aviation MRO Hangar Portal (2027 Probable)]\nWrite the Java Swing event handler `btnProcessActionPerformed` for the **Aviation MRO Hangar** billing window:\n- Text fields: `txtUnits_33` (`int` quantity/units) and `txtRate_33` (`double` unit charge; default ₹200)\n- RadioButtons (inside ButtonGroup): `rbPriority_33` (20% Member Concession), `rbStandard_33` (Standard)\n- CheckBox: `chkServiceAddon_33` (Adds flat ₹250 digital processing pack)\n- Compute net bill cleanly inside `txtTotal_33` using `try-catch` (`NumberFormatException`) and negative-value `JOptionPane` guard.",
+          "marks": 4,
+          "answer": "**Model Java Swing Event Handler:**\n```java\nprivate void btnProcessActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int units = Integer.parseInt(txtUnits_33.getText().trim());\n        double unitRate = Double.parseDouble(txtRate_33.getText().trim());\n        if (units <= 0 || unitRate < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Enter positive units and non-negative rate!\", \"Validation Error\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n        double total = units * unitRate;\n        if (rbPriority_33.isSelected()) total *= 0.8;\n        if (chkServiceAddon_33.isSelected()) total += 250.0;\n        txtTotal_33.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid numbers only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse txtUnits_33 & txtRate_33, multiply by 0.8 if rbPriority selected, add ₹250 if add-on checked."
+        },
+        {
+          "q": "17. [Java Programming – Matrix Main & Anti-Diagonal Sum (Set 33)]\nWrite a Java program summing BOTH the primary diagonal and secondary anti-diagonal elements across a `3×3` **Aviation MRO Hangar** grid cleanly.",
+          "marks": 4,
+          "answer": "```java\npublic class MatrixDiagSet33 {\n    public static void main(String[] args) {\n        int[][] m = {{10, 2, 5}, {4, 20, 6}, {7, 8, 30}};\n        int d1 = 0, d2 = 0, n = m.length;\n        for (int i = 0; i < n; i++) { d1 += m[i][i]; d2 += m[i][n - 1 - i]; }\n        System.out.println(\"Main=\" + d1 + \" Secondary=\" + d2);\n    }\n}\n```",
+          "hint": "Main m[i][i]; Secondary m[i][n-1-i]."
+        },
+        {
+          "q": "18. [OOP Overloading & Arrays Utility – Aviation MRO Hangar]\n(a) Write a Java class `FeeCompute_33` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 132, 60}` using `Arrays.sort()` and locating `132` using `Arrays.binarySearch()`.",
+          "marks": 4,
+          "answer": "**(a)**\n```java\npublic class FeeCompute_33 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 132, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 132);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
+        },
+        {
+          "q": "19. [OOP Inheritance & Super Constructor – Aviation MRO Hangar]\nDefine superclass `BaseService_33` (`protected String code;` initialized via constructor + `summary()`), and subclass `ExpressService_33` calling `super(code)`, adding `double surcharge`, and overriding `summary()`. Verify polymorphism in `main()`.",
+          "marks": 4,
+          "answer": "```java\nclass BaseService_33 {\n    protected String code;\n    public BaseService_33(String code) { this.code = code; }\n    public void summary() { System.out.println(\"Service Code: \" + code); }\n}\npublic class ExpressService_33 extends BaseService_33 {\n    private double surcharge;\n    public ExpressService_33(String c, double s) { super(c); this.surcharge = s; }\n    @Override public void summary() {\n        super.summary();\n        System.out.println(\"Priority Surcharge: ₹ \" + surcharge);\n    }\n    public static void main(String[] args) { new ExpressService_33(\"EXP-33\", 250).summary(); }\n}\n```",
+          "hint": "super(code) must be statement 1 inside child constructor; annotate @Override."
+        },
+        {
+          "q": "20. [WIL Project Governance & Web Safety – Aviation MRO Hangar (2027 Trend)]\nA Class XII IT-802 WIL squad builds an online **Aviation MRO Hangar** management portal:\n(a) Explain clearly how **Project Charter**, **Gantt Chart**, and **Scope Creep** apply to their rollout.\n(b) State TWO web security controls protecting live user forms (preventing SQL Injection & Credential Theft).",
+          "marks": 4,
+          "answer": "**(a) Project Management Applied to Aviation MRO Hangar:**\n1. **Project Charter:** Formal kickoff document defining scope limits, milestones, and sponsor approval.\n2. **Gantt Chart:** Timeline bar schedule displaying overlapping DB schema, Java coding, and UAT weeks.\n3. **Scope Creep:** Risk of unapproved extra modules breaking the fixed deadline & budget.\n\n**(b) Two Mandatory Web Security Controls:** Enforce **HTTPS (SSL/TLS)** + 2FA OTP login against phishing/sniffing, and sanitize DB inputs via parameterized PreparedStatements against **SQL Injection**.",
+          "hint": "Define Charter, Gantt, Scope Creep + HTTPS/2FA + SQL Injection sanitization."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table MySQL Case Study (Aviation MRO Hangar)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions on the two related tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `AIRCRAFT_BAY`:\n| BayCode | Name | FleetCat | ManHour |\n| :--- | :--- | :--- | :--- |\n| AB1 | Bay-Airbus-A | NarrowBody | 140 |\n| AB2 | Bay-ATR-B | Regional | 95 |\n| AB3 | Bay-Cargo-C | WideBody | 210 |\n| AB4 | Bay-ATR-D | Regional | 90 |\n\nTable `INSPECT_JOB`:\n| JobID | BayCode | BaseCity | Amount |\n| :--- | :--- | :--- | :--- |\n| JB1 | AB1 | DumDum | 28000 |\n| JB2 | AB3 | Bagdogra | 42000 |\n| JB3 | AB1 | Andal | 19500 |\n| JB4 | AB2 | Kolkata | 14000 |\n\ni) Display all records from `AIRCRAFT_BAY` where `FleetCat = 'NarrowBody'` ordered descending by `ManHour`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM AIRCRAFT_BAY WHERE FleetCat = 'NarrowBody' ORDER BY ManHour DESC;\n```",
+          "hint": "WHERE FleetCat + ORDER BY ManHour DESC."
+        },
+        {
+          "q": "ii) Display total `SUM(Amount)` and `AVG(Amount)` across all rows in `INSPECT_JOB`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Amount), AVG(Amount) FROM INSPECT_JOB;\n```\n*(SUM = `103500`, AVG = `25875.0`.)*",
+          "hint": "SUM = 103500, AVG = 25875.0."
+        },
+        {
+          "q": "iii) Perform an Equi-Join to show `JobID`, `Name`, and `Amount` specifically where `BaseCity = 'DumDum'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT C.JobID, P.Name, C.Amount\nFROM INSPECT_JOB C, AIRCRAFT_BAY P\nWHERE C.BayCode = P.BayCode AND C.BaseCity = 'DumDum';\n```",
+          "hint": "Equi-join on BayCode + filter BaseCity."
+        },
+        {
+          "q": "iv) Display the count of transactions grouped per `BayCode` from `INSPECT_JOB`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT BayCode, COUNT(*) FROM INSPECT_JOB GROUP BY BayCode;\n```",
+          "hint": "Use GROUP BY BayCode."
+        },
+        {
+          "q": "v) Write SQL adding a column `Remarks_33 VARCHAR(40)` to `AIRCRAFT_BAY`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE AIRCRAFT_BAY ADD Remarks_33 VARCHAR(40);\n```",
+          "hint": "ALTER TABLE ... ADD ..."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT FleetCat) FROM AIRCRAFT_BAY;` and identify the Foreign Key of `INSPECT_JOB`.",
+          "marks": 1,
+          "answer": "**Output:** `3` distinct values | **Foreign Key of `INSPECT_JOB`:** `BayCode` referencing `AIRCRAFT_BAY(BayCode)`.",
+          "hint": "Distinct groups = 3; Foreign key = BayCode."
+        }
+      ]
+    }
+  ]
+}

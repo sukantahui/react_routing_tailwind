@@ -19,22 +19,22 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Diagnostic Lab Network` workplace training (Set 26), which Employability concept best matches: *\"Innovation venture built for rapid broad-market growth\"*?\n(a) Scalable Startup\n(b) Active Listening (RASA)\n(c) Topic Sentence\n(d) Emotional Intelligence",
+          "q": "i) In `Diagnostic Lab Network` workplace training (Set 26), which Employability concept best matches: *\"Innovation venture built for rapid broad-market growth\"*?\n(a) Scalable Startup\n(b) Physical Noise Barrier\n(c) Calc VLOOKUP()\n(d) Carbon Footprint Reduction",
           "marks": 1,
           "answer": "**Correct Answer: (a) Scalable Startup**",
           "hint": "High-growth tech model."
         },
         {
-          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Diagnostic Lab Network` ticket `#426` applying **Active Listening (RASA)**. Which practice aligns cleanly?\n(a) Receive, Appreciate, Summarize, and Ask during client triage\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Diagnostic Lab Network` ticket `#426` applying **Physical Noise Barrier**. Which practice aligns cleanly?\n(a) Loud server room hum disrupting phone troubleshooting calls\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Receive, Appreciate, Summarize, and Ask during client triage**",
-          "hint": "Four active listening stages."
+          "answer": "**Correct Answer: (a) Loud server room hum disrupting phone troubleshooting calls**",
+          "hint": "Environmental interference."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Topic Sentence** in Set 26:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `sentence summarizing the central idea of a written support paragraph` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Calc VLOOKUP()** in Set 26:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `fetching matching salary or tariff rate from a reference table column` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Topic Sentence actively implements (`Sentence summarizing the central idea of a written support paragraph`) rather than avoiding it!",
-          "hint": "Recall definition of Topic Sentence."
+          "answer": "**Correct Answer: (b)** — Calc VLOOKUP() actively implements (`Fetching matching salary or tariff rate from a reference table column`) rather than avoiding it!",
+          "hint": "Recall definition of Calc VLOOKUP()."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D30` inside `Diagnostic Lab Network` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 26): \"Emotional Intelligence directly focuses on: Recognizing inner stress triggers calmly before replying to callers.\"",
+          "q": "vi) State whether True or False (Set 26): \"Carbon Footprint Reduction directly focuses on: Consolidating idle servers and scheduling sleep modes to curb kWh waste.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Regulating emotion."
+          "hint": "Emissions control."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 26 – Diagnostic Lab Network), which service/concept aligns with: *Using PreparedStatements/input sanitization to block crafted SQL queries*?\n(a) SQL Injection Defense\n(b) `SWAYAM / NPTEL`\n(c) G2C Model\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 26 – Diagnostic Lab Network), which service/concept aligns with: *Using PreparedStatements/input sanitization to block crafted SQL queries*?\n(a) SQL Injection Defense\n(b) Server-Side Re-Validation\n(c) ER Diagram Mapping\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) SQL Injection Defense**",
           "hint": "Sanitize inputs."
         },
         {
-          "q": "ii) A developer preparing `Diagnostic Lab Network` portal completes *Government of India free MOOC e-Learning portal by Ministry of Education*. Name this Web concept:\n(a) `SWAYAM / NPTEL`\n(b) SQL Injection Defense\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `Diagnostic Lab Network` portal completes *Mandatory Java/SQL checks on server because browser HTML can be bypassed*. Name this Web concept:\n(a) Server-Side Re-Validation\n(b) SQL Injection Defense\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `SWAYAM / NPTEL`**",
-          "hint": "Free national MOOCs."
+          "answer": "**Correct Answer: (a) Server-Side Re-Validation**",
+          "hint": "Trusted backend guard."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **G2C Model** vulnerabilities in `Diagnostic Lab Network` transactions:\n(a) Apply Government-to-Citizen municipal property tax & birth registration online\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **ER Diagram Mapping** vulnerabilities in `Diagnostic Lab Network` transactions:\n(a) Apply Translating entities and foreign keys visually into normalized tables\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — G2C Model: Government-to-Citizen municipal property tax & birth registration online.",
-          "hint": "Govt <-> Citizen."
+          "answer": "**Correct Answer: (a)** — ER Diagram Mapping: Translating entities and foreign keys visually into normalized tables.",
+          "hint": "Database blueprint."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Diagnostic Lab Network` live website (Set 26): where does MySQL `TEST_PANEL` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **Phishing Attack** when deployed cleanly on an online `Diagnostic Lab Network` checkout site:\n(a) Spoofed look-alike login links stealing user credentials & OTPs\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **`india.gov.in`** when deployed cleanly on an online `Diagnostic Lab Network` checkout site:\n(a) Official single-window National Portal of India\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Spoofed look-alike login links stealing user credentials & OTPs**",
-          "hint": "Fake credential lure."
+          "answer": "**Correct Answer: (a) Official single-window National Portal of India**",
+          "hint": "National Portal."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Diagnostic Lab Network` portals?",
@@ -223,16 +223,16 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Diagnostic Lab Network` WIL internship practice (Set 26), which DMA/Project term matches: *Testing portal inside 1 branch/wing before full nationwide launch*?\n(a) Verification Pilot Rollout\n(b) Gantt Chart\n(c) Incident vs Service Request\n(d) Array Bubble Sort",
+          "q": "i) In `Diagnostic Lab Network` WIL internship practice (Set 26), which DMA/Project term matches: *Testing portal inside 1 branch/wing before full nationwide launch*?\n(a) Verification Pilot Rollout\n(b) MTTR (Mean Time to Resolve)\n(c) User Training Manual\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Verification Pilot Rollout**",
           "hint": "Contained low-risk launch."
         },
         {
-          "q": "ii) When managing `Diagnostic Lab Network` helpdesk queues, applying **Gantt Chart** achieves:\n(a) Horizontal timeline bar visual tracking tasks, overlap & milestones\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "q": "ii) When managing `Diagnostic Lab Network` helpdesk queues, applying **MTTR (Mean Time to Resolve)** achieves:\n(a) Average elapsed minutes from ticket creation to verified user closure\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Horizontal timeline bar visual tracking tasks, overlap & milestones**",
-          "hint": "Schedule bar chart."
+          "answer": "**Correct Answer: (a) Average elapsed minutes from ticket creation to verified user closure**",
+          "hint": "Helpdesk speed metric."
         },
         {
           "q": "iii) Evaluate Java ternary output for `Diagnostic Lab Network` triage: `int score = (35 > 6) ? (35 - 6) : (35 + 6);`\n(a) `29`\n(b) `41`\n(c) `0`\n(d) `4`",
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Incident vs Service Request**:\n(a) Broken service error (`Crash!`) vs routine planned request (`New account`)\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **User Training Manual**:\n(a) Illustrated step-by-step SOP helping non-IT operators adopt new screens\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Broken service error (`Crash!`) vs routine planned request (`New account`)**",
-          "hint": "Outage vs standard setup."
+          "answer": "**Correct Answer: (a) Illustrated step-by-step SOP helping non-IT operators adopt new screens**",
+          "hint": "End-user onboarding guide."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Diagnostic Lab Network` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Diagnostic Lab Network` validation (Set 26), state exact output of `Character.isDigit('5')` and `Character.isLetter('f')`.",
+          "q": "vii) In `Diagnostic Lab Network` validation (Set 26), state exact output of `Character.isDigit('5')` and `Character.isLetter('Z')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Diagnostic Lab Network] Explain **5 Rs of Green IT** and give ONE workplace advantage related to **Courteousness (7 Cs)**.",
+          "q": "6. [Employability – Diagnostic Lab Network] Explain **5 Rs of Green IT** and give ONE workplace advantage related to **Calc Goal Seek**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **5 Rs of Green IT:** Refuse, Reduce, Reuse, Repurpose, and Recycle electronics.\n- **Courteousness (7 Cs) Benefit:** Supports `polite, non-blaming helpdesk tone soothing upset users` cleanly inside helpdesk & team collaboration.",
-          "hint": "E-waste hierarchy. + Respectful tone."
+          "answer": "**Model Answer:**\n- **5 Rs of Green IT:** Refuse, Reduce, Reuse, Repurpose, and Recycle electronics.\n- **Calc Goal Seek Benefit:** Supports `back-solving required input values to reach a fixed target metric` cleanly inside helpdesk & team collaboration.",
+          "hint": "E-waste hierarchy. + Reverse formula solver."
         },
         {
           "q": "7. Rewrite this `Diagnostic Lab Network` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_26 = 2;\nString tier = \"\";\nif (code_26 == 1) tier = \"Express\";\nelse if (code_26 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -328,10 +328,10 @@
           "hint": "Count characters (`8`); letters cause NumberFormatException."
         },
         {
-          "q": "15. [WIL / DMA – Diagnostic Lab Network] Explain **Work-Integrated Learning (WIL)** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "q": "15. [WIL / DMA – Diagnostic Lab Network] Explain **MoM (Minutes of Meeting)** cleanly and verify how it improves delivery reliability in capstone projects.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Work-Integrated Learning (WIL):** Integrating formal classroom theory with real industry helpdesk/project experience.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
-          "hint": "Study + Workplace."
+          "answer": "**Model Answer:**\n- **MoM (Minutes of Meeting):** Concise written record of stakeholder decisions, owners, and deadlines.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Accountability transcript."
         }
       ]
     },
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_26 & txtRate_26, multiply by 0.85 if rbPriority selected, add ₹150 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Spy Number Verification (Set 26)]\nWrite a Java program checking if an input serial number (`e.g. 1124`) is a **Spy Number** (sum of digits equals product of digits).",
+          "q": "17. [Java Programming – Binary Search on Sorted IDs (Set 26)]\nWrite a Java program for **Diagnostic Lab Network** storing 7 sorted IDs `{125, 137, 150, 165, 183, 197, 215}` and finding a user-entered target via manual **Binary Search**.",
           "marks": 4,
-          "answer": "```java\nimport java.util.Scanner;\npublic class SpyCheckSet26 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), s = 0, p = 1;\n        while (n > 0) { int d = n % 10; s += d; p *= d; n /= 10; }\n        System.out.println(s == p ? \"Spy Number\" : \"Not Spy\");\n        sc.close();\n    }\n}\n```",
-          "hint": "Compare digit sum s against digit product p."
+          "answer": "```java\nimport java.util.Scanner;\npublic class SearchSet26 {\n    public static void main(String[] args) {\n        int[] ids = {125, 137, 150, 165, 183, 197, 215};\n        Scanner sc = new Scanner(System.in);\n        int key = sc.nextInt(), low = 0, high = ids.length - 1, pos = -1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (ids[mid] == key) { pos = mid; break; }\n            else if (ids[mid] < key) low = mid + 1;\n            else high = mid - 1;\n        }\n        System.out.println(pos >= 0 ? \"Index: \" + pos : \"Not Found\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Maintain low, high, mid binary search pointers."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Diagnostic Lab Network]\n(a) Write a Java class `FeeCompute_26` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 45, 60}` using `Arrays.sort()` and locating `45` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Diagnostic Lab Network]\n(a) Write a Java class `FeeCompute_26` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 125, 60}` using `Arrays.sort()` and locating `125` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_26 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 45, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 45);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_26 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 125, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 125);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

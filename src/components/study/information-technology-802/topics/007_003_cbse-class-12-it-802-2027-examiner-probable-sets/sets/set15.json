@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Railway Parcel Express` workplace training (Set 15), which Employability concept best matches: *\"Positive motivating pressure sharpening focus before exam day\"*?\n(a) Eustress\n(b) Calc Freeze Panes\n(c) 5 Rs of Green IT\n(d) Conciseness (7 Cs)",
+          "q": "i) In `Railway Parcel Express` workplace training (Set 15), which Employability concept best matches: *\"Positive motivating pressure sharpening focus before exam day\"*?\n(a) Eustress\n(b) Calc Freeze Panes\n(c) 5 Rs of Green IT\n(d) Self-Awareness (Self-Mgt)",
           "marks": 1,
           "answer": "**Correct Answer: (a) Eustress**",
           "hint": "Helpful energy boost."
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 15): \"Conciseness (7 Cs) directly focuses on: Delivering crisp exact solutions without unnecessary filler text.\"",
+          "q": "vi) State whether True or False (Set 15): \"Self-Awareness (Self-Mgt) directly focuses on: Identifying personal technical blind spots to seek timely peer review.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Clear brief message."
+          "hint": "Reflective insight."
         }
       ]
     },
@@ -172,7 +172,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 15 – Railway Parcel Express), which service/concept aligns with: *Inter-departmental government data sync (Tax <-> Transport)*?\n(a) G2G Model\n(b) Browser Cookie\n(c) `UMANG` App\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 15 – Railway Parcel Express), which service/concept aligns with: *Inter-departmental government data sync (Tax <-> Transport)*?\n(a) G2G Model\n(b) Browser Cookie\n(c) HTTP Status 404 vs 500\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) G2G Model**",
           "hint": "Govt <-> Govt."
@@ -184,10 +184,10 @@
           "hint": "Stateless HTTP memory."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`UMANG` App** vulnerabilities in `Railway Parcel Express` transactions:\n(a) Apply Unified citizen mobile super-app combining EPFO, Passport & PAN services\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **HTTP Status 404 vs 500** vulnerabilities in `Railway Parcel Express` transactions:\n(a) Apply Missing route Not Found (`404`) versus unhandled server crash (`500`)\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `UMANG` App: Unified citizen mobile super-app combining EPFO, Passport & PAN services.",
-          "hint": "Unified e-Gov mobile."
+          "answer": "**Correct Answer: (a)** — HTTP Status 404 vs 500: Missing route Not Found (`404`) versus unhandled server crash (`500`).",
+          "hint": "Client missing vs Server error."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Railway Parcel Express` live website (Set 15): where does MySQL `TRAIN_COACH` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`mygov.in`** when deployed cleanly on an online `Railway Parcel Express` checkout site:\n(a) Citizen policy participation and contest portal in India\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Password Salt + Hashing** when deployed cleanly on an online `Railway Parcel Express` checkout site:\n(a) Storing one-way cryptographic password digests rather than plain text\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Citizen policy participation and contest portal in India**",
-          "hint": "Citizen engagement."
+          "answer": "**Correct Answer: (a) Storing one-way cryptographic password digests rather than plain text**",
+          "hint": "Credential storage safety."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Railway Parcel Express` portals?",
@@ -223,7 +223,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Railway Parcel Express` WIL internship practice (Set 15), which DMA/Project term matches: *Engaging sponsors, end users & IT staff impacted by project outcomes*?\n(a) Stakeholder Management\n(b) Remote Support Privacy\n(c) Scope Creep\n(d) Array Bubble Sort",
+          "q": "i) In `Railway Parcel Express` WIL internship practice (Set 15), which DMA/Project term matches: *Engaging sponsors, end users & IT staff impacted by project outcomes*?\n(a) Stakeholder Management\n(b) Remote Support Privacy\n(c) Severity vs Priority\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Stakeholder Management**",
           "hint": "Key project people."
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Scope Creep**:\n(a) Unapproved feature additions slipping into projects without extending time/budget\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Severity vs Priority**:\n(a) Technical crash impact (`Severity`) versus business urgency order (`Priority`)\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Unapproved feature additions slipping into projects without extending time/budget**",
-          "hint": "Uncontrolled expansion."
+          "answer": "**Correct Answer: (a) Technical crash impact (`Severity`) versus business urgency order (`Priority`)**",
+          "hint": "Impact vs urgency."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Railway Parcel Express` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -355,9 +355,9 @@
           "hint": "Linear pass counting exact matches."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Railway Parcel Express]\n(a) Write a Java class `FeeCompute_15` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 34, 60}` using `Arrays.sort()` and locating `34` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Railway Parcel Express]\n(a) Write a Java class `FeeCompute_15` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 114, 60}` using `Arrays.sort()` and locating `114` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_15 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 34, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 34);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_15 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 114, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 114);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

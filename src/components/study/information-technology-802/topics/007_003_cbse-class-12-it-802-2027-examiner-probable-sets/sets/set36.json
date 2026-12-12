@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-PROB-SET-36",
+  "title": "CBSE Class XII IT (802) 2027 Examiner Probable Set 36 – Metro Feeder Rail",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "2027 Examiner PYQ-Trend Prediction (G2C Smart Card Portals + Switch-Case Tier Routing + Equi-Join SUM (2027 Trend Predictor)) | Syllabus: CBSE Class XII IT (802) Skill Education (RDBMS MySQL, Web Applications, Core Java & Swing GUI, WIL / DMA)",
+  "instructions": [
+    "Please read all instructions carefully before attempting this 2027 Examiner Probable Examination Set.",
+    "This paper consists of 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java/Swing/WIL Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Trend Set 36)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Metro Feeder Rail` workplace training (Set 36), which Employability concept best matches: *\"Identifying personal technical blind spots to seek timely peer review\"*?\n(a) Self-Awareness (Self-Mgt)\n(b) Business Feasibility Plan\n(c) SMART Goal – Measurable\n(d) Completeness (7 Cs)",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Self-Awareness (Self-Mgt)**",
+          "hint": "Reflective insight."
+        },
+        {
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Metro Feeder Rail` ticket `#436` applying **Business Feasibility Plan**. Which practice aligns cleanly?\n(a) Documenting revenue projections, break-even cost & user demand pre-launch\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Documenting revenue projections, break-even cost & user demand pre-launch**",
+          "hint": "Startup viability blueprint."
+        },
+        {
+          "q": "iii) Identify the **FALSE** statement regarding **SMART Goal – Measurable** in Set 36:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `quantifying targets numerically (`close 95% tickets under 4 hours`)` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "marks": 1,
+          "answer": "**Correct Answer: (b)** — SMART Goal – Measurable actively implements (`Quantifying targets numerically (`Close 95% tickets under 4 hours`)`) rather than avoiding it!",
+          "hint": "Recall definition of SMART Goal – Measurable."
+        },
+        {
+          "q": "iv) Look at the spreadsheet audit cell `D40` inside `Metro Feeder Rail` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `100`** (`SUM()` cleanly ignores text cells like `'NA'`).",
+          "hint": "Calc SUM ignores text values in range."
+        },
+        {
+          "q": "v) Which Indian Green IT habit cuts monitor standby waste during overnight `Metro Feeder Rail` shifts?\n(a) Enabling automated OS Sleep/Power-off policy\n(b) Leaving high-brightness CRT monitors running 24x7\n(c) Printing duplicate single-sided draft PDFs\n(d) Dumping dead batteries in wet municipal garbage",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Enabling automated OS Sleep/Power-off policy**",
+          "hint": "Power conservation in Green Skills."
+        },
+        {
+          "q": "vi) State whether True or False (Set 36): \"Completeness (7 Cs) directly focuses on: Including Ticket ID, exact timestamps, and next action in replies.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**",
+          "hint": "Zero omitted facts."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (Set 36)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If `FEEDER_LOOP` in Set 36 holds `7` attributes and `200` tuples, what are its **Degree** and **Cardinality**?\n(a) Degree = 7, Cardinality = 200\n(b) Degree = 200, Cardinality = 7\n(c) Degree = 207, Cardinality = 200\n(d) Degree = 7, Cardinality = 7",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Degree = 7, Cardinality = 200**",
+          "hint": "Degree = columns; Cardinality = rows."
+        },
+        {
+          "q": "ii) In MySQL table `TRIP_TALLY`, what largest positive value fits column `Charge DECIMAL(8, 3)`?\n(a) `99999.999`\n(b) `99999999.999`\n(c) `99.9`\n(d) `8.3`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `99999.999`** (5 integer digits + 3 decimal places).",
+          "hint": "8 total digits minus 3 decimals = 5 integer digits."
+        },
+        {
+          "q": "iii) Predict exact MySQL output: `SELECT MOD(140, 6);`\n(a) `2`\n(b) `23`\n(c) `3`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (`140 = 6 × 23 + 2`).",
+          "hint": "Integer division remainder."
+        },
+        {
+          "q": "iv) Evaluate MySQL 1-based string function: `SELECT SUBSTR('FEEDER_LOOP', 4, 3);`\n(a) `'DER'`\n(b) `'ER_'`\n(c) `'FEE'`\n(d) `Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'DER'`** (1-based start position `4`, `3` characters).",
+          "hint": "MySQL indexes start at 1."
+        },
+        {
+          "q": "v) Which `LIKE` pattern matches `LoopID` codes starting with `'X'` and strictly `5` characters long?\n(a) `'X____'`\n(b) `'X%'`\n(c) `'____X'`\n(d) `'X*'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'X____'`**",
+          "hint": "1 literal char + 4 underscores."
+        },
+        {
+          "q": "vi) Evaluate MySQL output: `SELECT ROUND(182.59, 1);`\n(a) `182.6`\n(b) `182.59`\n(c) `182.0`\n(d) `183.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `182.6`**",
+          "hint": "Rounds to 1 decimal place cleanly."
+        },
+        {
+          "q": "vii) In `TRIP_TALLY`, why must missing values in `Remarks` be filtered using `Remarks IS NULL` rather than `Remarks = NULL`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NULL` signifies an unknown value; `= NULL` evaluates to `UNKNOWN`, never `TRUE` — only `IS NULL` matches missing cells.",
+          "hint": "Three-valued SQL NULL logic."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, OOP, Strings & Arrays (Set 36)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Evaluate Java integer expression cleanly (`int`): `int v = 84 % 6 + 84 / 6;`\n(a) `14`\n(b) `16`\n(c) `0`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `14`** (`84%6=0`, integer `84/6=14`, sum=`14`).",
+          "hint": "Modulus + truncating integer division."
+        },
+        {
+          "q": "ii) Predict Java console output:\n```java\nint k = 39;\nSystem.out.println(++k + k++);\n```\n(a) `80`\n(b) `79`\n(c) `81`\n(d) `78`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `80`** (`++k` yields `40` + post `k++` reads `40`).",
+          "hint": "Pre-increment then post-increment."
+        },
+        {
+          "q": "iii) State output of `\"Port36X\".substring(2, 5)` in 0-based Java Strings.\n(a) `\"rt3\"`\n(b) `\"rt36\"`\n(c) `\"Por\"`\n(d) `\"Err\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"rt3\"`** (start `2` inclusive to `5` exclusive).",
+          "hint": "0-based end index is exclusive."
+        },
+        {
+          "q": "iv) Predict loop output in `Metro Feeder Rail` trace (Set 36):\n```java\nint total = 0;\nfor (int i = 1; i <= 5; i++) total += (i * 2);\nSystem.out.println(total);\n```\n(a) `30`\n(b) `32`\n(c) `15`\n(d) `10`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `30`**",
+          "hint": "Add 2*i for i = 1..5."
+        },
+        {
+          "q": "v) Given sorted Java array `int[] a = {45, 60, 75, 90};`, what does `Arrays.binarySearch(a, 75)` return?\n(a) `2`\n(b) `3`\n(c) `75`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (0-based index of 3rd element).",
+          "hint": "0-based index location."
+        },
+        {
+          "q": "vi) Which exception triggers when trying to index `a[4]` on that 4-element `Metro Feeder Rail` array (`new int[4]`)?\n(a) `ArrayIndexOutOfBoundsException`\n(b) `NumberFormatException`\n(c) `ArithmeticException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ArrayIndexOutOfBoundsException`**",
+          "hint": "Valid indices stop at length - 1 = 3."
+        },
+        {
+          "q": "vii) Inside `FEEDER_LOOP` Java helper class (Set 36), which keyword links a subclass constructor straight to its parent class constructor?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `super(...)`",
+          "hint": "Calls superclass constructor."
+        },
+        {
+          "q": "viii) In Swing forms for `Metro Feeder Rail`, why place grouped `JRadioButton` controls inside a `ButtonGroup`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Guarantees strictly **mutually exclusive** single selection among linked radio buttons.",
+          "hint": "Only one radio selectable at once."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (Set 36)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In CBSE IT-802 Web portals (Set 36 – Metro Feeder Rail), which service/concept aligns with: *Submitting sensitive login fields cleanly inside POST body instead of URL*?\n(a) Form POST vs GET\n(b) Beta / Pilot Testing\n(c) `parivahan.gov.in`\n(d) HTML `<marquee>` tag",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Form POST vs GET**",
+          "hint": "Hides payload from URL."
+        },
+        {
+          "q": "ii) A developer preparing `Metro Feeder Rail` portal completes *Controlled live release to sample district users before nationwide go-live*. Name this Web concept:\n(a) Beta / Pilot Testing\n(b) Form POST vs GET\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Beta / Pilot Testing**",
+          "hint": "Gradual rollout QA."
+        },
+        {
+          "q": "iii) Identify which cyber safeguard prevents **`parivahan.gov.in`** vulnerabilities in `Metro Feeder Rail` transactions:\n(a) Apply Official Ministry portal managing Driving Licences and Vehicle RC\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** — `parivahan.gov.in`: Official Ministry portal managing Driving Licences and Vehicle RC.",
+          "hint": "Transport e-Gov."
+        },
+        {
+          "q": "iv) Compare Front-End vs Back-End inside `Metro Feeder Rail` live website (Set 36): where does MySQL `FEEDER_LOOP` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Back-End Server Tier**",
+          "hint": "Persistent databases live on backend servers."
+        },
+        {
+          "q": "v) Identify the role of **`ncs.gov.in`** when deployed cleanly on an online `Metro Feeder Rail` checkout site:\n(a) National Career Service employment & internship matching portal\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) National Career Service employment & internship matching portal**",
+          "hint": "Career portal."
+        },
+        {
+          "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Metro Feeder Rail` portals?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Attackers on open shared Wi-Fi can sniff unencrypted traffic or perform Man-in-the-Middle session hijacking.",
+          "hint": "Public open Wi-Fi eavesdropping risk."
+        },
+        {
+          "q": "vii) Name the web protocol shown by `https://` ensuring encrypted SSL/TLS transfer for `Metro Feeder Rail` logins.",
+          "marks": 1,
+          "answer": "**Correct Answer:** HTTPS (HyperText Transfer Protocol Secure).",
+          "hint": "S = Secure via TLS/SSL."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL/DMA) & Mixed (Set 36)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Metro Feeder Rail` WIL internship practice (Set 36), which DMA/Project term matches: *Pre-release mirror environment testing patches safely before live traffic*?\n(a) Staging vs Production Server\n(b) Kanban Work-In-Progress Limit\n(c) Project Charter\n(d) Array Bubble Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Staging vs Production Server**",
+          "hint": "Isolated test mirror."
+        },
+        {
+          "q": "ii) When managing `Metro Feeder Rail` helpdesk queues, applying **Kanban Work-In-Progress Limit** achieves:\n(a) Capping active concurrent tasks so team finishes work before starting new work\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Capping active concurrent tasks so team finishes work before starting new work**",
+          "hint": "Prevents context switching."
+        },
+        {
+          "q": "iii) Evaluate Java ternary output for `Metro Feeder Rail` triage: `int score = (45 > 8) ? (45 - 8) : (45 + 8);`\n(a) `37`\n(b) `53`\n(c) `0`\n(d) `4`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `37`** (`45 > 8` is true -> subtracts `45 - 8`).",
+          "hint": "True takes left expression after ?."
+        },
+        {
+          "q": "iv) What MySQL command resets ALL tuples in temporary staging table `TMP_TRIP_TALLY` quickly via DDL while retaining columns?\n(a) `TRUNCATE TABLE TMP_TRIP_TALLY;`\n(b) `DROP DATABASE METR;`\n(c) `SELECT * FROM TMP_TRIP_TALLY;`\n(d) `ALTER TABLE DROP PK;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `TRUNCATE TABLE TMP_TRIP_TALLY;`**",
+          "hint": "Truncate wipes rows while preserving schema."
+        },
+        {
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Project Charter**:\n(a) Formal initiating document authorizing scope, budget & project lead\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Formal initiating document authorizing scope, budget & project lead**",
+          "hint": "Official kickoff doc."
+        },
+        {
+          "q": "vi) Which JVM runtime flag MUST developers pass when launching `Metro Feeder Rail` tests (`java ____ AuditApp`) to activate `assert` statements?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `-ea` (or `-enableassertions`).",
+          "hint": "Enable Assertions flag."
+        },
+        {
+          "q": "vii) In `Metro Feeder Rail` validation (Set 36), state exact output of `Character.isDigit('5')` and `Character.isLetter('j')`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` and `true` respectively.",
+          "hint": "Digit char is numeric; alphabetic char is letter."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (Set 36)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability – Metro Feeder Rail] Explain **Calc AutoFilter** and give ONE workplace advantage related to **Certified E-Waste Recycler**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Calc AutoFilter:** Displaying subset rows matching a chosen category without deleting rows.\n- **Certified E-Waste Recycler Benefit:** Supports `handing retired monitors cleanly to cpcb-authorized dismantling agencies` cleanly inside helpdesk & team collaboration.",
+          "hint": "Non-destructive row filter. + Safe electronics disposal."
+        },
+        {
+          "q": "7. Rewrite this `Metro Feeder Rail` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_36 = 3;\nString tier = \"\";\nif (code_36 == 1) tier = \"Express\";\nelse if (code_36 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
+          "marks": 2,
+          "answer": "```java\nint code_36 = 3;\nString tier = \"\";\nswitch (code_36) {\n    case 1: tier = \"Express\"; break;\n    case 2: tier = \"Standard\"; break;\n    default: tier = \"Economy\";\n}\n```",
+          "hint": "Switch on code variable with explicit break statements."
+        },
+        {
+          "q": "8. [MySQL RDBMS – `FEEDER_LOOP`] Differentiate between **Primary Key** (`LoopID`) and **Foreign Key** (`LoopID` in `TRIP_TALLY`) with one rule each.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Primary Key (`FEEDER_LOOP.LoopID`):** Uniquely identifies parent rows cleanly without duplicates or `NULL` (**Entity Integrity**).\n- **Foreign Key (`TRIP_TALLY.LoopID`):** Links child tuples back to parent `FEEDER_LOOP` guaranteeing no orphan references exist (**Referential Integrity**).",
+          "hint": "Entity uniqueness vs parent-child referential link."
+        },
+        {
+          "q": "9. [MySQL DDL – Metro Feeder Rail] Write SQL queries to: (a) Create database `DB_FEED_36` and select it; (b) Add `AuditNote VARCHAR(30) NOT NULL` to `FEEDER_LOOP`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE DATABASE DB_FEED_36;\nUSE DB_FEED_36;\nALTER TABLE FEEDER_LOOP ADD AuditNote VARCHAR(30) NOT NULL;\n```",
+          "hint": "CREATE DATABASE + USE + ALTER TABLE ... ADD."
+        },
+        {
+          "q": "10. Trace and print exact Java console output (Set 36):\n```java\nint tot = 0;\nfor (int x = 4; x <= 16; x += 2) {\n    if (x == 6) continue;\n    tot += (x * 2);\n}\nSystem.out.println(\"Res=\" + tot);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Res=128`\n**Trace:** Loops `4..16` step `2`, skipping `x = 6` via `continue`, summing `x * 2` cleanly to `128`.",
+          "hint": "Skip x = 6; accumulate remaining 2*x."
+        },
+        {
+          "q": "11. [Employability Green Skills] Give TWO concrete ways `Metro Feeder Rail` offices practice **E-Waste & Energy Sustainability**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Route obsolete IT terminals exclusively through government-certified e-waste recyclers instead of landfills.\n2. Enforce duplex (2-sided) printing & automated monitor sleep timers cleanly.",
+          "hint": "Certified e-waste disposal + sleep/duplex savings."
+        },
+        {
+          "q": "12. [Web Apps – Metro Feeder Rail] Explain **Password Salt + Hashing** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Password Salt + Hashing:** Storing one-way cryptographic password digests rather than plain text.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `FEEDER_LOOP` data per request.",
+          "hint": "Credential storage safety."
+        },
+        {
+          "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `TRIP_TALLY` column `Amount` (`SUM(Amount)` vs single-row filter).",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** prior to grouping (`SELECT * FROM TRIP_TALLY WHERE Amount > 500;`).\n- **`HAVING`:** Filters **grouped summary sets** post-`GROUP BY` (`SELECT LoopID, SUM(Amount) FROM TRIP_TALLY GROUP BY LoopID HAVING SUM(Amount) > 1500;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "14. [Java Exceptions & Strings] Compute `\"FEEDE_36\".length()` and explain why `Integer.parseInt(\"FEEDE_36\")` throws `NumberFormatException`.",
+          "marks": 2,
+          "answer": "**Length Output:** `8`\n**Explanation:** Non-digit letters in `\"FEEDE_36\"` cannot parse into an integer primitive, throwing `NumberFormatException` unless caught inside `try-catch`.",
+          "hint": "Count characters (`8`); letters cause NumberFormatException."
+        },
+        {
+          "q": "15. [WIL / DMA – Metro Feeder Rail] Explain **Checklist Handover Sign-Off** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Checklist Handover Sign-Off:** Formal stakeholder signature confirming acceptance of production deliverables.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Closure confirmation."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Swing GUI, Programming & WIL Case (Set 36)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Metro Feeder Rail Portal (2027 Probable)]\nWrite the Java Swing event handler `btnProcessActionPerformed` for the **Metro Feeder Rail** billing window:\n- Text fields: `txtUnits_36` (`int` quantity/units) and `txtRate_36` (`double` unit charge; default ₹350)\n- RadioButtons (inside ButtonGroup): `rbPriority_36` (20% Member Concession), `rbStandard_36` (Standard)\n- CheckBox: `chkServiceAddon_36` (Adds flat ₹150 digital processing pack)\n- Compute net bill cleanly inside `txtTotal_36` using `try-catch` (`NumberFormatException`) and negative-value `JOptionPane` guard.",
+          "marks": 4,
+          "answer": "**Model Java Swing Event Handler:**\n```java\nprivate void btnProcessActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int units = Integer.parseInt(txtUnits_36.getText().trim());\n        double unitRate = Double.parseDouble(txtRate_36.getText().trim());\n        if (units <= 0 || unitRate < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Enter positive units and non-negative rate!\", \"Validation Error\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n        double total = units * unitRate;\n        if (rbPriority_36.isSelected()) total *= 0.8;\n        if (chkServiceAddon_36.isSelected()) total += 150.0;\n        txtTotal_36.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid numbers only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse txtUnits_36 & txtRate_36, multiply by 0.8 if rbPriority selected, add ₹150 if add-on checked."
+        },
+        {
+          "q": "17. [Java Programming – Spy Number Verification (Set 36)]\nWrite a Java program checking if an input serial number (`e.g. 1124`) is a **Spy Number** (sum of digits equals product of digits).",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class SpyCheckSet36 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), s = 0, p = 1;\n        while (n > 0) { int d = n % 10; s += d; p *= d; n /= 10; }\n        System.out.println(s == p ? \"Spy Number\" : \"Not Spy\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Compare digit sum s against digit product p."
+        },
+        {
+          "q": "18. [OOP Overloading & Arrays Utility – Metro Feeder Rail]\n(a) Write a Java class `FeeCompute_36` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 135, 60}` using `Arrays.sort()` and locating `135` using `Arrays.binarySearch()`.",
+          "marks": 4,
+          "answer": "**(a)**\n```java\npublic class FeeCompute_36 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 135, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 135);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
+        },
+        {
+          "q": "19. [OOP Inheritance & Super Constructor – Metro Feeder Rail]\nDefine superclass `BaseService_36` (`protected String code;` initialized via constructor + `summary()`), and subclass `ExpressService_36` calling `super(code)`, adding `double surcharge`, and overriding `summary()`. Verify polymorphism in `main()`.",
+          "marks": 4,
+          "answer": "```java\nclass BaseService_36 {\n    protected String code;\n    public BaseService_36(String code) { this.code = code; }\n    public void summary() { System.out.println(\"Service Code: \" + code); }\n}\npublic class ExpressService_36 extends BaseService_36 {\n    private double surcharge;\n    public ExpressService_36(String c, double s) { super(c); this.surcharge = s; }\n    @Override public void summary() {\n        super.summary();\n        System.out.println(\"Priority Surcharge: ₹ \" + surcharge);\n    }\n    public static void main(String[] args) { new ExpressService_36(\"EXP-36\", 250).summary(); }\n}\n```",
+          "hint": "super(code) must be statement 1 inside child constructor; annotate @Override."
+        },
+        {
+          "q": "20. [WIL Project Governance & Web Safety – Metro Feeder Rail (2027 Trend)]\nA Class XII IT-802 WIL squad builds an online **Metro Feeder Rail** management portal:\n(a) Explain clearly how **Project Charter**, **Gantt Chart**, and **Scope Creep** apply to their rollout.\n(b) State TWO web security controls protecting live user forms (preventing SQL Injection & Credential Theft).",
+          "marks": 4,
+          "answer": "**(a) Project Management Applied to Metro Feeder Rail:**\n1. **Project Charter:** Formal kickoff document defining scope limits, milestones, and sponsor approval.\n2. **Gantt Chart:** Timeline bar schedule displaying overlapping DB schema, Java coding, and UAT weeks.\n3. **Scope Creep:** Risk of unapproved extra modules breaking the fixed deadline & budget.\n\n**(b) Two Mandatory Web Security Controls:** Enforce **HTTPS (SSL/TLS)** + 2FA OTP login against phishing/sniffing, and sanitize DB inputs via parameterized PreparedStatements against **SQL Injection**.",
+          "hint": "Define Charter, Gantt, Scope Creep + HTTPS/2FA + SQL Injection sanitization."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table MySQL Case Study (Metro Feeder Rail)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions on the two related tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `FEEDER_LOOP`:\n| LoopID | Name | Corridor | FlatFare |\n| :--- | :--- | :--- | :--- |\n| FL1 | Dakshineswar-A | North | 20 |\n| FL2 | SectorV-Loop | East | 25 |\n| FL3 | Esplanade-Ring | Central | 15 |\n| FL4 | Garia-South | South | 20 |\n\nTable `TRIP_TALLY`:\n| TallyID | LoopID | StationName | Amount |\n| :--- | :--- | :--- | :--- |\n| TT1 | FL1 | Baranagar | 4200 |\n| TT2 | FL2 | SaltLake | 5800 |\n| TT3 | FL1 | Noapara | 3900 |\n| TT4 | FL4 | Tollygunge | 4600 |\n\ni) Display all records from `FEEDER_LOOP` where `Corridor = 'North'` ordered descending by `FlatFare`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM FEEDER_LOOP WHERE Corridor = 'North' ORDER BY FlatFare DESC;\n```",
+          "hint": "WHERE Corridor + ORDER BY FlatFare DESC."
+        },
+        {
+          "q": "ii) Display total `SUM(Amount)` and `AVG(Amount)` across all rows in `TRIP_TALLY`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Amount), AVG(Amount) FROM TRIP_TALLY;\n```\n*(SUM = `18500`, AVG = `4625.0`.)*",
+          "hint": "SUM = 18500, AVG = 4625.0."
+        },
+        {
+          "q": "iii) Perform an Equi-Join to show `TallyID`, `Name`, and `Amount` specifically where `StationName = 'Baranagar'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT C.TallyID, P.Name, C.Amount\nFROM TRIP_TALLY C, FEEDER_LOOP P\nWHERE C.LoopID = P.LoopID AND C.StationName = 'Baranagar';\n```",
+          "hint": "Equi-join on LoopID + filter StationName."
+        },
+        {
+          "q": "iv) Display the count of transactions grouped per `LoopID` from `TRIP_TALLY`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT LoopID, COUNT(*) FROM TRIP_TALLY GROUP BY LoopID;\n```",
+          "hint": "Use GROUP BY LoopID."
+        },
+        {
+          "q": "v) Write SQL adding a column `Remarks_36 VARCHAR(40)` to `FEEDER_LOOP`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE FEEDER_LOOP ADD Remarks_36 VARCHAR(40);\n```",
+          "hint": "ALTER TABLE ... ADD ..."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT Corridor) FROM FEEDER_LOOP;` and identify the Foreign Key of `TRIP_TALLY`.",
+          "marks": 1,
+          "answer": "**Output:** `4` distinct values | **Foreign Key of `TRIP_TALLY`:** `LoopID` referencing `FEEDER_LOOP(LoopID)`.",
+          "hint": "Distinct groups = 4; Foreign key = LoopID."
+        }
+      ]
+    }
+  ]
+}

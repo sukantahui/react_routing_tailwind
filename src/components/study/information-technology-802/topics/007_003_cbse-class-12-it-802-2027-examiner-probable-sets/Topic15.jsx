@@ -7,7 +7,7 @@ export default function Topic15() {
     <ProbableSetView
       paperData={paperData}
       setNumber={16}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"WIL Internship Governance + Assert validation + Primary vs Candidate Key (Tested 2017, 2019, 2022, 2026)"}
     />
   );

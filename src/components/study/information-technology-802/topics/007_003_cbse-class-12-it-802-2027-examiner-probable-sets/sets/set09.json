@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **`parivahan.gov.in`** when deployed cleanly on an online `Cloud Hosting Tier` checkout site:\n(a) Official Ministry portal managing Driving Licences and Vehicle RC\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **HTML5 Client Validation** when deployed cleanly on an online `Cloud Hosting Tier` checkout site:\n(a) Checking `required` and `type=\"email\"` in browser before form submit\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Official Ministry portal managing Driving Licences and Vehicle RC**",
-          "hint": "Transport e-Gov."
+          "answer": "**Correct Answer: (a) Checking `required` and `type=\"email\"` in browser before form submit**",
+          "hint": "Pre-submit UI check."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Cloud Hosting Tier` portals?",
@@ -355,9 +355,9 @@
           "hint": "Euclidean modulo step (a, b) -> (b, a % b)."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Cloud Hosting Tier]\n(a) Write a Java class `FeeCompute_9` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 28, 60}` using `Arrays.sort()` and locating `28` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Cloud Hosting Tier]\n(a) Write a Java class `FeeCompute_9` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 108, 60}` using `Arrays.sort()` and locating `108` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_9 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 28, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 28);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_9 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 108, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 108);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

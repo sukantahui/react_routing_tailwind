@@ -7,7 +7,7 @@ export default function Topic7() {
     <ProbableSetView
       paperData={paperData}
       setNumber={8}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"E-Governance G2C/G2B portals + Loop conversion do-while/for + NOT NULL constraints (Tested 2017, 2021, 2024)"}
     />
   );

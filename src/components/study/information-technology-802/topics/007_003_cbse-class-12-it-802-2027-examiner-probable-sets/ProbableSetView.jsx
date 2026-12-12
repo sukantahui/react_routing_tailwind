@@ -9,9 +9,9 @@ const ORGANIZATION_DETAILS = {
 
 /**
  * Shared viewer for CBSE Class XII Information Technology (Code 802)
- * 30 Examiner Probable Question Sets for 2027 Board Exam (Predicted from 2017–2026 PYQ Trends).
+ * 50 Examiner Probable Question Sets for 2027 Board Exam (Predicted from 2017–2026 PYQ Trends).
  */
-const ProbableSetView = ({ paperData, setNumber = 1, totalSets = 30, pyqBasis = '' }) => {
+const ProbableSetView = ({ paperData, setNumber = 1, totalSets = 50, pyqBasis = '' }) => {
   return (
     <div className="container mx-auto py-6 px-2 sm:px-4 max-w-5xl space-y-4">
       <div className="max-w-4xl mx-auto flex flex-col gap-2 px-4 py-3 rounded-xl bg-slate-900/90 border border-indigo-500/30 text-xs text-slate-300 no-print">

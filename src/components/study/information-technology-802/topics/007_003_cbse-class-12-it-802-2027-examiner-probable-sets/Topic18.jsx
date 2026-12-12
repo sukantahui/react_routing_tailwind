@@ -7,7 +7,7 @@ export default function Topic18() {
     <ProbableSetView
       paperData={paperData}
       setNumber={19}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"UPI/HTTPS safety + Java Thread priority & sleep + GROUP BY HAVING sum (Tested 2019, 2022, 2025, 2026)"}
     />
   );

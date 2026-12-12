@@ -7,7 +7,7 @@ export default function Topic6() {
     <ProbableSetView
       paperData={paperData}
       setNumber={7}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"Green Skills EV IT + StringBuffer reverse + MySQL LIKE pattern queries (Tested 2019, 2022, 2025, 2026)"}
     />
   );

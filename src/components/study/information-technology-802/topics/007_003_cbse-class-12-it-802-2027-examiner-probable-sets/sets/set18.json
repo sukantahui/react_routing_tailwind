@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Wholesale Book Mart` workplace training (Set 18), which Employability concept best matches: *\"Sorting Important/Urgent duties before trivial crises build up\"*?\n(a) Eisenhower Priority Matrix\n(b) PM MUDRA Yojana (PMMY)\n(c) Semantic Barrier\n(d) Assertive Style",
+          "q": "i) In `Wholesale Book Mart` workplace training (Set 18), which Employability concept best matches: *\"Sorting Important/Urgent duties before trivial crises build up\"*?\n(a) Eisenhower Priority Matrix\n(b) PM MUDRA Yojana (PMMY)\n(c) Cultural Communication Barrier\n(d) Calc AutoFilter",
           "marks": 1,
           "answer": "**Correct Answer: (a) Eisenhower Priority Matrix**",
           "hint": "Urgent vs Important."
@@ -31,10 +31,10 @@
           "hint": "Small business credit."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Semantic Barrier** in Set 18:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `misunderstanding caused by technical jargon or double-meaning words` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Cultural Communication Barrier** in Set 18:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `dialect or cultural norms distorting ticket escalation intent` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Semantic Barrier actively implements (`Misunderstanding caused by technical jargon or double-meaning words`) rather than avoiding it!",
-          "hint": "Recall definition of Semantic Barrier."
+          "answer": "**Correct Answer: (b)** — Cultural Communication Barrier actively implements (`Dialect or cultural norms distorting ticket escalation intent`) rather than avoiding it!",
+          "hint": "Recall definition of Cultural Communication Barrier."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D22` inside `Wholesale Book Mart` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 18): \"Assertive Style directly focuses on: Expressing honest viewpoints respectfully without aggression or silence.\"",
+          "q": "vi) State whether True or False (Set 18): \"Calc AutoFilter directly focuses on: Displaying subset rows matching a chosen category without deleting rows.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Balanced confidence."
+          "hint": "Non-destructive row filter."
         }
       ]
     },
@@ -172,7 +172,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 18 – Wholesale Book Mart), which service/concept aligns with: *Peer resale platforms (`olx.in`) connecting individual citizens*?\n(a) C2C E-Commerce\n(b) Stage 1: Requirements\n(c) `irctc.co.in`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 18 – Wholesale Book Mart), which service/concept aligns with: *Peer resale platforms (`olx.in`) connecting individual citizens*?\n(a) C2C E-Commerce\n(b) Stage 1: Requirements\n(c) Form POST vs GET\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) C2C E-Commerce**",
           "hint": "Consumer <-> Consumer."
@@ -184,10 +184,10 @@
           "hint": "Stage 1 SDLC."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`irctc.co.in`** vulnerabilities in `Wholesale Book Mart` transactions:\n(a) Apply Official portal operating Indian Railways passenger ticket reservations\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **Form POST vs GET** vulnerabilities in `Wholesale Book Mart` transactions:\n(a) Apply Submitting sensitive login fields cleanly inside POST body instead of URL\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `irctc.co.in`: Official portal operating Indian Railways passenger ticket reservations.",
-          "hint": "Rail e-Ticketing."
+          "answer": "**Correct Answer: (a)** — Form POST vs GET: Submitting sensitive login fields cleanly inside POST body instead of URL.",
+          "hint": "Hides payload from URL."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Wholesale Book Mart` live website (Set 18): where does MySQL `BOOK_TITLE` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **G2B Model (`gem.gov.in`)** when deployed cleanly on an online `Wholesale Book Mart` checkout site:\n(a) Government-to-Business procurement & GST tender interaction\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **`scholarships.gov.in` (NSP)** when deployed cleanly on an online `Wholesale Book Mart` checkout site:\n(a) Centralized e-Gov portal disbursing student DBT scholarships cleanly\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Government-to-Business procurement & GST tender interaction**",
-          "hint": "Govt <-> Enterprise."
+          "answer": "**Correct Answer: (a) Centralized e-Gov portal disbursing student DBT scholarships cleanly**",
+          "hint": "NSP DBT portal."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Wholesale Book Mart` portals?",
@@ -223,7 +223,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Wholesale Book Mart` WIL internship practice (Set 18), which DMA/Project term matches: *Code/spec conformance (`Building it right`) vs client UAT (`Right product`)*?\n(a) Verification vs Validation\n(b) Verification Pilot Rollout\n(c) Triple Constraint Triangle\n(d) Array Bubble Sort",
+          "q": "i) In `Wholesale Book Mart` WIL internship practice (Set 18), which DMA/Project term matches: *Code/spec conformance (`Building it right`) vs client UAT (`Right product`)*?\n(a) Verification vs Validation\n(b) Verification Pilot Rollout\n(c) Point-in-Time Recovery (PITR)\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Verification vs Validation**",
           "hint": "Audit vs user acceptance."
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Triple Constraint Triangle**:\n(a) Interlocking balance among Scope, Time Schedule, and Rupee Cost\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Point-in-Time Recovery (PITR)**:\n(a) Replaying MySQL binary logs after full backup to restore exact pre-crash state\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Interlocking balance among Scope, Time Schedule, and Rupee Cost**",
-          "hint": "Scope-Time-Cost."
+          "answer": "**Correct Answer: (a) Replaying MySQL binary logs after full backup to restore exact pre-crash state**",
+          "hint": "Minimal data-loss restore."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Wholesale Book Mart` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_18 & txtRate_18, multiply by 0.8 if rbPriority selected, add ₹250 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Selection Sort Ascending Records (Set 18)]\nWrite a Java program sorting 5 **Wholesale Book Mart** metrics `{74, 29, 91, 45, 62}` in **ascending order** using **Selection Sort**.",
+          "q": "17. [Java Programming – Vowel, Consonant & Digit Counter (Set 18)]\nWrite a Java program counting vowels, consonants, and digits inside **Wholesale Book Mart** token `\"BOOK_T2027\"` cleanly.",
           "marks": 4,
-          "answer": "```java\nimport java.util.Arrays;\npublic class SelectSortSet18 {\n    public static void main(String[] args) {\n        int[] a = {74, 29, 91, 45, 62};\n        for (int i = 0; i < a.length - 1; i++) {\n            int minIdx = i;\n            for (int j = i + 1; j < a.length; j++) if (a[j] < a[minIdx]) minIdx = j;\n            int tmp = a[i]; a[i] = a[minIdx]; a[minIdx] = tmp;\n        }\n        System.out.println(Arrays.toString(a));\n    }\n}\n```",
-          "hint": "Pick smallest index across remaining suffix and swap once per pass."
+          "answer": "```java\npublic class CharCountSet18 {\n    public static void main(String[] args) {\n        String s = \"BOOK_T2027\".toLowerCase();\n        int v = 0, c = 0, d = 0;\n        for (char ch : s.toCharArray()) {\n            if (Character.isDigit(ch)) d++;\n            else if (\"aeiou\".indexOf(ch) >= 0) v++;\n            else if (Character.isLetter(ch)) c++;\n        }\n        System.out.println(\"Vowels=\" + v + \" Cons=\" + c + \" Digits=\" + d);\n    }\n}\n```",
+          "hint": "Check Character.isDigit and \"aeiou\".indexOf(ch) >= 0."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Wholesale Book Mart]\n(a) Write a Java class `FeeCompute_18` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 37, 60}` using `Arrays.sort()` and locating `37` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Wholesale Book Mart]\n(a) Write a Java class `FeeCompute_18` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 117, 60}` using `Arrays.sort()` and locating `117` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_18 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 37, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 37);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_18 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 117, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 117);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

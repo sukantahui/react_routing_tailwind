@@ -19,7 +19,7 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Artisanal Handloom Coop` workplace training (Set 22), which Employability concept best matches: *\"Locking top header rows visible while scrolling 500 records\"*?\n(a) Calc Freeze Panes\n(b) 5 Rs of Green IT\n(c) Conciseness (7 Cs)\n(d) Extrinsic Motivation",
+          "q": "i) In `Artisanal Handloom Coop` workplace training (Set 22), which Employability concept best matches: *\"Locking top header rows visible while scrolling 500 records\"*?\n(a) Calc Freeze Panes\n(b) 5 Rs of Green IT\n(c) Self-Awareness (Self-Mgt)\n(d) Business Feasibility Plan",
           "marks": 1,
           "answer": "**Correct Answer: (a) Calc Freeze Panes**",
           "hint": "Header freeze."
@@ -31,10 +31,10 @@
           "hint": "E-waste hierarchy."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Conciseness (7 Cs)** in Set 22:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `delivering crisp exact solutions without unnecessary filler text` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Self-Awareness (Self-Mgt)** in Set 22:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `identifying personal technical blind spots to seek timely peer review` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Conciseness (7 Cs) actively implements (`Delivering crisp exact solutions without unnecessary filler text`) rather than avoiding it!",
-          "hint": "Recall definition of Conciseness (7 Cs)."
+          "answer": "**Correct Answer: (b)** — Self-Awareness (Self-Mgt) actively implements (`Identifying personal technical blind spots to seek timely peer review`) rather than avoiding it!",
+          "hint": "Recall definition of Self-Awareness (Self-Mgt)."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D26` inside `Artisanal Handloom Coop` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 22): \"Extrinsic Motivation directly focuses on: External performance bonuses, trophies, or grades.\"",
+          "q": "vi) State whether True or False (Set 22): \"Business Feasibility Plan directly focuses on: Documenting revenue projections, break-even cost & user demand pre-launch.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "External reward."
+          "hint": "Startup viability blueprint."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 22 – Artisanal Handloom Coop), which service/concept aligns with: *Distorted visual test blocking automated ticket/login bots*?\n(a) CAPTCHA Verification\n(b) `india.gov.in`\n(c) `mygov.in`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 22 – Artisanal Handloom Coop), which service/concept aligns with: *Distorted visual test blocking automated ticket/login bots*?\n(a) CAPTCHA Verification\n(b) BHIM / UPI Rail\n(c) Password Salt + Hashing\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) CAPTCHA Verification**",
           "hint": "Bot filter."
         },
         {
-          "q": "ii) A developer preparing `Artisanal Handloom Coop` portal completes *Official single-window National Portal of India*. Name this Web concept:\n(a) `india.gov.in`\n(b) CAPTCHA Verification\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `Artisanal Handloom Coop` portal completes *NPCI real-time instant bank transfer protocol using Virtual Payment Address*. Name this Web concept:\n(a) BHIM / UPI Rail\n(b) CAPTCHA Verification\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `india.gov.in`**",
-          "hint": "National Portal."
+          "answer": "**Correct Answer: (a) BHIM / UPI Rail**",
+          "hint": "NPCI real-time payment."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`mygov.in`** vulnerabilities in `Artisanal Handloom Coop` transactions:\n(a) Apply Citizen policy participation and contest portal in India\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **Password Salt + Hashing** vulnerabilities in `Artisanal Handloom Coop` transactions:\n(a) Apply Storing one-way cryptographic password digests rather than plain text\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `mygov.in`: Citizen policy participation and contest portal in India.",
-          "hint": "Citizen engagement."
+          "answer": "**Correct Answer: (a)** — Password Salt + Hashing: Storing one-way cryptographic password digests rather than plain text.",
+          "hint": "Credential storage safety."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Artisanal Handloom Coop` live website (Set 22): where does MySQL `WEAVER_LOOM` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **B2C E-Commerce** when deployed cleanly on an online `Artisanal Handloom Coop` checkout site:\n(a) Merchant stores (`amazon.in`, `nykaa.com`) selling directly to shoppers\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Web Hosting & Domain DNS** when deployed cleanly on an online `Artisanal Handloom Coop` checkout site:\n(a) Deploying production WAR/build artifacts onto cloud IP mapped to domain\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Merchant stores (`amazon.in`, `nykaa.com`) selling directly to shoppers**",
-          "hint": "Retail -> Consumer."
+          "answer": "**Correct Answer: (a) Deploying production WAR/build artifacts onto cloud IP mapped to domain**",
+          "hint": "Live web publication."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Artisanal Handloom Coop` portals?",
@@ -223,7 +223,7 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Artisanal Handloom Coop` WIL internship practice (Set 22), which DMA/Project term matches: *Fixing deep underlying defects rather than temporary server reboots*?\n(a) Root Cause Analysis (RCA)\n(b) Audit Version Log\n(c) First Contact Resolution (FCR)\n(d) Array Bubble Sort",
+          "q": "i) In `Artisanal Handloom Coop` WIL internship practice (Set 22), which DMA/Project term matches: *Fixing deep underlying defects rather than temporary server reboots*?\n(a) Root Cause Analysis (RCA)\n(b) Audit Version Log\n(c) Non-Disclosure Agreement (NDA)\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Root Cause Analysis (RCA)**",
           "hint": "Permanent defect cure."
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **First Contact Resolution (FCR)**:\n(a) Percentage of incoming calls resolved completely on the first interaction\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Non-Disclosure Agreement (NDA)**:\n(a) Legal confidentiality pledge shielding client PII and proprietary DB schemas\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Percentage of incoming calls resolved completely on the first interaction**",
-          "hint": "Single-call fix KPI."
+          "answer": "**Correct Answer: (a) Legal confidentiality pledge shielding client PII and proprietary DB schemas**",
+          "hint": "Intern secrecy duty."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Artisanal Handloom Coop` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Artisanal Handloom Coop` validation (Set 22), state exact output of `Character.isDigit('1')` and `Character.isLetter('b')`.",
+          "q": "vii) In `Artisanal Handloom Coop` validation (Set 22), state exact output of `Character.isDigit('1')` and `Character.isLetter('V')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Artisanal Handloom Coop] Explain **PM MUDRA Yojana (PMMY)** and give ONE workplace advantage related to **Feedback Step**.",
+          "q": "6. [Employability – Artisanal Handloom Coop] Explain **PM MUDRA Yojana (PMMY)** and give ONE workplace advantage related to **Extraversion (OCEAN)**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **PM MUDRA Yojana (PMMY):** Collateral-free micro-enterprise loans up to ₹10–20 Lakhs in India.\n- **Feedback Step Benefit:** Supports `receiver confirming comprehension back to the sender to close communication` cleanly inside helpdesk & team collaboration.",
-          "hint": "Small business credit. + Verifies understanding."
+          "answer": "**Model Answer:**\n- **PM MUDRA Yojana (PMMY):** Collateral-free micro-enterprise loans up to ₹10–20 Lakhs in India.\n- **Extraversion (OCEAN) Benefit:** Supports `sociable energy when onboarding groups at helpdesk workshops` cleanly inside helpdesk & team collaboration.",
+          "hint": "Small business credit. + Letter E in Big Five."
         },
         {
           "q": "7. Rewrite this `Artisanal Handloom Coop` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_22 = 1;\nString tier = \"\";\nif (code_22 == 1) tier = \"Express\";\nelse if (code_22 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_22 & txtRate_22, multiply by 0.9 if rbPriority selected, add ₹200 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – Second Largest Array Element (Set 22)]\nWrite a Java program finding the **Second Largest** value inside `Artisanal Handloom Coop` transaction array `{1200, 4500, 3200, 4500, 2800}` in a single loop without sorting.",
+          "q": "17. [Java Programming – Max-Min Range Spread in Array (Set 22)]\nWrite a Java snippet scanning **Artisanal Handloom Coop** batch values `{120, 480, 95, 610, 340}` to print `Min`, `Max`, and spread `Max - Min`.",
           "marks": 4,
-          "answer": "```java\npublic class SecondMaxSet22 {\n    public static void main(String[] args) {\n        int[] vals = {1200, 4500, 3200, 4500, 2800};\n        int max1 = Integer.MIN_VALUE, max2 = Integer.MIN_VALUE;\n        for (int v : vals) {\n            if (v > max1) { max2 = max1; max1 = v; }\n            else if (v > max2 && v != max1) max2 = v;\n        }\n        System.out.println(\"Second Max = \" + max2);\n    }\n}\n```",
-          "hint": "Track distinct max1 & max2 cleanly avoiding ties."
+          "answer": "```java\npublic class RangeSpreadSet22 {\n    public static void main(String[] args) {\n        int[] x = {120, 480, 95, 610, 340};\n        int mn = x[0], mx = x[0];\n        for (int v : x) { if (v < mn) mn = v; if (v > mx) mx = v; }\n        System.out.println(\"Min=\" + mn + \" Max=\" + mx + \" Range=\" + (mx - mn));\n    }\n}\n```",
+          "hint": "Initialize both min & max to x[0] before scanning."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Artisanal Handloom Coop]\n(a) Write a Java class `FeeCompute_22` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 41, 60}` using `Arrays.sort()` and locating `41` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Artisanal Handloom Coop]\n(a) Write a Java class `FeeCompute_22` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 121, 60}` using `Arrays.sort()` and locating `121` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_22 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 41, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 41);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_22 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 121, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 121);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {

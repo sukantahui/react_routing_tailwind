@@ -7,7 +7,7 @@ export default function Topic2() {
     <ProbableSetView
       paperData={paperData}
       setNumber={3}
-      totalSets={30}
+      totalSets={50}
       pyqBasis={"String parsing & validation + E-Governance portal safety + Binary Search (Tested 2019, 2022, 2025, 2026)"}
     />
   );

@@ -19,22 +19,22 @@
       "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
       "questions": [
         {
-          "q": "i) In `Coastal Port Cargo` workplace training (Set 24), which Employability concept best matches: *\"Formula dividing a cell value cleanly by zero\"*?\n(a) Calc `#DIV/0!` Error\n(b) Non-Verbal Communication\n(c) Courteousness (7 Cs)\n(d) Eustress",
+          "q": "i) In `Coastal Port Cargo` workplace training (Set 24), which Employability concept best matches: *\"Formula dividing a cell value cleanly by zero\"*?\n(a) Calc `#DIV/0!` Error\n(b) Verbal vs Written Clarity\n(c) Calc Goal Seek\n(d) Stand-Up India Scheme",
           "marks": 1,
           "answer": "**Correct Answer: (a) Calc `#DIV/0!` Error**",
           "hint": "Division by zero."
         },
         {
-          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Coastal Port Cargo` ticket `#424` applying **Non-Verbal Communication**. Which practice aligns cleanly?\n(a) Posture, eye contact, and facial expressions without spoken words\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Coastal Port Cargo` ticket `#424` applying **Verbal vs Written Clarity**. Which practice aligns cleanly?\n(a) Using plain structured sentences and bullet steps for shift handovers\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Posture, eye contact, and facial expressions without spoken words**",
-          "hint": "Silent physical cues."
+          "answer": "**Correct Answer: (a) Using plain structured sentences and bullet steps for shift handovers**",
+          "hint": "Structured clarity."
         },
         {
-          "q": "iii) Identify the **FALSE** statement regarding **Courteousness (7 Cs)** in Set 24:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `polite, non-blaming helpdesk tone soothing upset users` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "q": "iii) Identify the **FALSE** statement regarding **Calc Goal Seek** in Set 24:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `back-solving required input values to reach a fixed target metric` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
           "marks": 1,
-          "answer": "**Correct Answer: (b)** — Courteousness (7 Cs) actively implements (`Polite, non-blaming helpdesk tone soothing upset users`) rather than avoiding it!",
-          "hint": "Recall definition of Courteousness (7 Cs)."
+          "answer": "**Correct Answer: (b)** — Calc Goal Seek actively implements (`Back-solving required input values to reach a fixed target metric`) rather than avoiding it!",
+          "hint": "Recall definition of Calc Goal Seek."
         },
         {
           "q": "iv) Look at the spreadsheet audit cell `D28` inside `Coastal Port Cargo` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
@@ -49,10 +49,10 @@
           "hint": "Power conservation in Green Skills."
         },
         {
-          "q": "vi) State whether True or False (Set 24): \"Eustress directly focuses on: Positive motivating pressure sharpening focus before exam day.\"",
+          "q": "vi) State whether True or False (Set 24): \"Stand-Up India Scheme directly focuses on: Institutional bank credit facilitating SC/ST & women-led greenfield enterprises.\"",
           "marks": 1,
           "answer": "**Correct Answer: True**",
-          "hint": "Helpful energy boost."
+          "hint": "Inclusive enterprise loan."
         }
       ]
     },
@@ -172,22 +172,22 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In CBSE IT-802 Web portals (Set 24 – Coastal Port Cargo), which service/concept aligns with: *Tiny key-value client file retaining login session state across HTTP requests*?\n(a) Browser Cookie\n(b) `UMANG` App\n(c) `incometax.gov.in`\n(d) HTML `<marquee>` tag",
+          "q": "i) In CBSE IT-802 Web portals (Set 24 – Coastal Port Cargo), which service/concept aligns with: *Tiny key-value client file retaining login session state across HTTP requests*?\n(a) Browser Cookie\n(b) HTTP Status 404 vs 500\n(c) `mca.gov.in` Portal\n(d) HTML `<marquee>` tag",
           "marks": 1,
           "answer": "**Correct Answer: (a) Browser Cookie**",
           "hint": "Stateless HTTP memory."
         },
         {
-          "q": "ii) A developer preparing `Coastal Port Cargo` portal completes *Unified citizen mobile super-app combining EPFO, Passport & PAN services*. Name this Web concept:\n(a) `UMANG` App\n(b) Browser Cookie\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "q": "ii) A developer preparing `Coastal Port Cargo` portal completes *Missing route Not Found (`404`) versus unhandled server crash (`500`)*. Name this Web concept:\n(a) HTTP Status 404 vs 500\n(b) Browser Cookie\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
           "marks": 1,
-          "answer": "**Correct Answer: (a) `UMANG` App**",
-          "hint": "Unified e-Gov mobile."
+          "answer": "**Correct Answer: (a) HTTP Status 404 vs 500**",
+          "hint": "Client missing vs Server error."
         },
         {
-          "q": "iii) Identify which cyber safeguard prevents **`incometax.gov.in`** vulnerabilities in `Coastal Port Cargo` transactions:\n(a) Apply Official CBDT e-Filing tax return portal\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "q": "iii) Identify which cyber safeguard prevents **`mca.gov.in` Portal** vulnerabilities in `Coastal Port Cargo` transactions:\n(a) Apply Ministry of Corporate Affairs digital company & DIN filing gateway\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
           "marks": 1,
-          "answer": "**Correct Answer: (a)** — `incometax.gov.in`: Official CBDT e-Filing tax return portal.",
-          "hint": "ITR portal."
+          "answer": "**Correct Answer: (a)** — `mca.gov.in` Portal: Ministry of Corporate Affairs digital company & DIN filing gateway.",
+          "hint": "Corporate G2B filings."
         },
         {
           "q": "iv) Compare Front-End vs Back-End inside `Coastal Port Cargo` live website (Set 24): where does MySQL `BERTH_DOCK` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
@@ -196,10 +196,10 @@
           "hint": "Persistent databases live on backend servers."
         },
         {
-          "q": "v) Identify the role of **B2B E-Commerce** when deployed cleanly on an online `Coastal Port Cargo` checkout site:\n(a) Bulk wholesale procurement (`indiamart`) between enterprises\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "q": "v) Identify the role of **Responsive Grid Design** when deployed cleanly on an online `Coastal Port Cargo` checkout site:\n(a) Ensuring government forms adapt smoothly across mobile and desktop viewports\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Bulk wholesale procurement (`indiamart`) between enterprises**",
-          "hint": "Company <-> Company."
+          "answer": "**Correct Answer: (a) Ensuring government forms adapt smoothly across mobile and desktop viewports**",
+          "hint": "Mobile-ready web UI."
         },
         {
           "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Coastal Port Cargo` portals?",
@@ -223,16 +223,16 @@
       "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
       "questions": [
         {
-          "q": "i) In `Coastal Port Cargo` WIL internship practice (Set 24), which DMA/Project term matches: *Formal approval & testing gate before applying live server upgrades*?\n(a) Change Management\n(b) Scope Creep\n(c) Knowledge Base Runbook\n(d) Array Bubble Sort",
+          "q": "i) In `Coastal Port Cargo` WIL internship practice (Set 24), which DMA/Project term matches: *Formal approval & testing gate before applying live server upgrades*?\n(a) Change Management\n(b) Severity vs Priority\n(c) Checklist Handover Sign-Off\n(d) Array Bubble Sort",
           "marks": 1,
           "answer": "**Correct Answer: (a) Change Management**",
           "hint": "Controlled upgrade policy."
         },
         {
-          "q": "ii) When managing `Coastal Port Cargo` helpdesk queues, applying **Scope Creep** achieves:\n(a) Unapproved feature additions slipping into projects without extending time/budget\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "q": "ii) When managing `Coastal Port Cargo` helpdesk queues, applying **Severity vs Priority** achieves:\n(a) Technical crash impact (`Severity`) versus business urgency order (`Priority`)\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Unapproved feature additions slipping into projects without extending time/budget**",
-          "hint": "Uncontrolled expansion."
+          "answer": "**Correct Answer: (a) Technical crash impact (`Severity`) versus business urgency order (`Priority`)**",
+          "hint": "Impact vs urgency."
         },
         {
           "q": "iii) Evaluate Java ternary output for `Coastal Port Cargo` triage: `int score = (33 > 8) ? (33 - 8) : (33 + 8);`\n(a) `25`\n(b) `41`\n(c) `0`\n(d) `4`",
@@ -247,10 +247,10 @@
           "hint": "Truncate wipes rows while preserving schema."
         },
         {
-          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Knowledge Base Runbook**:\n(a) Searchable archive of verified fixes reducing repeat escalations\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Checklist Handover Sign-Off**:\n(a) Formal stakeholder signature confirming acceptance of production deliverables\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
           "marks": 1,
-          "answer": "**Correct Answer: (a) Searchable archive of verified fixes reducing repeat escalations**",
-          "hint": "Team troubleshooting FAQ."
+          "answer": "**Correct Answer: (a) Formal stakeholder signature confirming acceptance of production deliverables**",
+          "hint": "Closure confirmation."
         },
         {
           "q": "vi) Which JVM runtime flag MUST developers pass when launching `Coastal Port Cargo` tests (`java ____ AuditApp`) to activate `assert` statements?",
@@ -259,7 +259,7 @@
           "hint": "Enable Assertions flag."
         },
         {
-          "q": "vii) In `Coastal Port Cargo` validation (Set 24), state exact output of `Character.isDigit('3')` and `Character.isLetter('d')`.",
+          "q": "vii) In `Coastal Port Cargo` validation (Set 24), state exact output of `Character.isDigit('3')` and `Character.isLetter('X')`.",
           "marks": 1,
           "answer": "**Correct Answer:** `true` and `true` respectively.",
           "hint": "Digit char is numeric; alphabetic char is letter."
@@ -274,10 +274,10 @@
       "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
       "questions": [
         {
-          "q": "6. [Employability – Coastal Port Cargo] Explain **Calculated Risk MVP** and give ONE workplace advantage related to **Conciseness (7 Cs)**.",
+          "q": "6. [Employability – Coastal Port Cargo] Explain **Calculated Risk MVP** and give ONE workplace advantage related to **Self-Awareness (Self-Mgt)**.",
           "marks": 2,
-          "answer": "**Model Answer:**\n- **Calculated Risk MVP:** Launching a lean pilot prototype to test real market demand safely.\n- **Conciseness (7 Cs) Benefit:** Supports `delivering crisp exact solutions without unnecessary filler text` cleanly inside helpdesk & team collaboration.",
-          "hint": "Controlled testing. + Clear brief message."
+          "answer": "**Model Answer:**\n- **Calculated Risk MVP:** Launching a lean pilot prototype to test real market demand safely.\n- **Self-Awareness (Self-Mgt) Benefit:** Supports `identifying personal technical blind spots to seek timely peer review` cleanly inside helpdesk & team collaboration.",
+          "hint": "Controlled testing. + Reflective insight."
         },
         {
           "q": "7. Rewrite this `Coastal Port Cargo` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_24 = 3;\nString tier = \"\";\nif (code_24 == 1) tier = \"Express\";\nelse if (code_24 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
@@ -349,15 +349,15 @@
           "hint": "Parse txtUnits_24 & txtRate_24, multiply by 0.8 if rbPriority selected, add ₹300 if add-on checked."
         },
         {
-          "q": "17. [Java Programming – GCD (HCF) via Euclidean Loop (Set 24)]\nWrite a Java method `int gcd(int a, int b)` using remainder division cleanly to optimize common scheduling slots in **Coastal Port Cargo**.",
+          "q": "17. [Java Programming – Row-Wise Total of 2D Table (Set 24)]\nWrite a Java program computing and displaying each row's total across a `3×3` **Coastal Port Cargo** daily ledger matrix.",
           "marks": 4,
-          "answer": "```java\npublic class GcdSlotSet24 {\n    static int gcd(int a, int b) {\n        while (b != 0) { int r = a % b; a = b; b = r; }\n        return a;\n    }\n    public static void main(String[] args) { System.out.println(\"GCD(48, 18) = \" + gcd(48, 18)); }\n}\n```",
-          "hint": "Euclidean modulo step (a, b) -> (b, a % b)."
+          "answer": "```java\npublic class RowSumSet24 {\n    public static void main(String[] args) {\n        int[][] mat = {{12, 18, 20}, {15, 25, 10}, {30, 10, 20}};\n        for (int r = 0; r < mat.length; r++) {\n            int s = 0; for (int c = 0; c < mat[r].length; c++) s += mat[r][c];\n            System.out.println(\"Row \" + r + \" Sum = \" + s);\n        }\n    }\n}\n```",
+          "hint": "Reset row accumulator s = 0 at start of each outer row loop."
         },
         {
-          "q": "18. [OOP Overloading & Arrays Utility – Coastal Port Cargo]\n(a) Write a Java class `FeeCompute_24` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 43, 60}` using `Arrays.sort()` and locating `43` using `Arrays.binarySearch()`.",
+          "q": "18. [OOP Overloading & Arrays Utility – Coastal Port Cargo]\n(a) Write a Java class `FeeCompute_24` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 123, 60}` using `Arrays.sort()` and locating `123` using `Arrays.binarySearch()`.",
           "marks": 4,
-          "answer": "**(a)**\n```java\npublic class FeeCompute_24 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 43, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 43);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "answer": "**(a)**\n```java\npublic class FeeCompute_24 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 123, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 123);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
           "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
         },
         {
