@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-PROB-SET-09",
+  "title": "CBSE Class XII IT (802) 2027 Examiner Probable Set 9 – Cloud Hosting Tier",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "2027 Examiner PYQ-Trend Prediction (3-Tier Web Architecture + Custom Exceptions + GROUP BY aggregate totals (Tested 2019, 2023, 2025, 2026)) | Syllabus: CBSE Class XII IT (802) Skill Education (RDBMS MySQL, Web Applications, Core Java & Swing GUI, WIL / DMA)",
+  "instructions": [
+    "Please read all instructions carefully before attempting this 2027 Examiner Probable Examination Set.",
+    "This paper consists of 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java/Swing/WIL Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Trend Set 9)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Cloud Hosting Tier` workplace training (Set 9), which Employability concept best matches: *\"Expressing honest viewpoints respectfully without aggression or silence\"*?\n(a) Assertive Style\n(b) Distress / Burnout\n(c) Calc Conditional Formatting\n(d) UN 17 SDGs (Green Skills)",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Assertive Style**",
+          "hint": "Balanced confidence."
+        },
+        {
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Cloud Hosting Tier` ticket `#409` applying **Distress / Burnout**. Which practice aligns cleanly?\n(a) Exhaustion from chronic unmanaged workplace stress without rest\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Exhaustion from chronic unmanaged workplace stress without rest**",
+          "hint": "Harmful overload."
+        },
+        {
+          "q": "iii) Identify the **FALSE** statement regarding **Calc Conditional Formatting** in Set 9:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `highlighting red cells dynamically when marks drop below 33` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "marks": 1,
+          "answer": "**Correct Answer: (b)** — Calc Conditional Formatting actively implements (`Highlighting red cells dynamically when marks drop below 33`) rather than avoiding it!",
+          "hint": "Recall definition of Calc Conditional Formatting."
+        },
+        {
+          "q": "iv) Look at the spreadsheet audit cell `D13` inside `Cloud Hosting Tier` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `100`** (`SUM()` cleanly ignores text cells like `'NA'`).",
+          "hint": "Calc SUM ignores text values in range."
+        },
+        {
+          "q": "v) Which Indian Green IT habit cuts monitor standby waste during overnight `Cloud Hosting Tier` shifts?\n(a) Enabling automated OS Sleep/Power-off policy\n(b) Leaving high-brightness CRT monitors running 24x7\n(c) Printing duplicate single-sided draft PDFs\n(d) Dumping dead batteries in wet municipal garbage",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Enabling automated OS Sleep/Power-off policy**",
+          "hint": "Power conservation in Green Skills."
+        },
+        {
+          "q": "vi) State whether True or False (Set 9): \"UN 17 SDGs (Green Skills) directly focuses on: Global 2030 clean energy, climate action & zero-hunger agenda.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**",
+          "hint": "UN 2030 Goals."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (Set 9)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If `SERVER_NODE` in Set 9 holds `4` attributes and `65` tuples, what are its **Degree** and **Cardinality**?\n(a) Degree = 4, Cardinality = 65\n(b) Degree = 65, Cardinality = 4\n(c) Degree = 69, Cardinality = 65\n(d) Degree = 4, Cardinality = 4",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Degree = 4, Cardinality = 65**",
+          "hint": "Degree = columns; Cardinality = rows."
+        },
+        {
+          "q": "ii) In MySQL table `TENANT_LEASE`, what largest positive value fits column `Charge DECIMAL(8, 2)`?\n(a) `999999.99`\n(b) `99999999.99`\n(c) `99.9`\n(d) `8.2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `999999.99`** (6 integer digits + 2 decimal places).",
+          "hint": "8 total digits minus 2 decimals = 6 integer digits."
+        },
+        {
+          "q": "iii) Predict exact MySQL output: `SELECT MOD(59, 9);`\n(a) `5`\n(b) `6`\n(c) `6`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `5`** (`59 = 9 × 6 + 5`).",
+          "hint": "Integer division remainder."
+        },
+        {
+          "q": "iv) Evaluate MySQL 1-based string function: `SELECT SUBSTR('SERVER_NODE', 4, 3);`\n(a) `'VER'`\n(b) `'ER_'`\n(c) `'SER'`\n(d) `Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'VER'`** (1-based start position `4`, `3` characters).",
+          "hint": "MySQL indexes start at 1."
+        },
+        {
+          "q": "v) Which `LIKE` pattern matches `NodeID` codes starting with `'X'` and strictly `5` characters long?\n(a) `'X____'`\n(b) `'X%'`\n(c) `'____X'`\n(d) `'X*'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'X____'`**",
+          "hint": "1 literal char + 4 underscores."
+        },
+        {
+          "q": "vi) Evaluate MySQL output: `SELECT ROUND(151.54, 1);`\n(a) `151.5`\n(b) `151.54`\n(c) `151.0`\n(d) `152.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `151.5`**",
+          "hint": "Rounds to 1 decimal place cleanly."
+        },
+        {
+          "q": "vii) In `TENANT_LEASE`, why must missing values in `Remarks` be filtered using `Remarks IS NULL` rather than `Remarks = NULL`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NULL` signifies an unknown value; `= NULL` evaluates to `UNKNOWN`, never `TRUE` — only `IS NULL` matches missing cells.",
+          "hint": "Three-valued SQL NULL logic."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, OOP, Strings & Arrays (Set 9)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Evaluate Java integer expression cleanly (`int`): `int v = 30 % 3 + 30 / 3;`\n(a) `10`\n(b) `12`\n(c) `0`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `10`** (`30%3=0`, integer `30/3=10`, sum=`10`).",
+          "hint": "Modulus + truncating integer division."
+        },
+        {
+          "q": "ii) Predict Java console output:\n```java\nint k = 12;\nSystem.out.println(++k + k++);\n```\n(a) `26`\n(b) `25`\n(c) `27`\n(d) `24`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `26`** (`++k` yields `13` + post `k++` reads `13`).",
+          "hint": "Pre-increment then post-increment."
+        },
+        {
+          "q": "iii) State output of `\"Port09X\".substring(1, 4)` in 0-based Java Strings.\n(a) `\"ort\"`\n(b) `\"ort0\"`\n(c) `\"Por\"`\n(d) `\"Err\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"ort\"`** (start `1` inclusive to `4` exclusive).",
+          "hint": "0-based end index is exclusive."
+        },
+        {
+          "q": "iv) Predict loop output in `Cloud Hosting Tier` trace (Set 9):\n```java\nint total = 0;\nfor (int i = 1; i <= 5; i++) total += (i * 2);\nSystem.out.println(total);\n```\n(a) `30`\n(b) `32`\n(c) `15`\n(d) `10`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `30`**",
+          "hint": "Add 2*i for i = 1..5."
+        },
+        {
+          "q": "v) Given sorted Java array `int[] a = {18, 33, 48, 63};`, what does `Arrays.binarySearch(a, 48)` return?\n(a) `2`\n(b) `3`\n(c) `48`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (0-based index of 3rd element).",
+          "hint": "0-based index location."
+        },
+        {
+          "q": "vi) Which exception triggers when trying to index `a[4]` on that 4-element `Cloud Hosting Tier` array (`new int[4]`)?\n(a) `ArrayIndexOutOfBoundsException`\n(b) `NumberFormatException`\n(c) `ArithmeticException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ArrayIndexOutOfBoundsException`**",
+          "hint": "Valid indices stop at length - 1 = 3."
+        },
+        {
+          "q": "vii) Inside `SERVER_NODE` Java helper class (Set 9), which keyword links a subclass constructor straight to its parent class constructor?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `super(...)`",
+          "hint": "Calls superclass constructor."
+        },
+        {
+          "q": "viii) In Swing forms for `Cloud Hosting Tier`, why place grouped `JRadioButton` controls inside a `ButtonGroup`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Guarantees strictly **mutually exclusive** single selection among linked radio buttons.",
+          "hint": "Only one radio selectable at once."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (Set 9)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In CBSE IT-802 Web portals (Set 9 – Cloud Hosting Tier), which service/concept aligns with: *NCERT portal offering free digital school textbooks across India*?\n(a) `epathshala.nic.in`\n(b) C2C E-Commerce\n(c) Stage 1: Requirements\n(d) HTML `<marquee>` tag",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `epathshala.nic.in`**",
+          "hint": "Digital textbooks."
+        },
+        {
+          "q": "ii) A developer preparing `Cloud Hosting Tier` portal completes *Peer resale platforms (`olx.in`) connecting individual citizens*. Name this Web concept:\n(a) C2C E-Commerce\n(b) `epathshala.nic.in`\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) C2C E-Commerce**",
+          "hint": "Consumer <-> Consumer."
+        },
+        {
+          "q": "iii) Identify which cyber safeguard prevents **Stage 1: Requirements** vulnerabilities in `Cloud Hosting Tier` transactions:\n(a) Apply Gathering project scope, functional features & budget limitations\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** — Stage 1: Requirements: Gathering project scope, functional features & budget limitations.",
+          "hint": "Stage 1 SDLC."
+        },
+        {
+          "q": "iv) Compare Front-End vs Back-End inside `Cloud Hosting Tier` live website (Set 9): where does MySQL `SERVER_NODE` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Back-End Server Tier**",
+          "hint": "Persistent databases live on backend servers."
+        },
+        {
+          "q": "v) Identify the role of **`parivahan.gov.in`** when deployed cleanly on an online `Cloud Hosting Tier` checkout site:\n(a) Official Ministry portal managing Driving Licences and Vehicle RC\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Official Ministry portal managing Driving Licences and Vehicle RC**",
+          "hint": "Transport e-Gov."
+        },
+        {
+          "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Cloud Hosting Tier` portals?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Attackers on open shared Wi-Fi can sniff unencrypted traffic or perform Man-in-the-Middle session hijacking.",
+          "hint": "Public open Wi-Fi eavesdropping risk."
+        },
+        {
+          "q": "vii) Name the web protocol shown by `https://` ensuring encrypted SSL/TLS transfer for `Cloud Hosting Tier` logins.",
+          "marks": 1,
+          "answer": "**Correct Answer:** HTTPS (HyperText Transfer Protocol Secure).",
+          "hint": "S = Secure via TLS/SSL."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL/DMA) & Mixed (Set 9)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Cloud Hosting Tier` WIL internship practice (Set 9), which DMA/Project term matches: *Percentage of incoming calls resolved completely on the first interaction*?\n(a) First Contact Resolution (FCR)\n(b) WBS (Work Breakdown)\n(c) Verification Pilot Rollout\n(d) Array Bubble Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) First Contact Resolution (FCR)**",
+          "hint": "Single-call fix KPI."
+        },
+        {
+          "q": "ii) When managing `Cloud Hosting Tier` helpdesk queues, applying **WBS (Work Breakdown)** achieves:\n(a) Dividing complex deliverables cleanly into small estimable sub-tasks\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Dividing complex deliverables cleanly into small estimable sub-tasks**",
+          "hint": "Hierarchical decomposition."
+        },
+        {
+          "q": "iii) Evaluate Java ternary output for `Cloud Hosting Tier` triage: `int score = (18 > 5) ? (18 - 5) : (18 + 5);`\n(a) `13`\n(b) `23`\n(c) `0`\n(d) `2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `13`** (`18 > 5` is true -> subtracts `18 - 5`).",
+          "hint": "True takes left expression after ?."
+        },
+        {
+          "q": "iv) What MySQL command resets ALL tuples in temporary staging table `TMP_TENANT_LEASE` quickly via DDL while retaining columns?\n(a) `TRUNCATE TABLE TMP_TENANT_LEASE;`\n(b) `DROP DATABASE CLOU;`\n(c) `SELECT * FROM TMP_TENANT_LEASE;`\n(d) `ALTER TABLE DROP PK;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `TRUNCATE TABLE TMP_TENANT_LEASE;`**",
+          "hint": "Truncate wipes rows while preserving schema."
+        },
+        {
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Verification Pilot Rollout**:\n(a) Testing portal inside 1 branch/wing before full nationwide launch\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Testing portal inside 1 branch/wing before full nationwide launch**",
+          "hint": "Contained low-risk launch."
+        },
+        {
+          "q": "vi) Which JVM runtime flag MUST developers pass when launching `Cloud Hosting Tier` tests (`java ____ AuditApp`) to activate `assert` statements?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `-ea` (or `-enableassertions`).",
+          "hint": "Enable Assertions flag."
+        },
+        {
+          "q": "vii) In `Cloud Hosting Tier` validation (Set 9), state exact output of `Character.isDigit('8')` and `Character.isLetter('I')`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` and `true` respectively.",
+          "hint": "Digit char is numeric; alphabetic char is letter."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (Set 9)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability – Cloud Hosting Tier] Explain **Intrinsic Motivation** and give ONE workplace advantage related to **Impress `Shift + F5`**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Intrinsic Motivation:** Inner curiosity and pride in solving tough bugs cleanly.\n- **Impress `Shift + F5` Benefit:** Supports `launching presentation slideshow directly from the current slide` cleanly inside helpdesk & team collaboration.",
+          "hint": "Self-driven pride. + Starts at active slide."
+        },
+        {
+          "q": "7. Rewrite this `Cloud Hosting Tier` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_9 = 3;\nString tier = \"\";\nif (code_9 == 1) tier = \"Express\";\nelse if (code_9 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
+          "marks": 2,
+          "answer": "```java\nint code_9 = 3;\nString tier = \"\";\nswitch (code_9) {\n    case 1: tier = \"Express\"; break;\n    case 2: tier = \"Standard\"; break;\n    default: tier = \"Economy\";\n}\n```",
+          "hint": "Switch on code variable with explicit break statements."
+        },
+        {
+          "q": "8. [MySQL RDBMS – `SERVER_NODE`] Differentiate between **Primary Key** (`NodeID`) and **Foreign Key** (`NodeID` in `TENANT_LEASE`) with one rule each.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Primary Key (`SERVER_NODE.NodeID`):** Uniquely identifies parent rows cleanly without duplicates or `NULL` (**Entity Integrity**).\n- **Foreign Key (`TENANT_LEASE.NodeID`):** Links child tuples back to parent `SERVER_NODE` guaranteeing no orphan references exist (**Referential Integrity**).",
+          "hint": "Entity uniqueness vs parent-child referential link."
+        },
+        {
+          "q": "9. [MySQL DDL – Cloud Hosting Tier] Write SQL queries to: (a) Create database `DB_SERV_9` and select it; (b) Add `AuditNote VARCHAR(30) NOT NULL` to `SERVER_NODE`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE DATABASE DB_SERV_9;\nUSE DB_SERV_9;\nALTER TABLE SERVER_NODE ADD AuditNote VARCHAR(30) NOT NULL;\n```",
+          "hint": "CREATE DATABASE + USE + ALTER TABLE ... ADD."
+        },
+        {
+          "q": "10. Trace and print exact Java console output (Set 9):\n```java\nint tot = 0;\nfor (int x = 4; x <= 16; x += 2) {\n    if (x == 6) continue;\n    tot += (x * 2);\n}\nSystem.out.println(\"Res=\" + tot);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Res=128`\n**Trace:** Loops `4..16` step `2`, skipping `x = 6` via `continue`, summing `x * 2` cleanly to `128`.",
+          "hint": "Skip x = 6; accumulate remaining 2*x."
+        },
+        {
+          "q": "11. [Employability Green Skills] Give TWO concrete ways `Cloud Hosting Tier` offices practice **E-Waste & Energy Sustainability**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Route obsolete IT terminals exclusively through government-certified e-waste recyclers instead of landfills.\n2. Enforce duplex (2-sided) printing & automated monitor sleep timers cleanly.",
+          "hint": "Certified e-waste disposal + sleep/duplex savings."
+        },
+        {
+          "q": "12. [Web Apps – Cloud Hosting Tier] Explain **G2B Model (`gem.gov.in`)** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **G2B Model (`gem.gov.in`):** Government-to-Business procurement & GST tender interaction.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `SERVER_NODE` data per request.",
+          "hint": "Govt <-> Enterprise."
+        },
+        {
+          "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `TENANT_LEASE` column `Amount` (`SUM(Amount)` vs single-row filter).",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** prior to grouping (`SELECT * FROM TENANT_LEASE WHERE Amount > 500;`).\n- **`HAVING`:** Filters **grouped summary sets** post-`GROUP BY` (`SELECT NodeID, SUM(Amount) FROM TENANT_LEASE GROUP BY NodeID HAVING SUM(Amount) > 1500;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "14. [Java Exceptions & Strings] Compute `\"SERVE_9\".length()` and explain why `Integer.parseInt(\"SERVE_9\")` throws `NumberFormatException`.",
+          "marks": 2,
+          "answer": "**Length Output:** `7`\n**Explanation:** Non-digit letters in `\"SERVE_9\"` cannot parse into an integer primitive, throwing `NumberFormatException` unless caught inside `try-catch`.",
+          "hint": "Count characters (`7`); letters cause NumberFormatException."
+        },
+        {
+          "q": "15. [WIL / DMA – Cloud Hosting Tier] Explain **Feasibility Study** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Feasibility Study:** Checking Technical, Economic, Operational & Legal viability pre-launch.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Viability verification."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Swing GUI, Programming & WIL Case (Set 9)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Cloud Hosting Tier Portal (2027 Probable)]\nWrite the Java Swing event handler `btnProcessActionPerformed` for the **Cloud Hosting Tier** billing window:\n- Text fields: `txtUnits_9` (`int` quantity/units) and `txtRate_9` (`double` unit charge; default ₹200)\n- RadioButtons (inside ButtonGroup): `rbPriority_9` (20% Member Concession), `rbStandard_9` (Standard)\n- CheckBox: `chkServiceAddon_9` (Adds flat ₹300 digital processing pack)\n- Compute net bill cleanly inside `txtTotal_9` using `try-catch` (`NumberFormatException`) and negative-value `JOptionPane` guard.",
+          "marks": 4,
+          "answer": "**Model Java Swing Event Handler:**\n```java\nprivate void btnProcessActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int units = Integer.parseInt(txtUnits_9.getText().trim());\n        double unitRate = Double.parseDouble(txtRate_9.getText().trim());\n        if (units <= 0 || unitRate < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Enter positive units and non-negative rate!\", \"Validation Error\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n        double total = units * unitRate;\n        if (rbPriority_9.isSelected()) total *= 0.8;\n        if (chkServiceAddon_9.isSelected()) total += 300.0;\n        txtTotal_9.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid numbers only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse txtUnits_9 & txtRate_9, multiply by 0.8 if rbPriority selected, add ₹300 if add-on checked."
+        },
+        {
+          "q": "17. [Java Programming – GCD (HCF) via Euclidean Loop (Set 9)]\nWrite a Java method `int gcd(int a, int b)` using remainder division cleanly to optimize common scheduling slots in **Cloud Hosting Tier**.",
+          "marks": 4,
+          "answer": "```java\npublic class GcdSlotSet9 {\n    static int gcd(int a, int b) {\n        while (b != 0) { int r = a % b; a = b; b = r; }\n        return a;\n    }\n    public static void main(String[] args) { System.out.println(\"GCD(48, 18) = \" + gcd(48, 18)); }\n}\n```",
+          "hint": "Euclidean modulo step (a, b) -> (b, a % b)."
+        },
+        {
+          "q": "18. [OOP Overloading & Arrays Utility – Cloud Hosting Tier]\n(a) Write a Java class `FeeCompute_9` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 28, 60}` using `Arrays.sort()` and locating `28` using `Arrays.binarySearch()`.",
+          "marks": 4,
+          "answer": "**(a)**\n```java\npublic class FeeCompute_9 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 28, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 28);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
+        },
+        {
+          "q": "19. [OOP Inheritance & Super Constructor – Cloud Hosting Tier]\nDefine superclass `BaseService_9` (`protected String code;` initialized via constructor + `summary()`), and subclass `ExpressService_9` calling `super(code)`, adding `double surcharge`, and overriding `summary()`. Verify polymorphism in `main()`.",
+          "marks": 4,
+          "answer": "```java\nclass BaseService_9 {\n    protected String code;\n    public BaseService_9(String code) { this.code = code; }\n    public void summary() { System.out.println(\"Service Code: \" + code); }\n}\npublic class ExpressService_9 extends BaseService_9 {\n    private double surcharge;\n    public ExpressService_9(String c, double s) { super(c); this.surcharge = s; }\n    @Override public void summary() {\n        super.summary();\n        System.out.println(\"Priority Surcharge: ₹ \" + surcharge);\n    }\n    public static void main(String[] args) { new ExpressService_9(\"EXP-9\", 250).summary(); }\n}\n```",
+          "hint": "super(code) must be statement 1 inside child constructor; annotate @Override."
+        },
+        {
+          "q": "20. [WIL Project Governance & Web Safety – Cloud Hosting Tier (2027 Trend)]\nA Class XII IT-802 WIL squad builds an online **Cloud Hosting Tier** management portal:\n(a) Explain clearly how **Project Charter**, **Gantt Chart**, and **Scope Creep** apply to their rollout.\n(b) State TWO web security controls protecting live user forms (preventing SQL Injection & Credential Theft).",
+          "marks": 4,
+          "answer": "**(a) Project Management Applied to Cloud Hosting Tier:**\n1. **Project Charter:** Formal kickoff document defining scope limits, milestones, and sponsor approval.\n2. **Gantt Chart:** Timeline bar schedule displaying overlapping DB schema, Java coding, and UAT weeks.\n3. **Scope Creep:** Risk of unapproved extra modules breaking the fixed deadline & budget.\n\n**(b) Two Mandatory Web Security Controls:** Enforce **HTTPS (SSL/TLS)** + 2FA OTP login against phishing/sniffing, and sanitize DB inputs via parameterized PreparedStatements against **SQL Injection**.",
+          "hint": "Define Charter, Gantt, Scope Creep + HTTPS/2FA + SQL Injection sanitization."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table MySQL Case Study (Cloud Hosting Tier)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions on the two related tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `SERVER_NODE`:\n| NodeID | Name | TierClass | MonthlyRent |\n| :--- | :--- | :--- | :--- |\n| ND1 | Blade-NVMe-A | Compute | 4500 |\n| ND2 | Storage-RAID | Storage | 3200 |\n| ND3 | GPU-Cluster | Compute | 9800 |\n| ND4 | Edge-CDN | Network | 2800 |\n\nTable `TENANT_LEASE`:\n| LeaseID | NodeID | ClientCity | Amount |\n| :--- | :--- | :--- | :--- |\n| LN1 | ND1 | Kolkata | 9000 |\n| LN2 | ND3 | Bengaluru | 19600 |\n| LN3 | ND1 | Durgapur | 4500 |\n| LN4 | ND2 | Siliguri | 6400 |\n\ni) Display all records from `SERVER_NODE` where `TierClass = 'Compute'` ordered descending by `MonthlyRent`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM SERVER_NODE WHERE TierClass = 'Compute' ORDER BY MonthlyRent DESC;\n```",
+          "hint": "WHERE TierClass + ORDER BY MonthlyRent DESC."
+        },
+        {
+          "q": "ii) Display total `SUM(Amount)` and `AVG(Amount)` across all rows in `TENANT_LEASE`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Amount), AVG(Amount) FROM TENANT_LEASE;\n```\n*(SUM = `39500`, AVG = `9875.0`.)*",
+          "hint": "SUM = 39500, AVG = 9875.0."
+        },
+        {
+          "q": "iii) Perform an Equi-Join to show `LeaseID`, `Name`, and `Amount` specifically where `ClientCity = 'Kolkata'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT C.LeaseID, P.Name, C.Amount\nFROM TENANT_LEASE C, SERVER_NODE P\nWHERE C.NodeID = P.NodeID AND C.ClientCity = 'Kolkata';\n```",
+          "hint": "Equi-join on NodeID + filter ClientCity."
+        },
+        {
+          "q": "iv) Display the count of transactions grouped per `NodeID` from `TENANT_LEASE`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT NodeID, COUNT(*) FROM TENANT_LEASE GROUP BY NodeID;\n```",
+          "hint": "Use GROUP BY NodeID."
+        },
+        {
+          "q": "v) Write SQL adding a column `Remarks_9 VARCHAR(40)` to `SERVER_NODE`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE SERVER_NODE ADD Remarks_9 VARCHAR(40);\n```",
+          "hint": "ALTER TABLE ... ADD ..."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT TierClass) FROM SERVER_NODE;` and identify the Foreign Key of `TENANT_LEASE`.",
+          "marks": 1,
+          "answer": "**Output:** `3` distinct values | **Foreign Key of `TENANT_LEASE`:** `NodeID` referencing `SERVER_NODE(NodeID)`.",
+          "hint": "Distinct groups = 3; Foreign key = NodeID."
+        }
+      ]
+    }
+  ]
+}

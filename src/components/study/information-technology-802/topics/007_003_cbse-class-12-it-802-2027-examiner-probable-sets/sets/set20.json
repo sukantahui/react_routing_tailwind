@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-PROB-SET-20",
+  "title": "CBSE Class XII IT (802) 2027 Examiner Probable Set 20 – Fitness & Wellness Club",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "2027 Examiner PYQ-Trend Prediction (Self-Management Eustress vs Distress + Java Interface polymorphism + SUBSTR (Tested 2018, 2020, 2023)) | Syllabus: CBSE Class XII IT (802) Skill Education (RDBMS MySQL, Web Applications, Core Java & Swing GUI, WIL / DMA)",
+  "instructions": [
+    "Please read all instructions carefully before attempting this 2027 Examiner Probable Examination Set.",
+    "This paper consists of 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java/Swing/WIL Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Trend Set 20)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Fitness & Wellness Club` workplace training (Set 20), which Employability concept best matches: *\"Default OpenDocument Spreadsheet file extension\"*?\n(a) Calc `.ods` Extension\n(b) Calculated Risk MVP\n(c) Feedback Step\n(d) Conscientiousness (OCEAN)",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Calc `.ods` Extension**",
+          "hint": "S = Spreadsheet."
+        },
+        {
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `Fitness & Wellness Club` ticket `#420` applying **Calculated Risk MVP**. Which practice aligns cleanly?\n(a) Launching a lean pilot prototype to test real market demand safely\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Launching a lean pilot prototype to test real market demand safely**",
+          "hint": "Controlled testing."
+        },
+        {
+          "q": "iii) Identify the **FALSE** statement regarding **Feedback Step** in Set 20:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `receiver confirming comprehension back to the sender to close communication` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "marks": 1,
+          "answer": "**Correct Answer: (b)** — Feedback Step actively implements (`Receiver confirming comprehension back to the sender to close communication`) rather than avoiding it!",
+          "hint": "Recall definition of Feedback Step."
+        },
+        {
+          "q": "iv) Look at the spreadsheet audit cell `D24` inside `Fitness & Wellness Club` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `100`** (`SUM()` cleanly ignores text cells like `'NA'`).",
+          "hint": "Calc SUM ignores text values in range."
+        },
+        {
+          "q": "v) Which Indian Green IT habit cuts monitor standby waste during overnight `Fitness & Wellness Club` shifts?\n(a) Enabling automated OS Sleep/Power-off policy\n(b) Leaving high-brightness CRT monitors running 24x7\n(c) Printing duplicate single-sided draft PDFs\n(d) Dumping dead batteries in wet municipal garbage",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Enabling automated OS Sleep/Power-off policy**",
+          "hint": "Power conservation in Green Skills."
+        },
+        {
+          "q": "vi) State whether True or False (Set 20): \"Conscientiousness (OCEAN) directly focuses on: Organized, punctual, disciplined workplace work ethic.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**",
+          "hint": "Letter C in Big Five."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (Set 20)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If `PLAN_TIER` in Set 20 holds `7` attributes and `120` tuples, what are its **Degree** and **Cardinality**?\n(a) Degree = 7, Cardinality = 120\n(b) Degree = 120, Cardinality = 7\n(c) Degree = 127, Cardinality = 120\n(d) Degree = 7, Cardinality = 7",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Degree = 7, Cardinality = 120**",
+          "hint": "Degree = columns; Cardinality = rows."
+        },
+        {
+          "q": "ii) In MySQL table `MEMBER_JOIN`, what largest positive value fits column `Charge DECIMAL(7, 3)`?\n(a) `9999.999`\n(b) `9999999.999`\n(c) `99.9`\n(d) `7.3`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `9999.999`** (4 integer digits + 3 decimal places).",
+          "hint": "7 total digits minus 3 decimals = 4 integer digits."
+        },
+        {
+          "q": "iii) Predict exact MySQL output: `SELECT MOD(92, 10);`\n(a) `2`\n(b) `9`\n(c) `3`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (`92 = 10 × 9 + 2`).",
+          "hint": "Integer division remainder."
+        },
+        {
+          "q": "iv) Evaluate MySQL 1-based string function: `SELECT SUBSTR('PLAN_TIER', 3, 3);`\n(a) `'AN_'`\n(b) `'N_T'`\n(c) `'PLA'`\n(d) `Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'AN_'`** (1-based start position `3`, `3` characters).",
+          "hint": "MySQL indexes start at 1."
+        },
+        {
+          "q": "v) Which `LIKE` pattern matches `TierID` codes starting with `'X'` and strictly `4` characters long?\n(a) `'X___'`\n(b) `'X%'`\n(c) `'___X'`\n(d) `'X*'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'X___'`**",
+          "hint": "1 literal char + 3 underscores."
+        },
+        {
+          "q": "vi) Evaluate MySQL output: `SELECT ROUND(164.19, 1);`\n(a) `164.2`\n(b) `164.19`\n(c) `164.0`\n(d) `165.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `164.2`**",
+          "hint": "Rounds to 1 decimal place cleanly."
+        },
+        {
+          "q": "vii) In `MEMBER_JOIN`, why must missing values in `Remarks` be filtered using `Remarks IS NULL` rather than `Remarks = NULL`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NULL` signifies an unknown value; `= NULL` evaluates to `UNKNOWN`, never `TRUE` — only `IS NULL` matches missing cells.",
+          "hint": "Three-valued SQL NULL logic."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, OOP, Strings & Arrays (Set 20)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Evaluate Java integer expression cleanly (`int`): `int v = 52 % 6 + 52 / 6;`\n(a) `12`\n(b) `14`\n(c) `8`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `12`** (`52%6=4`, integer `52/6=8`, sum=`12`).",
+          "hint": "Modulus + truncating integer division."
+        },
+        {
+          "q": "ii) Predict Java console output:\n```java\nint k = 23;\nSystem.out.println(++k + k++);\n```\n(a) `48`\n(b) `47`\n(c) `49`\n(d) `46`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `48`** (`++k` yields `24` + post `k++` reads `24`).",
+          "hint": "Pre-increment then post-increment."
+        },
+        {
+          "q": "iii) State output of `\"Port20X\".substring(2, 5)` in 0-based Java Strings.\n(a) `\"rt2\"`\n(b) `\"rt20\"`\n(c) `\"Por\"`\n(d) `\"Err\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"rt2\"`** (start `2` inclusive to `5` exclusive).",
+          "hint": "0-based end index is exclusive."
+        },
+        {
+          "q": "iv) Predict loop output in `Fitness & Wellness Club` trace (Set 20):\n```java\nint total = 0;\nfor (int i = 1; i <= 4; i++) total += (i * 2);\nSystem.out.println(total);\n```\n(a) `20`\n(b) `22`\n(c) `10`\n(d) `8`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `20`**",
+          "hint": "Add 2*i for i = 1..4."
+        },
+        {
+          "q": "v) Given sorted Java array `int[] a = {29, 44, 59, 74};`, what does `Arrays.binarySearch(a, 59)` return?\n(a) `2`\n(b) `3`\n(c) `59`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (0-based index of 3rd element).",
+          "hint": "0-based index location."
+        },
+        {
+          "q": "vi) Which exception triggers when trying to index `a[4]` on that 4-element `Fitness & Wellness Club` array (`new int[4]`)?\n(a) `ArrayIndexOutOfBoundsException`\n(b) `NumberFormatException`\n(c) `ArithmeticException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ArrayIndexOutOfBoundsException`**",
+          "hint": "Valid indices stop at length - 1 = 3."
+        },
+        {
+          "q": "vii) Inside `PLAN_TIER` Java helper class (Set 20), which keyword links a subclass constructor straight to its parent class constructor?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `super(...)`",
+          "hint": "Calls superclass constructor."
+        },
+        {
+          "q": "viii) In Swing forms for `Fitness & Wellness Club`, why place grouped `JRadioButton` controls inside a `ButtonGroup`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Guarantees strictly **mutually exclusive** single selection among linked radio buttons.",
+          "hint": "Only one radio selectable at once."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (Set 20)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In CBSE IT-802 Web portals (Set 20 – Fitness & Wellness Club), which service/concept aligns with: *Encrypted padlock protocol securing passwords & card checkouts in transit*?\n(a) HTTPS (SSL/TLS)\n(b) Stage 3: Implementation\n(c) `passportindia.gov.in`\n(d) HTML `<marquee>` tag",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) HTTPS (SSL/TLS)**",
+          "hint": "Encrypted web link."
+        },
+        {
+          "q": "ii) A developer preparing `Fitness & Wellness Club` portal completes *Coding front-end forms, Java APIs, and MySQL database queries*. Name this Web concept:\n(a) Stage 3: Implementation\n(b) HTTPS (SSL/TLS)\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Stage 3: Implementation**",
+          "hint": "Stage 3 SDLC."
+        },
+        {
+          "q": "iii) Identify which cyber safeguard prevents **`passportindia.gov.in`** vulnerabilities in `Fitness & Wellness Club` transactions:\n(a) Apply Passport Seva portal processing online passport renewals & police verification\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** — `passportindia.gov.in`: Passport Seva portal processing online passport renewals & police verification.",
+          "hint": "Passport portal."
+        },
+        {
+          "q": "iv) Compare Front-End vs Back-End inside `Fitness & Wellness Club` live website (Set 20): where does MySQL `PLAN_TIER` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Back-End Server Tier**",
+          "hint": "Persistent databases live on backend servers."
+        },
+        {
+          "q": "v) Identify the role of **G2G Model** when deployed cleanly on an online `Fitness & Wellness Club` checkout site:\n(a) Inter-departmental government data sync (Tax <-> Transport)\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Inter-departmental government data sync (Tax <-> Transport)**",
+          "hint": "Govt <-> Govt."
+        },
+        {
+          "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `Fitness & Wellness Club` portals?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Attackers on open shared Wi-Fi can sniff unencrypted traffic or perform Man-in-the-Middle session hijacking.",
+          "hint": "Public open Wi-Fi eavesdropping risk."
+        },
+        {
+          "q": "vii) Name the web protocol shown by `https://` ensuring encrypted SSL/TLS transfer for `Fitness & Wellness Club` logins.",
+          "marks": 1,
+          "answer": "**Correct Answer:** HTTPS (HyperText Transfer Protocol Secure).",
+          "hint": "S = Secure via TLS/SSL."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL/DMA) & Mixed (Set 20)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In `Fitness & Wellness Club` WIL internship practice (Set 20), which DMA/Project term matches: *Offline database snapshot vs zero-downtime live online backup*?\n(a) Cold Backup vs Hot Backup\n(b) Contingency Slack Buffer\n(c) Service Level Agreement (SLA)\n(d) Array Bubble Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Cold Backup vs Hot Backup**",
+          "hint": "Offline vs live snapshot."
+        },
+        {
+          "q": "ii) When managing `Fitness & Wellness Club` helpdesk queues, applying **Contingency Slack Buffer** achieves:\n(a) Reserved schedule days absorbing hardware failure or sick-leave delays\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Reserved schedule days absorbing hardware failure or sick-leave delays**",
+          "hint": "Timeline risk cushion."
+        },
+        {
+          "q": "iii) Evaluate Java ternary output for `Fitness & Wellness Club` triage: `int score = (29 > 8) ? (29 - 8) : (29 + 8);`\n(a) `21`\n(b) `37`\n(c) `0`\n(d) `4`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `21`** (`29 > 8` is true -> subtracts `29 - 8`).",
+          "hint": "True takes left expression after ?."
+        },
+        {
+          "q": "iv) What MySQL command resets ALL tuples in temporary staging table `TMP_MEMBER_JOIN` quickly via DDL while retaining columns?\n(a) `TRUNCATE TABLE TMP_MEMBER_JOIN;`\n(b) `DROP DATABASE FITN;`\n(c) `SELECT * FROM TMP_MEMBER_JOIN;`\n(d) `ALTER TABLE DROP PK;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `TRUNCATE TABLE TMP_MEMBER_JOIN;`**",
+          "hint": "Truncate wipes rows while preserving schema."
+        },
+        {
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Service Level Agreement (SLA)**:\n(a) Contract specifying max response & resolution times per ticket severity\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Contract specifying max response & resolution times per ticket severity**",
+          "hint": "Committed support time."
+        },
+        {
+          "q": "vi) Which JVM runtime flag MUST developers pass when launching `Fitness & Wellness Club` tests (`java ____ AuditApp`) to activate `assert` statements?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `-ea` (or `-enableassertions`).",
+          "hint": "Enable Assertions flag."
+        },
+        {
+          "q": "vii) In `Fitness & Wellness Club` validation (Set 20), state exact output of `Character.isDigit('9')` and `Character.isLetter('T')`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` and `true` respectively.",
+          "hint": "Digit char is numeric; alphabetic char is letter."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (Set 20)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability – Fitness & Wellness Club] Explain **Calc Conditional Formatting** and give ONE workplace advantage related to **Semantic Barrier**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Calc Conditional Formatting:** Highlighting red cells dynamically when marks drop below 33.\n- **Semantic Barrier Benefit:** Supports `misunderstanding caused by technical jargon or double-meaning words` cleanly inside helpdesk & team collaboration.",
+          "hint": "Rule-based color. + Word-meaning barrier."
+        },
+        {
+          "q": "7. Rewrite this `Fitness & Wellness Club` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_20 = 2;\nString tier = \"\";\nif (code_20 == 1) tier = \"Express\";\nelse if (code_20 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
+          "marks": 2,
+          "answer": "```java\nint code_20 = 2;\nString tier = \"\";\nswitch (code_20) {\n    case 1: tier = \"Express\"; break;\n    case 2: tier = \"Standard\"; break;\n    default: tier = \"Economy\";\n}\n```",
+          "hint": "Switch on code variable with explicit break statements."
+        },
+        {
+          "q": "8. [MySQL RDBMS – `PLAN_TIER`] Differentiate between **Primary Key** (`TierID`) and **Foreign Key** (`TierID` in `MEMBER_JOIN`) with one rule each.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Primary Key (`PLAN_TIER.TierID`):** Uniquely identifies parent rows cleanly without duplicates or `NULL` (**Entity Integrity**).\n- **Foreign Key (`MEMBER_JOIN.TierID`):** Links child tuples back to parent `PLAN_TIER` guaranteeing no orphan references exist (**Referential Integrity**).",
+          "hint": "Entity uniqueness vs parent-child referential link."
+        },
+        {
+          "q": "9. [MySQL DDL – Fitness & Wellness Club] Write SQL queries to: (a) Create database `DB_PLAN_20` and select it; (b) Add `AuditNote VARCHAR(30) NOT NULL` to `PLAN_TIER`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE DATABASE DB_PLAN_20;\nUSE DB_PLAN_20;\nALTER TABLE PLAN_TIER ADD AuditNote VARCHAR(30) NOT NULL;\n```",
+          "hint": "CREATE DATABASE + USE + ALTER TABLE ... ADD."
+        },
+        {
+          "q": "10. Trace and print exact Java console output (Set 20):\n```java\nint tot = 0;\nfor (int x = 3; x <= 12; x += 2) {\n    if (x == 5) continue;\n    tot += (x * 2);\n}\nSystem.out.println(\"Res=\" + tot);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Res=60`\n**Trace:** Loops `3..12` step `2`, skipping `x = 5` via `continue`, summing `x * 2` cleanly to `60`.",
+          "hint": "Skip x = 5; accumulate remaining 2*x."
+        },
+        {
+          "q": "11. [Employability Green Skills] Give TWO concrete ways `Fitness & Wellness Club` offices practice **E-Waste & Energy Sustainability**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Route obsolete IT terminals exclusively through government-certified e-waste recyclers instead of landfills.\n2. Enforce duplex (2-sided) printing & automated monitor sleep timers cleanly.",
+          "hint": "Certified e-waste disposal + sleep/duplex savings."
+        },
+        {
+          "q": "12. [Web Apps – Fitness & Wellness Club] Explain **Browser Cookie** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Browser Cookie:** Tiny key-value client file retaining login session state across HTTP requests.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `PLAN_TIER` data per request.",
+          "hint": "Stateless HTTP memory."
+        },
+        {
+          "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `MEMBER_JOIN` column `Amount` (`SUM(Amount)` vs single-row filter).",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** prior to grouping (`SELECT * FROM MEMBER_JOIN WHERE Amount > 500;`).\n- **`HAVING`:** Filters **grouped summary sets** post-`GROUP BY` (`SELECT TierID, SUM(Amount) FROM MEMBER_JOIN GROUP BY TierID HAVING SUM(Amount) > 1500;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "14. [Java Exceptions & Strings] Compute `\"PLAN__20\".length()` and explain why `Integer.parseInt(\"PLAN__20\")` throws `NumberFormatException`.",
+          "marks": 2,
+          "answer": "**Length Output:** `8`\n**Explanation:** Non-digit letters in `\"PLAN__20\"` cannot parse into an integer primitive, throwing `NumberFormatException` unless caught inside `try-catch`.",
+          "hint": "Count characters (`8`); letters cause NumberFormatException."
+        },
+        {
+          "q": "15. [WIL / DMA – Fitness & Wellness Club] Explain **Single Point of Failure** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Single Point of Failure:** Only one intern knowing MySQL backup steps (cured via shared documentation).\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Cross-training guard."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Swing GUI, Programming & WIL Case (Set 20)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – Fitness & Wellness Club Portal (2027 Probable)]\nWrite the Java Swing event handler `btnProcessActionPerformed` for the **Fitness & Wellness Club** billing window:\n- Text fields: `txtUnits_20` (`int` quantity/units) and `txtRate_20` (`double` unit charge; default ₹150)\n- RadioButtons (inside ButtonGroup): `rbPriority_20` (15% Member Concession), `rbStandard_20` (Standard)\n- CheckBox: `chkServiceAddon_20` (Adds flat ₹350 digital processing pack)\n- Compute net bill cleanly inside `txtTotal_20` using `try-catch` (`NumberFormatException`) and negative-value `JOptionPane` guard.",
+          "marks": 4,
+          "answer": "**Model Java Swing Event Handler:**\n```java\nprivate void btnProcessActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int units = Integer.parseInt(txtUnits_20.getText().trim());\n        double unitRate = Double.parseDouble(txtRate_20.getText().trim());\n        if (units <= 0 || unitRate < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Enter positive units and non-negative rate!\", \"Validation Error\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n        double total = units * unitRate;\n        if (rbPriority_20.isSelected()) total *= 0.85;\n        if (chkServiceAddon_20.isSelected()) total += 350.0;\n        txtTotal_20.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid numbers only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse txtUnits_20 & txtRate_20, multiply by 0.85 if rbPriority selected, add ₹350 if add-on checked."
+        },
+        {
+          "q": "17. [Java Programming – Perfect Number Audit (Set 20)]\nWrite a Java program verifying whether a given positive integer `n` in **Fitness & Wellness Club** (`e.g., 6, 28`) is a **Perfect Number** (sum of proper divisors excluding itself equals `n`).",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class PerfectNumSet20 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), sum = 0;\n        for (int i = 1; i <= n / 2; i++) if (n % i == 0) sum += i;\n        System.out.println(n > 0 && sum == n ? \"Perfect Number\" : \"Not Perfect\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Loop divisors 1 to n/2."
+        },
+        {
+          "q": "18. [OOP Overloading & Arrays Utility – Fitness & Wellness Club]\n(a) Write a Java class `FeeCompute_20` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 39, 60}` using `Arrays.sort()` and locating `39` using `Arrays.binarySearch()`.",
+          "marks": 4,
+          "answer": "**(a)**\n```java\npublic class FeeCompute_20 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 39, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 39);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
+        },
+        {
+          "q": "19. [Custom Exception & Assertion Safety – Fitness & Wellness Club]\nCreate a user-defined exception `class InvalidQuota_20 extends Exception` thrown whenever a quantity `q <= 0` is requested in **Fitness & Wellness Club**, plus demonstrate validating positive unit pricing via Java `assert rate > 0 : \"Positive Rate Needed\";`.",
+          "marks": 4,
+          "answer": "```java\nclass InvalidQuota_20 extends Exception {\n    public InvalidQuota_20(String m) { super(m); }\n}\npublic class SafePortal_20 {\n    static void process(int q, double rate) throws InvalidQuota_20 {\n        assert rate > 0 : \"Positive Rate Needed\";\n        if (q <= 0) throw new InvalidQuota_20(\"Quantity must exceed zero!\");\n        System.out.println(\"Approved Total = ₹ \" + (q * rate));\n    }\n    public static void main(String[] args) {\n        try { process(0, 250.0); }\n        catch (InvalidQuota_20 ex) { System.out.println(\"Alert: \" + ex.getMessage()); }\n    }\n}\n```",
+          "hint": "Extend Exception + throws + throw; remember -ea enables assertions at runtime."
+        },
+        {
+          "q": "20. [WIL Project Governance & Web Safety – Fitness & Wellness Club (2027 Trend)]\nA Class XII IT-802 WIL squad builds an online **Fitness & Wellness Club** management portal:\n(a) Explain clearly how **Project Charter**, **Gantt Chart**, and **Scope Creep** apply to their rollout.\n(b) State TWO web security controls protecting live user forms (preventing SQL Injection & Credential Theft).",
+          "marks": 4,
+          "answer": "**(a) Project Management Applied to Fitness & Wellness Club:**\n1. **Project Charter:** Formal kickoff document defining scope limits, milestones, and sponsor approval.\n2. **Gantt Chart:** Timeline bar schedule displaying overlapping DB schema, Java coding, and UAT weeks.\n3. **Scope Creep:** Risk of unapproved extra modules breaking the fixed deadline & budget.\n\n**(b) Two Mandatory Web Security Controls:** Enforce **HTTPS (SSL/TLS)** + 2FA OTP login against phishing/sniffing, and sanitize DB inputs via parameterized PreparedStatements against **SQL Injection**.",
+          "hint": "Define Charter, Gantt, Scope Creep + HTTPS/2FA + SQL Injection sanitization."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table MySQL Case Study (Fitness & Wellness Club)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions on the two related tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `PLAN_TIER`:\n| TierID | Name | Program | QuarterFee |\n| :--- | :--- | :--- | :--- |\n| FT1 | Cardio Core | Fitness | 3600 |\n| FT2 | Yoga Holistic | Wellness | 2800 |\n| FT3 | Pro Strength | Fitness | 4800 |\n| FT4 | Swim Club | Aquatic | 5200 |\n\nTable `MEMBER_JOIN`:\n| MemID | TierID | BranchArea | Amount |\n| :--- | :--- | :--- | :--- |\n| MJ1 | FT1 | Jadavpur | 7200 |\n| MJ2 | FT3 | SaltLake | 9600 |\n| MJ3 | FT1 | Behala | 3600 |\n| MJ4 | FT2 | Barrackpore | 2800 |\n\ni) Display all records from `PLAN_TIER` where `Program = 'Fitness'` ordered descending by `QuarterFee`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM PLAN_TIER WHERE Program = 'Fitness' ORDER BY QuarterFee DESC;\n```",
+          "hint": "WHERE Program + ORDER BY QuarterFee DESC."
+        },
+        {
+          "q": "ii) Display total `SUM(Amount)` and `AVG(Amount)` across all rows in `MEMBER_JOIN`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Amount), AVG(Amount) FROM MEMBER_JOIN;\n```\n*(SUM = `23200`, AVG = `5800.0`.)*",
+          "hint": "SUM = 23200, AVG = 5800.0."
+        },
+        {
+          "q": "iii) Perform an Equi-Join to show `MemID`, `Name`, and `Amount` specifically where `BranchArea = 'Jadavpur'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT C.MemID, P.Name, C.Amount\nFROM MEMBER_JOIN C, PLAN_TIER P\nWHERE C.TierID = P.TierID AND C.BranchArea = 'Jadavpur';\n```",
+          "hint": "Equi-join on TierID + filter BranchArea."
+        },
+        {
+          "q": "iv) Display the count of transactions grouped per `TierID` from `MEMBER_JOIN`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT TierID, COUNT(*) FROM MEMBER_JOIN GROUP BY TierID;\n```",
+          "hint": "Use GROUP BY TierID."
+        },
+        {
+          "q": "v) Write SQL adding a column `Remarks_20 VARCHAR(40)` to `PLAN_TIER`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE PLAN_TIER ADD Remarks_20 VARCHAR(40);\n```",
+          "hint": "ALTER TABLE ... ADD ..."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT Program) FROM PLAN_TIER;` and identify the Foreign Key of `MEMBER_JOIN`.",
+          "marks": 1,
+          "answer": "**Output:** `3` distinct values | **Foreign Key of `MEMBER_JOIN`:** `TierID` referencing `PLAN_TIER(TierID)`.",
+          "hint": "Distinct groups = 3; Foreign key = TierID."
+        }
+      ]
+    }
+  ]
+}

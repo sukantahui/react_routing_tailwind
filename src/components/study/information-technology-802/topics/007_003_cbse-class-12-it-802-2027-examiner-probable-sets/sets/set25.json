@@ -1,0 +1,423 @@
+{
+  "paperId": "CBSE-2027-XII-IT802-PROB-SET-25",
+  "title": "CBSE Class XII IT (802) 2027 Examiner Probable Set 25 – District Library Van",
+  "duration": "3 Hours",
+  "totalMarks": 60,
+  "prerequisites": "2027 Examiner PYQ-Trend Prediction (ePathshala/Web Stage 1-2 + Java Fibonacci/Armstrong + Cardinality/Degree (Tested 2019, 2022, 2025)) | Syllabus: CBSE Class XII IT (802) Skill Education (RDBMS MySQL, Web Applications, Core Java & Swing GUI, WIL / DMA)",
+  "instructions": [
+    "Please read all instructions carefully before attempting this 2027 Examiner Probable Examination Set.",
+    "This paper consists of 21 main questions across Section A (Objective Type — 30 Marks) and Section B (Subjective Type — 30 Marks).",
+    "Section A: Q1 (5/6), Q2 (6/7), Q3 (7/8), Q4 (6/7), Q5 (6/7) — all 1-mark objective questions (Total Attempt: 30 Marks; Zero negative marking).",
+    "Section B: Part 1 Short Answers (6/10 × 2 = 12M), Part 2 Java/Swing/WIL Descriptive (3/5 × 4 = 12M), and Part 3 Multi-Table MySQL Case Study (6 × 1 = 6M) (Total Attempt: 30 Marks)."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Question 1 – Employability Skills (2027 Trend Set 25)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 5,
+      "description": "Answer any 5 Questions out of 6 Questions. (5 × 1 = 5 Marks)",
+      "questions": [
+        {
+          "q": "i) In `District Library Van` workplace training (Set 25), which Employability concept best matches: *\"Collateral-free micro-enterprise loans up to ₹10–20 Lakhs in India\"*?\n(a) PM MUDRA Yojana (PMMY)\n(b) Semantic Barrier\n(c) Assertive Style\n(d) Distress / Burnout",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) PM MUDRA Yojana (PMMY)**",
+          "hint": "Small business credit."
+        },
+        {
+          "q": "ii) A Junior IT Helpdesk Assistant writes an update for `District Library Van` ticket `#425` applying **Semantic Barrier**. Which practice aligns cleanly?\n(a) Misunderstanding caused by technical jargon or double-meaning words\n(b) Ignoring caller details intentionally\n(c) Sending multi-page jargon without steps\n(d) Blaming hardware vendors without logs",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Misunderstanding caused by technical jargon or double-meaning words**",
+          "hint": "Word-meaning barrier."
+        },
+        {
+          "q": "iii) Identify the **FALSE** statement regarding **Assertive Style** in Set 25:\n(a) Promotes clearer outcomes and workplace discipline\n(b) Directly avoids `expressing honest viewpoints respectfully without aggression or silence` entirely\n(c) Improves team efficiency under IT helpdesk standards\n(d) Recommended across CBSE Employability Skills Unit IV",
+          "marks": 1,
+          "answer": "**Correct Answer: (b)** — Assertive Style actively implements (`Expressing honest viewpoints respectfully without aggression or silence`) rather than avoiding it!",
+          "hint": "Recall definition of Assertive Style."
+        },
+        {
+          "q": "iv) Look at the spreadsheet audit cell `D29` inside `District Library Van` monthly summary: if formula evaluates `=SUM(B2:B6)` across `[10, 20, 30, 'NA', 40]`, what value displays?\n(a) `100`\n(b) `#VALUE!`\n(c) `0`\n(d) `5`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `100`** (`SUM()` cleanly ignores text cells like `'NA'`).",
+          "hint": "Calc SUM ignores text values in range."
+        },
+        {
+          "q": "v) Which Indian Green IT habit cuts monitor standby waste during overnight `District Library Van` shifts?\n(a) Enabling automated OS Sleep/Power-off policy\n(b) Leaving high-brightness CRT monitors running 24x7\n(c) Printing duplicate single-sided draft PDFs\n(d) Dumping dead batteries in wet municipal garbage",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Enabling automated OS Sleep/Power-off policy**",
+          "hint": "Power conservation in Green Skills."
+        },
+        {
+          "q": "vi) State whether True or False (Set 25): \"Distress / Burnout directly focuses on: Exhaustion from chronic unmanaged workplace stress without rest.\"",
+          "marks": 1,
+          "answer": "**Correct Answer: True**",
+          "hint": "Harmful overload."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 2 – Database Concepts & MySQL RDBMS (Set 25)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) If `VAN_UNIT` in Set 25 holds `4` attributes and `145` tuples, what are its **Degree** and **Cardinality**?\n(a) Degree = 4, Cardinality = 145\n(b) Degree = 145, Cardinality = 4\n(c) Degree = 149, Cardinality = 145\n(d) Degree = 4, Cardinality = 4",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Degree = 4, Cardinality = 145**",
+          "hint": "Degree = columns; Cardinality = rows."
+        },
+        {
+          "q": "ii) In MySQL table `ROUTE_DROP`, what largest positive value fits column `Charge DECIMAL(6, 2)`?\n(a) `9999.99`\n(b) `999999.99`\n(c) `99.9`\n(d) `6.2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `9999.99`** (4 integer digits + 2 decimal places).",
+          "hint": "6 total digits minus 2 decimals = 4 integer digits."
+        },
+        {
+          "q": "iii) Predict exact MySQL output: `SELECT MOD(107, 10);`\n(a) `7`\n(b) `10`\n(c) `8`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `7`** (`107 = 10 × 10 + 7`).",
+          "hint": "Integer division remainder."
+        },
+        {
+          "q": "iv) Evaluate MySQL 1-based string function: `SELECT SUBSTR('VAN_UNIT', 2, 3);`\n(a) `'AN_'`\n(b) `'N_U'`\n(c) `'VAN'`\n(d) `Error`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'AN_'`** (1-based start position `2`, `3` characters).",
+          "hint": "MySQL indexes start at 1."
+        },
+        {
+          "q": "v) Which `LIKE` pattern matches `VanID` codes starting with `'X'` and strictly `3` characters long?\n(a) `'X__'`\n(b) `'X%'`\n(c) `'__X'`\n(d) `'X*'`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `'X__'`**",
+          "hint": "1 literal char + 2 underscores."
+        },
+        {
+          "q": "vi) Evaluate MySQL output: `SELECT ROUND(169.94, 1);`\n(a) `169.9`\n(b) `169.94`\n(c) `169.0`\n(d) `170.0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `169.9`**",
+          "hint": "Rounds to 1 decimal place cleanly."
+        },
+        {
+          "q": "vii) In `ROUTE_DROP`, why must missing values in `Remarks` be filtered using `Remarks IS NULL` rather than `Remarks = NULL`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `NULL` signifies an unknown value; `= NULL` evaluates to `UNKNOWN`, never `TRUE` — only `IS NULL` matches missing cells.",
+          "hint": "Three-valued SQL NULL logic."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 3 – Core Java, OOP, Strings & Arrays (Set 25)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 7,
+      "description": "Answer any 7 Questions out of 8 Questions. (7 × 1 = 7 Marks)",
+      "questions": [
+        {
+          "q": "i) Evaluate Java integer expression cleanly (`int`): `int v = 62 % 3 + 62 / 3;`\n(a) `22`\n(b) `24`\n(c) `4`\n(d) `0`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `22`** (`62%3=2`, integer `62/3=20`, sum=`22`).",
+          "hint": "Modulus + truncating integer division."
+        },
+        {
+          "q": "ii) Predict Java console output:\n```java\nint k = 28;\nSystem.out.println(++k + k++);\n```\n(a) `58`\n(b) `57`\n(c) `59`\n(d) `56`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `58`** (`++k` yields `29` + post `k++` reads `29`).",
+          "hint": "Pre-increment then post-increment."
+        },
+        {
+          "q": "iii) State output of `\"Port25X\".substring(1, 4)` in 0-based Java Strings.\n(a) `\"ort\"`\n(b) `\"ort2\"`\n(c) `\"Por\"`\n(d) `\"Err\"`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `\"ort\"`** (start `1` inclusive to `4` exclusive).",
+          "hint": "0-based end index is exclusive."
+        },
+        {
+          "q": "iv) Predict loop output in `District Library Van` trace (Set 25):\n```java\nint total = 0;\nfor (int i = 1; i <= 3; i++) total += (i * 2);\nSystem.out.println(total);\n```\n(a) `12`\n(b) `14`\n(c) `6`\n(d) `6`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `12`**",
+          "hint": "Add 2*i for i = 1..3."
+        },
+        {
+          "q": "v) Given sorted Java array `int[] a = {34, 49, 64, 79};`, what does `Arrays.binarySearch(a, 64)` return?\n(a) `2`\n(b) `3`\n(c) `64`\n(d) `-1`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `2`** (0-based index of 3rd element).",
+          "hint": "0-based index location."
+        },
+        {
+          "q": "vi) Which exception triggers when trying to index `a[4]` on that 4-element `District Library Van` array (`new int[4]`)?\n(a) `ArrayIndexOutOfBoundsException`\n(b) `NumberFormatException`\n(c) `ArithmeticException`\n(d) `NullPointerException`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `ArrayIndexOutOfBoundsException`**",
+          "hint": "Valid indices stop at length - 1 = 3."
+        },
+        {
+          "q": "vii) Inside `VAN_UNIT` Java helper class (Set 25), which keyword links a subclass constructor straight to its parent class constructor?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `super(...)`",
+          "hint": "Calls superclass constructor."
+        },
+        {
+          "q": "viii) In Swing forms for `District Library Van`, why place grouped `JRadioButton` controls inside a `ButtonGroup`?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Guarantees strictly **mutually exclusive** single selection among linked radio buttons.",
+          "hint": "Only one radio selectable at once."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 4 – Operating Web-Based Applications & Safety (Set 25)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In CBSE IT-802 Web portals (Set 25 – District Library Van), which service/concept aligns with: *Translating domain name strings into numeric server IP addresses*?\n(a) DNS Lookup\n(b) `parivahan.gov.in`\n(c) G2B Model (`gem.gov.in`)\n(d) HTML `<marquee>` tag",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) DNS Lookup**",
+          "hint": "Internet phonebook."
+        },
+        {
+          "q": "ii) A developer preparing `District Library Van` portal completes *Official Ministry portal managing Driving Licences and Vehicle RC*. Name this Web concept:\n(a) `parivahan.gov.in`\n(b) DNS Lookup\n(c) Java `do-while`\n(d) `TRUNCATE TABLE`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `parivahan.gov.in`**",
+          "hint": "Transport e-Gov."
+        },
+        {
+          "q": "iii) Identify which cyber safeguard prevents **G2B Model (`gem.gov.in`)** vulnerabilities in `District Library Van` transactions:\n(a) Apply Government-to-Business procurement & GST tender interaction\n(b) Disable browser SSL padlock\n(c) Save CVV inside public cyber cafe autofill\n(d) Run queries without input checking",
+          "marks": 1,
+          "answer": "**Correct Answer: (a)** — G2B Model (`gem.gov.in`): Government-to-Business procurement & GST tender interaction.",
+          "hint": "Govt <-> Enterprise."
+        },
+        {
+          "q": "iv) Compare Front-End vs Back-End inside `District Library Van` live website (Set 25): where does MySQL `VAN_UNIT` reside?\n(a) Back-End Server Tier\n(b) Client Browser CSS Only\n(c) Monitor Display Cable\n(d) Keyboard Driver",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Back-End Server Tier**",
+          "hint": "Persistent databases live on backend servers."
+        },
+        {
+          "q": "v) Identify the role of **HTTPS (SSL/TLS)** when deployed cleanly on an online `District Library Van` checkout site:\n(a) Encrypted padlock protocol securing passwords & card checkouts in transit\n(b) Deletes primary keys automatically\n(c) Converts Java arrays to CSS\n(d) Disables JVM",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Encrypted padlock protocol securing passwords & card checkouts in transit**",
+          "hint": "Encrypted web link."
+        },
+        {
+          "q": "vi) Why must citizens avoid unencrypted **Public Airport/Railway Wi-Fi** while paying online on `District Library Van` portals?",
+          "marks": 1,
+          "answer": "**Correct Answer:** Attackers on open shared Wi-Fi can sniff unencrypted traffic or perform Man-in-the-Middle session hijacking.",
+          "hint": "Public open Wi-Fi eavesdropping risk."
+        },
+        {
+          "q": "vii) Name the web protocol shown by `https://` ensuring encrypted SSL/TLS transfer for `District Library Van` logins.",
+          "marks": 1,
+          "answer": "**Correct Answer:** HTTPS (HyperText Transfer Protocol Secure).",
+          "hint": "S = Secure via TLS/SSL."
+        }
+      ]
+    },
+    {
+      "section": "A",
+      "type": "Question 5 – Work-Integrated Learning (WIL/DMA) & Mixed (Set 25)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 7 Questions. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "i) In `District Library Van` WIL internship practice (Set 25), which DMA/Project term matches: *Only one intern knowing MySQL backup steps (cured via shared documentation)*?\n(a) Single Point of Failure\n(b) Project Charter\n(c) Milestone Checkpoint\n(d) Array Bubble Sort",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Single Point of Failure**",
+          "hint": "Cross-training guard."
+        },
+        {
+          "q": "ii) When managing `District Library Van` helpdesk queues, applying **Project Charter** achieves:\n(a) Formal initiating document authorizing scope, budget & project lead\n(b) Infinite Scope Creep\n(c) Skipping backups permanently\n(d) Crashing MySQL intentionally",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Formal initiating document authorizing scope, budget & project lead**",
+          "hint": "Official kickoff doc."
+        },
+        {
+          "q": "iii) Evaluate Java ternary output for `District Library Van` triage: `int score = (34 > 5) ? (34 - 5) : (34 + 5);`\n(a) `29`\n(b) `39`\n(c) `0`\n(d) `2`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `29`** (`34 > 5` is true -> subtracts `34 - 5`).",
+          "hint": "True takes left expression after ?."
+        },
+        {
+          "q": "iv) What MySQL command resets ALL tuples in temporary staging table `TMP_ROUTE_DROP` quickly via DDL while retaining columns?\n(a) `TRUNCATE TABLE TMP_ROUTE_DROP;`\n(b) `DROP DATABASE DIST;`\n(c) `SELECT * FROM TMP_ROUTE_DROP;`\n(d) `ALTER TABLE DROP PK;`",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) `TRUNCATE TABLE TMP_ROUTE_DROP;`**",
+          "hint": "Truncate wipes rows while preserving schema."
+        },
+        {
+          "q": "v) Under **Work-Integrated Learning**, identify the benefit of **Milestone Checkpoint**:\n(a) Zero-duration marker signaling formal completion of a major project phase\n(b) Replaces Primary Keys with Strings\n(c) Forces Uncaught Exceptions\n(d) Blocks HTTPS",
+          "marks": 1,
+          "answer": "**Correct Answer: (a) Zero-duration marker signaling formal completion of a major project phase**",
+          "hint": "Phase sign-off gate."
+        },
+        {
+          "q": "vi) Which JVM runtime flag MUST developers pass when launching `District Library Van` tests (`java ____ AuditApp`) to activate `assert` statements?",
+          "marks": 1,
+          "answer": "**Correct Answer:** `-ea` (or `-enableassertions`).",
+          "hint": "Enable Assertions flag."
+        },
+        {
+          "q": "vii) In `District Library Van` validation (Set 25), state exact output of `Character.isDigit('4')` and `Character.isLetter('e')`.",
+          "marks": 1,
+          "answer": "**Correct Answer:** `true` and `true` respectively.",
+          "hint": "Digit char is numeric; alphabetic char is letter."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 6 to 15 – Short Answer Questions (Set 25)",
+      "marksPerQuestion": 2,
+      "totalQuestions": 6,
+      "description": "Answer any 6 Questions out of 10 Questions. (6 × 2 = 12 Marks)",
+      "questions": [
+        {
+          "q": "6. [Employability – District Library Van] Explain **Social Entrepreneurship** and give ONE workplace advantage related to **Completeness (7 Cs)**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Social Entrepreneurship:** Building sustainable ventures solving rural clean water or ed-tech gaps.\n- **Completeness (7 Cs) Benefit:** Supports `including ticket id, exact timestamps, and next action in replies` cleanly inside helpdesk & team collaboration.",
+          "hint": "Mission + revenue. + Zero omitted facts."
+        },
+        {
+          "q": "7. Rewrite this `District Library Van` Java `if-else-if` ladder using clean `switch-case`:\n```java\nint code_25 = 1;\nString tier = \"\";\nif (code_25 == 1) tier = \"Express\";\nelse if (code_25 == 2) tier = \"Standard\";\nelse tier = \"Economy\";\n```",
+          "marks": 2,
+          "answer": "```java\nint code_25 = 1;\nString tier = \"\";\nswitch (code_25) {\n    case 1: tier = \"Express\"; break;\n    case 2: tier = \"Standard\"; break;\n    default: tier = \"Economy\";\n}\n```",
+          "hint": "Switch on code variable with explicit break statements."
+        },
+        {
+          "q": "8. [MySQL RDBMS – `VAN_UNIT`] Differentiate between **Primary Key** (`VanID`) and **Foreign Key** (`VanID` in `ROUTE_DROP`) with one rule each.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Primary Key (`VAN_UNIT.VanID`):** Uniquely identifies parent rows cleanly without duplicates or `NULL` (**Entity Integrity**).\n- **Foreign Key (`ROUTE_DROP.VanID`):** Links child tuples back to parent `VAN_UNIT` guaranteeing no orphan references exist (**Referential Integrity**).",
+          "hint": "Entity uniqueness vs parent-child referential link."
+        },
+        {
+          "q": "9. [MySQL DDL – District Library Van] Write SQL queries to: (a) Create database `DB_VAN__25` and select it; (b) Add `AuditNote VARCHAR(30) NOT NULL` to `VAN_UNIT`.",
+          "marks": 2,
+          "answer": "```sql\nCREATE DATABASE DB_VAN__25;\nUSE DB_VAN__25;\nALTER TABLE VAN_UNIT ADD AuditNote VARCHAR(30) NOT NULL;\n```",
+          "hint": "CREATE DATABASE + USE + ALTER TABLE ... ADD."
+        },
+        {
+          "q": "10. Trace and print exact Java console output (Set 25):\n```java\nint tot = 0;\nfor (int x = 2; x <= 8; x += 2) {\n    if (x == 4) continue;\n    tot += (x * 2);\n}\nSystem.out.println(\"Res=\" + tot);\n```",
+          "marks": 2,
+          "answer": "**Console Output:** `Res=32`\n**Trace:** Loops `2..8` step `2`, skipping `x = 4` via `continue`, summing `x * 2` cleanly to `32`.",
+          "hint": "Skip x = 4; accumulate remaining 2*x."
+        },
+        {
+          "q": "11. [Employability Green Skills] Give TWO concrete ways `District Library Van` offices practice **E-Waste & Energy Sustainability**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n1. Route obsolete IT terminals exclusively through government-certified e-waste recyclers instead of landfills.\n2. Enforce duplex (2-sided) printing & automated monitor sleep timers cleanly.",
+          "hint": "Certified e-waste disposal + sleep/duplex savings."
+        },
+        {
+          "q": "12. [Web Apps – District Library Van] Explain **Stage 3: Implementation** and distinguish **Static Website** vs **Dynamic Web Application**.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Stage 3: Implementation:** Coding front-end forms, Java APIs, and MySQL database queries.\n- **Static vs Dynamic:** Static sites show fixed HTML files; Dynamic apps read/write live MySQL `VAN_UNIT` data per request.",
+          "hint": "Stage 3 SDLC."
+        },
+        {
+          "q": "13. [MySQL Queries] Differentiate `WHERE` vs `HAVING` using `ROUTE_DROP` column `Amount` (`SUM(Amount)` vs single-row filter).",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **`WHERE`:** Filters **individual rows** prior to grouping (`SELECT * FROM ROUTE_DROP WHERE Amount > 500;`).\n- **`HAVING`:** Filters **grouped summary sets** post-`GROUP BY` (`SELECT VanID, SUM(Amount) FROM ROUTE_DROP GROUP BY VanID HAVING SUM(Amount) > 1500;`).",
+          "hint": "Pre-group row filter vs post-group aggregate filter."
+        },
+        {
+          "q": "14. [Java Exceptions & Strings] Compute `\"VAN_U_25\".length()` and explain why `Integer.parseInt(\"VAN_U_25\")` throws `NumberFormatException`.",
+          "marks": 2,
+          "answer": "**Length Output:** `8`\n**Explanation:** Non-digit letters in `\"VAN_U_25\"` cannot parse into an integer primitive, throwing `NumberFormatException` unless caught inside `try-catch`.",
+          "hint": "Count characters (`8`); letters cause NumberFormatException."
+        },
+        {
+          "q": "15. [WIL / DMA – District Library Van] Explain **Audit Version Log** cleanly and verify how it improves delivery reliability in capstone projects.",
+          "marks": 2,
+          "answer": "**Model Answer:**\n- **Audit Version Log:** Maintaining semantic release tags (`v1.2.1`) for clean rollback capability.\n- **Value:** Reduces missed SLA deadlines, controls defects early, and aligns intern roles with real helpdesk practices.",
+          "hint": "Traceable release history."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Questions 16 to 20 – Java Swing GUI, Programming & WIL Case (Set 25)",
+      "marksPerQuestion": 4,
+      "totalQuestions": 3,
+      "description": "Answer any 3 Questions out of 5 Questions. (3 × 4 = 12 Marks)",
+      "questions": [
+        {
+          "q": "16. [NetBeans Swing GUI – District Library Van Portal (2027 Probable)]\nWrite the Java Swing event handler `btnProcessActionPerformed` for the **District Library Van** billing window:\n- Text fields: `txtUnits_25` (`int` quantity/units) and `txtRate_25` (`double` unit charge; default ₹100)\n- RadioButtons (inside ButtonGroup): `rbPriority_25` (10% Member Concession), `rbStandard_25` (Standard)\n- CheckBox: `chkServiceAddon_25` (Adds flat ₹350 digital processing pack)\n- Compute net bill cleanly inside `txtTotal_25` using `try-catch` (`NumberFormatException`) and negative-value `JOptionPane` guard.",
+          "marks": 4,
+          "answer": "**Model Java Swing Event Handler:**\n```java\nprivate void btnProcessActionPerformed(java.awt.event.ActionEvent evt) {\n    try {\n        int units = Integer.parseInt(txtUnits_25.getText().trim());\n        double unitRate = Double.parseDouble(txtRate_25.getText().trim());\n        if (units <= 0 || unitRate < 0) {\n            javax.swing.JOptionPane.showMessageDialog(this,\n                \"Enter positive units and non-negative rate!\", \"Validation Error\",\n                javax.swing.JOptionPane.WARNING_MESSAGE);\n            return;\n        }\n        double total = units * unitRate;\n        if (rbPriority_25.isSelected()) total *= 0.9;\n        if (chkServiceAddon_25.isSelected()) total += 350.0;\n        txtTotal_25.setText(String.format(\"₹ %.2f\", total));\n    } catch (NumberFormatException ex) {\n        javax.swing.JOptionPane.showMessageDialog(this, \"Enter valid numbers only!\", \"Format Error\",\n            javax.swing.JOptionPane.ERROR_MESSAGE);\n    }\n}\n```",
+          "hint": "Parse txtUnits_25 & txtRate_25, multiply by 0.9 if rbPriority selected, add ₹350 if add-on checked."
+        },
+        {
+          "q": "17. [Java Programming – Decimal to Binary String Loop (Set 25)]\nWrite a Java program converting a positive integer flag number `N` from **District Library Van** into its Binary representation manually via `% 2` and `/ 2`.",
+          "marks": 4,
+          "answer": "```java\nimport java.util.Scanner;\npublic class DecToBinSet25 {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        StringBuilder bin = new StringBuilder();\n        while (n > 0) { bin.insert(0, n % 2); n /= 2; }\n        System.out.println(bin.length() > 0 ? bin : \"0\");\n        sc.close();\n    }\n}\n```",
+          "hint": "Prepend remainders n % 2 into StringBuilder."
+        },
+        {
+          "q": "18. [OOP Overloading & Arrays Utility – District Library Van]\n(a) Write a Java class `FeeCompute_25` overloading method `calcAmount` cleanly: one taking `(double base)` adding `18% GST`, and another taking `(double base, double discPct)` subtracting discount first before adding `18% GST`.\n(b) Write a 4-line Java snippet sorting integer array `{45, 12, 88, 44, 60}` using `Arrays.sort()` and locating `44` using `Arrays.binarySearch()`.",
+          "marks": 4,
+          "answer": "**(a)**\n```java\npublic class FeeCompute_25 {\n    public double calcAmount(double base) { return base * 1.18; }\n    public double calcAmount(double base, double discPct) {\n        return (base * (1.0 - discPct / 100.0)) * 1.18;\n    }\n}\n```\n**(b)**\n```java\nint[] nums = {45, 12, 88, 44, 60};\njava.util.Arrays.sort(nums);\nint pos = java.util.Arrays.binarySearch(nums, 44);\nSystem.out.println(\"Sorted Index = \" + pos);\n```",
+          "hint": "Same method name calcAmount with 1 vs 2 params; always sort BEFORE binarySearch."
+        },
+        {
+          "q": "19. [Multithreading & Exception Guard – District Library Van]\nWrite a Java class `TaskWorker_25 implements Runnable` whose `run()` method prints 3 progress steps for **District Library Van** separated by `Thread.sleep(300)` inside a proper `try-catch(InterruptedException)` + `finally` completion block. Start it cleanly from `main()`.",
+          "marks": 4,
+          "answer": "```java\npublic class TaskWorker_25 implements Runnable {\n    public void run() {\n        try {\n            for (int step = 1; step <= 3; step++) {\n                System.out.println(\"District Library Van Step \" + step + \"/3\");\n                Thread.sleep(300);\n            }\n        } catch (InterruptedException e) {\n            System.out.println(\"Interrupted safely\");\n        } finally {\n            System.out.println(\"Worker cleanup complete.\");\n        }\n    }\n    public static void main(String[] args) { new Thread(new TaskWorker_25()).start(); }\n}\n```",
+          "hint": "Implement Runnable, wrap sleep inside try-catch-finally, launch via new Thread(...).start()."
+        },
+        {
+          "q": "20. [WIL Project Governance & Web Safety – District Library Van (2027 Trend)]\nA Class XII IT-802 WIL squad builds an online **District Library Van** management portal:\n(a) Explain clearly how **Project Charter**, **Gantt Chart**, and **Scope Creep** apply to their rollout.\n(b) State TWO web security controls protecting live user forms (preventing SQL Injection & Credential Theft).",
+          "marks": 4,
+          "answer": "**(a) Project Management Applied to District Library Van:**\n1. **Project Charter:** Formal kickoff document defining scope limits, milestones, and sponsor approval.\n2. **Gantt Chart:** Timeline bar schedule displaying overlapping DB schema, Java coding, and UAT weeks.\n3. **Scope Creep:** Risk of unapproved extra modules breaking the fixed deadline & budget.\n\n**(b) Two Mandatory Web Security Controls:** Enforce **HTTPS (SSL/TLS)** + 2FA OTP login against phishing/sniffing, and sanitize DB inputs via parameterized PreparedStatements against **SQL Injection**.",
+          "hint": "Define Charter, Gantt, Scope Creep + HTTPS/2FA + SQL Injection sanitization."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Question 21 – Multi-Table MySQL Case Study (District Library Van)",
+      "marksPerQuestion": 1,
+      "totalQuestions": 6,
+      "description": "Answer ALL 6 SQL sub-questions on the two related tables below. (6 × 1 = 6 Marks)",
+      "questions": [
+        {
+          "q": "Table `VAN_UNIT`:\n| VanID | Name | Circuit | BookCap |\n| :--- | :--- | :--- | :--- |\n| VN1 | Van-North-01 | North24 | 1200 |\n| VN2 | Van-South-02 | South24 | 1000 |\n| VN3 | Van-Hooghly | West | 1400 |\n| VN4 | Van-Nadia | North24 | 1100 |\n\nTable `ROUTE_DROP`:\n| DropID | VanID | StopTown | Amount |\n| :--- | :--- | :--- | :--- |\n| RD1 | VN1 | Ichapur | 320 |\n| RD2 | VN3 | Serampore | 450 |\n| RD3 | VN1 | Naihati | 280 |\n| RD4 | VN4 | Kalyani | 390 |\n\ni) Display all records from `VAN_UNIT` where `Circuit = 'North24'` ordered descending by `BookCap`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT * FROM VAN_UNIT WHERE Circuit = 'North24' ORDER BY BookCap DESC;\n```",
+          "hint": "WHERE Circuit + ORDER BY BookCap DESC."
+        },
+        {
+          "q": "ii) Display total `SUM(Amount)` and `AVG(Amount)` across all rows in `ROUTE_DROP`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT SUM(Amount), AVG(Amount) FROM ROUTE_DROP;\n```\n*(SUM = `1440`, AVG = `360.0`.)*",
+          "hint": "SUM = 1440, AVG = 360.0."
+        },
+        {
+          "q": "iii) Perform an Equi-Join to show `DropID`, `Name`, and `Amount` specifically where `StopTown = 'Ichapur'`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT C.DropID, P.Name, C.Amount\nFROM ROUTE_DROP C, VAN_UNIT P\nWHERE C.VanID = P.VanID AND C.StopTown = 'Ichapur';\n```",
+          "hint": "Equi-join on VanID + filter StopTown."
+        },
+        {
+          "q": "iv) Display the count of transactions grouped per `VanID` from `ROUTE_DROP`.",
+          "marks": 1,
+          "answer": "```sql\nSELECT VanID, COUNT(*) FROM ROUTE_DROP GROUP BY VanID;\n```",
+          "hint": "Use GROUP BY VanID."
+        },
+        {
+          "q": "v) Write SQL adding a column `Remarks_25 VARCHAR(40)` to `VAN_UNIT`.",
+          "marks": 1,
+          "answer": "```sql\nALTER TABLE VAN_UNIT ADD Remarks_25 VARCHAR(40);\n```",
+          "hint": "ALTER TABLE ... ADD ..."
+        },
+        {
+          "q": "vi) Predict output: `SELECT COUNT(DISTINCT Circuit) FROM VAN_UNIT;` and identify the Foreign Key of `ROUTE_DROP`.",
+          "marks": 1,
+          "answer": "**Output:** `3` distinct values | **Foreign Key of `ROUTE_DROP`:** `VanID` referencing `VAN_UNIT(VanID)`.",
+          "hint": "Distinct groups = 3; Foreign key = VanID."
+        }
+      ]
+    }
+  ]
+}
