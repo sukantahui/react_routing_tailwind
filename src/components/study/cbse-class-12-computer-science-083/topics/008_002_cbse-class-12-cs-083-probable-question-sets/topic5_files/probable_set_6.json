@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-06",
+  "title": "CBSE Class XII CS (083) Probable Question Set 6 (70 Marks): Full-Syllabus Board Prediction Set 6 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Which literal causes a SyntaxError in Python 3?\n(A) 0b101\n(B) 0o77\n(C) 0075\n(D) 0xFF",
+          "marks": 1,
+          "answer": "Correct Answer: (C) 0075 (leading zeros disallowed on decimal ints).\nMarking Scheme: 1M.",
+          "hint": "0o75 works for octal."
+        },
+        {
+          "q": "Output of print('PROGRAM'.find('R'), 'PROGRAM'.rfind('R'))?",
+          "marks": 1,
+          "answer": "Answer: 1 4.\nMarking Scheme: 1M.",
+          "hint": "First vs last 'R'."
+        },
+        {
+          "q": "What does {1, 2, 3} & {2, 3, 4} return?",
+          "marks": 1,
+          "answer": "Answer: {2, 3} (set intersection).\nMarking Scheme: 1M.",
+          "hint": "& intersects sets."
+        },
+        {
+          "q": "If def f(a=1, b=2): return a + b, what does f(b=10) return?",
+          "marks": 1,
+          "answer": "Answer: 11 (1 + 10).\nMarking Scheme: 1M.",
+          "hint": "a defaults to 1."
+        },
+        {
+          "q": "Which text method writes a list ['X\\n', 'Y\\n'] to file f?",
+          "marks": 1,
+          "answer": "Answer: f.writelines(...).\nMarking Scheme: 1M.",
+          "hint": "Writes sequence of strings."
+        },
+        {
+          "q": "Why use os.replace(temp_name, orig_name) instead of os.rename on Windows?",
+          "marks": 1,
+          "answer": "Answer: os.replace atomically overwrites existing orig_name safely without raising FileExistsError.\nMarking Scheme: 1M.",
+          "hint": "Cross-platform atomic overwrite."
+        },
+        {
+          "q": "In csv.reader(f, delimiter=';'), what separates fields in disk rows?",
+          "marks": 1,
+          "answer": "Answer: Semicolon ';'.\nMarking Scheme: 1M.",
+          "hint": "Overrides default comma."
+        },
+        {
+          "q": "Which exception catches calling 10 + None?",
+          "marks": 1,
+          "answer": "Answer: TypeError.\nMarking Scheme: 1M.",
+          "hint": "Unsupported operand types."
+        },
+        {
+          "q": "In Stack S = [4, 8], after Push(12), Push(16), Pop(), how many elements remain?",
+          "marks": 1,
+          "answer": "Answer: 3 ([4, 8, 12]).\nMarking Scheme: 1M.",
+          "hint": "2 pushes - 1 pop = 3."
+        },
+        {
+          "q": "What is returned by t = ('a', 'b', 'c'); print(t[:-1])?",
+          "marks": 1,
+          "answer": "Answer: ('a', 'b').\nMarking Scheme: 1M.",
+          "hint": "Slices up to second-last item."
+        },
+        {
+          "q": "Which method reverses list L returning a brand new iterator instead of mutating L?",
+          "marks": 1,
+          "answer": "Answer: reversed(L) (or slice L[::-1]).\nMarking Scheme: 1M.",
+          "hint": "Preserves original L."
+        },
+        {
+          "q": "Predict output: print(10 != 10 or 5 >= 5).",
+          "marks": 1,
+          "answer": "Answer: True.\nMarking Scheme: 1M.",
+          "hint": "5 >= 5 is True."
+        },
+        {
+          "q": "Which protocol converts domain names into IP addresses?",
+          "marks": 1,
+          "answer": "Answer: DNS.\nMarking Scheme: 1M.",
+          "hint": "Domain Name System."
+        },
+        {
+          "q": "Which SQL clause matches substrings starting with 'Dr.'?",
+          "marks": 1,
+          "answer": "Answer: WHERE Name LIKE 'Dr.%'.\nMarking Scheme: 1M.",
+          "hint": "Prefix wildcard."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(25, 4), UPPER('sql27');?",
+          "marks": 1,
+          "answer": "Answer: 1 and 'SQL27'.\nMarking Scheme: 1M.",
+          "hint": "25 % 4 = 1."
+        },
+        {
+          "q": "Which constraint rejects inserting NULL into CourseName?",
+          "marks": 1,
+          "answer": "Answer: NOT NULL.\nMarking Scheme: 1M.",
+          "hint": "Mandatory field constraint."
+        },
+        {
+          "q": "What cursor attribute reports -1 before fetching SELECT rows and exact row count afterward?",
+          "marks": 1,
+          "answer": "Answer: cur.rowcount.\nMarking Scheme: 1M.",
+          "hint": "Updated on fetch or DML."
+        },
+        {
+          "q": "Assertion (A): Lists cannot be unpacked like a, b = [10, 20].\nReasoning (R): Iterable unpacking works across lists, tuples, strings, and sets.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Unpacking supports any iterable of matching length."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn6(s):\n    return {ch: s.count(ch) for ch in 'abc' if ch in s}\nprint(fn6('cabana'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: {'a': 3, 'b': 1, 'c': 1} (insertion order matches 'abc').\nMarking Scheme: 2M.",
+          "hint": "Counts 'a','b','c' inside 'cabana'."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\nscores = {'A': 90, 'B': 80}\nfor k, v in scores:\n    if v > 85:\n        print(k, v)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Iterate scores.items() (bare for k, v in scores: raises ValueError: not enough values to unpack).\n2. Guard non-numeric scores if mixed types, though .items() is core fix + safe handling (scores.items() + colon syntax).\nMarking Scheme: 2M.",
+          "hint": "Always call .items() when unpacking key and value."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\ntags = ['S', 'M', 'L', 'XL']\nfor _ in range(2):\n    print(tags[random.randint(1, 2)], end='#')\n```\nWhich exact output CANNOT appear: (a) M#L# (b) S#XL# (c) L#L#?",
+          "marks": 2,
+          "answer": "Cannot appear: (b) S#XL# ('S' index 0 and 'XL' index 3 fall outside [1, 2]).\nMarking Scheme: 2M.",
+          "hint": "Only 'M' and 'L' can print."
+        },
+        {
+          "q": "Distinguish between Switch and Hub on broadcast behavior and collision domains.",
+          "marks": 2,
+          "answer": "Hub broadcasts blindly across one shared collision domain; Switch routes frames to exact target MAC port isolating per-port collision domains.\nMarking Scheme: 1M each.",
+          "hint": "Blind broadcast vs targeted MAC forwarding."
+        },
+        {
+          "q": "Define Spyware and Adware cleanly.",
+          "marks": 2,
+          "answer": "Spyware secretly monitors user keystrokes/credentials without consent; Adware displays intrusive bundled pop-up advertisements often degrading browser privacy/speed.\nMarking Scheme: 1M each.",
+          "hint": "Covert monitoring vs ad injection."
+        },
+        {
+          "q": "Differentiate between WHERE and HAVING clauses in SQL.",
+          "marks": 2,
+          "answer": "WHERE filters raw table rows pre-grouping (no aggregates allowed); HAVING filters grouped summary results post-GROUP BY.\nMarking Scheme: 1M each.",
+          "hint": "Row filter vs group filter."
+        },
+        {
+          "q": "MySQL output: SELECT LOWER('CLASS-XII'), TRUNCATE(19.99, 1);.",
+          "marks": 2,
+          "answer": "Output: class-xii and 19.9.\nMarking Scheme: 1M each.",
+          "hint": "TRUNCATE drops trailing digits cleanly without rounding up."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_vowel_lines6() reading 'poem6.txt' and writing lines whose LAST word ends with a vowel into 'vowel_end6.txt'.",
+          "marks": 3,
+          "answer": "```python\ndef extract_vowel_lines6():\n    cnt = 0\n    with open('poem6.txt', 'r', encoding='utf-8') as fin, \\\n         open('vowel_end6.txt', 'w', encoding='utf-8') as fout:\n        for line in fin:\n            s = line.strip().rstrip('.,!?;:')\n            if s and s[-1].lower() in 'aeiou':\n                fout.write(line)\n                cnt += 1\n    print('Matched lines:', cnt)\n```\nMarking Scheme: 1M read/trim, 1M trailing vowel check, 1M write+count.",
+          "hint": "Strip punctuation before checking s[-1]."
+        },
+        {
+          "q": "Write Stack helpers Push_Books6(stk, books) for [Title, Author, Price] pushing books priced between 300 and 700, and Pop_Books6(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Books6(stk, books):\n    for b in books:\n        if 300 <= b[2] <= 700:\n            stk.append(b)\n\ndef Pop_Books6(stk):\n    if not stk: print('Stack Underflow')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M range push, 1.5M LIFO pop.",
+          "hint": "Chained 300 <= b[2] <= 700."
+        },
+        {
+          "q": "Predict output:\n```python\ndef f6(a, b=4, *c):\n    return a + b + len(c)\nprint(f6(3), f6(3, 1, 9, 8, 7))\n```",
+          "marks": 3,
+          "answer": "Exact Output: 7 7 (3+4+0 = 7; 3+1+3 = 7).\nMarking Scheme: 1.5M each.",
+          "hint": "Length of c is 0 first, 3 second."
+        },
+        {
+          "q": "Write csv_top_dept6() reading 'dept_sales6.csv' ([Dept, Revenue]) and finding which Dept holds the highest combined revenue cleanly.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_top_dept6():\n    totals = {}\n    with open('dept_sales6.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 2:\n                totals[r[0]] = totals.get(r[0], 0.0) + float(r[1])\n    if totals:\n        best = max(totals, key=totals.get)\n        print(f'Top Dept: {best} (Rs.{totals[best]:.2f})')\n```\nMarking Scheme: 1.5M CSV dict sum, 1.5M max(..., key=totals.get).",
+          "hint": "max(dict, key=dict.get) returns highest-value key cleanly."
+        },
+        {
+          "q": "Table TEAM6 (TID, Name, Sport, Wins, Matches): (1,'Tigers','Hockey',12,18), (2,'Eagles','Cricket',15,20), (3,'Lions','Hockey',9,18), (4,'Hawks','Football',11,16).\nOutputs:\n(i) SELECT Sport, SUM(Wins) FROM TEAM6 GROUP BY Sport;\n(ii) SELECT Name FROM TEAM6 WHERE Matches = 18 ORDER BY Wins DESC;\n(iii) SELECT COUNT(*) FROM TEAM6 WHERE Wins >= 12;",
+          "marks": 3,
+          "answer": "(i)\nHockey | 21\nCricket | 15\nFootball | 11\n(ii)\nTigers\nLions\n(iii)\n2\nMarking Scheme: 1M each.",
+          "hint": "Verify Hockey wins 12 + 9 = 21."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'patients6.dat' holds [PID, PName, Disease, Bill]. Write delete_discharged6(pid_target) removing matching record via temp file + os.replace() cleanly and returning remaining count.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef delete_discharged6(pid_target):\n    kept = 0\n    with open('patients6.dat', 'rb') as fin, open('tmp6.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[0] != pid_target:\n                    pickle.dump(r, fout)\n                    kept += 1\n            except EOFError: break\n    os.replace('tmp6.dat', 'patients6.dat')\n    return kept\n```\nMarking Scheme: 2M selective pickle dump, 2M os.replace + return.",
+          "hint": "Keep r[0] != pid_target cleanly."
+        },
+        {
+          "q": "SQL queries on SUB6 (SID INT PK, UserName VARCHAR(25), Tier VARCHAR(15), Fee INT, Active CHAR(1)):\n(i) List active 'Pro' tier subscribers paying Fee >= 500.\n(ii) Show subscriber count per Tier.\n(iii) Double Fee for 'Enterprise' tier.\n(iv) Display inactive subscribers (Active = 'N') sorted alphabetically.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM SUB6 WHERE Active = 'Y' AND Tier = 'Pro' AND Fee >= 500;\n-- (ii)\nSELECT Tier, COUNT(*) FROM SUB6 GROUP BY Tier;\n-- (iii)\nUPDATE SUB6 SET Fee = Fee * 2 WHERE Tier = 'Enterprise';\n-- (iv)\nSELECT * FROM SUB6 WHERE Active = 'N' ORDER BY UserName ASC;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify conditions cleanly."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "TechnoMart Campus (Admin: 30 PCs, Server: 20 PCs, Catalog: 45 PCs, Warehouse: 130 PCs). Distances: Warehouse-Catalog 50m, Catalog-Admin 45m, Admin-Server 60m, Warehouse-Server 135m.\n(i) Main Server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Suggested topology inside Warehouse.\n(v) Protocol transferring daily inventory backups securely (SFTP).",
+          "marks": 5,
+          "answer": "(i) Warehouse (130 PCs).\n(ii) Warehouse–Catalog (50m) + Catalog–Admin (45m) + Admin–Server (60m) = 155m.\n(iii) Switch per wing; no Repeater needed (max hop 60m < 100m).\n(iv) Star topology.\n(v) SFTP.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 135m hop."
+        },
+        {
+          "q": "Write Python–MySQL function dept_salary_hike(dept_nm, pct) connecting to hr6, verifying existence of employees in EMP6 for dept_nm, increasing their salary cleanly using parameterized %s, committing, and printing updated employees.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef dept_salary_hike(dept_nm, pct):\n    con = mc.connect(host='localhost', user='root', password='password', database='hr6')\n    try:\n        cur = con.cursor()\n        cur.execute('UPDATE EMP6 SET Salary = Salary * %s WHERE Dept = %s', (1 + pct / 100, dept_nm))\n        con.commit()\n        if cur.rowcount > 0:\n            cur.execute('SELECT EID, Name, Salary FROM EMP6 WHERE Dept = %s', (dept_nm,))\n            for r in cur.fetchall(): print(r)\n        else:\n            print('No employees in', dept_nm)\n        cur.close()\n    finally:\n        if con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 2M parameterized UPDATE+commit, 1.5M rowcount + verification SELECT.",
+          "hint": "Pass (1 + pct / 100, dept_nm) safely."
+        },
+        {
+          "q": "Consider COURSE6(CID, CName, Fee) and STUD6(Roll, SName, CID, Year):\n(i) Display SName, CName, and Fee.\n(ii) Total fees collected per CName.\n(iii) Courses generating > 50000 revenue.\n(iv) Count enrollments in Year = 2027.\n(v) Show courses having zero enrolled students.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT S.SName, C.CName, C.Fee FROM STUD6 S JOIN COURSE6 C ON S.CID = C.CID;\n-- (ii)\nSELECT C.CName, SUM(C.Fee) FROM COURSE6 C JOIN STUD6 S ON C.CID = S.CID GROUP BY C.CName;\n-- (iii)\nSELECT C.CName, SUM(C.Fee) AS Rev FROM COURSE6 C JOIN STUD6 S ON C.CID = S.CID GROUP BY C.CName HAVING Rev > 50000;\n-- (iv)\nSELECT COUNT(*) FROM STUD6 WHERE Year = 2027;\n-- (v)\nSELECT C.CName FROM COURSE6 C LEFT JOIN STUD6 S ON C.CID = S.CID WHERE S.Roll IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on CID cleanly."
+        }
+      ]
+    }
+  ]
+}

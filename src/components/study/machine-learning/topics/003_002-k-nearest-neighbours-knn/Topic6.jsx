@@ -1,299 +1,219 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KnnTopicShell from "../../knn/KnnTopicShell";
 import labCode from "./topic6_files/knn_classification_lab.py?raw";
 import noteText from "./topic6_files/topic6_note.txt?raw";
 import questions from "./topic6_files/topic6_questions.js";
 
-const Topic6 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Nearest Neighbours (KNN) • Topic 6
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            KNN classification
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore KNN classification within the comprehensive framework of K-Nearest Neighbours (KNN). Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: KNN classification
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Nearest Neighbours (KNN), knn classification establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive KNN classification Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented knn classification models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed knn classification pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied knn classification algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered knn classification classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for KNN classification
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for KNN classification
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="knn_classification_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="KNN classification — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="KNN classification"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 6 Note"
-          downloadFileName="topic6_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering KNN classification in K-Nearest Neighbours (KNN) is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 6,
+  "title": "KNN classification",
+  "badgeCategory": "Complete Pipeline • Fit, Scale, Tune & Evaluate",
+  "heroSummary": "Synthesize the end-to-end KNN Classification lifecycle in practice: stratified splitting, StandardScaler pipeline encapsulation, cross-validated K & metric selection, non-linear decision contours, `.predict_proba()`, and Confusion Matrix evaluation.",
+  "kpis": [
+    {
+      "label": "Pipeline Pattern",
+      "value": "Scaler → KNN",
+      "sub": "Prevents test scaling leakage"
+    },
+    {
+      "label": "Multiclass Support",
+      "value": "Native K >= 3",
+      "sub": "Zero OvR wrapper needed"
+    },
+    {
+      "label": "Boundary Power",
+      "value": "Non-Linear Contour",
+      "sub": "Solves XOR & nested rings natively"
+    },
+    {
+      "label": "Key Eval Check",
+      "value": "Confusion + F1",
+      "sub": "Never rely on K=1 train acc"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is the Complete KNN Classification Workflow?",
+      "body": "Clean labeled dataset -> Stratified Train/Test split -> Encapsulate Imputer + OneHot/StandardScaler inside Pipeline -> Cross-validate `(n_neighbors, p, weights)` on Training folds -> Evaluate locked Pipeline once on held-out Test split with Confusion Matrix & Classification Report."
+    },
+    {
+      "heading": "Why Does Pipeline Encapsulation Matter More in KNN Than Nearly Any Algorithm?",
+      "body": "Because KNN relies strictly on scaled distances AND lazy memory! Fitting a scaler before splitting leaks test spread, while forgetting `.transform()` at serving puts query points in raw ₹ rupees against standardized Z-scores!"
+    },
+    {
+      "heading": "How Does KNN Classify Multi-Class vs Imbalanced Targets?",
+      "body": "KNN handles 3+ categories natively without OvR tricks. For imbalanced targets, tune threshold `τ` cleanly on `.predict_proba()[:, 1]` or inspect `Precision/Recall/F1` per class alongside distance weights."
+    },
+    {
+      "heading": "When Is KNN Classification Ready for Deployment?",
+      "body": "Once Validation curves verify no K=1 overfitting, test metrics outperform Dummy Most-Frequent baseline decisively, inference latency meets production SLA, and input column order/types are schema-validated."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🏗️",
+      "title": "Sealed Assembly Pipe (No Test Leakage)",
+      "text": "Putting StandardScaler + KNN inside one locked Pipeline ensures every test and live customer travels down identical preprocessing tracks automatically."
+    },
+    {
+      "icon": "🎨",
+      "title": "Painting Organic Non-Linear Islands",
+      "text": "Notice how KNN paints smooth islands around concentric clusters or diagonal rivers effortlessly — zero polynomial guesswork needed!"
+    },
+    {
+      "icon": "📊",
+      "title": "Jury Scorecard (.predict_proba)",
+      "text": "Rather than shouting just 'Approve!', `.predict_proba()` reports '4 of 5 nearby peers approved (80%)' — supporting smart threshold policies."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Stage",
+      "Wrong / Leaky Habit",
+      "Correct Production Engineering"
+    ],
+    "rows": [
+      [
+        "1. Data Split",
+        "Scale full X then `train_test_split`",
+        "Split FIRST (`stratify=y`), scale ONLY on `X_train`"
+      ],
+      [
+        "2. Pipeline",
+        "Manual scaler separate from `knn` (easy mismatch)",
+        "`Pipeline([('scaler', StandardScaler()), ('knn', KNeighborsClassifier())])`"
+      ],
+      [
+        "3. Model Selection",
+        "Pick K=1 with 100% Training Acc",
+        "5-Fold CV Grid Search across odd K, `weights`, and `p`"
+      ],
+      [
+        "4. Evaluation",
+        "Raw Accuracy only on 95/5 skewed data",
+        "Confusion Matrix, Precision, Recall, F1, Baseline comparison"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Sklearn Pipeline (`make_pipeline`)",
+      "definition": "Sequential estimator bundling transformers (Imputer, Scaler) and classifier (`KNeighborsClassifier`) as one atomic artifact.",
+      "relevance": "Prevents test leakage and train–serve skew permanently."
+    },
+    {
+      "term": "GridSearchCV",
+      "definition": "Systematic K-Fold validation sweep searching combinations like `knn__n_neighbors` and `knn__p` across training data.",
+      "relevance": "Finds optimal K*, metric p*, and weighting reproducibly."
+    },
+    {
+      "term": "Stratified Split",
+      "definition": "Train/test partitioning conserving identical percentage of every class across both splits.",
+      "relevance": "Guarantees minority neighborhoods exist proportionally in train & test."
+    },
+    {
+      "term": "Non-Parametric Boundary",
+      "definition": "Adaptive piecewise surface formed organically by stored clusters rather than preset formula weights.",
+      "relevance": "Excels on irregular moons, spirals, and multi-island classes."
+    }
+  ],
+  "studioMode": "voting_tiebreak",
+  "formulas": [
+    {
+      "name": "Standardized Query Pipeline Transform",
+      "equation": "x_s = (x - μ_train) / σ_train   ->   d_j = √Σ(x_s - x_train_s,j)²",
+      "notes": "Both stored references and unseen queries sit strictly in identical Z-score coordinates!"
+    },
+    {
+      "name": "Probabilistic Prediction With Threshold Tuning",
+      "equation": "ŷ = 1  if  ( Σ_{i∈N_K, y_i=1} w_i ) / ( Σ_{i∈N_K} w_i ) ≥ τ",
+      "notes": "Custom threshold τ works cleanly over KNN probability scores just like Logistic Regression!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Fintech KYC Verification",
+      "title": "Clean End-to-End Stratified KNN Pipeline",
+      "detail": "Debangshu fixed an early leaky script where `StandardScaler` ran before `train_test_split`, switching to a single atomic Pipeline with 5-Fold GridSearchCV (`K=7, p=1, distance`) hitting 91.4% F1 cleanly."
+    },
+    {
+      "location": "Ichapur Medical Lab Triage",
+      "title": "Custom τ=0.40 Alert on K=5 Risk Votes",
+      "detail": "Even when only 2 out of 5 nearest clinical records were Positive (`p = 0.40`), tuning cutoff τ = 0.35 caught critical edge cases early without hurting overall clarity."
+    }
+  ],
+  "pitfalls": [
+    "Applying `StandardScaler` to the entire dataset BEFORE splitting Train/Test (Data Leakage!).",
+    "Evaluating `KNeighborsClassifier` without checking whether a simple Dummy Classifier beats or ties it on skewed labels.",
+    "Saving ONLY `knn.pkl` without saving `scaler.pkl` — new incoming inputs break completely!"
+  ],
+  "bestPractices": [
+    "Bundle `SimpleImputer`, `OneHotEncoder`/`StandardScaler`, and `KNeighborsClassifier` inside ONE `Pipeline`.",
+    "Compare fitted KNN side-by-side against `DummyClassifier` AND `LogisticRegression` on exact same CV folds.",
+    "Verify `.predict()` speed against latency requirements before shipping large training sets."
+  ],
+  "hintPrompt": "Think quickly: A student runs `GridSearchCV` on `KNeighborsClassifier` over `X_scaled` where `X_scaled` was created BEFORE cross-validation began. Why is that validation score subtly optimistic?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "In a `Pipeline([('scaler', StandardScaler()), ('knn', KNeighborsClassifier())])`, what parameter syntax passes candidate `K = [3, 5, 7]` into `GridSearchCV`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "{'knn__n_neighbors': [3, 5, 7]}"
+        },
+        {
+          "label": "B",
+          "text": "{'n_neighbors': [3, 5, 7]}"
+        },
+        {
+          "label": "C",
+          "text": "{'scaler__k': [3, 5, 7]}"
+        },
+        {
+          "label": "D",
+          "text": "{'knn.k': [3, 5, 7]}"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Sklearn Pipeline uses double underscore `<step_name>__<param_name>` syntax."
+    },
+    {
+      "id": 2,
+      "scenario": "Why do we compare `KNeighborsClassifier` on equal CV folds against `LogisticRegression` cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "If linear Logistic Regression ties non-parametric KNN at 92%, simpler faster O(d) Logistic Regression wins deployment cleanly!"
+        },
+        {
+          "label": "B",
+          "text": "KNN cannot classify binary problems"
+        },
+        {
+          "label": "C",
+          "text": "Logistic Regression uses distance internally"
+        },
+        {
+          "label": "D",
+          "text": "KNN requires MSE loss"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Benchmarking confirms whether local non-linear flexibility justifies lazy memory and O(N·d) serving overhead."
+    }
+  ],
+  "labFileName": "knn_classification_lab.py",
+  "teacherNote": "Always check two habits in student notebooks: did you drop arbitrary ID numbers first, and is your StandardScaler safely tucked INSIDE your CV Pipeline rather than fitted before splitting?"
 };
 
-export default Topic6;
+export default function Topic6() {
+  return (
+    <KnnTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

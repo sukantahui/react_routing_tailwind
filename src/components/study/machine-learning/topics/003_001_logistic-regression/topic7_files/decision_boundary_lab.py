@@ -1,77 +1,29 @@
 """
-=============================================================================
-TOPIC 7: DECISION BOUNDARY
-Module: Logistic Regression (Slug: 003_001_logistic-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Decision boundary.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 7: Decision Boundary Geometry & Non-Linear Radial Feature Expansion
+Pure Python demonstration computing 2D boundary intersections, margins, and circle split.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic7LabEngine:
-    """
-    Simulation engine for Decision boundary in Logistic Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+w1, w2, b = 0.9, 0.8, -8.8
+norm_w = math.hypot(w1, w2)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Decision boundary",
-            "module": "Logistic Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+points = [
+    ("Debangshu", 3.0, 4.0, 0),
+    ("Tuhina",    4.5, 5.0, 0),
+    ("Susmita",   6.0, 6.5, 1),
+    ("Mahima",    8.5, 7.5, 1),
+]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 7)")
-    print("DECISION BOUNDARY")
-    print("Module: Logistic Regression")
-    print("=" * 80)
-    
-    lab = Topic7LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+print(f"2D Boundary: {w1}*x1 + {w2}*x2 + ({b}) = 0")
+print(f"Slope-Intercept Form: x2 = {-w1/w2:.3f}*x1 + {-b/w2:.2f}\n")
+for name, x1, x2, actual in points:
+    z = w1 * x1 + w2 * x2 + b
+    dist = z / norm_w
+    p = 1.0 / (1.0 + math.exp(-z))
+    print(f"{name:<10} ({x1},{x2}) | z={z:>+5.2f} | Signed Margin={dist:>+5.2f} | p={p:.3f} | y={actual}")
 
-if __name__ == "__main__":
-    run_laboratory()
+# Non-linear circular split using x1^2 + x2^2 <= R^2 (R = 5.0)
+print("\nRadial Feature Expansion Check (Inside Circle R=5 -> Pass=1):")
+for x1, x2 in [(2, 3), (4, 4)]:
+    z_rad = 25.0 - (x1**2 + x2**2)
+    print(f"Point ({x1},{x2}) -> r^2={x1**2+x2**2} -> z={z_rad:+.1f} -> Class={1 if z_rad >= 0 else 0}")

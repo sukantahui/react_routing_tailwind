@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-08",
+  "title": "CBSE Class XII CS (083) Probable Question Set 8 (70 Marks): Full-Syllabus Board Prediction Set 8 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(bool({}), bool({1}))?",
+          "marks": 1,
+          "answer": "Answer: False True ({} empty dict is falsy).\nMarking Scheme: 1M.",
+          "hint": "{} is empty dict; {1} is non-empty set."
+        },
+        {
+          "q": "Which built-in reverses string s returning 'nohtyP' from 'Python'?",
+          "marks": 1,
+          "answer": "Answer: s[::-1].\nMarking Scheme: 1M.",
+          "hint": "Negative step reverse slice."
+        },
+        {
+          "q": "What does 'cs 083'.replace(' ', '_') output?",
+          "marks": 1,
+          "answer": "Answer: 'cs_083'.\nMarking Scheme: 1M.",
+          "hint": "Replaces spaces cleanly."
+        },
+        {
+          "q": "In def f(x, *y, **z):, what type is y?",
+          "marks": 1,
+          "answer": "Answer: tuple (z is dict).\nMarking Scheme: 1M.",
+          "hint": "* collects positional tuple."
+        },
+        {
+          "q": "Which mode opens a text file for appending AND reading, with initial cursor at EOF?",
+          "marks": 1,
+          "answer": "Answer: 'a+'.\nMarking Scheme: 1M.",
+          "hint": "Rewind via seek(0) before reading."
+        },
+        {
+          "q": "What error raises if pickle.load() reads from a 'wb' truncated file?",
+          "marks": 1,
+          "answer": "Answer: io.UnsupportedOperation: read.\nMarking Scheme: 1M.",
+          "hint": "Stream not opened for reading."
+        },
+        {
+          "q": "In CSV files, what prints if writer.writerow(['1', 'Pen']) runs after open(..., 'w', newline='')?",
+          "marks": 1,
+          "answer": "Answer: Writes 1,Pen cleanly without extra blank line.\nMarking Scheme: 1M.",
+          "hint": "Proper Windows newline handling."
+        },
+        {
+          "q": "Which exception triggers when referencing undeclared identifier total_sum?",
+          "marks": 1,
+          "answer": "Answer: NameError.\nMarking Scheme: 1M.",
+          "hint": "Unbound variable name."
+        },
+        {
+          "q": "In Stack LIFO, pushing A, B, C then popping twice removes which two elements in order?",
+          "marks": 1,
+          "answer": "Answer: C then B.\nMarking Scheme: 1M.",
+          "hint": "Last pushed leaves first."
+        },
+        {
+          "q": "Output of print((10, 20) + (30,))?",
+          "marks": 1,
+          "answer": "Answer: (10, 20, 30).\nMarking Scheme: 1M.",
+          "hint": "Tuple concatenation."
+        },
+        {
+          "q": "Which dictionary method deletes key 'k' returning its removed value cleanly?",
+          "marks": 1,
+          "answer": "Answer: d.pop('k').\nMarking Scheme: 1M.",
+          "hint": "Remove & return."
+        },
+        {
+          "q": "What does 17 // 5 + 17 % 5 equal?",
+          "marks": 1,
+          "answer": "Answer: 5 (3 + 2).\nMarking Scheme: 1M.",
+          "hint": "Quotient + remainder."
+        },
+        {
+          "q": "Expand HTTPS and MAC in networking.",
+          "marks": 1,
+          "answer": "Answer: HyperText Transfer Protocol Secure and Media Access Control.\nMarking Scheme: 1M.",
+          "hint": "Encrypted HTTP + hardware MAC."
+        },
+        {
+          "q": "Which SQL aggregate ignores NULLs when computing the mean of column Marks?",
+          "marks": 1,
+          "answer": "Answer: AVG(Marks).\nMarking Scheme: 1M.",
+          "hint": "Denominator skips NULL."
+        },
+        {
+          "q": "MySQL output: SELECT LCASE('NEW DELHI'), ROUND(7.145, 2);?",
+          "marks": 1,
+          "answer": "Answer: 'new delhi' and 7.15.\nMarking Scheme: 1M.",
+          "hint": "2-decimal round."
+        },
+        {
+          "q": "Which SQL clause matches patterns containing '27' anywhere inside Code?",
+          "marks": 1,
+          "answer": "Answer: WHERE Code LIKE '%27%'.\nMarking Scheme: 1M.",
+          "hint": "Wildcard % both sides."
+        },
+        {
+          "q": "In mysql.connector, which method rolls back uncommitted INSERT/UPDATE changes on exception?",
+          "marks": 1,
+          "answer": "Answer: con.rollback().\nMarking Scheme: 1M.",
+          "hint": "Cancels current transaction."
+        },
+        {
+          "q": "Assertion (A): Lists cannot be elements inside a Python set.\nReasoning (R): Set members must be hashable (immutable), whereas lists are mutable and unhashable.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Hashability rule applies to sets and dict keys."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn8(L):\n    d = {}\n    for x in L:\n        d[x % 3] = d.get(x % 3, 0) + 1\n    return d\nprint(fn8([3, 4, 6, 7, 9]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: {0: 3, 1: 2} (3,6,9 mod 3=0; 4,7 mod 3=1).\nMarking Scheme: 2M.",
+          "hint": "Remainder bucketing mod 3."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef CopyText(src, dst):\n    f1 = open(src, 'r')\n    f2 = open(dst, 'w')\n    f2.write(f1.read())\n    f1.closed()\n    f2.closed()\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Both f1.closed() and f2.closed() are invalid method calls (closed is a boolean property!) -> use f1.close() / f2.close() (or with open(...)).\n2. Wrap with try ... except FileNotFoundError: for safe opening.\nMarking Scheme: 1M each.",
+          "hint": "Use .close() method or with."
+        },
+        {
+          "q": "Predict output:\n```python\nvals = (10, 20, 30, 40)\na, b, *rest = vals\nprint(a + b, rest)\n```",
+          "marks": 2,
+          "answer": "Exact Output: 30 [30, 40] (rest receives remaining elements as list).\nMarking Scheme: 2M.",
+          "hint": "Extended unpacking produces list rest."
+        },
+        {
+          "q": "Distinguish between Bus and Star topologies on wire failure isolation and central hardware.",
+          "marks": 2,
+          "answer": "Bus backbone failure crashes entire LAN (no hub/switch); Star isolates broken node cables independently via central Switch.\nMarking Scheme: 1M each.",
+          "hint": "Shared coax vs radial Switch."
+        },
+        {
+          "q": "What is a Trojan Horse and how does it differ from a Worm?",
+          "marks": 2,
+          "answer": "Trojan disguises malicious payloads inside benign-looking software requiring user install; Worm self-replicates autonomously over network exploits without human click.\nMarking Scheme: 1M each.",
+          "hint": "Social disguise vs network self-propagation."
+        },
+        {
+          "q": "Compare DDL ALTER TABLE vs DML UPDATE.",
+          "marks": 2,
+          "answer": "ALTER TABLE modifies columns/constraints (structure); UPDATE modifies stored cell values inside existing rows.\nMarking Scheme: 1M each.",
+          "hint": "Schema vs data."
+        },
+        {
+          "q": "MySQL output: SELECT MONTHNAME('2027-05-20'), MOD(62, 10);.",
+          "marks": 2,
+          "answer": "Output: May and 2.\nMarking Scheme: 1M each.",
+          "hint": "62 % 10 = 2."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_palindromes8() reading 'words8.txt' and printing every palindrome word of length >= 3 (case-insensitive) plus count.",
+          "marks": 3,
+          "answer": "```python\ndef extract_palindromes8():\n    cnt = 0\n    with open('words8.txt', 'r', encoding='utf-8') as f:\n        for raw in f.read().split():\n            w = raw.strip('.,!?;:')\n            if len(w) >= 3 and w.lower() == w.lower()[::-1]:\n                print(w, end=' '); cnt += 1\n    print('\\nPalindromes:', cnt)\n```\nMarking Scheme: 1M read/trim, 1M length>=3 + reverse check, 1M print/count.",
+          "hint": "Trim punctuation cleanly."
+        },
+        {
+          "q": "Write Stack helpers Push_Hotels8(stk, hotels) for {'Taj': 9000, 'Inn': 2500, 'Grand': 6500} pushing names costing > 4000, and Pop_Hotels8(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Hotels8(stk, hotels):\n    for nm, rate in hotels.items():\n        if rate > 4000: stk.append(nm)\n\ndef Pop_Hotels8(stk):\n    if not stk: print('Empty')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M .items() push, 1.5M LIFO pop.",
+          "hint": "Filter dict values > 4000."
+        },
+        {
+          "q": "Predict output:\n```python\ndef f8(s, k=2):\n    return '-'.join([s] * k)\nprint(f8('CS'), f8('AI', 3))\n```",
+          "marks": 3,
+          "answer": "Exact Output: CS-CS AI-AI-AI.\nMarking Scheme: 1.5M each.",
+          "hint": "List multiplication + join."
+        },
+        {
+          "q": "Write csv_bonus_export8() reading 'staff8.csv' ([ID, Name, Pay]) and writing 'bonus8.csv' adding a 4th column 'Bonus' equal to 10% of Pay.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_bonus_export8():\n    with open('staff8.csv', 'r', newline='', encoding='utf-8') as fin, \\\n         open('bonus8.csv', 'w', newline='', encoding='utf-8') as fout:\n        rd = csv.reader(fin); wr = csv.writer(fout)\n        hdr = next(rd, None)\n        if hdr: wr.writerow(hdr + ['Bonus'])\n        for r in rd:\n            if len(r) >= 3:\n                wr.writerow(r + [round(float(r[2]) * 0.10, 2)])\n```\nMarking Scheme: 1.5M header append, 1.5M calculated 4th column.",
+          "hint": "Extend header and rows cleanly."
+        },
+        {
+          "q": "Table MOVIES8 (ID, Title, Lang, Hits): (1,'Lagaan','Hindi',90), (2,'RRR','Telugu',120), (3,'Dangal','Hindi',110), (4,'Kantara','Kannada',95).\nOutputs:\n(i) SELECT Lang, COUNT(*), SUM(Hits) FROM MOVIES8 GROUP BY Lang;\n(ii) SELECT Title FROM MOVIES8 WHERE Hits >= 100 ORDER BY Hits;\n(iii) SELECT MAX(Hits) FROM MOVIES8 WHERE Lang = 'Hindi';",
+          "marks": 3,
+          "answer": "(i)\nHindi | 2 | 200\nTelugu | 1 | 120\nKannada | 1 | 95\n(ii)\nDangal\nRRR\n(iii)\n110\nMarking Scheme: 1M each.",
+          "hint": "Verify ascending Hits sort."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'inventory8.dat' stores [Code, Item, Rate, Stock]. Write remove_obsolete8(min_rate=50) deleting items with Rate < min_rate cleanly via 'tmp8.dat' + os.replace().",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef remove_obsolete8(min_rate=50):\n    removed = 0\n    with open('inventory8.dat', 'rb') as fin, open('tmp8.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[2] >= min_rate: pickle.dump(r, fout)\n                else: removed += 1\n            except EOFError: break\n    os.replace('tmp8.dat', 'inventory8.dat')\n    print('Removed items:', removed)\n```\nMarking Scheme: 2M selective pickle dump, 2M replace & report.",
+          "hint": "Keep items >= min_rate."
+        },
+        {
+          "q": "SQL queries on SCHOOL8 (Roll INT PK, Name VARCHAR(25), Stream VARCHAR(15), Marks INT, House VARCHAR(10)):\n(i) Display 'Science' or 'Commerce' students scoring >= 85.\n(ii) Show average marks per House.\n(iii) Increase marks by 2 for 'Green' house.\n(iv) Delete records where Stream IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM SCHOOL8 WHERE Stream IN ('Science', 'Commerce') AND Marks >= 85;\n-- (ii)\nSELECT House, AVG(Marks) FROM SCHOOL8 GROUP BY House;\n-- (iii)\nUPDATE SCHOOL8 SET Marks = Marks + 2 WHERE House = 'Green';\n-- (iv)\nDELETE FROM SCHOOL8 WHERE Stream IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard SQL CRUD & group queries."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Sharda Medical Institute (OPD: 90 PCs, Admin: 25 PCs, ICU: 20 PCs, Research: 35 PCs). Distances: OPD-Research 45m, Research-Admin 40m, Admin-ICU 60m, OPD-ICU 135m.\n(i) Best server building.\n(ii) Shortest cable layout & length.\n(iii) Switch vs Repeater placement.\n(iv) Fast medium ignoring X-Ray machine EMI near OPD.\n(v) Hardware protecting patient EHR database from public Internet intrusions.",
+          "marks": 5,
+          "answer": "(i) OPD (90 PCs).\n(ii) OPD–Research (45m) + Research–Admin (40m) + Admin–ICU (60m) = 145m.\n(iii) Switch per block; no Repeater needed (max hop 60m < 100m).\n(iv) Optical Fibre.\n(v) Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 145m."
+        },
+        {
+          "q": "Write Python–MySQL function register_customer_p8(cid, name, city) connecting to sales8, inserting via %s (rolling back duplicate IntegrityError), committing cleanly, and displaying all 'Kolkata' customers.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef register_customer_p8(cid, name, city):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='sales8')\n        cur = con.cursor()\n        cur.execute('INSERT INTO CUST8 VALUES (%s, %s, %s)', (cid, name, city))\n        con.commit()\n        cur.execute(\"SELECT * FROM CUST8 WHERE City = 'Kolkata' ORDER BY Name\")\n        for r in cur.fetchall(): print(r)\n        cur.close()\n    except mc.IntegrityError as ie:\n        if con: con.rollback()\n        print('Duplicate ID:', ie)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 2M parameterized insert+commit, 1.5M IntegrityError rollback + SELECT.",
+          "hint": "Rollback cleanly on duplicate PK."
+        },
+        {
+          "q": "Consider CLUB8(ClubID, ClubName, City) and EVENT8(EID, EventName, ClubID, Budget):\n(i) Show EventName, ClubName, and Budget.\n(ii) Total event budget per City.\n(iii) Clubs hosting events totaling > 50000.\n(iv) Count events per club including 0-event clubs.\n(v) Show highest-budget event (EventName, Budget).",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT E.EventName, C.ClubName, E.Budget FROM EVENT8 E JOIN CLUB8 C ON E.ClubID = C.ClubID;\n-- (ii)\nSELECT C.City, SUM(E.Budget) FROM CLUB8 C JOIN EVENT8 E ON C.ClubID = E.ClubID GROUP BY C.City;\n-- (iii)\nSELECT C.ClubName, SUM(E.Budget) AS TotB FROM CLUB8 C JOIN EVENT8 E ON C.ClubID = E.ClubID GROUP BY C.ClubName HAVING TotB > 50000;\n-- (iv)\nSELECT C.ClubName, COUNT(E.EID) FROM CLUB8 C LEFT JOIN EVENT8 E ON C.ClubID = E.ClubID GROUP BY C.ClubName;\n-- (v)\nSELECT EventName, Budget FROM EVENT8 ORDER BY Budget DESC LIMIT 1;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on ClubID cleanly."
+        }
+      ]
+    }
+  ]
+}

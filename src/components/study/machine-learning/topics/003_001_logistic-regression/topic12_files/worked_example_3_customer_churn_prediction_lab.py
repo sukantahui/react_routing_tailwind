@@ -1,77 +1,21 @@
 """
-=============================================================================
-TOPIC 12: WORKED EXAMPLE 3: CUSTOMER CHURN PREDICTION
-Module: Logistic Regression (Slug: 003_001_logistic-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 3: Customer churn prediction.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Worked Example 3: Customer Churn Prediction & Retention ROI Thresholding
+Pure Python demonstration evaluating Odds Ratios, Recall cutoff tau=0.35, and Net Rupee ROI.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic12LabEngine:
-    """
-    Simulation engine for Worked Example 3: Customer churn prediction in Logistic Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+w_tickets, w_hike, bias = 0.72, 0.06, -3.20
+subscribers = [
+    ("Swadeep (Barrackpore)",   0,  5, 0),
+    ("Tuhina (Shyamnagar)",     2, 15, 0),
+    ("Susmita (Ichapur)",       3, 10, 1),
+    ("Debangshu (Salt Lake)",   5, 25, 1),
+]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 3: Customer churn prediction",
-            "module": "Logistic Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 12)")
-    print("WORKED EXAMPLE 3: CUSTOMER CHURN PREDICTION")
-    print("Module: Logistic Regression")
-    print("=" * 80)
-    
-    lab = Topic12LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Ticket Odds Ratio = exp(0.72) = {math.exp(w_tickets):.2f}x churn odds per ticket\n")
+for name, tix, hike, actual in subscribers:
+    z = w_tickets * tix + w_hike * hike + bias
+    p = 1.0 / (1.0 + math.exp(-z))
+    act_35 = "OFFER SENT" if p >= 0.35 else "NO OFFER"
+    act_50 = "OFFER SENT" if p >= 0.50 else "MISSED!"
+    print(f"{name:<24} | z={z:>+6.2f} | P(Churn)={p*100:5.1f}% | tau=0.35:{act_35:<10} | tau=0.50:{act_50} (Actual={actual})")

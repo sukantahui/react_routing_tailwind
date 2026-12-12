@@ -1,279 +1,234 @@
 /**
  * Topic 12: Worked Example 3: Customer churn prediction
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Graded Assessment Questions (Basic to Advanced)
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q1",
+    "question": "Calculate exact logit and churn probability for Swadeep (0 tickets, 5% hike).",
+    "shortAnswer": "z = -2.90 -> P(Churn) = σ(-2.90) ≈ 5.2%.",
+    "explanation": "Loyal low-friction subscriber.",
+    "hint": "0 + 0.30 - 3.20 = -2.90.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "z = 0.72*0 + 0.06*5 - 3.20"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q2",
+    "question": "Calculate exact logit and probability for Susmita (3 tickets, 10% hike).",
+    "shortAnswer": "z = 2.16 + 0.60 - 3.20 = -0.44 -> P(Churn) ≈ 39.2%.",
+    "explanation": "Caught cleanly by τ = 0.35; missed silently by default τ = 0.50!",
+    "hint": "Key demonstration of Recall threshold tuning.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "1.0 / (1.0 + math.exp(0.44))"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q3",
+    "question": "Why is Churn=1 almost always imbalanced (e.g., 5%–15% monthly)?",
+    "shortAnswer": "Most subscribers renew quietly month-to-month; only a small fraction churn each cycle.",
+    "explanation": "Causes majority Accuracy traps if models ignore Recall.",
+    "hint": "Check monthly churn base rate cleanly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# 90% retained, 10% churned -> 90% ZeroR accuracy trap"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q4",
+    "question": "Why is setting threshold τ = 0.35 smarter than 0.50 for retention calls?",
+    "shortAnswer": "Saving a ₹3,600 CLV subscriber easily outweighs sending a ₹200 retention offer to someone who wasn't going to leave.",
+    "explanation": "Low FP cost vs huge FN CLV loss.",
+    "hint": "Minimize business cost, not symmetric error count!",
+    "level": "Intermediate",
+    "codeExample": "retain_offer = p_churn >= 0.35"
+  },
+  {
+    "id": "logreg-t12-q5",
+    "question": "Interpret weight `w_hike = +0.06` per 1% price hike.",
+    "shortAnswer": "Each +1% bill hike multiplies churn odds by e^0.06 ≈ 1.062×; a +20% jump raises odds e^1.20 ≈ 3.32×!",
+    "explanation": "Quantifies exact price elasticity risk of sudden tariff increases.",
+    "hint": "Small percentage unit compounds strongly over +20% hikes!",
+    "level": "Intermediate",
+    "codeExample": "round(math.exp(0.06 * 20), 2)  # 3.32x odds"
+  },
+  {
+    "id": "logreg-t12-q6",
+    "question": "What does `0.72 / 0.06 = 12.0` say about Ticket vs Hike tradeoff?",
+    "shortAnswer": "1 unresolved support ticket damages retention just as severely as a +12% price hike!",
+    "explanation": "Powerful executive KPI equating customer service quality to pricing!",
+    "hint": "Slope comparison ratio w1 / w2.",
+    "level": "Intermediate",
+    "codeExample": "# 1 complaint == +12% bill shock in churn risk"
+  },
+  {
+    "id": "logreg-t12-q7",
+    "question": "How do you spot Target Leakage in a churn dataset?",
+    "shortAnswer": "Any feature recorded after cancellation intent (closure ticket, sim deactivation, final settlement refund) yields suspiciously huge weights & 99% AUC.",
+    "explanation": "Enforce strict cutoff timestamp `T - 30 days` on all features.",
+    "hint": "Audit timeline order of every column!",
+    "level": "Intermediate",
+    "codeExample": "# Snapshot X strictly before cancellation window"
+  },
+  {
+    "id": "logreg-t12-q8",
+    "question": "Compare offering retention discounts at `P = 0.99` vs `P = 0.45`.",
+    "shortAnswer": "At 0.99 many customers already switched SIMs/providers ('lost cause'); 0.40–0.75 often represents the most persuadable retention sweet spot!",
+    "explanation": "Marketing lift modeling separates persuadables from already-gone customers.",
+    "hint": "Persuadable band yields best net ROI!",
+    "level": "Advanced",
+    "codeExample": "# Target persuadable tier [0.35, 0.80] with proactive care"
+  },
+  {
+    "id": "logreg-t12-q9",
+    "question": "What if seasonal college vacations drop campus usage briefly — can static features misread seasonal drop as churn?",
+    "shortAnswer": "Yes — include YoY or 90-day moving baselines instead of raw 1-week dips.",
+    "explanation": "Prevents seasonal false alarms in Salt Lake student hostels.",
+    "hint": "Compare against prior-quarter baseline.",
+    "level": "Intermediate",
+    "codeExample": "# Feature: usage_vs_3mo_avg instead of raw weekly drop"
+  },
+  {
+    "id": "logreg-t12-q10",
+    "question": "Verify Debangshu (5 tickets, 25% hike) probability & Odds.",
+    "shortAnswer": "z = 3.60 + 1.50 - 3.20 = +1.90 -> Odds = e^1.90 ≈ 6.69 -> P ≈ 87.0%.",
+    "explanation": "Highest priority emergency retention intervention.",
+    "hint": "6.69 / 7.69 = 0.870.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "p = 1.0 / (1.0 + math.exp(-1.90))"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q11",
+    "question": "Why evaluate a Churn classifier using Recall@Top10% or Lift Chart?",
+    "shortAnswer": "Call centers have finite capacity (say top 10% riskiest subscribers weekly); Lift measures how much churn sits in the top-ranked decile!",
+    "explanation": "Aligns ML evaluation directly with call-center operational staffing.",
+    "hint": "Operational capacity constrains how many positives you can contact.",
+    "level": "Advanced",
+    "codeExample": "# Evaluate capture rate inside top 10% highest-prob cohort"
+  },
+  {
+    "id": "logreg-t12-q12",
+    "question": "If training features include `Tenure_Months` with weight `w_tenure = -0.15`, what does its sign mean?",
+    "shortAnswer": "Longer-tenured loyal subscribers exhibit LOWER churn odds (exp(-0.15) = 0.86× per month stayed).",
+    "explanation": "Negative weight on protective loyalty feature makes complete domain sense.",
+    "hint": "Sanity check negative weight direction.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Negative weight = protective loyalty effect"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q13",
+    "question": "Can `class_weight='balanced'` improve Logistic Regression training on 6% churn?",
+    "shortAnswer": "Yes — scales each churn miss ~15× louder in Log Loss so boundary shifts naturally toward minority risk patterns.",
+    "explanation": "Remember it lifts raw `.predict_proba()` higher too — recalibrate or threshold cleanly on untouched Validation data.",
+    "hint": "Up-weights rare positive class cleanly.",
+    "level": "Intermediate",
+    "codeExample": "LogisticRegression(class_weight='balanced')"
+  },
+  {
+    "id": "logreg-t12-q14",
+    "question": "Check: At 0% bill hike, how many support tickets bring churn risk strictly to 50%?",
+    "shortAnswer": "0.72·Tickets - 3.20 = 0 -> Tickets = 3.20 / 0.72 = 4.44 tickets.",
+    "explanation": "Reaching 5 tickets cleanly crosses >50% probability even with zero price hike!",
+    "hint": "Linear cutoff check.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "3.20 / 0.72"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q15",
+    "question": "Why check Precision alongside Recall even when prioritizing Recall?",
+    "shortAnswer": "Too low precision floods customer care with wasted discount giveaways on happy subscribers ('cannibalization cost').",
+    "explanation": "Ensure net saved CLV minus offer cost stays strongly positive.",
+    "hint": "Precision guards discount margin waste.",
+    "level": "Intermediate",
+    "codeExample": "# Net ROI = TP*(CLV - Offer) - FP*(Offer)"
+  },
+  {
+    "id": "logreg-t12-q16",
+    "question": "Simulate net Rupee profit formula for a retention threshold τ.",
+    "shortAnswer": "Net_Gain = TP × (Saved_CLV - Offer_Cost) - FP × Offer_Cost.",
+    "explanation": "Sweeping τ picks the exact cutoff maximizing net financial return in Rupees!",
+    "hint": "Direct Rupee optimization beats generic F1!",
+    "level": "Advanced",
+    "codeExample": "net_rs = tp * (3600 - 200) - fp * 200"
+  },
+  {
+    "id": "logreg-t12-q17",
+    "question": "What if a subscriber generates 0 tickets simply because their broadband went completely dead and they switched instantly?",
+    "shortAnswer": "Silent churners require network drop telemetry (`packet_loss`, `days_since_last_login`) in addition to support tickets!",
+    "explanation": "Don't rely solely on reactive support logs.",
+    "hint": "Combine passive usage drops + active complaints.",
+    "level": "Intermediate",
+    "codeExample": "# Add days_since_active alongside ticket_count"
+  },
+  {
+    "id": "logreg-t12-q18",
+    "question": "Verify Odds identity for Tuhina (z = -0.86, P = 29.7%).",
+    "shortAnswer": "Odds = e^-0.86 = 0.423; check 0.297 / 0.703 = 0.422.",
+    "explanation": "Logit-odds-probability consistency holds strictly.",
+    "hint": "Exact algebraic alignment.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "assert abs(math.exp(-0.86) - 0.297/0.703) < 0.002"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q19",
+    "question": "Can Logistic Regression track probability changes weekly over a subscriber's lifecycle?",
+    "shortAnswer": "Yes — scoring weekly snapshots generates a smooth Churn Risk Trajectory curve alerting managers when slope jumps sharply.",
+    "explanation": "Slope of risk over time catches abrupt frustration early.",
+    "hint": "Delta p_week = p_t - p_{t-1}.",
+    "level": "Intermediate",
+    "codeExample": "# Alert whenever weekly churn jump delta_p >= +0.15"
+  },
+  {
+    "id": "logreg-t12-q20",
+    "question": "What if two competitors launch a sudden half-price fiber plan in Barrackpore?",
+    "shortAnswer": "External market shock causes Concept Drift; existing intercept `-3.20` under-predicts churn across all users until retrained on recent months!",
+    "explanation": "Monitor live monthly actual-vs-predicted calibration continuously.",
+    "hint": "Concept drift shifts underlying churn priors!",
+    "level": "Advanced",
+    "codeExample": "# Retrain when predicted avg churn drifts > 2pp from actual"
+  },
+  {
+    "id": "logreg-t12-q21",
+    "question": "If you multiply every weight AND bias by 0.5, what happens to decision threshold at z=0?",
+    "shortAnswer": "50% boundary stays untouched, yet extreme probabilities look less sharp (closer to 0.50).",
+    "explanation": "Notice τ=0.35 shifts relative location slightly when temperature scales logits!",
+    "hint": "Scaling z alters probabilities at non-0.5 thresholds!",
+    "level": "Advanced",
+    "codeExample": "# z/2 leaves 0.5 boundary fixed, shifts tau=0.35 cutoff"
+  },
+  {
+    "id": "logreg-t12-q22",
+    "question": "Why exclude VIP Corporate Accounts from the retail consumer churn model?",
+    "shortAnswer": "Enterprise contracts follow completely different renewal drivers and SLA terms — separate segment models perform far cleaner.",
+    "explanation": "Don't mix homogeneous retail households with B2B accounts.",
+    "hint": "Cohort segmentation stabilizes linear weights.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Separate Retail vs Enterprise churn pipelines"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q23",
+    "question": "Verify Log Loss on Susmita if she actually churned (y=1, p=0.392).",
+    "shortAnswer": "-ln(0.392) = 0.936.",
+    "explanation": "Higher loss signals threshold or missing telemetry prevented clear high-confidence warning.",
+    "hint": "Compute -ln(p) when actual=1.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "round(-math.log(0.392), 4)"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
+    "id": "logreg-t12-q24",
+    "question": "Check: If a retention email costs ₹5 (FP) instead of ₹200 and CLV is ₹3,600 (FN), how low does optimal Bayes threshold drop?",
+    "shortAnswer": "5 / (5 + 3600) ≈ 0.0014 — practically email everyone with even minor friction!",
+    "explanation": "Tiny outreach cost shifts optimal threshold sharply downward.",
+    "hint": "Real cost asymmetry rules decisions.",
+    "level": "Intermediate",
+    "codeExample": "5.0 / 3605.0"
+  },
+  {
+    "id": "logreg-t12-q25",
+    "question": "Summarize the core lesson of Worked Example 3.",
+    "shortAnswer": "Logistic weights quantify actionable risk multipliers (2.05× per ticket) while low Recall thresholds (τ=0.35) + ROI math capture hidden churners profitably.",
+    "explanation": "Pairs weight explainability with threshold economics cleanly.",
+    "hint": "Explain drivers + optimize Rupee ROI.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 11,
-    "question": "Question 11 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 12,
-    "question": "Question 12 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 13,
-    "question": "Question 13 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 14,
-    "question": "Question 14 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 15,
-    "question": "Question 15 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 16,
-    "question": "Question 16 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 17,
-    "question": "Question 17 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 18,
-    "question": "Question 18 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 19,
-    "question": "Question 19 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 20,
-    "question": "Question 20 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 21,
-    "question": "Question 21 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 22,
-    "question": "Question 22 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 23,
-    "question": "Question 23 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 24,
-    "question": "Question 24 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 25,
-    "question": "Question 25 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 3: Customer churn prediction: What is a critical conceptual principle of Worked Example 3: Customer churn prediction (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 3: Customer churn prediction covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 3: Customer churn prediction (Logistic Regression), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 3: Customer churn prediction operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 3: Customer churn prediction (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Combines Odds Ratios + Cost Thresholding"
   }
 ];
 

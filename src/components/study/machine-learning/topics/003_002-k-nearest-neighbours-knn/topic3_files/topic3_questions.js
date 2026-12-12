@@ -1,279 +1,234 @@
 /**
  * Topic 3: Euclidean distance
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Graded Assessment Questions (Basic to Advanced)
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #1)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q1",
+    "question": "Write the Euclidean distance formula between 2D points (x₁, y₁) and (x₂, y₂).",
+    "shortAnswer": "d = sqrt((x₂ - x₁)² + (y₂ - y₁)²).",
+    "explanation": "Directly applies Pythagoras on horizontal and vertical leg differences.",
+    "hint": "Square-sum-root!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "d = math.hypot(x2 - x1, y2 - y1)"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #2)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q2",
+    "question": "Extend Euclidean formula to general d dimensions.",
+    "shortAnswer": "d(a, b) = sqrt(sum((a_j - b_j)**2 for j in range(d))).",
+    "explanation": "Simply accumulates one squared term per feature dimension.",
+    "hint": "Sum squares across all d columns.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "d = math.sqrt(sum((x - y)**2 for x, y in zip(a, b)))"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #3)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q3",
+    "question": "Why MUST you square BEFORE summing rather than summing differences and squaring once at the end?",
+    "shortAnswer": "Canceling `+5` on x₁ and `-5` on x₂ gives `(5 - 5)² = 0` — falsely labeling wildly different vectors `(0,5)` and `(5,0)` as distance ZERO!",
+    "explanation": "Squaring each component guarantees strictly non-negative term contributions.",
+    "hint": "Never let opposite coordinates cancel out!",
+    "level": "Intermediate",
+    "codeExample": "# WRONG: sum(dx)**2 | RIGHT: sum(dx**2)"
+  },
+  {
+    "id": "knn-t3-q4",
+    "question": "Why does Euclidean distance satisfy Symmetry `d(A, B) == d(B, A)`?",
+    "shortAnswer": "Because `(a_j - b_j)² == (b_j - a_j)²` regardless of subtraction order!",
+    "explanation": "Reversing point order flips sign inside squares, leaving result identical.",
+    "hint": "(-k)^2 == (+k)^2.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "assert math.hypot(3-1, 6-2) == math.hypot(1-3, 2-6)"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #4)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q5",
+    "question": "Why can a high-speed KNN sorter drop `math.sqrt()` while picking top-K indices?",
+    "shortAnswer": "Because `sqrt(x)` is strictly increasing for `x >= 0`, so ranking by `d²` preserves exact nearest-neighbor order while saving CPU cycles.",
+    "explanation": "Apply `sqrt()` afterwards ONLY if reporting human distances or computing `1/d` weights!",
+    "hint": "Careful: 1/d vs 1/d² weighting changes slightly though!",
+    "level": "Intermediate",
+    "codeExample": "# Note: rank order matches; 1/d vs 1/d^2 weights differ!"
+  },
+  {
+    "id": "knn-t3-q6",
+    "question": "Wait — check that nuance: Does skipping `sqrt()` change Uniform Voting vs Distance-Weighted `1/d` Voting?",
+    "shortAnswer": "Uniform voting stays 100% IDENTICAL; Distance-weighted `1/d` vs `1/d²` DOES change weight decay steepness slightly!",
+    "explanation": "Important catch when optimizing weighted KNN.",
+    "hint": "Uniform unaffected; 1/d requires exact root (unless intending inverse-square).",
+    "level": "Advanced",
+    "codeExample": "# Keep sqrt() before computing exact 1/d weights!"
+  },
+  {
+    "id": "knn-t3-q7",
+    "question": "Compute Euclidean distance between `(0, 0)` and `(5, 12)` mentally.",
+    "shortAnswer": "13.0 (5-12-13 right triangle!).",
+    "explanation": "5² + 12² = 25 + 144 = 169 = 13².",
+    "hint": "Classic Pythagorean triple.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "assert math.hypot(5, 12) == 13.0"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #5)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q8",
+    "question": "In 1D (`d = 1`), what does Euclidean distance reduce to?",
+    "shortAnswer": "Absolute difference `|x₁ - x₂|`.",
+    "explanation": "Since sqrt(Δx²) = |Δx|, 1D Euclidean and 1D Manhattan are identical!",
+    "hint": "1D L1 == 1D L2!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "assert math.hypot(4 - 10) == abs(4 - 10)"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #6)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q9",
+    "question": "What does Rotation Invariance mean for Euclidean distance?",
+    "shortAnswer": "Rotating feature axes (e.g., via PCA rotation) keeps every pairwise Euclidean distance completely identical!",
+    "explanation": "Manhattan L₁ changes slightly under axis rotation; Euclidean L₂ stays rock-steady.",
+    "hint": "Circular symmetry in geometry.",
+    "level": "Advanced",
+    "codeExample": "# Orthogonal PCA preserves all Euclidean distances identically!"
+  },
+  {
+    "id": "knn-t3-q10",
+    "question": "Why does `math.hypot(*deltas)` in Python 3.8+ offer extra numerical safety over `math.sqrt(sum(x*x))`?",
+    "shortAnswer": "Avoids intermediate float overflow/underflow by scaling internally by max element before squaring.",
+    "explanation": "Great defensive habit on extreme astronomical or microscopic coordinates.",
+    "hint": "Built-in overflow-safe Euclidean norm!",
+    "level": "Intermediate",
+    "codeExample": "d = math.hypot(*(a - b for a, b in zip(p, q)))"
+  },
+  {
+    "id": "knn-t3-q11",
+    "question": "Explain why distance `1.414` on `[0, 1]` vs `[1, 0]` appears for orthogonal binary vectors.",
+    "shortAnswer": "Δ = (-1, +1) => sqrt(1 + 1) = sqrt(2) ≈ 1.4142.",
+    "explanation": "Every pair of distinct One-Hot categories shares exact √2 Euclidean spacing.",
+    "hint": "Diagonal of unit square!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "round(math.hypot(1, 1), 4)  # 1.4142"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #7)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q12",
+    "question": "What happens to pairwise Euclidean distances if you shift EVERY point by constant `+100`?",
+    "shortAnswer": "Zero change! Differences `(a+100) - (b+100)` cancel `+100` completely.",
+    "explanation": "Euclidean distance is 100% translation-invariant.",
+    "hint": "Centering (`x - mean`) alone doesn't shift relative distances until scaled by `std`!",
+    "level": "Intermediate",
+    "codeExample": "# Centering preserves all distances; dividing by std changes mixed axes"
+  },
+  {
+    "id": "knn-t3-q13",
+    "question": "Wait: If Mean-Centering (`x - mean`) doesn't change Euclidean distances, what DOES?",
+    "shortAnswer": "Dividing columns by DIFFERENT feature spreads (`std_j` or `range_j`)!",
+    "explanation": "Dividing Income by ₹25,000 while dividing Age by 10 yrs drastically re-balances relative distances!",
+    "hint": "Scaling (`1/std`) alters relative feature importance!",
+    "level": "Advanced",
+    "codeExample": "# Translation invariant; per-feature scale sensitive!"
+  },
+  {
+    "id": "knn-t3-q14",
+    "question": "How does the Gram Matrix identity `||A-B||² = ||A||² + ||B||² - 2 A B^T` help NumPy/sklearn?",
+    "shortAnswer": "Computes pairwise distances across thousands of points in one fast C-level BLAS matrix multiply without slow Python nested loops.",
+    "explanation": "Can suffer slight floating-point cancellation near `d ≈ 0` if values are huge unless clamped `max(..., 0)`.",
+    "hint": "Matrix speedup with zero-clamp guard.",
+    "level": "Intermediate",
+    "codeExample": "# Always clamp Gram formula >= 0 before sqrt()!"
+  },
+  {
+    "id": "knn-t3-q15",
+    "question": "Why can one noisy feature gap of `5.0` overshadow ten accurate differences of `0.5` under Euclidean?",
+    "shortAnswer": "Because `5² = 25` dwarfs `10 × 0.5² = 2.5` by 10× under squared summation!",
+    "explanation": "Reason to standardize, clean outliers, or test Manhattan `p=1`.",
+    "hint": "Squaring exaggerates single mismatches.",
+    "level": "Intermediate",
+    "codeExample": "# 5^2 (25) vs 10 * 0.5^2 (2.5)!"
+  },
+  {
+    "id": "knn-t3-q16",
+    "question": "Check: Compute Euclidean distance between P(2, 3, -1) and Q(-1, 7, -1).",
+    "shortAnswer": "Δ = (3, -4, 0) => √(9 + 16 + 0) = 5.0.",
+    "explanation": "Watch double minus sign on `2 - (-1) = 3` and `-1 - (-1) = 0` carefully!",
+    "hint": "Mind signs cleanly before squaring.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "math.hypot(2 - (-1), 3 - 7, -1 - (-1))"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #8)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q17",
+    "question": "What does `d_E(x, 0)` measure geometrically?",
+    "shortAnswer": "The vector's distance from the coordinate origin (its L₂ vector length `||x||₂`).",
+    "explanation": "Measures overall magnitude away from zero baseline.",
+    "hint": "Norm from origin.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "norm = math.hypot(*x)"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #9)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q18",
+    "question": "Compare KNN with Euclidean on standardized text counts vs TF-IDF unit vectors.",
+    "shortAnswer": "Unit-normalized TF-IDF turns Euclidean ranking identical to Cosine Similarity ordering, fixing document-length distortion!",
+    "explanation": "Clever trick turning Euclidean into angular text matching.",
+    "hint": "Normalize rows to L2=1 first for text!",
+    "level": "Advanced",
+    "codeExample": "# L2-normalized rows: smaller Euclidean <=> larger Cosine similarity"
+  },
+  {
+    "id": "knn-t3-q19",
+    "question": "If two features carry duplicate identical copies (`x2 == x1` always), how does that affect Euclidean KNN?",
+    "shortAnswer": "Doubles squared weight `(x1-q1)²` inside the sum, effectively giving that single column `√2×` extra influence over other features!",
+    "explanation": "Drop exact duplicate / redundant collinear columns before KNN so distances stay balanced!",
+    "hint": "Collinear duplicates secretly double feature weight in distance!",
+    "level": "Advanced",
+    "codeExample": "# Redundant correlated copies inflate effective weight in Euclidean sum!"
+  },
+  {
+    "id": "knn-t3-q20",
+    "question": "Why might dropping exact duplicates BEFORE KNN matter even more than in Logistic Regression?",
+    "shortAnswer": "5 identical copied rows sitting near query Q hijack K=5 voting 5–0 alone! Always deduplicate identical data artifacts unless frequency reflects true population prior.",
+    "explanation": "Important data hygiene check before fitting instance stores.",
+    "hint": "Duplicate rows dominate K neighborhoods cleanly!",
+    "level": "Intermediate",
+    "codeExample": "# Audit training rows for artificial scrape duplicates!"
+  },
+  {
+    "id": "knn-t3-q21",
+    "question": "Check numeric exercise: P(1, 1) to A(4, 5) vs B(5, 1). Which is closer to P?",
+    "shortAnswer": "d(P, A) = sqrt(3²+4²) = 5.0; d(P, B) = sqrt(4²+0²) = 4.0 -> B is strictly closer!",
+    "explanation": "Horizontal gap 4 < diagonal 5.",
+    "hint": "Check quickly: 4²=16 < 3²+4²=25.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# d(P,B)=4 < d(P,A)=5"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #10)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
+    "id": "knn-t3-q22",
+    "question": "Can Euclidean distance ever return a negative number?",
+    "shortAnswer": "Never — squared real numbers are always >= 0 and principal square root >= 0.",
+    "explanation": "If custom code emits negative values, check for integer overflow or Gram cancellation bugs.",
+    "hint": "Non-negativity axiom holds strictly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Always >= 0.0"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #11)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "knn-t3-q23",
+    "question": "What scikit-learn settings match standard Euclidean KNN explicitly?",
+    "shortAnswer": "`KNeighborsClassifier(n_neighbors=5, metric='minkowski', p=2)` or simply `metric='euclidean'`.",
+    "explanation": "Both resolve identically in sklearn.",
+    "hint": "p=2 equals Euclidean.",
+    "level": "Basic",
+    "codeExample": "KNeighborsClassifier(n_neighbors=5, metric='euclidean')"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #12)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "knn-t3-q24",
+    "question": "In Ichapur orchard sorting, why verify weight (g) & width (cm) scales BEFORE Euclidean matching?",
+    "shortAnswer": "30 g weight difference squared = 900 while 1 cm width difference squared = 1 — raw grams crush centimeters 900:1!",
+    "explanation": "Scaling restores fair balanced importance between dimensions.",
+    "hint": "900 vs 1 imbalance!",
+    "level": "Basic",
+    "codeExample": "# Scale both weight and width before Euclidean calculation"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #13)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 14,
-    "question": "Question 14 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #14)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 15,
-    "question": "Question 15 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #15)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 16,
-    "question": "Question 16 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #16)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 17,
-    "question": "Question 17 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #17)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 18,
-    "question": "Question 18 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #18)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 19,
-    "question": "Question 19 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #19)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 20,
-    "question": "Question 20 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #20)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 21,
-    "question": "Question 21 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #21)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 22,
-    "question": "Question 22 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #22)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 23,
-    "question": "Question 23 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #23)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 24,
-    "question": "Question 24 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #24)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 25,
-    "question": "Question 25 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #25)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #26)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #27)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #28)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #29)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Euclidean distance: What is a critical conceptual principle of Euclidean distance (Concept #30)?",
-    "shortAnswer": "Essential principle of Euclidean distance covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Euclidean distance (K-Nearest Neighbours (KNN)), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Euclidean distance operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Euclidean distance (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "knn-t3-q25",
+    "question": "Recap invariant: What 3 arithmetic operations define Euclidean distance in exact sequence?",
+    "shortAnswer": "1) Subtract coordinate-wise `(a_j - b_j)`, 2) Square and sum all terms `Σ Δ²`, 3) Take square root `√Sum`.",
+    "explanation": "Simple, memorable, and foolproof.",
+    "hint": "Subtract -> Square & Sum -> Root.",
+    "level": "Basic",
+    "codeExample": "math.sqrt(sum((a - b) ** 2 for a, b in zip(x, y)))"
   }
 ];
 

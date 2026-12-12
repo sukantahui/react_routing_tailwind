@@ -1,77 +1,25 @@
 """
-=============================================================================
-TOPIC 2: DISTANCE CONCEPT
-Module: K-Nearest Neighbours (KNN) (Slug: 003_002-k-nearest-neighbours-knn)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Distance concept.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 2: Distance Concept Lab — Euclidean L2, Manhattan L1, Chebyshev L_inf & Cosine
+Computes and compares multiple similarity metrics across candidate pairs cleanly.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic2LabEngine:
-    """
-    Simulation engine for Distance concept in K-Nearest Neighbours (KNN).
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+P = (1.0, 2.0, 1.0)
+Q = (4.0, 6.0, 1.0)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Distance concept",
-            "module": "K-Nearest Neighbours (KNN)",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+l1 = sum(abs(a - b) for a, b in zip(P, Q))
+l2 = math.sqrt(sum((a - b) ** 2 for a, b in zip(P, Q)))
+l_inf = max(abs(a - b) for a, b in zip(P, Q))
+l3 = sum(abs(a - b) ** 3 for a, b in zip(P, Q)) ** (1.0 / 3.0)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 2)")
-    print("DISTANCE CONCEPT")
-    print("Module: K-Nearest Neighbours (KNN)")
-    print("=" * 80)
-    
-    lab = Topic2LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+dot_pq = sum(a * b for a, b in zip(P, Q))
+cos_sim = dot_pq / (math.sqrt(sum(a*a for a in P)) * math.sqrt(sum(b*b for b in Q)))
+cos_dist = 1.0 - cos_sim
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Vector P={P} | Vector Q={Q}")
+print(f"  Chebyshev (L_inf): {l_inf:.4f}")
+print(f"  Euclidean (L2):    {l2:.4f}")
+print(f"  Minkowski (p=3):   {l3:.4f}")
+print(f"  Manhattan (L1):    {l1:.4f}")
+print(f"  Ordering holds L_inf <= L2 <= L1? {l_inf <= l2 <= l1}")
+print(f"  Cosine Similarity={cos_sim:.4f} | Cosine Distance={cos_dist:.4f}")

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-20",
+  "title": "CBSE Class XII CS (083) Probable Question Set 20 (70 Marks): Grand Final Board Prediction Set 20 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(bool(()), bool((1,)))?",
+          "marks": 1,
+          "answer": "Answer: False True.\nMarking Scheme: 1M.",
+          "hint": "Empty tuple False, 1-tuple True."
+        },
+        {
+          "q": "Which operator checks if substring '083' exists inside 'CS-083'?",
+          "marks": 1,
+          "answer": "Answer: in ('083' in 'CS-083').\nMarking Scheme: 1M.",
+          "hint": "Substring membership check."
+        },
+        {
+          "q": "What does 'final2027'.title() return?",
+          "marks": 1,
+          "answer": "Answer: 'Final2027'.\nMarking Scheme: 1M.",
+          "hint": "Title-cases word start."
+        },
+        {
+          "q": "What happens if d = {'a': 1}; d.update({'a': 9, 'b': 2}) runs?",
+          "marks": 1,
+          "answer": "Answer: d becomes {'a': 9, 'b': 2}.\nMarking Scheme: 1M.",
+          "hint": "Overwrites existing 'a', adds 'b'."
+        },
+        {
+          "q": "Which file mode reads AND writes an existing binary file without truncating prior entries?",
+          "marks": 1,
+          "answer": "Answer: 'rb+'.\nMarking Scheme: 1M.",
+          "hint": "Random-access binary mode."
+        },
+        {
+          "q": "What error triggers when calling pickle.load() after consuming all records cleanly?",
+          "marks": 1,
+          "answer": "Answer: EOFError.\nMarking Scheme: 1M.",
+          "hint": "End-of-File exception."
+        },
+        {
+          "q": "In csv.DictReader, how do you access column 'Marks' of yielded row r?",
+          "marks": 1,
+          "answer": "Answer: r['Marks'].\nMarking Scheme: 1M.",
+          "hint": "Column header string key."
+        },
+        {
+          "q": "Which exception triggers when dividing float(0) / 0 in Python?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Even 0.0 / 0.0 raises ZeroDivisionError in Python."
+        },
+        {
+          "q": "In LIFO Stack S = [10, 20, 30, 40], popping twice leaves what TOP element?",
+          "marks": 1,
+          "answer": "Answer: 20 (40 and 30 popped).\nMarking Scheme: 1M.",
+          "hint": "Last two removed."
+        },
+        {
+          "q": "Output of print([i for i in range(10, 0, -4)])?",
+          "marks": 1,
+          "answer": "Answer: [10, 6, 2].\nMarking Scheme: 1M.",
+          "hint": "Step -4 stops before 0."
+        },
+        {
+          "q": "Which built-in sorts a list L in-place returning None (L.sort())?",
+          "marks": 1,
+          "answer": "Answer: L.sort() (sorted(L) returns a new list).\nMarking Scheme: 1M.",
+          "hint": "In-place mutator returns None."
+        },
+        {
+          "q": "In def calc(x, *args):, calling calc(5, 1, 2) prints x + sum(args) equal to what?",
+          "marks": 1,
+          "answer": "Answer: 8 (5 + 1 + 2).\nMarking Scheme: 1M.",
+          "hint": "Variadic tuple (1, 2) sums to 3."
+        },
+        {
+          "q": "Expand HTTPS, DNS, and VoIP.",
+          "marks": 1,
+          "answer": "Answer: HyperText Transfer Protocol Secure, Domain Name System, Voice over Internet Protocol.\nMarking Scheme: 1M.",
+          "hint": "Core networking acronyms."
+        },
+        {
+          "q": "Which SQL clause retrieves non-duplicate unique Stream names?",
+          "marks": 1,
+          "answer": "Answer: SELECT DISTINCT Stream FROM STUDENT;.\nMarking Scheme: 1M.",
+          "hint": "DISTINCT deduplicates."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(100, 11), LEFT('GRAND20', 5);?",
+          "marks": 1,
+          "answer": "Answer: 1 and 'GRAND'.\nMarking Scheme: 1M.",
+          "hint": "100 = 11*9 + 1."
+        },
+        {
+          "q": "Which SQL constraint forbids NULL while ensuring unique values per row?",
+          "marks": 1,
+          "answer": "Answer: PRIMARY KEY.\nMarking Scheme: 1M.",
+          "hint": "Unique + Not Null."
+        },
+        {
+          "q": "In mysql.connector, which method closes the cursor safely before con.close()?",
+          "marks": 1,
+          "answer": "Answer: cur.close().\nMarking Scheme: 1M.",
+          "hint": "Frees cursor resources."
+        },
+        {
+          "q": "Assertion (A): Opening 'final.txt' in 'a+' sets initial read pointer at byte 0.\nReasoning (R): 'a+' places initial cursor at End-of-File (EOF); f.seek(0) is needed before reading existing lines.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Append opens with cursor at EOF."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p20(s):\n    return ''.join(c for c in s if c.isupper() or c.isdigit())\nprint(p20('CbSe-2027!'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: CS2027.\nMarking Scheme: 2M.",
+          "hint": "Keeps strictly uppercase letters and digits."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef PopTop(stk):\n    if len(stk) = 0:\n        print('Empty')\n    else:\n        return stk.pop(0)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. = -> == inside if len(stk) == 0:.\n2. stk.pop(0) pops index 0 (FIFO queue) — change to stk.pop() (LIFO stack TOP).\nMarking Scheme: 1M each.",
+          "hint": "Equality + tail .pop()."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\ncodes = [11, 22, 33, 44, 55]\nk = random.randint(1, 3)\nprint(codes[k] + codes[k - 1])\n```\nState exact minimum and maximum possible sums.",
+          "marks": 2,
+          "answer": "Minimum = 22 + 11 = 33 (k=1); Maximum = 44 + 33 = 77 (k=3).\nMarking Scheme: 1M each.",
+          "hint": "55 (index 4) never accessed."
+        },
+        {
+          "q": "Distinguish between Hub and Switch on collision domains and security.",
+          "marks": 2,
+          "answer": "Hub broadcasts all traffic to every port (one shared collision domain, insecure to local sniffers); Switch learns MAC addresses forwarding unicast frames exclusively to target port.\nMarking Scheme: 1M each.",
+          "hint": "Shared broadcast vs MAC-switched ports."
+        },
+        {
+          "q": "Explain Digital Certificate vs Firewall in securing web portals.",
+          "marks": 2,
+          "answer": "Digital Certificate proves server authenticity and supplies TLS encryption keys for HTTPS; Firewall filters unauthorized inbound/outbound ports and malicious network packets.\nMarking Scheme: 1M each.",
+          "hint": "Cryptographic identity vs packet perimeter guard."
+        },
+        {
+          "q": "Compare WHERE Salary > 30000 vs HAVING AVG(Salary) > 30000.",
+          "marks": 2,
+          "answer": "WHERE filters individual employees earning >30k before grouping; HAVING filters entire departments whose average salary >30k after GROUP BY.\nMarking Scheme: 1M each.",
+          "hint": "Row filter vs group aggregate filter."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(20.265, 2), DAYNAME('2027-02-14'); (14 Feb 2027 is Sunday).",
+          "marks": 2,
+          "answer": "Output: 20.27 and 'Sunday'.\nMarking Scheme: 1M each.",
+          "hint": "Rounds hundredths digit."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_vowel_start_and_count20() reading 'final20.txt' and printing distinct words starting AND ending with a vowel (case-insensitive) plus count.",
+          "marks": 3,
+          "answer": "```python\ndef extract_vowel_start_and_count20():\n    seen = set()\n    with open('final20.txt', 'r', encoding='utf-8') as f:\n        for raw in f.read().split():\n            w = raw.strip('.,!?;:').lower()\n            if len(w) >= 1 and w[0] in 'aeiou' and w[-1] in 'aeiou':\n                seen.add(w)\n    print(sorted(seen), 'Unique count:', len(seen))\n```\nMarking Scheme: 1.5M start/end vowel + set, 1.5M sorted output + count.",
+          "hint": "Deduplicate via lowercase set."
+        },
+        {
+          "q": "Write Stack helpers Push_Books20(stk, items) for [['AI', 900], ['C', 350], ['SQL', 650]] pushing items >= 500, and Pop_Books20(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Books20(stk, items):\n    for nm, pr in items:\n        if pr >= 500: stk.append([nm, pr])\n\ndef Pop_Books20(stk):\n    if not stk: print('Underflow')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M price filter, 1.5M LIFO pop.",
+          "hint": "Outputs SQL then AI."
+        },
+        {
+          "q": "Predict output:\n```python\nscore = 50\ndef boost20(n):\n    global score\n    score += n\n    return score * 2\nprint(boost20(10), boost20(5), score)\n```",
+          "marks": 3,
+          "answer": "Exact Output: 120 130 65 (score=60->120, 65->130, score=65).\nMarking Scheme: 1M per output.",
+          "hint": "Cumulative global score."
+        },
+        {
+          "q": "Write csv_top_dept_avg20() reading 'payroll20.csv' ([ID, Name, Dept, Pay]) and printing average pay per Dept cleanly.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_top_dept_avg20():\n    sums, cnts = {}, {}\n    with open('payroll20.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f); next(rd, None)\n        for r in rd:\n            if len(r) >= 4:\n                d = r[2].strip()\n                sums[d] = sums.get(d, 0.0) + float(r[3])\n                cnts[d] = cnts.get(d, 0) + 1\n    for d in sorted(sums):\n        print(f'{d}: Avg Rs.{sums[d] / cnts[d]:.2f}')\n```\nMarking Scheme: 1.5M CSV dict sums/counts, 1.5M formatted department means.",
+          "hint": "Maintain sum & count dicts per department."
+        },
+        {
+          "q": "Table FLIGHT20 (FNo, Airline, Origin, Fare): (1,'IndiGo','CCU',4800), (2,'AirIndia','DEL',6200), (3,'IndiGo','DEL',5400), (4,'Vistara','BOM',7000).\nOutputs:\n(i) SELECT Airline, COUNT(*), AVG(Fare) FROM FLIGHT20 GROUP BY Airline;\n(ii) SELECT FNo, Origin FROM FLIGHT20 WHERE Fare >= 6000;\n(iii) SELECT MIN(Fare), MAX(Fare) FROM FLIGHT20;",
+          "marks": 3,
+          "answer": "(i)\nIndiGo | 2 | 5100.0\nAirIndia | 1 | 6200.0\nVistara | 1 | 7000.0\n(ii)\n2 | DEL\n4 | BOM\n(iii)\n4800 | 7000\nMarking Scheme: 1M each.",
+          "hint": "Verify IndiGo mean = 5100.0."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'emp20.dat' stores [EID, Name, Dept, Sal]. Write delete_and_archive20(target_eid) removing target_eid safely via temp rewrite + os.replace() and appending deleted record info into 'deleted_log20.txt'.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef delete_and_archive20(target_eid):\n    removed = None\n    with open('emp20.dat', 'rb') as fin, open('tmp20.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[0] == target_eid: removed = r\n                else: pickle.dump(r, fout)\n            except EOFError: break\n    os.replace('tmp20.dat', 'emp20.dat')\n    if removed:\n        with open('deleted_log20.txt', 'a', encoding='utf-8') as log:\n            log.write(str(removed) + '\\n')\n```\nMarking Scheme: 2M safe binary delete, 2M text audit archive.",
+          "hint": "Log deletion after replace succeeds."
+        },
+        {
+          "q": "SQL queries on SHOP20 (PID INT PK, PName VARCHAR(30), Cat VARCHAR(15), Stock INT, Price INT):\n(i) Show 'Electronics' products costing between 2000 and 15000.\n(ii) Category-wise total stock value SUM(Price * Stock).\n(iii) Increase Price by 5% for 'Audio' items.\n(iv) Delete records where Stock = 0.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM SHOP20 WHERE Cat = 'Electronics' AND Price BETWEEN 2000 AND 15000;\n-- (ii)\nSELECT Cat, SUM(Price * Stock) FROM SHOP20 GROUP BY Cat;\n-- (iii)\nUPDATE SHOP20 SET Price = Price * 1.05 WHERE Cat = 'Audio';\n-- (iv)\nDELETE FROM SHOP20 WHERE Stock = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Grand Tech University (Admin: 35 PCs, Library: 25 PCs, AI_Research: 140 PCs, Hostel: 40 PCs). Distances: AI_Research-Hostel 45m, Hostel-Admin 40m, Admin-Library 60m, AI_Research-Library 160m.\n(i) Best server building with justification.\n(ii) Shortest cable topology & total length.\n(iii) Switch vs Repeater placement.\n(iv) Topology inside AI_Research.\n(v) Suggest encrypted remote access & perimeter defense (VPN + HTTPS + Firewall).",
+          "marks": 5,
+          "answer": "(i) AI_Research (140 PCs — 80/20 rule).\n(ii) AI_Research–Hostel (45m) + Hostel–Admin (40m) + Admin–Library (60m) = 145m.\n(iii) Switch per block; no Repeater needed (max hop 60m < 100m).\n(iv) Star topology.\n(v) VPN + HTTPS + Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 160m hop."
+        },
+        {
+          "q": "Write Python–MySQL capstone function bill_and_deduct_stock20(pid, buy_qty) connecting to pos20, verifying stock in PROD20(PID, Name, Stock, Price) via %s, blocking insufficient stock, deducting stock, logging ORDERS20, and committing atomically or rolling back on error.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef bill_and_deduct_stock20(pid, buy_qty):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='pos20')\n        cur = con.cursor()\n        cur.execute('SELECT Name, Stock, Price FROM PROD20 WHERE PID = %s', (pid,))\n        row = cur.fetchone()\n        if not row or row[1] < buy_qty:\n            print('Order rejected: item missing or insufficient stock.')\n            return\n        amt = buy_qty * row[2]\n        cur.execute('UPDATE PROD20 SET Stock = Stock - %s WHERE PID = %s', (buy_qty, pid))\n        cur.execute('INSERT INTO ORDERS20 (PID, Qty, Amount) VALUES (%s, %s, %s)', (pid, buy_qty, amt))\n        con.commit()\n        print(f'Billed {buy_qty} x {row[0]} = Rs.{amt}')\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/lookup, 2M atomic update+insert+commit, 1.5M rollback/cleanup.",
+          "hint": "Atomic stock update & order log."
+        },
+        {
+          "q": "Consider BANK20(BID, BName, City) and ACC20(AccNo, Holder, BID, Bal):\n(i) Show AccNo, Holder, BName, and Bal.\n(ii) Total deposits held per City.\n(iii) Branches holding total deposits > 2000000.\n(iv) Count accounts per branch.\n(v) List branches currently having zero accounts.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT A.AccNo, A.Holder, B.BName, A.Bal FROM ACC20 A JOIN BANK20 B ON A.BID = B.BID;\n-- (ii)\nSELECT B.City, SUM(A.Bal) FROM ACC20 A JOIN BANK20 B ON A.BID = B.BID GROUP BY B.City;\n-- (iii)\nSELECT B.BName, SUM(A.Bal) AS TotD FROM BANK20 B JOIN ACC20 A ON B.BID = A.BID GROUP BY B.BName HAVING TotD > 2000000;\n-- (iv)\nSELECT B.BName, COUNT(A.AccNo) FROM BANK20 B LEFT JOIN ACC20 A ON B.BID = A.BID GROUP BY B.BName;\n-- (v)\nSELECT B.BName FROM BANK20 B LEFT JOIN ACC20 A ON B.BID = A.BID WHERE A.AccNo IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on BID cleanly."
+        }
+      ]
+    }
+  ]
+}

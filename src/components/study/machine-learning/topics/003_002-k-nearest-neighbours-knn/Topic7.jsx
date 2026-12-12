@@ -1,299 +1,229 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KnnTopicShell from "../../knn/KnnTopicShell";
 import labCode from "./topic7_files/effect_of_feature_scaling_on_knn_lab.py?raw";
 import noteText from "./topic7_files/topic7_note.txt?raw";
 import questions from "./topic7_files/topic7_questions.js";
 
-const Topic7 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Nearest Neighbours (KNN) • Topic 7
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Effect of feature scaling on KNN
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Effect of feature scaling on KNN within the comprehensive framework of K-Nearest Neighbours (KNN). Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Effect of feature scaling on KNN
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Nearest Neighbours (KNN), effect of feature scaling on knn establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Effect of feature scaling on KNN Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented effect of feature scaling on knn models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed effect of feature scaling on knn pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied effect of feature scaling on knn algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered effect of feature scaling on knn classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Effect of feature scaling on KNN
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Effect of feature scaling on KNN
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="effect_of_feature_scaling_on_knn_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Effect of feature scaling on KNN — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Effect of feature scaling on KNN"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 7 Note"
-          downloadFileName="topic7_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Effect of feature scaling on KNN in K-Nearest Neighbours (KNN) is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 7,
+  "title": "Effect of feature scaling on KNN",
+  "badgeCategory": "Critical Preprocessing • Z-Score & Min-Max",
+  "heroSummary": "Feature scaling is optional in Decision Trees, helpful in Logistic Regression, and strictly MANDATORY in KNN! Discover mathematically how unscaled columns in Rupees (₹30,000–₹1,20,000) crush small-scale features like Age (18–65) by 1,000,000× inside Euclidean sums, completely warping nearest neighbors.",
+  "kpis": [
+    {
+      "label": "Unscaled Trap",
+      "value": "Largest Unit Wins",
+      "sub": "Rupees erase Age/Hours signal"
+    },
+    {
+      "label": "StandardScaler",
+      "value": "(x - μ) / σ",
+      "sub": "Zero mean, unit variance (σ=1)"
+    },
+    {
+      "label": "MinMaxScaler",
+      "value": "(x - min)/(max-min)",
+      "sub": "Bounded strictly in [0, 1]"
+    },
+    {
+      "label": "Zero Leakage Rule",
+      "value": "Fit Train Only!",
+      "sub": "Apply frozen transform to Test"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Happens Inside Euclidean Distance Without Scaling?",
+      "body": "Because Euclidean adds raw squared gaps `(a_1 - b_1)² + (a_2 - b_2)²`, a salary gap of ₹10,000 squares to `100,000,000`, whereas an age gap of 30 years squares to only `900` — salary contributes 99.999% of total distance while Age vanishes!"
+    },
+    {
+      "heading": "Why Are Decision Trees Immune While KNN Breaks Completely?",
+      "body": "Decision Trees inspect one single axis column at a time (`Income > 50k` or `Age > 30`), never mixing column units together; KNN combines ALL coordinates simultaneously inside a single distance formula!"
+    },
+    {
+      "heading": "How Do StandardScaler and MinMaxScaler Restore Fairness?",
+      "body": "`StandardScaler` shifts every feature to mean=0 and standard deviation=1 (`Z-score`), putting +1 SD jump across Income equal to +1 SD jump across Age. `MinMaxScaler` squeezes every column proportionally onto `[0, 1]` bounds."
+    },
+    {
+      "heading": "When Should You Prefer StandardScaler, MinMaxScaler, or RobustScaler?",
+      "body": "Choose `MinMaxScaler` on cleanly bounded ranges or image/sensor grids (matches binary 0/1 flags nicely); choose `StandardScaler` by default on normally distributed tabular features; choose `RobustScaler` (`median` + `IQR`) whenever severe salary outliers exist!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🐘",
+      "title": "Weighing Elephants in Milligrams vs Ants in Kilograms",
+      "text": "Mixing grams (150 g apple vs 180 g) alongside sweetness (7.0 vs 4.0) lets weight dominate 99% of squared distance until normalized into dimensionless scores!"
+    },
+    {
+      "icon": "⚖️",
+      "title": "Putting All Jury Members on Equal Microphones",
+      "text": "Scaling adjusts volume knobs so ₹ income doesn't shout through a stadium megaphone while Age whispers quietly."
+    },
+    {
+      "icon": "🔒",
+      "title": "Same Ruler From Training Room to Exam Hall",
+      "text": "Compute `mean` and `std` ONLY on Training records, freeze those numbers, and divide incoming Test points by that identical ruler!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Scaler",
+      "Formula",
+      "Output Range",
+      "Outlier Sensitivity",
+      "Best Scenario"
+    ],
+    "rows": [
+      [
+        "StandardScaler",
+        "(x - μ) / σ",
+        "Unbounded, std = 1.0",
+        "Moderate (μ, σ pull slightly)",
+        "Default tabular KNN baseline"
+      ],
+      [
+        "MinMaxScaler",
+        "(x - min) / (max - min)",
+        "Strictly [0.0, 1.0]",
+        "HIGH (1 outlier crushes normal rows near 0!)",
+        "Clean bounded data + 0/1 dummies"
+      ],
+      [
+        "RobustScaler",
+        "(x - median) / IQR",
+        "Centered at 0 (IQR=1)",
+        "LOW (ignores top/bottom 25% extremes)",
+        "Heavy-tailed salaries / Rupee spikes"
+      ],
+      [
+        "No Scaling (Broken)",
+        "Raw values",
+        "Mixed native units",
+        "Disastrous unit bias!",
+        "Strictly identical-unit GPS lat/lon only!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Z-Score Standardization",
+      "definition": "Transforming column x -> (x - μ)/σ so 68% of typical entries lie within [-1, +1] regardless of original rupee/cm/year units.",
+      "relevance": "Primary scaling transform for balanced KNN metrics."
+    },
+    {
+      "term": "Min-Max Compression Trap",
+      "definition": "Defect when one ₹10 Crore millionaire outlier stretches `max - min` so every normal salary falls between 0.001 and 0.005!",
+      "relevance": "Why `StandardScaler` or `RobustScaler` beats `MinMaxScaler` on skewed income data."
+    },
+    {
+      "term": "Scale-Invariant Model",
+      "definition": "Algorithms (Decision Trees, Random Forests, Naive Bayes) whose predictions stay unaffected by multiplying individual columns by constants.",
+      "relevance": "Crucial contrast separating Trees from Distance/Margin models (KNN, SVM, PCA)."
+    },
+    {
+      "term": "Scaling Leakage",
+      "definition": "Computing μ and σ across combined `train + test` before splitting — leaks future test distribution extremes into training coordinates.",
+      "relevance": "Always fit scaler strictly inside `X_train`!"
+    }
+  ],
+  "studioMode": "feature_scaling_trap",
+  "formulas": [
+    {
+      "name": "Z-Score vs Min-Max Equations",
+      "equation": "z_j = (x_j - μ_train,j) / σ_train,j    |    m_j = (x_j - min_j) / (max_j - min_j)",
+      "notes": "Notice if `σ_j == 0` (constant column across train), drop that zero-variance column cleanly before scaling!"
+    },
+    {
+      "name": "Unscaled Unit Dominance Proof",
+      "equation": "ΔInc = ₹10,000 => ΔInc² = 10⁸   vs   ΔAge = 30 yrs => ΔAge² = 900  (Ratio 111,111 : 1)",
+      "notes": "Shows numerically why Age gets 111,000× ignored unless scaled first!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Salt Lake Fintech Starter-Plan Selector",
+      "title": "Unscaled Rupees Picked a 58-Year-Old Neighbor Over a 26-Year-Old Twin!",
+      "detail": "Query Customer (Age 25, ₹40,000): Unscaled Euclidean chose Customer B (Age 58, ₹40,000) because ₹0 income gap hid a 33-year age mismatch! Applying StandardScaler restored true match Customer C (Age 26, ₹45,000) immediately."
+    },
+    {
+      "location": "Barrackpore Tuition Performance KNN",
+      "title": "Fixing `MinMaxScaler` Outlier Compression via `RobustScaler`",
+      "detail": "One scholarship family reported ₹4,50,000/mo income, squeezing all normal ₹25k–₹75k families into `[0.04, 0.14]` under MinMaxScaler. Switching to RobustScaler restored test F1 cleanly by +9%."
+    }
+  ],
+  "pitfalls": [
+    "Using `MinMaxScaler` on heavy-outlier financial columns where 1 extreme value squashes normal spacing.",
+    "Calling `scaler.fit_transform(X_test)` instead of `scaler.transform(X_test)` — zeroing singletons and shifting test cohorts!",
+    "Applying scaling to ALL columns together without removing ID numbers (`Customer_ID`) first."
+  ],
+  "bestPractices": [
+    "Always scale mixed-unit numeric columns BEFORE computing Euclidean, Manhattan, or Chebyshev distances.",
+    "Inspect `StandardScaler` vs `RobustScaler` inside Cross-Validation when numeric outliers appear.",
+    "Leave target variable `y` UN-SCALED cleanly in Classification (`0/1` discrete class IDs must stay intact!)."
+  ],
+  "hintPrompt": "Verify quickly: Under raw units between Query `(Age=25, Income=₹40,000)`, Applicant A `(Age=25, Income=₹30,000)`, and Applicant B `(Age=58, Income=₹40,000)`, which applicant looks closer unscaled vs StandardScaled?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "For Query Q=(Age 25, ₹40k), A=(Age 25, ₹30k) vs B=(Age 58, ₹40k). Which has smaller UNSCALED Euclidean distance to Q?",
+      "options": [
+        {
+          "label": "A",
+          "text": "B (d = 33.0) looks dramatically closer than A (d = 10,000.0) solely due to Rupee units!"
+        },
+        {
+          "label": "B",
+          "text": "A (d = 10) looks closer than B"
+        },
+        {
+          "label": "C",
+          "text": "Exact tie"
+        },
+        {
+          "label": "D",
+          "text": "Age dominates raw distance"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Unscaled distance(Q, B) = |58-25| = 33; distance(Q, A) = |40000-30000| = 10,000! Units completely hid Age!"
+    },
+    {
+      "id": 2,
+      "scenario": "After splitting `train_test_split`, you call `scaler = StandardScaler()`. Which methods run on `X_train` vs `X_test`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`scaler.fit_transform(X_train)` and `scaler.transform(X_test)`"
+        },
+        {
+          "label": "B",
+          "text": "`fit_transform` on both independently"
+        },
+        {
+          "label": "C",
+          "text": "`fit_transform` on full X before split"
+        },
+        {
+          "label": "D",
+          "text": "Transform labels `y_train` too"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Fit mean/std strictly from `X_train`, then reuse those frozen parameters cleanly to transform `X_test`."
+    }
+  ],
+  "labFileName": "effect_of_feature_scaling_on_knn_lab.py",
+  "teacherNote": "Always check this classic exam proof: Query (Age 25, ₹40k) looks `d=33` close to a 58-year-old with ₹40k and `d=10,000` far from a 25-year-old earning ₹30k unscaled! StandardScaler cures it immediately."
 };
 
-export default Topic7;
+export default function Topic7() {
+  return (
+    <KnnTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

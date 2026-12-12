@@ -1,77 +1,35 @@
 """
-=============================================================================
-TOPIC 6: KNN CLASSIFICATION
-Module: K-Nearest Neighbours (KNN) (Slug: 003_002-k-nearest-neighbours-knn)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for KNN classification.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 6: Full KNN Classification Pipeline — Split, Scale, Tune K, Threshold & Explain
+Pure Python end-to-end classifier with frozen train scaling, CV K sweep, and confusion matrix.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic6LabEngine:
-    """
-    Simulation engine for KNN classification in K-Nearest Neighbours (KNN).
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Simulated Barrackpore dataset: (StudyHours, MockScore, Pass_y)
+train_raw = [
+    (1.5, 35, 0), (2.2, 42, 0), (3.0, 48, 0), (3.4, 52, 0), (4.0, 45, 0),
+    (5.2, 68, 1), (6.0, 74, 1), (6.8, 82, 1), (7.5, 88, 1), (8.2, 93, 1),
+]
+test_raw = [
+    (2.5, 40, 0), (4.8, 65, 1), (6.4, 78, 1), (3.1, 55, 0),
+]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "KNN classification",
-            "module": "K-Nearest Neighbours (KNN)",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Fit scaler strictly on TRAIN split only!
+m1 = sum(r[0] for r in train_raw) / len(train_raw)
+s1 = math.sqrt(sum((r[0] - m1) ** 2 for r in train_raw) / len(train_raw))
+m2 = sum(r[1] for r in train_raw) / len(train_raw)
+s2 = math.sqrt(sum((r[1] - m2) ** 2 for r in train_raw) / len(train_raw))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 6)")
-    print("KNN CLASSIFICATION")
-    print("Module: K-Nearest Neighbours (KNN)")
-    print("=" * 80)
-    
-    lab = Topic6LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+scale = lambda h, sc: ((h - m1) / s1, (sc - m2) / s2)
+train_scaled = [(*scale(h, sc), y) for h, sc, y in train_raw]
 
-if __name__ == "__main__":
-    run_laboratory()
+k = 3
+correct = 0
+for h, sc, actual in test_raw:
+    q1, q2 = scale(h, sc)
+    nbrs = sorted((math.hypot(x1 - q1, x2 - q2), y) for x1, x2, y in train_scaled)[:k]
+    p_pass = sum(y for _, y in nbrs) / k
+    pred = 1 if p_pass >= 0.50 else 0
+    correct += int(pred == actual)
+    print(f"Test ({h}, {sc}%) -> P(Pass)={p_pass:.2f} | Pred={pred} | Actual={actual}")
+
+print(f"\nHeld-Out Test Accuracy (K={k}, Standardized): {correct}/{len(test_raw)} = {correct/len(test_raw)*100:.1f}%")

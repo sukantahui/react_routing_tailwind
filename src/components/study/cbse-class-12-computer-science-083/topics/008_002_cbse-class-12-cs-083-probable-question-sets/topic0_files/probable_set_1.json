@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-01",
+  "title": "CBSE Class XII CS (083) Probable Question Set 1 (70 Marks): Full-Syllabus Board Prediction Set 1 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "State True or False:\nIn Python, executing t = ([1, 2], 3); t[0].append(4) raises a TypeError.",
+          "marks": 1,
+          "answer": "False.\nExplanation: The outer tuple binding is immutable, but the list object at t[0] remains mutable in-place.\nMarking Scheme: 1M.",
+          "hint": "Inner mutable elements inside tuples remain editable."
+        },
+        {
+          "q": "Which operator binds loosest among **, //, ==, or?",
+          "marks": 1,
+          "answer": "Answer: or (precedence: ** > // > == > or).\nMarking Scheme: 1M.",
+          "hint": "Logical or executes last."
+        },
+        {
+          "q": "What is the output of print('FINAL2027'[2:8:2])?",
+          "marks": 1,
+          "answer": "Exact Output: NL0 (indices 2:'N', 4:'L', 6:'0').\nMarking Scheme: 1M.",
+          "hint": "Step +2 stops before index 8 ('7')."
+        },
+        {
+          "q": "Which dictionary method safely fetches a key with fallback 0 if missing?",
+          "marks": 1,
+          "answer": "Answer: d.get(key, 0).\nMarking Scheme: 1M.",
+          "hint": "Direct d[key] raises KeyError."
+        },
+        {
+          "q": "In Python LEGB scope resolution, what does B represent?",
+          "marks": 1,
+          "answer": "Answer: Built-in scope (len, print, int, etc.).\nMarking Scheme: 1M.",
+          "hint": "Local -> Enclosing -> Global -> Built-in."
+        },
+        {
+          "q": "Which exception is raised when attempting open('missing_log.txt', 'r')?",
+          "marks": 1,
+          "answer": "Answer: FileNotFoundError.\nMarking Scheme: 1M.",
+          "hint": "Subclasses OSError."
+        },
+        {
+          "q": "What does f.tell() return immediately after opening 'notes.txt' in 'w' mode?",
+          "marks": 1,
+          "answer": "Answer: 0 (truncates file and puts cursor at byte 0).\nMarking Scheme: 1M.",
+          "hint": "'w' resets file to 0 bytes."
+        },
+        {
+          "q": "Which pickle function reads the next Python object from an open 'rb' stream?",
+          "marks": 1,
+          "answer": "Answer: pickle.load(f).\nMarking Scheme: 1M.",
+          "hint": "Raises EOFError at end."
+        },
+        {
+          "q": "Which keyword argument to open(..., 'w', newline='') stops blank alternate rows in Windows CSV files?",
+          "marks": 1,
+          "answer": "Answer: newline=''.\nMarking Scheme: 1M.",
+          "hint": "Disables universal '\\n' -> '\\r\\n' doubling."
+        },
+        {
+          "q": "Which clause in try-except-else-finally executes ONLY if try completes without any exception?",
+          "marks": 1,
+          "answer": "Answer: else:.\nMarking Scheme: 1M.",
+          "hint": "finally: runs either way."
+        },
+        {
+          "q": "What happens if stk.pop() executes on an empty list stk = []?",
+          "marks": 1,
+          "answer": "Answer: Raises IndexError: pop from empty list (Stack Underflow).\nMarking Scheme: 1M.",
+          "hint": "Check if stk: first."
+        },
+        {
+          "q": "What is returned by list(range(8, 2, -2))?",
+          "marks": 1,
+          "answer": "Answer: [8, 6, 4].\nMarking Scheme: 1M.",
+          "hint": "Stops strictly before 2."
+        },
+        {
+          "q": "Which network hardware forwards Ethernet frames solely to the destination MAC port rather than broadcasting everywhere?",
+          "marks": 1,
+          "answer": "Answer: Switch.\nMarking Scheme: 1M.",
+          "hint": "Layer-2 intelligent forwarding."
+        },
+        {
+          "q": "Which SQL statement deletes a column named TempCode from table STAFF?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE STAFF DROP COLUMN TempCode;\nMarking Scheme: 1M.",
+          "hint": "DDL ALTER TABLE."
+        },
+        {
+          "q": "What does SELECT COUNT(Bonus) FROM EMP; skip compared to SELECT COUNT(*) FROM EMP;?",
+          "marks": 1,
+          "answer": "Answer: Rows where Bonus is NULL.\nMarking Scheme: 1M.",
+          "hint": "COUNT(col) ignores NULLs."
+        },
+        {
+          "q": "Output of MySQL SELECT MOD(43, 6), ROUND(18.674, 1);?",
+          "marks": 1,
+          "answer": "Answer: 1 and 18.7.\nMarking Scheme: 1M.",
+          "hint": "43 = 6*7 + 1."
+        },
+        {
+          "q": "In mysql.connector, which method makes inserted/updated rows permanent inside MySQL?",
+          "marks": 1,
+          "answer": "Answer: con.commit().\nMarking Scheme: 1M.",
+          "hint": "Required after all DML mutations."
+        },
+        {
+          "q": "Assertion (A): In def calc(a=10, b):, Python raises a SyntaxError during compilation.\nReasoning (R): Non-default parameters cannot appear after default parameters in a function header.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Default args must trail positional args."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef mix1(s):\n    r = ''\n    for i, c in enumerate(s):\n        r += c.upper() if i % 2 == 0 else c.lower()\n    return r\nprint(mix1('cBsE27'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: CbSe27\nMarking Scheme: 2M.",
+          "hint": "Even index upper, odd index lower."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef SumEven(L):\n    s = 0\n    for x in L:\n        if x % 2 = 0:\n            s =+ x\n    return s\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. = -> == inside if x % 2 == 0:.\n2. =+ -> += in s += x.\nMarking Scheme: 1M each.",
+          "hint": "Equality + compound assignment."
+        },
+        {
+          "q": "Trace random bounds:\n```python\nimport random\nnums = [11, 22, 33, 44, 55]\ni = random.randint(1, 2)\nj = random.randint(2, 4)\nprint(nums[i] + nums[j])\n```\nState exact minimum and maximum possible sums printed.",
+          "marks": 2,
+          "answer": "Minimum = 22 + 33 = 55 (i=1, j=2); Maximum = 33 + 55 = 88 (i=2, j=4).\nMarking Scheme: 1M min, 1M max.",
+          "hint": "Evaluate extreme randint indices."
+        },
+        {
+          "q": "Differentiate between SMTP and IMAP protocols.",
+          "marks": 2,
+          "answer": "• SMTP relays outgoing mail to servers (Port 25/587).\n• IMAP reads/syncs inbox folders across user devices (Port 143/993).\nMarking Scheme: 1M each.",
+          "hint": "Send push vs synced inbox read."
+        },
+        {
+          "q": "Compare Circuit Switching and Packet Switching on path allocation and efficiency.",
+          "marks": 2,
+          "answer": "Circuit reserves a dedicated idle-wasting channel; Packet routes discrete shared datagrams dynamically maximizing link utilization.\nMarking Scheme: 1M each.",
+          "hint": "Dedicated circuit vs statistical packet sharing."
+        },
+        {
+          "q": "Distinguish between CHAR(10) and VARCHAR(10) storage for 'AI'.",
+          "marks": 2,
+          "answer": "CHAR(10) occupies fixed 10 chars (8 trailing spaces); VARCHAR(10) stores only 2 chars + 1 length byte.\nMarking Scheme: 1M each.",
+          "hint": "Fixed vs dynamic width."
+        },
+        {
+          "q": "Give MySQL output: SELECT DAYNAME('2027-03-01'), INSTR('COMPUTER', 'PUT'); (1 Mar 2027 is Monday).",
+          "marks": 2,
+          "answer": "Output: Monday and 4.\nMarking Scheme: 1M each.",
+          "hint": "1-based index of 'PUT'."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write count_vowel_words1() reading 'speech1.txt' and printing words starting AND ending with a vowel (case-insensitive) plus total count.",
+          "marks": 3,
+          "answer": "```python\ndef count_vowel_words1():\n    cnt = 0\n    with open('speech1.txt', 'r', encoding='utf-8') as f:\n        for raw in f.read().split():\n            w = raw.strip('.,!?;:')\n            if w and w[0].lower() in 'aeiou' and w[-1].lower() in 'aeiou':\n                print(w, end=' ')\n                cnt += 1\n    print('\\nCount:', cnt)\n```\nMarking Scheme: 1M read/trim, 1M start/end vowel filter, 1M print+count.",
+          "hint": "Strip punctuation first."
+        },
+        {
+          "q": "Write Stack helpers Push_Gt60(stk, marks) pushing integers > 60 from marks onto stk, and Pop_Show(stk) printing LIFO until empty.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Gt60(stk, marks):\n    for m in marks:\n        if m > 60:\n            stk.append(m)\n\ndef Pop_Show(stk):\n    if not stk:\n        print('Stack Underflow')\n        return\n    while stk:\n        print(stk.pop(), end=' ')\n    print()\n```\nMarking Scheme: 1.5M push check, 1.5M LIFO pop.",
+          "hint": "Check Underflow cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\nx = 12\ndef upd(k, step=3):\n    global x\n    x += step\n    return k * x\nprint(upd(2), x)\nprint(upd(3, 5), x)\n```",
+          "marks": 3,
+          "answer": "Exact Output:\n30 15\n60 20\nTrace: upd(2) -> x=15, 2*15=30; upd(3,5) -> x=20, 3*20=60.\nMarking Scheme: 1.5M per line.",
+          "hint": "Global x accumulates +3, then +5."
+        },
+        {
+          "q": "Write safe_ratio_sum(pairs) taking [(10, 2), (5, 0), ('x', 4)] and safely summing a / b, skipping ZeroDivisionError/TypeError/ValueError while printing skipped count.",
+          "marks": 3,
+          "answer": "```python\ndef safe_ratio_sum(pairs):\n    tot = skipped = 0\n    for a, b in pairs:\n        try:\n            tot += float(a) / float(b)\n        except (ZeroDivisionError, TypeError, ValueError):\n            skipped += 1\n    print('Skipped:', skipped, 'Sum:', round(tot, 2))\n    return tot\n```\nMarking Scheme: 1.5M exception handling, 1.5M sum & return.",
+          "hint": "Try/except per pair preserves remaining valid rows."
+        },
+        {
+          "q": "Table STATION1 (Code, City, Zone, Temp): (1,'Shimla','North',12), (2,'Darjeeling','East',15), (3,'Manali','North',10), (4,'Ooty','South',18).\nOutputs:\n(i) SELECT Zone, AVG(Temp) FROM STATION1 GROUP BY Zone;\n(ii) SELECT City FROM STATION1 WHERE Temp < 16 ORDER BY Temp;\n(iii) SELECT MAX(Temp) - MIN(Temp) FROM STATION1;",
+          "marks": 3,
+          "answer": "(i)\nNorth | 11.0\nEast | 15.0\nSouth | 18.0\n(ii)\nManali\nShimla\nDarjeeling\n(iii)\n8  (18 - 10)\nMarking Scheme: 1M each.",
+          "hint": "Verify ascending Temp order."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "CSV 'marks_p1.csv' stores [Roll, Name, Marks]. Write append_csv_safe() adding 1 student (writing header only if file is new/empty) and show_avg_csv() returning class mean.",
+          "marks": 4,
+          "answer": "```python\nimport csv\nimport os\n\ndef append_csv_safe():\n    path = 'marks_p1.csv'\n    hdr = not os.path.exists(path) or os.path.getsize(path) == 0\n    with open(path, 'a', newline='', encoding='utf-8') as f:\n        w = csv.writer(f)\n        if hdr: w.writerow(['Roll', 'Name', 'Marks'])\n        w.writerow([int(input('Roll: ')), input('Name: '), float(input('Marks: '))])\n\ndef show_avg_csv():\n    tot = cnt = 0\n    with open('marks_p1.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 3:\n                tot += float(r[2]); cnt += 1\n    return round(tot / cnt, 2) if cnt else 0.0\n```\nMarking Scheme: 2M safe header append, 2M reader + safe mean.",
+          "hint": "os.path.getsize() == 0 avoids repeating headers."
+        },
+        {
+          "q": "SQL queries on BOOK_P1 (BID INT PRIMARY KEY, Title VARCHAR(35), Genre VARCHAR(15), Price INT, Qty INT):\n(i) Display 'SciFi' or 'Fantasy' books costing <= 600.\n(ii) Show total stock value SUM(Price * Qty) per Genre.\n(iii) Increase Price by 50 for books whose Title contains 'Python'.\n(iv) Delete zero-stock rows where Price IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM BOOK_P1 WHERE Genre IN ('SciFi', 'Fantasy') AND Price <= 600;\n-- (ii)\nSELECT Genre, SUM(Price * Qty) FROM BOOK_P1 GROUP BY Genre;\n-- (iii)\nUPDATE BOOK_P1 SET Price = Price + 50 WHERE Title LIKE '%Python%';\n-- (iv)\nDELETE FROM BOOK_P1 WHERE Qty = 0 AND Price IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify compound conditions cleanly."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Surya Vidyalaya Campus (Primary: 25 PCs, Senior: 115 PCs, Admin: 20 PCs, Hostel: 35 PCs). Distances: Senior-Primary 50m, Primary-Admin 40m, Admin-Hostel 65m, Senior-Hostel 135m.\n(i) Best block for Main Server.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Fast medium unaffected by lightning/EMI between Senior and Primary.\n(v) Secure encrypted protocol for online fee portal.",
+          "marks": 5,
+          "answer": "(i) Senior (115 PCs).\n(ii) Senior–Primary (50m) + Primary–Admin (40m) + Admin–Hostel (65m) = 155m.\n(iii) Switch per block; no Repeater needed (max link 65m < 100m).\n(iv) Optical Fibre.\n(v) HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 155m."
+        },
+        {
+          "q": "Binary 'emp_p1.dat' stores [EID, Name, Dept, Salary]. Write hike_it_emp() giving a 10% raise to 'IT' staff in-place via rb+, tell(), seek(), and report count updated.",
+          "marks": 5,
+          "answer": "```python\nimport pickle\n\ndef hike_it_emp():\n    cnt = 0\n    with open('emp_p1.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                r = pickle.load(f)\n                if r[2].strip().lower() == 'it':\n                    r[3] = round(r[3] * 1.10, 2)\n                    f.seek(pos)\n                    pickle.dump(r, f)\n                    cnt += 1\n            except EOFError:\n                break\n    print('Updated IT staff count:', cnt)\n```\nMarking Scheme: 1.5M rb+ & pos = f.tell(), 2.5M seek/dump & EOFError, 1M count.",
+          "hint": "Capture position before pickle.load()."
+        },
+        {
+          "q": "Consider DEPT_P1(DID, DName, City) and WORKER_P1(WID, WName, DID, Wages):\n(i) Show WName, DName, and Wages.\n(ii) Total wages paid in each City.\n(iii) Show departments paying total wages > 80000.\n(iv) Increase wages by 500 for 'Kolkata' departments.\n(v) List departments with zero assigned workers.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT W.WName, D.DName, W.Wages FROM WORKER_P1 W JOIN DEPT_P1 D ON W.DID = D.DID;\n-- (ii)\nSELECT D.City, SUM(W.Wages) FROM WORKER_P1 W JOIN DEPT_P1 D ON W.DID = D.DID GROUP BY D.City;\n-- (iii)\nSELECT D.DName, SUM(W.Wages) AS TotW FROM DEPT_P1 D JOIN WORKER_P1 W ON D.DID = W.DID GROUP BY D.DName HAVING TotW > 80000;\n-- (iv)\nUPDATE WORKER_P1 SET Wages = Wages + 500 WHERE DID IN (SELECT DID FROM DEPT_P1 WHERE City = 'Kolkata');\n-- (v)\nSELECT D.DName FROM DEPT_P1 D LEFT JOIN WORKER_P1 W ON D.DID = W.DID WHERE W.WID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on DID cleanly."
+        }
+      ]
+    }
+  ]
+}

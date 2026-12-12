@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-19",
+  "title": "CBSE Class XII CS (083) Probable Question Set 19 (70 Marks): Full-Syllabus Board Prediction Set 19 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(bool('False') and not False)?",
+          "marks": 1,
+          "answer": "Answer: True.\nMarking Scheme: 1M.",
+          "hint": "Non-empty 'False' string is truthy."
+        },
+        {
+          "q": "Which operator checks if x and y share the exact same memory address?",
+          "marks": 1,
+          "answer": "Answer: is.\nMarking Scheme: 1M.",
+          "hint": "Object identity check."
+        },
+        {
+          "q": "What does '2027-CS-12'.rsplit('-', 1) output?",
+          "marks": 1,
+          "answer": "Answer: ['2027-CS', '12'].\nMarking Scheme: 1M.",
+          "hint": "Rightmost single split."
+        },
+        {
+          "q": "Which built-in removes AND returns (key, val) last inserted in a Python 3.7+ dict?",
+          "marks": 1,
+          "answer": "Answer: d.popitem().\nMarking Scheme: 1M.",
+          "hint": "LIFO dictionary pair pop."
+        },
+        {
+          "q": "Which file mode opens a binary file from the beginning solely to read?",
+          "marks": 1,
+          "answer": "Answer: 'rb'.\nMarking Scheme: 1M.",
+          "hint": "Read binary."
+        },
+        {
+          "q": "What does pos = f.tell() return immediately after calling f.seek(0)?",
+          "marks": 1,
+          "answer": "Answer: 0.\nMarking Scheme: 1M.",
+          "hint": "Cursor sits at byte 0."
+        },
+        {
+          "q": "In csv.reader, what type is row inside for row in reader:?",
+          "marks": 1,
+          "answer": "Answer: list (of strings).\nMarking Scheme: 1M.",
+          "hint": "List of cell strings."
+        },
+        {
+          "q": "Which exception triggers when dividing 20 // 0?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Floor zero division raises error."
+        },
+        {
+          "q": "In LIFO Stack S = [100, 200, 300], what remains if S.pop() executes once?",
+          "marks": 1,
+          "answer": "Answer: [100, 200].\nMarking Scheme: 1M.",
+          "hint": "Removes 300."
+        },
+        {
+          "q": "What is returned by t = (2, 4); print(t + (6,))?",
+          "marks": 1,
+          "answer": "Answer: (2, 4, 6).\nMarking Scheme: 1M.",
+          "hint": "Tuple concatenation."
+        },
+        {
+          "q": "Which string method converts 'PY' -> 'py' leaving digits untouched?",
+          "marks": 1,
+          "answer": "Answer: s.lower().\nMarking Scheme: 1M.",
+          "hint": "Lowercases letters."
+        },
+        {
+          "q": "In def f(a, b=4):, what does f(10) return if return a % b?",
+          "marks": 1,
+          "answer": "Answer: 2 (10 % 4).\nMarking Scheme: 1M.",
+          "hint": "b takes default 4."
+        },
+        {
+          "q": "Which layer-3 device directs packets across distinct IP networks via routing tables?",
+          "marks": 1,
+          "answer": "Answer: Router.\nMarking Scheme: 1M.",
+          "hint": "Inter-network packet router."
+        },
+        {
+          "q": "Which SQL clause matches strings starting with 'Bio' and having at least 5 characters ('Bio__%')?",
+          "marks": 1,
+          "answer": "Answer: WHERE Col LIKE 'Bio__%'.\nMarking Scheme: 1M.",
+          "hint": "Bio + 2 chars + %."
+        },
+        {
+          "q": "MySQL output: SELECT ABS(-2027), ROUND(14.84, 1);?",
+          "marks": 1,
+          "answer": "Answer: 2027 and 14.8.\nMarking Scheme: 1M.",
+          "hint": "Tenths rounding."
+        },
+        {
+          "q": "Which SQL statement drops primary key constraint from table TEMP?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE TEMP DROP PRIMARY KEY;.\nMarking Scheme: 1M.",
+          "hint": "DDL alteration."
+        },
+        {
+          "q": "Which method connects Python cleanly to MySQL (mysql.connector.connect(...))?",
+          "marks": 1,
+          "answer": "Answer: mysql.connector.connect(host=..., user=..., password=..., database=...).\nMarking Scheme: 1M.",
+          "hint": "Creates DB connection."
+        },
+        {
+          "q": "Assertion (A): Lists cannot be passed as elements to csv.writer.writerow(...).\nReasoning (R): writerow() expects an iterable row (such as a list or tuple) representing columns of one CSV line.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Lists/tuples are primary input to writerow()."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p19(nums):\n    return [x // 2 for x in nums if x % 4 == 0]\nprint(p19([4, 6, 8, 12, 14]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: [2, 4, 6] (only 4, 8, 12 divisible by 4).\nMarking Scheme: 2M.",
+          "hint": "Divisible by 4 filter first."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\nwith open('p19.csv', 'w') as f:\n    wr = csv.writer(f)\n    wr.writerow(['A', 'B'])\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing import csv (if not imported) AND missing newline='' inside open(...) preventing Windows blank lines.\n2. Handle OSError/PermissionError if file is locked.\nMarking Scheme: 1M each.",
+          "hint": "Import csv + newline=''."
+        },
+        {
+          "q": "Predict output:\n```python\nd = {1: 'One', 2: 'Two'}\nfor k in [2, 1]:\n    print(d[k][-1], end='')\n```",
+          "marks": 2,
+          "answer": "Exact Output: oe ('Two'[-1]='o', 'One'[-1]='e').\nMarking Scheme: 2M.",
+          "hint": "Loops keys 2 then 1."
+        },
+        {
+          "q": "Compare FTP and SFTP protocols.",
+          "marks": 2,
+          "answer": "FTP transfers files unencrypted over ports 20/21; SFTP encrypts all file transfers and authentication inside an SSH channel on port 22.\nMarking Scheme: 1M each.",
+          "hint": "Plaintext vs encrypted file transfer."
+        },
+        {
+          "q": "Define Spam and Firewall cleanly.",
+          "marks": 2,
+          "answer": "Spam is unsolicited bulk/junk electronic messaging; Firewall inspects and filters unauthorized network traffic packets crossing network boundaries.\nMarking Scheme: 1M each.",
+          "hint": "Unwanted email vs packet boundary filter."
+        },
+        {
+          "q": "Compare Equi-Join vs LEFT JOIN output on unmatched left tuples.",
+          "marks": 2,
+          "answer": "Equi-Join omits unmatched left tuples; LEFT JOIN preserves every left tuple filling missing right columns with NULL.\nMarking Scheme: 1M each.",
+          "hint": "Drops unmatched vs preserves with NULL."
+        },
+        {
+          "q": "MySQL output: SELECT MID('INFORMATICS', 3, 4), MOD(41, 6);.",
+          "marks": 2,
+          "answer": "Output: 'FORM' and 5.\nMarking Scheme: 1M each.",
+          "hint": "1-based pos 3 is 'F'."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_starts_vowel_lines19() reading 'poem19.txt' and printing lines starting with a vowel AND containing at least 4 words, plus total count.",
+          "marks": 3,
+          "answer": "```python\ndef extract_starts_vowel_lines19():\n    cnt = 0\n    with open('poem19.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            s = line.strip()\n            if s and s[0].lower() in 'aeiou' and len(s.split()) >= 4:\n                print(s); cnt += 1\n    print('Matched lines:', cnt)\n```\nMarking Scheme: 1.5M dual condition, 1.5M safe print/count.",
+          "hint": "Guard empty lines cleanly."
+        },
+        {
+          "q": "Write Stack functions Push_Names19(stk, pairs) for [['Riya', 4], ['Ayan', 7], ['Kabir', 6]] pushing [name, exp] where exp >= 5, and Pop_Show19(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Names19(stk, pairs):\n    for nm, exp in pairs:\n        if exp >= 5: stk.append([nm, exp])\n\ndef Pop_Show19(stk):\n    if not stk: print('Underflow')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M push check, 1.5M LIFO pop.",
+          "hint": "Filter exp >= 5."
+        },
+        {
+          "q": "Predict output:\n```python\nx = 8\ndef test19(k):\n    global x\n    x = x - k\n    return x * 10\nprint(test19(3), test19(2), x)\n```",
+          "marks": 3,
+          "answer": "Exact Output: 50 30 3 (x becomes 5->50, 3->30, final x=3).\nMarking Scheme: 1M per value.",
+          "hint": "Global x decrements cumulatively."
+        },
+        {
+          "q": "Write csv_above_80_19() reading 'results19.csv' ([Roll, Name, Score]) via csv.reader and saving students scoring >= 80 into 'distinction19.csv'.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_above_80_19():\n    with open('results19.csv', 'r', newline='', encoding='utf-8') as fin, \\\n         open('distinction19.csv', 'w', newline='', encoding='utf-8') as fout:\n        rd = csv.reader(fin); wr = csv.writer(fout)\n        hdr = next(rd, None)\n        if hdr: wr.writerow(hdr)\n        for r in rd:\n            if len(r) >= 3 and float(r[2]) >= 80: wr.writerow(r)\n```\nMarking Scheme: 1.5M CSV header copy, 1.5M filter & export.",
+          "hint": "Preserve header row."
+        },
+        {
+          "q": "Table HOTEL19 (RNo, Type, Floor, Tariff): (1,'Std',1,1500), (2,'Del',1,2800), (3,'Std',2,1600), (4,'Suite',2,5200).\nOutputs:\n(i) SELECT Floor, SUM(Tariff) FROM HOTEL19 GROUP BY Floor;\n(ii) SELECT RNo, Type FROM HOTEL19 WHERE Tariff > 2000 ORDER BY Tariff DESC;\n(iii) SELECT MIN(Tariff) FROM HOTEL19;",
+          "marks": 3,
+          "answer": "(i)\n1 | 4300\n2 | 6800\n(ii)\n4 | Suite\n2 | Del\n(iii)\n1500\nMarking Scheme: 1M each.",
+          "hint": "Verify floor totals cleanly."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'inventory19.dat' holds [PID, PName, Category, Price]. Write raise_sports_price19() increasing 'Sports' category prices by 12% in-place via rb+, tell(), seek() cleanly.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef raise_sports_price19():\n    cnt = 0\n    with open('inventory19.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                r = pickle.load(f)\n                if r[2].strip().lower() == 'sports':\n                    r[3] = round(r[3] * 1.12, 2)\n                    f.seek(pos); pickle.dump(r, f); cnt += 1\n            except EOFError: break\n    print('Updated sports items:', cnt)\n```\nMarking Scheme: 2M rb+ & tell, 2M seek/dump & count.",
+          "hint": "Capture byte pos right before load."
+        },
+        {
+          "q": "SQL queries on MEMBER19 (MID INT PK, Name VARCHAR(25), Plan VARCHAR(15), City VARCHAR(15), Fee INT):\n(i) Display 'Gold' members residing in 'Delhi'.\n(ii) Show average Fee per Plan.\n(iii) Increase Fee by 200 where Plan = 'Silver'.\n(iv) Delete records where Plan IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM MEMBER19 WHERE Plan = 'Gold' AND City = 'Delhi';\n-- (ii)\nSELECT Plan, AVG(Fee) FROM MEMBER19 GROUP BY Plan;\n-- (iii)\nUPDATE MEMBER19 SET Fee = Fee + 200 WHERE Plan = 'Silver';\n-- (iv)\nDELETE FROM MEMBER19 WHERE Plan IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Shakti AgroCampus (Admin: 25 PCs, Greenhouse: 20 PCs, Biotech: 110 PCs, SensorLab: 40 PCs). Distances: Biotech-SensorLab 45m, SensorLab-Admin 40m, Admin-Greenhouse 70m, Biotech-Greenhouse 140m.\n(i) Best server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Suggested topology inside Biotech lab.\n(v) Encrypted wireless link monitoring field moisture tower 15 km away (Microwave / Cellular 4G VPN).",
+          "marks": 5,
+          "answer": "(i) Biotech (110 PCs).\n(ii) Biotech–SensorLab (45m) + SensorLab–Admin (40m) + Admin–Greenhouse (70m) = 155m.\n(iii) Switch per block; no Repeater needed (max hop 70m < 100m).\n(iv) Star topology.\n(v) Microwave / 4G Cellular VPN + HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 140m link."
+        },
+        {
+          "q": "Write Python–MySQL function safe_record_purchase19(item_id, qty) querying ITEMS19(ID, Name, Stock, Price) via %s, blocking if Stock < qty, else updating Stock, logging PURCHASES19, committing atomically, and printing bill total.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef safe_record_purchase19(item_id, qty):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='shop19')\n        cur = con.cursor()\n        cur.execute('SELECT Name, Stock, Price FROM ITEMS19 WHERE ID = %s', (item_id,))\n        row = cur.fetchone()\n        if not row or row[1] < qty:\n            print('Purchase declined: insufficient stock or invalid item.')\n            return\n        bill = qty * row[2]\n        cur.execute('UPDATE ITEMS19 SET Stock = Stock - %s WHERE ID = %s', (qty, item_id))\n        cur.execute('INSERT INTO PURCHASES19 (ItemID, Qty, Bill) VALUES (%s, %s, %s)', (item_id, qty, bill))\n        con.commit()\n        print(f'Purchased {qty} x {row[0]} -> Bill Rs.{bill}')\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/lookup, 2M atomic update+insert+commit, 1.5M rollback/cleanup.",
+          "hint": "Ensure sufficient stock before deducting."
+        },
+        {
+          "q": "Consider AUTHOR19(AID, AName, City) and BOOK19(BID, Title, AID, Price):\n(i) Show Title, AName, City, and Price.\n(ii) Total price sum of books per City.\n(iii) Authors whose average book price exceeds 500.\n(iv) Count books per author including 0-book authors.\n(v) Show books sorted by Price DESC LIMIT 3.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT B.Title, A.AName, A.City, B.Price FROM BOOK19 B JOIN AUTHOR19 A ON B.AID = A.AID;\n-- (ii)\nSELECT A.City, SUM(B.Price) FROM AUTHOR19 A JOIN BOOK19 B ON A.AID = B.AID GROUP BY A.City;\n-- (iii)\nSELECT A.AName, AVG(B.Price) AS AvgP FROM AUTHOR19 A JOIN BOOK19 B ON A.AID = B.AID GROUP BY A.AName HAVING AvgP > 500;\n-- (iv)\nSELECT A.AName, COUNT(B.BID) FROM AUTHOR19 A LEFT JOIN BOOK19 B ON A.AID = B.AID GROUP BY A.AName;\n-- (v)\nSELECT Title, Price FROM BOOK19 ORDER BY Price DESC LIMIT 3;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on AID cleanly."
+        }
+      ]
+    }
+  ]
+}

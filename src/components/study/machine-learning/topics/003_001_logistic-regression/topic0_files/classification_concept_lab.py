@@ -1,77 +1,38 @@
 """
-=============================================================================
-TOPIC 0: CLASSIFICATION CONCEPT
-Module: Logistic Regression (Slug: 003_001_logistic-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Classification concept.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 0: Classification Concept — Why OLS Fails & Why Sigmoid Succeeds
+Pure Python demonstration without external dependencies.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Classification concept in Logistic Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+data = [
+    (1.5, 0), (2.2, 0), (3.0, 0), (3.8, 0),
+    (5.4, 1), (6.2, 1), (7.0, 1), (8.2, 1),
+]
+outlier_data = data + [(19.5, 1)]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Classification concept",
-            "module": "Logistic Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def fit_ols(points):
+    n = len(points)
+    mx = sum(x for x, _ in points) / n
+    my = sum(y for _, y in points) / n
+    num = sum((x - mx) * (y - my) for x, y in points)
+    den = sum((x - mx) ** 2 for x, _ in points)
+    m = num / den
+    c = my - m * mx
+    return m, c
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("CLASSIFICATION CONCEPT")
-    print("Module: Logistic Regression")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def eval_ols(points, m, c):
+    wrong = sum(1 for x, y in points if (1 if m * x + c >= 0.5 else 0) != y)
+    return (0.5 - c) / m, wrong
 
-if __name__ == "__main__":
-    run_laboratory()
+m1, c1 = fit_ols(data)
+t1, w1 = eval_ols(data, m1, c1)
+m2, c2 = fit_ols(outlier_data)
+t2, w2 = eval_ols(outlier_data, m2, c2)
+
+print(f"Clean Cohort OLS  -> Boundary x={t1:.2f} | Misclassified={w1}/{len(data)}")
+print(f"With x=19.5 Outlier -> Boundary x={t2:.2f} | Misclassified={w2}/{len(outlier_data)} (OLS BROKEN!)")
+
+# Logistic Sigmoid stays robust because large x saturates smoothly at ~1.0
+log_w, log_b = 1.6, -7.36
+log_wrong = sum(1 for x, y in outlier_data if (1 if (1/(1+math.exp(-(log_w*x+log_b)))) >= 0.5 else 0) != y)
+print(f"Logistic Sigmoid  -> Boundary x=4.60 | Misclassified={log_wrong}/{len(outlier_data)} (ROBUST)")

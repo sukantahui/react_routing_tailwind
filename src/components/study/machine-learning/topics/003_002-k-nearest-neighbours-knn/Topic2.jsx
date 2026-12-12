@@ -1,299 +1,230 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KnnTopicShell from "../../knn/KnnTopicShell";
 import labCode from "./topic2_files/distance_concept_lab.py?raw";
 import noteText from "./topic2_files/topic2_note.txt?raw";
 import questions from "./topic2_files/topic2_questions.js";
 
-const Topic2 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Nearest Neighbours (KNN) • Topic 2
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Distance concept
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Distance concept within the comprehensive framework of K-Nearest Neighbours (KNN). Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Distance concept
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Nearest Neighbours (KNN), distance concept establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Distance concept Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented distance concept models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed distance concept pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied distance concept algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered distance concept classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Distance concept
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Distance concept
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="distance_concept_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Distance concept — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Distance concept"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 2 Note"
-          downloadFileName="topic2_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Distance concept in K-Nearest Neighbours (KNN) is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 2,
+  "title": "Distance concept",
+  "badgeCategory": "Metric Geometry • Similarity & Dissimilarity",
+  "heroSummary": "Distance defines what 'near' actually means inside KNN! Compare Euclidean (L₂), Manhattan (L₁), Minkowski (L_p), Chebyshev (L∞), and Cosine similarity across continuous coordinates, grid paths, outlier sensitivity, and sparse vectors.",
+  "kpis": [
+    {
+      "label": "Metric Axioms",
+      "value": "4 Rules Required",
+      "sub": "Non-neg, Identity, Symm, Triangle"
+    },
+    {
+      "label": "Manhattan (L₁)",
+      "value": "Σ |x_i - y_i|",
+      "sub": "Grid taxi path; robust to outliers"
+    },
+    {
+      "label": "Euclidean (L₂)",
+      "value": "√ Σ (x_i - y_i)²",
+      "sub": "Straight ruler distance (default)"
+    },
+    {
+      "label": "Chebyshev (L∞)",
+      "value": "max |x_i - y_i|",
+      "sub": "Worst single-axis difference"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Distance in Machine Learning?",
+      "body": "Distance d(x, y) is a non-negative real scalar measuring dissimilarity between two feature vectors x and y: smaller distance implies higher similarity, and d(x, x) = 0 means identical vectors."
+    },
+    {
+      "heading": "Why Does Metric Choice Change Which Neighbors Win?",
+      "body": "Squaring large differences (L₂ Euclidean) magnifies a single extreme gap across one feature dramatically, whereas summing absolute gaps (L₁ Manhattan) treats errors linearly and resists outlier spikes cleanly."
+    },
+    {
+      "heading": "How Do Minkowski Parameter `p`, L₁, L₂, and L∞ Unify?",
+      "body": "Minkowski distance (Σ |x_i - y_i|^p)^(1/p) generalizes nearly everything: p = 1 yields Manhattan City-Block, p = 2 yields Euclidean straight line, and taking p -> ∞ yields Chebyshev maximum coordinate gap!"
+    },
+    {
+      "heading": "When Should You Switch Away From Default Euclidean (p=2)?",
+      "body": "Use Manhattan (p=1) for grid/discrete counts or noisy outliers, Hamming distance for binary/categorical matching, and Cosine distance when text/embedding vector angle matters more than document length!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚕",
+      "title": "Yellow Taxi in Salt Lake Blocks (Manhattan L₁)",
+      "text": "A taxi cannot fly diagonally through buildings — it drives horizontal avenues plus vertical lanes (|Δx| + |Δy|)."
+    },
+    {
+      "icon": "🦅",
+      "title": "As the Crow Flies (Euclidean L₂)",
+      "text": "A bird flying straight over rooftops travels √(Δx² + Δy²), always <= the city-block driving distance!"
+    },
+    {
+      "icon": "♟️",
+      "title": "King Moves on Chessboard (Chebyshev L∞)",
+      "text": "Because a Chess King steps diagonally too, steps between squares depend solely on whichever axis gap is wider: max(|Δx|, |Δy|)!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Distance Metric",
+      "Formula",
+      "Best Domain Use",
+      "Strength / Weakness"
+    ],
+    "rows": [
+      [
+        "Manhattan (L₁, p=1)",
+        "Σ |x_i - y_i|",
+        "High-D sparse tables, discrete counts, noisy outliers",
+        "Robust to single large feature spike; linear scaling"
+      ],
+      [
+        "Euclidean (L₂, p=2)",
+        "√ Σ (x_i - y_i)²",
+        "Continuous physical geometry, well-scaled low-D",
+        "Intuitive diagonal shortest path; sensitive to outliers & scale"
+      ],
+      [
+        "Minkowski (General p)",
+        "(Σ |x_i - y_i|^p)^(1/p)",
+        "Tunable sensitivity in `KNeighborsClassifier(p=...)`",
+        "Unifies L₁ (p=1), L₂ (p=2), L∞ (p->∞)"
+      ],
+      [
+        "Chebyshev (L∞)",
+        "max_i |x_i - y_i|",
+        "Warehouse robotics, tolerance bottle-neck checks",
+        "Measures only the worst single deviation"
+      ],
+      [
+        "Cosine Distance",
+        "1 - (x·y)/(||x|| ||y||)",
+        "TF-IDF text similarity, NLP document embeddings",
+        "Ignores document length magnitude; tracks direction angle"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Metric Space Axioms",
+      "definition": "Four formal requirements: (1) d(x,y)>=0, (2) d(x,y)=0 <=> x=y, (3) Symmetry d(x,y)=d(y,x), (4) Triangle Inequality d(x,z)<=d(x,y)+d(y,z).",
+      "relevance": "Required for spatial KD-Tree / Ball-Tree pruning guarantees!"
+    },
+    {
+      "term": "Minkowski Family (L_p)",
+      "definition": "Parameterized norm family interpolating smoothly between grid L₁, Euclidean L₂, and max-gap L∞.",
+      "relevance": "Configured directly via `p=` argument in sklearn KNN."
+    },
+    {
+      "term": "Triangle Inequality",
+      "definition": "Direct distance between two points never exceeds detouring via any third point: d(A,C) <= d(A,B) + d(B,C).",
+      "relevance": "Allows Ball-Tree & KD-Tree to skip distant clusters without measuring every row!"
+    },
+    {
+      "term": "Curse of L₂ Squaring",
+      "definition": "Squaring one noisy feature difference (say 10²=100) dominates ten clean small matches (0.5²=0.25).",
+      "relevance": "Why Manhattan L₁ often outperforms Euclidean once dimensions grow above 15–20."
+    }
+  ],
+  "studioMode": "distance_metrics",
+  "formulas": [
+    {
+      "name": "Minkowski Distance (General L_p)",
+      "equation": "d_p(x, y) = ( Σ_{i=1}^d |x_i - y_i|^p )^(1 / p)",
+      "notes": "p=1 -> Manhattan | p=2 -> Euclidean | p->∞ -> Chebyshev max|x_i - y_i|."
+    },
+    {
+      "name": "Metric Ordering Inequality (Any P, Q)",
+      "equation": "Chebyshev (L∞)  ≤  Euclidean (L₂)  ≤  Manhattan (L₁)",
+      "notes": "Always true! Diagonal straight line never exceeds rectangular taxi blocks and never falls below largest coordinate step."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Document Search Engine",
+      "title": "Why Cosine Beat Euclidean on Bengali/English News Articles",
+      "detail": "A 2,000-word cricket match report repeated words 5× more than a 400-word summary on the identical topic. Cosine angle paired them cleanly at 0.04 distance while raw Euclidean put them far apart!"
+    },
+    {
+      "location": "Barrackpore Warehouse AGV Bots",
+      "title": "Aisle Grid Navigation Using Manhattan L₁",
+      "detail": "Because automated shelf carts turn strictly along perpendicular racks, L₁ travel time matched real floor movement identically whereas straight-line Euclidean passed illegally through shelves."
+    }
+  ],
+  "pitfalls": [
+    "Using Cosine Distance directly on features where magnitude IS critical (e.g., `[₹20k salary, 2 yrs]` vs `[₹2,00,000, 20 yrs]` have zero angle difference yet vastly different credit tiers!).",
+    "Passing categorical labels without One-Hot / Hamming distance into Euclidean math.",
+    "Breaking Triangle Inequality with custom non-metric similarity hacks inside tree-based KNN (`algorithm='kd_tree'`)."
+  ],
+  "bestPractices": [
+    "Sweep `p=[1, 2]` alongside `K` in cross-validation (`GridSearchCV`) — switching p=2 to p=1 frequently rescues noisy high-D datasets!",
+    "Use Cosine Distance strictly for normalized text/embedding directional comparisons, NOT raw income/age vectors.",
+    "Remember the sanity ordering `L_inf <= L_2 <= L_1` whenever checking distance problems manually."
+  ],
+  "hintPrompt": "Verify quickly: Between P(1, 2) and Q(4, 6), without touching a calculator, order Manhattan (L₁), Euclidean (L₂), and Chebyshev (L∞) values cleanly from smallest to largest!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "For vectors P=(1, 2) and Q=(4, 6), compute Chebyshev (L∞), Euclidean (L₂), and Manhattan (L₁) distances.",
+      "options": [
+        {
+          "label": "A",
+          "text": "L∞ = 4, L₂ = 5, L₁ = 7"
+        },
+        {
+          "label": "B",
+          "text": "L∞ = 7, L₂ = 5, L₁ = 4"
+        },
+        {
+          "label": "C",
+          "text": "L∞ = 3, L₂ = 7, L₁ = 5"
+        },
+        {
+          "label": "D",
+          "text": "L∞ = 4, L₂ = 25, L₁ = 7"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Δx=3, Δy=4 -> L∞=max(3,4)=4; L₂=sqrt(9+16)=5; L₁=3+4=7."
+    },
+    {
+      "id": 2,
+      "scenario": "When comparing two news articles of vastly different word lengths (200 words vs 2,000 words on the same topic), which metric ignores length inflation cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Cosine Distance (angle between vectors)"
+        },
+        {
+          "label": "B",
+          "text": "Unscaled Euclidean Distance"
+        },
+        {
+          "label": "C",
+          "text": "Chebyshev Distance"
+        },
+        {
+          "label": "D",
+          "text": "Hamming Distance"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Cosine measures orientation angle θ rather than vector magnitude ||v||."
+    }
+  ],
+  "labFileName": "distance_concept_lab.py",
+  "teacherNote": "Always draw the 2D right-angled triangle for Manhattan (legs `|Δx| + |Δy|`), Euclidean (hypotenuse `√(Δx²+Δy²)`), and Chebyshev (`max(|Δx|,|Δy|)`) — one sketch anchors all three formulas permanently!"
 };
 
-export default Topic2;
+export default function Topic2() {
+  return (
+    <KnnTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

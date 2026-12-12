@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-16",
+  "title": "CBSE Class XII CS (083) Probable Question Set 16 (70 Marks): Full-Syllabus Board Prediction Set 16 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(bool('0') == True, 0 == False)?",
+          "marks": 1,
+          "answer": "Answer: True True (bool('0') is True; numeric 0 == False).\nMarking Scheme: 1M.",
+          "hint": "'0' string is non-empty True."
+        },
+        {
+          "q": "Which operator reverses boolean expression truth value (not flag)?",
+          "marks": 1,
+          "answer": "Answer: not.\nMarking Scheme: 1M.",
+          "hint": "Logical negation."
+        },
+        {
+          "q": "What does 'Hello27'.isalpha() return?",
+          "marks": 1,
+          "answer": "Answer: False (digits '2','7' fail isalpha).\nMarking Scheme: 1M.",
+          "hint": "isalnum() is True, isalpha() is False."
+        },
+        {
+          "q": "What happens if d = {['a']: 1} executes?",
+          "marks": 1,
+          "answer": "Answer: TypeError: unhashable type: 'list'.\nMarking Scheme: 1M.",
+          "hint": "Dict keys must be immutable."
+        },
+        {
+          "q": "Which text method reads all remaining lines cleanly excluding automatic loop splits (f.readlines())?",
+          "marks": 1,
+          "answer": "Answer: f.readlines().\nMarking Scheme: 1M.",
+          "hint": "Returns list of line strings."
+        },
+        {
+          "q": "Why does with open('b.dat', 'ab') as f: prevent losing prior binary entries?",
+          "marks": 1,
+          "answer": "Answer: 'ab' opens at end of file preserving earlier bytes while auto-flushing/closing at end.\nMarking Scheme: 1M.",
+          "hint": "Append mode + context manager."
+        },
+        {
+          "q": "In csv.reader, what happens if a trailing empty line [] exists in the CSV?",
+          "marks": 1,
+          "answer": "Answer: Accessing row[0] raises IndexError; skip via if not row: continue.\nMarking Scheme: 1M.",
+          "hint": "Always guard empty rows."
+        },
+        {
+          "q": "Which exception catches trying float('N/A')?",
+          "marks": 1,
+          "answer": "Answer: ValueError.\nMarking Scheme: 1M.",
+          "hint": "Unparseable string literal."
+        },
+        {
+          "q": "In Stack S = [7, 14, 21], if S.pop() executes twice, what stays?",
+          "marks": 1,
+          "answer": "Answer: [7].\nMarking Scheme: 1M.",
+          "hint": "21 and 14 popped."
+        },
+        {
+          "q": "Output of print(len(range(5, 20, 5)))?",
+          "marks": 1,
+          "answer": "Answer: 3 (5, 10, 15).\nMarking Scheme: 1M.",
+          "hint": "Excludes 20."
+        },
+        {
+          "q": "Which built-in sorts tuple t = (9, 2, 5) returning a new list [2, 5, 9]?",
+          "marks": 1,
+          "answer": "Answer: sorted(t).\nMarking Scheme: 1M.",
+          "hint": "Tuple lacks .sort() method."
+        },
+        {
+          "q": "In def g(a, b=1, c=2):, what does g(5, c=10) return for a + b + c?",
+          "marks": 1,
+          "answer": "Answer: 16 (5 + 1 + 10).\nMarking Scheme: 1M.",
+          "hint": "b keeps default 1."
+        },
+        {
+          "q": "Expand SMTP and FTP.",
+          "marks": 1,
+          "answer": "Answer: Simple Mail Transfer Protocol and File Transfer Protocol.\nMarking Scheme: 1M.",
+          "hint": "Email relay & file transfer."
+        },
+        {
+          "q": "Which SQL clause matches values outside ('HR', 'Admin')?",
+          "marks": 1,
+          "answer": "Answer: WHERE Dept NOT IN ('HR', 'Admin').\nMarking Scheme: 1M.",
+          "hint": "Negated list membership."
+        },
+        {
+          "q": "MySQL output: SELECT LEFT('DATABASE', 4), LENGTH('SQL 12');?",
+          "marks": 1,
+          "answer": "Answer: 'DATA' and 6.\nMarking Scheme: 1M.",
+          "hint": "Space counts in LENGTH."
+        },
+        {
+          "q": "Which constraint enforces positive prices (CHECK (Price > 0))?",
+          "marks": 1,
+          "answer": "Answer: CHECK.\nMarking Scheme: 1M.",
+          "hint": "Column constraint check."
+        },
+        {
+          "q": "What does cur.fetchone() return when 0 matching SQL rows exist?",
+          "marks": 1,
+          "answer": "Answer: None.\nMarking Scheme: 1M.",
+          "hint": "Check if row is None:."
+        },
+        {
+          "q": "Assertion (A): Packet Switching establishes a fixed physical wire exclusively dedicated for the duration of a web download.\nReasoning (R): Packet Switching breaks data into routed packets sharing bandwidth dynamically across concurrent flows.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true (Circuit Switching reserves dedicated path).\nMarking Scheme: 1M.",
+          "hint": "Circuit vs Packet Switching."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p16(s):\n    return [c.upper() for c in s if c in 'aeiou']\nprint(p16('computer'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: ['O', 'U', 'E'].\nMarking Scheme: 2M.",
+          "hint": "Uppercase vowels filtered in order."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef AddItem(L, x):\n    if x not L:\n        L.push(x)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Membership syntax is if x not in L: (missing in).\n2. Python lists use .append(x), not .push(x).\nMarking Scheme: 1M each.",
+          "hint": "not in + .append()."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\narr = [2, 4, 6, 8]\na = random.randint(0, 1)\nb = random.randint(2, 3)\nprint(arr[a] * arr[b])\n```\nState minimum and maximum possible products.",
+          "marks": 2,
+          "answer": "Minimum = 2 * 6 = 12 (a=0, b=2); Maximum = 4 * 8 = 32 (a=1, b=3).\nMarking Scheme: 1M each.",
+          "hint": "Extreme index combinations."
+        },
+        {
+          "q": "Compare Star and Ring topologies on single-cable fault impact.",
+          "marks": 2,
+          "answer": "Star break affects ONLY that single host (Switch unaffected); Ring break interrupts loop token/packet circulation around the entire ring unless dual-ring failsafe exists.\nMarking Scheme: 1M each.",
+          "hint": "Node isolation vs broken loop."
+        },
+        {
+          "q": "Define Malware and distinguish briefly between Virus and Trojan.",
+          "marks": 2,
+          "answer": "Malware is malicious software harming systems/data. Virus infects and replicates across host files; Trojan disguises itself as useful apps opening unauthorized backdoors.\nMarking Scheme: 1M def, 1M contrast.",
+          "hint": "Self-replicating infection vs disguise."
+        },
+        {
+          "q": "Compare SELECT * FROM T LIMIT 5 vs SELECT * FROM T ORDER BY Sal DESC LIMIT 5.",
+          "marks": 2,
+          "answer": "LIMIT 5 returns arbitrary first 5 rows; ORDER BY Sal DESC LIMIT 5 deterministically fetches the Top 5 highest-paid rows.\nMarking Scheme: 1M each.",
+          "hint": "Arbitrary vs sorted top-N."
+        },
+        {
+          "q": "MySQL output: SELECT POWER(6, 2), MOD(50, 8);.",
+          "marks": 2,
+          "answer": "Output: 36 and 2.\nMarking Scheme: 1M each.",
+          "hint": "50 = 8*6 + 2."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_4letter_words16() reading 'notes16.txt' and printing ONLY unique 4-letter alphabetical words sorted alphabetically.",
+          "marks": 3,
+          "answer": "```python\ndef extract_4letter_words16():\n    found = set()\n    with open('notes16.txt', 'r', encoding='utf-8') as f:\n        for raw in f.read().split():\n            w = raw.strip('.,!?;:')\n            if len(w) == 4 and w.isalpha():\n                found.add(w.lower())\n    print(sorted(found))\n```\nMarking Scheme: 1.5M set + 4-alpha filter, 1.5M sorted output.",
+          "hint": "set deduplicates before sorting."
+        },
+        {
+          "q": "Write Stack functions Push_Names16(stk, names) pushing names with >= 6 characters, and Pop_Show16(stk) printing them reversed.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Names16(stk, names):\n    for nm in names:\n        if len(nm) >= 6: stk.append(nm)\n\ndef Pop_Show16(stk):\n    if not stk: print('Empty')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M length >= 6 push, 1.5M LIFO pop.",
+          "hint": "Check len(nm) >= 6."
+        },
+        {
+          "q": "Predict output:\n```python\nd = {'X': 10, 'Y': 20}\nfor k in d:\n    d[k] += 5\nprint(list(d.values()))\n```",
+          "marks": 3,
+          "answer": "Exact Output: [15, 25].\nMarking Scheme: 3M.",
+          "hint": "In-place dict value increment."
+        },
+        {
+          "q": "Write csv_dept_max16(dept) reading 'emp16.csv' ([ID, Name, Dept, Pay]) and printing the highest-paid employee inside dept.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_dept_max16(dept):\n    best = None\n    with open('emp16.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f); next(rd, None)\n        for r in rd:\n            if len(r) >= 4 and r[2].strip().lower() == dept.strip().lower():\n                pay = float(r[3])\n                if best is None or pay > best[0]: best = (pay, r[1])\n    print(f'Top {dept}: {best[1]} Rs.{best[0]}' if best else 'No match.')\n```\nMarking Scheme: 1.5M CSV filter, 1.5M max tuple tracking.",
+          "hint": "Track (pay, name) tuple."
+        },
+        {
+          "q": "Table GARAGE16 (ID, Bike, CC, Price): (1,'R15',155,180000), (2,'Pulsar',150,120000), (3,'Hunter',350,170000), (4,'Classic',350,210000).\nOutputs:\n(i) SELECT CC, COUNT(*) FROM GARAGE16 GROUP BY CC;\n(ii) SELECT Bike FROM GARAGE16 WHERE Price > 175000;\n(iii) SELECT AVG(Price) FROM GARAGE16 WHERE CC = 350;",
+          "marks": 3,
+          "answer": "(i)\n155 | 1\n150 | 1\n350 | 2\n(ii)\nR15\nClassic\n(iii)\n190000.0  ((170k+210k)/2)\nMarking Scheme: 1M each.",
+          "hint": "Verify 350cc average = 190000.0."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'inventory16.dat' stores {'id': int, 'item': str, 'qty': int}. Write delete_zero_stock16() dropping qty == 0 entries safely via 'tmp16.dat' + os.replace() and printing dropped count.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef delete_zero_stock16():\n    dropped = 0\n    with open('inventory16.dat', 'rb') as fin, open('tmp16.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r['qty'] > 0: pickle.dump(r, fout)\n                else: dropped += 1\n            except EOFError: break\n    os.replace('tmp16.dat', 'inventory16.dat')\n    print('Dropped empty items:', dropped)\n```\nMarking Scheme: 2M dict binary filter, 2M os.replace outside with.",
+          "hint": "Retain qty > 0 safely."
+        },
+        {
+          "q": "SQL queries on SCHOOL16 (ID INT PK, Student VARCHAR(25), Class INT, Fees INT, Paid CHAR(1)):\n(i) Display unpaid (Paid = 'N') Class 12 students.\n(ii) Count students grouped by (Class, Paid).\n(iii) Update Paid = 'Y' where ID = 201.\n(iv) Display total pending fees (Paid = 'N').",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM SCHOOL16 WHERE Class = 12 AND Paid = 'N';\n-- (ii)\nSELECT Class, Paid, COUNT(*) FROM SCHOOL16 GROUP BY Class, Paid;\n-- (iii)\nUPDATE SCHOOL16 SET Paid = 'Y' WHERE ID = 201;\n-- (iv)\nSELECT SUM(Fees) FROM SCHOOL16 WHERE Paid = 'N';\n```\nMarking Scheme: 1M each.",
+          "hint": "Multi-column grouping in (ii)."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Nalanda InfoCampus (Admin: 30 PCs, Library: 25 PCs, CyberLab: 115 PCs, Hostel: 20 PCs). Distances: CyberLab-Library 50m, Library-Admin 40m, Admin-Hostel 70m, CyberLab-Hostel 150m.\n(i) Server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Topology inside CyberLab.\n(v) Encrypted protocol & hardware defending student portals (HTTPS + Firewall).",
+          "marks": 5,
+          "answer": "(i) CyberLab (115 PCs).\n(ii) CyberLab–Library (50m) + Library–Admin (40m) + Admin–Hostel (70m) = 160m.\n(iii) Switch per block; no Repeater needed (max hop 70m < 100m).\n(iv) Star topology.\n(v) HTTPS + Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 160m."
+        },
+        {
+          "q": "Write Python–MySQL report function export_passed_mysql16(pass_mark=33) querying EXAM16(Roll, Name, Marks) where Marks >= %s, saving passed rows sorted descending to 'merit16.csv' cleanly, and reporting headcount.",
+          "marks": 5,
+          "answer": "```python\nimport csv\nimport mysql.connector as mc\n\ndef export_passed_mysql16(pass_mark=33):\n    con = mc.connect(host='localhost', user='root', password='password', database='exam16')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT Roll, Name, Marks FROM EXAM16 WHERE Marks >= %s ORDER BY Marks DESC', (pass_mark,))\n        rows = cur.fetchall()\n        with open('merit16.csv', 'w', newline='', encoding='utf-8') as f:\n            w = csv.writer(f); w.writerow(['Roll', 'Name', 'Marks']); w.writerows(rows)\n        print('Passed students exported:', len(rows))\n        cur.close()\n    finally:\n        if con.is_connected(): con.close()\n```\nMarking Scheme: 2M parameterized MySQL query, 2M CSV export, 1M count & cleanup.",
+          "hint": "Sort descending inside SQL."
+        },
+        {
+          "q": "Consider SELLER16(SID, Name, City) and DEAL16(DID, SID, Item, Value):\n(i) Show DID, Seller Name, Item, and Value.\n(ii) Total deal value per City.\n(iii) Sellers closing total deals > 100000.\n(iv) Count deals closed in 'Mumbai'.\n(v) Show sellers with zero deals.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT D.DID, S.Name, D.Item, D.Value FROM DEAL16 D JOIN SELLER16 S ON D.SID = S.SID;\n-- (ii)\nSELECT S.City, SUM(D.Value) FROM DEAL16 D JOIN SELLER16 S ON D.SID = S.SID GROUP BY S.City;\n-- (iii)\nSELECT S.Name, SUM(D.Value) AS TotV FROM SELLER16 S JOIN DEAL16 D ON S.SID = D.SID GROUP BY S.Name HAVING TotV > 100000;\n-- (iv)\nSELECT COUNT(D.DID) FROM DEAL16 D JOIN SELLER16 S ON D.SID = S.SID WHERE S.City = 'Mumbai';\n-- (v)\nSELECT S.Name FROM SELLER16 S LEFT JOIN DEAL16 D ON S.SID = D.SID WHERE D.DID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on SID cleanly."
+        }
+      ]
+    }
+  ]
+}

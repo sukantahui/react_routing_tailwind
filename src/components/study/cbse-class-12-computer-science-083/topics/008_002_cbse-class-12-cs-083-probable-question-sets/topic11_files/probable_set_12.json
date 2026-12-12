@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-12",
+  "title": "CBSE Class XII CS (083) Probable Question Set 12 (70 Marks): Full-Syllabus Board Prediction Set 12 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(round(3.456, 2), int(3.99))?",
+          "marks": 1,
+          "answer": "Answer: 3.46 3.\nMarking Scheme: 1M.",
+          "hint": "int() truncates toward zero."
+        },
+        {
+          "q": "Which operator checks strict key absence inside a dictionary ('age' not in d)?",
+          "marks": 1,
+          "answer": "Answer: not in.\nMarking Scheme: 1M.",
+          "hint": "O(1) dict hash check."
+        },
+        {
+          "q": "What does 'CBSE_CS_2027'.split('_', 1) return?",
+          "marks": 1,
+          "answer": "Answer: ['CBSE', 'CS_2027'].\nMarking Scheme: 1M.",
+          "hint": "Max 1 split from left."
+        },
+        {
+          "q": "Which built-in reverses any tuple/string returning an iterator or slice without mutating?",
+          "marks": 1,
+          "answer": "Answer: s[::-1] (slice) or reversed(s).\nMarking Scheme: 1M.",
+          "hint": "Non-mutating reverse."
+        },
+        {
+          "q": "Which file mode opens an existing binary file at EOF to add serialized objects cleanly?",
+          "marks": 1,
+          "answer": "Answer: 'ab'.\nMarking Scheme: 1M.",
+          "hint": "Append binary."
+        },
+        {
+          "q": "What happens if f.read() runs when file cursor already sits at EOF?",
+          "marks": 1,
+          "answer": "Answer: Returns empty string ''.\nMarking Scheme: 1M.",
+          "hint": "Zero chars left."
+        },
+        {
+          "q": "In CSV writing, what writes multiple records stored in a nested list data at once?",
+          "marks": 1,
+          "answer": "Answer: writer.writerows(data).\nMarking Scheme: 1M.",
+          "hint": "2D row matrix write."
+        },
+        {
+          "q": "Which exception catches calling len(42)?",
+          "marks": 1,
+          "answer": "Answer: TypeError.\nMarking Scheme: 1M.",
+          "hint": "Int has no len()."
+        },
+        {
+          "q": "In Stack S = [10, 20], if Push(30), Pop(), Pop(), Push(40) execute, what stays at S[-1]?",
+          "marks": 1,
+          "answer": "Answer: 40 ([10, 40]).\nMarking Scheme: 1M.",
+          "hint": "40 pushed last."
+        },
+        {
+          "q": "Output of print([x for x in 'abc' for y in range(1)])?",
+          "marks": 1,
+          "answer": "Answer: ['a', 'b', 'c'].\nMarking Scheme: 1M.",
+          "hint": "Nested 1-step loop comprehension."
+        },
+        {
+          "q": "Which statement breaks out ONLY of an inner loop, leaving outer loops continuing?",
+          "marks": 1,
+          "answer": "Answer: break.\nMarking Scheme: 1M.",
+          "hint": "Breaks innermost enclosing loop."
+        },
+        {
+          "q": "In def h(a, *b):, calling h(1, 2, 3) sets b to what value?",
+          "marks": 1,
+          "answer": "Answer: (2, 3) (tuple).\nMarking Scheme: 1M.",
+          "hint": "Captures remaining positional args."
+        },
+        {
+          "q": "Expand URL and HTTP in web communications.",
+          "marks": 1,
+          "answer": "Answer: Uniform Resource Locator and HyperText Transfer Protocol.\nMarking Scheme: 1M.",
+          "hint": "Web address & protocol."
+        },
+        {
+          "q": "Which SQL statement removes an attribute TempCol permanently from ITEMS?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE ITEMS DROP COLUMN TempCol;\nMarking Scheme: 1M.",
+          "hint": "DDL drop column."
+        },
+        {
+          "q": "MySQL output: SELECT DAYNAME('2027-07-04'), MOD(28, 5); (4 Jul 2027 is Sunday).",
+          "marks": 1,
+          "answer": "Answer: 'Sunday' and 3.\nMarking Scheme: 1M.",
+          "hint": "28 = 5*5 + 3."
+        },
+        {
+          "q": "Which SQL clause removes duplicate projected rows cleanly?",
+          "marks": 1,
+          "answer": "Answer: SELECT DISTINCT ....\nMarking Scheme: 1M.",
+          "hint": "Eliminates identical rows."
+        },
+        {
+          "q": "Which mysql.connector parameter binds user input safely against SQL Injection?",
+          "marks": 1,
+          "answer": "Answer: Parameterized %s placeholder with tuple argument in cur.execute(sql, (val,)).\nMarking Scheme: 1M.",
+          "hint": "Driver-level safe quoting."
+        },
+        {
+          "q": "Assertion (A): Opening a text file in 'w' mode preserves prior text lines if write() isn't called.\nReasoning (R): Opening in 'w' truncates existing contents to zero length immediately upon open().\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "open(..., 'w') wipes instantly."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn12(L):\n    return {x: L.count(x) for x in L if L.count(x) > 1}\nprint(fn12([1, 2, 1, 3, 2]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: {1: 2, 2: 2} (3 excluded).\nMarking Scheme: 2M.",
+          "hint": "Counts repeated items only."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef CheckStr(s):\n    if s.isUpper():\n        print(s.lowers())\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Method name is .isupper() (all lowercase, not camelCase isUpper).\n2. Method name is .lower() (singular, not lowers()).\nMarking Scheme: 1M each.",
+          "hint": "Exact Python string method names."
+        },
+        {
+          "q": "Predict output (tuple mutability):\n```python\nt = (5, [10, 15])\nt[1][0] = 99\nprint(t[0] + sum(t[1]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: 119 (5 + 99 + 15 = 119).\nMarking Scheme: 2M.",
+          "hint": "List element inside tuple mutates cleanly."
+        },
+        {
+          "q": "Distinguish between Switch and Modem.",
+          "marks": 2,
+          "answer": "Switch forwards local LAN Ethernet frames via MAC addresses; Modem modulates/demodulates digital computer bits over analog ISP coax/DSL links.\nMarking Scheme: 1M each.",
+          "hint": "LAN frame switcher vs ISP analog/digital bridge."
+        },
+        {
+          "q": "What are Digital Footprints? Give one Active and one Passive example.",
+          "marks": 2,
+          "answer": "Permanent trail left behind by online actions. Active: social posts/emails sent knowingly. Passive: browser IP/location logs/cookies recorded silently.\nMarking Scheme: 1M def, 1M examples.",
+          "hint": "Intentional vs silent telemetry trail."
+        },
+        {
+          "q": "Compare CHAR(5) vs DECIMAL(6, 2) data types in MySQL.",
+          "marks": 2,
+          "answer": "CHAR(5) stores fixed 5-character text strings; DECIMAL(6, 2) stores exact fixed-point numbers with up to 6 total digits and 2 fractional decimal digits.\nMarking Scheme: 1M each.",
+          "hint": "Fixed text vs exact currency/decimal number."
+        },
+        {
+          "q": "MySQL output: SELECT CONCAT('CBSE', '-', '12'), LENGTH('CS');.",
+          "marks": 2,
+          "answer": "Output: 'CBSE-12' and 2.\nMarking Scheme: 1M each.",
+          "hint": "Concatenates strings."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_char_summary12() reading 'essay12.txt' and counting total lines, words beginning with 'c' (case-insensitive), and digits.",
+          "marks": 3,
+          "answer": "```python\ndef word_char_summary12():\n    lines = c_words = digits = 0\n    with open('essay12.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            lines += 1\n            for ch in line:\n                if ch.isdigit(): digits += 1\n            for w in line.split():\n                if w.lower().startswith('c'): c_words += 1\n    print(f'Lines: {lines}, C-words: {c_words}, Digits: {digits}')\n```\nMarking Scheme: 1M counters, 1M startswith('c'), 1M isdigit().",
+          "hint": "Single line-by-line pass."
+        },
+        {
+          "q": "Write Stack functions Push_Names12(stk, data) for [['Riya', 91], ['Ayan', 72], ['Mira', 85]] pushing names scoring >= 80, and Pop_Show12(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Names12(stk, data):\n    for nm, sc in data:\n        if sc >= 80: stk.append(nm)\n\ndef Pop_Show12(stk):\n    if not stk: print('Underflow')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M tuple unpack push, 1.5M LIFO pop.",
+          "hint": "Pushes Riya then Mira."
+        },
+        {
+          "q": "Predict output:\n```python\ndef test12(a, b=3):\n    return a * b\nx = test12(4)\ny = test12(2, 5)\nprint(x + y, x - y)\n```",
+          "marks": 3,
+          "answer": "Exact Output: 22 2 (12+10=22, 12-10=2).\nMarking Scheme: 1.5M each.",
+          "hint": "x=12, y=10."
+        },
+        {
+          "q": "Write csv_total_cost12() reading 'cart12.csv' ([Item, Qty, Price]) cleanly and printing each subtotal plus grand cart total.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_total_cost12():\n    grand = 0.0\n    with open('cart12.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 3:\n                sub = int(r[1]) * float(r[2])\n                grand += sub\n                print(f'{r[0]} -> Rs.{sub:.2f}')\n    print(f'Grand Total: Rs.{grand:.2f}')\n```\nMarking Scheme: 1.5M CSV loop, 1.5M subtotal & grand total.",
+          "hint": "Cast Qty (int) and Price (float)."
+        },
+        {
+          "q": "Table RESULT12 (Roll, Name, Stream, Percent): (1,'Ami','Sci',89), (2,'Bob','Com',92), (3,'Cat','Sci',95), (4,'Dev','Arts',80).\nOutputs:\n(i) SELECT Stream, MAX(Percent) FROM RESULT12 GROUP BY Stream;\n(ii) SELECT Name FROM RESULT12 WHERE Percent >= 90;\n(iii) SELECT COUNT(*) FROM RESULT12;",
+          "marks": 3,
+          "answer": "(i)\nSci | 95\nCom | 92\nArts | 80\n(ii)\nBob\nCat\n(iii)\n4\nMarking Scheme: 1M each.",
+          "hint": "Verify Sci max = 95."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'records12.dat' stores {'id': int, 'name': str, 'fee': int}. Write search_range12(low, high) printing dictionaries with low <= fee <= high and returning match count.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef search_range12(low, high):\n    cnt = 0\n    with open('records12.dat', 'rb') as f:\n        while True:\n            try:\n                r = pickle.load(f)\n                if low <= r['fee'] <= high:\n                    print(r); cnt += 1\n            except EOFError: break\n    return cnt\n```\nMarking Scheme: 2M binary loop + EOFError, 2M inclusive range & return.",
+          "hint": "Chained comparison."
+        },
+        {
+          "q": "SQL queries on LIBRARY12 (BNo INT PK, Title VARCHAR(30), Subject VARCHAR(15), Price INT, Issued INT):\n(i) Show 'CS' books with Issued >= 5.\n(ii) Subject-wise average Price.\n(iii) Increase Price by 15% for 'Maths'.\n(iv) Delete records where Title starts with 'Old_' (LIKE 'Old\\_%' or 'Old%').",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM LIBRARY12 WHERE Subject = 'CS' AND Issued >= 5;\n-- (ii)\nSELECT Subject, AVG(Price) FROM LIBRARY12 GROUP BY Subject;\n-- (iii)\nUPDATE LIBRARY12 SET Price = Price * 1.15 WHERE Subject = 'Maths';\n-- (iv)\nDELETE FROM LIBRARY12 WHERE Title LIKE 'Old%';\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify SQL wildcard."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Narmada Tech Campus (Admin: 25 PCs, Server: 20 PCs, AI_Wing: 110 PCs, Bio: 35 PCs). Distances: AI_Wing-Bio 40m, Bio-Admin 45m, Admin-Server 75m, AI_Wing-Server 135m.\n(i) Main Server block.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Guided cable connecting AI_Wing and Bio.\n(v) Suggest wireless technology serving portable laptops inside lecture halls (Wi-Fi).",
+          "marks": 5,
+          "answer": "(i) AI_Wing (110 PCs).\n(ii) AI_Wing–Bio (40m) + Bio–Admin (45m) + Admin–Server (75m) = 160m.\n(iii) Switch per block; no Repeater needed (max hop 75m < 100m).\n(iv) Optical Fibre / Cat6.\n(v) Wi-Fi (IEEE 802.11).\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 160m."
+        },
+        {
+          "q": "Write Python–MySQL function archive_low_sales12(cutoff) querying SALES12(ID, Item, Revenue) safely via %s for Revenue < cutoff, saving them cleanly to 'low_sales12.csv', deleting them from SALES12, and committing.",
+          "marks": 5,
+          "answer": "```python\nimport csv\nimport mysql.connector as mc\n\ndef archive_low_sales12(cutoff):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='shop12')\n        cur = con.cursor()\n        cur.execute('SELECT ID, Item, Revenue FROM SALES12 WHERE Revenue < %s', (cutoff,))\n        rows = cur.fetchall()\n        with open('low_sales12.csv', 'w', newline='', encoding='utf-8') as f:\n            w = csv.writer(f); w.writerow(['ID', 'Item', 'Revenue']); w.writerows(rows)\n        cur.execute('DELETE FROM SALES12 WHERE Revenue < %s', (cutoff,))\n        con.commit()\n        print('Archived and removed:', cur.rowcount)\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M query, 1.5M CSV archive, 2M parameterized DELETE + commit/rollback.",
+          "hint": "Write archive before committing DELETE."
+        },
+        {
+          "q": "Consider ZONE12(ZID, ZName, State) and BRANCH12(BID, BName, ZID, StaffCount):\n(i) Show BName, ZName, State, and StaffCount.\n(ii) Total staff count per State.\n(iii) Zones employing total staff > 50.\n(iv) Count branches per zone including 0-branch zones.\n(v) Show largest branch (BName, StaffCount).",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT B.BName, Z.ZName, Z.State, B.StaffCount FROM BRANCH12 B JOIN ZONE12 Z ON B.ZID = Z.ZID;\n-- (ii)\nSELECT Z.State, SUM(B.StaffCount) FROM BRANCH12 B JOIN ZONE12 Z ON B.ZID = Z.ZID GROUP BY Z.State;\n-- (iii)\nSELECT Z.ZName, SUM(B.StaffCount) AS TotS FROM ZONE12 Z JOIN BRANCH12 B ON Z.ZID = B.ZID GROUP BY Z.ZName HAVING TotS > 50;\n-- (iv)\nSELECT Z.ZName, COUNT(B.BID) FROM ZONE12 Z LEFT JOIN BRANCH12 B ON Z.ZID = B.ZID GROUP BY Z.ZName;\n-- (v)\nSELECT BName, StaffCount FROM BRANCH12 ORDER BY StaffCount DESC LIMIT 1;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on ZID cleanly."
+        }
+      ]
+    }
+  ]
+}

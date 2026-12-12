@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-03",
+  "title": "CBSE Class XII CS (083) Probable Question Set 3 (70 Marks): Full-Syllabus Board Prediction Set 3 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(bool('False') and bool([]))?",
+          "marks": 1,
+          "answer": "Answer: False (True and False).\nMarking Scheme: 1M.",
+          "hint": "Empty list is falsy."
+        },
+        {
+          "q": "Which string function checks if EVERY character is lowercase alphabet ('abc'.islower())?",
+          "marks": 1,
+          "answer": "Answer: s.islower().\nMarking Scheme: 1M.",
+          "hint": "Returns True if >= 1 cased char and all are lowercase."
+        },
+        {
+          "q": "What does s = 'CBSE'; print(s[-1::-1]) output?",
+          "marks": 1,
+          "answer": "Answer: 'ESBC'.\nMarking Scheme: 1M.",
+          "hint": "Full string reversed."
+        },
+        {
+          "q": "Which built-in removes ALL items from list L keeping L empty []?",
+          "marks": 1,
+          "answer": "Answer: L.clear().\nMarking Scheme: 1M.",
+          "hint": "In-place clear."
+        },
+        {
+          "q": "In Python, what value does d.get('z') return if 'z' is absent and no default is supplied?",
+          "marks": 1,
+          "answer": "Answer: None.\nMarking Scheme: 1M.",
+          "hint": "Default fallback is None."
+        },
+        {
+          "q": "Which mode creates a file ONLY if it does not already exist, throwing FileExistsError otherwise?",
+          "marks": 1,
+          "answer": "Answer: 'x'.\nMarking Scheme: 1M.",
+          "hint": "Exclusive creation."
+        },
+        {
+          "q": "What does pos = f.tell() BEFORE pickle.load() record?",
+          "marks": 1,
+          "answer": "Answer: Byte start offset of the upcoming pickled record.\nMarking Scheme: 1M.",
+          "hint": "Used with f.seek(pos)."
+        },
+        {
+          "q": "Which CSV writer parameter accepts a list of rows ([r1, r2, ...])?",
+          "marks": 1,
+          "answer": "Answer: writer.writerows(rows).\nMarking Scheme: 1M.",
+          "hint": "Plural method."
+        },
+        {
+          "q": "Which exception triggers on accessing index 5 of a 2-element tuple?",
+          "marks": 1,
+          "answer": "Answer: IndexError.\nMarking Scheme: 1M.",
+          "hint": "Out-of-bounds sequence index."
+        },
+        {
+          "q": "In Stack LIFO, what does Peek inspect?",
+          "marks": 1,
+          "answer": "Answer: Topmost element (stk[-1]) without removing it.\nMarking Scheme: 1M.",
+          "hint": "Read-only inspection."
+        },
+        {
+          "q": "What is the output of print([x*10 for x in range(1, 4) if x != 2])?",
+          "marks": 1,
+          "answer": "Answer: [10, 30].\nMarking Scheme: 1M.",
+          "hint": "Skips 2."
+        },
+        {
+          "q": "Which keyword grants inner nested function write access to outer enclosing scope variable?",
+          "marks": 1,
+          "answer": "Answer: nonlocal.\nMarking Scheme: 1M.",
+          "hint": "global is module level; nonlocal is enclosing scope."
+        },
+        {
+          "q": "Expand FTP and NIC.",
+          "marks": 1,
+          "answer": "Answer: File Transfer Protocol and Network Interface Card.\nMarking Scheme: 1M.",
+          "hint": "File protocol & network card."
+        },
+        {
+          "q": "Which SQL constraint forbids duplicate values inside column Email while permitting NULL?",
+          "marks": 1,
+          "answer": "Answer: UNIQUE.\nMarking Scheme: 1M.",
+          "hint": "PRIMARY KEY disallows NULL."
+        },
+        {
+          "q": "What does SELECT INSTR('BANGLORE', 'LO'); output in MySQL?",
+          "marks": 1,
+          "answer": "Answer: 5.\nMarking Scheme: 1M.",
+          "hint": "1-based index position."
+        },
+        {
+          "q": "Which SQL statement alters table schema to rename/resize column City to VARCHAR(30)?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE T MODIFY City VARCHAR(30);.\nMarking Scheme: 1M.",
+          "hint": "Schema edit DDL."
+        },
+        {
+          "q": "What does cur.rowcount report immediately after a DELETE query executes?",
+          "marks": 1,
+          "answer": "Answer: Exact number of deleted rows.\nMarking Scheme: 1M.",
+          "hint": "Row modification count."
+        },
+        {
+          "q": "Assertion (A): Optical fibre transmits data safely across high-voltage power transformers.\nReasoning (R): Silica glass fibres transmit light pulses rather than electric current, resisting electromagnetic interference.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "EMI immunity."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p3(s):\n    return ''.join(sorted(set(s.lower())))\nprint(p3('Banana'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: abn\nMarking Scheme: 2M.",
+          "hint": "Unique lowercase letters sorted alphabetically."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\nimport pickle\nwith open('b3.dat', 'rb') as f:\n    pos = f.tell()\n    pickle.dump([1, 2], f)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Mode 'rb' is read-only — use 'wb', 'ab', or 'rb+' for writing.\n2. f.tell() without writing/updating is redundant unless seeking inside 'rb+'; plus 'rb' cannot dump().\nMarking Scheme: 1M each.",
+          "hint": "Pickle dump requires writable binary stream."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\ndays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']\nx = random.randint(0, 1)\ny = random.randint(2, 3)\nfor i in range(x, y + 1):\n    print(days[i], end='-')\n```\nWhich CANNOT be output: (a) Mon-Tue-Wed- (b) Tue-Wed-Thu- (c) Wed-Thu-Fri-?",
+          "marks": 2,
+          "answer": "Cannot be output: (c) Wed-Thu-Fri- (both because x <= 1 and y <= 3 so index 4 'Fri' never appears!).\nMarking Scheme: 2M.",
+          "hint": "Max y=3 excludes 'Fri'."
+        },
+        {
+          "q": "Compare Router and Gateway.",
+          "marks": 2,
+          "answer": "Router routes IP packets across networks using common IP protocols; Gateway bridges and translates between completely dissimilar protocols/architectures.\nMarking Scheme: 1M each.",
+          "hint": "IP routing vs protocol conversion."
+        },
+        {
+          "q": "What is a Firewall and list one threat it blocks.",
+          "marks": 2,
+          "answer": "Firewall inspects/filters incoming and outgoing network traffic blocking unauthorized port scans, malicious packets, or DoS probes.\nMarking Scheme: 1M each.",
+          "hint": "Network traffic filter."
+        },
+        {
+          "q": "Differentiate between Equi-Join and Cartesian Product.",
+          "marks": 2,
+          "answer": "Cartesian pairs every row of Table A with every row of B (M*N rows); Equi-Join filters paired rows on matching key equality (A.k = B.k).\nMarking Scheme: 1M each.",
+          "hint": "M*N vs key-matched rows."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(345.67, -1), MOD(59, 8);.",
+          "marks": 2,
+          "answer": "Output: 350 and 3.\nMarking Scheme: 1M each.",
+          "hint": "Negative scale -1 rounds tens digit."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_long_lines3() reading 'journal3.txt' and writing lines with >= 6 words into 'detailed3.txt', returning total lines copied.",
+          "marks": 3,
+          "answer": "```python\ndef copy_long_lines3():\n    cnt = 0\n    with open('journal3.txt', 'r', encoding='utf-8') as fin, \\\n         open('detailed3.txt', 'w', encoding='utf-8') as fout:\n        for line in fin:\n            if len(line.split()) >= 6:\n                fout.write(line)\n                cnt += 1\n    return cnt\n```\nMarking Scheme: 1M dual streams, 1M len(line.split()) >= 6, 1M count/return.",
+          "hint": "Tokenize line with .split()."
+        },
+        {
+          "q": "Write Stack functions Push_Names3(stk, arr) pushing words ending with 's' or 'y' (case-insensitive), and Pop_Names3(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Names3(stk, arr):\n    for w in arr:\n        if w and w[-1].lower() in ('s', 'y'):\n            stk.append(w)\n\ndef Pop_Names3(stk):\n    if not stk: print('Stack Underflow')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M suffix push, 1.5M LIFO pop.",
+          "hint": "Guard if w: before w[-1]."
+        },
+        {
+          "q": "Predict output:\n```python\nd = {'K': 5}\ndef fn3(m):\n    m['K'] *= 3\n    m['N'] = 10\nfn3(d)\nprint(sorted(d.items()))\n```",
+          "marks": 3,
+          "answer": "Exact Output: [('K', 15), ('N', 10)].\nMarking Scheme: 3M.",
+          "hint": "In-place dict edits mutate caller's object."
+        },
+        {
+          "q": "Predict output:\n```python\ntry:\n    vals = [10, 0, 5]\n    for v in vals:\n        print(20 // v, end=' ')\nexcept ZeroDivisionError:\n    print('Err')\n```",
+          "marks": 3,
+          "answer": "Exact Output: 2 Err (20//10=2, next iteration hits 0 breaking loop into except).\nMarking Scheme: 1.5M 2, 1.5M Err.",
+          "hint": "Loop aborts upon first exception."
+        },
+        {
+          "q": "Table WARD3 (WID, WName, Beds, Charge): (1,'General',40,500), (2,'ICU',10,4500), (3,'Private',15,2500), (4,'Semi',20,1200).\nOutputs:\n(i) SELECT WName FROM WARD3 WHERE Charge BETWEEN 1000 AND 3000;\n(ii) SELECT SUM(Beds) FROM WARD3;\n(iii) SELECT WName FROM WARD3 ORDER BY Charge DESC LIMIT 1;",
+          "marks": 3,
+          "answer": "(i)\nPrivate\nSemi\n(ii)\n85\n(iii)\nICU\nMarking Scheme: 1M each.",
+          "hint": "Verify bed sum 40+10+15+20=85."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'emp3.dat' stores [EID, Name, Dept, Pay]. Write delete_resigned3(target_eid) removing the matching record safely via temp 'tmp3.dat' + os.replace() cleanly.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef delete_resigned3(target_eid):\n    deleted = False\n    with open('emp3.dat', 'rb') as fin, open('tmp3.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[0] == target_eid: deleted = True\n                else: pickle.dump(r, fout)\n            except EOFError: break\n    os.replace('tmp3.dat', 'emp3.dat')\n    print('Deleted.' if deleted else 'EID not found.')\n```\nMarking Scheme: 2M selective pickle loop, 2M os.replace outside with.",
+          "hint": "Replace file only after closing streams."
+        },
+        {
+          "q": "SQL queries on FLIGHT_P3 (FlNo VARCHAR(10) PK, Origin VARCHAR(15), Dest VARCHAR(15), Fare INT, Stops INT):\n(i) Display non-stop (Stops = 0) flights from 'Kolkata'.\n(ii) Show average Fare per Origin sorted highest first.\n(iii) Increase Fare by 10% where Dest = 'Mumbai'.\n(iv) Delete cancelled flights where Fare IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM FLIGHT_P3 WHERE Stops = 0 AND Origin = 'Kolkata';\n-- (ii)\nSELECT Origin, AVG(Fare) AS AvgF FROM FLIGHT_P3 GROUP BY Origin ORDER BY AvgF DESC;\n-- (iii)\nUPDATE FLIGHT_P3 SET Fare = Fare * 1.10 WHERE Dest = 'Mumbai';\n-- (iv)\nDELETE FROM FLIGHT_P3 WHERE Fare IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard SQL CRUD & group sort."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Navodaya Campus (Primary: 20 PCs, Hostel: 15 PCs, Computer: 95 PCs, Admin: 30 PCs). Distances: Computer-Admin 45m, Admin-Primary 50m, Primary-Hostel 75m, Computer-Hostel 145m.\n(i) Best server building.\n(ii) Optimal cable layout & length.\n(iii) Switch vs Repeater placement.\n(iv) Guided wire inside Computer Lab.\n(v) Encrypted protocol (SSH/SFTP) for remote system backup.",
+          "marks": 5,
+          "answer": "(i) Computer (95 PCs).\n(ii) Computer–Admin (45m) + Admin–Primary (50m) + Primary–Hostel (75m) = 170m.\n(iii) Switch per block; no Repeater needed (max hop 75m < 100m).\n(iv) Cat6 UTP.\n(v) SFTP / SSH.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 170m."
+        },
+        {
+          "q": "Write Python–MySQL report helper low_stock_mysql_csv() connecting to shop_p3, querying ITEM_P3(ID, Name, Stock, Price) where Stock < 15, displaying rows on screen, and exporting them cleanly to 'low_stock_p3.csv'.",
+          "marks": 5,
+          "answer": "```python\nimport csv\nimport mysql.connector as mc\n\ndef low_stock_mysql_csv():\n    con = mc.connect(host='localhost', user='root', password='password', database='shop_p3')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT ID, Name, Stock, Price FROM ITEM_P3 WHERE Stock < 15 ORDER BY Stock')\n        rows = cur.fetchall()\n        for r in rows: print(r)\n        with open('low_stock_p3.csv', 'w', newline='', encoding='utf-8') as f:\n            w = csv.writer(f)\n            w.writerow(['ID', 'Name', 'Stock', 'Price'])\n            w.writerows(rows)\n        cur.close()\n    finally:\n        if con.is_connected(): con.close()\n```\nMarking Scheme: 2M MySQL SELECT, 2M CSV export + newline='', 1M cleanup.",
+          "hint": "Combine DB query + CSV reporting."
+        },
+        {
+          "q": "Consider BANK_P3(BID, BName, City) and CUST_P3(CID, CName, BID, Bal):\n(i) Show CName, BName, and Bal.\n(ii) Find total balance held per City.\n(iii) Show branches holding total balance > 1000000.\n(iv) Count customers per branch.\n(v) Show customers having highest balance in the bank.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT C.CName, B.BName, C.Bal FROM CUST_P3 C JOIN BANK_P3 B ON C.BID = B.BID;\n-- (ii)\nSELECT B.City, SUM(C.Bal) FROM CUST_P3 C JOIN BANK_P3 B ON C.BID = B.BID GROUP BY B.City;\n-- (iii)\nSELECT B.BName, SUM(C.Bal) AS TotB FROM BANK_P3 B JOIN CUST_P3 C ON B.BID = C.BID GROUP BY B.BName HAVING TotB > 1000000;\n-- (iv)\nSELECT B.BName, COUNT(C.CID) FROM BANK_P3 B LEFT JOIN CUST_P3 C ON B.BID = C.BID GROUP BY B.BName;\n-- (v)\nSELECT CName, Bal FROM CUST_P3 ORDER BY Bal DESC LIMIT 1;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on BID cleanly."
+        }
+      ]
+    }
+  ]
+}

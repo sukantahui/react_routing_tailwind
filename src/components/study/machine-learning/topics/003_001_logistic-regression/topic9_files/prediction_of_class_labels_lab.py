@@ -1,77 +1,29 @@
 """
-=============================================================================
-TOPIC 9: PREDICTION OF CLASS LABELS
-Module: Logistic Regression (Slug: 003_001_logistic-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Prediction of class labels.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 9: End-to-End Inference Pipeline — Frozen Scaler -> Logit -> Sigmoid -> Threshold
+Demonstrates correct singleton prediction without test leakage or column-order bugs.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic9LabEngine:
-    """
-    Simulation engine for Prediction of class labels in Logistic Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+EXPECTED_COLS = ["study_hours", "attendance_pct"]
+TRAIN_MEAN = {"study_hours": 5.2, "attendance_pct": 76.5}
+TRAIN_STD  = {"study_hours": 2.1, "attendance_pct": 12.0}
+WEIGHTS    = {"study_hours": 1.45, "attendance_pct": 0.72}
+BIAS       = 0.35
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Prediction of class labels",
-            "module": "Logistic Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def predict_student(payload, tau=0.50):
+    z = BIAS
+    for col in EXPECTED_COLS:
+        x_scaled = (float(payload[col]) - TRAIN_MEAN[col]) / TRAIN_STD[col]
+        z += WEIGHTS[col] * x_scaled
+    p = 1.0 / (1.0 + math.exp(-max(min(z, 30.0), -30.0)))
+    label = "PASS" if p >= tau else "FAIL"
+    return {"logit_z": round(z, 3), "prob": round(p, 4), "label": label}
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 9)")
-    print("PREDICTION OF CLASS LABELS")
-    print("Module: Logistic Regression")
-    print("=" * 80)
-    
-    lab = Topic9LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+incoming = [
+    {"name": "Susmita", "attendance_pct": 88, "study_hours": 6.5},  # Intentional key swap in JSON!
+    {"name": "Debangshu", "study_hours": 3.0, "attendance_pct": 62},
+]
 
-if __name__ == "__main__":
-    run_laboratory()
+for row in incoming:
+    res = predict_student(row, tau=0.55)
+    print(f"{row['name']:<10} -> z={res['logit_z']:>+6.3f} | p={res['prob']:.4f} | Decision(tau=0.55)={res['label']}")

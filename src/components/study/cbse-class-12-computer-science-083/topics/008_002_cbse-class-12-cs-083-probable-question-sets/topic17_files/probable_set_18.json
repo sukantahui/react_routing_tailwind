@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-18",
+  "title": "CBSE Class XII CS (083) Probable Question Set 18 (70 Marks): Full-Syllabus Board Prediction Set 18 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(sum((10, 20)) + len({1, 1, 2}))?",
+          "marks": 1,
+          "answer": "Answer: 32 (30 + 2).\nMarking Scheme: 1M.",
+          "hint": "Set deduplicates 1."
+        },
+        {
+          "q": "Which built-in checks if string s contains strictly alphabetic letters ('Abc'.isalpha())?",
+          "marks": 1,
+          "answer": "Answer: s.isalpha().\nMarking Scheme: 1M.",
+          "hint": "Letters only."
+        },
+        {
+          "q": "What does '2027'.zfill(6) output?",
+          "marks": 1,
+          "answer": "Answer: '002027'.\nMarking Scheme: 1M.",
+          "hint": "Zero-pads to length 6."
+        },
+        {
+          "q": "In Python d = {'A': 1}, what does 'A' in d check?",
+          "marks": 1,
+          "answer": "Answer: Checks membership among dictionary KEYS (True).\nMarking Scheme: 1M.",
+          "hint": "in d checks keys, not values."
+        },
+        {
+          "q": "Which mode opens a text file at the end solely for appending without reading?",
+          "marks": 1,
+          "answer": "Answer: 'a'.\nMarking Scheme: 1M.",
+          "hint": "Append text mode."
+        },
+        {
+          "q": "What happens if pickle.load() attempts reading past the last pickled object?",
+          "marks": 1,
+          "answer": "Answer: Raises EOFError.\nMarking Scheme: 1M.",
+          "hint": "End-of-file signal."
+        },
+        {
+          "q": "In CSV writing, why set newline='' on open(..., 'w', newline='')?",
+          "marks": 1,
+          "answer": "Answer: Prevents double '\\r\\r\\n' blank rows on Windows.\nMarking Scheme: 1M.",
+          "hint": "Suppresses universal newline doubling."
+        },
+        {
+          "q": "Which exception triggers on 100 / 0.0?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Float division by zero raises ZeroDivisionError."
+        },
+        {
+          "q": "In Stack LIFO S = [1, 2, 3], pushing 4 then popping twice leaves what TOP?",
+          "marks": 1,
+          "answer": "Answer: 2 (4, 3 popped).\nMarking Scheme: 1M.",
+          "hint": "LIFO removal."
+        },
+        {
+          "q": "Output of print([x*x for x in range(4) if x > 0])?",
+          "marks": 1,
+          "answer": "Answer: [1, 4, 9].\nMarking Scheme: 1M.",
+          "hint": "Excludes 0."
+        },
+        {
+          "q": "Which keyword restores/binds global scalar assignment inside a function (global x)?",
+          "marks": 1,
+          "answer": "Answer: global.\nMarking Scheme: 1M.",
+          "hint": "Module-level variable write."
+        },
+        {
+          "q": "In def f(a=2, b=3):, calling f(5) returns a ** b equal to what?",
+          "marks": 1,
+          "answer": "Answer: 125 (5 ** 3).\nMarking Scheme: 1M.",
+          "hint": "b keeps default 3."
+        },
+        {
+          "q": "Which network hardware operates at Layer-2 isolating collision domains per port via MAC table?",
+          "marks": 1,
+          "answer": "Answer: Switch.\nMarking Scheme: 1M.",
+          "hint": "Smart MAC bridge."
+        },
+        {
+          "q": "Which SQL statement retrieves unique (Dept, City) pairs without duplicates?",
+          "marks": 1,
+          "answer": "Answer: SELECT DISTINCT Dept, City FROM T;.\nMarking Scheme: 1M.",
+          "hint": "DISTINCT applies across all listed columns."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(88.249, 1), MOD(22, 5);?",
+          "marks": 1,
+          "answer": "Answer: 88.2 and 2.\nMarking Scheme: 1M.",
+          "hint": "22 % 5 = 2."
+        },
+        {
+          "q": "Which SQL clause filters groups having average > 75?",
+          "marks": 1,
+          "answer": "Answer: HAVING AVG(col) > 75.\nMarking Scheme: 1M.",
+          "hint": "Follows GROUP BY."
+        },
+        {
+          "q": "What does con.commit() guarantee in Python–MySQL?",
+          "marks": 1,
+          "answer": "Answer: Flushes uncommitted INSERT/UPDATE/DELETE operations permanently to MySQL disk.\nMarking Scheme: 1M.",
+          "hint": "Saves transaction."
+        },
+        {
+          "q": "Assertion (A): Tuples cannot contain mutable lists as elements (([1, 2], 3)).\nReasoning (R): Tuples can store ANY arbitrary Python object including lists, dicts, and nested tuples.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Containers store arbitrary element references."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p18(L):\n    return [L[i] + L[-i-1] for i in range(len(L)//2)]\nprint(p18([1, 2, 10, 20]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: [21, 12] (1+20=21, 2+10=12).\nMarking Scheme: 2M.",
+          "hint": "Pairs outer and inner elements."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ntry:\n    val = int(input('N: '))\n    print(10 / val)\nexcept:\n    print('Err')\nexcept ZeroDivisionError:\n    print('Zero')\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Specific except ZeroDivisionError: MUST precede general catch-all (except: at bottom — otherwise SyntaxError: default 'except:' must be last!).\n2. Add except ValueError: cleanly for non-numeric text.\nMarking Scheme: 1M each.",
+          "hint": "Bare/catch-all except: MUST sit last!"
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\ns = 'BOARD'\ni = random.randint(1, 2)\nj = random.randint(3, 4)\nprint(s[i] + s[j])\n```\nState ALL 4 possible 2-letter strings.",
+          "marks": 2,
+          "answer": "Possible Outputs: OR, OD, AR, AD.\nMarking Scheme: 0.5M each.",
+          "hint": "Pairs {O, A} with {R, D}."
+        },
+        {
+          "q": "Compare Optical Fibre and Microwave links on distance/terrain suitability.",
+          "marks": 2,
+          "answer": "Optical Fibre carries ultra-high bandwidth unaffected by rain/weather along underground/aerial conduit; Microwave bridges remote mountains/rivers wirelessly via line-of-sight towers without trenching cables.\nMarking Scheme: 1M each.",
+          "hint": "Trenched immune guide vs wireless terrain bridge."
+        },
+        {
+          "q": "What are HTML vs XML in web applications?",
+          "marks": 2,
+          "answer": "HTML renders fixed visual web layouts with predefined tags (<div>, <p>); XML carries structured machine/human data using custom user-defined tags (<Order>).\nMarking Scheme: 1M each.",
+          "hint": "Visual layout vs data interchange."
+        },
+        {
+          "q": "Compare Primary Key and Unique constraints cleanly.",
+          "marks": 2,
+          "answer": "Primary Key = max 1 per table, forbids NULL; Unique = multiple permitted per table, allows NULL.\nMarking Scheme: 1M each.",
+          "hint": "Count limit + NULL behavior."
+        },
+        {
+          "q": "MySQL output: SELECT DAYOFYEAR('2027-01-20'), UPPER('set18');.",
+          "marks": 2,
+          "answer": "Output: 20 and 'SET18'.\nMarking Scheme: 1M each.",
+          "hint": "Jan 20 is day 20."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_short_words18() reading 'essay18.txt' and writing every word with length <= 3 into 'short18.txt' separated by spaces, returning word count.",
+          "marks": 3,
+          "answer": "```python\ndef copy_short_words18():\n    out = []\n    with open('essay18.txt', 'r', encoding='utf-8') as f:\n        for raw in f.read().split():\n            w = raw.strip('.,!?;:')\n            if 1 <= len(w) <= 3: out.append(w)\n    with open('short18.txt', 'w', encoding='utf-8') as fout:\n        fout.write(' '.join(out))\n    return len(out)\n```\nMarking Scheme: 1.5M word trim & filter, 1.5M space-joined write & return.",
+          "hint": "Ignore empty stripped punctuation."
+        },
+        {
+          "q": "Write Stack helpers Push_Gt500_18(stk, catalog) pushing [Name, Price] from dict catalog where Price >= 500, and Pop_Show18(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Gt500_18(stk, catalog):\n    for nm, pr in catalog.items():\n        if pr >= 500: stk.append([nm, pr])\n\ndef Pop_Show18(stk):\n    if not stk: print('Stack Underflow')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M .items() push, 1.5M LIFO pop.",
+          "hint": "Check pr >= 500."
+        },
+        {
+          "q": "Predict output:\n```python\nx = 100\ndef calc18(n):\n    x = n * 2\n    return x\nprint(calc18(15), x)\n```",
+          "marks": 3,
+          "answer": "Exact Output: 30 100 (local x=30, outer x=100 unchanged).\nMarking Scheme: 1.5M each.",
+          "hint": "No global declared."
+        },
+        {
+          "q": "Write csv_discount_18() reading 'items18.csv' ([Code, Name, Price]) and outputting 'sale18.csv' reducing all prices by 10% cleanly.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_discount_18():\n    with open('items18.csv', 'r', newline='', encoding='utf-8') as fin, \\\n         open('sale18.csv', 'w', newline='', encoding='utf-8') as fout:\n        rd = csv.reader(fin); wr = csv.writer(fout)\n        hdr = next(rd, None)\n        if hdr: wr.writerow(hdr)\n        for r in rd:\n            if len(r) >= 3:\n                wr.writerow([r[0], r[1], round(float(r[2]) * 0.90, 2)])\n```\nMarking Scheme: 1.5M dual CSV + header, 1.5M 10% discount export.",
+          "hint": "Cast Price to float before multiplying."
+        },
+        {
+          "q": "Table BANK18 (AccNo, Holder, Type, Bal): (1,'Ritu','SB',25000), (2,'Karan','CA',60000), (3,'Dev','SB',15000), (4,'Nia','CA',90000).\nOutputs:\n(i) SELECT Type, AVG(Bal) FROM BANK18 GROUP BY Type;\n(ii) SELECT Holder FROM BANK18 WHERE Bal > 20000 ORDER BY Bal;\n(iii) SELECT MAX(Bal) - MIN(Bal) FROM BANK18;",
+          "marks": 3,
+          "answer": "(i)\nSB | 20000.0\nCA | 75000.0\n(ii)\nRitu\nKaran\nNia\n(iii)\n75000  (90000 - 15000)\nMarking Scheme: 1M each.",
+          "hint": "Verify SB/CA means cleanly."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'emp18.dat' holds [EID, Name, Dept, Pay]. Write delete_contract18(eid) removing matching record cleanly via temp rewrite + os.replace(), returning deleted tuple or None.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef delete_contract18(eid):\n    removed = None\n    with open('emp18.dat', 'rb') as fin, open('tmp18.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[0] == eid: removed = r\n                else: pickle.dump(r, fout)\n            except EOFError: break\n    os.replace('tmp18.dat', 'emp18.dat')\n    return removed\n```\nMarking Scheme: 2M selective pickle loop, 2M replace & return.",
+          "hint": "Return removed record or None."
+        },
+        {
+          "q": "SQL queries on BOOK18 (ID INT PK, Title VARCHAR(30), Author VARCHAR(25), Genre VARCHAR(15), Price INT):\n(i) Show 'Mystery' titles under 450.\n(ii) Count books written by each Author.\n(iii) Increase Price by 30 where Author LIKE 'A%'.\n(iv) Delete records where Title is NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT Title, Price FROM BOOK18 WHERE Genre = 'Mystery' AND Price < 450;\n-- (ii)\nSELECT Author, COUNT(*) FROM BOOK18 GROUP BY Author;\n-- (iii)\nUPDATE BOOK18 SET Price = Price + 30 WHERE Author LIKE 'A%';\n-- (iv)\nDELETE FROM BOOK18 WHERE Title IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Eastern Grid Power Campus (Control: 105 PCs, Substation: 15 PCs, Billing: 35 PCs, Admin: 25 PCs). Distances: Control-Billing 45m, Billing-Admin 40m, Admin-Substation 65m, Control-Substation 145m.\n(i) Best server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) High-speed noise-immune cable near high-voltage transformer bay (Admin–Substation).\n(v) Protocol & security hardware protecting grid portal (HTTPS + Firewall).",
+          "marks": 5,
+          "answer": "(i) Control (105 PCs).\n(ii) Control–Billing (45m) + Billing–Admin (40m) + Admin–Substation (65m) = 150m.\n(iii) Switch per block; no Repeater needed (max hop 65m < 100m).\n(iv) Optical Fibre (EMI immune).\n(v) HTTPS + Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 150m."
+        },
+        {
+          "q": "Write Python–MySQL function count_and_promote18(min_exp) querying FACULTY18(FID, Name, Exp, Title) where Exp >= %s, promoting their Title to 'Senior' cleanly via parameterized %s UPDATE, committing, and printing total promoted rows via cur.rowcount.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef count_and_promote18(min_exp):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='acad18')\n        cur = con.cursor()\n        cur.execute(\"UPDATE FACULTY18 SET Title = 'Senior' WHERE Exp >= %s\", (min_exp,))\n        con.commit()\n        print('Faculty promoted to Senior:', cur.rowcount)\n        cur.execute('SELECT FID, Name, Exp, Title FROM FACULTY18 WHERE Exp >= %s', (min_exp,))\n        for r in cur.fetchall(): print(r)\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 2M parameterized UPDATE+commit+rowcount, 1.5M display & rollback.",
+          "hint": "Verify updated entries afterward."
+        },
+        {
+          "q": "Consider EVENT18(EID, EName, Fees) and REG18(RID, Student, EID, City):\n(i) Show Student, EName, City, and Fees.\n(ii) Total fees collected per EName.\n(iii) Events earning total fees > 10000.\n(iv) Count registrations from 'Kolkata'.\n(v) Show events having zero registrations.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT R.Student, E.EName, R.City, E.Fees FROM REG18 R JOIN EVENT18 E ON R.EID = E.EID;\n-- (ii)\nSELECT E.EName, COALESCE(SUM(E.Fees), 0) FROM EVENT18 E LEFT JOIN REG18 R ON E.EID = R.EID GROUP BY E.EName;\n-- (iii)\nSELECT E.EName, SUM(E.Fees) AS TotF FROM EVENT18 E JOIN REG18 R ON E.EID = R.EID GROUP BY E.EName HAVING TotF > 10000;\n-- (iv)\nSELECT COUNT(*) FROM REG18 WHERE City = 'Kolkata';\n-- (v)\nSELECT E.EName FROM EVENT18 E LEFT JOIN REG18 R ON E.EID = R.EID WHERE R.RID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on EID cleanly."
+        }
+      ]
+    }
+  ]
+}

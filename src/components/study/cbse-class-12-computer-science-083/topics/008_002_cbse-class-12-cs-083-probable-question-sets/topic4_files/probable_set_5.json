@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-05",
+  "title": "CBSE Class XII CS (083) Probable Question Set 5 (70 Marks): Full-Syllabus Board Prediction Set 5 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(20 // 3, -20 // 3)?",
+          "marks": 1,
+          "answer": "Answer: 6 -7.\nMarking Scheme: 1M.",
+          "hint": "Floor division rounds toward negative infinity."
+        },
+        {
+          "q": "Which built-in checks whether string s consists strictly of numeric digits ('0'-'9')?",
+          "marks": 1,
+          "answer": "Answer: s.isdigit().\nMarking Scheme: 1M.",
+          "hint": "Standard digit test."
+        },
+        {
+          "q": "What does 'A#B#C'.split('#', 1) return?",
+          "marks": 1,
+          "answer": "Answer: ['A', 'B#C'] (maxsplit=1 splits once from left).\nMarking Scheme: 1M.",
+          "hint": "Splits at most 1 time."
+        },
+        {
+          "q": "In def f(x, *args):, what happens if you invoke f(10) without extra positional arguments?",
+          "marks": 1,
+          "answer": "Answer: args becomes an empty tuple ().\nMarking Scheme: 1M.",
+          "hint": "No extra args -> ()."
+        },
+        {
+          "q": "Which mode opens a text file at the beginning for reading & writing without erasing existing text?",
+          "marks": 1,
+          "answer": "Answer: 'r+'.\nMarking Scheme: 1M.",
+          "hint": "Preserves prior contents."
+        },
+        {
+          "q": "What does pickle.dumps([1, 2]) return instead of writing to disk?",
+          "marks": 1,
+          "answer": "Answer: A bytes object containing serialized representation.\nMarking Scheme: 1M.",
+          "hint": "dumps returns bytes in RAM."
+        },
+        {
+          "q": "In csv.writer, what writes ONE single list ['101', 'Pen'] cleanly?",
+          "marks": 1,
+          "answer": "Answer: writer.writerow(['101', 'Pen']).\nMarking Scheme: 1M.",
+          "hint": "Singular writes 1 row."
+        },
+        {
+          "q": "Which exception triggers when dividing modulo zero (12 % 0)?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Modulo zero raises ZeroDivisionError."
+        },
+        {
+          "q": "In LIFO Stack S = ['P', 'Q', 'R'], what does S.pop() followed by S.append('Z') leave on TOP?",
+          "marks": 1,
+          "answer": "Answer: 'Z'.\nMarking Scheme: 1M.",
+          "hint": "Most recently pushed item sits on top."
+        },
+        {
+          "q": "What does t = (10, 20, 30); print(t.index(20)) output?",
+          "marks": 1,
+          "answer": "Answer: 1.\nMarking Scheme: 1M.",
+          "hint": "Zero-based index."
+        },
+        {
+          "q": "Which Python statement skips remaining statements of the current loop iteration ONLY?",
+          "marks": 1,
+          "answer": "Answer: continue.\nMarking Scheme: 1M.",
+          "hint": "Continues next iteration."
+        },
+        {
+          "q": "Output of print({1, 2} | {2, 3}) in Python?",
+          "marks": 1,
+          "answer": "Answer: {1, 2, 3} (set union deduplicates).\nMarking Scheme: 1M.",
+          "hint": "Union operator |."
+        },
+        {
+          "q": "Expand IMAP and VoIP.",
+          "marks": 1,
+          "answer": "Answer: Internet Message Access Protocol and Voice over Internet Protocol.\nMarking Scheme: 1M.",
+          "hint": "Email sync & IP calls."
+        },
+        {
+          "q": "Which SQL clause retrieves distinct non-duplicate Dept names from EMP?",
+          "marks": 1,
+          "answer": "Answer: SELECT DISTINCT Dept FROM EMP;.\nMarking Scheme: 1M.",
+          "hint": "DISTINCT eliminates duplicates."
+        },
+        {
+          "q": "Output of MySQL SELECT LENGTH('CBSE-083'), MOD(37, 5);?",
+          "marks": 1,
+          "answer": "Answer: 8 and 2.\nMarking Scheme: 1M.",
+          "hint": "37 = 5*7 + 2."
+        },
+        {
+          "q": "Which constraint forbids empty/NULL values AND guarantees uniqueness simultaneously?",
+          "marks": 1,
+          "answer": "Answer: PRIMARY KEY.\nMarking Scheme: 1M.",
+          "hint": "Unique + Not Null."
+        },
+        {
+          "q": "Which Python–MySQL method fetches at most k rows per call (cur.fetchmany(k))?",
+          "marks": 1,
+          "answer": "Answer: cur.fetchmany(k).\nMarking Scheme: 1M.",
+          "hint": "Batch fetcher."
+        },
+        {
+          "q": "Assertion (A): Opening a binary file with 'wb+' retains previous objects inside the file.\nReasoning (R): 'wb+' truncates existing binary files to zero bytes immediately upon opening.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Use 'rb+' to preserve contents."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef mix5(L):\n    return [x * 10 for x in L if x < 0]\nprint(mix5([-2, 5, -1, 0]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: [-20, -10].\nMarking Scheme: 2M.",
+          "hint": "0 is not < 0."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef ReadTop5(fname)\n    with open(fname, 'r') as f:\n        for i in range(5):\n            print(f.readlines())\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on def ReadTop5(fname):.\n2. f.readlines() reads the ENTIRE file on iteration 0 — use f.readline() inside the 5-iteration loop.\nMarking Scheme: 1M each.",
+          "hint": "Colon + singular readline()."
+        },
+        {
+          "q": "Predict output:\n```python\nx = 7\ndef fn5():\n    x = 3\n    return x * 2\nprint(fn5(), x)\n```",
+          "marks": 2,
+          "answer": "Exact Output: 6 7 (local x does not alter global x).\nMarking Scheme: 2M.",
+          "hint": "Local vs global scope."
+        },
+        {
+          "q": "Compare Optical Fibre and Coaxial cables on medium signal and interference resistance.",
+          "marks": 2,
+          "answer": "Optical Fibre carries light pulses completely immune to EMI; Coaxial carries electrical RF shielded by copper mesh (partial EMI resistance).\nMarking Scheme: 1M each.",
+          "hint": "Photons vs electrons."
+        },
+        {
+          "q": "Define URL and give one complete example highlighting scheme, domain, and path.",
+          "marks": 2,
+          "answer": "Uniform Resource Locator uniquely locates web resources (e.g., https://codernaccotax.co.in/cbse/syllabus -> scheme https, domain codernaccotax.co.in, path /cbse/syllabus).\nMarking Scheme: 1M def, 1M breakdown.",
+          "hint": "Protocol + Host + Path."
+        },
+        {
+          "q": "Differentiate between Primary Key and Candidate Key.",
+          "marks": 2,
+          "answer": "Candidate Keys are ALL minimal attributes uniquely identifying tuples; Primary Key is the SINGLE Candidate Key chosen by the designer.\nMarking Scheme: 1M each.",
+          "hint": "Pool of eligible unique keys vs selected key."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(6.749, 1), SUBSTR('PYTHON', 3, 2);.",
+          "marks": 2,
+          "answer": "Output: 6.7 and 'TH'.\nMarking Scheme: 1M each.",
+          "hint": "Tenths digit rounds down; SQL 1-based pos 3 = 'T'."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_freq_dict5() reading 'story5.txt' and printing ONLY words appearing >= 3 times along with their exact frequency count.",
+          "marks": 3,
+          "answer": "```python\ndef word_freq_dict5():\n    freq = {}\n    with open('story5.txt', 'r', encoding='utf-8') as f:\n        for raw in f.read().split():\n            w = raw.strip('.,!?;:').lower()\n            if w: freq[w] = freq.get(w, 0) + 1\n    for w, c in freq.items():\n        if c >= 3: print(f'{w}: {c}')\n```\nMarking Scheme: 1.5M dict tally, 1.5M >= 3 display.",
+          "hint": "Normalize case via .lower()."
+        },
+        {
+          "q": "Write Stack functions Push_Odd5(stk, nums) pushing negative OR odd integers from nums, and Pop_Show5(stk) printing LIFO.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Odd5(stk, nums):\n    for n in nums:\n        if n < 0 or n % 2 != 0:\n            stk.append(n)\n\ndef Pop_Show5(stk):\n    if not stk: print('Underflow')\n    while stk: print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M compound push, 1.5M pop.",
+          "hint": "Use n % 2 != 0 cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\nwords = ['Pen', 'Book', 'Scale']\ns = {w[0]: w[-1] for w in words}\nprint(sorted(s.items()))\n```",
+          "marks": 3,
+          "answer": "Exact Output: [('B', 'k'), ('P', 'n'), ('S', 'e')].\nMarking Scheme: 3M.",
+          "hint": "First char -> last char dictionary."
+        },
+        {
+          "q": "Write csv_count_above_avg5() reading 'scores5.csv' ([ID, Name, Score]) cleanly and printing how many students scored strictly above the class mean.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_count_above_avg5():\n    rows = []\n    with open('scores5.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 3: rows.append(float(r[2]))\n    if not rows: return 0\n    mean = sum(rows) / len(rows)\n    above = sum(1 for sc in rows if sc > mean)\n    print(f'Mean: {mean:.2f}, Above Mean Count: {above}')\n    return above\n```\nMarking Scheme: 1.5M CSV pass, 1.5M mean & count.",
+          "hint": "Guard empty CSV cleanly."
+        },
+        {
+          "q": "Table MOBILE5 (ID, Model, Make, RAM, Cost): (1,'S24','Samsung',8,75000), (2,'Nord','OnePlus',12,32000), (3,'A55','Samsung',8,39000), (4,'Pixel8','Google',8,65000).\nOutputs:\n(i) SELECT Make, AVG(Cost) FROM MOBILE5 GROUP BY Make;\n(ii) SELECT Model FROM MOBILE5 WHERE RAM = 8 ORDER BY Cost;\n(iii) SELECT MAX(Cost) FROM MOBILE5 WHERE Make = 'Samsung';",
+          "marks": 3,
+          "answer": "(i)\nSamsung | 57000.0\nOnePlus | 32000.0\nGoogle | 65000.0\n(ii)\nA55\nPixel8\nS24\n(iii)\n75000\nMarking Scheme: 1M each.",
+          "hint": "Verify Samsung average = 57000.0."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'records5.dat' stores {'code': int, 'title': str, 'qty': int}. Write restock_if_below5(min_q=5) adding +10 copies in-place via rb+, tell(), seek() wherever qty < min_q.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef restock_if_below5(min_q=5):\n    cnt = 0\n    with open('records5.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                rec = pickle.load(f)\n                if rec['qty'] < min_q:\n                    rec['qty'] += 10\n                    f.seek(pos)\n                    pickle.dump(rec, f)\n                    cnt += 1\n            except EOFError: break\n    print('Restocked records:', cnt)\n```\nMarking Scheme: 1.5M rb+ & tell, 2.5M seek/dump & count.",
+          "hint": "Capture byte pos right before pickle.load()."
+        },
+        {
+          "q": "SQL queries on MEMBER5 (MID INT PK, Name VARCHAR(25), Type VARCHAR(15), City VARCHAR(15), Dues INT):\n(i) Display 'Life' members residing in 'Kolkata' or 'Pune'.\n(ii) Show total dues collected per Type.\n(iii) Mark Dues = 0 where Type = 'Life'.\n(iv) Delete records where Dues IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM MEMBER5 WHERE Type = 'Life' AND City IN ('Kolkata', 'Pune');\n-- (ii)\nSELECT Type, SUM(Dues) FROM MEMBER5 GROUP BY Type;\n-- (iii)\nUPDATE MEMBER5 SET Dues = 0 WHERE Type = 'Life';\n-- (iv)\nDELETE FROM MEMBER5 WHERE Dues IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Use IN cleanly."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Vidyapeeth Campus (Admin: 25 PCs, Hostel: 15 PCs, CS_Wing: 125 PCs, Exam: 35 PCs). Distances: CS_Wing-Exam 45m, Exam-Admin 40m, Admin-Hostel 70m, CS_Wing-Hostel 150m.\n(i) Best server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) High-bandwidth cable between CS_Wing and Exam.\n(v) Hardware/software blocking unauthorized external packets.",
+          "marks": 5,
+          "answer": "(i) CS_Wing (125 PCs).\n(ii) CS_Wing–Exam (45m) + Exam–Admin (40m) + Admin–Hostel (70m) = 155m.\n(iii) Switch per wing; no Repeater needed (max link 70m < 100m).\n(iv) Optical Fibre / Cat6.\n(v) Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 150m link."
+        },
+        {
+          "q": "Write Python–MySQL interactive utility manage_inventory_p5(item_id, sold_qty) querying STOCK5(ID, Name, Qty, Price) via %s, blocking sale if Qty < sold_qty, else updating Qty = Qty - sold_qty, logging SALES5, and committing atomically.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef manage_inventory_p5(item_id, sold_qty):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='retail5')\n        cur = con.cursor()\n        cur.execute('SELECT Name, Qty, Price FROM STOCK5 WHERE ID = %s', (item_id,))\n        row = cur.fetchone()\n        if not row or row[1] < sold_qty:\n            print('Sale blocked: missing item or insufficient stock.')\n            return\n        amt = sold_qty * row[2]\n        cur.execute('UPDATE STOCK5 SET Qty = Qty - %s WHERE ID = %s', (sold_qty, item_id))\n        cur.execute('INSERT INTO SALES5 (ItemID, Qty, Total) VALUES (%s, %s, %s)', (item_id, sold_qty, amt))\n        con.commit()\n        print(f'Sold {sold_qty} x {row[0]} = Rs.{amt}')\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('Transaction aborted:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 1.5M stock guard, 2M atomic UPDATE+INSERT+commit/rollback.",
+          "hint": "Single atomic transaction commit."
+        },
+        {
+          "q": "Consider CINEMA5(CID, CName, City) and SHOW5(SID, CID, Movie, SoldTickets, TicketPrice):\n(i) Show SID, CName, Movie, and gross box-office (SoldTickets * TicketPrice).\n(ii) Total tickets sold per City.\n(iii) Cinemas grossing over 100000.\n(iv) Count shows screening 'Inception'.\n(v) List cinemas currently having zero scheduled shows.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT S.SID, C.CName, S.Movie, (S.SoldTickets * S.TicketPrice) AS Gross FROM SHOW5 S JOIN CINEMA5 C ON S.CID = C.CID;\n-- (ii)\nSELECT C.City, SUM(S.SoldTickets) FROM CINEMA5 C JOIN SHOW5 S ON C.CID = S.CID GROUP BY C.City;\n-- (iii)\nSELECT C.CName, SUM(S.SoldTickets * S.TicketPrice) AS TotG FROM CINEMA5 C JOIN SHOW5 S ON C.CID = S.CID GROUP BY C.CName HAVING TotG > 100000;\n-- (iv)\nSELECT COUNT(*) FROM SHOW5 WHERE Movie = 'Inception';\n-- (v)\nSELECT C.CName FROM CINEMA5 C LEFT JOIN SHOW5 S ON C.CID = S.CID WHERE S.SID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on CID cleanly."
+        }
+      ]
+    }
+  ]
+}

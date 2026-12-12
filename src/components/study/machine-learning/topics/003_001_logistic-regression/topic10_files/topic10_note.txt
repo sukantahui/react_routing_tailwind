@@ -1,48 +1,11 @@
-=============================================================================
-CODER & ACCOTAX ACADEMIC STUDY NOTES
-Course: Introduction to Machine Learning (Subject Code: BCAC701B)
-Module: Logistic Regression
-Topic 10: Worked Example 1: Student pass/fail prediction
-Author: Sukanta Hui | Barrackpore, West Bengal, India
-=============================================================================
+TOPIC 10 — WORKED EXAMPLE 1: STUDENT PASS/FAIL PREDICTION (BCAC701B)
+Author: Sukanta Hui | Coder & AccoTax, Barrackpore
 
-1. THEORETICAL FOUNDATION & CONCEPTS
------------------------------------------------------------------------------
-Topic: Worked Example 1: Student pass/fail prediction
-Module Scope: Logistic Regression
+1. EQUATION & COEFFICIENTS
+   - z = 0.85·Hours + 0.04·Attendance(%) - 6.80
+   - Odds Ratio per +1 Hour = e^0.85 ≈ 2.34×; per +10% Attendance = e^0.40 ≈ 1.49×.
 
-Core Conceptual Formulation:
-- Detailed examination of Worked Example 1: Student pass/fail prediction within the Logistic Regression framework.
-- Mathematical formulation, algorithmic mechanics, and optimization equations.
-- In-depth understanding of loss surfaces, bias-variance trade-offs, and empirical convergence.
-
------------------------------------------------------------------------------
-2. MATHEMATICAL FORMULATION & ALGORITHMS
------------------------------------------------------------------------------
-- Input Feature Matrix: X in R^(N x d)
-- Optimization Function: min_w (1/N) * sum_{i=1}^N Loss(h(x_i), y_i) + lambda * Omega(w)
-- Continuous evaluation of empirical error gradients and hyperparameter tuning.
-
------------------------------------------------------------------------------
-3. REAL-WORLD REGIONAL INDUSTRIAL CASE STUDIES
------------------------------------------------------------------------------
-Case 1: Academic Learning Analytics at Barrackpore Institute (Mamata & Mahima)
-Case 2: Commercial Real Estate & Financial Valuation in Kolkata & Salt Lake (Debangshu)
-Case 3: Retail Customer Intelligence & Segmentation in Ichapur (Susmita)
-Case 4: Clinical Diagnostic Perception at Jadavpur Medical Research Hub (Abhronila)
-
------------------------------------------------------------------------------
-4. COMMON PITFALLS & INDUSTRY BEST PRACTICES
------------------------------------------------------------------------------
-- Common Pitfall: Premature overfitting on training data without validation cross-checks.
-- Common Pitfall: Failing to scale input features prior to gradient descent optimization.
-- Best Practice: Always establish a simple baseline benchmark before training complex models.
-- Best Practice: Rigorously audit test splits to prevent subtle data leakage.
-
------------------------------------------------------------------------------
-5. INSTRUCTOR CHECKLIST & REVISION NOTES (SUKANTA HUI)
------------------------------------------------------------------------------
-[ ] Master the foundational definitions, formulas, and terminology of Worked Example 1: Student pass/fail prediction.
-[ ] Understand the step-by-step algorithmic pipeline and optimization updates.
-[ ] Relate theoretical principles to regional industrial case studies and applications.
-=============================================================================
+2. HAND-WORKED CHECKPOINTS
+   - Debangshu (4 hrs, 75%): z = 3.40 + 3.00 - 6.80 = -0.40  -> P(Pass) = 40.1% (At-Risk)
+   - Tuhina    (5 hrs, 80%): z = 4.25 + 3.20 - 6.80 = +0.65  -> P(Pass) = 65.7% (Pass)
+   - Mahima    (7 hrs, 92%): z = 5.95 + 3.68 - 6.80 = +2.83  -> P(Pass) = 94.4% (Pass)

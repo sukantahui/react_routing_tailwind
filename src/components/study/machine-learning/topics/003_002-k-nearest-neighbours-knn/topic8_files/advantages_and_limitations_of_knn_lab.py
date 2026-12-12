@@ -1,77 +1,22 @@
 """
-=============================================================================
-TOPIC 8: ADVANTAGES AND LIMITATIONS OF KNN
-Module: K-Nearest Neighbours (KNN) (Slug: 003_002-k-nearest-neighbours-knn)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Advantages and limitations of KNN.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 8: Curse of Dimensionality & Query Operations Demonstration
+Quantifies hypercube neighborhood edge collapse (f^(1/d)) and O(N*d) query ops.
 """
-
 import math
 import random
-from typing import List, Tuple, Dict, Any
 
-class Topic8LabEngine:
-    """
-    Simulation engine for Advantages and limitations of KNN in K-Nearest Neighbours (KNN).
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+print("CURSE OF DIMENSIONALITY: Edge length l = f^(1/d) needed to capture 10% volume:")
+for d in [1, 2, 5, 10, 20, 50]:
+    edge = 0.10 ** (1.0 / d)
+    print(f"  Dimensions d={d:>2} -> Must span {edge*100:>5.1f}% of EVERY axis!")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Advantages and limitations of KNN",
-            "module": "K-Nearest Neighbours (KNN)",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("ADVANTAGES AND LIMITATIONS OF KNN")
-    print("Module: K-Nearest Neighbours (KNN)")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+# Verify Distance Contrast Collapse on Uniform [0,1]^d vectors
+random.seed(42)
+print("\nPAIRWISE DISTANCE CONTRAST COLLAPSE (d_max - d_min) / d_min:")
+for d in [2, 10, 50, 200]:
+    pts = [[random.random() for _ in range(d)] for _ in range(80)]
+    q = [0.5] * d
+    dists = [math.sqrt(sum((x - qi) ** 2 for x, qi in zip(p, q))) for p in pts]
+    d_min, d_max = min(dists), max(dists)
+    contrast = (d_max - d_min) / d_min
+    print(f"  d={d:>3} -> min={d_min:.3f}, max={d_max:.3f}, Contrast Ratio={contrast:.3f} (Collapses -> 0!)")

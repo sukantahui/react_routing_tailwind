@@ -1,299 +1,236 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KnnTopicShell from "../../knn/KnnTopicShell";
 import labCode from "./topic10_files/worked_example_2_student_classification_lab.py?raw";
 import noteText from "./topic10_files/topic10_note.txt?raw";
 import questions from "./topic10_files/topic10_questions.js";
 
-const Topic10 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Nearest Neighbours (KNN) • Topic 10
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 2: Student classification
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 2: Student classification within the comprehensive framework of K-Nearest Neighbours (KNN). Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 2: Student classification
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Nearest Neighbours (KNN), worked example 2: student classification establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 2: Student classification Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 2: student classification models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 2: student classification pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 2: student classification algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 2: student classification classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 2: Student classification
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 2: Student classification
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_2_student_classification_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 2: Student classification — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 2: Student classification"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 10 Note"
-          downloadFileName="topic10_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 2: Student classification in K-Nearest Neighbours (KNN) is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 10,
+  "title": "Worked Example 2: Student classification",
+  "badgeCategory": "Worked Example • Academic Advising & Risk",
+  "heroSummary": "Apply Standardized KNN Classification to Coder & AccoTax student outcome prediction (`Safe` vs `At-Risk`) using Daily Study Hours and Attendance %. Inspect how KNN identifies real peer role models via `.kneighbors()`, compare Uniform K=3 vs Distance Weighting, and verify Z-score math by hand.",
+  "kpis": [
+    {
+      "label": "Student Features",
+      "value": "Hours + Attend%",
+      "sub": "Hours [2–8], Attendance [55–95%]"
+    },
+    {
+      "label": "Target Labels",
+      "value": "Safe vs At-Risk",
+      "sub": "Actionable early warning triage"
+    },
+    {
+      "label": "Scale Protection",
+      "value": "Z-Score Normalized",
+      "sub": "Prevents Attend% crushing Hours"
+    },
+    {
+      "label": "Transparency",
+      "value": "Peer Twin Lookup",
+      "sub": "Matches closest past classmates"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Worked Example 2?",
+      "body": "Given 5 historical learner benchmarks in Barrackpore (`Swadeep`, `Debangshu`, `Tuhina`, `Mahima`, `Abhronila`), predict whether a new student `(4.8 Study Hours, 74% Attendance)` falls into `Safe` or `At-Risk` using standardized Euclidean KNN (K=3)."
+    },
+    {
+      "heading": "Why Compare Logistic Regression vs KNN Here?",
+      "body": "While Logistic Regression fits a single diagonal equation line, KNN cites real twin mentors ('Your study rhythm resembles Abhronila & Tuhina closely, and slightly trails Mahima!') — intuitive coaching feedback!"
+    },
+    {
+      "heading": "How Do We Execute Every Arithmetic Step Cleanly?",
+      "body": "Compute training means `(μ_hrs = 5.0, μ_att = 75.4%)` and standard deviations `(σ_hrs ≈ 2.00, σ_att ≈ 13.57%)`, transform all 5 training benchmarks + new Query into `(z_hrs, z_att)`, compute L₂ distances, sort top-3, and tally votes!"
+    },
+    {
+      "heading": "When Should Educators Intervene Based on Vote Margins?",
+      "body": "Even when K=3 votes `Safe` cleanly `(2 Safe vs 1 At-Risk)`, knowing probability sits at `66.7%` (one neighbor was At-Risk!) lets teachers check weak spots proactively."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "👥",
+      "title": "Peer Twin Comparison Table",
+      "text": "Instead of showing abstract logit decimals `-0.14`, KNN points straight to actual historical batchmates sharing matching study habits!"
+    },
+    {
+      "icon": "📏",
+      "title": "Hours vs Percentage Equalizer",
+      "text": "Dividing Hours by `2.00` SD and Attendance by `13.57%` SD ensures 1 SD improvement (~2 hrs OR ~13.6% attendance) weighs equally!"
+    },
+    {
+      "icon": "🛟",
+      "title": "2–1 Borderline Alert Signal",
+      "text": "Predicting Safe 2–1 means one close twin struggled — reason enough for Sukanta Hui to assign 1 extra weekly doubt session."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Learner",
+      "Hours",
+      "Attend%",
+      "Z-Score (z_h, z_a)",
+      "Outcome Label"
+    ],
+    "rows": [
+      [
+        "Swadeep",
+        "2.0 hrs",
+        "55%",
+        "(-1.50, -1.50)",
+        "At-Risk"
+      ],
+      [
+        "Debangshu",
+        "3.5 hrs",
+        "65%",
+        "(-0.75, -0.77)",
+        "At-Risk"
+      ],
+      [
+        "Tuhina",
+        "5.5 hrs",
+        "80%",
+        "(+0.25, +0.34)",
+        "Safe"
+      ],
+      [
+        "Abhronila",
+        "6.5 hrs",
+        "85%",
+        "(+0.75, +0.71)",
+        "Safe"
+      ],
+      [
+        "Mahima",
+        "7.5 hrs",
+        "92%",
+        "(+1.25, +1.22)",
+        "Safe"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Z-Score Peer Coordinates",
+      "definition": "Dimensionless signed standard deviations from class average `(x - μ)/σ` placing Hours and Attendance on identical scale.",
+      "relevance": "Prevents Attendance (55–92) from crushing Study Hours (2–7.5)."
+    },
+    {
+      "term": "Case-Based Explanation",
+      "definition": "Human-friendly rationale identifying the exact K historical training tuples closest to the query.",
+      "relevance": "Builds student and teacher trust immediately."
+    },
+    {
+      "term": "Split-Border Sensitivity",
+      "definition": "Queries landing near `z ≈ 0` whose 3 nearest neighbors straddle opposite labels `(2 vs 1)`.",
+      "relevance": "Highlighted cleanly by `.predict_proba()` fraction `2/3 = 66.7%`."
+    },
+    {
+      "term": "Frozen Cohort Stats",
+      "definition": "Training `(μ_hrs, σ_hrs, μ_att, σ_att)` preserved unmodified whenever scoring fresh midterm queries.",
+      "relevance": "Prevents Z-score drift across incoming evaluations."
+    }
+  ],
+  "studioMode": "knn_worked_numericals",
+  "formulas": [
+    {
+      "name": "Z-Score Transformation From 5-Student Cohort",
+      "equation": "μ_hrs = 5.0, σ_hrs = 2.00   |   μ_att = 75.4%, σ_att ≈ 13.57%",
+      "notes": "Verify σ_hrs = √((9 + 2.25 + 0.25 + 2.25 + 6.25)/5) = √4.00 = exact 2.00 hrs!"
+    },
+    {
+      "name": "Query Student (4.8 hrs, 74%) Evaluation",
+      "equation": "z_q = ((4.8 - 5.0)/2.00, (74 - 75.4)/13.57) = (-0.100, -0.103)",
+      "notes": "Distances: Tuhina 0.565, Debangshu 0.931, Abhronila 1.175 -> Top 3 = [Tuhina(Safe), Debangshu(At-Risk), Abhronila(Safe)] => SAFE (2–1)!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Coder & AccoTax, Barrackpore",
+      "title": "Peer Role-Model Advisory Card",
+      "detail": "For Query Student `(4.8 hrs, 74% -> Safe 2–1)`, advisor output notes: closest neighbor is Tuhina `(5.5 hrs, 80% Safe)`, while Debangshu `(3.5 hrs, 65% At-Risk)` sits 0.93 SD behind — advising +0.7 hrs/day to gain safety margin!"
+    },
+    {
+      "location": "Shyamnagar Weekend Lab Batch",
+      "title": "Checking Unscaled Attendance Error",
+      "detail": "Unscaled, a student `(7.5 hrs, 66%)` with high study hours matched `Debangshu (3.5 hrs, 65% -> At-Risk)` solely because `66% - 65% = 1%` hid a massive 4-hour daily effort difference! Z-score fixed it cleanly."
+    }
+  ],
+  "pitfalls": [
+    "Checking Attendance % raw (`55..92`, variance 184) against Hours (`2..7.5`, variance 4) without dividing by standard deviation.",
+    "Setting `K = 5` on a 5-student training table — reduces to constant global majority (`3 Safe vs 2 At-Risk`) for EVERY possible query!",
+    "Applying Z-score using sample `N-1` std on training rows while dividing test query by `N` std inconsistently — use exact consistent `(mean, std)` saved during `.fit()`!"
+  ],
+  "bestPractices": [
+    "Keep `K <= N // 2` (`K = 3` cleanly for `N = 5`) so neighborhoods stay genuinely local.",
+    "Report vote breakdown `(2 Safe, 1 At-Risk -> P(Safe) = 66.7%)` rather than hiding borderline uncertainty.",
+    "Verify manual Z-score arithmetic by inspecting `.kneighbors()` in `worked_example_2_student_classification_lab.py`."
+  ],
+  "hintPrompt": "Verify quickly: Look at Debangshu `(z = -0.75, -0.77)` and Tuhina `(z = +0.25, +0.34)` around Query `(-0.10, -0.10)`. If a student slightly lowers study hours to `4.0 hrs` and `70%` (`z = -0.50, -0.40`), notice how distances flip immediately toward Debangshu!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "With Cohort stats (μ_hrs=5.0, σ_hrs=2.0, μ_att=75.4, σ_att=13.57), what are the Z-scores for Student Q=(3.0 hrs, 61.83%)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "(-1.00, -1.00)"
+        },
+        {
+          "label": "B",
+          "text": "(+1.00, +1.00)"
+        },
+        {
+          "label": "C",
+          "text": "(-2.00, -13.57)"
+        },
+        {
+          "label": "D",
+          "text": "(0.00, 0.00)"
+        }
+      ],
+      "correct": "A",
+      "explanation": "(3.0 - 5.0)/2.0 = -1.00; (61.83 - 75.4)/13.57 = -1.00."
+    },
+    {
+      "id": 2,
+      "scenario": "Why does setting K = 5 on our 5-student training dataset defeat KNN completely?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Every query consults all 5 students equally, blindly predicting the constant global majority (Safe 3 vs 2) regardless of input!"
+        },
+        {
+          "label": "B",
+          "text": "Python crashes when K equals N"
+        },
+        {
+          "label": "C",
+          "text": "Distances sum to zero"
+        },
+        {
+          "label": "D",
+          "text": "Votes tie 2.5 vs 2.5"
+        }
+      ],
+      "correct": "A",
+      "explanation": "When K == N under uniform voting, local proximity disappears completely into ZeroR global majority."
+    }
+  ],
+  "labFileName": "worked_example_2_student_classification_lab.py",
+  "teacherNote": "Notice one subtle bonus fact in this worked example: KNeighborsRegressor cannot extrapolate marks above the highest historical training student, whereas KNeighborsClassifier handles extreme safe scores effortlessly!"
 };
 
-export default Topic10;
+export default function Topic10() {
+  return (
+    <KnnTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-02",
+  "title": "CBSE Class XII CS (083) Probable Question Set 2 (70 Marks): Full-Syllabus Board Prediction Set 2 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(not (10 > 5) or (3 == 3.0))?",
+          "marks": 1,
+          "answer": "Answer: True (3 == 3.0 is True in Python).\nMarking Scheme: 1M.",
+          "hint": "int compares numerically equal to matching float."
+        },
+        {
+          "q": "Which operator checks object identity rather than value equality?",
+          "marks": 1,
+          "answer": "Answer: is (vs ==).\nMarking Scheme: 1M.",
+          "hint": "a is b compares memory IDs."
+        },
+        {
+          "q": "What does 'hello world'.title() vs 'hello world'.capitalize() output?",
+          "marks": 1,
+          "answer": "Answer: 'Hello World' vs 'Hello world'.\nMarking Scheme: 1M.",
+          "hint": "Word-by-word vs sentence start."
+        },
+        {
+          "q": "What is returned by t = (5,); print(type(t))?",
+          "marks": 1,
+          "answer": "Answer: <class 'tuple'>.\nMarking Scheme: 1M.",
+          "hint": "Trailing comma creates 1-tuple."
+        },
+        {
+          "q": "Which file method reads all remaining lines into a list of strings?",
+          "marks": 1,
+          "answer": "Answer: f.readlines().\nMarking Scheme: 1M.",
+          "hint": "Plural returns list."
+        },
+        {
+          "q": "Which mode opens a binary file solely for adding serialized records at the end?",
+          "marks": 1,
+          "answer": "Answer: 'ab'.\nMarking Scheme: 1M.",
+          "hint": "Append binary mode."
+        },
+        {
+          "q": "What exception is thrown when pickle.load() hits end-of-file?",
+          "marks": 1,
+          "answer": "Answer: EOFError.\nMarking Scheme: 1M.",
+          "hint": "Loop termination signal."
+        },
+        {
+          "q": "In csv.DictReader, how are column values inside each yielded row accessed?",
+          "marks": 1,
+          "answer": "Answer: By header column string key (row['Name']).\nMarking Scheme: 1M.",
+          "hint": "Yields dicts per row."
+        },
+        {
+          "q": "What built-in keyword manually triggers an exception like ValueError?",
+          "marks": 1,
+          "answer": "Answer: raise.\nMarking Scheme: 1M.",
+          "hint": "Explicit raise."
+        },
+        {
+          "q": "In LIFO Stack S = [2, 4, 6], which element pops FIRST?",
+          "marks": 1,
+          "answer": "Answer: 6.\nMarking Scheme: 1M.",
+          "hint": "Last-In, First-Out."
+        },
+        {
+          "q": "What does d.clear() return?",
+          "marks": 1,
+          "answer": "Answer: None (mutates d in-place to {}).\nMarking Scheme: 1M.",
+          "hint": "In-place mutators return None."
+        },
+        {
+          "q": "Predict output of print('27'.zfill(5)).",
+          "marks": 1,
+          "answer": "Answer: '00027'.\nMarking Scheme: 1M.",
+          "hint": "Zero-pads left to width 5."
+        },
+        {
+          "q": "Which protocol securely sends web pages encrypted over TLS (Port 443)?",
+          "marks": 1,
+          "answer": "Answer: HTTPS.\nMarking Scheme: 1M.",
+          "hint": "Encrypted HTTP."
+        },
+        {
+          "q": "Which SQL keyword sorts query rows in descending order?",
+          "marks": 1,
+          "answer": "Answer: ORDER BY col DESC.\nMarking Scheme: 1M.",
+          "hint": "Default is ASC."
+        },
+        {
+          "q": "Output of MySQL SELECT LENGTH(TRIM('  CS27  '));?",
+          "marks": 1,
+          "answer": "Answer: 4.\nMarking Scheme: 1M.",
+          "hint": "Outer spaces stripped."
+        },
+        {
+          "q": "Which SQL constraint enforces a relationship pointing to a parent table's primary key?",
+          "marks": 1,
+          "answer": "Answer: FOREIGN KEY.\nMarking Scheme: 1M.",
+          "hint": "Referential link."
+        },
+        {
+          "q": "What method closes a MySQL database cursor safely?",
+          "marks": 1,
+          "answer": "Answer: cur.close().\nMarking Scheme: 1M.",
+          "hint": "Frees cursor handle."
+        },
+        {
+          "q": "Assertion (A): WHERE Salary = NULL returns rows where salary is absent.\nReasoning (R): NULL denotes missing unknown state requiring IS NULL or IS NOT NULL.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Use IS NULL."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef alter2(L):\n    for i in range(len(L)):\n        L[i] = L[i] * 2 if L[i] % 2 else L[i] // 2\narr = [3, 8, 5, 10]\nalter2(arr)\nprint(arr)\n```",
+          "marks": 2,
+          "answer": "Exact Output: [6, 4, 10, 5].\nMarking Scheme: 2M.",
+          "hint": "Odds double, evens halve."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\nimport csv\nwith open('p2.csv', 'rb') as f:\n    rd = csv.reader(f)\n    for row in rd:\n        print(row[0])\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Open in 'r' text mode with newline='', NOT 'rb' (csv requires text mode).\n2. Guard blank lines via if row: before indexing row[0].\nMarking Scheme: 1M each.",
+          "hint": "CSV needs text mode + empty-row guard."
+        },
+        {
+          "q": "Predict output:\n```python\nd = {'a': [1, 2]}\ne = d.copy()\ne['a'].append(3)\nprint(len(d['a']), len(e['a']))\n```",
+          "marks": 2,
+          "answer": "Exact Output: 3 3 (d.copy() is shallow so nested list is shared!).\nMarking Scheme: 2M.",
+          "hint": "Shallow dict copy shares inner lists."
+        },
+        {
+          "q": "Compare Telnet and SSH on default port and security.",
+          "marks": 2,
+          "answer": "• Telnet (Port 23): Plaintext credentials & commands.\n• SSH (Port 22): Encrypted shell session and key authentication.\nMarking Scheme: 1M each.",
+          "hint": "Plaintext vs encrypted shell."
+        },
+        {
+          "q": "Distinguish between Bus and Mesh topologies.",
+          "marks": 2,
+          "answer": "• Bus uses 1 shared backbone with terminators; cheap but single break kills whole LAN.\n• Mesh links every pair directly; costliest wiring (n(n-1)/2) with highest fault tolerance.\nMarking Scheme: 1M each.",
+          "hint": "Lowest cost/reliability vs highest cost/reliability."
+        },
+        {
+          "q": "Differentiate between DDL and DML SQL commands with 1 example each.",
+          "marks": 2,
+          "answer": "DDL defines/edits schema (CREATE, ALTER, DROP); DML reads/mutates row data (SELECT, INSERT, UPDATE, DELETE).\nMarking Scheme: 1M each.",
+          "hint": "Schema vs tuples."
+        },
+        {
+          "q": "Give MySQL output: SELECT UPPER('cbse27'), POWER(3, 3);.",
+          "marks": 2,
+          "answer": "Output: CBSE27 and 27.\nMarking Scheme: 1M each.",
+          "hint": "3 cubed = 27."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write count_lines_digits2() reading 'notes2.txt' and counting lines starting with a digit vs lines starting with an alphabet.",
+          "marks": 3,
+          "answer": "```python\ndef count_lines_digits2():\n    dig = alp = 0\n    with open('notes2.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            s = line.lstrip()\n            if not s: continue\n            if s[0].isdigit(): dig += 1\n            elif s[0].isalpha(): alp += 1\n    print(f'Digit-start: {dig}, Alpha-start: {alp}')\n```\nMarking Scheme: 1M read/strip, 1M isdigit/isalpha, 1M count.",
+          "hint": "Handle empty lines safely."
+        },
+        {
+          "q": "Write Stack functions Push_Names2(stk, d) for {'Riya': 'CS', 'Dev': 'IT', 'Ana': 'CS'} pushing 'CS' names onto stk, and Pop_Show2(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Names2(stk, d):\n    for nm, dept in d.items():\n        if dept == 'CS': stk.append(nm)\n\ndef Pop_Show2(stk):\n    if not stk: print('Stack Empty')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M dict .items() push, 1.5M LIFO pop.",
+          "hint": "Iterate .items() cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\nmsg = 'Code@27#'\nout = ''\nfor c in msg:\n    if c.isalpha(): out += c.swapcase()\n    elif c.isdigit(): out += str(int(c) * 2)\nprint(out)\n```",
+          "marks": 3,
+          "answer": "Exact Output: cODE414 (@ and # ignored; '2'->'4', '7'->'14').\nMarking Scheme: 3M.",
+          "hint": "Notice '7' * 2 = '14'."
+        },
+        {
+          "q": "Predict output:\n```python\ndef calc2(a, b=5, c=2):\n    return a * b - c\nprint(calc2(4), calc2(4, c=8), calc2(c=1, a=3))\n```",
+          "marks": 3,
+          "answer": "Exact Output: 18 12 14 (4*5-2=18, 4*5-8=12, 3*5-1=14).\nMarking Scheme: 1M each.",
+          "hint": "Verify keyword overrides."
+        },
+        {
+          "q": "Table TOUR2 (TID, City, Days, Cost): (1,'Goa',4,18000), (2,'Manali',5,22000), (3,'Goa',3,14000), (4,'Jaipur',4,16000).\nOutputs:\n(i) SELECT City, SUM(Cost) FROM TOUR2 GROUP BY City;\n(ii) SELECT TID, Cost FROM TOUR2 WHERE Days = 4 ORDER BY Cost DESC;\n(iii) SELECT COUNT(DISTINCT Days) FROM TOUR2;",
+          "marks": 3,
+          "answer": "(i)\nGoa | 32000\nManali | 22000\nJaipur | 16000\n(ii)\n1 | 18000\n4 | 16000\n(iii)\n3  (3, 4, 5)\nMarking Scheme: 1M each.",
+          "hint": "Verify Goa sum = 32000."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Write replace_words_p2(old_w, new_w) reading 'story2.txt', counting and replacing exact case-insensitive words matching old_w into 'updated2.txt'.",
+          "marks": 4,
+          "answer": "```python\ndef replace_words_p2(old_w, new_w):\n    reps = 0\n    with open('story2.txt', 'r', encoding='utf-8') as fin, \\\n         open('updated2.txt', 'w', encoding='utf-8') as fout:\n        for line in fin:\n            words = []\n            for tok in line.split():\n                if tok.lower() == old_w.lower():\n                    words.append(new_w); reps += 1\n                else:\n                    words.append(tok)\n            fout.write(' '.join(words) + '\\n')\n    print('Total replaced:', reps)\n```\nMarking Scheme: 1.5M dual open, 2.5M exact replacement & count.",
+          "hint": "Avoid matching substrings."
+        },
+        {
+          "q": "SQL queries on STAFF_P2 (EID INT PRIMARY KEY, Name VARCHAR(25), Dept VARCHAR(15), City VARCHAR(15), Salary INT):\n(i) Display 'Sales' staff in 'Delhi' earning >= 40000.\n(ii) Show department-wise maximum and minimum salary.\n(iii) Find names having 'a' as third character (LIKE '__a%').\n(iv) Update Salary = Salary + 2500 where Dept = 'IT'.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM STAFF_P2 WHERE Dept = 'Sales' AND City = 'Delhi' AND Salary >= 40000;\n-- (ii)\nSELECT Dept, MAX(Salary), MIN(Salary) FROM STAFF_P2 GROUP BY Dept;\n-- (iii)\nSELECT Name FROM STAFF_P2 WHERE Name LIKE '__a%';\n-- (iv)\nUPDATE STAFF_P2 SET Salary = Salary + 2500 WHERE Dept = 'IT';\n```\nMarking Scheme: 1M each.",
+          "hint": "Two underscores skip chars 1 & 2."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Chanakya University (Admin: 30 PCs, CS: 120 PCs, Law: 40 PCs, Hostel: 25 PCs). Distances: CS-Law 45m, Law-Admin 50m, Admin-Hostel 70m, CS-Hostel 150m.\n(i) Main Server block.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Suggested topology inside CS Lab.\n(v) Hardware blocking external attackers from accessing ERP database.",
+          "marks": 5,
+          "answer": "(i) CS (120 PCs).\n(ii) CS–Law (45m) + Law–Admin (50m) + Admin–Hostel (70m) = 165m.\n(iii) Switch per block; no Repeater needed (max hop 70m < 100m).\n(iv) Star topology.\n(v) Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 150m direct link."
+        },
+        {
+          "q": "Write Python–MySQL function insert_and_show_book(bid, title, price) connecting to lib_p2, inserting (bid, title, price) via parameterized %s (catching duplicate key IntegrityError cleanly), committing, and listing all books costing <= 500.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef insert_and_show_book(bid, title, price):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='lib_p2')\n        cur = con.cursor()\n        cur.execute('INSERT INTO BOOKS VALUES (%s, %s, %s)', (bid, title, price))\n        con.commit()\n        cur.execute('SELECT BID, Title, Price FROM BOOKS WHERE Price <= 500 ORDER BY Price')\n        for r in cur.fetchall(): print(r)\n        cur.close()\n    except mc.IntegrityError as ie:\n        if con: con.rollback()\n        print('Duplicate BID error:', ie)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 2M parameterized INSERT+commit, 1.5M IntegrityError rollback + SELECT.",
+          "hint": "Catch IntegrityError cleanly."
+        },
+        {
+          "q": "Consider AUTHOR_P2(AID, Name, City) and ARTICLE_P2(ArtID, Title, AID, Reads):\n(i) Display Title, Name, and Reads.\n(ii) Total reads achieved by each author.\n(iii) Show authors whose total reads exceed 5000.\n(iv) Count articles written by 'Kolkata' authors.\n(v) Delete articles with Reads = 0.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT R.Title, A.Name, R.Reads FROM ARTICLE_P2 R JOIN AUTHOR_P2 A ON R.AID = A.AID;\n-- (ii)\nSELECT A.Name, SUM(R.Reads) FROM AUTHOR_P2 A LEFT JOIN ARTICLE_P2 R ON A.AID = R.AID GROUP BY A.Name;\n-- (iii)\nSELECT A.Name, SUM(R.Reads) AS TotR FROM AUTHOR_P2 A JOIN ARTICLE_P2 R ON A.AID = R.AID GROUP BY A.Name HAVING TotR > 5000;\n-- (iv)\nSELECT COUNT(R.ArtID) FROM ARTICLE_P2 R JOIN AUTHOR_P2 A ON R.AID = A.AID WHERE A.City = 'Kolkata';\n-- (v)\nDELETE FROM ARTICLE_P2 WHERE Reads = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on AID cleanly."
+        }
+      ]
+    }
+  ]
+}

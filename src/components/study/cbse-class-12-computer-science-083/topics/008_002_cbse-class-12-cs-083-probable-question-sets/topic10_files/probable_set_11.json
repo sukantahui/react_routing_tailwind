@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-11",
+  "title": "CBSE Class XII CS (083) Probable Question Set 11 (70 Marks): Full-Syllabus Board Prediction Set 11 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(bool(' '), bool(0))?",
+          "marks": 1,
+          "answer": "Answer: True False.\nMarking Scheme: 1M.",
+          "hint": "Space char string is truthy; 0 is falsy."
+        },
+        {
+          "q": "Which built-in splits string s strictly at rightmost whitespace once (s.rsplit(None, 1))?",
+          "marks": 1,
+          "answer": "Answer: s.rsplit(maxsplit=1).\nMarking Scheme: 1M.",
+          "hint": "Splits once from right."
+        },
+        {
+          "q": "What does '1,2,3'.replace(',', '-') return?",
+          "marks": 1,
+          "answer": "Answer: '1-2-3'.\nMarking Scheme: 1M.",
+          "hint": "Replaces all commas."
+        },
+        {
+          "q": "What is returned by t = (1, 2); print(t * 2)?",
+          "marks": 1,
+          "answer": "Answer: (1, 2, 1, 2).\nMarking Scheme: 1M.",
+          "hint": "Tuple replication."
+        },
+        {
+          "q": "Which file cursor method reports current position in bytes (0-indexed)?",
+          "marks": 1,
+          "answer": "Answer: f.tell().\nMarking Scheme: 1M.",
+          "hint": "Returns int byte offset."
+        },
+        {
+          "q": "Why does pickle.dump(rec, f) require 'ab' when adding new entries cleanly?",
+          "marks": 1,
+          "answer": "Answer: 'wb' erases existing file data whereas 'ab' appends after existing serialized objects.\nMarking Scheme: 1M.",
+          "hint": "Preserves existing entries."
+        },
+        {
+          "q": "Which CSV delimiter option parses tab-separated .tsv files cleanly?",
+          "marks": 1,
+          "answer": "Answer: delimiter='\\t'.\nMarking Scheme: 1M.",
+          "hint": "Tab delimiter."
+        },
+        {
+          "q": "Which exception triggers on missing key 'fee' inside rec['fee']?",
+          "marks": 1,
+          "answer": "Answer: KeyError.\nMarking Scheme: 1M.",
+          "hint": "Absent dictionary key."
+        },
+        {
+          "q": "In Stack S = [3, 6, 9], what does S.pop() + S.pop() evaluate to?",
+          "marks": 1,
+          "answer": "Answer: 15 (9 + 6).\nMarking Scheme: 1M.",
+          "hint": "Last two elements popped."
+        },
+        {
+          "q": "Which function transforms [(1,'a'), (2,'b')] into a dict cleanly?",
+          "marks": 1,
+          "answer": "Answer: dict(...) ({1: 'a', 2: 'b'}).\nMarking Scheme: 1M.",
+          "hint": "2-tuple sequence constructor."
+        },
+        {
+          "q": "Output of print('2027'.isnumeric(), 'A-1'.isalnum())?",
+          "marks": 1,
+          "answer": "Answer: True False ('-' breaks isalnum).\nMarking Scheme: 1M.",
+          "hint": "Hyphen fails alphanumeric test."
+        },
+        {
+          "q": "In def fn(a, b=5):, which parameter receives 9 in fn(9)?",
+          "marks": 1,
+          "answer": "Answer: a (b keeps 5).\nMarking Scheme: 1M.",
+          "hint": "Positional binding."
+        },
+        {
+          "q": "Which networking topology connects nodes hierarchically branching from a root Switch?",
+          "marks": 1,
+          "answer": "Answer: Tree topology.\nMarking Scheme: 1M.",
+          "hint": "Root/branch star hierarchy."
+        },
+        {
+          "q": "Which SQL clause matches exact 2nd letter 'i' (_i%) inside column City?",
+          "marks": 1,
+          "answer": "Answer: WHERE City LIKE '_i%'.\nMarking Scheme: 1M.",
+          "hint": "Single underscore wildcard."
+        },
+        {
+          "q": "MySQL output: SELECT LEFT('PROBABLE', 4), MOD(71, 9);?",
+          "marks": 1,
+          "answer": "Answer: 'PROB' and 8.\nMarking Scheme: 1M.",
+          "hint": "71 = 9*7 + 8."
+        },
+        {
+          "q": "Which DDL command adds a CHECK (Age >= 18) or column Phone VARCHAR(15)?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE T ADD ....\nMarking Scheme: 1M.",
+          "hint": "DDL extension."
+        },
+        {
+          "q": "Which mysql.connector attribute closes cursor resources cleanly before con.close()?",
+          "marks": 1,
+          "answer": "Answer: cur.close().\nMarking Scheme: 1M.",
+          "hint": "Closes cursor buffer."
+        },
+        {
+          "q": "Assertion (A): In try ... except Exception:, placing except ValueError: afterward prevents catching ValueError cleanly.\nReasoning (R): Base class Exception matches ValueError first because ValueError inherits from Exception.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Derived exceptions precede base classes."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn11(s):\n    out = []\n    for w in s.split():\n        out.append(w[::-1])\n    return ' '.join(out)\nprint(fn11('Hi CS'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: iH SC\nMarking Scheme: 2M.",
+          "hint": "Reverses each word independently."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef AddBook(stk, title, price):\n    if price => 500:\n        stk.append(title, price)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Operator is >= (not =>).\n2. append() accepts 1 single argument — wrap as tuple/list stk.append([title, price]).\nMarking Scheme: 1M each.",
+          "hint": ">= and single tuple/list push."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\nc = ['R', 'G', 'B', 'Y']\np = random.randint(1, 2)\nq = random.randint(2, 3)\nprint(c[p], c[q])\n```\nCan Y G ever print? Why or why not?",
+          "marks": 2,
+          "answer": "No, Y G CANNOT print because p is strictly 1 ('G') or 2 ('B') — index 3 ('Y') can never appear first!\nMarking Scheme: 2M.",
+          "hint": "Upper bound of p is 2."
+        },
+        {
+          "q": "Differentiate between Static and Dynamic IP allocation.",
+          "marks": 2,
+          "answer": "Static IP stays permanently fixed for servers/printers; Dynamic IP is temporarily leased via DHCP upon connecting.\nMarking Scheme: 1M each.",
+          "hint": "Permanent manual vs temporary DHCP."
+        },
+        {
+          "q": "Explain Ransomware and name one reliable recovery countermeasure.",
+          "marks": 2,
+          "answer": "Ransomware encrypts victim files demanding payment for decryption keys. Countermeasure: Offline/cloud 3-2-1 encrypted backups + OS patching.\nMarking Scheme: 1M def, 1M backup defense.",
+          "hint": "Backups defeat extortion."
+        },
+        {
+          "q": "Compare DDL CREATE vs DML INSERT.",
+          "marks": 2,
+          "answer": "CREATE builds empty table structure/columns/constraints; INSERT adds data row records inside an existing table.\nMarking Scheme: 1M each.",
+          "hint": "Schema creation vs row creation."
+        },
+        {
+          "q": "MySQL output: SELECT UCASE('cbse11'), TRUNCATE(31.89, 1);.",
+          "marks": 2,
+          "answer": "Output: 'CBSE11' and 31.8.\nMarking Scheme: 1M each.",
+          "hint": "Truncate does not round up."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write vowel_lines_11() reading 'story11.txt' and counting how many lines start with 'The ' (case-insensitive) vs ending with a period ..",
+          "marks": 3,
+          "answer": "```python\ndef vowel_lines_11():\n    the_c = dot_c = 0\n    with open('story11.txt', 'r', encoding='utf-8') as f:\n        for line in f:\n            s = line.strip()\n            if s.lower().startswith('the '): the_c += 1\n            if s.endswith('.'): dot_c += 1\n    print(f'Starts with The: {the_c}, Ends with dot: {dot_c}')\n```\nMarking Scheme: 1.5M prefix check, 1.5M suffix check.",
+          "hint": "Two independent ifs handle lines satisfying both."
+        },
+        {
+          "q": "Write Stack helpers Push_Cities11(stk, names) pushing names containing 'o' (case-insensitive), and Pop_Cities11(stk) displaying LIFO.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Cities11(stk, names):\n    for nm in names:\n        if 'o' in nm.lower(): stk.append(nm)\n\ndef Pop_Cities11(stk):\n    if not stk: print('Stack Empty')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M 'o' check push, 1.5M LIFO pop.",
+          "hint": "Check 'o' in nm.lower()."
+        },
+        {
+          "q": "Predict output:\n```python\nL = [10, 20, 30]\nL.insert(1, 15)\nL.pop(2)\nprint(sum(L), L)\n```",
+          "marks": 3,
+          "answer": "Exact Output: 55 [10, 15, 30] (L=[10,15,20,30], pops idx 2=20).\nMarking Scheme: 3M.",
+          "hint": "Trace insert then pop index."
+        },
+        {
+          "q": "Write csv_discount_update11() reading 'prices11.csv' ([PID, Name, Price]) and printing discounted prices (20% off items > 1000).",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_discount_update11():\n    with open('prices11.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 3:\n                pr = float(r[2])\n                net = round(pr * 0.80, 2) if pr > 1000 else pr\n                print(f'{r[0]} | {r[1]} | Net: Rs.{net}')\n```\nMarking Scheme: 1.5M CSV read, 1.5M conditional 20% discount.",
+          "hint": "20% off strictly above 1000."
+        },
+        {
+          "q": "Table GYM11 (MID, Name, Batch, Fee): (1,'Ritu','Morning',1500), (2,'Karan','Evening',2000), (3,'Dev','Morning',1500), (4,'Nia','Evening',2500).\nOutputs:\n(i) SELECT Batch, SUM(Fee) FROM GYM11 GROUP BY Batch;\n(ii) SELECT Name FROM GYM11 WHERE Fee > 1500 ORDER BY Name;\n(iii) SELECT MIN(Fee), MAX(Fee) FROM GYM11;",
+          "marks": 3,
+          "answer": "(i)\nMorning | 3000\nEvening | 4500\n(ii)\nKaran\nNia\n(iii)\n1500 | 2500\nMarking Scheme: 1M each.",
+          "hint": "Alphabetical ordering on Name."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'inventory11.dat' stores [ID, Item, Price, Qty]. Write double_low_stock11() doubling Qty in-place via rb+, tell(), seek() wherever Qty < 5 and returning updated item count.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef double_low_stock11():\n    cnt = 0\n    with open('inventory11.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                r = pickle.load(f)\n                if r[3] < 5:\n                    r[3] *= 2\n                    f.seek(pos)\n                    pickle.dump(r, f)\n                    cnt += 1\n            except EOFError: break\n    return cnt\n```\nMarking Scheme: 2M rb+ & tell, 2M seek/dump & count.",
+          "hint": "Double r[3] safely."
+        },
+        {
+          "q": "SQL queries on HOSTEL11 (RoomNo INT PK, Student VARCHAR(25), Block CHAR(1), Floor INT, Rent INT):\n(i) Display Block 'A' rooms on Floor >= 2.\n(ii) Show average rent per Block.\n(iii) Increase rent by 300 where Block = 'B'.\n(iv) Delete unassigned rows where Student IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM HOSTEL11 WHERE Block = 'A' AND Floor >= 2;\n-- (ii)\nSELECT Block, AVG(Rent) FROM HOSTEL11 GROUP BY Block;\n-- (iii)\nUPDATE HOSTEL11 SET Rent = Rent + 300 WHERE Block = 'B';\n-- (iv)\nDELETE FROM HOSTEL11 WHERE Student IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Garuda Aerospace (Admin: 30 PCs, Hangar: 20 PCs, Avionics: 120 PCs, Testing: 45 PCs). Distances: Avionics-Testing 45m, Testing-Admin 50m, Admin-Hangar 70m, Avionics-Hangar 150m.\n(i) Best server building.\n(ii) Shortest cable topology & total length.\n(iii) Switch vs Repeater placement.\n(iv) Topology inside Avionics lab.\n(v) Encrypted link transferring CAD telemetry between cities (VPN + SFTP/HTTPS).",
+          "marks": 5,
+          "answer": "(i) Avionics (120 PCs).\n(ii) Avionics–Testing (45m) + Testing–Admin (50m) + Admin–Hangar (70m) = 165m.\n(iii) Switch per wing; no Repeater needed (max hop 70m < 100m).\n(iv) Star topology.\n(v) VPN + SFTP/HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 165m."
+        },
+        {
+          "q": "Write Python–MySQL function safe_delete_product11(pid) connecting to store11, displaying product details first with SELECT, deleting safely via %s ONLY if found, confirming via cur.rowcount, committing, and handling errors cleanly.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef safe_delete_product11(pid):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='store11')\n        cur = con.cursor()\n        cur.execute('SELECT Name, Price FROM PROD11 WHERE PID = %s', (pid,))\n        row = cur.fetchone()\n        if not row:\n            print('Product ID not found.')\n        else:\n            print('Deleting:', row)\n            cur.execute('DELETE FROM PROD11 WHERE PID = %s', (pid,))\n            con.commit()\n            print('Rows deleted:', cur.rowcount)\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 1.5M lookup, 2M parameterized DELETE + commit + rollback.",
+          "hint": "Preview before deleting cleanly."
+        },
+        {
+          "q": "Consider SUPPLIER11(SID, SName, City) and ORDER11(OID, SID, Amount, Paid):\n(i) Show OID, SName, and Amount.\n(ii) Total order volume per City.\n(iii) Show suppliers with unpaid (Paid = 'N') total exceeding 20000.\n(iv) Mark OID = 505 as 'Y'.\n(v) List suppliers having zero orders.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT O.OID, S.SName, O.Amount FROM ORDER11 O JOIN SUPPLIER11 S ON O.SID = S.SID;\n-- (ii)\nSELECT S.City, SUM(O.Amount) FROM SUPPLIER11 S JOIN ORDER11 O ON S.SID = O.SID GROUP BY S.City;\n-- (iii)\nSELECT S.SName, SUM(O.Amount) AS UnpaidTot FROM SUPPLIER11 S JOIN ORDER11 O ON S.SID = O.SID WHERE O.Paid = 'N' GROUP BY S.SName HAVING UnpaidTot > 20000;\n-- (iv)\nUPDATE ORDER11 SET Paid = 'Y' WHERE OID = 505;\n-- (v)\nSELECT S.SName FROM SUPPLIER11 S LEFT JOIN ORDER11 O ON S.SID = O.SID WHERE O.OID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on SID cleanly."
+        }
+      ]
+    }
+  ]
+}

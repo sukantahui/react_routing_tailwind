@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-04",
+  "title": "CBSE Class XII CS (083) Probable Question Set 4 (70 Marks): Full-Syllabus Board Prediction Set 4 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(sum([True, True, False, True]))?",
+          "marks": 1,
+          "answer": "Answer: 3 (bool is subclass of int: True=1).\nMarking Scheme: 1M.",
+          "hint": "1+1+0+1 = 3."
+        },
+        {
+          "q": "Which operator joins multiple strings into one delimited by '-' ('-'.join(...))?",
+          "marks": 1,
+          "answer": "Answer: str.join(iterable).\nMarking Scheme: 1M.",
+          "hint": "Called on separator string."
+        },
+        {
+          "q": "What does 'Data27'.isalnum() return?",
+          "marks": 1,
+          "answer": "Answer: True (all chars alphabetic or numeric).\nMarking Scheme: 1M.",
+          "hint": "Alphanumeric check."
+        },
+        {
+          "q": "In def g(a, b=5):, calling g(b=2, a=3) uses what argument style?",
+          "marks": 1,
+          "answer": "Answer: Keyword arguments.\nMarking Scheme: 1M.",
+          "hint": "Explicit parameter names."
+        },
+        {
+          "q": "Which mode opens a text file at EOF solely to append lines, creating if missing?",
+          "marks": 1,
+          "answer": "Answer: 'a'.\nMarking Scheme: 1M.",
+          "hint": "Append mode."
+        },
+        {
+          "q": "How do you check the total remaining unread size of a binary file f opened in 'rb' cleanly?",
+          "marks": 1,
+          "answer": "Answer: Call cur = f.tell(); f.seek(0, 2); rem = f.tell() - cur.\nMarking Scheme: 1M.",
+          "hint": "EOF minus current position."
+        },
+        {
+          "q": "What error raises if csv.writer writes to a file opened in 'r' mode?",
+          "marks": 1,
+          "answer": "Answer: io.UnsupportedOperation: not writable.\nMarking Scheme: 1M.",
+          "hint": "Stream must be 'w' or 'a'."
+        },
+        {
+          "q": "Which exception triggers when multiplying two strings 'a' * 'b'?",
+          "marks": 1,
+          "answer": "Answer: TypeError.\nMarking Scheme: 1M.",
+          "hint": "Cannot multiply str by str."
+        },
+        {
+          "q": "If Stack S = [1, 2, 3] calls S.append(S.pop() * 10), what is S?",
+          "marks": 1,
+          "answer": "Answer: [1, 2, 30].\nMarking Scheme: 1M.",
+          "hint": "3 popped, multiplied by 10, pushed back."
+        },
+        {
+          "q": "Which dict view dynamically reflects newly inserted keys (d.keys())?",
+          "marks": 1,
+          "answer": "Answer: d.keys() (returns dynamic dict_keys view).\nMarking Scheme: 1M.",
+          "hint": "Auto-reflects dictionary edits."
+        },
+        {
+          "q": "What does '10,20,,30'.split(',') return?",
+          "marks": 1,
+          "answer": "Answer: ['10', '20', '', '30'].\nMarking Scheme: 1M.",
+          "hint": "Explicit sep retains empty fields."
+        },
+        {
+          "q": "Which statement breaks out ONLY of the innermost enclosing for/while loop?",
+          "marks": 1,
+          "answer": "Answer: break.\nMarking Scheme: 1M.",
+          "hint": "continue jumps to next pass."
+        },
+        {
+          "q": "What does DNS resolve for web browsers?",
+          "marks": 1,
+          "answer": "Answer: Maps human-readable domain names into IPv4/IPv6 addresses.\nMarking Scheme: 1M.",
+          "hint": "Internet name directory."
+        },
+        {
+          "q": "Which SQL constraint restricts a column to positive values (CHECK (Fee > 0))?",
+          "marks": 1,
+          "answer": "Answer: CHECK.\nMarking Scheme: 1M.",
+          "hint": "Domain validation rule."
+        },
+        {
+          "q": "MySQL output: SELECT RIGHT('NETWORK', 4), LENGTH('A B');?",
+          "marks": 1,
+          "answer": "Answer: 'WORK' and 3.\nMarking Scheme: 1M.",
+          "hint": "Space counts as 1 char."
+        },
+        {
+          "q": "Which MySQL keyword matches pattern ending in 'Kumar'?",
+          "marks": 1,
+          "answer": "Answer: WHERE Name LIKE '%Kumar'.\nMarking Scheme: 1M.",
+          "hint": "Suffix wildcard %Kumar."
+        },
+        {
+          "q": "What returns the exact column metadata (name, type) from a mysql.connector cursor?",
+          "marks": 1,
+          "answer": "Answer: cur.description.\nMarking Scheme: 1M.",
+          "hint": "Column descriptor tuple list."
+        },
+        {
+          "q": "Assertion (A): f.seek(-10, 2) works in text mode 'r' in Python 3.\nReasoning (R): Non-zero relative seeks from current (1) or EOF (2) are restricted strictly to binary mode ('rb'/'rb+').\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Binary mode required for negative EOF seek."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p4(L):\n    return [x for x in L if x > sum(L) / len(L)]\nprint(p4([10, 20, 30, 40]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: [30, 40] (avg = 25.0).\nMarking Scheme: 2M.",
+          "hint": "Items strictly greater than mean 25.0."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ntry:\n    f = open('z4.txt', 'r')\n    print(f.read())\nexcept FileNotFoundError\n    print('Missing')\n    f.close()\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on except FileNotFoundError:.\n2. f.close() sits inside except FileNotFoundError: where f was never opened (NameError!) — use with open(...) inside try:.\nMarking Scheme: 1M each.",
+          "hint": "Never close an unopened handle inside FileNotFoundError handler!"
+        },
+        {
+          "q": "Predict output:\n```python\ns = 'abcde'\nfor i in range(1, 5, 2):\n    print(s[:i], end=' ')\n```",
+          "marks": 2,
+          "answer": "Exact Output: a abc\nMarking Scheme: 1M each.",
+          "hint": "s[:1]='a', s[:3]='abc'."
+        },
+        {
+          "q": "Differentiate between POP3 and IMAP protocols.",
+          "marks": 2,
+          "answer": "POP3 downloads mail to 1 local device; IMAP leaves mailbox synchronized on server across multiple devices.\nMarking Scheme: 1M each.",
+          "hint": "Local download vs server sync."
+        },
+        {
+          "q": "What is a Cookie and state one security attribute (HttpOnly/Secure) used to protect it?",
+          "marks": 2,
+          "answer": "Small client browser state key-value token. HttpOnly prevents JS XSS access (Secure restricts transmission strictly to HTTPS).\nMarking Scheme: 1M def, 1M security flag.",
+          "hint": "State token + protection flag."
+        },
+        {
+          "q": "Compare COUNT(*) vs COUNT(col) in SQL when col holds NULLs.",
+          "marks": 2,
+          "answer": "COUNT(*) counts total rows regardless of NULLs; COUNT(col) counts strictly non-NULL values in col.\nMarking Scheme: 1M each.",
+          "hint": "All rows vs non-NULL entries."
+        },
+        {
+          "q": "MySQL output: SELECT LEFT('KENDRIYA', 3), ABS(-404);.",
+          "marks": 2,
+          "answer": "Output: KEN and 404.\nMarking Scheme: 1M each.",
+          "hint": "Leftmost 3 chars + positive magnitude."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_digit_freq4() reading 'log4.txt' and printing count of words composed purely of digits (w.isdigit()) vs purely letters (w.isalpha()).",
+          "marks": 3,
+          "answer": "```python\ndef word_digit_freq4():\n    d = a = 0\n    with open('log4.txt', 'r', encoding='utf-8') as f:\n        for w in f.read().split():\n            cw = w.strip('.,!?;:')\n            if cw.isdigit(): d += 1\n            elif cw.isalpha(): a += 1\n    print(f'Numeric words: {d}, Alphabetic words: {a}')\n```\nMarking Scheme: 1M read/trim, 1M mutually exclusive checks, 1M output.",
+          "hint": "Trim trailing punctuation carefully."
+        },
+        {
+          "q": "Write Stack functions Push_Chars4(stk, text) pushing ONLY vowels onto stk, and Pop_Show4(stk) popping and printing vowels LIFO.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Chars4(stk, text):\n    for ch in text:\n        if ch.lower() in 'aeiou':\n            stk.append(ch)\n\ndef Pop_Show4(stk):\n    if not stk: print('Empty')\n    while stk: print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M vowel push, 1.5M LIFO pop.",
+          "hint": "Case-insensitive check via .lower()."
+        },
+        {
+          "q": "Predict output:\n```python\ndef f4(a, *more):\n    return a + sum(more)\nprint(f4(5), f4(5, 10, 15))\n```",
+          "marks": 3,
+          "answer": "Exact Output: 5 30 (more is () first, (10, 15) second).\nMarking Scheme: 1.5M each value.",
+          "hint": "Empty variadic tuple sums to 0."
+        },
+        {
+          "q": "Write csv_grade_filter4() reading 'grades4.csv' ([ID, Name, Marks]) and printing records scoring between 80 and 90 (inclusive) with count.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_grade_filter4():\n    cnt = 0\n    with open('grades4.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 3 and 80 <= float(r[2]) <= 90:\n                print(r); cnt += 1\n    print('Matched 80-90:', cnt)\n```\nMarking Scheme: 1.5M CSV open/skip header, 1.5M range filter & count.",
+          "hint": "Inclusive range 80 <= score <= 90."
+        },
+        {
+          "q": "Table GARAGE4 (GID, Car, Service, Cost): (1,'Swift','Oil',1800), (2,'City','Brake',4200), (3,'Swift','Tyre',6000), (4,'Creta','Oil',2400).\nOutputs:\n(i) SELECT Service, AVG(Cost) FROM GARAGE4 GROUP BY Service;\n(ii) SELECT Car FROM GARAGE4 WHERE Cost > 2000;\n(iii) SELECT MAX(Cost) FROM GARAGE4 WHERE Car = 'Swift';",
+          "marks": 3,
+          "answer": "(i)\nOil | 2100.0\nBrake | 4200.0\nTyre | 6000.0\n(ii)\nCity\nSwift\nCreta\n(iii)\n6000\nMarking Scheme: 1M each.",
+          "hint": "Verify Oil average (1800+2400)/2 = 2100.0."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'inventory4.dat' holds [ItemID, Name, Price, Stock]. Write search_low_stock4(min_qty=10) printing matching tuples and returning total restock value needed ((20 - Stock) * Price) to reach 20 units.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef search_low_stock4(min_qty=10):\n    cost = 0.0\n    with open('inventory4.dat', 'rb') as f:\n        while True:\n            try:\n                iid, nm, pr, st = pickle.load(f)\n                if st < min_qty:\n                    print(iid, nm, 'Stock:', st)\n                    cost += (20 - st) * pr\n            except EOFError: break\n    return round(cost, 2)\n```\nMarking Scheme: 2M binary EOF loop, 2M condition & restock calculation.",
+          "hint": "Avoid underflowing 20 target."
+        },
+        {
+          "q": "SQL queries on SUBSCRIBER4 (SID INT PRIMARY KEY, Name VARCHAR(25), Plan VARCHAR(15), Fee INT, City VARCHAR(15)):\n(i) Show 'Annual' subscribers outside 'Delhi' (City <> 'Delhi').\n(ii) Total revenue collected per City having revenue > 10000.\n(iii) Sort subscribers by Plan ASC, Fee DESC.\n(iv) Increase Fee by 100 for 'Basic' plan.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM SUBSCRIBER4 WHERE Plan = 'Annual' AND City <> 'Delhi';\n-- (ii)\nSELECT City, SUM(Fee) AS Rev FROM SUBSCRIBER4 GROUP BY City HAVING Rev > 10000;\n-- (iii)\nSELECT * FROM SUBSCRIBER4 ORDER BY Plan ASC, Fee DESC;\n-- (iv)\nUPDATE SUBSCRIBER4 SET Fee = Fee + 100 WHERE Plan = 'Basic';\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard SQL CRUD & group filter."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Lotus Media Network (Edit: 45 PCs, Graphics: 110 PCs, Admin: 25 PCs, Audio: 15 PCs). Distances: Graphics-Edit 45m, Edit-Admin 55m, Admin-Audio 60m, Graphics-Audio 140m.\n(i) Server block with reason.\n(ii) Shortest wired layout & length.\n(iii) Switch vs Repeater placement.\n(iv) Fast medium unaffected by stage lighting dimmer EMI between Graphics and Edit.\n(v) Encrypted file transfer protocol (SFTP) for raw studio footage.",
+          "marks": 5,
+          "answer": "(i) Graphics (110 PCs).\n(ii) Graphics–Edit (45m) + Edit–Admin (55m) + Admin–Audio (60m) = 160m.\n(iii) Switch per block; no Repeater needed (max link 60m < 100m).\n(iv) Optical Fibre.\n(v) SFTP.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 160m."
+        },
+        {
+          "q": "Write Python–MySQL function manage_course_enrollment(cid, student_nm) connecting to acad4, checking SEATS in COURSES4(CID, CName, Seats) using %s, enrolling if Seats > 0 (INSERT INTO ENROLL4 + UPDATE COURSES4 SET Seats = Seats - 1 cleanly inside one commit()), or rolling back on DB error.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef manage_course_enrollment(cid, student_nm):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='acad4')\n        cur = con.cursor()\n        cur.execute('SELECT CName, Seats FROM COURSES4 WHERE CID = %s', (cid,))\n        row = cur.fetchone()\n        if not row or row[1] <= 0:\n            print('Enrollment rejected: course missing or full.')\n            return\n        cur.execute('INSERT INTO ENROLL4 (CID, StudentName) VALUES (%s, %s)', (cid, student_nm))\n        cur.execute('UPDATE COURSES4 SET Seats = Seats - 1 WHERE CID = %s', (cid,))\n        con.commit()\n        print(f'Enrolled {student_nm} into {row[0]}.')\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB transaction failed:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 1.5M seat check, 2M atomic dual DML+commit/rollback.",
+          "hint": "Both DML statements share one transaction."
+        },
+        {
+          "q": "Consider PUBLISHER4(PID, PName, City) and MAG4(MID, Title, PID, Price):\n(i) Display Title, PName, and Price.\n(ii) Count magazines published per City.\n(iii) Show publishers having average magazine price > 200.\n(iv) Increase Price by 15% for 'Kolkata' publishers.\n(v) List publishers currently with zero magazines.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT M.Title, P.PName, M.Price FROM MAG4 M JOIN PUBLISHER4 P ON M.PID = P.PID;\n-- (ii)\nSELECT P.City, COUNT(M.MID) FROM PUBLISHER4 P LEFT JOIN MAG4 M ON P.PID = M.PID GROUP BY P.City;\n-- (iii)\nSELECT P.PName, AVG(M.Price) AS AvgP FROM PUBLISHER4 P JOIN MAG4 M ON P.PID = M.PID GROUP BY P.PName HAVING AvgP > 200;\n-- (iv)\nUPDATE MAG4 SET Price = Price * 1.15 WHERE PID IN (SELECT PID FROM PUBLISHER4 WHERE City = 'Kolkata');\n-- (v)\nSELECT P.PName FROM PUBLISHER4 P LEFT JOIN MAG4 M ON P.PID = M.PID WHERE M.MID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on PID cleanly."
+        }
+      ]
+    }
+  ]
+}

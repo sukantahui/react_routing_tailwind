@@ -1,77 +1,32 @@
 """
-=============================================================================
-TOPIC 2: MULTICLASS CLASSIFICATION (BASIC IDEA)
-Module: Logistic Regression (Slug: 003_001_logistic-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Multiclass classification (basic idea).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 2: Multiclass Classification — OvR vs Numerically Safe Softmax
+Pure Python demonstration with 3 student performance classes: Fail, Pass, Distinction.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic2LabEngine:
-    """
-    Simulation engine for Multiclass classification (basic idea) in Logistic Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def sigmoid(z):
+    return 1.0 / (1.0 + math.exp(-max(min(z, 30.0), -30.0)))
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Multiclass classification (basic idea)",
-            "module": "Logistic Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def softmax(logits):
+    m = max(logits)
+    exps = [math.exp(z - m) for z in logits]
+    s = sum(exps)
+    return [e / s for e in exps]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 2)")
-    print("MULTICLASS CLASSIFICATION (BASIC IDEA)")
-    print("Module: Logistic Regression")
-    print("=" * 80)
-    
-    lab = Topic2LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+samples = [
+    ("Debangshu", 38, 62),
+    ("Tuhina",    66, 78),
+    ("Mahima",    91, 94),
+]
+labels = ["Fail (0)", "Pass (1)", "Distinction (2)"]
 
-if __name__ == "__main__":
-    run_laboratory()
+for name, mock, att in samples:
+    z_fail = 4.2 - 0.06 * mock - 0.03 * att
+    z_pass = -1.2 + 0.025 * mock + 0.015 * att
+    z_dist = -7.8 + 0.078 * mock + 0.042 * att
+    logits = [z_fail, z_pass, z_dist]
+    ovr = [sigmoid(z) for z in logits]
+    soft = softmax(logits)
+    win = soft.index(max(soft))
+    print(f"{name:<10} (Mock={mock}%, Att={att}%) -> OvR={[round(x,3) for x in ovr]} (sum={sum(ovr):.2f})")
+    print(f"           Softmax={[round(x,3) for x in soft]} (sum={sum(soft):.2f}) => Winner: {labels[win]}\n")

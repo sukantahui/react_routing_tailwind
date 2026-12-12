@@ -1,77 +1,29 @@
 """
-=============================================================================
-TOPIC 11: WORKED EXAMPLE 3: KNN WITH DIFFERENT VALUES OF K
-Module: K-Nearest Neighbours (KNN) (Slug: 003_002-k-nearest-neighbours-knn)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 3: KNN with different values of K.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Worked Example 3: Tracing Exact Prediction Flips Across K = 1, 3, 5, 7, 9
+Demonstrates Uniform Majority vs Distance-Weighted (1/d) stability on fixed neighbors.
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+neighbors = [
+    ("N1 (Noisy Outlier)", 0.45, 0),
+    ("N2 (Core Peer)",     0.72, 1),
+    ("N3 (Core Peer)",     0.85, 1),
+    ("N4 (Core Peer)",     1.05, 1),
+    ("N5 (Outer Ring)",    1.25, 0),
+    ("N6 (Outer Ring)",    1.55, 0),
+    ("N7 (Outer Ring)",    1.80, 0),
+    ("N8 (Outer Ring)",    2.10, 0),
+    ("N9 (Outer Ring)",    2.40, 0),
+]
 
-class Topic11LabEngine:
-    """
-    Simulation engine for Worked Example 3: KNN with different values of K in K-Nearest Neighbours (KNN).
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 3: KNN with different values of K",
-            "module": "K-Nearest Neighbours (KNN)",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 11)")
-    print("WORKED EXAMPLE 3: KNN WITH DIFFERENT VALUES OF K")
-    print("Module: K-Nearest Neighbours (KNN)")
-    print("=" * 80)
-    
-    lab = Topic11LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+print(f"{'K':>2} | {'Uniform C1:C0':>13} | {'Uni Pred':>8} | {'Dist W1 vs W0':>17} | {'Wgt Pred':>8} | Phase")
+print("-" * 78)
+for k in [1, 3, 5, 7, 9]:
+    sub = neighbors[:k]
+    c1 = sum(1 for _, _, y in sub if y == 1)
+    c0 = k - c1
+    u_pred = 1 if c1 >= c0 else 0
+    w1 = sum(1.0 / d for _, d, y in sub if y == 1)
+    w0 = sum(1.0 / d for _, d, y in sub if y == 0)
+    w_pred = 1 if w1 >= w0 else 0
+    phase = "Overfit Noise" if k == 1 else ("Sweet Spot" if k in (3, 5) else "Underfit Bleed")
+    print(f"{k:>2} | {f'{c1}:{c0}':>13} | {u_pred:>8} | {f'{w1:.2f} vs {w0:.2f}':>17} | {w_pred:>8} | {phase}")

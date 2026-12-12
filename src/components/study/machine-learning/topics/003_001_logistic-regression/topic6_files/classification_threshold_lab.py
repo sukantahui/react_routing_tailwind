@@ -1,77 +1,24 @@
 """
-=============================================================================
-TOPIC 6: CLASSIFICATION THRESHOLD
-Module: Logistic Regression (Slug: 003_001_logistic-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Classification threshold.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 6: Classification Threshold (tau) Sweep & Cost-Optimal Cutoff Lab
+Pure Python evaluation over 10 probabilities demonstrating TP/FP/TN/FN dynamics.
 """
+cohort = [
+    (0.14, 0), (0.23, 0), (0.34, 1), (0.42, 0), (0.48, 1),
+    (0.56, 0), (0.64, 1), (0.72, 1), (0.84, 1), (0.92, 1),
+]
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+print(f"{'Tau':>5} | {'TP':>2} {'FP':>2} {'TN':>2} {'FN':>2} | {'Acc':>5} | {'Prec':>5} | {'Rec':>5} | {'F1':>5}")
+print("-" * 55)
+for tau in [0.30, 0.45, 0.50, 0.65, 0.75]:
+    tp = sum(1 for p, y in cohort if p >= tau and y == 1)
+    fp = sum(1 for p, y in cohort if p >= tau and y == 0)
+    tn = sum(1 for p, y in cohort if p < tau and y == 0)
+    fn = sum(1 for p, y in cohort if p < tau and y == 1)
+    acc = (tp + tn) / len(cohort)
+    prec = tp / (tp + fp) if (tp + fp) else 0.0
+    rec = tp / (tp + fn) if (tp + fn) else 0.0
+    f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0
+    print(f"{tau:>5.2f} | {tp:>2} {fp:>2} {tn:>2} {fn:>2} | {acc:>5.2f} | {prec:>5.2f} | {rec:>5.2f} | {f1:>5.2f}")
 
-class Topic6LabEngine:
-    """
-    Simulation engine for Classification threshold in Logistic Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Classification threshold",
-            "module": "Logistic Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 6)")
-    print("CLASSIFICATION THRESHOLD")
-    print("Module: Logistic Regression")
-    print("=" * 80)
-    
-    lab = Topic6LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+c_fp, c_fn = 200.0, 1800.0
+print(f"\nIf Cost(FP)=Rs {c_fp:.0f} and Cost(FN)=Rs {c_fn:.0f} -> Optimal Bayes tau* = {c_fp/(c_fp+c_fn):.2f}")

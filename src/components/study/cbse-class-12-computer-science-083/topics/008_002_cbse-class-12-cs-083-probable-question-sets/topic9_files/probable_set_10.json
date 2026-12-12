@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-10",
+  "title": "CBSE Class XII CS (083) Probable Question Set 10 (70 Marks): Full-Syllabus Board Prediction Set 10 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(list(range(1, 10, 4)))?",
+          "marks": 1,
+          "answer": "Answer: [1, 5, 9].\nMarking Scheme: 1M.",
+          "hint": "Step +4 stops at 9."
+        },
+        {
+          "q": "Which string check returns True ONLY for whitespace strings like ' \\t\\n'?",
+          "marks": 1,
+          "answer": "Answer: s.isspace().\nMarking Scheme: 1M.",
+          "hint": "Requires >= 1 char and all whitespace."
+        },
+        {
+          "q": "What does d = {'a': 1}; print(d.pop('z', None)) output?",
+          "marks": 1,
+          "answer": "Answer: None.\nMarking Scheme: 1M.",
+          "hint": "Default fallback prevents KeyError."
+        },
+        {
+          "q": "In Python, which statement permanently exits ONLY the current active for/while loop?",
+          "marks": 1,
+          "answer": "Answer: break.\nMarking Scheme: 1M.",
+          "hint": "Stops loop immediately."
+        },
+        {
+          "q": "Which mode opens a text file from byte 0 for reading without modifying contents?",
+          "marks": 1,
+          "answer": "Answer: 'r'.\nMarking Scheme: 1M.",
+          "hint": "Read-only text mode."
+        },
+        {
+          "q": "When reading a binary file sequentially via pickle, why open ONCE outside while True:?",
+          "marks": 1,
+          "answer": "Answer: Opening inside loop repeatedly resets cursor to byte 0, causing infinite reading of record 0.\nMarking Scheme: 1M.",
+          "hint": "Cursor must advance naturally across loop iterations."
+        },
+        {
+          "q": "In csv.writer, what does writer.writerow([10, 'Pen', 25]) output?",
+          "marks": 1,
+          "answer": "Answer: Line '10,Pen,25' followed by CSV newline.\nMarking Scheme: 1M.",
+          "hint": "Serializes numbers to text automatically."
+        },
+        {
+          "q": "Which exception triggers when dividing float(5) / 0?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Float zero division raises ZeroDivisionError in Python."
+        },
+        {
+          "q": "In LIFO Stack S = [100, 200], what leaves TOP as 300?",
+          "marks": 1,
+          "answer": "Answer: S.append(300).\nMarking Scheme: 1M.",
+          "hint": "Push to tail."
+        },
+        {
+          "q": "What does sorted((3, 1, 2), reverse=True) return?",
+          "marks": 1,
+          "answer": "Answer: [3, 2, 1] (returns a list).\nMarking Scheme: 1M.",
+          "hint": "sorted always outputs a list."
+        },
+        {
+          "q": "Output of print('CS' * 3 + '083')?",
+          "marks": 1,
+          "answer": "Answer: 'CSCSCS083'.\nMarking Scheme: 1M.",
+          "hint": "String repetition then concat."
+        },
+        {
+          "q": "In def f(a, b=10):, what kind of argument is b=10?",
+          "marks": 1,
+          "answer": "Answer: Default parameter.\nMarking Scheme: 1M.",
+          "hint": "Provides fallback value if omitted."
+        },
+        {
+          "q": "Which port does unencrypted HTTP use vs encrypted HTTPS?",
+          "marks": 1,
+          "answer": "Answer: HTTP uses Port 80; HTTPS uses Port 443.\nMarking Scheme: 1M.",
+          "hint": "Standard web ports."
+        },
+        {
+          "q": "Which SQL clause restricts rows where Fee is NOT inside [1000, 3000]?",
+          "marks": 1,
+          "answer": "Answer: WHERE Fee NOT BETWEEN 1000 AND 3000.\nMarking Scheme: 1M.",
+          "hint": "Range negation."
+        },
+        {
+          "q": "MySQL output: SELECT ABS(-99), INSTR('KERALA', 'RA');?",
+          "marks": 1,
+          "answer": "Answer: 99 and 3.\nMarking Scheme: 1M.",
+          "hint": "1-based index position."
+        },
+        {
+          "q": "Which SQL statement removes all rows from LOG_TEMP keeping schema intact?",
+          "marks": 1,
+          "answer": "Answer: DELETE FROM LOG_TEMP;.\nMarking Scheme: 1M.",
+          "hint": "DML unconditional delete."
+        },
+        {
+          "q": "In Python–MySQL, what value does cur.rowcount return right after DELETE FROM EMP WHERE ID = 999 if ID 999 wasn't found?",
+          "marks": 1,
+          "answer": "Answer: 0.\nMarking Scheme: 1M.",
+          "hint": "Zero affected rows."
+        },
+        {
+          "q": "Assertion (A): try ... except ZeroDivisionError: cleanly intercepts int('abc').\nReasoning (R): int('abc') raises ValueError, which will NOT be caught by a ZeroDivisionError handler.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Specific except types must match raised exception."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef trace10(a, b=4):\n    return a ** 2 - b\nprint(trace10(3), trace10(5, 1))\n```",
+          "marks": 2,
+          "answer": "Exact Output: 5 24 (9-4=5, 25-1=24).\nMarking Scheme: 1M each.",
+          "hint": "Verify square then subtraction."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\nf = open('test10.dat', 'rb')\nwhile True:\n    r = pickle.load(f)\n    print(r)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing import pickle.\n2. Missing try ... except EOFError: inside loop (crashes at EOF) plus closing f (with open(...)).\nMarking Scheme: 1M each.",
+          "hint": "Import + EOFError loop termination."
+        },
+        {
+          "q": "Predict output:\n```python\ns = 'PyThOn'\nprint(''.join(sorted([c for c in s if c.islower()])))\n```",
+          "marks": 2,
+          "answer": "Exact Output: hny (['y', 'h', 'n'] sorted -> ['h', 'n', 'y']).\nMarking Scheme: 2M.",
+          "hint": "Alphabetical lowercase sort."
+        },
+        {
+          "q": "Compare Twisted Pair (Cat6) vs Microwave Link on indoor vs inter-building deployments.",
+          "marks": 2,
+          "answer": "Cat6 connects indoor Switch/PC drops cheaply up to ~100m; Microwave provides cable-free line-of-sight links spanning kilometers across rooftops/water/hills.\nMarking Scheme: 1M each.",
+          "hint": "Indoor copper vs outdoor RF bridge."
+        },
+        {
+          "q": "What is Phishing vs Packet Sniffing?",
+          "marks": 2,
+          "answer": "Phishing deceives users via spoofed emails/pages to hand over credentials; Sniffing intercepts unencrypted traffic passively on shared links.\nMarking Scheme: 1M each.",
+          "hint": "Human deception vs wiretap interception."
+        },
+        {
+          "q": "Differentiate between PRIMARY KEY and FOREIGN KEY with counts allowed per table.",
+          "marks": 2,
+          "answer": "Max 1 Primary Key per table (cannot hold NULL); multiple Foreign Keys allowed per table linking to different parent tables (may hold NULL/duplicates unless constrained).\nMarking Scheme: 1M each.",
+          "hint": "1 PK limit vs multiple FKs."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(55.449, 1), SUBSTR('CBSE2027', 5, 4);.",
+          "marks": 2,
+          "answer": "Output: 55.4 and '2027'.\nMarking Scheme: 1M each.",
+          "hint": "5th char is '2'."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_vowel_start_lines10() reading 'poem10.txt' and counting non-empty lines starting with 'A', 'E', 'I', 'O', or 'U' (case-insensitive).",
+          "marks": 3,
+          "answer": "```python\ndef extract_vowel_start_lines10():\n    cnt = 0\n    with open('poem10.txt', 'r', encoding='utf-8') as f:\n        for ln in f:\n            s = ln.lstrip()\n            if s and s[0].lower() in 'aeiou':\n                print(s.rstrip()); cnt += 1\n    print('Count:', cnt)\n```\nMarking Scheme: 1M read/strip, 1M vowel start check, 1M count.",
+          "hint": "Guard empty lines carefully."
+        },
+        {
+          "q": "Write Stack functions Push_Gt100_10(stk, arr) pushing numbers strictly > 100, and Pop_Sum_10(stk) popping all items and returning their sum.",
+          "marks": 3,
+          "answer": "```python\ndef Push_Gt100_10(stk, arr):\n    for x in arr:\n        if x > 100: stk.append(x)\n\ndef Pop_Sum_10(stk):\n    tot = 0\n    while stk: tot += stk.pop()\n    return tot\n```\nMarking Scheme: 1.5M push filter, 1.5M pop accumulation.",
+          "hint": "Empty stack returns 0 cleanly."
+        },
+        {
+          "q": "Predict output:\n```python\nd = {'A': 2, 'B': 3}\ndef mul10(mp):\n    for k in mp:\n        mp[k] *= 2\nmul10(d)\nprint(sum(d.values()))\n```",
+          "marks": 3,
+          "answer": "Exact Output: 10 (4 + 6 = 10).\nMarking Scheme: 3M.",
+          "hint": "In-place dictionary mutation."
+        },
+        {
+          "q": "Write csv_pass_pct10() reading 'marks10.csv' ([Roll, Name, Score]) and printing exact percentage of students scoring >= 33.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_pass_pct10():\n    tot = passed = 0\n    with open('marks10.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 3:\n                tot += 1\n                if float(r[2]) >= 33: passed += 1\n    pct = (passed / tot) * 100 if tot else 0.0\n    print(f'Pass %: {pct:.2f}%')\n```\nMarking Scheme: 1.5M CSV counting, 1.5M zero-guard + percentage.",
+          "hint": "Avoid ZeroDivisionError on empty CSV."
+        },
+        {
+          "q": "Table SPORTS10 (ID, Player, Game, Medals): (1,'Neeraj','Javelin',3), (2,'Sindhu','Badminton',4), (3,'Manu','Shooting',2), (4,'Lakshya','Badminton',2).\nOutputs:\n(i) SELECT Game, SUM(Medals) FROM SPORTS10 GROUP BY Game;\n(ii) SELECT Player FROM SPORTS10 WHERE Medals >= 3 ORDER BY Medals DESC;\n(iii) SELECT COUNT(*) FROM SPORTS10 WHERE Game = 'Badminton';",
+          "marks": 3,
+          "answer": "(i)\nJavelin | 3\nBadminton | 6\nShooting | 2\n(ii)\nSindhu\nNeeraj\n(iii)\n2\nMarking Scheme: 1M each.",
+          "hint": "Verify descending Medal sort."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'emp10.dat' stores [EID, Name, Role, Pay]. Write promote_qa_to_lead10(eid_target) updating matching 'QA' employee's Role = 'Lead' and Pay += 5000 safely via temp rewrite 'tmp10.dat' + os.replace().",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef promote_qa_to_lead10(eid_target):\n    updated = False\n    with open('emp10.dat', 'rb') as fin, open('tmp10.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[0] == eid_target and r[2].strip().upper() == 'QA':\n                    r[2] = 'Lead'; r[3] += 5000; updated = True\n                pickle.dump(r, fout)\n            except EOFError: break\n    os.replace('tmp10.dat', 'emp10.dat')\n    print('Promoted.' if updated else 'No matching QA found.')\n```\nMarking Scheme: 2M temp loop + Role change safety, 2M os.replace outside with.",
+          "hint": "Temp rewrite handles variable-length Role string safely!"
+        },
+        {
+          "q": "SQL queries on BOOKSTORE10 (ID INT PK, Title VARCHAR(30), Cat VARCHAR(15), Price INT, Sold INT):\n(i) Display 'Fiction' titles priced below 400.\n(ii) Show category-wise total revenue SUM(Price * Sold).\n(iii) Increase Price by 10% where Sold > 50.\n(iv) Delete unsold rows (Sold = 0) priced under 100.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT Title, Price FROM BOOKSTORE10 WHERE Cat = 'Fiction' AND Price < 400;\n-- (ii)\nSELECT Cat, SUM(Price * Sold) FROM BOOKSTORE10 GROUP BY Cat;\n-- (iii)\nUPDATE BOOKSTORE10 SET Price = Price * 1.10 WHERE Sold > 50;\n-- (iv)\nDELETE FROM BOOKSTORE10 WHERE Sold = 0 AND Price < 100;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard SQL CRUD & group calculation."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Zenith Campus (Admin: 30 PCs, CS: 135 PCs, Accounts: 20 PCs, Hostel: 40 PCs). Distances: CS-Hostel 50m, Hostel-Admin 45m, Admin-Accounts 60m, CS-Accounts 155m.\n(i) Best server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Topology inside CS wing.\n(v) Encrypted protocol protecting student portal logins (HTTPS).",
+          "marks": 5,
+          "answer": "(i) CS (135 PCs).\n(ii) CS–Hostel (50m) + Hostel–Admin (45m) + Admin–Accounts (60m) = 155m.\n(iii) Switch per wing; no Repeater needed (max hop 60m < 100m).\n(iv) Star topology.\n(v) HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 155m."
+        },
+        {
+          "q": "Write Python–MySQL function export_custom_delimiters10(city_nm) connecting to sales10, reading customers in city_nm cleanly via %s sorted alphabetically, printing rows, and exporting pipe-delimited (|) 'city_customers10.csv' cleanly.",
+          "marks": 5,
+          "answer": "```python\nimport csv\nimport mysql.connector as mc\n\ndef export_custom_delimiters10(city_nm):\n    con = mc.connect(host='localhost', user='root', password='password', database='sales10')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT CID, Name, Phone FROM CUST10 WHERE City = %s ORDER BY Name', (city_nm,))\n        rows = cur.fetchall()\n        with open('city_customers10.csv', 'w', newline='', encoding='utf-8') as f:\n            w = csv.writer(f, delimiter='|')\n            w.writerow(['CID', 'Name', 'Phone'])\n            w.writerows(rows)\n        for r in rows: print(r)\n        cur.close()\n    finally:\n        if con.is_connected(): con.close()\n```\nMarking Scheme: 2M parameterized MySQL query, 2M pipe CSV export, 1M cleanup.",
+          "hint": "Combine parameterized SQL with custom CSV delimiter."
+        },
+        {
+          "q": "Consider FACTORY10(FID, FName, City) and PROD10(PID, PName, FID, Units):\n(i) Show PName, FName, and Units.\n(ii) Total units produced per City.\n(iii) Show factories producing > 1000 units total.\n(iv) Increase Units by 50 in 'Pune' factories.\n(v) List factories currently having zero products.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT P.PName, F.FName, P.Units FROM PROD10 P JOIN FACTORY10 F ON P.FID = F.FID;\n-- (ii)\nSELECT F.City, SUM(P.Units) FROM FACTORY10 F JOIN PROD10 P ON F.FID = P.FID GROUP BY F.City;\n-- (iii)\nSELECT F.FName, SUM(P.Units) AS TotU FROM FACTORY10 F JOIN PROD10 P ON F.FID = P.FID GROUP BY F.FName HAVING TotU > 1000;\n-- (iv)\nUPDATE PROD10 SET Units = Units + 50 WHERE FID IN (SELECT FID FROM FACTORY10 WHERE City = 'Pune');\n-- (v)\nSELECT F.FName FROM FACTORY10 F LEFT JOIN PROD10 P ON F.FID = P.FID WHERE P.PID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on FID cleanly."
+        }
+      ]
+    }
+  ]
+}

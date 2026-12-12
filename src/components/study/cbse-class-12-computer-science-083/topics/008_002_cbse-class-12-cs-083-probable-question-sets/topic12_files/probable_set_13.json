@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-13",
+  "title": "CBSE Class XII CS (083) Probable Question Set 13 (70 Marks): Full-Syllabus Board Prediction Set 13 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(bool([]), bool([0]))?",
+          "marks": 1,
+          "answer": "Answer: False True.\nMarking Scheme: 1M.",
+          "hint": "1-element list [0] is truthy."
+        },
+        {
+          "q": "Which string method converts '  py  ' to '  py' stripping trailing whitespace only?",
+          "marks": 1,
+          "answer": "Answer: s.rstrip().\nMarking Scheme: 1M.",
+          "hint": "Right strip."
+        },
+        {
+          "q": "What does '2027'.join(['A', 'B', 'C']) return?",
+          "marks": 1,
+          "answer": "Answer: 'A2027B2027C'.\nMarking Scheme: 1M.",
+          "hint": "Inserts '2027' between elements."
+        },
+        {
+          "q": "Which built-in removes AND returns item at index 0 cleanly (L.pop(0)) vs tail (L.pop())?",
+          "marks": 1,
+          "answer": "Answer: L.pop(0) pops front (O(n)); L.pop() pops tail (O(1)).\nMarking Scheme: 1M.",
+          "hint": "Queue vs Stack pop."
+        },
+        {
+          "q": "Which mode opens an existing binary file ONLY for reading?",
+          "marks": 1,
+          "answer": "Answer: 'rb'.\nMarking Scheme: 1M.",
+          "hint": "Read binary."
+        },
+        {
+          "q": "What method seeks back 0 bytes from the start of a text/binary file (f.seek(0))?",
+          "marks": 1,
+          "answer": "Answer: f.seek(0).\nMarking Scheme: 1M.",
+          "hint": "Rewinds to start."
+        },
+        {
+          "q": "In csv.DictWriter, which method writes the header row specified in fieldnames?",
+          "marks": 1,
+          "answer": "Answer: writer.writeheader().\nMarking Scheme: 1M.",
+          "hint": "Outputs header row."
+        },
+        {
+          "q": "Which exception triggers when accessing d['unknown'] directly?",
+          "marks": 1,
+          "answer": "Answer: KeyError.\nMarking Scheme: 1M.",
+          "hint": "Missing dict key."
+        },
+        {
+          "q": "In Stack LIFO S = [5, 10, 15], after Push(20), Pop(), what is len(S)?",
+          "marks": 1,
+          "answer": "Answer: 3 (20 pushed then popped).\nMarking Scheme: 1M.",
+          "hint": "Net unchanged."
+        },
+        {
+          "q": "What is returned by sorted({'b': 2, 'a': 1})?",
+          "marks": 1,
+          "answer": "Answer: ['a', 'b'] (sorted list of keys).\nMarking Scheme: 1M.",
+          "hint": "Iterating dicts reads keys."
+        },
+        {
+          "q": "Output of print(2 + 8 // 3 * 2)?",
+          "marks": 1,
+          "answer": "Answer: 6 (8//3=2, 2*2=4, 2+4=6).\nMarking Scheme: 1M.",
+          "hint": "// and * left-to-right."
+        },
+        {
+          "q": "In def f(x=1, *y):, what does f() bind x and y to?",
+          "marks": 1,
+          "answer": "Answer: x=1, y=().\nMarking Scheme: 1M.",
+          "hint": "Default scalar + empty tuple."
+        },
+        {
+          "q": "Expand SMTP and PAN.",
+          "marks": 1,
+          "answer": "Answer: Simple Mail Transfer Protocol and Personal Area Network.\nMarking Scheme: 1M.",
+          "hint": "Acronyms."
+        },
+        {
+          "q": "Which SQL clause matches exact 3-character strings ending in 'n' (LIKE '__n')?",
+          "marks": 1,
+          "answer": "Answer: WHERE Col LIKE '__n'.\nMarking Scheme: 1M.",
+          "hint": "Two underscores + 'n'."
+        },
+        {
+          "q": "MySQL output: SELECT ABS(-13), ROUND(24.55, 1);?",
+          "marks": 1,
+          "answer": "Answer: 13 and 24.6.\nMarking Scheme: 1M.",
+          "hint": "Standard rounding."
+        },
+        {
+          "q": "Which SQL statement removes an entire table permanently including schema (DROP TABLE)?",
+          "marks": 1,
+          "answer": "Answer: DROP TABLE table_name;\nMarking Scheme: 1M.",
+          "hint": "DDL deletion."
+        },
+        {
+          "q": "What cursor attribute prints exact affected row count after UPDATE?",
+          "marks": 1,
+          "answer": "Answer: cur.rowcount.\nMarking Scheme: 1M.",
+          "hint": "Modified tuple count."
+        },
+        {
+          "q": "Assertion (A): Lists cannot act as dictionary KEYS in Python.\nReasoning (R): Only immutable hashable types can act as dictionary keys because key hashes must remain constant.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "Hash stability rule."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p13(L):\n    return [L[i] for i in range(len(L)-1, -1, -2)]\nprint(p13([10, 20, 30, 40, 50]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: [50, 30, 10] (indices 4, 2, 0).\nMarking Scheme: 2M.",
+          "hint": "Reverse step -2 from tail."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef DivSafe(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError\n        print('Zero!')\n    else:\n        print('Unreachable?')\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on except ZeroDivisionError:.\n2. Returning directly inside try: makes else: unreachable on success — compute res = a / b in try: and return res after else:!\nMarking Scheme: 1M each.",
+          "hint": "Colon + reachable else:."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\nnums = [1, 2, 3, 4]\ni = random.randint(0, 2)\nprint(nums[i] * nums[i])\n```\nList ALL possible printed squares.",
+          "marks": 2,
+          "answer": "Possible Outputs: 1, 4, 9 (nums[3]=4 never prints so 16 impossible).\nMarking Scheme: 2M.",
+          "hint": "Squares of 1, 2, 3."
+        },
+        {
+          "q": "Compare Optical Fibre and Twisted Pair (UTP) on max unboosted span and EMI immunity.",
+          "marks": 2,
+          "answer": "Optical Fibre spans kilometers with complete EMI immunity; UTP degrades after ~100m and picks up electrical noise.\nMarking Scheme: 1M each.",
+          "hint": "Distance + EMI."
+        },
+        {
+          "q": "Distinguish between Cookies and Web Cache.",
+          "marks": 2,
+          "answer": "Cookies store tiny stateful user/session values sent back to servers; Cache stores static HTML/JS/images locally to reduce download latency.\nMarking Scheme: 1M each.",
+          "hint": "Session state vs static asset speed."
+        },
+        {
+          "q": "Compare SELECT * FROM A, B; vs SELECT * FROM A JOIN B ON A.id = B.id; when |A|=3, |B|=4.",
+          "marks": 2,
+          "answer": "Comma join without WHERE outputs Cartesian Product (12 rows); JOIN ... ON filters strictly matching keys (<= 12 rows).\nMarking Scheme: 1M each.",
+          "hint": "12-row cross product vs matched equi-join."
+        },
+        {
+          "q": "MySQL output: SELECT YEAR('2027-09-30'), INSTR('DATA', 'TA');.",
+          "marks": 2,
+          "answer": "Output: 2027 and 3.\nMarking Scheme: 1M each.",
+          "hint": "1-based index of 'TA'."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_titlecase13() reading 'text13.txt' and printing Title-Cased words (w[0].isupper() and w[1:].islower()) plus count.",
+          "marks": 3,
+          "answer": "```python\ndef extract_titlecase13():\n    cnt = 0\n    with open('text13.txt', 'r', encoding='utf-8') as f:\n        for raw in f.read().split():\n            w = raw.strip('.,!?;:')\n            if len(w) >= 2 and w[0].isupper() and w[1:].islower():\n                print(w, end=' '); cnt += 1\n    print('\\nCount:', cnt)\n```\nMarking Scheme: 1M trim/read, 1M TitleCase check, 1M count.",
+          "hint": "Trim punctuation cleanly."
+        },
+        {
+          "q": "Write Stack functions Push_Gt50_13(stk, scores) pushing tuples (name, score) with score >= 50 from dict scores, and Pop_Show13(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Gt50_13(stk, scores):\n    for nm, sc in scores.items():\n        if sc >= 50: stk.append((nm, sc))\n\ndef Pop_Show13(stk):\n    if not stk: print('Stack Empty')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M .items() push, 1.5M LIFO pop.",
+          "hint": "Verify dict .items()."
+        },
+        {
+          "q": "Predict output:\n```python\nx = 20\ndef outer13():\n    x = 5\n    def inner13():\n        nonlocal x\n        x += 3\n    inner13()\n    return x\nprint(outer13(), x)\n```",
+          "marks": 3,
+          "answer": "Exact Output: 8 20 (nonlocal x modifies enclosing 5->8; global x=20 untouched).\nMarking Scheme: 1.5M each.",
+          "hint": "Enclosing vs global scope."
+        },
+        {
+          "q": "Write csv_count_dept13(dept) reading 'staff13.csv' ([ID, Name, Dept, Pay]) and printing mean salary in dept cleanly.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_count_dept13(dept):\n    tot = cnt = 0\n    with open('staff13.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f); next(rd, None)\n        for r in rd:\n            if len(r) >= 4 and r[2].strip().lower() == dept.strip().lower():\n                tot += float(r[3]); cnt += 1\n    print(f'Avg Pay ({dept}):', round(tot / cnt, 2) if cnt else 0.0)\n```\nMarking Scheme: 1.5M CSV loop, 1.5M zero-guarded average.",
+          "hint": "Guard cnt == 0."
+        },
+        {
+          "q": "Table FLIGHT13 (No, Origin, Dest, Fare): (1,'DEL','BOM',4500), (2,'CCU','DEL',5200), (3,'BOM','BLR',3800), (4,'DEL','BLR',6100).\nOutputs:\n(i) SELECT Origin, MAX(Fare) FROM FLIGHT13 GROUP BY Origin;\n(ii) SELECT No FROM FLIGHT13 WHERE Dest = 'BLR' ORDER BY Fare DESC;\n(iii) SELECT AVG(Fare) FROM FLIGHT13;",
+          "marks": 3,
+          "answer": "(i)\nDEL | 6100\nCCU | 5200\nBOM | 3800\n(ii)\n4\n3\n(iii)\n4900.0  ((4500+5200+3800+6100)/4)\nMarking Scheme: 1M each.",
+          "hint": "Verify average 19600 / 4 = 4900.0."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'books13.dat' stores [BNo, Title, Genre, Price]. Write discount_fiction13() reducing price of 'Fiction' books by 15% cleanly via 'tmp13.dat' + os.replace() and counting modified entries.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef discount_fiction13():\n    cnt = 0\n    with open('books13.dat', 'rb') as fin, open('tmp13.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[2].strip().lower() == 'fiction':\n                    r[3] = round(r[3] * 0.85, 2)\n                    cnt += 1\n                pickle.dump(r, fout)\n            except EOFError: break\n    os.replace('tmp13.dat', 'books13.dat')\n    print('Discounted Fiction books:', cnt)\n```\nMarking Scheme: 2M selective pickle update, 2M os.replace outside with.",
+          "hint": "Preserve non-fiction untouched."
+        },
+        {
+          "q": "SQL queries on CAR13 (CID INT PK, Model VARCHAR(20), Make VARCHAR(15), Color VARCHAR(12), Rent INT):\n(i) Display 'White' cars renting under 2000 per day.\n(ii) Total daily fleet rent per Make.\n(iii) Double Rent where Make = 'BMW'.\n(iv) Delete records with Rent IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM CAR13 WHERE Color = 'White' AND Rent < 2000;\n-- (ii)\nSELECT Make, SUM(Rent) FROM CAR13 GROUP BY Make;\n-- (iii)\nUPDATE CAR13 SET Rent = Rent * 2 WHERE Make = 'BMW';\n-- (iv)\nDELETE FROM CAR13 WHERE Rent IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Metro Rail Control Hub (Admin: 30 PCs, Depot: 20 PCs, OCC: 130 PCs, Signaling: 45 PCs). Distances: OCC-Signaling 45m, Signaling-Admin 50m, Admin-Depot 70m, OCC-Depot 155m.\n(i) Best server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Guided cable carrying real-time traction telemetry unaffected by overhead AC electromagnetic lines (OCC–Signaling).\n(v) Encrypted protocol connecting control center backups remotely (SFTP).",
+          "marks": 5,
+          "answer": "(i) OCC (130 PCs).\n(ii) OCC–Signaling (45m) + Signaling–Admin (50m) + Admin–Depot (70m) = 165m.\n(iii) Switch per block; no Repeater needed (max hop 70m < 100m).\n(iv) Optical Fibre (EMI immune).\n(v) SFTP.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 155m hop."
+        },
+        {
+          "q": "Write Python–MySQL function insert_or_update_item13(code, name, qty) connecting to inv13, checking if code exists in STOCK13; if present adding qty via UPDATE, else inserting new row via INSERT, and committing cleanly.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef insert_or_update_item13(code, name, qty):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='inv13')\n        cur = con.cursor()\n        cur.execute('SELECT Qty FROM STOCK13 WHERE Code = %s', (code,))\n        row = cur.fetchone()\n        if row:\n            cur.execute('UPDATE STOCK13 SET Qty = Qty + %s WHERE Code = %s', (qty, code))\n            print('Updated existing stock.')\n        else:\n            cur.execute('INSERT INTO STOCK13 VALUES (%s, %s, %s)', (code, name, qty))\n            print('Inserted new item.')\n        con.commit()\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M lookup, 2M upsert branching + %s, 1.5M commit/rollback/close.",
+          "hint": "Upsert pattern in Python–MySQL."
+        },
+        {
+          "q": "Consider AUTHOR13(AID, Name, Country) and BOOK13(BID, Title, AID, Sales):\n(i) Display Title, Name, Country, and Sales.\n(ii) Total book sales per Country.\n(iii) Authors selling > 10000 copies combined.\n(iv) Display 'India' authors sorted alphabetically.\n(v) Show books having Sales = 0.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT B.Title, A.Name, A.Country, B.Sales FROM BOOK13 B JOIN AUTHOR13 A ON B.AID = A.AID;\n-- (ii)\nSELECT A.Country, SUM(B.Sales) FROM AUTHOR13 A JOIN BOOK13 B ON A.AID = B.AID GROUP BY A.Country;\n-- (iii)\nSELECT A.Name, SUM(B.Sales) AS TotS FROM AUTHOR13 A JOIN BOOK13 B ON A.AID = B.AID GROUP BY A.Name HAVING TotS > 10000;\n-- (iv)\nSELECT Name FROM AUTHOR13 WHERE Country = 'India' ORDER BY Name ASC;\n-- (v)\nSELECT Title FROM BOOK13 WHERE Sales = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on AID cleanly."
+        }
+      ]
+    }
+  ]
+}

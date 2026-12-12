@@ -1,48 +1,12 @@
-=============================================================================
-CODER & ACCOTAX ACADEMIC STUDY NOTES
-Course: Introduction to Machine Learning (Subject Code: BCAC701B)
-Module: K-Nearest Neighbours (KNN)
-Topic 11: Worked Example 3: KNN with different values of K
-Author: Sukanta Hui | Barrackpore, West Bengal, India
-=============================================================================
+TOPIC 11 — WORKED EXAMPLE 3: KNN WITH DIFFERENT VALUES OF K (BCAC701B)
+Author: Sukanta Hui | Coder & AccoTax, Barrackpore
 
-1. THEORETICAL FOUNDATION & CONCEPTS
------------------------------------------------------------------------------
-Topic: Worked Example 3: KNN with different values of K
-Module Scope: K-Nearest Neighbours (KNN)
+1. EXACT PREDICTION FLIP TRACE (N1..N9)
+   - K = 1: [0]               -> Class 0 (Overfit! Tricked by single noisy outlier N1)
+   - K = 3: [0, 1, 1]         -> Class 1 (2 vs 1 = 67%, balanced local majority)
+   - K = 5: [0, 1, 1, 1, 0]   -> Class 1 (3 vs 2 = 60%, stable sweet spot)
+   - K = 7: [..., 0, 0]       -> Class 0 (3 vs 4 = 43%, outer opposing ring bleeds in!)
+   - K = 9: [..., 0, 0, 0, 0] -> Class 0 (3 vs 6 = 33%, high-bias underfitting)
 
-Core Conceptual Formulation:
-- Detailed examination of Worked Example 3: KNN with different values of K within the K-Nearest Neighbours (KNN) framework.
-- Mathematical formulation, algorithmic mechanics, and optimization equations.
-- In-depth understanding of loss surfaces, bias-variance trade-offs, and empirical convergence.
-
------------------------------------------------------------------------------
-2. MATHEMATICAL FORMULATION & ALGORITHMS
------------------------------------------------------------------------------
-- Input Feature Matrix: X in R^(N x d)
-- Optimization Function: min_w (1/N) * sum_{i=1}^N Loss(h(x_i), y_i) + lambda * Omega(w)
-- Continuous evaluation of empirical error gradients and hyperparameter tuning.
-
------------------------------------------------------------------------------
-3. REAL-WORLD REGIONAL INDUSTRIAL CASE STUDIES
------------------------------------------------------------------------------
-Case 1: Academic Learning Analytics at Barrackpore Institute (Mamata & Mahima)
-Case 2: Commercial Real Estate & Financial Valuation in Kolkata & Salt Lake (Debangshu)
-Case 3: Retail Customer Intelligence & Segmentation in Ichapur (Susmita)
-Case 4: Clinical Diagnostic Perception at Jadavpur Medical Research Hub (Abhronila)
-
------------------------------------------------------------------------------
-4. COMMON PITFALLS & INDUSTRY BEST PRACTICES
------------------------------------------------------------------------------
-- Common Pitfall: Premature overfitting on training data without validation cross-checks.
-- Common Pitfall: Failing to scale input features prior to gradient descent optimization.
-- Best Practice: Always establish a simple baseline benchmark before training complex models.
-- Best Practice: Rigorously audit test splits to prevent subtle data leakage.
-
------------------------------------------------------------------------------
-5. INSTRUCTOR CHECKLIST & REVISION NOTES (SUKANTA HUI)
------------------------------------------------------------------------------
-[ ] Master the foundational definitions, formulas, and terminology of Worked Example 3: KNN with different values of K.
-[ ] Understand the step-by-step algorithmic pipeline and optimization updates.
-[ ] Relate theoretical principles to regional industrial case studies and applications.
-=============================================================================
+2. TAKEAWAY LESSON
+   - Notice Uniform K=5 (60%) resisted close outlier N1 even better than 1/d weighting (53.8%) because N1 sat very close (w=2.22)! Always tune both K and weights via CV.

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-17",
+  "title": "CBSE Class XII CS (083) Probable Question Set 17 (70 Marks): Full-Syllabus Board Prediction Set 17 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(not True and False or True)?",
+          "marks": 1,
+          "answer": "Answer: True ((False and False) or True).\nMarking Scheme: 1M.",
+          "hint": "not > and > or."
+        },
+        {
+          "q": "Which built-in removes ALL occurrences or first occurrence when calling L.remove(10)?",
+          "marks": 1,
+          "answer": "Answer: Removes ONLY the FIRST occurrence of 10 (throws ValueError if absent).\nMarking Scheme: 1M.",
+          "hint": "First match only."
+        },
+        {
+          "q": "What does 'CS083'.rjust(7, '0') return?",
+          "marks": 1,
+          "answer": "Answer: '00CS083'.\nMarking Scheme: 1M.",
+          "hint": "Right aligns inside width 7."
+        },
+        {
+          "q": "In t = (1, 2, 3, 2), what does t.count(2) return?",
+          "marks": 1,
+          "answer": "Answer: 2.\nMarking Scheme: 1M.",
+          "hint": "Counts frequency of 2."
+        },
+        {
+          "q": "Which file mode opens an existing binary file ONLY for reading & updating in-place?",
+          "marks": 1,
+          "answer": "Answer: 'rb+'.\nMarking Scheme: 1M.",
+          "hint": "Binary random update."
+        },
+        {
+          "q": "What does pos = f.tell() return immediately after opening an empty file in 'w' mode?",
+          "marks": 1,
+          "answer": "Answer: 0.\nMarking Scheme: 1M.",
+          "hint": "Starts at byte 0."
+        },
+        {
+          "q": "In csv.writer, what writes single 1D row list ['A', 10] cleanly?",
+          "marks": 1,
+          "answer": "Answer: writer.writerow(['A', 10]).\nMarking Scheme: 1M.",
+          "hint": "Single row method."
+        },
+        {
+          "q": "Which exception triggers on missing module import import fake_pkg?",
+          "marks": 1,
+          "answer": "Answer: ModuleNotFoundError.\nMarking Scheme: 1M.",
+          "hint": "Import subclass error."
+        },
+        {
+          "q": "In Stack LIFO S = ['X', 'Y', 'Z'], what stays after 1 pop()?",
+          "marks": 1,
+          "answer": "Answer: ['X', 'Y'].\nMarking Scheme: 1M.",
+          "hint": "'Z' popped."
+        },
+        {
+          "q": "Output of print(bool((0)), bool((0,)))?",
+          "marks": 1,
+          "answer": "Answer: False True ((0) is int 0; (0,) is 1-tuple).\nMarking Scheme: 1M.",
+          "hint": "Trailing comma differentiates tuple."
+        },
+        {
+          "q": "Which statement forces an early exit ONLY out of a while True: loop cleanly?",
+          "marks": 1,
+          "answer": "Answer: break.\nMarking Scheme: 1M.",
+          "hint": "Exits loop."
+        },
+        {
+          "q": "In def h(x, y=5):, calling h(y=2, x=8) returns x // y equal to what?",
+          "marks": 1,
+          "answer": "Answer: 4 (8 // 2).\nMarking Scheme: 1M.",
+          "hint": "Keyword arguments."
+        },
+        {
+          "q": "Expand Telnet vs SSH ports.",
+          "marks": 1,
+          "answer": "Answer: Telnet uses Port 23 (unencrypted); SSH uses Port 22 (encrypted).\nMarking Scheme: 1M.",
+          "hint": "Remote shell ports."
+        },
+        {
+          "q": "Which SQL clause filters groups AFTER GROUP BY?",
+          "marks": 1,
+          "answer": "Answer: HAVING.\nMarking Scheme: 1M.",
+          "hint": "Post-group predicate."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(33, 5), LENGTH('CBSE 12');?",
+          "marks": 1,
+          "answer": "Answer: 3 and 7.\nMarking Scheme: 1M.",
+          "hint": "Space counts as 1 char."
+        },
+        {
+          "q": "Which SQL constraint requires values to be unique across rows?",
+          "marks": 1,
+          "answer": "Answer: UNIQUE (or PRIMARY KEY).\nMarking Scheme: 1M.",
+          "hint": "Uniqueness constraint."
+        },
+        {
+          "q": "Which cursor method reads up to 3 remaining tuples (cur.fetchmany(3))?",
+          "marks": 1,
+          "answer": "Answer: cur.fetchmany(3).\nMarking Scheme: 1M.",
+          "hint": "Batch reader."
+        },
+        {
+          "q": "Assertion (A): try ... except: bare clause is preferred over specific exceptions (except ValueError:).\nReasoning (R): Catching explicit exception classes prevents silently masking typos (NameError) or interrupts (KeyboardInterrupt).\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "Specific handlers always preferred."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p17(s):\n    return '-'.join(w[0].upper() for w in s.split())\nprint(p17('central board exam'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: C-B-E.\nMarking Scheme: 2M.",
+          "hint": "Uppercase initials joined by hyphen."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef CheckPrime17(n):\n    for i in range(2, n):\n        if n % i = 0:\n            return False\n    Return True\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. = -> == inside if n % i == 0:.\n2. Capitalized Return True -> lowercase return True.\nMarking Scheme: 1M each.",
+          "hint": "Equality + return case."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\nvals = [10, 20, 30, 40]\ni = random.randint(1, 2)\nprint(vals[i] * 2)\n```\nList ONLY exact possible numbers printed.",
+          "marks": 2,
+          "answer": "Possible Outputs: 40 (i=1), 60 (i=2).\nMarking Scheme: 2M.",
+          "hint": "Doubles 20 or 30."
+        },
+        {
+          "q": "Compare LAN and MAN on physical span and use case.",
+          "marks": 2,
+          "answer": "LAN covers < 2 km (school/office rooms via Ethernet/Wi-Fi); MAN covers ~5–50 km linking branches across an entire city.\nMarking Scheme: 1M each.",
+          "hint": "Campus vs citywide."
+        },
+        {
+          "q": "Explain 2FA (Two-Factor Authentication) cleanly with 1 real example.",
+          "marks": 2,
+          "answer": "Requires two independent verification proofs (e.g., Password + SMS/Authenticator OTP). Even if a password leaks, attackers lack the live second factor.\nMarking Scheme: 1M def, 1M example/benefit.",
+          "hint": "Knowledge + possession proof."
+        },
+        {
+          "q": "Compare Alternate Key vs Foreign Key.",
+          "marks": 2,
+          "answer": "Alternate Key is an unselected Candidate Key identifying rows inside its OWN table; Foreign Key references another parent table's Primary Key.\nMarking Scheme: 1M each.",
+          "hint": "Intra-table candidate vs inter-table reference."
+        },
+        {
+          "q": "MySQL output: SELECT SUBSTR('BARRACKPORE', 5, 3), ABS(-17);.",
+          "marks": 2,
+          "answer": "Output: 'ACK' and 17.\nMarking Scheme: 1M each.",
+          "hint": "1-based index 5 = 'A'."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write extract_digits_lines17() reading 'log17.txt' and printing ONLY lines containing at least 3 digits alongside digit count on each printed line.",
+          "marks": 3,
+          "answer": "```python\ndef extract_digits_lines17():\n    with open('log17.txt', 'r', encoding='utf-8') as f:\n        for idx, line in enumerate(f, 1):\n            dc = sum(1 for c in line if c.isdigit())\n            if dc >= 3:\n                print(f'Line {idx} ({dc} digits): {line.strip()}')\n```\nMarking Scheme: 1.5M line enum & digit count, 1.5M >= 3 print.",
+          "hint": "Count isdigit() characters per line."
+        },
+        {
+          "q": "Write Stack helpers Push_Gt70_17(stk, scores) pushing tuples (name, score) with score >= 70 from [('Ami', 82), ('Dev', 65), ('Zoya', 91)], and Pop_Show17(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Gt70_17(stk, scores):\n    for nm, sc in scores:\n        if sc >= 70: stk.append((nm, sc))\n\ndef Pop_Show17(stk):\n    if not stk: print('Underflow')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M push filter, 1.5M LIFO pop.",
+          "hint": "Outputs Zoya then Ami."
+        },
+        {
+          "q": "Predict output:\n```python\nd = {'a': 1, 'b': 2}\ndef mod17(mp):\n    mp['c'] = 3\n    mp = {'z': 99}\nmod17(d)\nprint(sorted(d.keys()))\n```",
+          "marks": 3,
+          "answer": "Exact Output: ['a', 'b', 'c'] (mp['c'] = 3 mutates d; mp = ... rebinds local parameter only!).\nMarking Scheme: 3M.",
+          "hint": "In-place mutation vs local rebind."
+        },
+        {
+          "q": "Write csv_count_city_sal17() reading 'staff17.csv' ([ID, Name, City, Salary]) and reporting total payroll per City sorted alphabetically.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_count_city_sal17():\n    city_pay = {}\n    with open('staff17.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f); next(rd, None)\n        for r in rd:\n            if len(r) >= 4:\n                city_pay[r[2]] = city_pay.get(r[2], 0.0) + float(r[3])\n    for c, tot in sorted(city_pay.items()): print(f'{c}: Rs.{tot:.2f}')\n```\nMarking Scheme: 1.5M CSV dict sum, 1.5M sorted print.",
+          "hint": "Accumulator dictionary by city."
+        },
+        {
+          "q": "Table MOBILE17 (ID, Model, Brand, Cost): (1,'i15','Apple',78000), (2,'M34','Samsung',18000), (3,'i14','Apple',62000), (4,'A35','Samsung',30000).\nOutputs:\n(i) SELECT Brand, COUNT(*), AVG(Cost) FROM MOBILE17 GROUP BY Brand;\n(ii) SELECT Model FROM MOBILE17 WHERE Cost < 35000 ORDER BY Cost DESC;\n(iii) SELECT MAX(Cost) FROM MOBILE17;",
+          "marks": 3,
+          "answer": "(i)\nApple | 2 | 70000.0\nSamsung | 2 | 24000.0\n(ii)\nA35\nM34\n(iii)\n78000\nMarking Scheme: 1M each.",
+          "hint": "Verify brand averages cleanly."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'inventory17.dat' stores [Code, Item, Price, Stock]. Write hike_above_1000_17() increasing Price by 10% in-place via rb+, tell(), seek() cleanly for items with Price >= 1000.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef hike_above_1000_17():\n    cnt = 0\n    with open('inventory17.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                r = pickle.load(f)\n                if r[2] >= 1000:\n                    r[2] = round(r[2] * 1.10, 2)\n                    f.seek(pos); pickle.dump(r, f); cnt += 1\n            except EOFError: break\n    print('Updated high-value items:', cnt)\n```\nMarking Scheme: 2M rb+ & tell, 2M seek/dump & count.",
+          "hint": "Capture byte pos right before load."
+        },
+        {
+          "q": "SQL queries on LIBRARY17 (BID INT PK, Title VARCHAR(30), Subject VARCHAR(15), Copies INT, Price INT):\n(i) Display 'Physics' books having Copies >= 5.\n(ii) Show subject-wise total book copies.\n(iii) Increase Copies by 3 where Subject = 'CS'.\n(iv) Delete records where Title IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM LIBRARY17 WHERE Subject = 'Physics' AND Copies >= 5;\n-- (ii)\nSELECT Subject, SUM(Copies) FROM LIBRARY17 GROUP BY Subject;\n-- (iii)\nUPDATE LIBRARY17 SET Copies = Copies + 3 WHERE Subject = 'CS';\n-- (iv)\nDELETE FROM LIBRARY17 WHERE Title IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Kaveri Pharma Campus (Admin: 30 PCs, CleanLab: 20 PCs, RD_Center: 115 PCs, Packaging: 40 PCs). Distances: RD_Center-Packaging 50m, Packaging-Admin 45m, Admin-CleanLab 70m, RD_Center-CleanLab 150m.\n(i) Best server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Suggested topology inside RD_Center.\n(v) Encrypted protocol & hardware protecting pharma patents from external intruders (HTTPS + Firewall).",
+          "marks": 5,
+          "answer": "(i) RD_Center (115 PCs).\n(ii) RD_Center–Packaging (50m) + Packaging–Admin (45m) + Admin–CleanLab (70m) = 165m.\n(iii) Switch per block; no Repeater needed (max hop 70m < 100m).\n(iv) Star topology.\n(v) HTTPS + Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 165m."
+        },
+        {
+          "q": "Write Python–MySQL interactive helper update_employee_dept17(eid, new_dept) connecting to hr17, checking if eid exists via %s, displaying old record, updating Dept = %s, committing cleanly, and verifying via cur.rowcount.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef update_employee_dept17(eid, new_dept):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='hr17')\n        cur = con.cursor()\n        cur.execute('SELECT Name, Dept FROM EMP17 WHERE EID = %s', (eid,))\n        row = cur.fetchone()\n        if not row:\n            print('Employee ID not found.')\n        else:\n            print(f'Transferring {row[0]}: {row[1]} -> {new_dept}')\n            cur.execute('UPDATE EMP17 SET Dept = %s WHERE EID = %s', (new_dept, eid))\n            con.commit()\n            print('Updated rows:', cur.rowcount)\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/lookup, 2M parameterized update+commit, 1.5M rowcount & error handling.",
+          "hint": "Rollback safely on DB errors."
+        },
+        {
+          "q": "Consider COMPANY17(CID, CName, City) and GADGET17(GID, GName, CID, Price):\n(i) Display GName, CName, City, and Price.\n(ii) Total gadget inventory price per City.\n(iii) Show companies producing gadgets averaging > 20000.\n(iv) Count gadgets made by each company.\n(v) List companies having zero gadgets.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT G.GName, C.CName, C.City, G.Price FROM GADGET17 G JOIN COMPANY17 C ON G.CID = C.CID;\n-- (ii)\nSELECT C.City, SUM(G.Price) FROM GADGET17 G JOIN COMPANY17 C ON G.CID = C.CID GROUP BY C.City;\n-- (iii)\nSELECT C.CName, AVG(G.Price) AS AvgP FROM COMPANY17 C JOIN GADGET17 G ON C.CID = G.CID GROUP BY C.CName HAVING AvgP > 20000;\n-- (iv)\nSELECT C.CName, COUNT(G.GID) FROM COMPANY17 C LEFT JOIN GADGET17 G ON C.CID = G.CID GROUP BY C.CName;\n-- (v)\nSELECT C.CName FROM COMPANY17 C LEFT JOIN GADGET17 G ON C.CID = G.CID WHERE G.GID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on CID cleanly."
+        }
+      ]
+    }
+  ]
+}

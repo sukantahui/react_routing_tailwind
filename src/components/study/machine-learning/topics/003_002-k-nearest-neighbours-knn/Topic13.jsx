@@ -15,13 +15,13 @@ export default function Topic13() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full shadow-inner">
-            🤖 Machine Learning • 003 • 002-k-nearest-neighbours-knn
+            BCAC701B • 003 • 002-k-nearest-neighbours-knn
           </span>
           <span className="px-3 py-1 text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-full">
             Comprehensive Module Evaluation
           </span>
           <span className="px-3 py-1 text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full">
-            750 Question Master Bank
+            {questions.length} Curated Evaluation Questions
           </span>
         </div>
 
@@ -30,17 +30,17 @@ export default function Topic13() {
         </h1>
 
         <p className="text-base sm:text-lg text-slate-300 max-w-4xl leading-relaxed">
-          Comprehensive evaluation covering all 13 topics in this module with 50 dedicated questions per topic plus 100 integrated mixed scenarios. Test your knowledge in focus or list mode with instant feedback and honor roll certificate generation.
+          Comprehensive evaluation covering all 13 KNN topics (Topics 0–12) plus 10 integrated synthesis scenarios — zero boilerplate, featuring metric inequalities, scaling traps, K bias–variance flips, 1/d voting, Curse of Dimensionality, and worked fruit/student calculations.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-800/80 text-xs sm:text-sm">
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-indigo-400 font-bold">✓</span>
-            <span><strong>50 Qs / Topic:</strong> 13 Topic Areas</span>
+            <span><strong>10 Qs / Topic:</strong> 13 Topic Areas</span>
           </div>
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-emerald-400 font-bold">✓</span>
-            <span><strong>100 Qs:</strong> Mixed Synthesis</span>
+            <span><strong>Zero Boilerplate:</strong> 140 Unique Qs</span>
           </div>
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-amber-400 font-bold">✓</span>
@@ -72,7 +72,7 @@ export default function Topic13() {
       <Teacher
         note={
           "Congratulations on attempting the master evaluation for K-Nearest Neighbours (KNN)! " +
-          "Carefully review every question and explanation. Take the test in 25, 50, or full size, verify your score on the leaderboard, and lock in your conceptual foundation before proceeding."
+          "Keep checking Feature Scaling inside Pipelines, odd K Cross-Validation U-curves, 1/d tie handling, and Curse-of-Dimensionality limits before advancing to Naive Bayes Classifier."
         }
       />
     </div>

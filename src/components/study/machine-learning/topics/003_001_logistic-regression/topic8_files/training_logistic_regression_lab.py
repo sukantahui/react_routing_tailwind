@@ -1,77 +1,39 @@
 """
-=============================================================================
-TOPIC 8: TRAINING LOGISTIC REGRESSION
-Module: Logistic Regression (Slug: 003_001_logistic-regression)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Training Logistic Regression.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 8: Training Logistic Regression From Scratch Using Gradient Descent
+Minimizes Binary Cross-Entropy + L2 Penalty on scaled Barrackpore student data.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic8LabEngine:
-    """
-    Simulation engine for Training Logistic Regression in Logistic Regression.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Features: (Hours_scaled, Attendance_scaled, Passed_y)
+raw = [
+    (2.0, 55, 0), (3.0, 60, 0), (3.5, 68, 0), (4.0, 72, 0),
+    (5.5, 78, 1), (6.5, 84, 1), (7.5, 88, 1), (8.5, 94, 1),
+]
+n = len(raw)
+m1 = sum(r[0] for r in raw) / n
+s1 = math.sqrt(sum((r[0] - m1) ** 2 for r in raw) / n)
+m2 = sum(r[1] for r in raw) / n
+s2 = math.sqrt(sum((r[1] - m2) ** 2 for r in raw) / n)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Training Logistic Regression",
-            "module": "Logistic Regression",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+dataset = [((r[0] - m1) / s1, (r[1] - m2) / s2, r[2]) for r in raw]
+w1, w2, b = 0.0, 0.0, 0.0
+lr, lam = 0.5, 0.05
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("TRAINING LOGISTIC REGRESSION")
-    print("Module: Logistic Regression")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def sigmoid(z):
+    return 1.0 / (1.0 + math.exp(-max(min(z, 30.0), -30.0)))
 
-if __name__ == "__main__":
-    run_laboratory()
+for epoch in range(0, 101):
+    loss, gw1, gw2, gb = 0.0, 0.0, 0.0, 0.0
+    for x1, x2, y in dataset:
+        p = min(max(sigmoid(w1 * x1 + w2 * x2 + b), 1e-15), 1 - 1e-15)
+        loss += -(y * math.log(p) + (1 - y) * math.log(1 - p))
+        err = p - y
+        gw1 += err * x1
+        gw2 += err * x2
+        gb += err
+    loss = loss / n + (lam / (2 * n)) * (w1 * w1 + w2 * w2)
+    if epoch in (0, 10, 25, 50, 100):
+        print(f"Epoch {epoch:>3} | LogLoss={loss:.4f} | w=[{w1:.3f}, {w2:.3f}] | b={b:.3f}")
+    w1 -= lr * (gw1 / n + (lam / n) * w1)
+    w2 -= lr * (gw2 / n + (lam / n) * w2)
+    b  -= lr * (gb / n)

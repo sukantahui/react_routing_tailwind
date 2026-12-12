@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-15",
+  "title": "CBSE Class XII CS (083) Probable Question Set 15 (70 Marks): Full-Syllabus Board Prediction Set 15 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print('27'.rjust(4, '*'))?",
+          "marks": 1,
+          "answer": "Answer: '**27'.\nMarking Scheme: 1M.",
+          "hint": "Pads left to width 4."
+        },
+        {
+          "q": "Which operator tests strict inequality in Python?",
+          "marks": 1,
+          "answer": "Answer: !=.\nMarking Scheme: 1M.",
+          "hint": "Standard Python inequality."
+        },
+        {
+          "q": "What does 'A B  C'.split() return?",
+          "marks": 1,
+          "answer": "Answer: ['A', 'B', 'C'] (collapses consecutive whitespace).\nMarking Scheme: 1M.",
+          "hint": "No-arg split() skips empty gaps."
+        },
+        {
+          "q": "Which built-in adds elements [4, 5] to end of list L = [1] flattening into [1, 4, 5]?",
+          "marks": 1,
+          "answer": "Answer: L.extend([4, 5]).\nMarking Scheme: 1M.",
+          "hint": "Flattening extend."
+        },
+        {
+          "q": "Which mode opens a text file for writing and fails cleanly ONLY if 'a.txt' is read-only (PermissionError), while creating if absent?",
+          "marks": 1,
+          "answer": "Answer: 'w' (or 'a').\nMarking Scheme: 1M.",
+          "hint": "w and a create absent files."
+        },
+        {
+          "q": "What method moves cursor back 0 bytes from EOF to compute byte size via tell()?",
+          "marks": 1,
+          "answer": "Answer: f.seek(0, 2).\nMarking Scheme: 1M.",
+          "hint": "Requires binary mode if relative non-zero, seek(0, 2) jumps to EOF."
+        },
+        {
+          "q": "In csv.writer, what separates fields when delimiter='~' is passed?",
+          "marks": 1,
+          "answer": "Answer: Tilde '~'.\nMarking Scheme: 1M.",
+          "hint": "Custom delimiter parameter."
+        },
+        {
+          "q": "Which exception triggers if open('dir/') attempts opening a directory as a file?",
+          "marks": 1,
+          "answer": "Answer: IsADirectoryError (or PermissionError on Windows).\nMarking Scheme: 1M.",
+          "hint": "Subclass of OSError."
+        },
+        {
+          "q": "In Stack LIFO S = [10, 20], after Push(30), Peek(), what is len(S)?",
+          "marks": 1,
+          "answer": "Answer: 3 (Peek never removes elements).\nMarking Scheme: 1M.",
+          "hint": "Peek is read-only."
+        },
+        {
+          "q": "Output of print(tuple([1, 2]) == (1, 2))?",
+          "marks": 1,
+          "answer": "Answer: True.\nMarking Scheme: 1M.",
+          "hint": "Converts list cleanly to equal tuple."
+        },
+        {
+          "q": "Which built-in reverses list L returning None cleanly (L.reverse())?",
+          "marks": 1,
+          "answer": "Answer: L.reverse().\nMarking Scheme: 1M.",
+          "hint": "In-place list reverse."
+        },
+        {
+          "q": "In def fn(a=10, b=20):, calling fn(b=5) returns a - b equal to what?",
+          "marks": 1,
+          "answer": "Answer: 5 (10 - 5).\nMarking Scheme: 1M.",
+          "hint": "Keyword b=5, default a=10."
+        },
+        {
+          "q": "Expand IMAP and URL.",
+          "marks": 1,
+          "answer": "Answer: Internet Message Access Protocol and Uniform Resource Locator.\nMarking Scheme: 1M.",
+          "hint": "Email & web address acronyms."
+        },
+        {
+          "q": "Which SQL aggregate counts ONLY non-NULL entries inside Commission?",
+          "marks": 1,
+          "answer": "Answer: COUNT(Commission).\nMarking Scheme: 1M.",
+          "hint": "COUNT(*) counts NULL rows too."
+        },
+        {
+          "q": "MySQL output: SELECT ROUND(12.345, 1), MOD(31, 6);?",
+          "marks": 1,
+          "answer": "Answer: 12.3 and 1.\nMarking Scheme: 1M.",
+          "hint": "31 = 6*5 + 1."
+        },
+        {
+          "q": "Which SQL clause matches strings NOT ending in 'a' (NOT LIKE '%a')?",
+          "marks": 1,
+          "answer": "Answer: WHERE Name NOT LIKE '%a'.\nMarking Scheme: 1M.",
+          "hint": "Negated pattern match."
+        },
+        {
+          "q": "Which connection method confirms live connection status (con.is_connected())?",
+          "marks": 1,
+          "answer": "Answer: con.is_connected().\nMarking Scheme: 1M.",
+          "hint": "Boolean connection status check."
+        },
+        {
+          "q": "Assertion (A): In try ... except ZeroDivisionError:, finally: is skipped if an exception happens.\nReasoning (R): finally: executes unconditionally whether exceptions occur, get caught, or propagate.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "finally ALWAYS runs."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef f15(s):\n    return {c: s.count(c) for c in sorted(set(s)) if c.isdigit()}\nprint(f15('cb2027se7'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: {'0': 1, '2': 2, '7': 2}.\nMarking Scheme: 2M.",
+          "hint": "Sorted digit frequencies."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef SumPositive(L)\n    tot = 0\n    for x in L:\n        if x > 0:\n            tot =+ x\n    return tot\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on def SumPositive(L):.\n2. =+ -> += in tot += x.\nMarking Scheme: 1M each.",
+          "hint": "Function colon + increment operator."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\nt = ['A', 'E', 'I', 'O', 'U']\ni = random.randint(1, 3)\nprint(t[i] + t[i - 1])\n```\nList ALL 3 possible strings printed.",
+          "marks": 2,
+          "answer": "Possible Outputs: EA (i=1), IE (i=2), OI (i=3).\nMarking Scheme: 2M.",
+          "hint": "Strictly 3 choices (i = 1, 2, 3)."
+        },
+        {
+          "q": "Distinguish between Switch and Repeater.",
+          "marks": 2,
+          "answer": "Switch interconnects multi-port LAN endpoints by MAC address eliminating collisions; Repeater is a 2-port Layer-1 booster extending signal reach past 100m.\nMarking Scheme: 1M each.",
+          "hint": "Multi-port MAC forwarding vs 2-port amplifier."
+        },
+        {
+          "q": "What is Web Hosting vs Domain Name?",
+          "marks": 2,
+          "answer": "Domain Name is human-readable host address (coderaccotax.in); Web Hosting rents live 24×7 server storage & bandwidth serving files under that domain.\nMarking Scheme: 1M each.",
+          "hint": "Address label vs server hosting."
+        },
+        {
+          "q": "Compare CHAR(8) vs INT column validation (CHECK) in MySQL.",
+          "marks": 2,
+          "answer": "CHAR(8) stores fixed 8-character strings; CHECK (...) enforces explicit value rules like Age >= 18 regardless of type.\nMarking Scheme: 1M each.",
+          "hint": "Text storage vs value validation."
+        },
+        {
+          "q": "MySQL output: SELECT LCASE('CS083'), DAYNAME('2027-01-01'); (1 Jan 2027 is Friday).",
+          "marks": 2,
+          "answer": "Output: 'cs083' and 'Friday'.\nMarking Scheme: 1M each.",
+          "hint": "Lowercase string + day of week."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_vowels_digits15() reading 'data15.txt' and printing total lines, lines containing digits, and lines starting with lowercase vowels.",
+          "marks": 3,
+          "answer": "```python\ndef word_vowels_digits15():\n    lines = dig_l = vow_l = 0\n    with open('data15.txt', 'r', encoding='utf-8') as f:\n        for ln in f:\n            lines += 1\n            s = ln.lstrip()\n            if any(c.isdigit() for c in ln): dig_l += 1\n            if s and s[0] in 'aeiou': vow_l += 1\n    print(f'Lines: {lines}, HasDigits: {dig_l}, LowerVowelStart: {vow_l}')\n```\nMarking Scheme: 1M line count, 1M any(isdigit), 1M lowercase vowel start.",
+          "hint": "Case-sensitive check in 'aeiou'."
+        },
+        {
+          "q": "Write Stack helpers Push_Cars15(stk, cars) for [['Nexon', 12], ['Alto', 5], ['Creta', 16]] (price in Lakhs) pushing cars >= 10L, and Pop_Cars15(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Cars15(stk, cars):\n    for name, price in cars:\n        if price >= 10: stk.append([name, price])\n\ndef Pop_Cars15(stk):\n    if not stk: print('Stack Empty')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M price filter, 1.5M pop loop.",
+          "hint": "Pushes Nexon and Creta."
+        },
+        {
+          "q": "Predict output:\n```python\ndef f15b(L):\n    L = L + [99]\n    return len(L)\na = [10, 20]\nprint(f15b(a), len(a))\n```",
+          "marks": 3,
+          "answer": "Exact Output: 3 2 (L = L + [99] creates local list without mutating caller a!).\nMarking Scheme: 1.5M each.",
+          "hint": "Non-mutating list concatenation."
+        },
+        {
+          "q": "Write csv_sum_col15() reading pipe-delimited 'bills15.psv' ([BillNo|Customer|Amount]) cleanly and printing customer totals grouped in a dictionary.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_sum_col15():\n    cust_tot = {}\n    with open('bills15.psv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f, delimiter='|'); next(rd, None)\n        for r in rd:\n            if len(r) >= 3: cust_tot[r[1]] = cust_tot.get(r[1], 0.0) + float(r[2])\n    for c, tot in sorted(cust_tot.items()): print(f'{c}: Rs.{tot:.2f}')\n```\nMarking Scheme: 1.5M pipe CSV reader, 1.5M grouped sum.",
+          "hint": "Dict groups bills by customer."
+        },
+        {
+          "q": "Table BOOK15 (ID, Title, Genre, Price): (1,'AI','Tech',650), (2,'Stars','Sci',400), (3,'DB','Tech',750), (4,'Poems','Lit',300).\nOutputs:\n(i) SELECT Genre, COUNT(*), AVG(Price) FROM BOOK15 GROUP BY Genre;\n(ii) SELECT Title FROM BOOK15 WHERE Price BETWEEN 400 AND 700;\n(iii) SELECT MIN(Price) FROM BOOK15;",
+          "marks": 3,
+          "answer": "(i)\nTech | 2 | 700.0\nSci | 1 | 400.0\nLit | 1 | 300.0\n(ii)\nAI\nStars\n(iii)\n300\nMarking Scheme: 1M each.",
+          "hint": "Verify Tech average = 700.0."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'emp15.dat' stores [EID, Name, Dept, Pay]. Write raise_pay_all15(pct=5) updating ALL records in-place via rb+, tell(), seek() cleanly and printing updated count.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef raise_pay_all15(pct=5):\n    cnt = 0\n    with open('emp15.dat', 'rb+') as f:\n        while True:\n            pos = f.tell()\n            try:\n                r = pickle.load(f)\n                r[3] = round(r[3] * (1 + pct / 100), 2)\n                f.seek(pos); pickle.dump(r, f); cnt += 1\n            except EOFError: break\n    print('Updated all employees:', cnt)\n```\nMarking Scheme: 2M rb+ & tell, 2M seek/dump & count.",
+          "hint": "Apply raise uniformly across file."
+        },
+        {
+          "q": "SQL queries on TICKET15 (TID INT PK, Name VARCHAR(25), Class VARCHAR(10), Fare INT, City VARCHAR(15)):\n(i) Display 'AC1' passengers departing 'Kolkata'.\n(ii) Total fare collected per Class having total > 10000.\n(iii) Increase Fare by 150 where Class = 'AC2'.\n(iv) Delete records where Fare IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM TICKET15 WHERE Class = 'AC1' AND City = 'Kolkata';\n-- (ii)\nSELECT Class, SUM(Fare) AS TotF FROM TICKET15 GROUP BY Class HAVING TotF > 10000;\n-- (iii)\nUPDATE TICKET15 SET Fare = Fare + 150 WHERE Class = 'AC2';\n-- (iv)\nDELETE FROM TICKET15 WHERE Fare IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Verify HAVING on SUM(Fare)."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Deccan University (Admin: 30 PCs, Library: 20 PCs, Bioinformatics: 125 PCs, Hostel: 40 PCs). Distances: Bio-Hostel 45m, Hostel-Admin 55m, Admin-Library 65m, Bio-Library 155m.\n(i) Main Server building.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Suggested topology inside Bioinformatics.\n(v) Encrypted protocol & perimeter hardware securing exam portal (HTTPS + Firewall).",
+          "marks": 5,
+          "answer": "(i) Bioinformatics (125 PCs).\n(ii) Bio–Hostel (45m) + Hostel–Admin (55m) + Admin–Library (65m) = 165m.\n(iii) Switch per block; no Repeater needed (max hop 65m < 100m).\n(iv) Star topology.\n(v) HTTPS + Firewall.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 155m hop."
+        },
+        {
+          "q": "Write Python–MySQL interactive helper update_city_and_log15(cust_id, new_city) connecting to sales15, checking old city via %s, updating to new_city, committing cleanly, and logging (cust_id, old_city, new_city) to 'city_changes15.txt'.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef update_city_and_log15(cust_id, new_city):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='sales15')\n        cur = con.cursor()\n        cur.execute('SELECT City FROM CUST15 WHERE CID = %s', (cust_id,))\n        row = cur.fetchone()\n        if not row:\n            print('Customer not found.')\n        else:\n            old_city = row[0]\n            cur.execute('UPDATE CUST15 SET City = %s WHERE CID = %s', (new_city, cust_id))\n            con.commit()\n            with open('city_changes15.txt', 'a', encoding='utf-8') as f:\n                f.write(f'{cust_id}: {old_city} -> {new_city}\\n')\n            print('Updated & logged cleanly.')\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M select+guard, 2M parameterized UPDATE+commit, 1.5M audit log & cleanup.",
+          "hint": "Audit text log after successful commit."
+        },
+        {
+          "q": "Consider WARD15(WID, WName, Charge) and ADMIT15(PID, PName, WID, Days):\n(i) Show PName, WName, Days, and total room fee (Charge * Days).\n(ii) Total room fee billed per ward.\n(iii) Show wards billing over 30000.\n(iv) Increase Charge by 250 where WName = 'ICU'.\n(v) Count patients per ward including empty wards.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT A.PName, W.WName, A.Days, (W.Charge * A.Days) AS Fee FROM ADMIT15 A JOIN WARD15 W ON A.WID = W.WID;\n-- (ii)\nSELECT W.WName, COALESCE(SUM(W.Charge * A.Days), 0) FROM WARD15 W LEFT JOIN ADMIT15 A ON W.WID = A.WID GROUP BY W.WName;\n-- (iii)\nSELECT W.WName, SUM(W.Charge * A.Days) AS TotF FROM WARD15 W JOIN ADMIT15 A ON W.WID = A.WID GROUP BY W.WName HAVING TotF > 30000;\n-- (iv)\nUPDATE WARD15 SET Charge = Charge + 250 WHERE WName = 'ICU';\n-- (v)\nSELECT W.WName, COUNT(A.PID) FROM WARD15 W LEFT JOIN ADMIT15 A ON W.WID = A.WID GROUP BY W.WName;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on WID cleanly."
+        }
+      ]
+    }
+  ]
+}

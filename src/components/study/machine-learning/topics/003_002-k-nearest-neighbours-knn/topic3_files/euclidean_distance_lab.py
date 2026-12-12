@@ -1,77 +1,20 @@
 """
-=============================================================================
-TOPIC 3: EUCLIDEAN DISTANCE
-Module: K-Nearest Neighbours (KNN) (Slug: 003_002-k-nearest-neighbours-knn)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Euclidean distance.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 3: Euclidean Distance — Exact Derivation, Speedup Shortcut & Trap Check
+Compares full Euclidean vs fast squared sorting and highlights duplicate-sum bug.
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Euclidean distance in K-Nearest Neighbours (KNN).
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+P = (1.0, 2.0, 4.0)
+candidates = [
+    ("C1", (4.0, 6.0, 4.0)),   # delta=(3,4,0) -> d=5.0
+    ("C2", (2.0, 2.0, 6.0)),   # delta=(1,0,2) -> d=sqrt(5)=2.236
+    ("C3", (1.0, 5.0, 8.0)),   # delta=(0,3,4) -> d=5.0
+]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Euclidean distance",
-            "module": "K-Nearest Neighbours (KNN)",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+print(f"Query P={P}\n")
+ranked_exact = sorted(((math.hypot(*(a - b for a, b in zip(P, c))), cid) for cid, c in candidates))
+ranked_sq    = sorted(((sum((a - b) ** 2 for a, b in zip(P, c)), cid) for cid, c in candidates))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("EUCLIDEAN DISTANCE")
-    print("Module: K-Nearest Neighbours (KNN)")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()
+print("Exact Euclidean Sort  :", [(cid, round(d, 3)) for d, cid in ranked_exact])
+print("Fast Squared d^2 Sort :", [(cid, round(d2, 3)) for d2, cid in ranked_sq])
+print("Rank order matches identically without sqrt()?", [x[1] for x in ranked_exact] == [x[1] for x in ranked_sq])

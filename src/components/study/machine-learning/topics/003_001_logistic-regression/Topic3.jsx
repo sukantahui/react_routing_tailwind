@@ -1,299 +1,224 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import LogRegTopicShell from "../../logreg/LogRegTopicShell";
 import labCode from "./topic3_files/logistic_regression_lab.py?raw";
 import noteText from "./topic3_files/topic3_note.txt?raw";
 import questions from "./topic3_files/topic3_questions.js";
 
-const Topic3 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Logistic Regression • Topic 3
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Logistic Regression
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Logistic Regression within the comprehensive framework of Logistic Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Logistic Regression
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Logistic Regression, logistic regression establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Logistic Regression Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented logistic regression models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed logistic regression pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied logistic regression algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered logistic regression classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Logistic Regression
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Logistic Regression
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="logistic_regression_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Logistic Regression — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Logistic Regression"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 3 Note"
-          downloadFileName="topic3_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Logistic Regression in Logistic Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 3,
+  "title": "Logistic Regression",
+  "badgeCategory": "Core Model • Generalized Linear Classifier",
+  "heroSummary": "Despite having 'Regression' in its name, Logistic Regression is a foundational supervised classification algorithm. It operates as a two-stage Generalized Linear Model: first computing an unbounded linear combination z = w^T x + b (log-odds), then passing z through the non-linear Logistic Sigmoid function.",
+  "kpis": [
+    {
+      "label": "Model Type",
+      "value": "Linear Classifier",
+      "sub": "Produces flat decision boundary"
+    },
+    {
+      "label": "Two-Stage Flow",
+      "value": "z = w·x+b → σ(z)",
+      "sub": "Linear logit + Sigmoid squash"
+    },
+    {
+      "label": "Why 'Regression'?",
+      "value": "Fits Log-Odds",
+      "sub": "Regresses linearly on ln(p/(1-p))"
+    },
+    {
+      "label": "Interpretability",
+      "value": "High (Weights)",
+      "sub": "Sign & magnitude reveal direction"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Logistic Regression?",
+      "body": "Logistic Regression is a parametric probabilistic classifier that models the log-odds of a binary outcome as a linear function of input features and maps that linear score into a bounded probability p ∈ (0, 1) using the Logistic Sigmoid function."
+    },
+    {
+      "heading": "Why Is It Named 'Regression' If It Classifies?",
+      "body": "At its mathematical heart, it performs linear regression on a continuous transformed target: the Log-Odds (logit) ln(p / (1 - p)), which spans (-∞, +∞) just like ordinary continuous targets!"
+    },
+    {
+      "heading": "How Does Information Flow Inside Logistic Regression?",
+      "body": "Step 1 multiplies features by weights and adds bias: z = w_1 x_1 + ... + w_d x_d + b. Step 2 passes z through σ(z) = 1 / (1 + e^(-z)). Step 3 compares probability p against cutoff τ."
+    },
+    {
+      "heading": "When Should Logistic Regression Be Your First Baseline?",
+      "body": "Always start classification projects with Logistic Regression when you need fast training, calibrated probabilities, low variance on tabular datasets, and regulator-friendly feature explanations (banking, healthcare, admissions)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🧮",
+      "title": "Two-Stage Juicer + Filter",
+      "text": "Stage 1 mixes weighted ingredients into raw score z (sweet minus sour); Stage 2 squeezes z cleanly through a 0%–100% probability gauge."
+    },
+    {
+      "icon": "🏛️",
+      "title": "Credit Committee Scoreboard",
+      "text": "Salary adds +points, Debt subtracts -points (linear stage), then a bank curve converts net points into exact Repayment Probability."
+    },
+    {
+      "icon": "⚖️",
+      "title": "White-Box Auditable Judge",
+      "text": "Unlike black-box deep networks, banks in Kolkata can point directly to positive w_cibil or negative w_debt weights to explain every decision legally."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Aspect",
+      "Linear Regression",
+      "Logistic Regression"
+    ],
+    "rows": [
+      [
+        "Task",
+        "Continuous Value Prediction",
+        "Discrete Category Classification"
+      ],
+      [
+        "Core Equation",
+        "y_hat = w·x + b",
+        "p = 1 / (1 + e^(-(w·x + b)))"
+      ],
+      [
+        "Output Range",
+        "(-∞, +∞)",
+        "(0, 1) Probability -> {0, 1}"
+      ],
+      [
+        "Loss Function",
+        "MSE (Closed-form OLS / GD)",
+        "Binary Cross-Entropy (Log Loss — iterative GD/L-BFGS)"
+      ],
+      [
+        "Boundary / Fit",
+        "Best-fit line through scatter points",
+        "Hyperplane separating classes cleanly"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Generalized Linear Model (GLM)",
+      "definition": "Statistical framework linking a linear predictor z = w^T x + b to non-Gaussian targets via a smooth link function (here logit).",
+      "relevance": "Places Linear & Logistic Regression inside one unified theory."
+    },
+    {
+      "term": "Logit Link Function",
+      "definition": "Function mapping probability p in (0, 1) cleanly to unbounded linear score z = ln(p / (1-p)).",
+      "relevance": "Inverse of the Sigmoid response function."
+    },
+    {
+      "term": "Parametric Classifier",
+      "definition": "Model summarizing training data into a fixed vector of d+1 learned parameters (w, b) regardless of future N.",
+      "relevance": "Gives O(d) lightning-fast inference compared to KNN's O(N·d)."
+    },
+    {
+      "term": "Regularization (L1 / L2)",
+      "definition": "Penalty added to Log Loss (controlled in sklearn by inverse strength C) shrinking extreme weights when features are sparse or separable.",
+      "relevance": "Prevents weights shooting toward infinity on separable data."
+    }
+  ],
+  "studioMode": "sigmoid_curve",
+  "formulas": [
+    {
+      "name": "Logistic Regression Hypothesis Function",
+      "equation": "h_w(x) = P(Y = 1 | x; w, b) = 1 / (1 + e^(-(w^T x + b)))",
+      "notes": "Combines linear dot product w^T x + b directly with sigmoid squashing."
+    },
+    {
+      "name": "Linear Log-Odds Identity",
+      "equation": "ln( P(Y=1|x) / (1 - P(Y=1|x)) ) = w^T x + b",
+      "notes": "Reveals why it is literally 'linear regression on log-odds'."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Salt Lake Fintech Hub",
+      "title": "Auditable Micro-Loan Underwriting",
+      "detail": "Debangshu deployed regularized Logistic Regression with 6 scaled financial features so RBI compliance officers could trace every single approval/rejection weight openly."
+    },
+    {
+      "location": "Jadavpur Hospital Triage",
+      "title": "Interpretable Diabetes Risk Calculator",
+      "detail": "Abhronila built an outpatient checklist where glucose (+0.045/mg) and BMI (+0.09/unit) combined cleanly into calibrated 10-year risk probabilities."
+    }
+  ],
+  "pitfalls": [
+    "Forgetting feature scaling (`StandardScaler`) — L2 regularization unfairly shrinks weights of small-scale features if units differ wildly.",
+    "Calling `LogisticRegression` a regressor during viva exams! Remember: it is strictly a classifier.",
+    "Ignoring non-linear interactions (e.g., circular class patterns) without adding polynomial/domain features."
+  ],
+  "bestPractices": [
+    "Standardize continuous inputs (`StandardScaler`) inside a pipeline before fitting `LogisticRegression`.",
+    "Inspect learned coefficients `coef_` and intercepts `intercept_` to verify domain sanity (e.g., higher income shouldn't decrease safe score unexpectedly).",
+    "Tune inverse regularization parameter `C` via cross-validation (`C=0.1, 1, 10`)."
+  ],
+  "hintPrompt": "Why do regularized Logistic Regression weights stay finite even when two classes are 100% linearly separable, whereas unregularized Log-Loss tries to push weights toward infinity?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "During an internship interview in Kolkata, an engineer asks: 'If Logistic Regression computes w^T x + b, why does it create a linear decision boundary even though Sigmoid is curved?'",
+      "options": [
+        {
+          "label": "A",
+          "text": "Setting σ(z) = 0.5 implies w^T x + b = 0, which is strictly a straight hyperplane"
+        },
+        {
+          "label": "B",
+          "text": "Because scikit-learn drops the exponential function during testing"
+        },
+        {
+          "label": "C",
+          "text": "Sigmoid is actually piecewise linear"
+        },
+        {
+          "label": "D",
+          "text": "Only deep nets have boundaries"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Monotonic σ(z) >= 0.5 corresponds exactly to linear inequality w^T x + b >= 0."
+    },
+    {
+      "id": 2,
+      "scenario": "In scikit-learn, setting smaller C (e.g., C = 0.05 instead of C = 10.0) in LogisticRegression does what?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Applies STRONGER regularization (smaller penalty inverse), shrinking weights closer to 0"
+        },
+        {
+          "label": "B",
+          "text": "Disables regularization completely"
+        },
+        {
+          "label": "C",
+          "text": "Turns Logistic Regression into Linear Regression"
+        },
+        {
+          "label": "D",
+          "text": "Doubles learning rate"
+        }
+      ],
+      "correct": "A",
+      "explanation": "C is inverse regularization strength (C = 1/lambda); smaller C = stronger penalty."
+    }
+  ],
+  "labFileName": "logistic_regression_lab.py",
+  "teacherNote": "Remember the golden identity: Logistic Regression is literally a single sigmoid neuron! Understanding its weights, scaling sensitivity, and intercept puts 70% of deep neural networks in clear focus immediately."
 };
 
-export default Topic3;
+export default function Topic3() {
+  return (
+    <LogRegTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

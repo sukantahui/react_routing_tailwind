@@ -1,299 +1,219 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import LogRegTopicShell from "../../logreg/LogRegTopicShell";
 import labCode from "./topic8_files/training_logistic_regression_lab.py?raw";
 import noteText from "./topic8_files/topic8_note.txt?raw";
 import questions from "./topic8_files/topic8_questions.js";
 
-const Topic8 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Logistic Regression • Topic 8
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Training Logistic Regression
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Training Logistic Regression within the comprehensive framework of Logistic Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Training Logistic Regression
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Logistic Regression, training logistic regression establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Training Logistic Regression Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented training logistic regression models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed training logistic regression pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied training logistic regression algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered training logistic regression classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Training Logistic Regression
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Training Logistic Regression
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="training_logistic_regression_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Training Logistic Regression — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Training Logistic Regression"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 8 Note"
-          downloadFileName="topic8_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Training Logistic Regression in Logistic Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 8,
+  "title": "Training Logistic Regression",
+  "badgeCategory": "Optimization • Log Loss, MLE & Gradient Descent",
+  "heroSummary": "Logistic Regression cannot use closed-form OLS equations — instead it minimizes convex Binary Cross-Entropy (Log Loss) derived from Maximum Likelihood Estimation (MLE). Master why MSE creates non-convex traps with Sigmoid, why Log Loss cancels Sigmoid's vanishing derivative cleanly, and how Gradient Descent & L-BFGS update weights.",
+  "kpis": [
+    {
+      "label": "Loss Function",
+      "value": "Binary Log-Loss",
+      "sub": "-[y ln(p) + (1-y) ln(1-p)]"
+    },
+    {
+      "label": "Loss Surface",
+      "value": "Strictly Convex",
+      "sub": "Single global minimum guaranteed"
+    },
+    {
+      "label": "Clean Gradient",
+      "value": "(1/N) Xᵀ (p - y)",
+      "sub": "Matches linear residual form!"
+    },
+    {
+      "label": "Opt Method",
+      "value": "GD / L-BFGS",
+      "sub": "Iterative convergence (no Normal Eq)"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Happens When You Train Logistic Regression?",
+      "body": "Training searches for optimal weights w and bias b minimizing average Binary Cross-Entropy (Log Loss) across all N training examples, optionally adding L2/L1 regularization penalties."
+    },
+    {
+      "heading": "Why Can't We Train Sigmoid With Mean Squared Error (MSE)?",
+      "body": "Squaring σ(w·x + b) produces a non-convex wavy surface with flat plateaus and local wrinkles where gradient descent gets stuck when confident errors saturate σ'(z) -> 0."
+    },
+    {
+      "heading": "How Does MLE Derive Binary Cross-Entropy & Its Gradient?",
+      "body": "Maximizing product likelihood Π p_i^y_i (1-p_i)^(1-y_i) and taking negative log yields Log-Loss J(w) = -(1/N) Σ [y_i ln(p_i) + (1-y_i) ln(1-p_i)]. Differentiating cancels σ'(z) magically, yielding crisp gradient ∂J/∂w = (1/N) Σ (p_i - y_i) x_i!"
+    },
+    {
+      "heading": "When Should You Tune Learning Rate, `max_iter`, or Solvers?",
+      "body": "In custom Gradient Descent, scale features first and pick stable learning rate η (0.05–0.5). In scikit-learn, `lbfgs` converges smoothly on small/medium datasets while `saga` handles huge datasets and L1 penalties."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🥣",
+      "title": "Single Smooth Marble Bowl (Convexity)",
+      "text": "Because Log Loss forms one smooth bowl with zero fake dips, a marble rolled from ANY starting weight ends cleanly at the exact same lowest point."
+    },
+    {
+      "icon": "⚠️",
+      "title": "Exponentially Loud Mistake Siren",
+      "text": "MSE taps your shoulder softly when confident errors occur; -ln(p) blasts an infinitely loud siren as wrong confidence approaches 0%, forcing huge immediate correction!"
+    },
+    {
+      "icon": "📉",
+      "title": "Identical Error Form as Linear Regression",
+      "text": "Look at `(p_i - y_i) * x_i` vs OLS `(ŷ_i - y_i) * x_i`! The gradient looks almost identical — except `p_i` passed through Sigmoid first."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Criterion",
+      "MSE + Sigmoid (Broken)",
+      "Binary Log-Loss + Sigmoid (Standard)"
+    ],
+    "rows": [
+      [
+        "Surface Geometry",
+        "Non-convex (flat traps / local bumps)",
+        "Strictly convex single global minimum"
+      ],
+      [
+        "Penalty on Confident Mistake (y=1, p=0.01)",
+        "Bounded max (1 - 0.01)² = 0.98",
+        "-ln(0.01) = 4.61 -> grows -> ∞ as p->0"
+      ],
+      [
+        "Gradient wrt z",
+        "2(p - y) · p(1-p) (vanishes at tails!)",
+        "Simply (p - y) cleanly! Never vanishes on big error!"
+      ],
+      [
+        "Statistical Foundation",
+        "Gaussian error heuristic (wrong for {0,1})",
+        "Exact Bernoulli Maximum Likelihood Estimation (MLE)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Binary Cross-Entropy (Log Loss)",
+      "definition": "Convex loss J = -(1/N) Σ [y ln(p) + (1-y) ln(1-p)] punishing wrong confidence logarithmically.",
+      "relevance": "Primary objective optimized during Logistic Regression training."
+    },
+    {
+      "term": "Maximum Likelihood Estimation (MLE)",
+      "definition": "Statistical principle picking parameters w maximizing the probability of having observed actual dataset labels y.",
+      "relevance": "Minimizing negative log-likelihood equals Log Loss identically."
+    },
+    {
+      "term": "L-BFGS Solver",
+      "definition": "Quasi-Newton second-order optimizer estimating curvature automatically to converge far faster than plain Gradient Descent.",
+      "relevance": "Default scikit-learn solver for Logistic Regression."
+    },
+    {
+      "term": "L2 Regularized Cost",
+      "definition": "Adds (λ/2)||w||² to Log Loss (do NOT penalize intercept b!) preventing weight blowup on separable features.",
+      "relevance": "Standard safeguard in real sklearn training."
+    }
+  ],
+  "studioMode": "log_loss_gd",
+  "formulas": [
+    {
+      "name": "Binary Cross-Entropy (Log Loss) Objective",
+      "equation": "J(w, b) = -(1/N) Σ_{i=1}^N [ y_i ln(p_i) + (1 - y_i) ln(1 - p_i) ]  +  (λ/2N)||w||²",
+      "notes": "Notice bias b is conventionally excluded from ||w||² regularization penalty."
+    },
+    {
+      "name": "Vectorized Gradient Descent Update Rule",
+      "equation": "w ← w - η · ( (1/N) X^T (p - y) + (λ/N) w )   |   b ← b - η · (1/N) Σ (p - y)",
+      "notes": "Clean cancellation leaves error (p - y) scaled directly by features X!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Coder & AccoTax Compute Lab",
+      "title": "10x Faster Convergence via StandardScaler + GD",
+      "detail": "When Tuhina trained gradient descent on raw Income (`₹40,000`) and Hours (`5`), unscaled weights bounced wildly at `η=0.01`. Standardizing both inputs dropped Log Loss from `0.69` to `0.18` in 80 steps."
+    },
+    {
+      "location": "Kolkata Telecom Churn Team",
+      "title": "Solving Separable Infinite Weight Drift With L2",
+      "detail": "Swadeep noticed pure gradient descent ran 5,000 steps without shrinking loss difference because two classes separated cleanly. Adding `λ = 0.05` anchored finite weights cleanly."
+    }
+  ],
+  "pitfalls": [
+    "Penalizing bias intercept `b` inside L2 regularization — breaks prior calibration!",
+    "Leaving unscaled features in Gradient Descent -> oscillating zig-zag or NaN overflow.",
+    "Using too large a learning rate `η` causing loss to climb or `math.log(0)` crash without epsilon probability clipping."
+  ],
+  "bestPractices": [
+    "Initialize weights `w = 0, b = 0` cleanly (since Log Loss is convex, zero init starts cleanly at p = 0.5 -> Loss = ln(2) ≈ 0.693).",
+    "Clamp predicted `p` inside `[1e-15, 1 - 1e-15]` strictly before evaluating `math.log(p)`.",
+    "Track training loss at every epoch to verify strict monotonic decay under small learning rate."
+  ],
+  "hintPrompt": "Starting Gradient Descent with all weights w = 0 and bias b = 0 predicts p = 0.50 on every row. What is the exact starting Binary Cross-Entropy loss at p = 0.50 (regardless of whether y=0 or y=1)?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "For an observation with actual label y = 1, your classifier predicts probability p = 0.99 vs another sample with y = 1, p = 0.01. How does Binary Log-Loss behave?",
+      "options": [
+        {
+          "label": "A",
+          "text": "p=0.99 pays tiny loss ~0.01; p=0.01 pays huge loss ~4.61 forcing strong weight correction"
+        },
+        {
+          "label": "B",
+          "text": "Both pay equal MSE ~0.5"
+        },
+        {
+          "label": "C",
+          "text": "p=0.01 pays zero loss"
+        },
+        {
+          "label": "D",
+          "text": "Log Loss flips negative"
+        }
+      ],
+      "correct": "A",
+      "explanation": "-ln(0.99) = 0.010, whereas -ln(0.01) = 4.605!"
+    },
+    {
+      "id": 2,
+      "scenario": "Why do we NEVER compute MSE `(y - sigmoid(z))^2` to train Logistic Regression via gradient descent?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Composing squaring with Sigmoid produces a non-convex surface where saturation slows learning"
+        },
+        {
+          "label": "B",
+          "text": "MSE cannot handle floating-point numbers"
+        },
+        {
+          "label": "C",
+          "text": "MSE only works for multiclass labels"
+        },
+        {
+          "label": "D",
+          "text": "Log-loss executes fewer loops"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Non-convexity + Sigmoid derivative vanishing causes MSE training to stall."
+    }
+  ],
+  "labFileName": "training_logistic_regression_lab.py",
+  "teacherNote": "Check your starting Log Loss first! With weights at zero predicting p=0.50, initial loss MUST equal ~0.6931 on any binary cohort. If it fails to descend smoothly below 0.693, check learning rate sign and probability clamping."
 };
 
-export default Topic8;
+export default function Topic8() {
+  return (
+    <LogRegTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

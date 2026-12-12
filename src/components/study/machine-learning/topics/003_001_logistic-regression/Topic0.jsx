@@ -1,299 +1,224 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import LogRegTopicShell from "../../logreg/LogRegTopicShell";
 import labCode from "./topic0_files/classification_concept_lab.py?raw";
 import noteText from "./topic0_files/topic0_note.txt?raw";
 import questions from "./topic0_files/topic0_questions.js";
 
-const Topic0 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Logistic Regression • Topic 0
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Classification concept
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Classification concept within the comprehensive framework of Logistic Regression. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Classification concept
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Logistic Regression, classification concept establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Classification concept Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented classification concept models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed classification concept pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied classification concept algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered classification concept classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Classification concept
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Classification concept
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="classification_concept_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Classification concept — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Classification concept"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 0 Note"
-          downloadFileName="topic0_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Classification concept in Logistic Regression is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 0,
+  "title": "Classification concept",
+  "badgeCategory": "Foundations • Discrete Categorization",
+  "heroSummary": "Classification is the supervised learning task of mapping input feature vectors to discrete, finite category labels rather than continuous numbers. Understand why fitting a straight Linear Regression line breaks down on categorical targets and how probabilistic classifiers partition feature space cleanly.",
+  "kpis": [
+    {
+      "label": "Output Type",
+      "value": "Discrete Label",
+      "sub": "Finite category y ∈ {0, 1, ..., K-1}"
+    },
+    {
+      "label": "Regression Failure",
+      "value": "Outlier Shift",
+      "sub": "OLS line tilts & leaves [0, 1]"
+    },
+    {
+      "label": "Core Mechanism",
+      "value": "Score + Boundary",
+      "sub": "Estimate class likelihood & split"
+    },
+    {
+      "label": "Typical Goal",
+      "value": "Decision Rule",
+      "sub": "Low misclassification / risk cost"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Classification in Machine Learning?",
+      "body": "Classification learns a decision function f(X) -> C from labeled examples (x_i, y_i) where each target y_i belongs to a finite set of unordered or discrete classes such as Pass/Fail, Spam/Ham, or Approved/Rejected."
+    },
+    {
+      "heading": "Why Can't Linear Regression Solve Classification?",
+      "body": "Ordinary Least Squares (OLS) outputs unbounded real numbers (-∞ to +∞), violating valid probability bounds [0, 1]. Adding one extreme positive example drags the regression slope down and breaks the 0.5 cutoff for borderline points."
+    },
+    {
+      "heading": "How Do Classifiers Partition Feature Space?",
+      "body": "Most classifiers compute either a direct rule (decision boundaries/hyperplanes) or posterior class probabilities P(Y=c | X) followed by a threshold decision rule."
+    },
+    {
+      "heading": "When Should You Frame a Task as Classification?",
+      "body": "Use classification whenever the stakeholder wants a categorical action or label decision (approve loan, flag UPI fraud, admit patient) instead of predicting an exact currency amount or continuous physical measurement."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🛂",
+      "title": "Howrah Station Ticket Gate",
+      "text": "A ticket gate does not compute '72% allowed'; after inspecting QR validity, it snaps cleanly into one discrete gate state: OPEN (Class 1) or BLOCKED (Class 0)."
+    },
+    {
+      "icon": "🌡️",
+      "title": "Fever Screening vs Thermometer",
+      "text": "Measuring 101.4°F is Regression (continuous scale). Triaging the patient as Normal vs Dengue Suspect vs Critical Admission is Classification."
+    },
+    {
+      "icon": "📏",
+      "title": "Stretchy Elastic vs Fixed Hurdle",
+      "text": "Fitting a rigid straight OLS line to 0/1 flags stretches wildly when one extreme outlier enters; a probabilistic S-curve holds the boundary steady."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Dimension",
+      "Regression",
+      "Classification"
+    ],
+    "rows": [
+      [
+        "Target Domain",
+        "Continuous ℝ (e.g., Flat Price ₹48.5L)",
+        "Discrete Finite Set (e.g., Approved / Rejected)"
+      ],
+      [
+        "Output Interpretation",
+        "Expected numeric value E[Y|X]",
+        "Class probability P(Y=c|X) + Predicted Class"
+      ],
+      [
+        "Primary Loss Function",
+        "MSE / MAE / RMSE",
+        "Binary or Categorical Cross-Entropy (Log Loss)"
+      ],
+      [
+        "Linear Extrapolation Effect",
+        "Predicts higher continuous amounts",
+        "Must saturate softly in [0, 1] without unbounded drift"
+      ],
+      [
+        "Evaluation Metrics",
+        "MAE, RMSE, R²",
+        "Accuracy, Precision, Recall, F1, ROC-AUC"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Discrete Target Variable",
+      "definition": "Target encoding finite distinct groups ({0, 1} or {'Ham', 'Spam'}) where intermediate fractions have no direct physical meaning.",
+      "relevance": "Distinguishes classification from continuous regression."
+    },
+    {
+      "term": "Discriminative Classifier",
+      "definition": "Model (like Logistic Regression or SVM) that directly learns the boundary or P(Y|X) without modeling P(X|Y).",
+      "relevance": "Needs fewer distribution assumptions than generative models."
+    },
+    {
+      "term": "Generative Classifier",
+      "definition": "Model (like Naive Bayes) that learns class feature distributions P(X|Y) and applies Bayes theorem.",
+      "relevance": "Contrast point for Logistic Regression in BCAC701B."
+    },
+    {
+      "term": "Outlier Leverage on OLS",
+      "definition": "Phenomenon where a single far-right Class-1 sample forces an OLS straight line flatter, misclassifying true moderate positives.",
+      "relevance": "Direct mathematical reason Sigmoid replaces OLS."
+    }
+  ],
+  "studioMode": "classification_vs_regression",
+  "formulas": [
+    {
+      "name": "Supervised Classification Mapping",
+      "equation": "f : ℝ^d  ->  {C_0, C_1, ..., C_{K-1}}",
+      "notes": "Maps a d-dimensional feature vector x into a finite discrete label space rather than ℝ."
+    },
+    {
+      "name": "OLS Linear Cutoff Failure Condition",
+      "equation": "y_hat = w·x + b   ∉ [0, 1]  for large |x|",
+      "notes": "Unbounded outputs prevent treating OLS output as calibrated probability P(Y=1|X)."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Coder & AccoTax, Barrackpore",
+      "title": "Predicting Lab Exam Clearance Instead of Exact Marks",
+      "detail": "Sukanta Hui helped Swadeep convert mock test tracking from predicting raw marks (regression) into Early-Intervention Risk Classification (At-Risk vs Safe) so weak students receive extra mentoring early."
+    },
+    {
+      "location": "Kolkata Cyber Cell Prototype",
+      "title": "UPI Scam Alert Categorization",
+      "detail": "Debangshu showed how one ₹9,50,000 fraud outlier tilted an OLS regression line by 18%, dropping scam detection accuracy until replaced by Logistic Regression."
+    }
+  ],
+  "pitfalls": [
+    "Using integer encodings like Arts=1, Commerce=2, Science=3 in Linear Regression, falsely implying Science is 3x Arts.",
+    "Ignoring class imbalance (99% safe vs 1% fraud) where predicting 'all safe' gets 99% accuracy while missing every fraud.",
+    "Confusing ordered continuous quantities (house price ₹) with discrete action categories."
+  ],
+  "bestPractices": [
+    "Verify target cardinality (`df[target].value_counts()`) before picking Regression vs Classification.",
+    "Always output calibrated probability estimates before committing to a hard class label.",
+    "Benchmark every classifier against a Stratified/Most-Frequent Dummy Classifier baseline."
+  ],
+  "hintPrompt": "Suppose you add a student who studied 22 hours/week and passed (y = 1) to a Pass/Fail dataset ranging from 1–9 hours. Why does Linear Regression suddenly misclassify a student who studied 5 hours and passed, while Logistic Regression barely moves?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You need to build an ML pipeline predicting whether an electric bill payment in Salt Lake will be On-Time or Late. Which problem family fits best?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Binary Classification with discrete target {0, 1}"
+        },
+        {
+          "label": "B",
+          "text": "Simple Linear Regression predicting continuous rupees"
+        },
+        {
+          "label": "C",
+          "text": "K-Means Clustering with no labels"
+        },
+        {
+          "label": "D",
+          "text": "Principal Component Regression"
+        }
+      ],
+      "correct": "A",
+      "explanation": "On-Time vs Late is a supervised task with two mutually exclusive discrete categories."
+    },
+    {
+      "id": 2,
+      "scenario": "Why is an OLS regression output y_hat = 1.42 unusable directly as a probability estimate?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Probabilities must lie strictly within [0, 1]"
+        },
+        {
+          "label": "B",
+          "text": "1.42 means 142% certainty in ML"
+        },
+        {
+          "label": "C",
+          "text": "OLS only accepts categorical inputs"
+        },
+        {
+          "label": "D",
+          "text": "Probability ignores feature scaling"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Valid probability measures satisfy 0 <= P(E) <= 1."
+    }
+  ],
+  "labFileName": "classification_concept_lab.py",
+  "teacherNote": "Start every problem by asking: 'Does the business need a measured number or a concrete category decision?' Whenever linear regression yields nonsense probabilities like -0.25 or 1.38, you know you need classification."
 };
 
-export default Topic0;
+export default function Topic0() {
+  return (
+    <LogRegTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

@@ -1363,7 +1363,7 @@
         "owner",
         "developer"
       ],
-      "summary": "Restricted Administrator-only examination mastery bank containing 10 full-length 70-mark confidential 2027 CBSE Class XII CS (083) forecast question papers and marking schemes.",
+      "summary": "Restricted Administrator-only examination mastery bank featuring 10 confidential 2027 CBSE Class XII CS (083) 70-mark papers (Module 1) and 20 full-length 70-mark CBSE Board Final Exam probable question sets with answers (Module 2).",
       "modules": [
         {
           "moduleId": "cs-083-2027-exam-question-papers",
@@ -1428,8 +1428,87 @@
             "Sets 8-10: Nested Stacks, Security Protocols, Transactions & Grand 2027 Prediction Simulation"
           ],
           "previousModule": "007_003_cbse-class-12-cs-083-last-10-years-board-questions",
-          "nextModule": null,
+          "nextModule": "008_002_cbse-class-12-cs-083-probable-question-sets",
           "badge": "CBSE 2027 Admin Assessment Vault"
+        },
+        {
+          "moduleId": "cs-083-probable-question-sets",
+          "slug": "008_002_cbse-class-12-cs-083-probable-question-sets",
+          "title": "CBSE Class XII CS (083) 20 Probable Board Question Sets with Answers (70 Marks Each)",
+          "level": "Admin Exclusive (Board 70M Pattern)",
+          "visibility": "admin",
+          "allowedRoles": [
+            "admin",
+            "administrator",
+            "superadmin",
+            "super admin",
+            "owner",
+            "developer"
+          ],
+          "estimatedHours": 30,
+          "tags": [
+            "admin-only",
+            "probable-questions",
+            "20-sets",
+            "cbse-class-12",
+            "board-prediction",
+            "solved-sets"
+          ],
+          "topics": [
+            "Probable Question Set 1 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 2 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 3 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 4 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 5 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 6 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 7 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 8 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 9 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 10 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 11 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 12 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 13 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 14 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 15 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 16 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 17 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 18 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 19 (70 Marks): CBSE Class XII Board Final Pattern (Full Syllabus)",
+            "Probable Question Set 20 (70 Marks): Grand Final Board Prediction Set (Full Syllabus)"
+          ],
+          "learningOutcomes": [
+            "Assign 20 full-syllabus 70-mark, 3-hour CBSE Class XII CS (083) Board Final Exam probable question papers (700 unique Q&As)",
+            "Maintain exact CBSE Board unit balance across every set: 40M Python/Files/Stack, 10M Computer Networks, 20M SQL & MySQL",
+            "Review step-by-step marking schemes and print clean exam papers with hints hidden automatically"
+          ],
+          "prerequisites": [
+            "008_001_cbse-class-12-cs-083-2027-exam-question-papers"
+          ],
+          "difficulty": "Hard",
+          "difficultyIndex": 20,
+          "summary": "20 full-length 70-mark, 35-question CBSE Class XII Computer Science (083) Board Final Exam probable question sets (Unit I Python: 40M, Unit II Networks: 10M, Unit III Database/SQL: 20M) with complete Python/SQL answers and marking schemes.",
+          "miniProjects": [
+            "Targeted Revision Drills: Assign Unit-Wise Probable Sets (1–18) followed by Mixed Sprints (19–20)"
+          ],
+          "exercises": {
+            "mcq": 360,
+            "shortAnswer": 240,
+            "coding": 80,
+            "caseStudy": 20
+          },
+          "assessment": {
+            "type": "20 Full-Length 70-Mark CBSE Class XII CS (083) Board Final Probable Papers",
+            "passScore": 80
+          },
+          "teachingFlow": [
+            "Sets 1-5: Full-Syllabus CBSE 70-Mark Board Prediction Sets (Python 40M + Networks 10M + SQL 20M)",
+            "Sets 6-10: Output Tracing, Binary/CSV CRUD, Campus Case Studies & Multi-Table Joins",
+            "Sets 11-15: Applied Competency, Protocol Architecture, Group Analytics & MySQL Transactions",
+            "Sets 16-20: High-Yield Error Spotting, File Integration & Grand Final Board Sprint"
+          ],
+          "previousModule": "008_001_cbse-class-12-cs-083-2027-exam-question-papers",
+          "nextModule": null,
+          "badge": "CBSE Class XII Probable Sets Vault"
         }
       ]
     }

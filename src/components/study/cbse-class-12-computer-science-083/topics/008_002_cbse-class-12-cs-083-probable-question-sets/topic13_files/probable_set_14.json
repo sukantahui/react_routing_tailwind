@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-14",
+  "title": "CBSE Class XII CS (083) Probable Question Set 14 (70 Marks): Full-Syllabus Board Prediction Set 14 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print(len('10\\n20')) in Python?",
+          "marks": 1,
+          "answer": "Answer: 5 ('\\n' is ONE single newline character!).\nMarking Scheme: 1M.",
+          "hint": "Escape sequence '\\n' counts as 1 char."
+        },
+        {
+          "q": "Which operator checks if two variables point to the identical object reference?",
+          "marks": 1,
+          "answer": "Answer: is.\nMarking Scheme: 1M.",
+          "hint": "id(a) == id(b)."
+        },
+        {
+          "q": "What does 'CBSE-CS'.swapcase() return?",
+          "marks": 1,
+          "answer": "Answer: 'cbse-cs'.\nMarking Scheme: 1M.",
+          "hint": "Swaps letter cases."
+        },
+        {
+          "q": "What happens if t = (10, 20); t[0] = 5 runs?",
+          "marks": 1,
+          "answer": "Answer: TypeError: 'tuple' object does not support item assignment.\nMarking Scheme: 1M.",
+          "hint": "Tuples are immutable."
+        },
+        {
+          "q": "Which mode opens a text file at start for reading & writing ONLY if it exists?",
+          "marks": 1,
+          "answer": "Answer: 'r+'.\nMarking Scheme: 1M.",
+          "hint": "Throws FileNotFoundError if absent."
+        },
+        {
+          "q": "What error raises if pickle.load(f) runs cleanly until the file ends?",
+          "marks": 1,
+          "answer": "Answer: EOFError.\nMarking Scheme: 1M.",
+          "hint": "Normal end-of-file termination."
+        },
+        {
+          "q": "In csv.writer, what does passing string 'ABC' instead of list ['ABC'] do?",
+          "marks": 1,
+          "answer": "Answer: Splits into 3 columns 'A,B,C'.\nMarking Scheme: 1M.",
+          "hint": "Wrap single fields inside a list."
+        },
+        {
+          "q": "Which clause executes ALWAYS in try ... except ... finally regardless of error?",
+          "marks": 1,
+          "answer": "Answer: finally:.\nMarking Scheme: 1M.",
+          "hint": "Guaranteed cleanup."
+        },
+        {
+          "q": "In Stack LIFO, removing the top item from S is named:",
+          "marks": 1,
+          "answer": "Answer: Pop (S.pop()).\nMarking Scheme: 1M.",
+          "hint": "Push = insert; Pop = delete."
+        },
+        {
+          "q": "What does {1, 2, 3} - {2} evaluate to?",
+          "marks": 1,
+          "answer": "Answer: {1, 3} (set difference).\nMarking Scheme: 1M.",
+          "hint": "Removes 2."
+        },
+        {
+          "q": "Output of print(12 // 5 * 2 + 1)?",
+          "marks": 1,
+          "answer": "Answer: 5 (2 * 2 + 1).\nMarking Scheme: 1M.",
+          "hint": "// and * left-to-right."
+        },
+        {
+          "q": "In def fn(**kw):, what Python type is kw?",
+          "marks": 1,
+          "answer": "Answer: dict.\nMarking Scheme: 1M.",
+          "hint": "Double star collects keyword dict."
+        },
+        {
+          "q": "Which port does SSH use by default (22 vs 23)?",
+          "marks": 1,
+          "answer": "Answer: Port 22 (Telnet uses 23).\nMarking Scheme: 1M.",
+          "hint": "Encrypted shell port."
+        },
+        {
+          "q": "Which SQL clause filters aggregate rows AFTER GROUP BY?",
+          "marks": 1,
+          "answer": "Answer: HAVING.\nMarking Scheme: 1M.",
+          "hint": "Post-group filter."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(49, 10), UPPER('set14');?",
+          "marks": 1,
+          "answer": "Answer: 9 and 'SET14'.\nMarking Scheme: 1M.",
+          "hint": "Remainder + upper."
+        },
+        {
+          "q": "Which SQL constraint auto-populates missing insert fields (DEFAULT 'Pending')?",
+          "marks": 1,
+          "answer": "Answer: DEFAULT.\nMarking Scheme: 1M.",
+          "hint": "Fallback column value."
+        },
+        {
+          "q": "In mysql.connector, which call retrieves ALL remaining rows into one list?",
+          "marks": 1,
+          "answer": "Answer: cur.fetchall().\nMarking Scheme: 1M.",
+          "hint": "Reads all tuples."
+        },
+        {
+          "q": "Assertion (A): WHERE Price = NULL never returns rows where Price is missing.\nReasoning (R): In SQL three-valued logic, NULL = NULL evaluates to UNKNOWN; use IS NULL.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (A)\nMarking Scheme: 1M.",
+          "hint": "IS NULL is required."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p14(L):\n    return {i: v for i, v in enumerate(L) if v % 2 == 0}\nprint(p14([5, 8, 3, 12]))\n```",
+          "marks": 2,
+          "answer": "Exact Output: {1: 8, 3: 12}.\nMarking Scheme: 2M.",
+          "hint": "Key is index, value is even item."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef WriteCSV14(rows):\n    with open('o14.csv', 'w') as f:\n        w = csv.writer(f)\n        w.writerow(rows)\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing import csv and newline='' in open(...).\n2. Multiple nested rows require w.writerows(rows) (plural, not singular writerow).\nMarking Scheme: 1M each.",
+          "hint": "Header/newline + writerows."
+        },
+        {
+          "q": "Predict output:\n```python\ndef f14(s, n=2):\n    return s[:n] + s[-n:]\nprint(f14('Python'), f14('Code', 1))\n```",
+          "marks": 2,
+          "answer": "Exact Output: Pyon Ce.\nMarking Scheme: 1M each.",
+          "hint": "First n + last n chars."
+        },
+        {
+          "q": "Compare HTTPS vs HTTP on security and certificate validation.",
+          "marks": 2,
+          "answer": "HTTPS encrypts payloads over TLS using server CA digital certificates (443), preventing tampering/sniffing; HTTP transmits unencrypted plaintext (80).\nMarking Scheme: 1M each.",
+          "hint": "Encrypted + verified vs plaintext."
+        },
+        {
+          "q": "Differentiate between Phishing and DoS Attack.",
+          "marks": 2,
+          "answer": "Phishing targets human credentials via fake sites/messages; DoS floods server bandwidth/resources making services unavailable to real users.\nMarking Scheme: 1M each.",
+          "hint": "Credential theft vs service disruption."
+        },
+        {
+          "q": "Compare PRIMARY KEY vs UNIQUE constraint on counts and NULL behavior.",
+          "marks": 2,
+          "answer": "Max 1 Primary Key per table disallowing NULL; multiple UNIQUE columns permitted allowing NULL entries.\nMarking Scheme: 1M each.",
+          "hint": "Count + NULL policy."
+        },
+        {
+          "q": "MySQL output: SELECT DAY('2027-12-25'), RIGHT('COMPUTER', 3);.",
+          "marks": 2,
+          "answer": "Output: 25 and 'TER'.\nMarking Scheme: 1M each.",
+          "hint": "Day 25 + rightmost 3 letters."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write word_vowels_len14() reading 'prose14.txt' and displaying words that have AT LEAST 3 vowels (case-insensitive) plus total count.",
+          "marks": 3,
+          "answer": "```python\ndef word_vowels_len14():\n    cnt = 0\n    with open('prose14.txt', 'r', encoding='utf-8') as f:\n        for raw in f.read().split():\n            w = raw.strip('.,!?;:')\n            if sum(1 for c in w.lower() if c in 'aeiou') >= 3:\n                print(w, end=' '); cnt += 1\n    print('\\nCount:', cnt)\n```\nMarking Scheme: 1M read/trim, 1M vowel sum >=3, 1M count.",
+          "hint": "Count vowels per token."
+        },
+        {
+          "q": "Write Stack functions Push_Greater_Mean14(stk, nums) pushing elements greater than list mean sum(nums)/len(nums), and Pop_Show14(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Greater_Mean14(stk, nums):\n    if not nums: return\n    mean = sum(nums) / len(nums)\n    for x in nums:\n        if x > mean: stk.append(x)\n\ndef Pop_Show14(stk):\n    if not stk: print('Underflow')\n    while stk: print(stk.pop(), end=' ')\n```\nMarking Scheme: 1.5M safe mean & push, 1.5M LIFO pop.",
+          "hint": "Guard empty nums before dividing."
+        },
+        {
+          "q": "Predict output:\n```python\ncount = 10\ndef inc14(v):\n    global count\n    count *= v\n    return count - 5\nprint(inc14(2), inc14(3), count)\n```",
+          "marks": 3,
+          "answer": "Exact Output: 15 55 60 (count=20 -> 15; count=60 -> 55; count=60).\nMarking Scheme: 1M per output number.",
+          "hint": "Sequential multiplication on global count."
+        },
+        {
+          "q": "Write csv_top_sal14(cutoff=60000) reading 'payroll14.csv' ([ID, Name, Dept, Salary]) via csv.DictReader and printing matching rows.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_top_sal14(cutoff=60000):\n    with open('payroll14.csv', 'r', newline='', encoding='utf-8') as f:\n        for row in csv.DictReader(f):\n            if float(row['Salary']) >= cutoff:\n                print(row['ID'], row['Name'], row['Dept'], row['Salary'])\n```\nMarking Scheme: 1.5M DictReader setup, 1.5M float comparison & print.",
+          "hint": "Access dictionary keys cleanly."
+        },
+        {
+          "q": "Table MOVIES14 (MID, Title, Lang, Gross): (1,'Raja','Hindi',80), (2,'KGF','Kannada',120), (3,'Pathaan','Hindi',150), (4,'Vikram','Tamil',95).\nOutputs:\n(i) SELECT Lang, COUNT(*), MAX(Gross) FROM MOVIES14 GROUP BY Lang;\n(ii) SELECT Title FROM MOVIES14 WHERE Gross >= 100;\n(iii) SELECT SUM(Gross) FROM MOVIES14;",
+          "marks": 3,
+          "answer": "(i)\nHindi | 2 | 150\nKannada | 1 | 120\nTamil | 1 | 95\n(ii)\nKGF\nPathaan\n(iii)\n445\nMarking Scheme: 1M each.",
+          "hint": "Verify sum 80+120+150+95=445."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'candidates14.dat' stores [AppID, Name, Skill, Exp]. Write search_skill14(skill, min_exp) displaying matching candidates and copying them into 'shortlist14.dat' cleanly.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef search_skill14(skill, min_exp):\n    hits = 0\n    with open('candidates14.dat', 'rb') as fin, open('shortlist14.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[2].strip().lower() == skill.lower() and r[3] >= min_exp:\n                    print(r); pickle.dump(r, fout); hits += 1\n            except EOFError: break\n    print('Shortlisted:', hits)\n```\nMarking Scheme: 2M binary copy loop, 2M compound filter & count.",
+          "hint": "Filter + binary subset export."
+        },
+        {
+          "q": "SQL queries on WATCH14 (WID INT PK, Brand VARCHAR(20), Type VARCHAR(15), Stock INT, Price INT):\n(i) Show 'Analog' watches having Stock < 10.\n(ii) Total stock per Brand.\n(iii) Increase Price by 500 where Brand = 'Titan'.\n(iv) Delete discontinued rows (Stock = 0 AND Price > 10000).",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM WATCH14 WHERE Type = 'Analog' AND Stock < 10;\n-- (ii)\nSELECT Brand, SUM(Stock) FROM WATCH14 GROUP BY Brand;\n-- (iii)\nUPDATE WATCH14 SET Price = Price + 500 WHERE Brand = 'Titan';\n-- (iv)\nDELETE FROM WATCH14 WHERE Stock = 0 AND Price > 10000;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table SQL."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Sagar Marine Tech (Admin: 30 PCs, DockLab: 105 PCs, Sonar: 40 PCs, Security: 15 PCs). Distances: DockLab-Sonar 45m, Sonar-Admin 55m, Admin-Security 60m, DockLab-Security 140m.\n(i) Server building.\n(ii) Shortest cable topology & total length.\n(iii) Switch vs Repeater placement.\n(iv) High-speed medium between DockLab and Sonar.\n(v) Suggest wireless link tracking offshore research buoy 18 km out at sea (Microwave/Radio/Satellite).",
+          "marks": 5,
+          "answer": "(i) DockLab (105 PCs).\n(ii) DockLab–Sonar (45m) + Sonar–Admin (55m) + Admin–Security (60m) = 160m.\n(iii) Switch per block; no Repeater needed (max hop 60m < 100m).\n(iv) Optical Fibre / Cat6.\n(v) Satellite / Microwave link over water.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 160m."
+        },
+        {
+          "q": "Write Python–MySQL function safe_insert_batch14(rows_list) connecting to acad14, bulk-inserting [(Roll, Name, Marks), ...] via cur.executemany(...), committing cleanly, handling IntegrityError rollback cleanly, and printing top 3 students.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef safe_insert_batch14(rows_list):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='acad14')\n        cur = con.cursor()\n        cur.executemany('INSERT INTO STUD14 VALUES (%s, %s, %s)', rows_list)\n        con.commit()\n        cur.execute('SELECT Roll, Name, Marks FROM STUD14 ORDER BY Marks DESC LIMIT 3')\n        for r in cur.fetchall(): print(r)\n        cur.close()\n    except mc.IntegrityError as ie:\n        if con: con.rollback()\n        print('Batch aborted (duplicate/constraint):', ie)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 2M executemany+commit+rollback, 1.5M top 3 SELECT.",
+          "hint": "Atomic bulk insert."
+        },
+        {
+          "q": "Consider TRAIN14(TNo, TName, Zone) and ROUTE14(RID, TNo, Distance, Fare):\n(i) Show RID, TName, Zone, and Fare.\n(ii) Total route distance covered per Zone.\n(iii) Show trains having average route fare > 1000.\n(iv) Count routes per train.\n(v) List trains currently with zero assigned routes.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT R.RID, T.TName, T.Zone, R.Fare FROM ROUTE14 R JOIN TRAIN14 T ON R.TNo = T.TNo;\n-- (ii)\nSELECT T.Zone, SUM(R.Distance) FROM ROUTE14 R JOIN TRAIN14 T ON R.TNo = T.TNo GROUP BY T.Zone;\n-- (iii)\nSELECT T.TName, AVG(R.Fare) AS AvgF FROM TRAIN14 T JOIN ROUTE14 R ON T.TNo = R.TNo GROUP BY T.TName HAVING AvgF > 1000;\n-- (iv)\nSELECT T.TName, COUNT(R.RID) FROM TRAIN14 T LEFT JOIN ROUTE14 R ON T.TNo = R.TNo GROUP BY T.TName;\n-- (v)\nSELECT T.TName FROM TRAIN14 T LEFT JOIN ROUTE14 R ON T.TNo = R.TNo WHERE R.RID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on TNo cleanly."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-07",
+  "title": "CBSE Class XII CS (083) Probable Question Set 7 (70 Marks): Full-Syllabus Board Prediction Set 7 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print('2027'.isdecimal(), 'XII'.isalpha())?",
+          "marks": 1,
+          "answer": "Answer: True True.\nMarking Scheme: 1M.",
+          "hint": "Both predicates evaluate True."
+        },
+        {
+          "q": "Which operator checks if element 5 is absent from set {1, 2, 3}?",
+          "marks": 1,
+          "answer": "Answer: 5 not in {1, 2, 3}.\nMarking Scheme: 1M.",
+          "hint": "Negated membership test."
+        },
+        {
+          "q": "What does 'A,B,C,D'.split(',', 2) return?",
+          "marks": 1,
+          "answer": "Answer: ['A', 'B', 'C,D'] (max 2 splits from left).\nMarking Scheme: 1M.",
+          "hint": "maxsplit=2 leaves 'C,D' unsplit."
+        },
+        {
+          "q": "What returns the removed value when popping last item from list stk?",
+          "marks": 1,
+          "answer": "Answer: stk.pop().\nMarking Scheme: 1M.",
+          "hint": "Returns popped element."
+        },
+        {
+          "q": "Which mode opens a binary file at byte 0 for BOTH reading and updating?",
+          "marks": 1,
+          "answer": "Answer: 'rb+'.\nMarking Scheme: 1M.",
+          "hint": "Random-access binary update mode."
+        },
+        {
+          "q": "What happens if f.seek(0) runs after f.read() finishes?",
+          "marks": 1,
+          "answer": "Answer: Resets pointer to byte 0 so the file can be read again.\nMarking Scheme: 1M.",
+          "hint": "Rewinds cursor to start."
+        },
+        {
+          "q": "Which CSV class maps each row's column headers to field strings automatically?",
+          "marks": 1,
+          "answer": "Answer: csv.DictReader.\nMarking Scheme: 1M.",
+          "hint": "Dict keyed by header names."
+        },
+        {
+          "q": "Which exception triggers when dividing integer 8 / 0?",
+          "marks": 1,
+          "answer": "Answer: ZeroDivisionError.\nMarking Scheme: 1M.",
+          "hint": "Zero division."
+        },
+        {
+          "q": "In def add(a=2, b=3):, what does add(10) return if return a * b?",
+          "marks": 1,
+          "answer": "Answer: 30 (10 * 3).\nMarking Scheme: 1M.",
+          "hint": "b retains default 3."
+        },
+        {
+          "q": "What does t = (7, 8, 9); print(t[::-1]) display?",
+          "marks": 1,
+          "answer": "Answer: (9, 8, 7).\nMarking Scheme: 1M.",
+          "hint": "Returns reversed tuple."
+        },
+        {
+          "q": "Which keyword skips remaining loop body statements cleanly onto the next item?",
+          "marks": 1,
+          "answer": "Answer: continue.\nMarking Scheme: 1M.",
+          "hint": "Next iteration jump."
+        },
+        {
+          "q": "Output of print([i for i in range(1, 7) if i % 3 == 0])?",
+          "marks": 1,
+          "answer": "Answer: [3, 6].\nMarking Scheme: 1M.",
+          "hint": "Multiples of 3 below 7."
+        },
+        {
+          "q": "Which hardware layer-1 device amplifies weak signals across >100m UTP segments?",
+          "marks": 1,
+          "answer": "Answer: Repeater.\nMarking Scheme: 1M.",
+          "hint": "Signal regenerator."
+        },
+        {
+          "q": "Which SQL clause matches exact 4-letter names starting with 'R' (R___)?",
+          "marks": 1,
+          "answer": "Answer: WHERE Name LIKE 'R___' (3 underscores).\nMarking Scheme: 1M.",
+          "hint": "R + 3 chars = 4 chars."
+        },
+        {
+          "q": "Output of MySQL SELECT POWER(2, 7), MOD(19, 4);?",
+          "marks": 1,
+          "answer": "Answer: 128 and 3.\nMarking Scheme: 1M.",
+          "hint": "2^7 = 128."
+        },
+        {
+          "q": "Which SQL statement removes column Remark from table LOAN?",
+          "marks": 1,
+          "answer": "Answer: ALTER TABLE LOAN DROP COLUMN Remark;\nMarking Scheme: 1M.",
+          "hint": "DDL drop column."
+        },
+        {
+          "q": "In mysql.connector, which method closes the connection socket cleanly inside finally?",
+          "marks": 1,
+          "answer": "Answer: con.close().\nMarking Scheme: 1M.",
+          "hint": "Tears down DB connection."
+        },
+        {
+          "q": "Assertion (A): In SQL, WHERE Dept = 'IT' executes AFTER GROUP BY Dept.\nReasoning (R): WHERE filters raw tuples BEFORE grouping occurs; post-group filtering requires HAVING.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "WHERE always runs pre-group."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef fn7(s):\n    return ''.join(ch for ch in s if ch.lower() not in 'aeiou')\nprint(fn7('Computer083'))\n```",
+          "marks": 2,
+          "answer": "Exact Output: Cmptr083.\nMarking Scheme: 2M.",
+          "hint": "Removes vowels only, keeps digits/consonants."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef SafeRead(path):\n    try:\n        with open(path, 'r') as f:\n            return f.reads()\n    except FileError:\n        return ''\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Method is f.read() (not f.reads()).\n2. Built-in exception is FileNotFoundError (not FileError).\nMarking Scheme: 1M each.",
+          "hint": "Exact method & exception names."
+        },
+        {
+          "q": "Predict output:\n```python\nfor i in range(3):\n    print(i, end=':')\nelse:\n    print('OK')\n```",
+          "marks": 2,
+          "answer": "Exact Output: 0:1:2:OK\nMarking Scheme: 2M.",
+          "hint": "Loop else: executes after normal loop termination."
+        },
+        {
+          "q": "Compare HTTP and FTP protocols.",
+          "marks": 2,
+          "answer": "HTTP serves web hypertext pages/APIs (Port 80/443); FTP uploads/downloads files across host filesystems (Ports 20/21).\nMarking Scheme: 1M each.",
+          "hint": "Web pages vs bulk files."
+        },
+        {
+          "q": "Distinguish between LAN and WAN on scale and delay.",
+          "marks": 2,
+          "answer": "LAN covers < 2 km (campus/building) with minimal delay & high speed; WAN spans cities/countries via ISP links with higher latency.\nMarking Scheme: 1M each.",
+          "hint": "Local campus vs wide global span."
+        },
+        {
+          "q": "Differentiate between Equi-Join and Natural Join cleanly.",
+          "marks": 2,
+          "answer": "Equi-Join retains matching key columns from both tables via =; Natural Join auto-matches identical names and outputs 1 merged key column.\nMarking Scheme: 1M each.",
+          "hint": "Duplicate vs single merged column."
+        },
+        {
+          "q": "MySQL output: SELECT DAYOFMONTH('2027-08-15'), MID('BOARD', 2, 3);.",
+          "marks": 2,
+          "answer": "Output: 15 and 'OAR'.\nMarking Scheme: 1M each.",
+          "hint": "SQL 1-based pos 2 is 'O'."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write count_sentences7() reading 'book7.txt' and counting total sentences ending with . or ! or ?, plus uppercase letter count.",
+          "marks": 3,
+          "answer": "```python\ndef count_sentences7():\n    sent = up = 0\n    with open('book7.txt', 'r', encoding='utf-8') as f:\n        for ch in f.read():\n            if ch in '.!?': sent += 1\n            if ch.isupper(): up += 1\n    print(f'Sentences: {sent}, Uppercase chars: {up}')\n```\nMarking Scheme: 1M read, 1M punctuation/uppercase check, 1M print.",
+          "hint": "Single character scan handles both."
+        },
+        {
+          "q": "Write Stack helpers Push_Cities7(stk, pairs) for [['Kolkata', 700001], ['Patna', 800001]] pushing city names with pin starting '7', and Pop_Cities7(stk).",
+          "marks": 3,
+          "answer": "```python\ndef Push_Cities7(stk, pairs):\n    for city, pin in pairs:\n        if str(pin).startswith('7'):\n            stk.append(city)\n\ndef Pop_Cities7(stk):\n    if not stk: print('Empty')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M prefix push, 1.5M LIFO pop.",
+          "hint": "Cast pin to str() first."
+        },
+        {
+          "q": "Predict output:\n```python\nx = [1, 2]\ny = [1, 2]\nprint(x == y, x is y)\n```",
+          "marks": 3,
+          "answer": "Exact Output: True False (equal values, separate list objects in memory).\nMarking Scheme: 1.5M each.",
+          "hint": "Value equality vs memory identity."
+        },
+        {
+          "q": "Write csv_min_max7() reading 'temps7.csv' ([City, Temp]) and printing coldest and hottest city cleanly.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_min_max7():\n    recs = []\n    with open('temps7.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 2: recs.append((float(r[1]), r[0]))\n    if recs:\n        cold = min(recs); hot = max(recs)\n        print(f'Coldest: {cold[1]} ({cold[0]}), Hottest: {hot[1]} ({hot[0]})')\n```\nMarking Scheme: 1.5M CSV accumulation, 1.5M tuple min/max.",
+          "hint": "Tuple (temp, city) sorts cleanly by temperature first."
+        },
+        {
+          "q": "Table ITEMS7 (ID, Name, Brand, Stock, Price): (1,'Pen','Cello',50,10), (2,'Gel','Reynolds',30,15), (3,'Pad','Classmate',20,60), (4,'Scale','Cello',40,20).\nOutputs:\n(i) SELECT Brand, SUM(Stock) FROM ITEMS7 GROUP BY Brand;\n(ii) SELECT Name FROM ITEMS7 WHERE Price >= 20;\n(iii) SELECT MIN(Price), MAX(Price) FROM ITEMS7;",
+          "marks": 3,
+          "answer": "(i)\nCello | 90\nReynolds | 30\nClassmate | 20\n(ii)\nPad\nScale\n(iii)\n10 | 60\nMarking Scheme: 1M each.",
+          "hint": "Verify Cello sum 50 + 40 = 90."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'accounts7.dat' stores [AccNo, Name, Bal]. Write deduct_fee7(min_bal=1000, penalty=100) deducting penalty via temp rewrite 'tmp7.dat' + os.replace() for balances below min_bal.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\nimport os\n\ndef deduct_fee7(min_bal=1000, penalty=100):\n    penalized = 0\n    with open('accounts7.dat', 'rb') as fin, open('tmp7.dat', 'wb') as fout:\n        while True:\n            try:\n                r = pickle.load(fin)\n                if r[2] < min_bal:\n                    r[2] = max(0, r[2] - penalty)\n                    penalized += 1\n                pickle.dump(r, fout)\n            except EOFError: break\n    os.replace('tmp7.dat', 'accounts7.dat')\n    print('Accounts penalized:', penalized)\n```\nMarking Scheme: 2M temp loop + guard, 2M os.replace outside with.",
+          "hint": "Use max(0, ...) floor."
+        },
+        {
+          "q": "SQL queries on BUS7 (BusID INT PK, Route VARCHAR(30), Type VARCHAR(10), Seats INT, Fare INT):\n(i) Display 'AC' buses having Seats >= 40.\n(ii) Average Fare per Type.\n(iii) Sort buses by Fare DESC.\n(iv) Increase Seats by 5 where BusID = 12.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM BUS7 WHERE Type = 'AC' AND Seats >= 40;\n-- (ii)\nSELECT Type, AVG(Fare) FROM BUS7 GROUP BY Type;\n-- (iii)\nSELECT * FROM BUS7 ORDER BY Fare DESC;\n-- (iv)\nUPDATE BUS7 SET Seats = Seats + 5 WHERE BusID = 12;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard single-table queries."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Bharat Steel Works (Admin: 30 PCs, Furnace: 20 PCs, Rolling: 45 PCs, IT_Control: 105 PCs). Distances: IT_Control-Rolling 50m, Rolling-Admin 45m, Admin-Furnace 65m, IT_Control-Furnace 140m.\n(i) Server wing.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater.\n(iv) Why Optical Fibre is mandatory near Furnace electromagnetic coils (Admin–Furnace).\n(v) Suggest device/protocol allowing CEO encrypted access from home (VPN + HTTPS).",
+          "marks": 5,
+          "answer": "(i) IT_Control (105 PCs).\n(ii) IT_Control–Rolling (50m) + Rolling–Admin (45m) + Admin–Furnace (65m) = 160m.\n(iii) Switch per block; no Repeater needed (max hop 65m < 100m).\n(iv) Immune to heavy furnace EMI.\n(v) VPN + HTTPS.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path is 160m."
+        },
+        {
+          "q": "Write Python–MySQL report helper fetch_dept_topper7(dept) querying STUD7(Roll, Name, Dept, Marks) safely via %s sorted by Marks DESC, printing topper via fetchone() and displaying total department strength via fetchall() count.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef fetch_dept_topper7(dept):\n    con = mc.connect(host='localhost', user='root', password='password', database='college7')\n    try:\n        cur = con.cursor()\n        cur.execute('SELECT Roll, Name, Marks FROM STUD7 WHERE Dept = %s ORDER BY Marks DESC', (dept,))\n        top = cur.fetchone()\n        if not top:\n            print('No students found in', dept)\n        else:\n            rest = cur.fetchall()\n            print(f'Department Topper: {top[1]} (Roll {top[0]}) -> {top[2]}')\n            print('Total students in dept:', 1 + len(rest))\n        cur.close()\n    finally:\n        if con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 1.5M parameterized ORDER BY, 2M fetchone() + len(rest) calculation.",
+          "hint": "Topper is first row; remaining rows = fetchall()."
+        },
+        {
+          "q": "Consider TRAINER7(TID, TName, City) and SESSION7(SID, Topic, TID, Hours, Fee):\n(i) Display Topic, TName, and Fee.\n(ii) Total hours taught per trainer.\n(iii) Trainers earning total fee > 25000.\n(iv) Show 'Kolkata' trainers' sessions.\n(v) Delete sessions where Hours = 0.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT S.Topic, T.TName, S.Fee FROM SESSION7 S JOIN TRAINER7 T ON S.TID = T.TID;\n-- (ii)\nSELECT T.TName, SUM(S.Hours) FROM TRAINER7 T LEFT JOIN SESSION7 S ON T.TID = S.TID GROUP BY T.TName;\n-- (iii)\nSELECT T.TName, SUM(S.Fee) AS TotF FROM TRAINER7 T JOIN SESSION7 S ON T.TID = S.TID GROUP BY T.TName HAVING TotF > 25000;\n-- (iv)\nSELECT S.Topic, T.TName FROM SESSION7 S JOIN TRAINER7 T ON S.TID = T.TID WHERE T.City = 'Kolkata';\n-- (v)\nDELETE FROM SESSION7 WHERE Hours = 0;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on TID cleanly."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "paperId": "CBSE-XII-CS083-PROB70-09",
+  "title": "CBSE Class XII CS (083) Probable Question Set 9 (70 Marks): Full-Syllabus Board Prediction Set 9 — Board Final Exam Pattern",
+  "duration": "3 Hours",
+  "totalMarks": 70,
+  "prerequisites": "CBSE Class XII CS (083) Full-Syllabus Board Final Blueprint (Unit I: 40M | Unit II: 10M | Unit III: 20M)",
+  "instructions": [
+    "All 35 questions are compulsory. Paper follows the official 70-Mark CBSE Class XII CS (083) Board Final Exam Blueprint (Unit I: 40M, Unit II: 10M, Unit III: 20M; Time: 3 Hours).",
+    "Section A: 18 Objective & Assertion-Reasoning questions (18 × 1 = 18 Marks).",
+    "Section B: 7 Very Short Answer questions (7 × 2 = 14 Marks).",
+    "Section C: 5 Short Answer questions (5 × 3 = 15 Marks).",
+    "Section D: 2 Applied Case/Schema Programming questions (2 × 4 = 8 Marks).",
+    "Section E: 3 Long Answer questions — Campus Networking (5M), File/Connectivity (5M) & RDBMS SQL (5M) (3 × 5 = 15 Marks).",
+    "All programming solutions must be written in Python 3 only. Click 'Show Answer' for worked solutions & step-marking."
+  ],
+  "sections": [
+    {
+      "section": "A",
+      "type": "Objective MCQs & Assertion-Reasoning Questions",
+      "marksPerQuestion": 1,
+      "totalQuestions": 18,
+      "description": "All questions are compulsory. Q17 and Q18 are Assertion-Reasoning based. (18 × 1 = 18 Marks)",
+      "questions": [
+        {
+          "q": "Output of print('27-03'.split('-')[1])?",
+          "marks": 1,
+          "answer": "Answer: '03'.\nMarking Scheme: 1M.",
+          "hint": "Splits at hyphen into 2 tokens."
+        },
+        {
+          "q": "Which operator tests strict greater-than-or-equal between numbers?",
+          "marks": 1,
+          "answer": "Answer: >=.\nMarking Scheme: 1M.",
+          "hint": "Relational comparison."
+        },
+        {
+          "q": "What does len(set('PROGRAMMING')) return?",
+          "marks": 1,
+          "answer": "Answer: 8 (P, R, O, G, A, M, I, N).\nMarking Scheme: 1M.",
+          "hint": "Deduplicates R, G, M."
+        },
+        {
+          "q": "What happens if def f(x, y): runs inside print(f(2)) missing 1 required positional argument?",
+          "marks": 1,
+          "answer": "Answer: TypeError: f() missing 1 required positional argument: 'y'.\nMarking Scheme: 1M.",
+          "hint": "Arity mismatch raises TypeError."
+        },
+        {
+          "q": "Which mode opens a text file at EOF creating it cleanly if nonexistent without overwriting prior data?",
+          "marks": 1,
+          "answer": "Answer: 'a' (or 'a+').\nMarking Scheme: 1M.",
+          "hint": "Append mode."
+        },
+        {
+          "q": "What method seeks back N bytes relative to the END of a binary file?",
+          "marks": 1,
+          "answer": "Answer: f.seek(-N, 2).\nMarking Scheme: 1M.",
+          "hint": "Negative offset with whence=2."
+        },
+        {
+          "q": "Which CSV writer call writes a header row ['Roll', 'Name'] cleanly?",
+          "marks": 1,
+          "answer": "Answer: writer.writerow(['Roll', 'Name']).\nMarking Scheme: 1M.",
+          "hint": "Single row write."
+        },
+        {
+          "q": "What exception catches trying int('3.14') directly in Python?",
+          "marks": 1,
+          "answer": "Answer: ValueError.\nMarking Scheme: 1M.",
+          "hint": "Decimal point fails direct int()."
+        },
+        {
+          "q": "In Stack LIFO S = [1, 2, 3, 4], what does S.pop() leave at S[-1]?",
+          "marks": 1,
+          "answer": "Answer: 3.\nMarking Scheme: 1M.",
+          "hint": "4 removed."
+        },
+        {
+          "q": "What is returned by 'exam'.center(6, '*')?",
+          "marks": 1,
+          "answer": "Answer: '*exam*'.\nMarking Scheme: 1M.",
+          "hint": "Centered padding."
+        },
+        {
+          "q": "Which loop keyword immediately executes a loop else: block upon exiting? (True for normal finish, NOT break).",
+          "marks": 1,
+          "answer": "Answer: Normal completion (NO break) triggers else:; break skips else:.\nMarking Scheme: 1M.",
+          "hint": "for/while ... else semantics."
+        },
+        {
+          "q": "Output of print(bool('0') and not bool(''))?",
+          "marks": 1,
+          "answer": "Answer: True (True and True).\nMarking Scheme: 1M.",
+          "hint": "Non-empty string '0' is True."
+        },
+        {
+          "q": "Which wireless link connects buildings 20 km apart across coastal water cleanly without underwater trenching?",
+          "marks": 1,
+          "answer": "Answer: Microwave / Radio link.\nMarking Scheme: 1M.",
+          "hint": "Line-of-sight RF bridge."
+        },
+        {
+          "q": "Which SQL aggregate calculates average numeric value skipping NULLs?",
+          "marks": 1,
+          "answer": "Answer: AVG(col).\nMarking Scheme: 1M.",
+          "hint": "Ignores NULL entries."
+        },
+        {
+          "q": "MySQL output: SELECT RIGHT('PYTHON3', 3), POWER(4, 2);?",
+          "marks": 1,
+          "answer": "Answer: 'ON3' and 16.\nMarking Scheme: 1M.",
+          "hint": "Rightmost 3 characters + square."
+        },
+        {
+          "q": "Which SQL keyword returns only distinct values from column City?",
+          "marks": 1,
+          "answer": "Answer: DISTINCT.\nMarking Scheme: 1M.",
+          "hint": "Removes duplicates."
+        },
+        {
+          "q": "In mysql.connector, which property returns (col1_info, ...) schema metadata after SELECT?",
+          "marks": 1,
+          "answer": "Answer: cur.description.\nMarking Scheme: 1M.",
+          "hint": "Column descriptor tuples."
+        },
+        {
+          "q": "Assertion (A): In try ... finally, finally: skips execution if try: executes return.\nReasoning (R): Python executes finally: deterministically even before returning from try: or propagating exceptions.\n(A) Both A and R true, R explains A\n(B) Both true, R doesn't explain A\n(C) A true, R false\n(D) A false, R true",
+          "marks": 1,
+          "answer": "Correct Answer: (D) A is false, R is true.\nMarking Scheme: 1M.",
+          "hint": "finally ALWAYS executes."
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "type": "Very Short Answer Questions",
+      "marksPerQuestion": 2,
+      "totalQuestions": 7,
+      "description": "Concise conceptual, tracing, error-spotting, and SQL/Network questions. (7 × 2 = 14 Marks)",
+      "questions": [
+        {
+          "q": "Predict output:\n```python\ndef p9(d):\n    return sum(v for k, v in d.items() if k in 'AEIOU')\nprint(p9({'A': 5, 'B': 10, 'E': 3}))\n```",
+          "marks": 2,
+          "answer": "Exact Output: 8 (5 + 3).\nMarking Scheme: 2M.",
+          "hint": "Sums values for vowel keys only."
+        },
+        {
+          "q": "Fix TWO errors:\n```python\ndef CheckPos(n)\n    if n > 0:\n        print('Positive')\n    Elif n == 0:\n        print('Zero')\n```",
+          "marks": 2,
+          "answer": "Fixes:\n1. Missing colon : on def CheckPos(n):.\n2. Capitalized Elif -> lowercase elif.\nMarking Scheme: 1M each.",
+          "hint": "Header colon + keyword lowercase."
+        },
+        {
+          "q": "Predict output (random bounds):\n```python\nimport random\narr = ['A', 'B', 'C', 'D']\ni = random.randint(0, 1)\nj = random.randint(2, 3)\nprint(arr[i] + arr[j])\n```\nList ALL 4 possible printed strings.",
+          "marks": 2,
+          "answer": "Possible Outputs: AC, AD, BC, BD.\nMarking Scheme: 0.5M each.",
+          "hint": "2 x 2 cartesian combinations."
+        },
+        {
+          "q": "Compare Web Browser and Web Server roles in an HTTP session.",
+          "marks": 2,
+          "answer": "Browser sends HTTP requests and renders HTML/CSS/JS visually for users; Web Server receives HTTP requests, executes backend/static handlers, and sends HTTP responses back.\nMarking Scheme: 1M each.",
+          "hint": "Requester vs Responder."
+        },
+        {
+          "q": "Differentiate between Virus and Spyware.",
+          "marks": 2,
+          "answer": "Virus replicates by infecting host executables often corrupting files; Spyware covertly collects keystrokes, credentials, and browsing habits without consent.\nMarking Scheme: 1M each.",
+          "hint": "File infection vs silent surveillance."
+        },
+        {
+          "q": "Compare DELETE FROM T WHERE id = 5 vs ALTER TABLE T DROP COLUMN id.",
+          "marks": 2,
+          "answer": "DELETE removes row tuple(s) matching id=5 (DML); ALTER ... DROP COLUMN removes entire column schema permanently (DDL).\nMarking Scheme: 1M each.",
+          "hint": "Tuple deletion vs column schema removal."
+        },
+        {
+          "q": "MySQL output: SELECT MOD(83, 10), UPPER('set-09');.",
+          "marks": 2,
+          "answer": "Output: 3 and 'SET-09'.\nMarking Scheme: 1M each.",
+          "hint": "83 % 10 = 3."
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "type": "Short Answer Questions",
+      "marksPerQuestion": 3,
+      "totalQuestions": 5,
+      "description": "Text/CSV file functions, Stack Push/Pop, Output prediction, and SQL output questions. (5 × 3 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Write copy_comments9() reading 'script9.py' and writing lines starting with '#' (ignoring leading indentation) into 'doc_notes9.txt' returning count.",
+          "marks": 3,
+          "answer": "```python\ndef copy_comments9():\n    cnt = 0\n    with open('script9.py', 'r', encoding='utf-8') as fin, \\\n         open('doc_notes9.txt', 'w', encoding='utf-8') as fout:\n        for line in fin:\n            if line.lstrip().startswith('#'):\n                fout.write(line)\n                cnt += 1\n    return cnt\n```\nMarking Scheme: 1M dual open, 1M lstrip().startswith('#'), 1M count/return.",
+          "hint": "Handles indented comment lines cleanly."
+        },
+        {
+          "q": "Write Stack helpers Push_EvenStr9(stk, words) pushing strings of even length onto stk, and Pop_Show9(stk) displaying LIFO.",
+          "marks": 3,
+          "answer": "```python\ndef Push_EvenStr9(stk, words):\n    for w in words:\n        if len(w) % 2 == 0:\n            stk.append(w)\n\ndef Pop_Show9(stk):\n    if not stk: print('Stack Empty')\n    while stk: print(stk.pop())\n```\nMarking Scheme: 1.5M even-length check, 1.5M LIFO pop.",
+          "hint": "len(w) % 2 == 0."
+        },
+        {
+          "q": "Predict output:\n```python\nx = 5\ndef g9(a):\n    global x\n    x = x + a\n    return x * 2\nprint(g9(3), g9(2), x)\n```",
+          "marks": 3,
+          "answer": "Exact Output: 16 20 10 (x becomes 8 -> 16, then 10 -> 20, final x=10).\nMarking Scheme: 1M per number.",
+          "hint": "Verify order left-to-right inside print(...)!"
+        },
+        {
+          "q": "Write csv_count_city9(target) reading 'voters9.csv' ([VID, Name, City, Age]) and printing matching city voters aged >= 18 with count.",
+          "marks": 3,
+          "answer": "```python\nimport csv\n\ndef csv_count_city9(target):\n    cnt = 0\n    with open('voters9.csv', 'r', newline='', encoding='utf-8') as f:\n        rd = csv.reader(f)\n        next(rd, None)\n        for r in rd:\n            if len(r) >= 4 and r[2].strip().lower() == target.strip().lower() and int(r[3]) >= 18:\n                print(r[0], r[1]); cnt += 1\n    print('Eligible voters:', cnt)\n```\nMarking Scheme: 1.5M CSV open/skip header, 1.5M compound filter & count.",
+          "hint": "Trim city whitespace safely."
+        },
+        {
+          "q": "Table ORDERS9 (OID, Item, City, Amt): (1,'Pen','Delhi',200), (2,'Bag','Pune',900), (3,'Pen','Pune',250), (4,'Mouse','Delhi',600).\nOutputs:\n(i) SELECT City, SUM(Amt) FROM ORDERS9 GROUP BY City;\n(ii) SELECT Item, Amt FROM ORDERS9 WHERE Amt > 300 ORDER BY Amt DESC;\n(iii) SELECT COUNT(DISTINCT Item) FROM ORDERS9;",
+          "marks": 3,
+          "answer": "(i)\nDelhi | 800\nPune | 1150\n(ii)\nBag | 900\nMouse | 600\n(iii)\n3\nMarking Scheme: 1M each.",
+          "hint": "Verify Pune sum 900 + 250 = 1150."
+        }
+      ]
+    },
+    {
+      "section": "D",
+      "type": "Case-Study / Structured Programming Questions",
+      "marksPerQuestion": 4,
+      "totalQuestions": 2,
+      "description": "Structured SQL, Exception Handling, or Text/Binary/CSV modular problems. (2 × 4 = 8 Marks)",
+      "questions": [
+        {
+          "q": "Binary 'ledger9.dat' holds [TID, Party, Type, Amount]. Write high_value_txns9(cutoff=10000) displaying records with Amount >= cutoff and writing their formatted lines to 'audit9.txt' cleanly.",
+          "marks": 4,
+          "answer": "```python\nimport pickle\n\ndef high_value_txns9(cutoff=10000):\n    with open('ledger9.dat', 'rb') as fin, open('audit9.txt', 'w', encoding='utf-8') as fout:\n        while True:\n            try:\n                tid, party, kind, amt = pickle.load(fin)\n                if amt >= cutoff:\n                    line = f'{tid} | {party} | {kind} | Rs.{amt}'\n                    print(line)\n                    fout.write(line + '\\n')\n            except EOFError: break\n```\nMarking Scheme: 2M binary EOF loop, 2M condition & text export.",
+          "hint": "Cross-format binary -> text audit log."
+        },
+        {
+          "q": "SQL queries on EMP_P9 (EID INT PK, Name VARCHAR(25), Dept VARCHAR(15), Grade CHAR(1), Salary INT):\n(i) Show 'A' or 'B' grade staff earning above 50000.\n(ii) Department-wise average salary sorted descending.\n(iii) Promote 'B' grade staff earning >= 60000 to 'A'.\n(iv) Delete records where Name IS NULL.",
+          "marks": 4,
+          "answer": "```python\n-- (i)\nSELECT * FROM EMP_P9 WHERE Grade IN ('A', 'B') AND Salary > 50000;\n-- (ii)\nSELECT Dept, AVG(Salary) AS AvgS FROM EMP_P9 GROUP BY Dept ORDER BY AvgS DESC;\n-- (iii)\nUPDATE EMP_P9 SET Grade = 'A' WHERE Grade = 'B' AND Salary >= 60000;\n-- (iv)\nDELETE FROM EMP_P9 WHERE Name IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Standard SQL CRUD + group order."
+        }
+      ]
+    },
+    {
+      "section": "E",
+      "type": "Long Answer Questions",
+      "marksPerQuestion": 5,
+      "totalQuestions": 3,
+      "description": "Campus Networking Case Study (5M), Binary/CSV + Connectivity (5M), and SQL RDBMS (5M). (3 × 5 = 15 Marks)",
+      "questions": [
+        {
+          "q": "Himalaya EduHub (Admin: 25 PCs, Library: 20 PCs, Robotics: 115 PCs, Science: 35 PCs). Distances: Robotics-Science 45m, Science-Admin 40m, Admin-Library 75m, Robotics-Library 145m.\n(i) Best server block.\n(ii) Shortest cable topology & length.\n(iii) Switch vs Repeater placement.\n(iv) Guided cable inside high-throughput Robotics lab.\n(v) Encrypted terminal protocol (SSH) for remote lab administration.",
+          "marks": 5,
+          "answer": "(i) Robotics (115 PCs).\n(ii) Robotics–Science (45m) + Science–Admin (40m) + Admin–Library (75m) = 160m.\n(iii) Switch per block; no Repeater needed (max hop 75m < 100m).\n(iv) Cat6 UTP / Optical Fibre.\n(v) SSH.\nMarking Scheme: 1M each.",
+          "hint": "Spanning path avoids 145m hop."
+        },
+        {
+          "q": "Write Python–MySQL interactive utility fee_payment_p9(roll, paid_amt) connecting to acad9, reading current Due from FEE9(Roll, Name, Due) via %s, rejecting overpayment (paid_amt > Due), subtracting cleanly (UPDATE), committing, and printing remaining balance.",
+          "marks": 5,
+          "answer": "```python\nimport mysql.connector as mc\n\ndef fee_payment_p9(roll, paid_amt):\n    con = None\n    try:\n        con = mc.connect(host='localhost', user='root', password='password', database='acad9')\n        cur = con.cursor()\n        cur.execute('SELECT Name, Due FROM FEE9 WHERE Roll = %s', (roll,))\n        row = cur.fetchone()\n        if not row:\n            print('Roll not found.')\n        elif paid_amt <= 0 or paid_amt > row[1]:\n            print(f'Invalid amount; pending Due is Rs.{row[1]}')\n        else:\n            new_due = row[1] - paid_amt\n            cur.execute('UPDATE FEE9 SET Due = %s WHERE Roll = %s', (new_due, roll))\n            con.commit()\n            print(f'Paid Rs.{paid_amt} for {row[0]}. Remaining Due: Rs.{new_due}')\n        cur.close()\n    except mc.Error as e:\n        if con: con.rollback()\n        print('DB Error:', e)\n    finally:\n        if con and con.is_connected(): con.close()\n```\nMarking Scheme: 1.5M connect/close, 1.5M balance/overpay guard, 2M parameterized update+commit/rollback.",
+          "hint": "Validate 0 < paid_amt <= Due cleanly."
+        },
+        {
+          "q": "Consider DOCTOR9(DID, DName, Dept) and PATIENT9(PID, PName, DID, Bill):\n(i) Show PName, DName, Dept, and Bill.\n(ii) Total billing generated per Dept.\n(iii) Doctors generating total billing > 100000.\n(iv) Count patients assigned per doctor.\n(v) List doctors having zero assigned patients.",
+          "marks": 5,
+          "answer": "```python\n-- (i)\nSELECT P.PName, D.DName, D.Dept, P.Bill FROM PATIENT9 P JOIN DOCTOR9 D ON P.DID = D.DID;\n-- (ii)\nSELECT D.Dept, SUM(P.Bill) FROM PATIENT9 P JOIN DOCTOR9 D ON P.DID = D.DID GROUP BY D.Dept;\n-- (iii)\nSELECT D.DName, SUM(P.Bill) AS TotB FROM DOCTOR9 D JOIN PATIENT9 P ON D.DID = P.DID GROUP BY D.DName HAVING TotB > 100000;\n-- (iv)\nSELECT D.DName, COUNT(P.PID) FROM DOCTOR9 D LEFT JOIN PATIENT9 P ON D.DID = P.DID GROUP BY D.DName;\n-- (v)\nSELECT D.DName FROM DOCTOR9 D LEFT JOIN PATIENT9 P ON D.DID = P.DID WHERE P.PID IS NULL;\n```\nMarking Scheme: 1M each.",
+          "hint": "Join on DID cleanly."
+        }
+      ]
+    }
+  ]
+}

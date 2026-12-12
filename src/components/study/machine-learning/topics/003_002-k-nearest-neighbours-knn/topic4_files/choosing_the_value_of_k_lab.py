@@ -1,77 +1,39 @@
 """
-=============================================================================
-TOPIC 4: CHOOSING THE VALUE OF K
-Module: K-Nearest Neighbours (KNN) (Slug: 003_002-k-nearest-neighbours-knn)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Choosing the value of K.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Topic 4: Choosing Hyperparameter K — Bias-Variance Error Curve Simulation
+Demonstrates fake 0% training error at K=1 vs true optimal validation K* on noisy data.
 """
-
 import math
 import random
-from typing import List, Tuple, Dict, Any
 
-class Topic4LabEngine:
-    """
-    Simulation engine for Choosing the value of K in K-Nearest Neighbours (KNN).
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+random.seed(7)
+# Create noisy 2D cohort: x1+x2 > 10 => Class 1, plus 10% label flips!
+def gen_points(n):
+    pts = []
+    for _ in range(n):
+        x1, x2 = random.uniform(1, 9), random.uniform(1, 9)
+        y = 1 if (x1 + x2) > 10.0 else 0
+        if random.random() < 0.12:
+            y = 1 - y  # 12% label noise
+        pts.append((x1, x2, y))
+    return pts
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Choosing the value of K",
-            "module": "K-Nearest Neighbours (KNN)",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+train_pts = gen_points(120)
+val_pts = gen_points(120)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("CHOOSING THE VALUE OF K")
-    print("Module: K-Nearest Neighbours (KNN)")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def knn_error(ref, eval_set, k):
+    wrong = 0
+    for q1, q2, true_y in eval_set:
+        dists = sorted((math.hypot(x1 - q1, x2 - q2), y) for x1, x2, y in ref)
+        votes = sum(y for _, y in dists[:k])
+        pred = 1 if votes > k / 2.0 else 0
+        if pred != true_y:
+            wrong += 1
+    return wrong / len(eval_set)
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"{'K':>3} | {'Train Err (Fake!)':>18} | {'Val Err (Honest!)':>18} | Regime")
+print("-" * 64)
+for k in [1, 3, 5, 9, 15, 35, 81]:
+    tr_e = knn_error(train_pts, train_pts, k)
+    va_e = knn_error(train_pts, val_pts, k)
+    note = "Overfit!" if k == 1 else ("Underfit!" if k >= 35 else "Sweet Spot / Balanced")
+    print(f"{k:>3} | {tr_e*100:>17.1f}% | {va_e*100:>17.1f}% | {note}")

@@ -15,13 +15,13 @@ export default function Topic14() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full shadow-inner">
-            🤖 Machine Learning • 003 • 001 • logistic-regression
+            BCAC701B • 003 • 001 • logistic-regression
           </span>
           <span className="px-3 py-1 text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-full">
             Comprehensive Module Evaluation
           </span>
           <span className="px-3 py-1 text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full">
-            800 Question Master Bank
+            {questions.length} Curated Evaluation Questions
           </span>
         </div>
 
@@ -30,17 +30,17 @@ export default function Topic14() {
         </h1>
 
         <p className="text-base sm:text-lg text-slate-300 max-w-4xl leading-relaxed">
-          Comprehensive evaluation covering all 14 topics in this module with 50 dedicated questions per topic plus 100 integrated mixed scenarios. Test your knowledge in focus or list mode with instant feedback and honor roll certificate generation.
+          Comprehensive evaluation covering all 14 Logistic Regression topics (Topics 0–13) plus 10 integrated synthesis scenarios — zero boilerplate, featuring exact calculations on Sigmoid probabilities, Odds Ratios, Decision Boundaries, Threshold tradeoffs, and Log-Loss optimization.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-800/80 text-xs sm:text-sm">
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-indigo-400 font-bold">✓</span>
-            <span><strong>50 Qs / Topic:</strong> 14 Topic Areas</span>
+            <span><strong>10 Qs / Topic:</strong> 14 Topic Areas</span>
           </div>
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-emerald-400 font-bold">✓</span>
-            <span><strong>100 Qs:</strong> Mixed Synthesis</span>
+            <span><strong>Zero Boilerplate:</strong> 150 Unique Qs</span>
           </div>
           <div className="flex items-center gap-2 text-slate-300">
             <span className="text-amber-400 font-bold">✓</span>
@@ -72,7 +72,7 @@ export default function Topic14() {
       <Teacher
         note={
           "Congratulations on attempting the master evaluation for Logistic Regression! " +
-          "Carefully review every question and explanation. Take the test in 25, 50, or full size, verify your score on the leaderboard, and lock in your conceptual foundation before proceeding."
+          "Keep mastering Sigmoid symmetry, Odds Ratios e^w, domain threshold tuning τ, linear hyperplane geometry, and clean StandardScaler pipelines before advancing to K-Nearest Neighbours (KNN)."
         }
       />
     </div>

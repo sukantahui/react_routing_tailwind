@@ -1,77 +1,27 @@
 """
-=============================================================================
-TOPIC 9: WORKED EXAMPLE 1: FRUIT CLASSIFICATION
-Module: K-Nearest Neighbours (KNN) (Slug: 003_002-k-nearest-neighbours-knn)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: Fruit classification.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
+Worked Example 1: Multiclass Fruit Classification (Apple, Orange, Mango)
+Demonstrates Unscaled Failure vs Min-Max Scaled KNN cleanly on Query (138g, 8.8).
 """
-
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic9LabEngine:
-    """
-    Simulation engine for Worked Example 1: Fruit classification in K-Nearest Neighbours (KNN).
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+fruits = [
+    ("F1", 150, 7.0, "Apple"),
+    ("F2", 170, 7.5, "Apple"),
+    ("F3", 130, 4.0, "Orange"),
+    ("F4", 140, 3.5, "Orange"),
+    ("F5", 120, 8.5, "Mango"),
+    ("F6", 125, 9.0, "Mango"),
+]
+query = (138, 8.8)  # Clearly sweet like a Mango, medium weight near Orange!
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: Fruit classification",
-            "module": "K-Nearest Neighbours (KNN)",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+min_w, max_w = min(r[1] for r in fruits), max(r[1] for r in fruits)
+min_s, max_s = min(r[2] for r in fruits), max(r[2] for r in fruits)
+scale = lambda w, s: ((w - min_w) / (max_w - min_w), (s - min_s) / (max_s - min_s))
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 9)")
-    print("WORKED EXAMPLE 1: FRUIT CLASSIFICATION")
-    print("Module: K-Nearest Neighbours (KNN)")
-    print("=" * 80)
-    
-    lab = Topic9LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+raw_top = sorted((math.hypot(w - query[0], s - query[1]), fid, lbl) for fid, w, s, lbl in fruits)[:3]
+qw, qs = scale(*query)
+scl_top = sorted((math.hypot(scale(w, s)[0] - qw, scale(w, s)[1] - qs), fid, lbl) for fid, w, s, lbl in fruits)[:3]
 
-if __name__ == "__main__":
-    run_laboratory()
+print(f"Sweet Query Fruit: {query}")
+print("UNSCALED K=3  :", [(fid, lbl, round(d, 2)) for d, fid, lbl in raw_top], "-> Picks Orange FIRST!")
+print("SCALED   K=3  :", [(fid, lbl, round(d, 3)) for d, fid, lbl in scl_top], "-> Correctly clusters Mango!")
