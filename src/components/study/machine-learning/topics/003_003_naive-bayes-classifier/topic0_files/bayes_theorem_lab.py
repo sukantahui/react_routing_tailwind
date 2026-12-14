@@ -2,76 +2,54 @@
 =============================================================================
 TOPIC 0: BAYES THEOREM
 Module: Naive Bayes Classifier (Slug: 003_003_naive-bayes-classifier)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Bayes theorem.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
+Executable Pure-Python Laboratory: Base Rate, Updating & Sequential Evidence
+Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+from typing import Dict, List, Tuple
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Bayes theorem in Naive Bayes Classifier.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Bayes theorem",
-            "module": "Naive Bayes Classifier",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def bayes_binary(prior_h: float, likelihood_e_given_h: float, false_pos_e_given_not_h: float) -> Dict[str, float]:
+    """Compute exact Bayes posterior P(H|E) with full breakdown."""
+    prior_not_h = 1.0 - prior_h
+    true_pos = prior_h * likelihood_e_given_h
+    false_pos = prior_not_h * false_pos_e_given_not_h
+    evidence_p = true_pos + false_pos
+    posterior = true_pos / evidence_p if evidence_p > 0 else 0.0
+    return {
+        "prior_h": prior_h,
+        "true_pos_joint": true_pos,
+        "false_pos_joint": false_pos,
+        "evidence_p": evidence_p,
+        "posterior": posterior,
+        "likelihood_ratio": (likelihood_e_given_h / false_pos_e_given_not_h) if false_pos_e_given_not_h > 0 else float("inf"),
+    }
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("BAYES THEOREM")
-    print("Module: Naive Bayes Classifier")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+
+def sequential_bayes_update(initial_prior: float, test_results: List[Tuple[str, float, float]]) -> None:
+    """Demonstrate posterior becoming next prior across independent tests."""
+    p = initial_prior
+    print(f"Initial Prior P(H) = {p:.4f}")
+    for test_name, sens, fpr in test_results:
+        res = bayes_binary(p, sens, fpr)
+        p = res["posterior"]
+        print(f"  After {test_name:<24}: P(H|E) = {p:.4f} ({p*100:.2f}%) | LR+ = {res['likelihood_ratio']:.2f}x")
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 72)
+    print("CODER & ACCOTAX - TOPIC 0 LAB: EXACT BAYES THEOREM UPDATING")
+    print("=" * 72)
+
+    dengue = bayes_binary(prior_h=0.01, likelihood_e_given_h=0.95, false_pos_e_given_not_h=0.05)
+    print(f"1) Barrackpore Winter Dengue Screening (1% prevalence):")
+    print(f"   TP joint = {dengue['true_pos_joint']:.4f}, FP joint = {dengue['false_pos_joint']:.4f}")
+    print(f"   P(Positive) = {dengue['evidence_p']:.4f} => Posterior P(Dengue|+) = {dengue['posterior']*100:.2f}%\n")
+
+    print("2) Sequential Confirming Tests (Mahima's Lab Exercise):")
+    sequential_bayes_update(0.01, [
+        ("Rapid NS1 Positive", 0.95, 0.05),
+        ("ELISA IgM Positive", 0.92, 0.03),
+    ])
+    print("=" * 72)

@@ -1,77 +1,28 @@
-"""
-=============================================================================
-TOPIC 16: WORKED EXAMPLE 4: K-MEANS WITH K=2
-Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 4: K-Means with K=2.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+pts = np.array([2, 4, 10, 12, 3, 20, 30, 11, 25], dtype=float)
+m1, m2 = 2.0, 4.0
+prev_assign = None
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+print(f"Dataset (sorted): {sorted(pts.astype(int).tolist())}")
+print(f"Initial Centroids: m1={m1}, m2={m2}\n")
 
-class Topic16LabEngine:
-    """
-    Simulation engine for Worked Example 4: K-Means with K=2 in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+for it in range(1, 15):
+    mid = (m1 + m2) / 2.0
+    # Tie <= goes to C1 matching standard smallest-index tie breaking
+    c1 = np.sort(pts[np.abs(pts - m1) <= np.abs(pts - m2)])
+    c2 = np.sort(pts[np.abs(pts - m1) >  np.abs(pts - m2)])
+    assign = (tuple(c1.tolist()), tuple(c2.tolist()))
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 4: K-Means with K=2",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+    wcss = float(np.sum((c1 - m1)**2) + np.sum((c2 - m2)**2))
+    print(f"Iter {it}: mid={mid:.3f} | C1={c1.astype(int).tolist()} | C2={c2.astype(int).tolist()}")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 16)")
-    print("WORKED EXAMPLE 4: K-MEANS WITH K=2")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic16LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+    if assign == prev_assign:
+        new_wcss = float(np.sum((c1 - c1.mean())**2) + np.sum((c2 - c2.mean())**2))
+        print(f"\nCONVERGED at Iter {it}! Final means: m1={m1:.2f}, m2={m2:.2f}, Exact WCSS={new_wcss:.1f}")
+        break
 
-if __name__ == "__main__":
-    run_laboratory()
+    m1, m2 = float(c1.mean()), float(c2.mean())
+    prev_assign = assign
+    print(f"        -> Updated means: m1={m1:.2f}, m2={m2:.2f}")
+

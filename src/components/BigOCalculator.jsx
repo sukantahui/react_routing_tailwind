@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 
 export default function BigOCalculator() {
   const [nInput, setNInput] = useState(100);
@@ -129,6 +130,20 @@ export default function BigOCalculator() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Quick Cross-Link to Paste Code Analyzer */}
+        <div className="bg-gradient-to-r from-cyan-950/60 to-slate-900 border border-cyan-500/40 px-5 py-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs sm:text-sm text-slate-200">
+            <strong className="text-cyan-300">Have your own C, Java, JS, Python, or Recursive code?</strong>{" "}
+            Analyze custom code line-by-line with detailed Big-O steps.
+          </div>
+          <Link
+            to="/tools/time-complexity-calculator"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition"
+          >
+            Open Code Complexity Analyzer →
+          </Link>
         </div>
 
         {/* Complexity Cards Grid */}

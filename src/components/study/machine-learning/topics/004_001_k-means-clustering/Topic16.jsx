@@ -1,299 +1,258 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic16_files/worked_example_4_k_means_with_k_2_lab.py?raw";
 import noteText from "./topic16_files/topic16_note.txt?raw";
 import questions from "./topic16_files/topic16_questions.js";
 
-const Topic16 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 16
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 4: K-Means with K=2
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 4: K-Means with K=2 within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 4: K-Means with K=2
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, worked example 4: k-means with k=2 establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 4: K-Means with K=2 Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 4: k-means with k=2 models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 4: k-means with k=2 pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 4: k-means with k=2 algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 4: k-means with k=2 classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 4: K-Means with K=2
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 4: K-Means with K=2
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_4_k_means_with_k_2_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 4: K-Means with K=2 — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 4: K-Means with K=2"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 16 Note"
-          downloadFileName="topic16_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 4: K-Means with K=2 in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 16,
+  "title": "Worked Example 4: K-Means with K=2",
+  "badgeCategory": "Worked Case Study 4 • Exact Step-by-Step 1D Hand Trace (K=2)",
+  "heroSummary": "Classic exam & interview 1D trace of K=2 K-Means on `{2, 4, 10, 12, 3, 20, 30, 11, 25}` starting from `m1=2, m2=4`—following every distance, tie-break, cluster shift, and mean update down to exact convergence at `m1=7.0, m2=25.0`.",
+  "kpis": [
+    {
+      "label": "Dataset (N=9)",
+      "value": "{2,3,4,10,11,12,20,25,30}",
+      "sub": "Unsorted raw 1D list"
+    },
+    {
+      "label": "Initial Seeds",
+      "value": "m1 = 2.0,  m2 = 4.0",
+      "sub": "Deliberately close seeds!"
+    },
+    {
+      "label": "Iterations",
+      "value": "4 Updates (Zero at #5)",
+      "sub": "Watch midpoint march right"
+    },
+    {
+      "label": "Final Solution",
+      "value": "m1 = 7.0,  m2 = 25.0",
+      "sub": "Exact WCSS = 150.0"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Makes `{2,4,10,12,3,20,30,11,25}` a Famous K=2 Hand Trace?",
+      "body": "Because initial seeds `2` and `4` sit very close together! Beginners watch in amazement as `m2` marches rightward across iterations (`4 -> 16 -> 18 -> 19.6 -> 25.0`) until it naturally splits `{2..12}` from `{20,25,30}`."
+    },
+    {
+      "heading": "Why Is Every Step Deterministic Here?",
+      "body": "Given initial centroids `m1=2, m2=4` and clear tie-breaking (`C1` on equal distance), every student tracing by hand gets the exact same 4-iteration trajectory and WCSS `150.0`."
+    },
+    {
+      "heading": "How Do We Compute Assignment Fast in 1D?",
+      "body": "In 1D, comparing `|x − m1| <= |x − m2|` equals checking `x <= (m1 + m2) / 2`! Simply compute the midpoint and split sorted numbers left/right!"
+    },
+    {
+      "heading": "When Have We Officially Converged?",
+      "body": "At Iteration 5, midpoint `16.0` puts `{2,3,4,10,11,12}` in `C1` and `{20,25,30}` in `C2`—identical to Iteration 4—so means freeze at `7.0` and `25.0`."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚪",
+      "title": "The Sliding Midpoint Door",
+      "text": "In 1D K=2, the boundary separating Cluster 1 and Cluster 2 is literally one moving door at `(m1 + m2) / 2`!"
+    },
+    {
+      "icon": "🧲",
+      "title": "Rightward Pull on m2",
+      "text": "Giant points `{20, 25, 30}` yank `m2` up from `4` -> `16` -> `18` -> `19.6` -> `25.0` like gravity!"
+    },
+    {
+      "icon": "⚖️",
+      "title": "Tie Goes Consistently Left",
+      "text": "At Iter 1, point `3` sits distance `1` from both `m1=2` and `m2=4`; standard index order assigns ties to `C1`."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Iteration",
+      "Current (m1, m2)",
+      "Midpoint Boundary",
+      "Cluster C1 vs Cluster C2",
+      "Updated (m1, m2)"
+    ],
+    "rows": [
+      [
+        "Iter 1",
+        "(2.0, 4.0)",
+        "3.0",
+        "C1={2,3} | C2={4,10,11,12,20,25,30}",
+        "(2.5, 16.0)"
+      ],
+      [
+        "Iter 2",
+        "(2.5, 16.0)",
+        "9.25",
+        "C1={2,3,4} | C2={10,11,12,20,25,30}",
+        "(3.0, 18.0)"
+      ],
+      [
+        "Iter 3",
+        "(3.0, 18.0)",
+        "10.5",
+        "C1={2,3,4,10} | C2={11,12,20,25,30}",
+        "(4.75, 19.6)"
+      ],
+      [
+        "Iter 4",
+        "(4.75, 19.6)",
+        "12.175",
+        "C1={2,3,4,10,11,12} | C2={20,25,30}",
+        "(7.0, 25.0)"
+      ],
+      [
+        "Iter 5 (Stop)",
+        "(7.0, 25.0)",
+        "16.0",
+        "Identical! Zero changes -> CONVERGED",
+        "Final (7.0, 25.0)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "1D Voronoi Midpoint",
+      "definition": "Exact threshold `T = (m1 + m2) / 2` partitioning the number line cleanly.",
+      "relevance": "Fastest exam shortcut for 1D K=2 problems."
+    },
+    {
+      "term": "Sum of Cluster Deviations = 0",
+      "definition": "At convergence `m1=7.0`, `(2-7)+(3-7)+(4-7)+(10-7)+(11-7)+(12-7) = -5-4-3+3+4+5 = 0`!",
+      "relevance": "Instant mental check for arithmetic errors on exams."
+    },
+    {
+      "term": "Tie-Breaking Rule",
+      "definition": "When `|x − m1| == |x − m2|`, assign `x` to lowest cluster index (`C1`).",
+      "relevance": "Point `3` in Iter 1 sits midway between `2` and `4`."
+    },
+    {
+      "term": "Final Exact WCSS",
+      "definition": "Sum of `(x − μ)^2` within `C1` (`100`) + within `C2` (`50`) = `150.0`.",
+      "relevance": "Benchmark scalar verifying exact match."
+    }
+  ],
+  "studioMode": "worked",
+  "formulas": [
+    {
+      "name": "1D Squared Distance",
+      "equation": "d(x, m_k)² = (x − m_k)²",
+      "notes": "Closest |x - m_k| equals smallest (x - m_k)²."
+    },
+    {
+      "name": "Midpoint Shortcut",
+      "equation": "Assign to C_1  iff  x ≤ (m_1 + m_2) / 2",
+      "notes": "Saves computing 18 individual distances by hand!"
+    },
+    {
+      "name": "Converged WCSS (C1 + C2)",
+      "equation": "WCSS_1 = 25+16+9+9+16+25 = 100;   WCSS_2 = 25+0+25 = 50   ⇒   Total = 150",
+      "notes": "Clean exact integers!"
+    },
+    {
+      "name": "Centroid Zero-Moment Verification",
+      "equation": "Σ_{x ∈ C_2} (x − 25) = (20−25) + (25−25) + (30−25) = −5 + 0 + 5 = 0",
+      "notes": "Confirms `25.0` is the exact arithmetic mean."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "University ML Exam Room",
+      "title": "Avoiding Arithmetic Drift in Iter 3 -> Iter 4",
+      "detail": "Using `(4.75 + 19.6)/2 = 12.175` immediately proves `11` and `12` jump from `C2` into `C1` cleanly!"
+    },
+    {
+      "location": "Barrackpore Tuition Demo",
+      "title": "Comparing Starting Seeds `(2, 4)` vs `(2, 30)`",
+      "detail": "Starting with `(2, 30)` converges in just 2 steps to identical `(7.0, 25.0)`—proving spread seeds cut work in half!"
+    },
+    {
+      "location": "Salary Band Slicing",
+      "title": "Separating Entry vs Senior Packages",
+      "detail": "Quick 1D K=2 split checks natural gap in candidate offers."
+    },
+    {
+      "location": "Histogram Thresholding",
+      "title": "1D Image Binarization (Foreground vs Background)",
+      "detail": "1D K=2 K-Means on grayscale pixel intensities approximates Otsu thresholding!"
+    }
+  ],
+  "pitfalls": [
+    "Re-assigning point `3` cleanly to `C1` in Iter 1 (`|3-2|=1 == |3-4|=1`)—if someone sends `3` to `C2`, Iteration 1 averages change slightly!",
+    "Forgetting `11` and `12` are BOTH below `12.175` in Iteration 4!",
+    "Stopping after Iteration 2 because `m1=3` didn't jump dramatically yet.",
+    "Dropping a point while recomputing sums (`N` must remain `9`: `|C1| + |C2| = 9` every iteration!)."
+  ],
+  "bestPractices": [
+    "Always write `|C1| + |C2|` beside every row to guarantee zero dropped numbers.",
+    "Compute exact midpoint `(m1 + m2) / 2` each iteration—10x faster and less error-prone.",
+    "Verify `Σ(x - m_k) = 0` inside each cluster right after computing averages.",
+    "Double-check stopping rule by executing one confirmation pass with identical memberships."
+  ],
+  "hintPrompt": "Check Iter 4: `m1 = 4.75`, `m2 = 19.6`, midpoint = `12.175`. Why do BOTH `11` AND `12` switch from C2 to C1 in that single step?!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "In Iteration 1 (`m1 = 2, m2 = 4`) on `{2, 4, 10, 12, 3, 20, 30, 11, 25}`, why does `3` affect Iteration 2 depending on tie-breaking?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`|3 - 2| = 1` equals `|3 - 4| = 1`, so tie-breaking sends `3` to `C1` (`m1 = 2.5`) vs `C2`!"
+        },
+        {
+          "label": "B",
+          "text": "`3` gets dropped completely"
+        },
+        {
+          "label": "C",
+          "text": "`3` creates cluster `C3`"
+        },
+        {
+          "label": "D",
+          "text": "`3` stops the loop immediately"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Standard smallest-index tie breaking gives `C1 = {2, 3}` -> mean `2.5`."
+    },
+    {
+      "id": 2,
+      "scenario": "What is the exact total WCSS upon convergence (`C1={2,3,4,10,11,12}` mean `7`, `C2={20,25,30}` mean `25`)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`150.0` (`100` from `C1` + `50` from `C2`)"
+        },
+        {
+          "label": "B",
+          "text": "`32.0`"
+        },
+        {
+          "label": "C",
+          "text": "`75.0`"
+        },
+        {
+          "label": "D",
+          "text": "`0.0`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "`25+16+9+9+16+25 = 100` and `25+0+25 = 50`, sum = `150`."
+    }
+  ],
+  "labFileName": "worked_example_4_k_means_with_k_2_lab.py",
+  "teacherNote": "Focus carefully on the core intuition of Worked Example 4: K-Means with K=2 (Worked Case Study 4 • Exact Step-by-Step 1D Hand Trace (K=2)). Whenever applying Euclidean distance in real Barrackpore/Kolkata tabular work, inspect feature scales first, verify monotonic WCSS drops across iterations, and run the attached Python lab line by line before moving on."
 };
+
+const Topic16 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic16;

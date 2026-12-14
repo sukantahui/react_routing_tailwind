@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ValidationTopicShell from "../../validation/ValidationTopicShell";
 import labCode from "./topic0_files/meaning_of_model_validation_lab.py?raw";
 import noteText from "./topic0_files/topic0_note.txt?raw";
-import questions from "./topic0_files/topic0_questions.js";
+import { questions } from "./topic0_files/topic0_questions.js";
 
-const Topic0 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Model Validation • Topic 0
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Meaning of model validation
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Meaning of model validation within the comprehensive framework of Model Validation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Meaning of model validation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Model Validation, meaning of model validation establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Meaning of model validation Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented meaning of model validation models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed meaning of model validation pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied meaning of model validation algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered meaning of model validation classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Meaning of model validation
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Meaning of model validation
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="meaning_of_model_validation_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Meaning of model validation — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Meaning of model validation"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 0 Note"
-          downloadFileName="topic0_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Meaning of model validation in Model Validation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 0,
+  "title": "Meaning of model validation",
+  "badgeCategory": "Core Discipline • Objective Evaluation Before Deployment",
+  "heroSummary": "Model Validation is the disciplined scientific process of measuring how accurately a trained Machine Learning model performs on genuinely unseen out-of-sample data—verifying that learned patterns represent real underlying structure rather than memorized training quirks or data leakage.",
+  "kpis": [
+    {
+      "label": "Core Goal",
+      "value": "Estimate Unseen Risk",
+      "sub": "Beyond memorized train fit"
+    },
+    {
+      "label": "Golden Rule",
+      "value": "Lock X_test",
+      "sub": "Zero tuning on final test"
+    },
+    {
+      "label": "Primary Enemies",
+      "value": "Overfitting & Leakage",
+      "sub": "Two causes of fake scores"
+    },
+    {
+      "label": "Output",
+      "value": "Trustworthy Metrics",
+      "sub": "CV Mean ± Std + Test"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Model Validation in Machine Learning?",
+      "body": "Training fits parameters theta to minimize empirical loss on seen examples (X_train, y_train). Model validation uses clean unseen partitions (Validation set / Cross-Validation folds + untouched Test set) to measure true predictive behavior prior to production release."
+    },
+    {
+      "heading": "Why Can't We Trust Training Loss Alone?",
+      "body": "Any flexible estimator (deep Decision Tree, k=1 KNN, wide polynomial fit, or neural network) can drive training error toward 0% simply by memorizing row labels and noise jitter—crashing catastrophically on new customer arrivals Monday morning."
+    },
+    {
+      "heading": "How Do Validation, Model Selection, and Final Testing Differ?",
+      "body": "Use Training data to learn parameters, Validation / K-Fold CV to select hyperparameters and compare algorithms, and the locked Test set strictly ONCE at the end as an unbiased real-world final exam."
+    },
+    {
+      "heading": "When Is Validation Mandatory in an ML Project?",
+      "body": "At every single modeling stage: comparing baseline Dummy vs Linear vs Tree models, selecting regularization penalties (alpha, max_depth, C), verifying preprocessing inside Pipelines, and monitoring post-launch drift."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "📝",
+      "title": "Textbook Questions vs Unseen Board Exam",
+      "text": "Memorizing 100 solved textbook problems scores 100% at home (Training Accuracy) yet proves nothing about passing an unseen board exam (Test Validation)."
+    },
+    {
+      "icon": "🧪",
+      "title": "Mock Prelims Before Final Championship",
+      "text": "Mock practice tests (Validation / CV) let coaches adjust strategy cleanly; touching the sealed Board Paper early invalidates the score."
+    },
+    {
+      "icon": "🛡️",
+      "title": "Zero-Leakage Airlock",
+      "text": "Preprocessing statistics (medians, scalers, encoders) must never cross backwards from Validation/Test rows into X_train preprocessing."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Evaluation Habit",
+      "Naive Script",
+      "Validated ML Pipeline"
+    ],
+    "rows": [
+      [
+        "Split Strategy",
+        "Train & score on 100% of X",
+        "Stratified Train / Val / Test (or CV + locked Test)"
+      ],
+      [
+        "Scaling & Imputing",
+        "fit_transform(X_all) before splitting",
+        "Fit Scaler/Imputer inside Pipeline strictly on train folds"
+      ],
+      [
+        "Model Selection",
+        "Tune max_depth directly on X_test accuracy",
+        "Select hyperparameters on Val / CV; report Test once"
+      ],
+      [
+        "Reporting",
+        "Single optimistic point score",
+        "Train vs CV Mean ± Std + held-out Test + confusion matrix"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Out-of-Sample Evaluation",
+      "definition": "Evaluating predictions solely on examples excluded from parameter fitting.",
+      "relevance": "Defines genuine predictive skill instead of memorization."
+    },
+    {
+      "term": "Empirical Risk vs Expected Risk",
+      "definition": "Empirical risk is loss averaged over training points; expected risk is true loss across future population draws.",
+      "relevance": "Validation approximates expected risk safely before deployment."
+    },
+    {
+      "term": "Data Leakage",
+      "definition": "Accidental flow of validation/test distributions or future target clues into training features or preprocessing.",
+      "relevance": "Produces mirage 99% lab accuracy that collapses in production."
+    },
+    {
+      "term": "Hyperparameter Selection",
+      "definition": "Choosing structural controls (max_depth, K, C, alpha) using validation feedback rather than training loss.",
+      "relevance": "Balances model complexity against dataset noise."
+    }
+  ],
+  "studioMode": "split3",
+  "formulas": [
+    {
+      "name": "Empirical vs True Risk Decomposition",
+      "equation": "R_true(f) ≈ L_val(f; X_val, y_val)   where (X_val, y_val) ∩ Train = ∅",
+      "notes": "Holdout independence guarantees unbiased expectation of generalization error."
+    },
+    {
+      "name": "Optimism / Generalization Gap",
+      "equation": "Gap = Score_train - Score_val   (or L_val - L_train)",
+      "notes": "Tight parity (< 3%–5%) suggests stable generalization; wide gap flags overfitting or leakage."
+    },
+    {
+      "name": "Stratified Partition Constraint",
+      "equation": "P(y = c | Train) ≈ P(y = c | Val) ≈ P(y = c | Test)",
+      "notes": "Preserves rare positive rates uniformly across validation splits."
+    },
+    {
+      "name": "Leak-Free Pipeline Transform Rule",
+      "equation": "T_train.fit(X_train)  ->  Z_train = T.transform(X_train),  Z_val = T.transform(X_val)",
+      "notes": "Never call fit or fit_transform on validation or test inputs."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore EdTech Analytics",
+      "title": "98% Memorized Quiz Predictor Collapsed to 61%",
+      "detail": "An unvalidated KNN (k=1) script scored 100% on training attendance data; once evaluated properly with a 25% holdout test split, accuracy fell to 61%, triggering immediate regularization."
+    },
+    {
+      "location": "Kolkata Credit Scoring API",
+      "title": "Catching StandardScaler Leakage Before Launch",
+      "detail": "Audit revealed global Z-scoring ran before train_test_split; wrapping scaling inside a CV Pipeline dropped validation inflation by 4% and stabilized live underwriting."
+    },
+    {
+      "location": "Howrah Manufacturing QA",
+      "title": "Stratification Prevented Zero-Defect Test Split",
+      "detail": "With 3% defective parts across 400 castings, naive random splits occasionally placed zero defects in validation; stratify=y restored reliable recall benchmarking."
+    },
+    {
+      "location": "Hospital ICU Triage Prototype",
+      "title": "Baseline Comparison Against Dummy Majority",
+      "detail": "Validation compared tuned logistic regression (ROC-AUC 0.87) cleanly against DummyClassifier baseline (0.50), proving true clinical signal before pilot testing."
+    }
+  ],
+  "pitfalls": [
+    "Measuring final success using training set accuracy (`model.score(X_train, y_train)`).",
+    "Fitting `StandardScaler`, `SimpleImputer`, or PCA on `X_all` before calling `train_test_split`.",
+    "Running 40 manual experiments changing hyperparameters against `X_test` directly.",
+    "Omitting `random_state` or `stratify=y` when benchmarking two competing algorithms."
+  ],
+  "bestPractices": [
+    "Always split first (`Train / Val / Test` or `CV + locked Test`) before ANY statistical transform.",
+    "Benchmark a trivial `DummyClassifier` / mean baseline right alongside your validated candidate.",
+    "Inspect BOTH mean validation score AND variance/gap against training performance.",
+    "Touch final held-out `X_test` once at the end—or freeze a completely fresh future evaluation window."
+  ],
+  "hintPrompt": "Inside the simulator below, switch from 'Strict Train / Val / Locked Test Split' to 'Tuning Repeatedly on X_test (Leaky)' and notice how Selection Optimism Bias spikes immediately!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Why can a model scoring 99.6% accuracy on training data still score 58% on new Monday morning production data?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Training accuracy measures memorization of seen rows; unseen validation alone detects overfitting and target/preprocessing leakage."
+        },
+        {
+          "label": "B",
+          "text": "Production CPUs compute floating-point dot products with opposite sign."
+        },
+        {
+          "label": "C",
+          "text": "Every valid ML model drops at least 40% outside training regardless of regularization."
+        },
+        {
+          "label": "D",
+          "text": "Because test accuracy only works on unsupervised clustering."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Flexible models easily memorize training noise unless checked cleanly against held-out validation splits."
+    },
+    {
+      "id": 2,
+      "scenario": "When must `StandardScaler().fit(...)` run inside a properly validated workflow?",
+      "options": [
+        {
+          "label": "A",
+          "text": "On X_all before train_test_split so both sets share identical scale."
+        },
+        {
+          "label": "B",
+          "text": "Strictly inside X_train (or inside each CV training fold) and only `.transform()` called on Val/Test."
+        },
+        {
+          "label": "C",
+          "text": "Strictly on X_test first so test variance is zero."
+        },
+        {
+          "label": "D",
+          "text": "After obtaining final confusion matrix counts."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Fitting transforms strictly inside training folds prevents test-distribution leakage."
+    }
+  ],
+  "labFileName": "meaning_of_model_validation_lab.py",
+  "teacherNote": "Never judge any ML model by how comfortably it recites data it already saw! Validation is your scientific microscope separating genuine learned rules from fragile memorization."
 };
 
-export default Topic0;
+export default function Topic0() {
+  return (
+    <ValidationTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

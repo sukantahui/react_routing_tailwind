@@ -1,77 +1,53 @@
-"""
-=============================================================================
-TOPIC 10: TREE DEPTH
-Module: Decision Tree Concept and Structure (Slug: 004_002_decision-tree-concept-and-structure)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Tree depth.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Sweeping Tree Depth d = 1..6 across Train vs Validation Generalization!
+rng = np.random.default_rng(42)
+# Ground truth: y = 1 if (x0 >= 50 and x1 >= 50) else 0, PLUS 10% label noise
+def make_data(n):
+    X = rng.uniform(0, 100, size=(n, 2))
+    y = ((X[:, 0] >= 50) & (X[:, 1] >= 50)).astype(int)
+    flip = rng.random(n) < 0.10
+    y[flip] = 1 - y[flip]
+    return X, y
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X_tr, y_tr = make_data(180)
+X_va, y_va = make_data(300)
 
-class Topic10LabEngine:
-    """
-    Simulation engine for Tree depth in Decision Tree Concept and Structure.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def gini(y):
+    if len(y) == 0: return 0.0
+    p = np.mean(y == 1)
+    return 1.0 - p**2 - (1 - p)**2
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Tree depth",
-            "module": "Decision Tree Concept and Structure",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def build(X, y, depth, max_d):
+    if len(np.unique(y)) == 1 or len(y) < 2 or depth >= max_d:
+        return {"leaf": int(np.mean(y) >= 0.5)}
+    pg, best = gini(y), (0.0, None)
+    for j in range(2):
+        u = np.sort(np.unique(X[:, j]))
+        for i in range(len(u) - 1):
+            t = 0.5 * (u[i] + u[i+1])
+            m = X[:, j] <= t
+            wg = (m.sum()*gini(y[m]) + (~m).sum()*gini(y[~m])) / len(y)
+            if (pg - wg) > best[0]:
+                best = (pg - wg, (j, t, m))
+    if best[1] is None:
+        return {"leaf": int(np.mean(y) >= 0.5)}
+    j, t, m = best[1]
+    return {"j": j, "t": t, "l": build(X[m], y[m], depth+1, max_d), "r": build(X[~m], y[~m], depth+1, max_d)}
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 10)")
-    print("TREE DEPTH")
-    print("Module: Decision Tree Concept and Structure")
-    print("=" * 80)
-    
-    lab = Topic10LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def pred_one(node, row):
+    if "leaf" in node: return node["leaf"]
+    return pred_one(node["l"] if row[node["j"]] <= node["t"] else node["r"], row)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 78)
+    print("TOPIC 10 LAB: VALIDATION CURVE ACROSS TREE DEPTH (10% LABEL NOISE)")
+    print("=" * 78)
+    for d in [1, 2, 3, 5, 8, 12]:
+        tr = build(X_tr, y_tr, 0, d)
+        tr_acc = np.mean([pred_one(tr, r) == yt for r, yt in zip(X_tr, y_tr)])
+        va_acc = np.mean([pred_one(tr, r) == yv for r, yv in zip(X_va, y_va)])
+        note = " <-- UNDERFIT" if d == 1 else (" <-- SWEET SPOT!" if d == 2 else (" <-- OVERFIT!" if d >= 8 else ""))
+        print(f"max_depth={d:2d} | Train Acc={tr_acc*100:5.1f}% | Val Acc={va_acc*100:5.1f}%{note}")
+    print("=" * 78)
+

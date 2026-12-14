@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EntropyTopicShell from "../../entropy/EntropyTopicShell";
 import labCode from "./topic4_files/information_gain_lab.py?raw";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import questions from "./topic4_files/topic4_questions.js";
 
-const Topic4 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Entropy and Information Gain • Topic 4
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Information Gain
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Information Gain within the comprehensive framework of Entropy and Information Gain. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Information Gain
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Entropy and Information Gain, information gain establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Information Gain Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented information gain models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed information gain pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied information gain algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered information gain classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Information Gain
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Information Gain
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="information_gain_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Information Gain — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Information Gain"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 4 Note"
-          downloadFileName="topic4_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Information Gain in Entropy and Information Gain is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 4,
+  "title": "Information Gain",
+  "badgeCategory": "Mutual Information • Expected Entropy Reduction Upon Splitting",
+  "heroSummary": "**Information Gain (`IG`)** measures the exact bits of target uncertainty **removed** when partitioning dataset `S` along attribute `A`: `IG(S, A) = H(S) − H(S | A)`. Selecting whichever split achieves highest Information Gain builds crisp trees fastest!",
+  "kpis": [
+    {
+      "label": "Master Formula",
+      "value": "H(S) − H_weighted(S|A)",
+      "sub": "Parent minus children bits"
+    },
+    {
+      "label": "Theoretical Link",
+      "value": "Mutual Info I(Y; A)",
+      "sub": "Exact bits shared by A & Y"
+    },
+    {
+      "label": "Range Bounds",
+      "value": "0 ≤ IG ≤ H(S)",
+      "sub": "Never negative! Max = clean 0"
+    },
+    {
+      "label": "Zero Gain Law",
+      "value": "IG = 0 ⇔ Indep.",
+      "sub": "Feature A useless for target Y"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Information Gain (`IG(S, A)`)?",
+      "body": "The drop in Shannon Entropy from Parent node `S` to the **sample-weighted average Entropy** of all child subsets spawned by attribute/threshold `A`! Higher Information Gain means `A` reveals more truth about `Y`."
+    },
+    {
+      "heading": "Why Is Information Gain Identical to Mutual Information `I(Y; A)`?",
+      "body": "In Information Theory, Mutual Information measures how much observing random variable `A` reduces uncertainty about `Y`: `I(Y; A) = H(Y) − H(Y | A)`! So ID3/CART splits literally pick the feature sharing **highest mutual information** with target `Y`!"
+    },
+    {
+      "heading": "How Do We Verify Bounds on ANY Calculated Information Gain?",
+      "body": "Check `0.000 <= IG(S, A) <= H(S)`! `IG` reaches `0` ONLY when all children replicate the exact parent mixture (`useless split`); `IG` reaches full `H(S)` ONLY when **every single child node hits 100% purity (`0.000` bits)**!"
+    },
+    {
+      "heading": "When Does Raw Information Gain Bias Splits (`and How Gain Ratio Fixes It`)?",
+      "body": "On multi-way ID attributes (`StudentID` -> 100 singletons), raw IG scores max `H(S)` blindly with zero generalization! **Gain Ratio (`C4.5`)** divides IG by `SplitInfo(A)` (branch split entropy) or **binary CART** restricts to `2` cuts cleanly."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🧹",
+      "title": "Mess Cleaned From the Floor",
+      "text": "Room starts with `0.94` units of clutter (`H(S)`). Splitting into sub-bins leaves `0.69` units average clutter (`H(S|A)`). Clutter **cleaned up** = `0.94 - 0.69 = +0.25` units (`Information Gain`)!"
+    },
+    {
+      "icon": "🕵️",
+      "title": "Clue Strength in Murder Mystery",
+      "text": "Questioning `'Left-handed?'` reveals `0.02` bits; questioning `'Was at crime scene?'` drops remaining mystery by `+0.88 bits`—ask the highest-gain clue first!"
+    },
+    {
+      "icon": "📡",
+      "title": "Signal-to-Noise Mutual Link",
+      "text": "`IG = 0` means Feature A broadcasts pure static relative to Target Y; large `IG` means strong clean signal coupling."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Metric",
+      "Formula",
+      "Uses & Bias",
+      "Tree Algorithm"
+    ],
+    "rows": [
+      [
+        "**Information Gain (`IG`)**",
+        "`H(S) - Σ (|S_v|/|S|) H(S_v)`",
+        "Favors high-arity attributes (`IDs, Dates`) under multi-way splits",
+        "ID3 (1986) & binary CART (`'entropy'`)"
+      ],
+      [
+        "**Gain Ratio (`GR`)**",
+        "`IG(S, A) / SplitInfo(S, A)` where `SplitInfo = H({|S_v|/|S|})`",
+        "Penalizes broad 50-way fragmentation; beware zero/tiny SplitInfo edge amplification",
+        "C4.5 (Quinlan, 1993)"
+      ],
+      [
+        "**Gini Gain**",
+        "`Gini(S) - Σ (|S_v|/|S|) Gini(S_v)`",
+        "Faster (`no log2`), strictly binary cuts limit arity bias naturally",
+        "CART (`sklearn` default)"
+      ],
+      [
+        "Symmetrical Uncertainty",
+        "`2 · IG / (H(Y) + H(A))`",
+        "Normalizes mutual information cleanly onto `[0, 1]` for feature selection",
+        "Filter Feature Selection"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Conditional Entropy `H(Y | A)`",
+      "definition": "Weighted average child Entropy after partitioning `S` by `A`: `Σ (N_v / N) H(S_v)`.",
+      "relevance": "Subtracted from `H(Y)` to yield exact Information Gain!"
+    },
+    {
+      "term": "Mutual Information `I(Y; A)`",
+      "definition": "`H(Y) - H(Y | A)` — non-negative bits shared symmetrically between `Y` and `A` (`I(Y; A) == I(A; Y)`!).",
+      "relevance": "Powers both Decision Trees AND `sklearn.feature_selection.mutual_info_classif`!"
+    },
+    {
+      "term": "Split Information (`SplitInfo(S, A)`)",
+      "definition": "Entropy of the child **branch sample sizes themselves**: `-Σ (N_v/N) log2(N_v/N)` (ignoring `y`!).",
+      "relevance": "Denominator in C4.5 Gain Ratio penalizing 500-way splits (`log2(500) = 8.97 bits` tax!)."
+    },
+    {
+      "term": "Gain Ratio Heuristic Fix",
+      "definition": "Reject splits whose `SplitInfo` is unnaturally tiny or compare `GainRatio` only among candidates with `IG >= mean(IG)` (`Quinlan's rule!`).",
+      "relevance": "Avoids dividing tiny IG by tiny `0.001` split info!"
+    }
+  ],
+  "studioMode": "weighted",
+  "formulas": [
+    {
+      "name": "Information Gain Definition",
+      "equation": "IG(S, A) = H(S) − Σ_{v ∈ Values(A)}  (|S_v| / |S|) · H(S_v)  =  H(S) − H(S | A)",
+      "notes": "Equivalent to expected mutual information I(Y; A)."
+    },
+    {
+      "name": "C4.5 SplitInfo & Gain Ratio",
+      "equation": "SplitInfo(S, A) = − Σ_{v} (|S_v| / |S|) log₂(|S_v| / |S|)   ⇒   GR(S, A) = IG(S, A) / SplitInfo(S, A)",
+      "notes": "Penalizes splitting into many tiny shards like StudentID."
+    },
+    {
+      "name": "Symmetry Property of Mutual Info",
+      "equation": "I(Y; A) = H(Y) − H(Y | A) = H(A) − H(A | Y) = I(A; Y)",
+      "notes": "Useful check across feature selection workflows!"
+    },
+    {
+      "name": "Exact Bounds",
+      "equation": "0  ≤  IG(S, A)  ≤  H(S)     [Zero ⇔ Indep.,   H(S) ⇔ All children 100% pure!]",
+      "notes": "Never negative; capped cleanly by parent entropy."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Play Tennis Benchmark (`N=14`)",
+      "title": "Why `Outlook` Won Over `Humidity` (`+0.2467 vs +0.1518`)",
+      "detail": "Click `Outlook` vs `Humidity` in our studio right above! Notice `Overcast` turned `4/4` pure `0.000 bits`, driving `Outlook` cleanly past `Humidity`!"
+    },
+    {
+      "location": "Barrackpore Enrollment DB (`ID3 Trap`)",
+      "title": "`StudentPhone` Beat `MockScore` Under Raw ID3 Gain!",
+      "detail": "`StudentPhone` (`unique per student!`) gave `IG = 0.9403` vs `MockScore` (`+0.35`). Computing `GainRatio = 0.94 / log2(100) = 0.141` immediately demoted Phone below `MockScore` (`0.35 / 1.0 = 0.35`)!"
+    },
+    {
+      "location": "Kolkata Fraud Pre-Screening",
+      "title": "Ranking 40 Features Once Before Modeling",
+      "detail": "`mutual_info_classif` (`exact IG estimate!`) pruned 22 noisy columns with `IG < 0.005 bits` before tuning deep trees."
+    },
+    {
+      "location": "Shyamnagar Inventory Check",
+      "title": "Diagnosing Independent Noise Split (`IG == 0.000`)",
+      "detail": "Coin-flip feature `TagParity` left `[5+, 5-]` cleanly in both Left `[3+, 3-]` and Right `[2+, 2-]` -> Wait: `[3, 3]` (`1.0`) and `[2, 2]` (`1.0`) = `IG 0.0000` cleanly rejected!"
+    }
+  ],
+  "pitfalls": [
+    "Thinking `IG` can turn negative (`NEVER! If negative, you either forgot sample weights or mixed Parent vs Children order!`).",
+    "Allowing raw multi-way ID3 `Information Gain` near unique ID columns (`RollNo`, `Email`, `Date`).",
+    "Forgetting Quinlan's `IG >= avg(IG)` safeguard when using Gain Ratio (`a 1-point outlier peel `[999, 1]` has tiny `SplitInfo = 0.0114`, inflating tiny IG artificially!).",
+    "Evaluating `IG` on `H(Parent)` minus UNWEIGHTED sum of child entropies (`drops IG negative or breaks conservation cleanly!`)."
+  ],
+  "bestPractices": [
+    "Verify `0 <= IG <= H(Parent)` after every calculation.",
+    "Always weight children strictly by `(N_v / N_parent)`.",
+    "Check `Gain Ratio` (or use binary `CART`) whenever features differ widely in unique category counts (`e.g. Gender=2 vs City=40`).",
+    "Use interactive toggles in Topic 4–7 Studio (`Outlook vs Humidity vs Windy vs Temp`) to lock exact conditional entropy intuition!"
+  ],
+  "hintPrompt": "Toggle between **`Outlook`** and **`Windy`** in the Interactive Split Studio above! Look at `Strong` wind `[3 Yes, 3 No]` sitting at **`1.0000 bit`** maximum chaos, dragging Windy's weighted entropy up to `0.8922` and its IG way down to `+0.0481 bits`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Parent `S` has Entropy `H(S) = 0.9403 bits`. Candidate feature `Outlook` achieves weighted child Entropy `0.6935 bits`. What equals exact `IG(S, Outlook)`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`+0.2468 bits` (`0.9403 - 0.6935`)"
+        },
+        {
+          "label": "B",
+          "text": "`-0.2468 bits`"
+        },
+        {
+          "label": "C",
+          "text": "`0.6935 bits`"
+        },
+        {
+          "label": "D",
+          "text": "`1.6338 bits`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Information Gain = Parent Entropy minus Conditional Child Weighted Entropy."
+    },
+    {
+      "id": 2,
+      "scenario": "Under ID3 multi-way splitting, why does `RollNo` (`unique 1..100`) beat `MockScore` on raw **Information Gain**, and how does **Gain Ratio** fix it?",
+      "options": [
+        {
+          "label": "A",
+          "text": "100 singletons give `0` child entropy (`IG = H(S)`); dividing by large `SplitInfo = log2(100) = 6.64 bits` cuts Gain Ratio way down cleanly!"
+        },
+        {
+          "label": "B",
+          "text": "Gain Ratio doubles `RollNo` score"
+        },
+        {
+          "label": "C",
+          "text": "ID3 automatically skips integers"
+        },
+        {
+          "label": "D",
+          "text": "SplitInfo uses target `y` directly"
+        }
+      ],
+      "correct": "A",
+      "explanation": "`SplitInfo` measures branch fragmentation independent of `y`, penalizing excessive multi-way shattering cleanly."
+    }
+  ],
+  "labFileName": "information_gain_lab.py",
+  "teacherNote": "Master Information Gain (Mutual Information • Expected Entropy Reduction Upon Splitting) step by step: always filter non-zero proportions cleanly before applying log2, verify population weights (N_v / N) in weighted entropy sums, double-check that removed Information Gain + remaining Child Entropy equals Parent Entropy, and execute the attached Python lab cleanly."
 };
+
+const Topic4 = () => (
+  <EntropyTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic4;

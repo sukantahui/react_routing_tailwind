@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EntropyTopicShell from "../../entropy/EntropyTopicShell";
 import labCode from "./topic3_files/entropy_formula_lab.py?raw";
 import noteText from "./topic3_files/topic3_note.txt?raw";
 import questions from "./topic3_files/topic3_questions.js";
 
-const Topic3 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Entropy and Information Gain • Topic 3
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Entropy formula
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Entropy formula within the comprehensive framework of Entropy and Information Gain. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Entropy formula
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Entropy and Information Gain, entropy formula establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Entropy formula Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented entropy formula models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed entropy formula pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied entropy formula algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered entropy formula classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Entropy formula
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Entropy formula
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="entropy_formula_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Entropy formula — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Entropy formula"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 3 Note"
-          downloadFileName="topic3_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Entropy formula in Entropy and Information Gain is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 3,
+  "title": "Entropy formula",
+  "badgeCategory": "Formal Equation • General C-Class Formula & Edge Mechanics",
+  "heroSummary": "Mastering the formal Shannon Entropy equation `H(S) = −Σ_{c=1..C} p_c · log₂(p_c)` cleanly for both `C=2` binary and `C >= 3` multi-class subsets—unpacking every symbol, exact `0·log₂(0) = 0` convention, base-conversion tricks (`ln` -> `log₂`), and exact boundary verification.",
+  "kpis": [
+    {
+      "label": "Master Formula",
+      "value": "-Σ p_c log₂(p_c)",
+      "sub": "Exact weighted log sum"
+    },
+    {
+      "label": "Binary Form",
+      "value": "-(p log₂p + q log₂q)",
+      "sub": "Where q = 1 - p"
+    },
+    {
+      "label": "Zero Guard",
+      "value": "0 · log₂(0) = 0",
+      "sub": "Filter p > 0 before log!"
+    },
+    {
+      "label": "Calc Shortcut",
+      "value": "log₂(p) = ln(p)/ln(2)",
+      "sub": "ln(2) ≈ 0.69315"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Does Every Symbol in `H(S) = −Σ p_c log₂(p_c)` Stand For?",
+      "body": "`S` is the dataset/node holding `N` rows across `C` classes; `p_c = N_c / N` (`sum(p_c) = 1.0`) is class `c`'s relative fraction; `-log₂(p_c)` converts that fraction into surprise bits; `Σ` weights and adds every present class!"
+    },
+    {
+      "heading": "Why Is the Outer Minus Sign Mandatory?",
+      "body": "Because every class probability `p_c` satisfies `0 < p_c <= 1`, `log₂(p_c)` is **negative or zero**! Multiplying the negative sum by `-1` flips result back to positive uncertainty bits (`H >= 0`)!"
+    },
+    {
+      "heading": "How Do We Evaluate `log₂(p)` on Any Pocket Scientific Calculator Missing `log₂`?",
+      "body": "Simply use **Change of Base**: `log₂(p) = ln(p) / ln(2)` or `log₁₀(p) / log₁₀(2)` (`ln(2) = 0.6931`, `log₁₀(2) = 0.3010`)! Even faster: pull `N` fractions cleanly first (`log₂(a/b) = log₂(a) - log₂(b)`)!"
+    },
+    {
+      "heading": "When Must Code Explicitly Enforce `p_c > 0` Filtering?",
+      "body": "Whenever ANY target class has count `0` inside a child node (`[11 FAIL, 0 PASS]`)! Calling `math.log2(0)` in Python throws `ValueError: math domain error` unless zero counts are skipped cleanly!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🧾",
+      "title": "Step-by-Step Bank Ledger Sum",
+      "text": "List each non-zero class fraction `p_c`, compute its `-p_c log₂(p_c)` positive line item, and total all line items—zero errors guaranteed!"
+    },
+    {
+      "icon": "🔄",
+      "title": "Fraction Flip Trick (`-log₂(3/10) = log₂(10/3)`)",
+      "text": "Flipping the numerator & denominator kills the minus sign right inside your logarithm (`-log2(1/4) = +log2(4) = +2.0`)!"
+    },
+    {
+      "icon": "🛡️",
+      "title": "Skip Empty Zero Bins (`p = 0`)",
+      "text": "An absent category contributes ZERO observations (`0 * infinity = 0` limit), so simply drop empty classes before multiplying!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Formula Form",
+      "Expression",
+      "When Used / Notes"
+    ],
+    "rows": [
+      [
+        "Standard Multi-Class Form",
+        "`H(S) = -Σ_{c=1..C} (N_c / N) log₂(N_c / N)`",
+        "General formula for `C = 2, 3, 4, ...` classes"
+      ],
+      [
+        "Flip-Fraction Positive Form",
+        "`H(S) = Σ_{c: N_c > 0} (N_c / N) log₂(N / N_c)`",
+        "Super clean for hand calculation! Zero minus signs needed!"
+      ],
+      [
+        "Binary Split Shortcut (`q = 1 - p`)",
+        "`H(p) = -p log₂(p) - (1-p) log₂(1-p)`",
+        "2-class nodes cleanly (`note: undefined for C >= 3`)"
+      ],
+      [
+        "Change-of-Base Calculator Form",
+        "`H(S) = ( -Σ p_c · ln(p_c) ) / ln(2)`",
+        "Divide natural log result once by `0.693147` at the very end!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Flip-Fraction Identity (`log2(N / N_c)`)",
+      "definition": "Replaces `-p log2(p)` cleanly with `+(N_c/N) * log2(N / N_c)` (`no negative logs!`).",
+      "relevance": "Cuts hand-calculation sign bugs in half!"
+    },
+    {
+      "term": "Support Set (`p_c > 0`)",
+      "definition": "Subset of classes actually appearing at least once (`N_c >= 1`) in node `S`.",
+      "relevance": "Sum ONLY over positive support to prevent `log2(0)` crash."
+    },
+    {
+      "term": "Simplex Normalization (`Σ p_c = 1`)",
+      "definition": "Guarantee that class proportions inside a node strictly sum to exact `1.000`.",
+      "relevance": "Quick pre-check preventing wrong `N` denominators."
+    },
+    {
+      "term": "Change-of-Base Divisor (`ln 2` / `log10 2`)",
+      "definition": "Dividing base-`e` or base-`10` entropy sum once at the end converts straight to base-`2` bits.",
+      "relevance": "Saves dividing every individual class term separately!"
+    }
+  ],
+  "studioMode": "entropyCurve",
+  "formulas": [
+    {
+      "name": "Positive No-Minus Identity",
+      "equation": "H(S) = Σ_{c: N_c > 0}  (N_c / N) · log₂( N / N_c )",
+      "notes": "Example [3+, 1-]: (3/4)·log₂(4/3) + (1/4)·log₂(4/1) = 0.75(0.4150) + 0.25(2.0) = 0.8113!"
+    },
+    {
+      "name": "Factor-Out Total `N` Formula",
+      "equation": "H(S) = log₂(N) − (1 / N) · Σ_{c: N_c > 0} N_c · log₂(N_c)",
+      "notes": "Evaluates ONLY integer logs `log₂(N), log₂(N_c)`—cleanest fast formula for exact exam integers!"
+    },
+    {
+      "name": "Single Final Base Conversion",
+      "equation": "H_bits(S) = [ −Σ p_c · ln(p_c) ] / 0.693147",
+      "notes": "Compute with standard `ln()` button, divide ONCE at the end!"
+    },
+    {
+      "name": "Exact Bounds Verification",
+      "equation": "p_c = N_c / N,   Σ p_c = 1   ⇒   0 ≤ H(S) ≤ log₂(C)",
+      "notes": "Instant sanity guardrail on every exam solution!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Exam Workshop",
+      "title": "Factor-Out `log₂(N)` Trick Saved 4 Minutes Per Table",
+      "detail": "Instead of computing decimals `(7/12)` & `(5/12)` inside logs, computing `log₂(12) - (7 log₂(7) + 5 log₂(5))/12 = 3.5850 - 31.425/12 = 0.9799` halved calculator keystrokes cleanly!"
+    },
+    {
+      "location": "Python Engineering Bug Audit",
+      "title": "Fixing `ValueError: math domain error` in `math.log2(0)`",
+      "detail": "Student forgot `if count > 0` check on a pure child `[4, 0]`; skipping `0`-count entries prevented crash immediately."
+    },
+    {
+      "location": "Kolkata FinTech Risk Modeling",
+      "title": "Using `np.where(p > 0, p * np.log2(p), 0)` in Vectorized NumPy",
+      "detail": "Notice beware `np.where(p > 0, ..., 0)`! In NumPy eager evaluation evaluates BOTH branches FIRST (`raising RuntimeWarning: divide by zero encountered in log2` even inside ignored slots!)—filter `p = p[p > 0]` BEFORE passing into `np.log2`!"
+    },
+    {
+      "location": "Calculator Survival Trick",
+      "title": "Recovering Bits From Natural Log (`ln`) Output `0.673`",
+      "detail": "`0.673 / 0.6931 = 0.971 bits` matches exact `log₂` formula to 3 decimals!"
+    }
+  ],
+  "pitfalls": [
+    "Using `np.where(p > 0, p * np.log2(p), 0)` without masking—NumPy STILL computes `np.log2(0)` eagerly (`-inf`) before masking (`emitting RuntimeWarning` or `NaN` inside `0 * -inf`)! Always slice `p = p[p > 0]` cleanly first!",
+    "Forgetting the negative sign in `-Σ p log2(p)` and reporting negative entropy like `-0.971`!",
+    "Mixing `ln` and `log2` mid-formula without dividing by `ln(2)` at the end!",
+    "Using binary `-p log p - (1-p) log(1-p)` on 3+ classes (`misses 3rd class completely!`)."
+  ],
+  "bestPractices": [
+    "Always slice `p = p[p > 0]` (`positive mask`) BEFORE calling `np.log2(p)`!",
+    "Learn the super-clean positive integer formula `H = log2(N) - (1/N) * sum(n_c * log2(n_c))` for exams.",
+    "Double check `sum(p_c) == 1.0` before computing logarithms.",
+    "Verify `0 <= H <= log2(C)` at the bottom line of every hand calculation."
+  ],
+  "hintPrompt": "Check our `log₂(N) − (1/N)·Σ N_c log₂(N_c)` identity on `[6+, 4-]` (`N=10`): `log2(10) = 3.32193`, `6*log2(6) + 4*log2(4) = 15.5098 + 8.0000 = 23.5098`, `3.32193 - 2.35098 = 0.9710` bits exact!!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Why does writing `np.sum(np.where(p > 0, -p * np.log2(p), 0))` STILL trigger a NumPy `RuntimeWarning` or `NaN` when `p = [1.0, 0.0]`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "NumPy evaluates `-p * np.log2(p)` eagerly on ALL elements FIRST (`0.0 * -inf = NaN`) before `np.where` selects; filter `p = p[p > 0]` BEFORE `np.log2`!"
+        },
+        {
+          "label": "B",
+          "text": "`np.where` doesn't accept float arrays"
+        },
+        {
+          "label": "C",
+          "text": "`log2(1.0)` throws division error"
+        },
+        {
+          "label": "D",
+          "text": "Entropy requires base `e` in NumPy"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Classic NumPy trap: slice non-zero probabilities `p = p[p > 0]` cleanly before computing logs!"
+    },
+    {
+      "id": 2,
+      "scenario": "Your scientific calculator lacks a `log₂` key (`only ln`), and `-Σ p_c · ln(p_c)` evaluates to `0.5623` nats. Convert that cleanly into **bits**!",
+      "options": [
+        {
+          "label": "A",
+          "text": "Divide by `ln(2) ≈ 0.69315`: `0.5623 / 0.69315 = 0.8113 bits`!"
+        },
+        {
+          "label": "B",
+          "text": "Multiply by `0.69315` (`0.3898 bits`)"
+        },
+        {
+          "label": "C",
+          "text": "Multiply by `2` (`1.1246 bits`)"
+        },
+        {
+          "label": "D",
+          "text": "Take `exp(0.5623)`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Change of base `log₂(x) = ln(x) / ln(2)` converts nats cleanly to bits."
+    }
+  ],
+  "labFileName": "entropy_formula_lab.py",
+  "teacherNote": "Master Entropy formula (Formal Equation • General C-Class Formula & Edge Mechanics) step by step: always filter non-zero proportions cleanly before applying log2, verify population weights (N_v / N) in weighted entropy sums, double-check that removed Information Gain + remaining Child Entropy equals Parent Entropy, and execute the attached Python lab cleanly."
 };
+
+const Topic3 = () => (
+  <EntropyTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic3;

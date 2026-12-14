@@ -1,77 +1,62 @@
 """
 =============================================================================
-TOPIC 7: TEXT CLASSIFICATION OVERVIEW
+TOPIC 7: TEXT CLASSIFICATION OVERVIEW (BOW, N-GRAMS & LOG-ODDS)
 Module: Naive Bayes Classifier (Slug: 003_003_naive-bayes-classifier)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Text classification overview.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
+Executable Pure-Python Laboratory: Tokenization, Bigrams & Diagnostic Keywords
 =============================================================================
 """
 
 import math
-import random
-from typing import List, Tuple, Dict, Any
+import re
+from collections import Counter
 
-class Topic7LabEngine:
-    """
-    Simulation engine for Text classification overview in Naive Bayes Classifier.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Text classification overview",
-            "module": "Naive Bayes Classifier",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def tokenize_with_bigrams(text: str, use_bigrams: bool = True) -> list[str]:
+    clean = re.sub(r"[^a-z0-9\s]", "", text.lower())
+    words = clean.split()
+    tokens = list(words)
+    if use_bigrams and len(words) >= 2:
+        tokens.extend(f"{words[i]}_{words[i+1]}" for i in range(len(words) - 1))
+    return tokens
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 7)")
-    print("TEXT CLASSIFICATION OVERVIEW")
-    print("Module: Naive Bayes Classifier")
-    print("=" * 80)
-    
-    lab = Topic7LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+
+def train_text_nb(samples: list[tuple[str, str]], alpha: float = 1.0):
+    docs_by_class = {"Pos": [], "Neg": []}
+    for text, label in samples:
+        docs_by_class[label].extend(tokenize_with_bigrams(text, use_bigrams=True))
+
+    vocab = set(docs_by_class["Pos"]) | set(docs_by_class["Neg"])
+    v_size = len(vocab)
+    cnt_pos = Counter(docs_by_class["Pos"])
+    cnt_neg = Counter(docs_by_class["Neg"])
+    tot_pos = len(docs_by_class["Pos"])
+    tot_neg = len(docs_by_class["Neg"])
+
+    log_odds = {}
+    for w in vocab:
+        p_pos = (cnt_pos[w] + alpha) / (tot_pos + alpha * v_size)
+        p_neg = (cnt_neg[w] + alpha) / (tot_neg + alpha * v_size)
+        log_odds[w] = math.log(p_pos / p_neg)
+
+    return log_odds, vocab, tot_pos, tot_neg
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    reviews = [
+        ("Clear notes and great Python coaching in Barrackpore", "Pos"),
+        ("Helpful lab explanation and very clear examples", "Pos"),
+        ("Not clear at all poor sound and confusing notes", "Neg"),
+        ("Not helpful terrible pacing and bad examples", "Neg"),
+    ]
+    odds, vocab, tp, tn = train_text_nb(reviews)
+    ranked = sorted(odds.items(), key=lambda x: x[1], reverse=True)
+    print("=" * 72)
+    print(f"TOPIC 7 LAB: TEXT CLASSIFICATION TOKENS (Vocab V={len(vocab)})")
+    print("=" * 72)
+    print("Top Positive Indicators:")
+    for w, val in ranked[:4]:
+        print(f"  +{val:.3f}  {w}")
+    print("Top Negative Indicators (notice 'not_*' negation bigrams!):")
+    for w, val in ranked[-4:]:
+        print(f"  {val:+.3f}  {w}")
+    print("=" * 72)

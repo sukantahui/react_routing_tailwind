@@ -1,77 +1,27 @@
 """
 =============================================================================
-TOPIC 9: RECALL
+TOPIC 9: RECALL (SENSITIVITY / TPR) ACROSS THRESHOLDS & IMBALANCE INVARIANCE
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Recall.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def calc_recall(tp: int, fn: int) -> float:
+    return tp / (tp + fn) if (tp + fn) > 0 else 0.0
 
-class Topic9LabEngine:
-    """
-    Simulation engine for Recall in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Recall",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 9)")
-    print("RECALL")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic9LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    y_true = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+    probs  = [0.91, 0.78, 0.62, 0.44, 0.28, 0.69, 0.48, 0.32, 0.15, 0.07]
+
+    print("=" * 80)
+    print("TOPIC 9 LAB: MONOTONIC RECALL VS PRECISION ACROSS THRESHOLD SWEEP")
+    print("=" * 80)
+    for tau in [0.20, 0.40, 0.50, 0.70, 0.90]:
+        y_pred = [1 if p >= tau else 0 for p in probs]
+        tp = sum(1 for a, b in zip(y_true, y_pred) if a == 1 and b == 1)
+        fn = sum(1 for a, b in zip(y_true, y_pred) if a == 1 and b == 0)
+        fp = sum(1 for a, b in zip(y_true, y_pred) if a == 0 and b == 1)
+        rec = calc_recall(tp, fn)
+        prec = tp / (tp + fp) if (tp + fp) else 0.0
+        print(f"  tau={tau:.2f} | TP={tp}, FN={fn}, FP={fp} | Recall={rec*100:5.1f}% (Miss={100-rec*100:5.1f}%) | Prec={prec*100:5.1f}%")
+    print("=" * 80)

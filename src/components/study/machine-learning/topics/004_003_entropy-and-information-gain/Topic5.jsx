@@ -1,299 +1,258 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EntropyTopicShell from "../../entropy/EntropyTopicShell";
 import labCode from "./topic5_files/calculating_entropy_lab.py?raw";
 import noteText from "./topic5_files/topic5_note.txt?raw";
 import questions from "./topic5_files/topic5_questions.js";
 
-const Topic5 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Entropy and Information Gain • Topic 5
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Calculating entropy
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Calculating entropy within the comprehensive framework of Entropy and Information Gain. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Calculating entropy
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Entropy and Information Gain, calculating entropy establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Calculating entropy Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented calculating entropy models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed calculating entropy pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied calculating entropy algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered calculating entropy classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Calculating entropy
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Calculating entropy
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="calculating_entropy_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Calculating entropy — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Calculating entropy"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 5 Note"
-          downloadFileName="topic5_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Calculating entropy in Entropy and Information Gain is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 5,
+  "title": "Calculating entropy",
+  "badgeCategory": "Step-by-Step Drills • Computing H(S) on Real Subsets Cleanly",
+  "heroSummary": "Fluent hand-and-code workflow for calculating Shannon Entropy across arbitrary multi-class nodes (`[9Y, 5N]`, `[6P, 4F]`, `[4, 4, 4]`, `[3, 2, 0]`)—eliminating fraction slip-ups with GCD simplification, positive masking, and mental reference anchors.",
+  "kpis": [
+    {
+      "label": "Step 1: Count",
+      "value": "Tally N_c per Class",
+      "sub": "Verify sum(N_c) == N"
+    },
+    {
+      "label": "Step 2: Simplify",
+      "value": "GCD Ratio Check",
+      "sub": "e.g. [12, 4] -> [3, 1]"
+    },
+    {
+      "label": "Step 3: Sum Positive",
+      "value": "Skip Zero Counts!",
+      "sub": "Only N_c >= 1 terms"
+    },
+    {
+      "label": "Play Tennis Root",
+      "value": "H([9, 5]) = 0.9403",
+      "sub": "Classic benchmark number!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is the Cleanest 4-Step Method to Calculate Node Entropy Without Errors?",
+      "body": "(1) Count class totals `N_1..N_C` and total `N`; (2) Divide by GCD cleanly if integers simplify (`[15, 5] -> [3, 1]`); (3) Evaluate `(N_c/N) * log₂(N/N_c)` ONLY for non-zero classes (`positive flip form!`); (4) Sum cleanly and verify `0 <= H <= log₂(C)`!"
+    },
+    {
+      "heading": "Why Memorize Key Benchmark Values (`0.5/0.5 -> 1.0`, `0.75/0.25 -> 0.811`, `0.6/0.4 -> 0.971`, `9/14 & 5/14 -> 0.940`)?",
+      "body": "Because spotting `[15, 5]` (`= 3:1 -> 0.8113`) or `[9, 5]` (`0.9403`) or `[3, 2]` (`= 0.6/0.4 -> 0.9710`) immediately catches arithmetic glitches in exams and coding interviews within 2 seconds!"
+    },
+    {
+      "heading": "How Do We Handle `3+` Classes When Calculating Manually?",
+      "body": "Resist the binary shortcut! Add ALL non-zero `p_c log₂(1/p_c)` terms cleanly—Notice `PlayTennis` stays binary (`2` classes -> max `1.0`), whereas a `3-class` SKU subset (`[4, 4, 4]`) tops cleanly out at `1.585` bits!"
+    },
+    {
+      "heading": "When Should You Switch to Exact Code Checks vs Mental Math?",
+      "body": "Use GCD + anchor lookups mentally for quick splits (`50/50, 75/25, 60/40`), then run `calculating_entropy_lab.py` cleanly across arbitrary large tables."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "✂️",
+      "title": "Reduce Fractions Before Cooking (`GCD Rule`)",
+      "text": "Computing Entropy for `[300 Yes, 100 No]` directly looks scary until dividing by `100` reveals `[3, 1]` -> instant mental recall `0.8113 bits`!"
+    },
+    {
+      "icon": "⚓",
+      "title": "Four Mental Anchor Buoys",
+      "text": "`[1,0] -> 0.000`, `[9,1] -> 0.469`, `[3,1] -> 0.811`, `[3,2] -> 0.971`, `[1,1] -> 1.000` cover almost every split intuition visually!"
+    },
+    {
+      "icon": "📏",
+      "title": "Line-by-Line Audit Column",
+      "text": "Checking `sum(N_c) == N` and `sum(p_c) == 1.00` before logs guarantees zero omitted samples."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Exact Node Counts",
+      "Simplified GCD Ratio",
+      "Class Fractions",
+      "Exact Entropy `H` (bits)"
+    ],
+    "rows": [
+      [
+        "`[4, 0]` (Overcast Leaf)",
+        "`[1, 0]`",
+        "`1.00, 0.00`",
+        "`0.0000 bits` (Pure!)"
+      ],
+      [
+        "`[6, 1]` (Humidity Normal)",
+        "`[6, 1]`",
+        "`0.8571, 0.1429`",
+        "`0.5917 bits`"
+      ],
+      [
+        "`[6, 2]` (Windy Weak)",
+        "`[3, 1]` (`÷2!`)",
+        "`0.7500, 0.2500`",
+        "`0.8113 bits`"
+      ],
+      [
+        "`[9, 5]` (Play Tennis Root)",
+        "`[9, 5]`",
+        "`0.6429, 0.3571`",
+        "`0.9403 bits`"
+      ],
+      [
+        "`[3, 2]` (Sunny / Rain)",
+        "`[3, 2]`",
+        "`0.6000, 0.4000`",
+        "`0.9710 bits`"
+      ],
+      [
+        "`[3, 4]` (Humidity High)",
+        "`[3, 4]`",
+        "`0.4286, 0.5714`",
+        "`0.9852 bits`"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "GCD Simplification",
+      "definition": "Dividing all class counts by Greatest Common Divisor (`[6, 2] -> [3, 1]`) leaves probabilities & Entropy 100% invariant.",
+      "relevance": "Dramatically speeds up hand calculations!"
+    },
+    {
+      "term": "Anchor Ratios",
+      "definition": "Classic exact values (`[1,1]=1.0`, `[3,2]=0.971`, `[3,1]=0.811`, `[9,5]=0.940`) appearing across textbooks & exams.",
+      "relevance": "Instant sanity verification anchors."
+    },
+    {
+      "term": "Play Tennis Benchmark (`N=14`)",
+      "definition": "Quinlan's famous `[9 Yes, 5 No]` dataset (`H = 0.9403`) testing `Outlook, Humidity, Windy, Temp`.",
+      "relevance": "Universal textbook standard."
+    },
+    {
+      "term": "Zero-Class Omission",
+      "definition": "Never pass `0` inside `log₂`; drop empty zero categories safely first.",
+      "relevance": "Exact limit conservation `0 * log2(0) = 0`."
+    }
+  ],
+  "studioMode": "weighted",
+  "formulas": [
+    {
+      "name": "Play Tennis Root `[9, 5]` Detailed Steps",
+      "equation": "−(9/14)log₂(9/14) − (5/14)log₂(5/14) = −(0.6429)(−0.6374) − (0.3571)(−1.4854) = 0.4098 + 0.5305 = 0.9403",
+      "notes": "Verified exact to 4 decimals!"
+    },
+    {
+      "name": "Ratio `[3, 2]` (`[6, 4]` / `[30, 20]`) Detailed Steps",
+      "equation": "−(0.6)·log₂(0.6) − (0.4)·log₂(0.4) = 0.4422 + 0.5288 = 0.9710 bits",
+      "notes": "Appears on Sunny `[2,3]` and Rain `[3,2]` simultaneously!"
+    },
+    {
+      "name": "Ratio `[6, 2]` -> `[3, 1]` Fast Calc",
+      "equation": "−(0.75)log₂(0.75) − (0.25)log₂(0.25) = 0.75(0.4150) + 0.25(2.000) = 0.3113 + 0.5000 = 0.8113",
+      "notes": "Notice `log2(0.25) = -2` gives exact integer `0.5000` right away!"
+    },
+    {
+      "name": "Ratio `[3, 4]` (`Humidity=High`) Exact Calc",
+      "equation": "−(3/7)log₂(3/7) − (4/7)log₂(4/7) = 0.5239 + 0.4613 = 0.9852 bits",
+      "notes": "Extremely close to 50/50 (`0.985 bits`)."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Play Tennis Table Walk",
+      "title": "Every Single Child Node Entropy Computed Once cleanly",
+      "detail": "Notice BOTH `Sunny [2, 3]` AND `Rain [3, 2]` equal exact same `0.9710` by symmetry, saving duplicate work!"
+    },
+    {
+      "location": "Barrackpore Classroom Audit",
+      "title": "Reducing `[60 PASS, 20 FAIL]` -> `[3, 1]`",
+      "detail": "Students skipped `60/80` decimals immediately by recognizing `3:1 -> 0.8113` right away!"
+    },
+    {
+      "location": "Kolkata FinTech Risk Score",
+      "title": "Spotting Unnormalized Frequency Input Bug",
+      "detail": "Passing `[0.6, 0.3]` (`sum = 0.9 != 1.0`) yielded broken sum `1.05`; verifying `sum(p) == 1.0` caught bug instantly."
+    },
+    {
+      "location": "Multi-Class Inventory",
+      "title": "Evaluating `[5 Budget, 3 Mid, 2 Flagship]` -> `1.4855`",
+      "detail": "Checking `<= log2(3) = 1.585` confirmed precision rapidly."
+    }
+  ],
+  "pitfalls": [
+    "Re-computing `Sunny [2, 3]` AND `Rain [3, 2]` from scratch with opposite decimals—notice by symmetry both equal exact **`0.9710 bits`** cleanly!",
+    "Rounding intermediate fractions `9/14 ≈ 0.6` too aggressively (`0.643` keeps 4-decimal accuracy cleanly, whereas rounding `0.64` -> `0.6` shifts Entropy from `0.940` all the way to `0.971`!!).",
+    "Forgetting to divide by `N` (`e.g. computing -9*log2(9) - 5*log2(5)` without dividing by `14`!).",
+    "Thinking `Entropy([3, 3])` equals `0.500` instead of `1.000` (`that's Gini 0.500!`)."
+  ],
+  "bestPractices": [
+    "Keep at least 4 decimal precision during intermediate `(p_c)` divisions (`e.g. 9/14 = 0.6429`, not `0.6`).",
+    "Simplify class vectors via GCD first (`[6, 2] -> [3, 1]`) and exploit symmetry (`H([a, b]) == H([b, a])`)!",
+    "Sanity-check answer against nearby anchor values (`e.g. [3, 4]` is closer to 50/50 than `[3, 2]`, so `H([3, 4]) = 0.9852 > H([3, 2]) = 0.9710`!).",
+    "Verify `sum(counts) == N` and drop zero entries before touching logs."
+  ],
+  "hintPrompt": "Check our Play Tennis studio above (`Outlook`, `Humidity`, `Windy`, `Temp`): spot why `Windy Weak [6, 2]` has exact Entropy `0.8113` (`= [3, 1]`) while `Strong [3, 3]` hits `1.0000`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Without typing full logs, a student spots class counts `[120 PASS, 40 FAIL]` (`total 160`). Dividing cleanly by `40` yields `[3, 1]`. Exact Entropy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`0.8113 bits` (`identical to [3, 1]`!)"
+        },
+        {
+          "label": "B",
+          "text": "`0.9710 bits`"
+        },
+        {
+          "label": "C",
+          "text": "`0.9403 bits`"
+        },
+        {
+          "label": "D",
+          "text": "`32.45 bits` (`scaled by 40`)"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Entropy depends exclusively on proportions (`[0.75, 0.25]`), never absolute scale!"
+    },
+    {
+      "id": 2,
+      "scenario": "Why is rounding `9/14` down coarsely to `0.6` bad when computing Play Tennis Root Entropy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Shifts answer falsely from true **`0.9403 bits`** all the way up to `0.9710 bits` (`since [0.6, 0.4] belongs to [3,2]!`)—keep >= 4 decimals!"
+        },
+        {
+          "label": "B",
+          "text": "Makes `log2(0.6)` turn positive"
+        },
+        {
+          "label": "C",
+          "text": "Turns Entropy negative"
+        },
+        {
+          "label": "D",
+          "text": "Zero effect past 1 decimal"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Preserve >= 4 decimal places on proportions (or use integer-factored formula!) for sharp split comparisons."
+    }
+  ],
+  "labFileName": "calculating_entropy_lab.py",
+  "teacherNote": "Master Calculating entropy (Step-by-Step Drills • Computing H(S) on Real Subsets Cleanly) step by step: always filter non-zero proportions cleanly before applying log2, verify population weights (N_v / N) in weighted entropy sums, double-check that removed Information Gain + remaining Child Entropy equals Parent Entropy, and execute the attached Python lab cleanly."
 };
+
+const Topic5 = () => (
+  <EntropyTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic5;

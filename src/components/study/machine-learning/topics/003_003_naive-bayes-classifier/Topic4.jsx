@@ -1,299 +1,251 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import NbTopicShell from "../../nb/NbTopicShell";
 import labCode from "./topic4_files/likelihood_lab.py?raw";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import questions from "./topic4_files/topic4_questions.js";
 
-const Topic4 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Naive Bayes Classifier • Topic 4
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Likelihood
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Likelihood within the comprehensive framework of Naive Bayes Classifier. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Likelihood
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Naive Bayes Classifier, likelihood establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Likelihood Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented likelihood models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed likelihood pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied likelihood algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered likelihood classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Likelihood
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Likelihood
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="likelihood_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Likelihood — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Likelihood"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 4 Note"
-          downloadFileName="topic4_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Likelihood in Naive Bayes Classifier is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 4,
+  "title": "Likelihood",
+  "badgeCategory": "Components • Categorical, Multinomial, Bernoulli & Gaussian Models",
+  "heroSummary": "Likelihood P(x_i | C_k) quantifies how expected each feature value is inside Class C_k—determining which mathematical variant of Naive Bayes (Gaussian, Multinomial, Bernoulli, or Categorical) matches your feature types.",
+  "kpis": [
+    {
+      "label": "Discrete Count",
+      "value": "(count + α)/(N_c + Kα)",
+      "sub": "Categorical / Weather data"
+    },
+    {
+      "label": "Continuous Height/Marks",
+      "value": "Gaussian PDF N(μ, σ²)",
+      "sub": "Mean & variance per class"
+    },
+    {
+      "label": "Text Token Counts",
+      "value": "Multinomial NB",
+      "sub": "Word frequency proportional"
+    },
+    {
+      "label": "Binary Indicators",
+      "value": "Bernoulli NB",
+      "sub": "Penalizes absent 0s too!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Likelihood P(x_i | C_k)?",
+      "body": "Likelihood measures the conditional probability (for discrete/text counts) or probability density (for continuous measurements) of observing feature value x_i if the true label is C_k."
+    },
+    {
+      "heading": "Why Do Different Data Types Need Different Likelihood Formulas?",
+      "body": "Counting discrete words like 'free' fails for continuous student test scores like 84.5 (which never repeat identically!). GaussianNB fits a bell curve (μ, σ²) for floats, MultinomialNB models integer word counts, and BernoulliNB tracks binary True/False flags."
+    },
+    {
+      "heading": "How Is Gaussian vs Categorical Likelihood Evaluated?",
+      "body": "For Categorical features, divide smoothed category counts inside Class C_k by Class C_k total. For Continuous features under GaussianNB, compute mean μ_{i,k} and variance σ²_{i,k} per class during `.fit()`, then plug query x_i into the bell-curve PDF!"
+    },
+    {
+      "heading": "When Do You Pick Multinomial vs Bernoulli vs Gaussian NB?",
+      "body": "Use GaussianNB for continuous sensor/medical/grade numbers; MultinomialNB for Bag-of-Words or TF-IDF counts; BernoulliNB when short text documents care strictly about binary word presence/absence; CategoricalNB for discrete nominal tables."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🔔",
+      "title": "Twin Height Bell Curves (Gaussian NB)",
+      "text": "Class 'Basketball Center' has mean height 198cm ± 6cm; Class 'Jockey' has mean 162cm ± 5cm. Measuring a 192cm query scores way higher on the right bell curve!"
+    },
+    {
+      "icon": "📝",
+      "title": "Word Jar vs Checklist (Multinomial vs Bernoulli)",
+      "text": "Multinomial checks how many times 'urgent' appeared (3× weighs 3× more); Bernoulli uses a binary Yes/No checklist and explicitly penalizes missing words."
+    },
+    {
+      "icon": "🏷️",
+      "title": "Notice Likelihood Sum Is NOT Over Classes",
+      "text": "Likelihood P('free'|Spam)=0.04 and P('free'|Ham)=0.002 do NOT sum to 1—probabilities sum across vocabulary words INSIDE Spam!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "NB Variant",
+      "Feature Type Assumed",
+      "Training Parameters Learned",
+      "Typical Domain"
+    ],
+    "rows": [
+      [
+        "GaussianNB",
+        "Continuous real numbers",
+        "Mean μ_{i,k} & Variance σ²_{i,k}",
+        "Iris petals, sensor readings, exam scores"
+      ],
+      [
+        "MultinomialNB",
+        "Non-negative word counts / TF-IDF",
+        "Smoothed word probability θ_{w,k}",
+        "Long articles, spam, document topic routing"
+      ],
+      [
+        "BernoulliNB",
+        "Binary {0, 1} presence indicators",
+        "Presence P(w=1|C) & Absence (1 − P)",
+        "Short SMS/tweets, binary symptom checklists"
+      ],
+      [
+        "CategoricalNB",
+        "Discrete nominal categories",
+        "Smoothed category table per column",
+        "Weather (Sunny/Rain), Credit Risk tiers"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Gaussian PDF Likelihood",
+      "definition": "Bell-curve density f(x|μ,σ²) = (1/√(2πσ²)) · exp(−(x−μ)² / (2σ²)).",
+      "relevance": "Can technically exceed 1.0 slightly for ultra-narrow σ < 0.39 without breaking Bayes!"
+    },
+    {
+      "term": "Bernoulli Absence Penalty",
+      "definition": "Explicitly multiplies `1 − P(w_j=1 | C)` for every vocabulary word NOT found in the document.",
+      "relevance": "Distinguishes BernoulliNB sharply from MultinomialNB."
+    },
+    {
+      "term": "Sufficient Statistics (μ, σ²)",
+      "definition": "Tiny summary pairs stored during GaussianNB fitting—raw training rows aren't needed afterwards.",
+      "relevance": "Makes Naive Bayes memory tiny compared to lazy KNN!"
+    },
+    {
+      "term": "Variance Smoothing (`var_smoothing`)",
+      "definition": "Floor added to σ² preventing division by zero when a training class has zero spread.",
+      "relevance": "Gaussian analog of Laplace α."
+    },
+    {
+      "term": "Probability vs Likelihood",
+      "definition": "Probability integrates over random outcome X for fixed model θ; Likelihood views data X fixed while comparing competing classes θ.",
+      "relevance": "Subtle mathematical distinction tested in interviews."
+    }
+  ],
+  "studioMode": "worked",
+  "formulas": [
+    {
+      "name": "Gaussian Likelihood Density",
+      "equation": "f(x_i | C_k) = [ 1 / √(2π σ²_{i,k}) ] · exp( −(x_i − μ_{i,k})² / (2 σ²_{i,k}) )",
+      "notes": "In log space: −0.5·ln(2πσ²) − (x−μ)²/(2σ²)."
+    },
+    {
+      "name": "Multinomial Document Likelihood",
+      "equation": "P(d | C_k) ∝ ∏_{w ∈ V} P(w | C_k)^{count(w, d)}",
+      "notes": "Repeated word counts raise likelihood exponentially."
+    },
+    {
+      "name": "Bernoulli Document Likelihood",
+      "equation": "P(b | C_k) = ∏_{w ∈ V} [ b_w·P(w|C_k) + (1 − b_w)·(1 − P(w|C_k)) ]",
+      "notes": "Accounts for BOTH present words (b_w=1) and missing words (b_w=0)."
+    },
+    {
+      "name": "Categorical Likelihood",
+      "equation": "P(x_i = v | C_k) = ( count(x_i=v, C_k) + α ) / ( count(C_k) + α·K_i )",
+      "notes": "Denominator adjusts by attribute cardinality K_i."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Jadavpur Physics Lab",
+      "title": "Sensor Calibration With GaussianNB",
+      "detail": "Classifying Motor Faulty vs Normal using temperature (°C) and vibration (mm/s). Only μ and σ² per fault class are stored on tiny microcontrollers."
+    },
+    {
+      "location": "Kolkata SMS Gateway",
+      "title": "Short 15-Word Alert Filtering With BernoulliNB",
+      "detail": "Because SMS messages rarely repeat words multiple times, binary presence/absence of ['OTP', 'KYC', 'blocked'] gives sharper separation than raw counts."
+    },
+    {
+      "location": "Barrackpore Weather Station",
+      "title": "Nominal Outlook & Wind CategoricalNB",
+      "detail": "Categorical weather tables cannot use Gaussian bell curves because 'Sunny' < 'Rain' has no numerical ordering."
+    },
+    {
+      "location": "Chandan Pukur Helpdesk",
+      "title": "Hybrid Features (Text + Numeric Urgency)",
+      "detail": "Handling mixed numeric age + Bag-of-Words requires stacking log-probabilities from GaussianNB and MultinomialNB cleanly!"
+    }
+  ],
+  "pitfalls": [
+    "Feeding raw categorical codes like City={1: Kolkata, 2: Barrackpore, 3: Delhi} into GaussianNB—making the model falsely average city IDs!",
+    "Panicking when a Gaussian PDF density value prints `1.85` (>1.0): probability DENSITY can exceed 1.0 when σ is tight; only area under the curve equals 1!",
+    "Using MultinomialNB on negative standardized numbers (Z-scores < 0 throw ValueError: Negative values in data passed to MultinomialNB).",
+    "Ignoring heavily skewed/bimodal continuous features where Gaussian bell curves misplace probability mass."
+  ],
+  "bestPractices": [
+    "Match NB class strictly to feature distribution: Gaussian (continuous), Multinomial (non-negative counts/TF-IDF), Bernoulli (binary 0/1), Categorical (nominal categories).",
+    "Pass positive counts or MinMax-scaled features [0,1] into MultinomialNB; never pass negative Z-scores.",
+    "Log-transform heavily right-skewed positive features (like Income ₹ or Word Length) before running GaussianNB.",
+    "Always inspect per-class histograms before trusting Gaussian mean/variance assumptions."
+  ],
+  "hintPrompt": "Why does `MultinomialNB` crash with ValueError if you apply `StandardScaler()` first, while `GaussianNB` works fine?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You want to classify students Pass/Fail from two continuous float features: `StudyHours` (e.g. 6.4) and `MockScore` (e.g. 78.2). Which likelihood model applies cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Gaussian Naive Bayes (`GaussianNB`), modeling per-class μ and σ²"
+        },
+        {
+          "label": "B",
+          "text": "Multinomial Naive Bayes on raw integer floats"
+        },
+        {
+          "label": "C",
+          "text": "Bernoulli Naive Bayes thresholding at 0"
+        },
+        {
+          "label": "D",
+          "text": "Exact string dictionary matching"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Continuous real measurements require GaussianNB bell curves rather than discrete word counting."
+    },
+    {
+      "id": 2,
+      "scenario": "How does BernoulliNB treat a vocabulary word that does NOT appear in a test document?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Multiplies explicitly by `1 − P(w=1 | Class)` as negative evidence"
+        },
+        {
+          "label": "B",
+          "text": "Skips absent words completely like MultinomialNB"
+        },
+        {
+          "label": "C",
+          "text": "Sets document probability to zero"
+        },
+        {
+          "label": "D",
+          "text": "Squares the prior"
+        }
+      ],
+      "correct": "A",
+      "explanation": "BernoulliNB explicitly uses indicator b_w ∈ {0,1}, multiplying (1-p) when b_w=0."
+    }
+  ],
+  "labFileName": "likelihood_lab.py",
+  "teacherNote": "Point out to Mahima and Debangshu why Gaussian PDF values can print > 1.0 when variance is small—only the AREA under the curve equals 1, never worry about a density height of 2.4!"
 };
 
-export default Topic4;
+export default function Topic4() {
+  return (
+    <NbTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

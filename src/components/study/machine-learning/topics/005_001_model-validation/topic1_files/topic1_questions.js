@@ -1,280 +1,227 @@
-/**
- * Topic 1: Generalization
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Generalization: What is a critical conceptual principle of Generalization (Concept #1)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
+    "id": "mv-t1-q1",
+    "question": "Define generalization cleanly in supervised ML.",
+    "shortAnswer": "A fitted model's capability to predict unseen out-of-sample examples drawn from the true underlying distribution accurately.",
+    "explanation": "Distinguishes ML from database lookup.",
+    "hint": "Seen data -> new data.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Generalization"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Generalization: What is a critical conceptual principle of Generalization (Concept #2)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
+    "id": "mv-t1-q2",
+    "question": "State the three additive terms in Bias-Variance error decomposition.",
+    "shortAnswer": "Squared Bias + Variance + Irreducible Noise (`sigma^2`).",
+    "explanation": "Explains the U-shaped validation error curve.",
+    "hint": "Bias^2 + Var + Noise.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Generalization"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Generalization: What is a critical conceptual principle of Generalization (Concept #3)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
+    "id": "mv-t1-q3",
+    "question": "Define High Bias (`Underfitting`) in terms of model flexibility.",
+    "shortAnswer": "Systematically missing true structural signal because the hypothesis class is overly rigid or restricted.",
+    "explanation": "Leads to weak Train AND weak Test metrics.",
+    "hint": "Too simplistic.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Generalization"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Generalization: What is a critical conceptual principle of Generalization (Concept #4)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
+    "id": "mv-t1-q4",
+    "question": "Define High Variance (`Overfitting`).",
+    "shortAnswer": "Excess sensitivity to random sample noise causing wildly shifting models across training sets and poor unseen generalization.",
+    "explanation": "Low training error, high test error.",
+    "hint": "Fits accidental noise.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Generalization"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Generalization: What is a critical conceptual principle of Generalization (Concept #5)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
+    "id": "mv-t1-q5",
+    "question": "Why does `Degree=9` polynomial regression often generalize worse than `Degree=3` on `N=20` noisy points?",
+    "shortAnswer": "10 parameters have nearly enough degrees of freedom to oscillate wildly between observed noisy samples.",
+    "explanation": "Severe Runge/noise oscillation between training anchors.",
+    "hint": "Excess degrees of freedom.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Generalization"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Generalization: What is a critical conceptual principle of Generalization (Concept #6)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
+    "id": "mv-t1-q6",
+    "question": "What is Irreducible Error (`Bayes Error Rate`)?",
+    "shortAnswer": "Inherent stochastic noise (`sigma^2`) present in labels or unobserved causes that zero models can beat on current features.",
+    "explanation": "Can only drop by measuring richer input signals.",
+    "hint": "True floor limit.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Generalization"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Generalization: What is a critical conceptual principle of Generalization (Concept #7)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
+    "id": "mv-t1-q7",
+    "question": "How does L2 Ridge shrinkage (`alpha * ||w||^2`) usually move Bias and Variance?",
+    "shortAnswer": "Slightly raises Bias by pulling coefficients inward while sharply cutting Variance, often improving overall generalization!",
+    "explanation": "Controlled bias trade for large variance savings.",
+    "hint": "Small bias gain, huge variance drop.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Generalization"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Generalization: What is a critical conceptual principle of Generalization (Concept #8)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
+    "id": "mv-t1-q8",
+    "question": "If a tree scores 68% Train / 67% Validation, will collecting 3x more data alone fix its generalization?",
+    "shortAnswer": "Probably not—convergence at 68% signals High Bias needing deeper splits (`max_depth`) or better features.",
+    "explanation": "Data cures variance, capacity/features cure bias.",
+    "hint": "Can't scale out of underfitting.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Generalization"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Generalization: What is a critical conceptual principle of Generalization (Concept #9)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q9",
+    "question": "If a tree scores 99.5% Train / 71% Validation, why can 4x more training rows help?",
+    "shortAnswer": "High sample count makes transient coincidental noise patterns harder to isolate in tiny leaves, shrinking Variance cleanly!",
+    "explanation": "Larger N reduces overfitting variance.",
+    "hint": "Data tames high variance.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Generalization: What is a critical conceptual principle of Generalization (Concept #10)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Generalization (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q10",
+    "question": "Explain Occam's Razor as applied to ML validation.",
+    "shortAnswer": "Prefer the simpler hypothesis among models attaining statistically comparable unseen validation metrics.",
+    "explanation": "Lower complexity yields narrower generalization gaps.",
+    "hint": "Simpler wins ties.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Generalization: What is a critical conceptual principle of Generalization (Concept #11)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q11",
+    "question": "What is Inductive Bias in generalization theory?",
+    "shortAnswer": "Built-in structural preferences of an algorithm (`smooth hyperplanes vs axis boxes`) determining how it interpolates unseen regions.",
+    "explanation": "Required mathematically—no learner generalizes without inductive bias ('No Free Lunch').",
+    "hint": "Algorithm's structural worldview.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Generalization: What is a critical conceptual principle of Generalization (Concept #12)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q12",
+    "question": "Can deep neural networks exhibit 'Double Descent' generalization?",
+    "shortAnswer": "Yes—past the interpolation threshold (`params >> N`), explicit/implicit norm bias can lower test error smoothly in heavily overparameterized regimes.",
+    "explanation": "Modern nuance beyond classic U-curve.",
+    "hint": "Post-interpolation smoothness.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Generalization: What is a critical conceptual principle of Generalization (Concept #13)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q13",
+    "question": "What happens to generalization when training rows come strictly from Summer while testing spans Winter?",
+    "shortAnswer": "Covariate / seasonal distribution shift degrades generalization regardless of clean CV inside Summer data!",
+    "explanation": "Assumes identical distribution (`i.i.d.`).",
+    "hint": "Distribution shift risk.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Generalization: What is a critical conceptual principle of Generalization (Concept #14)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q14",
+    "question": "How does Bagging (`Random Forest`) improve generalization over one CART tree?",
+    "shortAnswer": "Averages many bootstrap trees so random sample noise cancels out (`cuts Variance deeply`) without raising Bias!",
+    "explanation": "Variance reduction via averaging.",
+    "hint": "Averaging reduces variance.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Generalization: What is a critical conceptual principle of Generalization (Concept #15)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q15",
+    "question": "Why does `StandardScaler` on numeric features improve KNN generalization?",
+    "shortAnswer": "Prevents high-magnitude features (`Income = 80,000`) from drowning lower-magnitude features (`Age = 32`) inside Euclidean distances.",
+    "explanation": "Balances metric geometry fairly.",
+    "hint": "Fair distance scales.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Generalization: What is a critical conceptual principle of Generalization (Concept #16)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q16",
+    "question": "What characterizes the 'Generalization Sweet Spot' visually on Complexity curves?",
+    "shortAnswer": "Complexity level right where Validation/CV error hits its global minimum before diverging upward from Training error.",
+    "explanation": "Optimal trade between Bias and Variance.",
+    "hint": "Bottom of Val error U-curve.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Generalization: What is a critical conceptual principle of Generalization (Concept #17)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q17",
+    "question": "Why is `Memorization` NOT equal to `Learning` in ML?",
+    "shortAnswer": "Memorization works solely for exact prior instances; learning abstracts transferable decision boundaries to novel inputs.",
+    "explanation": "Core thesis of generalization theory.",
+    "hint": "Abstract patterns, not rows.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Generalization: What is a critical conceptual principle of Generalization (Concept #18)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q18",
+    "question": "How can label noise (`15% corrupted labels`) warp an unconstrained model's generalization?",
+    "shortAnswer": "Unregularized trees/splines warp decision boundaries around wrong flipped points, poisoning predictions for clean neighbors!",
+    "explanation": "Noise resistance demands regularization.",
+    "hint": "Don't chase wrong labels.",
+    "level": "Intermediate",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Generalization: What is a critical conceptual principle of Generalization (Concept #19)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q19",
+    "question": "Why do irrelevant noise features degrade generalization in unregularized models?",
+    "shortAnswer": "Spurious chance correlations allow extra dimensions to split or tilt boundaries slightly, inflating estimation variance.",
+    "explanation": "Curse of irrelevant dimensionality.",
+    "hint": "Prune dead features.",
+    "level": "Advanced",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Generalization: What is a critical conceptual principle of Generalization (Concept #20)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q20",
+    "question": "Compare interpolation vs extrapolation risk in generalization.",
+    "shortAnswer": "Even overfit models look decent right beside dense training interiors (`interpolation`), yet diverge badly outside observed feature ranges (`extrapolation`).",
+    "explanation": "Test coverage extremes carefully.",
+    "hint": "Boundary extremes break first.",
+    "level": "Advanced",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Generalization: What is a critical conceptual principle of Generalization (Concept #21)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q21",
+    "question": "Which scikit-learn diagnostic visually contrasts sample count `N` vs Generalization gap?",
+    "shortAnswer": "`learning_curve(estimator, X, y, cv=5)`.",
+    "explanation": "Distinguishes Bias (`flat ceiling`) from Variance (`open gap shrinking as N grows`).",
+    "hint": "`learning_curve` plot.",
+    "level": "Advanced",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Generalization: What is a critical conceptual principle of Generalization (Concept #22)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Generalization (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q22",
+    "question": "How does early stopping in Gradient Boosting / Neural Nets act on generalization?",
+    "shortAnswer": "Halts optimization iterations right when Validation loss stops dropping, preventing late overfitting iterations.",
+    "explanation": "Implicit complexity regularization over epochs.",
+    "hint": "Stop before val climbs.",
+    "level": "Advanced",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Generalization: What is a critical conceptual principle of Generalization (Concept #23)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Generalization (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q23",
+    "question": "Does zero generalization gap (`Train 55% = Test 55%`) always mean good generalization?",
+    "shortAnswer": "No! Consistent terrible predictions across both sets represent severe underfitting / useless model.",
+    "explanation": "Require BOTH high validation score AND tight gap.",
+    "hint": "Parity isn't sufficient alone.",
+    "level": "Advanced",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Generalization: What is a critical conceptual principle of Generalization (Concept #24)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Generalization (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q24",
+    "question": "What is Out-of-Distribution (OOD) generalization failure?",
+    "shortAnswer": "Degradation when real inputs arrive from domains/populations unseen during training.",
+    "explanation": "Evaluate on chronologically or geographically shifted holdouts.",
+    "hint": "New domains stress models.",
+    "level": "Advanced",
+    "codeExample": "# Generalization"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Generalization: What is a critical conceptual principle of Generalization (Concept #25)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Generalization (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Generalization: What is a critical conceptual principle of Generalization (Concept #26)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Generalization (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Generalization: What is a critical conceptual principle of Generalization (Concept #27)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Generalization (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Generalization: What is a critical conceptual principle of Generalization (Concept #28)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Generalization (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Generalization: What is a critical conceptual principle of Generalization (Concept #29)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Generalization (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Generalization: What is a critical conceptual principle of Generalization (Concept #30)?",
-    "shortAnswer": "Essential principle of Generalization covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Generalization (Model Validation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Generalization operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Generalization (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t1-q25",
+    "question": "Core summary of ML Generalization?",
+    "shortAnswer": "Optimize unseen out-of-sample error by controlling model capacity to match true signal while ignoring transient training noise.",
+    "explanation": "Foundation of predictive ML engineering.",
+    "hint": "Signal stays, noise ignored.",
+    "level": "Advanced",
+    "codeExample": "# Generalization"
   }
 ];
-
-export default questions;

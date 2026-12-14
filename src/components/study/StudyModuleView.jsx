@@ -56,6 +56,8 @@ export default function StudyModuleView({
     );
   }
 
+  const isBengaliEnabled = !(roadmapData?.disableBengali || (roadmapData?.folder || subjectKey || "").toLowerCase() === "icse-java-x");
+
   // -------------------------------------------
   // FIND MODULE + SEGMENT + LINEAR INDEX
   // -------------------------------------------
@@ -300,13 +302,16 @@ export default function StudyModuleView({
     (Array.isArray(moduleData?.allowedRoles) && moduleData.allowedRoles.length > 0) ||
     (Array.isArray(segmentData?.allowedRoles) && segmentData.allowedRoles.length > 0);
 
+  const isIt802Track = (roadmapData?.folder || "").toLowerCase() === "information-technology-802";
   const isRestrictedModule =
     isAdminOnly ||
     (moduleData?.visibility || "").toLowerCase() === "admin-teacher" ||
     (segmentData?.visibility || "").toLowerCase() === "admin-teacher" ||
-    (moduleData?.slug || "").startsWith("006_") ||
-    (segmentData?.segmentId || "").startsWith("segment-6") ||
-    (segmentData?.segmentId || "").includes("006") ||
+    (isIt802Track && (
+      (moduleData?.slug || "").startsWith("006_") ||
+      (segmentData?.segmentId || "").startsWith("segment-6") ||
+      (segmentData?.segmentId || "").includes("006")
+    )) ||
     hasExplicitRoles;
 
   const isAuthorized = !isRestrictedModule || (
@@ -805,25 +810,27 @@ export default function StudyModuleView({
 
                     {/* Right: Bengali Quick Action & Open / Study Action */}
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setBengaliModalData({
-                            topicIndex: idx,
-                            topicTitle: topic,
-                            moduleTitle: moduleData?.title,
-                            moduleSlug: moduleData?.slug,
-                            subjectKey: roadmapData?.folder || subjectKey
-                          });
-                        }}
-                        className="px-2 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900 text-emerald-400 hover:text-emerald-200 border border-emerald-900/60 text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
-                        title={`সহজ বাংলায় বুঝুন: ${topic}`}
-                      >
-                        <BookOpen size={11} className="text-emerald-400" />
-                        <span className="text-[11px] font-sans">বাংলা</span>
-                      </button>
+                      {isBengaliEnabled && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setBengaliModalData({
+                              topicIndex: idx,
+                              topicTitle: topic,
+                              moduleTitle: moduleData?.title,
+                              moduleSlug: moduleData?.slug,
+                              subjectKey: roadmapData?.folder || subjectKey
+                            });
+                          }}
+                          className="px-2 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900 text-emerald-400 hover:text-emerald-200 border border-emerald-900/60 text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
+                          title={`সহজ বাংলায় বুঝুন: ${topic}`}
+                        >
+                          <BookOpen size={11} className="text-emerald-400" />
+                          <span className="text-[11px] font-sans">বাংলা</span>
+                        </button>
+                      )}
 
                       <Link
                         to={`/${roadmapData.folder}/topic/${moduleData.slug}/${idx}`}
@@ -1085,7 +1092,7 @@ export default function StudyModuleView({
       {/* BENGALI TOPIC EXPLANATION MODAL */}
       {/* ========================================================================= */}
       <Suspense fallback={null}>
-        {bengaliModalData && (
+        {isBengaliEnabled && bengaliModalData && (
           <TopicBengaliExplanationModal
             isOpen={!!bengaliModalData}
             onClose={() => setBengaliModalData(null)}

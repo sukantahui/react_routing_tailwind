@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic10_files/within_cluster_variation_lab.py?raw";
 import noteText from "./topic10_files/topic10_note.txt?raw";
 import questions from "./topic10_files/topic10_questions.js";
 
-const Topic10 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 10
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Within-cluster variation
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Within-cluster variation within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Within-cluster variation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, within-cluster variation establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Within-cluster variation Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented within-cluster variation models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed within-cluster variation pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied within-cluster variation algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered within-cluster variation classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Within-cluster variation
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Within-cluster variation
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="within_cluster_variation_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Within-cluster variation — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Within-cluster variation"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 10 Note"
-          downloadFileName="topic10_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Within-cluster variation in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 10,
+  "title": "Within-cluster variation",
+  "badgeCategory": "Objective Function • WCSS (Inertia), BCSS & Variance Explained Ratio",
+  "heroSummary": "Within-Cluster Variation—quantified as **Within-Cluster Sum of Squares (WCSS)** or **`inertia_`**—sums the squared Euclidean distance from every point to its own cluster centroid, acting simultaneously as K-Means' optimization loss AND the vertical Y-axis of Elbow curves.",
+  "kpis": [
+    {
+      "label": "Loss Formula",
+      "value": "Σ_k Σ_{x∈C_k} ||x − μ_k||²",
+      "sub": "Sum of intra-cluster SSEs"
+    },
+    {
+      "label": "Sklearn Name",
+      "value": "model.inertia_",
+      "sub": "Negative of `.score(X)`"
+    },
+    {
+      "label": "ANOVA Conservation",
+      "value": "TSS = WCSS + BCSS",
+      "sub": "Explained variance = BCSS/TSS"
+    },
+    {
+      "label": "Extreme Bounds",
+      "value": "WCSS(K=N)=0 | WCSS(K=1)=TSS",
+      "sub": "Shrinks monotonically in K"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Within-Cluster Variation (WCSS / Inertia)?",
+      "body": "WCSS measures how tightly clustered observations pack around their centroids: sum squared distances `(x - μ_k)²` across every member inside Cluster `k` (`cluster SSE_k`), then sum `SSE_1 + SSE_2 + ... + SSE_K`."
+    },
+    {
+      "heading": "Why Is WCSS Also Called 'Inertia' and Why Does It Shrink Every Time K Grows?",
+      "body": "Borrowing physics moment-of-inertia `Σ m·r²` around center of mass, WCSS acts identically (`unit weights m=1`). Adding another centroid lets borderline points shift strictly closer (`or stay equal`), guaranteeing `WCSS(K+1) <= WCSS(K)` down to `0.0` at `K=N`."
+    },
+    {
+      "heading": "How Do We Compute Exact WCSS & Variance Explained (%)?",
+      "body": "Calculate `TSS = Σ ||x_i − μ_global||²`. After K-Means finishes, `WCSS = km.inertia_`, giving Inter-Cluster `BCSS = TSS − WCSS`, and **`% Variance Explained = (BCSS / TSS) × 100%`** (similar intuition to `R²` in clustering!)."
+    },
+    {
+      "heading": "When Can Raw WCSS Be Deceiving Across Different Runs?",
+      "body": "NEVER compare raw WCSS across unscaled vs scaled feature sets (`scaling changes units from ₹10^9 to unit Z-scores!`) OR across two datasets of unequal sample sizes `N` (`100` vs `10,000` -> normalize by N to check RMS cluster radius `√(WCSS / N)`!)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🌀",
+      "title": "Physics Moment of Inertia `I = Σ r²`",
+      "text": "Points spinning close to their cluster center hold tiny inertia (`tight compact clusters`); scattered stragglers far from center multiply squared inertia rapidly!"
+    },
+    {
+      "icon": "🥧",
+      "title": "Fixed Cake: Intra vs Inter Variance (`TSS = WCSS + BCSS`)",
+      "text": "Think of Total Spread `TSS` as 100% of a pie: pushing Within-Cluster slice `WCSS` down to 12% automatically pushes Between-Cluster separation `BCSS` up to 88%!"
+    },
+    {
+      "icon": "📏",
+      "title": "Check Mean Squared Radius (`WCSS / N`) Across Datasets",
+      "text": "Just like `SSE` grows with `N`, dividing `WCSS / N` turns total sum into average squared cluster radius—comparable across small vs large batches!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Quantity",
+      "Formula",
+      "Value at K = 1",
+      "Value at K = N (Exact Distinct Pts)"
+    ],
+    "rows": [
+      [
+        "WCSS (`Inertia`)",
+        "Σ_k Σ_{x ∈ C_k} ||x − μ_k||²",
+        "Equals TSS (maximum!)",
+        "0.0 (every point owns centroid)"
+      ],
+      [
+        "BCSS (Between-Cluster)",
+        "Σ_k |C_k| · ||μ_k − μ_global||²",
+        "0.0 (no separation!)",
+        "Equals TSS"
+      ],
+      [
+        "TSS (Total Fixed Spread)",
+        "Σ_{i=1..N} ||x_i − μ_global||²",
+        "TSS (invariant)",
+        "TSS (invariant)"
+      ],
+      [
+        "Variance Explained %",
+        "BCSS / TSS = 1 − (WCSS / TSS)",
+        "0.0%",
+        "100.0%"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "WCSS (`Within-Cluster Sum of Squares`)",
+      "definition": "Total intra-cluster squared Euclidean error minimized by K-Means.",
+      "relevance": "Synonym for `Inertia` and `SSE`."
+    },
+    {
+      "term": "BCSS (`Between-Cluster Sum of Squares`)",
+      "definition": "Weighted sum of squared distances from cluster centroids `μ_k` to global dataset center `μ_global`.",
+      "relevance": "Measures inter-cluster separation."
+    },
+    {
+      "term": "Explained Variance Ratio (`BCSS / TSS`)",
+      "definition": "Fraction of total dataset dispersion captured by K cluster centers (`1 - WCSS/TSS`).",
+      "relevance": "Clustering analog to `R²` (`aim for clean diminishing-returns gain e.g. 80–90%`)."
+    },
+    {
+      "term": "Per-Sample RMS Distance",
+      "definition": "`√(WCSS / N)` — average root-mean-square distance of points from their assigned centroids.",
+      "relevance": "Unit-interpretable compactness metric independent of N."
+    }
+  ],
+  "studioMode": "elbow",
+  "formulas": [
+    {
+      "name": "Exact WCSS (`Inertia`)",
+      "equation": "WCSS = Σ_{k=1..K} Σ_{x_i ∈ C_k} || x_i − μ_k ||²",
+      "notes": "Matches `kmeans.inertia_` in scikit-learn identically."
+    },
+    {
+      "name": "1D Variance Shortcut Per Cluster",
+      "equation": "For Cluster C_k of size m:  SSE_k = m · var(C_k, ddof=0) = Σ x² − m · μ_k²",
+      "notes": "Rapid computational formula for hand verification!"
+    },
+    {
+      "name": "Variance Decomposition (ANOVA Identity)",
+      "equation": "TSS = WCSS + BCSS   ⇒   % Variance Explained = (1 − WCSS / TSS) × 100%",
+      "notes": "Exact identity across arbitrary dimensions d!"
+    },
+    {
+      "name": "Root-Mean-Square Intra-Cluster Radius",
+      "equation": "RMS Radius = √( WCSS / N )",
+      "notes": "Tells typical distance from a member to its assigned prototype."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Coaching Cohort",
+      "title": "Tracking Variance Explained (`0% -> 58% -> 93%`) Across K",
+      "detail": "At `K=1` explained variance was `0%`; at `K=2` jumped to `58%`; at `K=3` hit `93.1%` (`WCSS=18.4` out of `TSS=268.4`)—proving 3 centroids captured almost all data spread!"
+    },
+    {
+      "location": "Kolkata Scale-Unit Bug Audit",
+      "title": "Comparing WCSS Before vs After `StandardScaler`",
+      "detail": "Raw Rupee data printed `inertia = 1.4 × 10^10` while scaled printed `42.6`—never judge unscaled vs scaled runs by comparing raw `inertia_` magnitude!"
+    },
+    {
+      "location": "Jadavpur Outlier Distortion Audit",
+      "title": "2 Extreme Rows Accounting for 65% of Total WCSS",
+      "detail": "Inspecting per-point `(x - μ)²` contributions pinpointed two corrupted negative sensor glitches blowing up inertia."
+    },
+    {
+      "location": "Shyamnagar Fleet Hub Radius",
+      "title": "Translating `WCSS = 450 km²` Across 50 Deliveries Into `3.0 km` RMS Radius",
+      "detail": "Computing `√(450/50) = 3.0 km` explained average travel radius clearly to depot managers!"
+    }
+  ],
+  "pitfalls": [
+    "Summing raw linear Euclidean distances (`Σ ||x - μ||`) instead of SQUARED distances (`Σ ||x - μ||²`) when computing `WCSS`!",
+    "Comparing `inertia_` numerically across unscaled data (`₹`) vs `StandardScaler()` normalized data (`units mismatch!`).",
+    "Forgetting that multiplying cluster size `m` by squared shift gives exact cluster SSE via `m · variance(ddof=0)`.",
+    "Picking `K` strictly by minimum WCSS (`always chooses K = N -> WCSS = 0`)."
+  ],
+  "bestPractices": [
+    "Compute **Variance Explained (`BCSS / TSS`)** alongside raw `WCSS` so stakeholders see `'89% structure captured with just 3 groups'`!",
+    "Divide `WCSS` by `N` (`√(WCSS / N)`) when checking cluster radius stability across samples of different sizes.",
+    "Inspect per-cluster `SSE_k` individually so one giant messy cluster isn't disguised inside aggregate sum.",
+    "Use WCSS trajectories across `K = 1..10` directly inside Topic 11 (**Elbow Method**)!"
+  ],
+  "hintPrompt": "Why MUST `WCSS` strictly decrease (or stay constant) whenever you increment `K -> K + 1` on any fixed dataset `X`?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "1D dataset has 2 clusters: `C1 = [2, 4, 6]` (`μ_1 = 4`) and `C2 = [10, 12]` (`μ_2 = 11`). Compute total `WCSS` (`Inertia`).",
+      "options": [
+        {
+          "label": "A",
+          "text": "`SSE_1 + SSE_2 = (4+0+4) + (1+1) = 8 + 2 = 10.0`"
+        },
+        {
+          "label": "B",
+          "text": "`2 + 0 + 2 + 1 + 1 = 6.0` (forgot squaring!)"
+        },
+        {
+          "label": "C",
+          "text": "`(4-11)² = 49.0`"
+        },
+        {
+          "label": "D",
+          "text": "`10 / 5 = 2.0`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Square each deviation from its cluster centroid: `(2-4)²+(4-4)²+(6-4)² = 8`, `(10-11)²+(12-11)² = 2`, total `WCSS = 10.0`."
+    },
+    {
+      "id": 2,
+      "scenario": "If Total Sum of Squares (`TSS`) of dataset `X` equals `250.0` and `K=3` finishes with `inertia_ (WCSS) = 25.0`, compute `BCSS` and `% Variance Explained`.",
+      "options": [
+        {
+          "label": "A",
+          "text": "`BCSS = 225.0`, `% Variance Explained = 90.0%` (`225 / 250`)"
+        },
+        {
+          "label": "B",
+          "text": "`BCSS = 25.0`, `Explained = 10.0%`"
+        },
+        {
+          "label": "C",
+          "text": "`BCSS = 275.0`"
+        },
+        {
+          "label": "D",
+          "text": "Cannot know without labels `y`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "TSS = WCSS + BCSS -> BCSS = 250 - 25 = 225 -> 225/250 = 90.0% variance captured!"
+    }
+  ],
+  "labFileName": "within_cluster_variation_lab.py",
+  "teacherNote": "Show Debangshu the handy Python identity: `np.sum(np.min(km.transform(X)**2, axis=1))` equals **`km.inertia_`** to the last decimal—great for finding which exact points inside a cluster carry the highest outlier inertia!"
 };
+
+const Topic10 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic10;

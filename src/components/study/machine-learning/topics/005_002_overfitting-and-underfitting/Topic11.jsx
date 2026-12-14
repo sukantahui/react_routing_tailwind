@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import OverfitTopicShell from "../../overfit-underfit/OverfitTopicShell";
 import labCode from "./topic11_files/tree_depth_and_overfitting_lab.py?raw";
 import noteText from "./topic11_files/topic11_note.txt?raw";
-import questions from "./topic11_files/topic11_questions.js";
+import { questions } from "./topic11_files/topic11_questions.js";
 
-const Topic11 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Overfitting and Underfitting • Topic 11
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Tree depth and overfitting
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Tree depth and overfitting within the comprehensive framework of Overfitting and Underfitting. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Tree depth and overfitting
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Overfitting and Underfitting, tree depth and overfitting establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Tree depth and overfitting Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented tree depth and overfitting models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed tree depth and overfitting pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied tree depth and overfitting algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered tree depth and overfitting classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Tree depth and overfitting
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Tree depth and overfitting
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="tree_depth_and_overfitting_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Tree depth and overfitting — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Tree depth and overfitting"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 11 Note"
-          downloadFileName="topic11_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Tree depth and overfitting in Overfitting and Underfitting is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 11,
+  "title": "Tree depth and overfitting",
+  "badgeCategory": "CART Architecture • How Depth 1..15 Transforms Leaves & Variance",
+  "heroSummary": "In Decision Trees, `max_depth` governs branching hierarchy exponentially (`<= 2^D` leaves): tiny `depth = 1..2` underfits multi-factor logic cleanly, sweet-spot `depth = 3..5` captures crisp generalizable policies, and deep/unconstrained `max_depth=None` explodes into tiny singleton leaves memorizing noise!",
+  "kpis": [
+    {
+      "label": "Max Leaves",
+      "value": "2^Depth",
+      "sub": "Doubles every tree layer"
+    },
+    {
+      "label": "Depth 1–2",
+      "value": "Underfit Risk",
+      "sub": "Max 2–4 rigid zones"
+    },
+    {
+      "label": "Depth 3–5",
+      "value": "Tabular Sweet Spot",
+      "sub": "Crisp rules + high support"
+    },
+    {
+      "label": "Depth = None",
+      "value": "Memorized Leaves",
+      "sub": "N_train/leaves -> ~1–3!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "Why Does Decision Tree Overfitting Explode So Rapidly With Depth?",
+      "body": "At depth `D`, a binary tree splits data up to `2^D` mutually exclusive hyper-rectangles! At `depth=3`, `<= 8` broad boxes summarize ~20–100 rows each reliably. Push to `depth=10` on `N=300` rows, and capacity hits `1,024` potential compartments—creating fragile `1–3` row pockets wrapping every noisy label!"
+    },
+    {
+      "heading": "Why Can `max_depth = None` (Scikit-Learn Default!) Silently Wreck Real Tabular Pipelines?",
+      "body": "Beginners write `dt = DecisionTreeClassifier()` trusting library defaults (`max_depth=None, min_samples_leaf=1`). On any real tabular data containing slight label jitter, CART splits down until leaves are completely pure (`100.0% Train Acc`), hiding awful `68%` generalization!"
+    },
+    {
+      "heading": "How Do Depth and `min_samples_leaf` Cooperate Better Together Than Depth Alone?",
+      "body": "Suppose 80% of traffic sits in one rich healthy cohort (`800` rows) while 20% sits in subtle subgroups (`40` rows). `max_depth=5` + `min_samples_leaf=15` stops the sparse 40-row subgroup from splitting into tiny 1-row leaves while letting dense segments refine to depth 5 safely!"
+    },
+    {
+      "heading": "When Can Deeper Trees (`depth=7..10`) Be Safe in Practice?",
+      "body": "1) Huge clean sample volume (`N > 50,000` with `min_samples_leaf=50`); 2) Complex pure deterministic physics/game rules with zero label noise; 3) Inside a **Random Forest** ensemble (`where bagging averages out depth variance!`)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🏡",
+      "title": "Subdividing a Plot Into Tiny Shoeboxes",
+      "text": "Dividing an orchard into `4–8` fields (`depth 2–3`) gives clean fertile zones; slicing `12` cuts deep turns land into tiny individual-blade-of-grass compartments (`1 row/leaf`)!"
+    },
+    {
+      "icon": "❓",
+      "title": "20 Questions Game Turned Obsessive",
+      "text": "3–4 smart YES/NO questions identify the core concept cleanly; 15 hyper-specific follow-up questions (`'AND weight == 61.34 AND Tuesday == True'`) memorize one specific person!"
+    },
+    {
+      "icon": "🛡️",
+      "title": "Density Gate (`N_train / Leaves >= 15`)",
+      "text": "Think of average rows per leaf as each rule's supporting sample size—rules backed by `30` people generalize cleanly; rules backed by `1.4` people crumble!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Depth Setting",
+      "Max Possible Leaves",
+      "Typical Avg Rows/Leaf (`N=300`)",
+      "Behavior Diagnosis"
+    ],
+    "rows": [
+      [
+        "`max_depth = 1` (Stump)",
+        "2",
+        "`~150` rows/leaf",
+        "Underfitting (`cannot capture AND rules`)"
+      ],
+      [
+        "`max_depth = 3`",
+        "8",
+        "`~37–45` rows/leaf",
+        "Sweet Spot (`strong bias-variance balance + legible!`)"
+      ],
+      [
+        "`max_depth = 5`",
+        "32",
+        "`~9–15` rows/leaf",
+        "Safe ONLY if `min_samples_leaf` guards thin tails"
+      ],
+      [
+        "`max_depth = None` (Unbounded)",
+        "Up to `300`",
+        "`1–3` rows/leaf",
+        "Severe Overfitting (`memorizes noisy points cleanly!`)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Decision Stump (`depth = 1`)",
+      "definition": "1-split root tree classifying strictly off one single feature inequality.",
+      "relevance": "Popular weak base learner inside AdaBoost/Boosting, too simple alone."
+    },
+    {
+      "term": "Average Leaf Support (`N_train / get_n_leaves()`)",
+      "definition": "Mean number of training examples validating each terminal rule box.",
+      "relevance": "Falls dangerously below `5` during deep CART overfitting."
+    },
+    {
+      "term": "Pre-Pruning vs Post-Pruning (`ccp_alpha`)",
+      "definition": "Stopping branch depth upfront (`max_depth`) vs growing deep and collapsing weak twigs backward (`ccp_alpha`).",
+      "relevance": "Post-pruning preserves deep useful sub-branches while deleting noisy ones cleanly."
+    },
+    {
+      "term": "Depth Variance Sensitivity",
+      "definition": "Deep branches rely on tiny local counts (`say 6 rows`), flipping unpredictably across minor sample changes.",
+      "relevance": "Directly boosts fold-to-fold CV `± Std`."
+    }
+  ],
+  "studioMode": "treeDepth",
+  "formulas": [
+    {
+      "name": "Binary Partition Exponential Growth",
+      "equation": "|Leaves_max| <= 2^D   (e.g., D=3 -> 8; D=6 -> 64; D=12 -> 4,096!)",
+      "notes": "Notice why just adding +3 depth levels multiplies potential partitions by `8x`!"
+    },
+    {
+      "name": "Leaf Support Upper Bound",
+      "equation": "Actual_Leaves <= min( 2^D,  floor(N_train / min_samples_leaf) )",
+      "notes": "Shows cleanly how `min_samples_leaf` prevents exponential leaf explosion automatically!"
+    },
+    {
+      "name": "Leaf Probability Binomial Variance",
+      "equation": "Std(p_leaf) = sqrt( p(1-p) / N_leaf )   (At N_leaf=2, Std=35%! At N_leaf=30, Std=9%!)",
+      "notes": "Tiny deep leaves give hopelessly erratic predicted probabilities!"
+    },
+    {
+      "name": "Overfit Gap Diagnostic",
+      "equation": "Check per depth d:   Gap(d) = Train_Acc(d) - CV_Acc(d)",
+      "notes": "Pick optimal `d` maximizing `CV_Acc(d)` cleanly before `Gap(d)` widens abruptly!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Coaching Cohort (`N=200`)",
+      "title": "Sweeping Depth `1 -> 12` Pinpointed `depth=3` Peak",
+      "detail": "`depth=1` gave `66% / 64%` (`Underfit`), `depth=3` gave `88.5% / 87.0%` (`Sweet Spot`), `depth=None (62 leaves)` hit `100.0% Train / 71.5% Test` (`28.5% Overfit Gap!`)."
+    },
+    {
+      "location": "Kolkata Loan Screening Engine",
+      "title": "Combining `max_depth=6` + `min_samples_leaf=20` Solved Uneven Density",
+      "detail": "Fixed `depth=3` capped clean rich segments slightly early, while unconstrained `depth=6` overfit rare edge bins—combining `min_samples_leaf=20` got best of both worlds cleanly!"
+    },
+    {
+      "location": "Random Forest vs Single Tree Depth Contrast",
+      "title": "Why `RandomForest(max_depth=12)` Thrived While Single Tree `(max_depth=12)` Crashed",
+      "detail": "Bagged bootstrap averaging across 100 deep trees washed out leaf-level noise variance seamlessly while capturing crisp deep curves!"
+    },
+    {
+      "location": "Production Audit Rule",
+      "title": "Banning `DecisionTreeClassifier()` Defaults via Code Linter",
+      "detail": "Engineering template enforced explicit `(max_depth, min_samples_leaf)` arguments on all single-tree instantiations."
+    }
+  ],
+  "pitfalls": [
+    "Trusting `DecisionTreeClassifier()` defaults (`max_depth=None, min_samples_leaf=1`) on real noisy datasets.",
+    "Picking `max_depth` solely on `Train Accuracy` (`always awards 100% prize to max_depth=None!`).",
+    "Assuming `get_depth() == 8` guarantees equal complexity everywhere (`could be an unbalanced narrow chain with 9 leaves OR full dense 200 leaves—always check get_n_leaves() too!`).",
+    "Forgetting `Random Forest` tolerates (`even benefits from!`) deeper individual trees (`depth=8..None`) far better than a standalone single CART tree!"
+  ],
+  "bestPractices": [
+    "Always sweep `max_depth` across `[1, 2, 3, 4, 5, 6, 8, 10]` via Stratified 5-Fold CV plotting Train vs Val accuracy.",
+    "Pair `max_depth` cleanly with `min_samples_leaf >= 5..20` (`or fraction 0.02`) and optionally fine-tune `ccp_alpha`.",
+    "Inspect BOTH `dt.get_depth()` AND `dt.get_n_leaves()` alongside `N_train / dt.get_n_leaves()`.",
+    "Use `1-SE Occam rule` whenever `depth=3` (`8 leaves`) ties `depth=5` (`22 leaves`) within fold CV error."
+  ],
+  "hintPrompt": "Click across `max_depth = 1 -> 3 -> 5 -> None` in the Tree Depth Inspector below—watch `Leaves` jump `2 -> 7 -> 18 -> 62` while `Avg Rows / Leaf` collapses `100 -> 28.6 -> 11.1 -> 3.2` and Test drops from `87.0% -> 71.5%`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "With `N_train = 400` training samples, you fit `DecisionTreeClassifier(max_depth=10, min_samples_leaf=25)`. What is the **hard mathematical maximum** number of terminal leaves this tree can EVER create?",
+      "options": [
+        {
+          "label": "A",
+          "text": "**`16` leaves** (`since floor(400 / 25) = 16`, strictly constraining depth 10's `2^10 = 1024` potential leaves!)"
+        },
+        {
+          "label": "B",
+          "text": "`1,024` leaves (`from 2^10`)"
+        },
+        {
+          "label": "C",
+          "text": "`400` leaves (`1` per student)"
+        },
+        {
+          "label": "D",
+          "text": "`10` leaves"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Every terminal leaf must contain at least `min_samples_leaf=25` rows, hard-capping leaves at `floor(N_train / min_samples_leaf)`!"
+    },
+    {
+      "id": 2,
+      "scenario": "Why does `RandomForestClassifier(max_depth=None, n_estimators=200)` usually NOT collapse into catastrophic overfitting like a single `DecisionTreeClassifier(max_depth=None)`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Each individual tree fits noisy quirks on a different bootstrap & feature subset (`low bias`), and averaging 200 diverse trees cancels random variance spikes cleanly!"
+        },
+        {
+          "label": "B",
+          "text": "Because Random Forest ignores `max_depth=None` and clamps to `depth=3` automatically."
+        },
+        {
+          "label": "C",
+          "text": "Because Random Forest skips Gini impurity."
+        },
+        {
+          "label": "D",
+          "text": "Because 200 trees eliminate Irreducible Bayes Noise `sigma^2`."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Bagged decorrelated averaging suppresses deep-tree variance without losing complex nonlinear boundary shape."
+    }
+  ],
+  "labFileName": "tree_depth_and_overfitting_lab.py",
+  "teacherNote": "`max_depth=None` in scikit-learn is the #1 beginner trap! Never ship a single Decision Tree without checking `get_depth()`, `get_n_leaves()`, average leaf density (`>= 10 rows/leaf`), and the depth-vs-CV curve."
 };
 
-export default Topic11;
+export default function Topic11() {
+  return (
+    <OverfitTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

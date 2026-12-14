@@ -1,77 +1,43 @@
-"""
-=============================================================================
-TOPIC 7: CAUSES OF UNDERFITTING
-Module: Overfitting and Underfitting (Slug: 005_002_overfitting-and-underfitting)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Causes of underfitting.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 7 Lab: Reproducing 4 Distinct Causes of Underfitting & Measuring Recovery!
+rng = np.random.default_rng(707)
+N = 260
+# True nonlinear ring + interaction problem!
+x1 = rng.uniform(-1.5, 1.5, size=N)
+x2 = rng.uniform(-1.5, 1.5, size=N)
+y = ((x1 ** 2 + x2 ** 2 <= 1.25)).astype(int)  # Concentric circle boundary!
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Scale imbalance trap: x2 scaled up by 50,000x to demonstrate unscaled GD stall!
+X_raw_trap = np.column_stack([x1, x2 * 50000.0, x1**2, (x2 * 50000.0)**2])
+X_clean_poly = np.column_stack([x1, x2, x1**2, x2**2])
+tr_i, te_i = np.arange(180), np.arange(180, 260)
 
-class Topic7LabEngine:
-    """
-    Simulation engine for Causes of underfitting in Overfitting and Underfitting.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Causes of underfitting",
-            "module": "Overfitting and Underfitting",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 7)")
-    print("CAUSES OF UNDERFITTING")
-    print("Module: Overfitting and Underfitting")
-    print("=" * 80)
-    
-    lab = Topic7LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def gd_fit(X_mat, y_vec, tr, te, scale=False, lam=0.0, steps=100, lr=0.2):
+    Xtr, Xte = X_mat[tr], X_mat[te]
+    if scale:
+        mu, sd = Xtr.mean(axis=0), Xtr.std(axis=0) + 1e-8
+        Xtr, Xte = (Xtr - mu) / sd, (Xte - mu) / sd
+    Ztr = np.column_stack([np.ones(len(Xtr)), Xtr])
+    Zte = np.column_stack([np.ones(len(Xte)), Xte])
+    w = np.zeros(Ztr.shape[1])
+    for _ in range(steps):
+        p = 1.0 / (1.0 + np.exp(-np.clip(Ztr @ w, -20, 20)))
+        g = (Ztr.T @ (p - y_vec[tr])) / len(tr)
+        g[1:] += lam * w[1:]
+        w -= lr * g
+    return float(np.mean(((Ztr @ w) >= 0) == y_vec[tr])) * 100, float(np.mean(((Zte @ w) >= 0) == y_vec[te])) * 100
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 7 LAB: FOUR CAUSES OF UNDERFITTING ON CONCENTRIC CIRCLE PROBLEM")
+    print("=" * 84)
+    a1, b1 = gd_fit(np.column_stack([x1, x2]), y, tr_i, te_i, scale=True, steps=400)
+    a2, b2 = gd_fit(X_raw_trap, y, tr_i, te_i, scale=False, steps=40, lr=1e-11)
+    a3, b3 = gd_fit(X_clean_poly, y, tr_i, te_i, scale=True, lam=25.0, steps=400)
+    a4, b4 = gd_fit(X_clean_poly, y, tr_i, te_i, scale=True, lam=0.02, steps=600)
+    print(f"1) Linear Line on Circle (Wrong Model Form!)   | Train: {a1:5.1f}% | Test: {b1:5.1f}% -> HIGH BIAS")
+    print(f"2) Unscaled 50,000x Scale + Few Steps (Stalled!) | Train: {a2:5.1f}% | Test: {b2:5.1f}% -> UNCONVERGED")
+    print(f"3) Quadratic Features BUT Crushing lam=25.0      | Train: {a3:5.1f}% | Test: {b3:5.1f}% -> OVER-PENALIZED")
+    print(f"4) Fixed: Poly + StandardScaler + Mild lam=0.02  | Train: {a4:5.1f}% | Test: {b4:5.1f}% -> SOLVED CLEANLY!")
+    print("=" * 84)

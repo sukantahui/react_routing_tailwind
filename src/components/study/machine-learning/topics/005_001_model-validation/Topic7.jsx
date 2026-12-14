@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ValidationTopicShell from "../../validation/ValidationTopicShell";
 import labCode from "./topic7_files/limitations_of_cross_validation_lab.py?raw";
 import noteText from "./topic7_files/topic7_note.txt?raw";
-import questions from "./topic7_files/topic7_questions.js";
+import { questions } from "./topic7_files/topic7_questions.js";
 
-const Topic7 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Model Validation • Topic 7
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Limitations of cross-validation
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Limitations of cross-validation within the comprehensive framework of Model Validation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Limitations of cross-validation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Model Validation, limitations of cross-validation establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Limitations of cross-validation Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented limitations of cross-validation models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed limitations of cross-validation pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied limitations of cross-validation algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered limitations of cross-validation classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Limitations of cross-validation
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Limitations of cross-validation
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="limitations_of_cross_validation_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Limitations of cross-validation — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Limitations of cross-validation"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 7 Note"
-          downloadFileName="topic7_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Limitations of cross-validation in Model Validation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 7,
+  "title": "Limitations of cross-validation",
+  "badgeCategory": "Pitfalls & Constraints • Compute Cost, Time-Series, Group Leaks & Drift",
+  "heroSummary": "Cross-Validation is NOT universally safe out-of-the-box: naive random K-Fold breaks down catastrophically on chronological Time-Series (future leakage!), multi-row Entities/Patients (identity leakage!), massive datasets (`K`-times GPU cost), tiny noisy folds (`High Variance`), and shifting live production domains!",
+  "kpis": [
+    {
+      "label": "Cost Multiplier",
+      "value": "K × Fits",
+      "sub": "Expensive on giant models"
+    },
+    {
+      "label": "Time-Series Hazard",
+      "value": "Future Leakage",
+      "sub": "Use TimeSeriesSplit instead"
+    },
+    {
+      "label": "Entity Hazard",
+      "value": "Group Leakage",
+      "sub": "Use GroupKFold instead"
+    },
+    {
+      "label": "Blind Spot",
+      "value": "No Pre-Column Leak Guard",
+      "sub": "Dataset bugs fool CV too!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Are the Top Practical Limitations of Standard K-Fold CV?",
+      "body": "1) **Compute Overhead**: running 10-Fold × 50 grid points = 500 fits! 2) **i.i.d. Assumption**: random folds violate temporal ordering in Time-Series AND group independence in repeated User/Patient rows! 3) **Blind to Upstream Leaks**: columns already leaking future info in CSV fool every CV fold equally!"
+    },
+    {
+      "heading": "Why Does Standard K-Fold Fail Catastrophically on Time Series?",
+      "body": "Shuffling daily stock/sales rows places Wednesday's peak into Train and Tuesday's dip into Validation—letting the model cheat from future macro trends (`Look-Ahead Leakage`) that never exist in live forecasting!"
+    },
+    {
+      "heading": "How Do Dependent Groups (`Patients, Sensors, Documents`) Break Plain CV?",
+      "body": "If Customer #88 has 12 monthly credit snapshots split across Folds 1..5, the tree learns Customer #88's static metadata instead of creditworthiness—inflating CV far above real scores on brand-new Customer #89!"
+    },
+    {
+      "heading": "When Should Engineers Skip or Adapt K-Fold CV?",
+      "body": "Skip multi-fold loops on multi-million-row Deep Learning GPU runs (`use 98/1/1 Holdout`); adapt plain KFold strictly to `TimeSeriesSplit` for sequences, `GroupKFold` for entities, and Nested CV / outer locked `X_test` when hyperparameter tuning loops grow large."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "⏳",
+      "title": "Stock Newspaper From Tomorrow",
+      "text": "Training on Thursday & Saturday to guess Friday's stock price is trading with tomorrow's newspaper—strictly impossible in real time (`TimeSeriesSplit fixes this!`)."
+    },
+    {
+      "icon": "🪪",
+      "title": "Open-Book Cloned Cousins",
+      "text": "Putting 5 photos of the same twin into 5 folds tests facial recognition memory rather than generalizing to strangers (`GroupKFold fixes this!`)."
+    },
+    {
+      "icon": "💸",
+      "title": "10-Hour GPU Multiplier",
+      "text": "Running 10-Fold CV on a model needing 12 hours per run consumes 5 full GPU days for ONE evaluation bar!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Dataset / Regime",
+      "What Goes Wrong in Plain K-Fold",
+      "Correct Engineering Replacement"
+    ],
+    "rows": [
+      [
+        "Time-Series / Sequential Logs",
+        "Future timestamps leak backwards into earlier validation folds",
+        "`TimeSeriesSplit` / Walk-Forward Expanding Window"
+      ],
+      [
+        "Repeated Entities (Patients / Users)",
+        "Same entity appears in Train AND Val simultaneously -> identity memorization",
+        "`GroupKFold` / `StratifiedGroupKFold(groups=id)`"
+      ],
+      [
+        "Giant Big Data (5M+ rows / Transformers)",
+        "5x–10x GPU runtime explodes cost with tiny accuracy benefit over 1% val",
+        "Clean Single Stratified Holdout (`e.g. 98% / 1% / 1%`)"
+      ],
+      [
+        "Upstream CSV Leakage (`PostOutcome` col)",
+        "All K folds memorize leaked target proxy -> yields bogus 99% CV Mean!",
+        "Domain timestamp audit + drop post-decision attributes first"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "i.i.d. Assumption (Independent & Identically Distributed)",
+      "definition": "Core statistical assumption behind standard random K-Fold: observations arrive independent of row ordering and group clusters.",
+      "relevance": "Violating i.i.d. requires structural splitters (`TimeSeriesSplit`, `GroupKFold`)."
+    },
+    {
+      "term": "Look-Ahead Temporal Leakage",
+      "definition": "Using future-dated trends/observations to fit models scored on chronologically earlier timestamps.",
+      "relevance": "Cause #1 of failed live quantitative & demand forecasters."
+    },
+    {
+      "term": "CV Overfitting (Multiple-Search Bias)",
+      "definition": "Tuning hundreds of architectures iteratively against one fixed 5-Fold partition until random fold noise gets memorized.",
+      "relevance": "Solved by Nested CV or keeping a completely locked outer `X_test`."
+    },
+    {
+      "term": "Covariate / Domain Shift",
+      "definition": "Real post-launch user demographics differ from the historical CV pool.",
+      "relevance": "Cross-validation measures *in-domain* performance only, NOT future distribution robustness."
+    }
+  ],
+  "studioMode": "tradeoffs",
+  "formulas": [
+    {
+      "name": "Wall-Clock Compute Explosion",
+      "equation": "T_total ≈ ( K_folds * N_grid_points * T_fit ) / N_workers",
+      "notes": "With 100 grid configs × 10 folds = 1,000 full fits!"
+    },
+    {
+      "name": "Temporal Causality Rule",
+      "equation": "max(timestamp(Train_k))  <  min(timestamp(Val_k))   for all folds k",
+      "notes": "Must hold strictly across every time-series validation split!"
+    },
+    {
+      "name": "Group Disjointness Condition",
+      "equation": "Groups(Train_k) ∩ Groups(Val_k) = ∅   for all folds k",
+      "notes": "Enforced automatically by `GroupKFold` / `StratifiedGroupKFold`."
+    },
+    {
+      "name": "Correlated Fold Variance Bound (Nadeau-Bengio)",
+      "equation": "Var(CV_mean) ≈ (1/K + n_val/n_train) * sigma_fold^2",
+      "notes": "Because training folds overlap (`~75%–89%`), standard `Std/sqrt(K)` slightly underestimates true variance!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Mumbai Energy Demand Forecasting",
+      "title": "96% Random KFold Collapsed to 71% Walk-Forward",
+      "detail": "Hourly power grids auto-correlate strongly minute-by-minute; random KFold predicted 2:00 PM linearly between 1:00 PM & 3:00 PM! `TimeSeriesSplit` uncovered true 71% forecast error."
+    },
+    {
+      "location": "Kolkata Voice Biometrics (`40 Speakers, 600 Clips`)",
+      "title": "Random CV Tested Speaker Voice Instead of Stress",
+      "detail": "Model passed 94% on plain 5-Fold by memorizing 40 speakers' timbre; switching to `GroupKFold(speaker_id)` exposed true 63% unseen-speaker score."
+    },
+    {
+      "location": "Cloud LLM Fine-Tuning Budget",
+      "title": "Single Held-Out Dev Replaced Unaffordable 5-Fold",
+      "detail": "Training a 7B parameter model 5x for CV cost Rs 1,80,000 in GPU rent; at 800,000 samples, a single clean 3,000-row Dev slice evaluated in minutes cleanly."
+    },
+    {
+      "location": "Hospital Discharge Leakage Postmortem",
+      "title": "Every CV Fold Fooled Equally by `HospitalBillingTotal`",
+      "detail": "Lengthy complicated stays produced higher bills AFTER complication onset; K-Fold CV stayed 95% confident everywhere because billing leaked inside CSV upstream!"
+    }
+  ],
+  "pitfalls": [
+    "Assuming 'Cross-Validation Passed = Zero Leakage Guaranteed' (`false against upstream target columns & time-series!`).",
+    "Running `GridSearchCV(K=10)` over 500 combos on slow RBF SVMs or large Boosted ensembles without Randomized/Halving search.",
+    "Underestimating CV confidence width by dividing `Std` by `sqrt(K)` ignoring `(K-1)` fold correlation.",
+    "Forgetting spatial/group dependencies in geographic/satellite tiles (`neighboring pixels overlap!`)."
+  ],
+  "bestPractices": [
+    "Match CV protocol strictly to data-generation topology (`Time -> TimeSeriesSplit`, `Repeated Entities -> GroupKFold`, `Spatial Tiles -> Spatial Block CV`).",
+    "Swap slow exhaustive `GridSearchCV` for `RandomizedSearchCV` / `HalvingGridSearchCV` (`or K=3/5`) on heavy learners.",
+    "Keep an outer sealed **Final Test Holdout** (`or chronological out-of-time test quarter`) AFTER finishing CV tuning.",
+    "Check domain timestamp alignment & target-proxy columns manually BEFORE trusting ANY CV number!"
+  ],
+  "hintPrompt": "Inside the Scenario Inspector below, test all 4 tricky production settings (`Time-Series`, `Patient Groups`, `10M Rows`, `2% Fraud`) to verify why naive random K-Fold breaks!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Why does 5-Fold CV (`shuffle=True`) score 96% predicting tomorrow's hourly rainfall using sensor time series, yet live deployment drops to 69%?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Shuffled folds leak adjacent future hours (`t+1`) directly into training folds predicting `t` (`Look-Ahead Leakage`)! Use `TimeSeriesSplit` instead."
+        },
+        {
+          "label": "B",
+          "text": "Because 5 folds is too small; switching to 20 shuffled folds fixes live forecasting."
+        },
+        {
+          "label": "C",
+          "text": "Because rain sensors only run inside `StratifiedKFold`."
+        },
+        {
+          "label": "D",
+          "text": "Because random forests cannot handle float temperatures."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Adjacent timestamps correlate strongly—random splitting lets models interpolate between future and past instead of forecasting ahead."
+    },
+    {
+      "id": 2,
+      "scenario": "If a dataset already contains a future-leaking column (`Total_Late_Fees_Charged` predicting Loan Default), what will 10-Fold Stratified CV report?",
+      "options": [
+        {
+          "label": "A",
+          "text": "10-Fold CV will catch the leaky column automatically and drop it."
+        },
+        {
+          "label": "B",
+          "text": "Every fold sits inside the same corrupted CSV—so all 10 folds report deceptively high 98% accuracy cleanly!"
+        },
+        {
+          "label": "C",
+          "text": "Accuracy collapses to 0% inside Fold 10 only."
+        },
+        {
+          "label": "D",
+          "text": "`GridSearchCV` raises a `TargetLeakageError`."
+        }
+      ],
+      "correct": "B",
+      "explanation": "CV tests split generalization within existing columns; auditing column validity at decision time remains human responsibility."
+    }
+  ],
+  "labFileName": "limitations_of_cross_validation_lab.py",
+  "teacherNote": "Cross-Validation is a precision power tool, NOT magic autopilot! Before running `cross_val_score`, always check three traps: Time order, Repeated IDs, and Upstream Target Leaks."
 };
 
-export default Topic7;
+export default function Topic7() {
+  return (
+    <ValidationTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

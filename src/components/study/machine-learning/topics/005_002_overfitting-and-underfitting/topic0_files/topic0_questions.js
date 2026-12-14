@@ -1,280 +1,227 @@
-/**
- * Topic 0: Model complexity
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #1)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
+    "id": "ou-t0-q1",
+    "question": "Define model complexity simply in supervised Machine Learning.",
+    "shortAnswer": "Representational flexibility (effective degrees of freedom) of a model family—determining how intricate or curved its learned patterns can get.",
+    "explanation": "Governs the Bias-Variance tradeoff directly.",
+    "hint": "Flexibility to curve/split.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #2)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
+    "id": "ou-t0-q2",
+    "question": "Which direction moves KNN complexity HIGHER: changing `k` from `15 -> 3` OR `3 -> 15`?",
+    "shortAnswer": "`15 -> 3`! Smaller `k` gives sharper jagged boundaries (`k=1` reaches maximum variance complexity).",
+    "explanation": "KNN effective degrees of freedom scale like `N / k`.",
+    "hint": "Smaller `k` = sharper curve.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #3)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
+    "id": "ou-t0-q3",
+    "question": "Which direction increases complexity in `LogisticRegression(C=...)` vs `Ridge(alpha=...)`?",
+    "shortAnswer": "In `LogisticRegression/SVC`, LARGER `C` increases complexity (`less regularization`); in `Ridge/Lasso`, SMALLER `alpha` increases complexity!",
+    "explanation": "Watch inverse parameterization carefully (`C = 1 / alpha`).",
+    "hint": "`C` up = wild; `alpha` up = smooth.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #4)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
+    "id": "ou-t0-q4",
+    "question": "Why does `PolynomialFeatures(degree=4)` across 10 input variables explode parameter count so rapidly?",
+    "shortAnswer": "Includes all cross-product interactions up to power 4 (`C(10 + 4, 4) = 1,001` columns from just 10 inputs!).",
+    "explanation": "Interaction terms multiply fast cleanly in `d` dimensions.",
+    "hint": "Combinatorial `C(d+deg, deg)`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #5)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
+    "id": "ou-t0-q5",
+    "question": "Why can raw trainable parameter count misleadingly overstate *effective* complexity in Ridge/Neural Net models?",
+    "shortAnswer": "Heavy L2 weight decay (`or early stopping`) keeps thousands of weights small/coupled, reducing effective degrees of freedom (`trace(H)`).",
+    "explanation": "Distinguish raw count vs constrained effective capacity.",
+    "hint": "Shrinkage tames extra weights.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #6)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
+    "id": "ou-t0-q6",
+    "question": "What happens visually to training error vs testing error as complexity rises steadily from `0 -> infinity`?",
+    "shortAnswer": "Training error monotonically drops toward 0, while Testing error forms a U-curve—falling to a sweet minimum and then climbing upward.",
+    "explanation": "Classic complexity tradeoff diagram.",
+    "hint": "Train down; Test U-curve.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #7)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
+    "id": "ou-t0-q7",
+    "question": "What is Effective Degrees of Freedom `df(lam)` in Ridge Regression when `lam = 0` vs `lam -> infinity`?",
+    "shortAnswer": "`p` (total number of independent features) when `lam = 0`, shrinking monotonically toward `0` as `lam -> infinity`.",
+    "explanation": "Continuous smooth capacity dial!",
+    "hint": "`p` down to `0`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #8)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
+    "id": "ou-t0-q8",
+    "question": "Compare Decision Tree complexity parameters: `max_depth=4` vs `max_leaf_nodes=12`.",
+    "shortAnswer": "Both limit partition count (`<= 16` vs exact `<= 12` best-first high-gain leaves), cleanly capping tree flexibility.",
+    "explanation": "Prevent micro-leaf noise memorization.",
+    "hint": "Both cap terminal boxes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #9)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q9",
+    "question": "In RBF Kernel SVM (`SVC(kernel='rbf', gamma=...)`), what happens as `gamma` jumps from `0.01` to `50`?",
+    "shortAnswer": "Gaussian influence radius shrinks razor-tight around individual training examples (`complexity explodes -> tight overfit islands!`).",
+    "explanation": "Huge `gamma` creates high-variance islands around every row.",
+    "hint": "High `gamma` = narrow spiky blobs.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #10)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Model complexity (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q10",
+    "question": "When can you safely adopt higher model complexity (`say depth 7 vs depth 3` or deep CNNs)?",
+    "shortAnswer": "When underlying patterns genuinely require nonlinear depth AND labeled `N_train` is large enough (`many rows per leaf/weight`) to resist noise variance!",
+    "explanation": "Sample volume governs safe capacity ceiling.",
+    "hint": "Need big clean N.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #11)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q11",
+    "question": "Why does `k=1` Nearest Neighbor train in virtually `0` operations yet count as maximum complexity?",
+    "shortAnswer": "Lazy lookup stores every single training vector as a boundary generator (`effective df = N`, jagged Voronoi cells around every row).",
+    "explanation": "High non-parametric memorization power.",
+    "hint": "Memorizes all points.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #12)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q12",
+    "question": "What does VC Dimension intuitively measure regarding model complexity?",
+    "shortAnswer": "Maximum set size `h` of points that hypothesis family `H` can label arbitrarily (`shatter`) in all `2^h` binary combinations.",
+    "explanation": "Classical learning-theory capacity gauge.",
+    "hint": "Shattering power.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #13)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q13",
+    "question": "What is VC dimension of a linear hyperplane classifier in `R^d` (`2D line: d=2 -> VC=3`)?",
+    "shortAnswer": "`d + 1` (e.g. a 2D straight line can shatter 3 non-collinear points, never 4 XOR points!).",
+    "explanation": "Classic textbook benchmark (`line cannot solve XOR`).",
+    "hint": "`d + 1`.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #14)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q14",
+    "question": "If a tree splits a pure 2D XOR checkerboard perfectly, why does `max_depth=1` stump fail?",
+    "shortAnswer": "One axis split has insufficient complexity—XOR requires at least depth `2` (`3` regions / `4` leaves) to separate opposite corners.",
+    "explanation": "Minimum structural complexity required per interaction depth.",
+    "hint": "XOR needs depth >= 2.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #15)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q15",
+    "question": "Notice: adding 100 irrelevant columns (`zero relation to y`) to linear regression shifts Model Complexity how?",
+    "shortAnswer": "Adds `+100` unregularized degrees of freedom ready to memorize accidental target fluctuations, inflating variance!",
+    "explanation": "Feature dimensionality directly scales hypothesis complexity.",
+    "hint": "Extra columns add df.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #16)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q16",
+    "question": "How does `validation_curve(est, X, y, param_name=..., cv=5)` reveal complexity visually?",
+    "shortAnswer": "Plots Train CV Score and Validation CV Score smoothly across swept complexity values (`degree`, `max_depth`, `C`, `gamma`), exposing the sweet spot peak!",
+    "explanation": "Standard diagnostic plot for tuning 1 complexity knob.",
+    "hint": "`validation_curve` chart.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #17)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q17",
+    "question": "Why should model complexity NEVER be selected solely using `Adjusted R2` or AIC on unverified tree/NN ensembles?",
+    "shortAnswer": "AIC/Adjusted R2 formulas rely on crisp linear parameter counts `p`, failing on nonlinear adaptive trees/deep nets where Empirical Cross-Validation measures true effective capacity!",
+    "explanation": "CV generalizes to ANY complexity family safely.",
+    "hint": "CV handles non-linear bounds.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #18)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q18",
+    "question": "What does **Parsimony (Occam's Razor)** advise when `Complexity 3` (`CV=88.1%`) ties `Complexity 7` (`CV=88.3%`)?",
+    "shortAnswer": "Pick `Complexity 3`—dramatically fewer noise degrees of freedom, lower variance, faster scoring, and transparent interpretability.",
+    "explanation": "Simpler hypothesis preferred inside noise margins.",
+    "hint": "Simpler wins statistical ties.",
+    "level": "Intermediate",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #19)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q19",
+    "question": "How does **Bagging / Random Forest** affect complexity vs variance (`100` deep unpruned trees)?",
+    "shortAnswer": "Each individual tree keeps full complexity (`low bias`), while averaging `100` bootstrap versions smoothly dampens variance!",
+    "explanation": "Ensembles decouple high capacity from catastrophic variance!",
+    "hint": "Deep + averaged = safe flexibility.",
+    "level": "Advanced",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #20)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q20",
+    "question": "What complexity change occurs when dropping from `PolynomialFeatures(5)` with zero penalty to `Lasso(alpha=0.2)` on those 5 terms?",
+    "shortAnswer": "L1 Lasso zeroes out redundant higher-order powers cleanly (`sparse automated complexity reduction`!).",
+    "explanation": "Feature selection built inside shrinkage.",
+    "hint": "L1 prunes inactive terms.",
+    "level": "Advanced",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #21)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q21",
+    "question": "Can boosting (`GradientBoosting`) overfit if `n_estimators` (`tree count`) climbs from `50` to `5,000` cleanly?",
+    "shortAnswer": "YES—unlike Random Forest bagging, sequential boosting steadily increases additive complexity per step, memorizing residuals unless tuned via early stopping/learning rate!",
+    "explanation": "Key complexity contrast: RF stabilizes, Boosting keeps fitting!",
+    "hint": "Boosting complexity grows with trees.",
+    "level": "Advanced",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #22)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Model complexity (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q22",
+    "question": "In Python lab above, why did `||w||` (`L2 weight norm`) explode (`from ~1 to huge thousands`) on `Degree 9` with `N=28` points?",
+    "shortAnswer": "High-degree polynomial terms cancel oppositely near boundary endpoints using giant alternating `+/-` weights (`classic ill-conditioning overfit`).",
+    "explanation": "Exploding weights scream excess unregularized complexity!",
+    "hint": "Giant alternating coefficients.",
+    "level": "Advanced",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #23)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model complexity (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q23",
+    "question": "What does `Early Stopping` control in iterative optimizers (`Neural Nets / SGD / GBDT`)?",
+    "shortAnswer": "Acts directly as an **effective complexity dial**—fewer iterations = simpler smooth weights; excess epochs = memorizing outliers!",
+    "explanation": "Training time equals capacity.",
+    "hint": "Epochs control complexity.",
+    "level": "Advanced",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #24)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model complexity (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q24",
+    "question": "Does Z-score standardization change linear model complexity directly?",
+    "shortAnswer": "No change for unregularized OLS (`invariant scaling`), yet ESSENTIAL before L1/L2 penalized models so complexity shrinkage applies fairly across features!",
+    "explanation": "Penalized complexity requires uniform units.",
+    "hint": "Normalize before L1/L2!",
+    "level": "Advanced",
+    "codeExample": "# Model Complexity"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #25)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model complexity (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #26)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model complexity (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #27)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model complexity (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #28)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model complexity (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #29)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model complexity (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Model complexity: What is a critical conceptual principle of Model complexity (Concept #30)?",
-    "shortAnswer": "Essential principle of Model complexity covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Model complexity (Overfitting and Underfitting), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Model complexity operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Model complexity (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t0-q25",
+    "question": "One-line principle of Model Complexity?",
+    "shortAnswer": "Scale hypothesis capacity (`depth, degree, alpha, k`) strictly with Validation/CV evidence so capacity matches true signal without bending to noise.",
+    "explanation": "Central knob of supervised ML.",
+    "hint": "Match capacity to signal.",
+    "level": "Advanced",
+    "codeExample": "# Model Complexity"
   }
 ];
-
-export default questions;

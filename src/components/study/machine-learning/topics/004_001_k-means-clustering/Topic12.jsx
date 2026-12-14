@@ -1,299 +1,248 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic12_files/cluster_interpretation_lab.py?raw";
 import noteText from "./topic12_files/topic12_note.txt?raw";
 import questions from "./topic12_files/topic12_questions.js";
 
-const Topic12 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 12
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Cluster interpretation
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Cluster interpretation within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Cluster interpretation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, cluster interpretation establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Cluster interpretation Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented cluster interpretation models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed cluster interpretation pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied cluster interpretation algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered cluster interpretation classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Cluster interpretation
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Cluster interpretation
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="cluster_interpretation_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Cluster interpretation — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Cluster interpretation"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 12 Note"
-          downloadFileName="topic12_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Cluster interpretation in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 12,
+  "title": "Cluster interpretation",
+  "badgeCategory": "Human Insights • Reverse-Scaling Centroids, Naming Personas & Profiling",
+  "heroSummary": "Clustering only delivers real business or educational value once raw integer labels (`Cluster 0, 1, 2`) are translated back into original human scales via `inverse_transform`, audited across feature averages & spreads, named cleanly as actionable personas, and verified via held-out validation.",
+  "kpis": [
+    {
+      "label": "Key Code Step",
+      "value": "scaler.inverse_transform()",
+      "sub": "Z-scores -> Rupees/Marks"
+    },
+    {
+      "label": "Profile Audit",
+      "value": "Mean, Median, Size %",
+      "sub": "Detect outliers/empty skew"
+    },
+    {
+      "label": "Persona Output",
+      "value": "Actionable Naming",
+      "sub": "'VIP Frequent', 'At-Risk'..."
+    },
+    {
+      "label": "Feature Lift",
+      "value": "Relative Index vs Global",
+      "sub": "Cluster Mean / Global Mean"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Cluster Interpretation?",
+      "body": "Cluster Interpretation translates abstract mathematical prototypes (`Cluster 0: [-0.85, +1.42]`) into domain-clear behavioral narratives—unscaling centroids back into original units (`[Spend ₹1,800, Visits 12/mo]`), checking cluster sizes, and auditing non-clustering attributes (`Age, City, Churn`)."
+    },
+    {
+      "heading": "Why Do Clustering Projects Fail Without Thoughtful Interpretation?",
+      "body": "Showing a Kolkata CEO `'Cluster 0 = [-0.9, +1.2]'` creates zero revenue! Even worse, mistaking standardized Z-scores or unshuffled cluster IDs (`0` vs `1`) leads marketing teams to mail luxury ₹50k coupons straight to Budget students!"
+    },
+    {
+      "heading": "How Do Analysts Profile Discovered Clusters Systematically?",
+      "body": "1) Unscale centroids via `scaler.inverse_transform()` AND check `groupby('Cluster').median()` (guarding skew). 2) Compute **Relative Feature Lift (`Cluster Mean / Overall Mean`)** highlighting what differentiates each group cleanly (`e.g. Visits 2.6× avg!`). 3) Cross-tabulate external domain attributes (`Churned %, Preferred Category`). 4) Assign memorable descriptive persona names!"
+    },
+    {
+      "heading": "When Do Cluster Profiles Reveal Missing Feature Cleaning or Wrong K?",
+      "body": "If Cluster 2 prints `n = 2 customers (0.1%)` with average bill `₹8,40,000` (`outlier island`) OR two clusters show nearly identical unscaled feature averages (`diff < 5%`), reduce K or clean extreme anomalies immediately!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🏷️",
+      "title": "Naming Unlabeled Crates After Opening Them",
+      "text": "K-Means seals items neatly into Box #0, Box #1, Box #2. Interpretation opens each crate, averages the tags inside (`Spend, Visits, Churn`), and writes crisp labels: `'Loyal VIPs'`, `'Window Shoppers'`, `'Dormant Rare'`!"
+    },
+    {
+      "icon": "📊",
+      "title": "Relative Lift Bar Chart (`1.0×` = Average Baseline)",
+      "text": "Saying Cluster 1 visits `11/mo` gets way sharper when you compute **Relative Lift `11 / 4.2 = 2.62×` above store average!**"
+    },
+    {
+      "icon": "🌳",
+      "title": "Fit a Shallow Decision Tree (`max_depth=3`) to Explain Clusters!",
+      "text": "Bonus pro trick: fit a tiny Decision Tree predicting `km.labels_` from unscaled features—giving instant plain-English IF-ELSE rules explaining every cluster boundary!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Cluster ID",
+      "Share %",
+      "Avg Spend (₹)",
+      "Avg Visits/Mo",
+      "Churn Rate (External Check)",
+      "Named Persona & Action"
+    ],
+    "rows": [
+      [
+        "Cluster 0",
+        "45% (450)",
+        "₹1,800 (0.3×)",
+        "2.0 (0.4×)",
+        "38% High Churn",
+        "`Budget Occasional`: Entry-tier discount SMS"
+      ],
+      [
+        "Cluster 1",
+        "30% (300)",
+        "₹14,500 (2.1×)",
+        "11.0 (2.4×)",
+        "4% Ultra Loyal",
+        "`Core VIP Champions`: Early festive access + loyalty"
+      ],
+      [
+        "Cluster 2",
+        "25% (250)",
+        "₹21,000 (3.0×)",
+        "1.5 (0.3×)",
+        "22% Moderate",
+        "`Big-Ticket Rare Buyers`: Festive big-appliance alerts"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Cluster Persona",
+      "definition": "Human-friendly behavioral name summarizing a cluster's distinctive centroid signature.",
+      "relevance": "Enables marketing, faculty, and ops teams to act on findings."
+    },
+    {
+      "term": "Feature Lift Index",
+      "definition": "`Cluster Mean_j / Global Mean_j` showing proportional strength above (`>1.2×`) or below (`<0.8×`) overall average.",
+      "relevance": "Spotlights key distinguishing traits across differing feature scales."
+    },
+    {
+      "term": "Post-Hoc Surrogate Decision Tree",
+      "definition": "Fitting a shallow (`max_depth=3`) Decision Tree `X -> km.labels_` to extract explicit human-readable boundary thresholds.",
+      "relevance": "Turns geometric Voronoi planes into plain `IF Spend > 9500 AND Visits > 6` rules!"
+    },
+    {
+      "term": "External Profiling Variables",
+      "definition": "Held-out descriptive columns NOT used in distance clustering (`e.g. City, Churn, Device`), cross-tabulated per cluster afterward.",
+      "relevance": "Validates real behavioral coherence independently!"
+    }
+  ],
+  "studioMode": "worked",
+  "formulas": [
+    {
+      "name": "Unscaled Centroid Recovery",
+      "equation": "Center_orig[k, j] = ( Center_Z[k, j] · σ_j ) + μ_j",
+      "notes": "Performed automatically by `scaler.inverse_transform(km.cluster_centers_)`."
+    },
+    {
+      "name": "Relative Lift Index",
+      "equation": "Lift(k, j) = Mean_cluster(k, j) / Mean_global(j)",
+      "notes": "Example: `Lift > 1.50` highlights standout strengths of Cluster `k` cleanly."
+    },
+    {
+      "name": "Snake Plot (Standardized Comparison)",
+      "equation": "Plot Z-score centroid profiles `(Center_Z[k, 1..d])` across features cleanly on one line chart!",
+      "notes": "Shows visually where clusters cross and separate across all d attributes at once."
+    },
+    {
+      "name": "Minimum Viable Cluster Count Guard",
+      "equation": "Check  |C_k| / N  ≥  0.05  (avoid tiny <2–5% noise islands unless anomaly triage!)",
+      "notes": "Ensures every cluster justifies dedicated operational campaigns."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata E-Commerce Strategy",
+      "title": "Distinguishing Cluster 1 vs Cluster 2 Via Visits Lift",
+      "detail": "Both Cluster 1 (`₹14.5k`) and Cluster 2 (`₹21.0k`) spent heavily—checking Visits (`11.0/mo` vs `1.5/mo`) separated `'Daily Loyalists'` from `'One-Time Appliance Shoppers'` cleanly!"
+    },
+    {
+      "location": "Barrackpore Tuition Mentorship",
+      "title": "Surrogate Decision Tree Explains Student Clusters to Parents",
+      "detail": "Training `DecisionTreeClassifier(max_depth=2)` on K-Means student labels gave clear rules (`Attendance < 65%` & `Mock < 55%` -> Foundation Group) parents immediately understood."
+    },
+    {
+      "location": "Shyamnagar Retail Promotion Test",
+      "title": "External Churn Validation Across Segments",
+      "detail": "Even though `Churn_Flag` was withheld from clustering, Cluster 0 showed `38%` churn vs Cluster 1 `4%`—confirming clusters captured real retention drivers!"
+    },
+    {
+      "location": "Ichapur Supermarket Audit",
+      "title": "Spotting Fake 2-Member Cluster via Cluster Size Table",
+      "detail": "Cluster 3 contained just 2 extreme wholesale bulk accounts (`0.2%` share); cleaning wholesale accounts restored clean 3-tier retail groups."
+    }
+  ],
+  "pitfalls": [
+    "Naming clusters using raw Z-scores (`'-0.85'`) directly instead of inverse-transformed original Rupees/Scores!",
+    "Checking ONLY Mean per cluster on right-skewed income data (`check Median alongside Mean so 1 outlier doesn't skew persona naming!`).",
+    "Forgetting that Cluster `'0'` changes ID arbitrarily (`could become '2'`) whenever training data updates—identify clusters dynamically by centroid rule (`argmax Spend`), NEVER hardcode `'if label == 0 -> VIP'` blindly across re-fits!",
+    "Ignoring tiny 1–2 point clusters when reporting segment shares."
+  ],
+  "bestPractices": [
+    "Always build a neat **Cluster Summary Card** showing: `Size (%)`, `Mean & Median (original units)`, `Lift vs Global Avg`, and `Persona Name + Recommended Action`.",
+    "Render a **Snake Plot** (`standardized Z-score line profiles`) alongside **Original-Unit Tables**.",
+    "Fit a shallow **Surrogate Decision Tree (`max_depth=3`)** to translate K-Means clusters into transparent `IF-THEN` business rules.",
+    "Assign persona tags programmatically by centroid sorting (`e.g. rank clusters by inverse_transform Spend`) before automating production pipelines!"
+  ],
+  "hintPrompt": "Watch out for production automation bugs: if tonight's nightly retrain of `KMeans(3)` swaps `'Cluster 0'` (`VIP`) with `'Cluster 2'` (`Budget`), how do you prevent your marketing server from accidentally sending VIP coupons to Budget users?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Cluster 2 has `Mean Spend = ₹18,000` (Global avg `₹6,000`) and `Mean Visits = 1.2/mo` (Global avg `4.0/mo`). State the Relative Lift Indices cleanly and pick the best persona!",
+      "options": [
+        {
+          "label": "A",
+          "text": "Spend Lift = `3.0×`, Visits Lift = `0.3×` -> `'Big-Ticket Infrequent Buyers'`!"
+        },
+        {
+          "label": "B",
+          "text": "Spend Lift = `0.33×` -> `'Budget Shoppers'`"
+        },
+        {
+          "label": "C",
+          "text": "Visits Lift = `3.3×` -> `'Frequent Impulse Buyers'`"
+        },
+        {
+          "label": "D",
+          "text": "Random label"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Lift = Cluster / Global -> `18000/6000 = 3.0×` Spend, `1.2/4.0 = 0.30×` Visits -> Big-Ticket Rare Buyers!"
+    },
+    {
+      "id": 2,
+      "scenario": "Which clever interpretability technique converts opaque Voronoi distance clusters into crisp plain-English rules like `'IF Practice_Hrs < 3.0 AND Score < 55 -> Needs Foundation Support'`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Train a shallow **Surrogate Decision Tree** (`max_depth=2..3`) predicting `km.labels_` from unscaled features!"
+        },
+        {
+          "label": "B",
+          "text": "Compute WCSS / N"
+        },
+        {
+          "label": "C",
+          "text": "Double `max_iter` to 600"
+        },
+        {
+          "label": "D",
+          "text": "Inspect raw Euclidean distances"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Decision trees extract human-readable axis-aligned rules mimicking cluster partitions cleanly."
+    }
+  ],
+  "labFileName": "cluster_interpretation_lab.py",
+  "teacherNote": "Share that clever **Nearest Real Customer (`Medoid Prototype`)** presentation trick with Tuhina: instead of showing virtual decimals `'2.3 visits'`, pull the closest real customer to `μ_k` so clients immediately picture a real person!"
 };
+
+const Topic12 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic12;

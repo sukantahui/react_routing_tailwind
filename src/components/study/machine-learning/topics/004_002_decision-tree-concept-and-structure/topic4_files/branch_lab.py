@@ -1,77 +1,44 @@
-"""
-=============================================================================
-TOPIC 4: BRANCH
-Module: Decision Tree Concept and Structure (Slug: 004_002_decision-tree-concept-and-structure)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Branch.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Demonstrating Branch Flow Conservation, Edge Count Identity (E = V - 1) & No-Gap Complement Rules
+def count_tree_stats(node):
+    if "leaf" in node:
+        return {"nodes": 1, "edges": 0, "leaves": 1, "splits": 0}
+    left = count_tree_stats(node["true_branch"])
+    right = count_tree_stats(node["false_branch"])
+    return {
+        "nodes": 1 + left["nodes"] + right["nodes"],
+        "edges": 2 + left["edges"] + right["edges"],
+        "leaves": left["leaves"] + right["leaves"],
+        "splits": 1 + left["splits"] + right["splits"],
+    }
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic4LabEngine:
-    """
-    Simulation engine for Branch in Decision Tree Concept and Structure.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Branch",
-            "module": "Decision Tree Concept and Structure",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("BRANCH")
-    print("Module: Decision Tree Concept and Structure")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+sample_tree = {
+    "feat": "Attendance", "t": 75,
+    "true_branch": {
+        "feat": "MockScore", "t": 50,
+        "true_branch": {"leaf": "PASS"},
+        "false_branch": {
+            "feat": "Labs", "t": 6,
+            "true_branch": {"leaf": "PASS"},
+            "false_branch": {"leaf": "FAIL"},
+        },
+    },
+    "false_branch": {"leaf": "FAIL"},
+}
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 78)
+    print("TOPIC 4 LAB: BRANCH FLOW CONSERVATION & GRAPH EDGE LAWS")
+    print("=" * 78)
+    st = count_tree_stats(sample_tree)
+    print(f"Nodes V={st['nodes']} | Edges E={st['edges']} (Verify E == V - 1: {st['edges'] == st['nodes'] - 1})")
+    print(f"Splits={st['splits']} | Leaves={st['leaves']} (Verify Leaves == Splits + 1: {st['leaves'] == st['splits'] + 1})")
+
+    # Test flow conservation across 40 records at Root threshold Att >= 75
+    att = np.concatenate([np.linspace(45, 74, 11), np.linspace(75, 98, 29)])
+    go_true = att >= 75.0
+    go_false = att < 75.0
+    print(f"\nFlow Conservation at Root (N={len(att)}): True={go_true.sum()}, False={go_false.sum()}, Overlap={(go_true & go_false).sum()}")
+    print("=" * 78)
+

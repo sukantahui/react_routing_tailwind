@@ -1,77 +1,70 @@
-"""
-=============================================================================
-TOPIC 13: WORKED EXAMPLE 1: CUSTOMER SEGMENTATION
-Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: Customer segmentation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+def standardize(X):
+    mu, sd = X.mean(axis=0), X.std(axis=0)
+    return (X - mu) / sd, mu, sd
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def fit_kmeans(X, k, n_init=20, seed=42):
+    rng = np.random.default_rng(seed)
+    best_inertia, best_labels, best_centers = np.inf, None, None
+    for _ in range(n_init):
+        # k-means++ seeding
+        idx0 = int(rng.integers(0, len(X)))
+        centers = [X[idx0].copy()]
+        for _ in range(1, k):
+            d2 = np.min([np.sum((X - c)**2, axis=1) for c in centers], axis=0)
+            probs = d2 / d2.sum()
+            centers.append(X[int(rng.choice(len(X), p=probs))].copy())
+        centers = np.array(centers)
+        labels = None
+        for _ in range(100):
+            dists = np.sum((X[:, None, :] - centers[None, :, :])**2, axis=2)
+            new_labels = np.argmin(dists, axis=1)
+            if labels is not None and np.array_equal(new_labels, labels):
+                break
+            labels = new_labels
+            for c in range(k):
+                if np.any(labels == c):
+                    centers[c] = X[labels == c].mean(axis=0)
+        inertia = float(np.sum((X - centers[labels])**2))
+        if inertia < best_inertia:
+            best_inertia, best_labels, best_centers = inertia, labels, centers
+    return best_labels, best_centers, best_inertia
 
-class Topic13LabEngine:
-    """
-    Simulation engine for Worked Example 1: Customer segmentation in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def silhouette_score_np(X, labels):
+    D = np.sqrt(np.sum((X[:, None, :] - X[None, :, :])**2, axis=2))
+    scores = []
+    uniq = np.unique(labels)
+    for i in range(len(X)):
+        same = labels == labels[i]
+        a = D[i, same].sum() / (same.sum() - 1) if same.sum() > 1 else 0.0
+        b = min(D[i, labels == c].mean() for c in uniq if c != labels[i])
+        scores.append((b - a) / max(a, b) if max(a, b) > 0 else 0.0)
+    return float(np.mean(scores))
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: Customer segmentation",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# Simulated Barrackpore Retail Customers: [MonthlySpend_INR, MonthlyVisits]
+X = np.array([
+    [1500, 1], [1800, 2], [2100, 3], [1600, 2], [2000, 2],
+    [13800, 10], [14500, 11], [15200, 12], [14100, 11], [14900, 11],
+    [21500, 1], [22500, 2], [21000, 1], [23000, 2], [22000, 1.5],
+], dtype=float)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 13)")
-    print("WORKED EXAMPLE 1: CUSTOMER SEGMENTATION")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic13LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+X_scaled, mu, sd = standardize(X)
 
-if __name__ == "__main__":
-    run_laboratory()
+print("=== Sweep K=2..5 ===")
+for k in range(2, 6):
+    lbs, _, wcss = fit_kmeans(X_scaled, k)
+    sil = silhouette_score_np(X_scaled, lbs)
+    print(f"K={k} -> WCSS={wcss:.3f}, Silhouette={sil:.3f}")
+
+labels, centers_s, _ = fit_kmeans(X_scaled, 3)
+centers_raw = centers_s * sd + mu
+
+print("\n=== Recovered Customer Centroids (Original Scale) ===")
+order = np.argsort(centers_raw[:, 0])
+names = ["Budget Occasional", "VIP Frequent", "Big-Ticket Rare"]
+for rank, cid in enumerate(order):
+    spend, visits = centers_raw[cid]
+    count = int(np.sum(labels == cid))
+    print(f"Cluster {cid} ({names[rank]}): Spend=Rs {spend:,.0f}, Visits={visits:.1f}/mo (n={count})")
+

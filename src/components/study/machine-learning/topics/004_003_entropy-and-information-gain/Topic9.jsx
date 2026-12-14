@@ -1,299 +1,244 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import EntropyTopicShell from "../../entropy/EntropyTopicShell";
 import labCode from "./topic9_files/worked_example_2_information_gain_for_a_feature_lab.py?raw";
 import noteText from "./topic9_files/topic9_note.txt?raw";
 import questions from "./topic9_files/topic9_questions.js";
 
-const Topic9 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Entropy and Information Gain • Topic 9
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 2: Information gain for a feature
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 2: Information gain for a feature within the comprehensive framework of Entropy and Information Gain. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 2: Information gain for a feature
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Entropy and Information Gain, worked example 2: information gain for a feature establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 2: Information gain for a feature Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 2: information gain for a feature models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 2: information gain for a feature pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 2: information gain for a feature algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 2: information gain for a feature classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 2: Information gain for a feature
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 2: Information gain for a feature
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_2_information_gain_for_a_feature_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 2: Information gain for a feature — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 2: Information gain for a feature"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 9 Note"
-          downloadFileName="topic9_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 2: Information gain for a feature in Entropy and Information Gain is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 9,
+  "title": "Worked Example 2: Information gain for a feature",
+  "badgeCategory": "Worked Case Study 2 • Computing Feature IG Step-by-Step",
+  "heroSummary": "Taking our exact `N=10 [6 PASS, 4 FAIL]` (`H = 0.9710`) cohort from Worked Ex 1, trace Information Gain completely on two candidate features: perfect threshold `Attendance >= 75%` (`+0.9710` max Gain) vs partial predictor `StudyHours >= 4.0` (`+0.4200` Gain)!",
+  "kpis": [
+    {
+      "label": "Parent H(S)",
+      "value": "0.9710 bits",
+      "sub": "From Ex 1: [6P, 4F]"
+    },
+    {
+      "label": "StudyHrs Split",
+      "value": "[2P,4F] & [4P,0F]",
+      "sub": "Weights: 6/10 & 4/10"
+    },
+    {
+      "label": "StudyHrs Weighted",
+      "value": "0.5510 bits",
+      "sub": "0.6*(0.9183) + 0.4*(0)"
+    },
+    {
+      "label": "StudyHrs Info Gain",
+      "value": "+0.4200 bits",
+      "sub": "0.9710 − 0.5510"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "Step 1: Compute Parent Entropy `H(S)` First (`Once!`).",
+      "body": "`[6 PASS, 4 FAIL]` yields `H(S) = 0.9710 bits` (`computed once for all candidate features sharing this Parent`)."
+    },
+    {
+      "heading": "Step 2: Partition Data Cleanly by Candidate Feature (`StudyHours >= 4.0` vs `Attendance >= 75%`).",
+      "body": "Under `StudyHours < 4.0`, 6 students sit (`2 PASS, 4 FAIL` -> `[2, 4]` ratio `[1, 2]`). Under `StudyHours >= 4.0`, 4 students sit (`4 PASS, 0 FAIL` -> **100% pure**!)."
+    },
+    {
+      "heading": "Step 3: Compute Child Entropies, Weight by `(n_v / 10)`, Subtract From `0.9710`!",
+      "body": "`H([2, 4]) = H([1, 2]) = -(1/3)log₂(1/3) - (2/3)log₂(2/3) = 0.9183 bits`; `H([4, 0]) = 0.000`. Weighted = `(6/10)*(0.9183) + (4/10)*(0) = 0.5510 bits`. Exact Gain = `0.9710 - 0.5510 = +0.4200 bits`!"
+    },
+    {
+      "heading": "Step 4: Compare Partial Gain (`+0.4200`) Against Ideal Split (`+0.9710`).",
+      "body": "Since `Attendance >= 75%` divides the SAME 10 students purely into `[0P, 4F]` (`0.0`) & `[6P, 0F]` (`0.0`), `IG(Attendance) = +0.9710` (`removes 100% of disorder`) easily beats `StudyHours (+0.4200)`!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "📊",
+      "title": "Paying Down an Entropy Debt (`0.9710` Bits)",
+      "text": "Start owing `0.9710` uncertainty bits! `StudyHours` pays off `+0.4200` bits (`leaving 0.5510 left to split underneath`); `Attendance` pays off ALL `0.9710` (`paid in full!`)."
+    },
+    {
+      "icon": "⚖️",
+      "title": "Half-Pure Half-Mixed Partition",
+      "text": "`StudyHours >= 4` completely solved the top 4 workers (`0.000`), leaving only 6 lower-hour learners `[2P, 4F]` needing Depth 2 sorting."
+    },
+    {
+      "icon": "🔎",
+      "title": "Ratio Shortcut on `[2 PASS, 4 FAIL]`",
+      "text": "Spotting `[2, 4] ÷ 2 = [1, 2]` gives exact `0.9183 bits` straight off standard `1/3` vs `2/3` logs!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Candidate Feature Split",
+      "Left Child `[P, F]` (`n`)",
+      "Right Child `[P, F]` (`n`)",
+      "Weighted Child `H`",
+      "Information Gain `IG`"
+    ],
+    "rows": [
+      [
+        "**Attendance >= 75%**",
+        "`[0P, 4F]` (`n=4, H=0.000`)",
+        "`[6P, 0F]` (`n=6, H=0.000`)",
+        "`0.0000 bits`",
+        "**`+0.9710 bits` (MAX!)**"
+      ],
+      [
+        "**StudyHours >= 4.0**",
+        "`[2P, 4F]` (`n=6, H=0.9183`)",
+        "`[4P, 0F]` (`n=4, H=0.000`)",
+        "`0.5510 bits`",
+        "`+0.4200 bits` (`43%` cleared)"
+      ],
+      [
+        "Noise Feature (`BirthDay`)",
+        "`[3P, 2F]` (`n=5, H=0.9710`)",
+        "`[3P, 2F]` (`n=5, H=0.9710`)",
+        "`0.9710 bits`",
+        "`0.0000 bits` (Useless!)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Relative Entropy Reduction (`IG / H(S)`)",
+      "definition": "`0.4200 / 0.9710 = 43.3%` ambiguity cleared by `StudyHours` vs `100%` cleared by `Attendance`.",
+      "relevance": "Intuitive `% uncertainty solved` KPI for reports!"
+    },
+    {
+      "term": "GCD `[2, 4] -> [1, 2]` Anchor",
+      "definition": "Two-to-one ratio ALWAYS yields `0.9183 bits` (`-(1/3)log2(1/3) - (2/3)log2(2/3)`).",
+      "relevance": "Quick exam memory value alongside `3:1 (0.811)` & `3:2 (0.971)`."
+    },
+    {
+      "term": "Remaining Residual Branch",
+      "definition": "Under `StudyHours < 4.0`, the `[2P, 4F]` branch still carries `0.9183` bits needing Depth-1 internal refinement (`Attendance` clears remaining gap!).",
+      "relevance": "Shows how multi-level trees work sequentially!"
+    },
+    {
+      "term": "Gain Conservation Check",
+      "definition": "`IG + Weighted_Child_H == Parent_H` ALWAYS holds identically (`0.4200 + 0.5510 = 0.9710`)!",
+      "relevance": "Instant subtraction accuracy verification."
+    }
+  ],
+  "studioMode": "worked",
+  "formulas": [
+    {
+      "name": "Child Entropy [2, 4] -> [1, 2]",
+      "equation": "H([2, 4]) = −(1/3)log₂(1/3) − (2/3)log₂(2/3) = 0.5283 + 0.3900 = 0.9183 bits",
+      "notes": "GCD=2 reduces `[2,4]` to `[1,2]` cleanly!"
+    },
+    {
+      "name": "Weighted Child Entropy (StudyHours)",
+      "equation": "H(S | StudyHrs) = (6/10)·(0.9183) + (4/10)·(0.0000) = 0.5510 bits",
+      "notes": "Pure right child drops away (`0 * 0.4 = 0`)."
+    },
+    {
+      "name": "Exact Feature Information Gain",
+      "equation": "IG(S, StudyHrs) = H(S) − H(S | StudyHrs) = 0.9710 − 0.5510 = +0.4200 bits",
+      "notes": "Resolves 43.3% of total initial uncertainty!"
+    },
+    {
+      "name": "Exact Accounting Balance",
+      "equation": "Removed Gain (0.4200) + Remaining Conditional H (0.5510) = Parent H (0.9710)",
+      "notes": "Check sum equals 0.9710 before moving on!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Study-Hours Audit",
+      "title": "Comparing Strong vs Partial Predictors side-by-side",
+      "detail": "While `StudyHours >= 4` guaranteed PASS cleanly (`4/4` pure), students studying `< 4 hrs` (`smart quick learners?`) mixed `2P / 4F`, leaving `+0.4200` vs Attendance's clean `+0.9710`!"
+    },
+    {
+      "location": "Shyamnagar Store Promo Split",
+      "title": "Why Zero-Entropy Children Make Gain Shoot Upward",
+      "detail": "Every time one branch hits `100%` pure (`0.000`), it drops weight out of remaining chaos completely!"
+    },
+    {
+      "location": "Kolkata FinTech Diagnostic",
+      "title": "Diagnosing Independent Noise (`BirthEven` `IG = 0.000`)",
+      "detail": "When splitting evenly `[3P, 2F]` + `[3P, 2F]`, `H(child)` stays fixed at `0.9710` yielding clean `0.000` Gain!"
+    },
+    {
+      "location": "Arithmetic Precision Check",
+      "title": "Ensuring `[4*0.9183]` Doesn't Invert Child Weights!",
+      "detail": "Wait: `[2P, 4F]` holds `6` students (`6/10 = 0.60`), NOT `4/10` (`4/10` goes to `[4P, 0F]`)! Always double check sample count sums `n = P + F`!"
+    }
+  ],
+  "pitfalls": [
+    "Mixing up child sizes (`using 4/10 instead of 6/10 for [2P, 4F]!! Always sum 2+4=6` before weighting!).",
+    "Forgetting `StudyHours` Left branch `[2, 4]` has `H = 0.9183` (`NOT 0.6/0.4 = 0.9710` — `2/6 = 1/3`, NOT `2/5`!).",
+    "Stopping after finding Weighted Entropy (`0.5510`) and reporting THAT as Information Gain instead of subtracting `0.9710 - 0.5510 = +0.4200`!!",
+    "Taking unweighted `(0.9183 + 0) / 2 = 0.4591` instead of `(6/10)*0.9183 = 0.5510`!"
+  ],
+  "bestPractices": [
+    "Write exact `(P + F = N_v)` beside EVERY child box before calculating fractions (`[2P, 4F] -> n=6`, NOT `n=5` or `n=4`!).",
+    "Verify `IG + Weighted_Child_H == Parent_H` at the very bottom line (`0.4200 + 0.5510 = 0.9710`).",
+    "Check both Gain (`bits`) AND percentage resolved (`420 / 971 ≈ 43.3%`).",
+    "Run `worked_example_2_information_gain_for_a_feature_lab.py` to trace every step in code!"
+  ],
+  "hintPrompt": "Super common trap alert: in `StudyHours < 4.0`, the child holds `[2 PASS, 4 FAIL]`. What is the denominator inside `H([2, 4])` and its weight `(n / 10)`? Sum `2 + 4 = 6` -> `H([2/6, 4/6]) = 0.9183` weighted by **`6/10`**, yielding `0.5510` -> `IG = +0.4200`!!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Parent `[6P, 4F]` (`H = 0.9710`) splits via `StudyHours >= 4` into `Left = [2P, 4F]` (`H = 0.9183`) and `Right = [4P, 0F]` (`H = 0.000`). What is exact **Information Gain**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`+0.4200 bits` (`0.9710 - [0.6*(0.9183) + 0.4*(0)] = 0.9710 - 0.5510`)"
+        },
+        {
+          "label": "B",
+          "text": "`+0.5510 bits` (`forgot to subtract from parent!`)"
+        },
+        {
+          "label": "C",
+          "text": "`+0.5119 bits` (`unweighted average mistake!`)"
+        },
+        {
+          "label": "D",
+          "text": "`+0.9710 bits`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Beware trap B (`reporting remaining child entropy`) and trap C (`forgetting 6/10 vs 4/10 weights`)."
+    },
+    {
+      "id": 2,
+      "scenario": "When can Information Gain of feature `A` on `[6P, 4F]` hit its theoretical ceiling of exact `+0.9710 bits`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Whenever EVERY child spawned by `A` becomes `100%` pure (`0.000 bits`, like `Attendance >= 75% -> [0,4] & [6,0]`)!"
+        },
+        {
+          "label": "B",
+          "text": "Whenever `A` leaves `[3P, 2F]` & `[3P, 2F]`"
+        },
+        {
+          "label": "C",
+          "text": "Whenever `N = 100`"
+        },
+        {
+          "label": "D",
+          "text": "Never possible for numeric features"
+        }
+      ],
+      "correct": "A",
+      "explanation": "All bits cleared means zero remaining conditional uncertainty (`H(S | A) == 0`)."
+    }
+  ],
+  "labFileName": "worked_example_2_information_gain_for_a_feature_lab.py",
+  "teacherNote": "Master Worked Example 2: Information gain for a feature (Worked Case Study 2 • Computing Feature IG Step-by-Step) step by step: always filter non-zero proportions cleanly before applying log2, verify population weights (N_v / N) in weighted entropy sums, double-check that removed Information Gain + remaining Child Entropy equals Parent Entropy, and execute the attached Python lab cleanly."
 };
+
+const Topic9 = () => (
+  <EntropyTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic9;

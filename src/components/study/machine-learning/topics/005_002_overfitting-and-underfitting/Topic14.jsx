@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import OverfitTopicShell from "../../overfit-underfit/OverfitTopicShell";
 import labCode from "./topic14_files/practice_problems_lab.py?raw";
 import noteText from "./topic14_files/topic14_note.txt?raw";
-import questions from "./topic14_files/topic14_questions.js";
+import { questions } from "./topic14_files/topic14_questions.js";
 
-const Topic14 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Overfitting and Underfitting • Topic 14
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Practice Problems
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Practice Problems within the comprehensive framework of Overfitting and Underfitting. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Practice Problems
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Overfitting and Underfitting, practice problems establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Practice Problems Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented practice problems models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed practice problems pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied practice problems algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered practice problems classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Practice Problems
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Practice Problems
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="practice_problems_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Practice Problems — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Practice Problems"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 14 Note"
-          downloadFileName="topic14_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Practice Problems in Overfitting and Underfitting is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 14,
+  "title": "Practice Problems",
+  "badgeCategory": "Problem Solving Drills • Diagnosing Metrics, Math & Code Bugs",
+  "heroSummary": "Sharpen exam (`BCAC701B`) and ML interview instincts across five applied Overfitting & Underfitting problems: calculating exact `Bias² + Variance + σ²` totals, computing `min_samples_leaf` structural caps, classifying broken learning curves, inverting `C` vs `alpha` penalties accurately, and auditing real Python diagnostic assertions!",
+  "kpis": [
+    {
+      "label": "Drill 1",
+      "value": "Bias² + Var + σ²",
+      "sub": "Exact numerical balance"
+    },
+    {
+      "label": "Drill 2",
+      "value": "Curve Diagnosis",
+      "sub": "Underfit / Overfit / Leak"
+    },
+    {
+      "label": "Drill 3",
+      "value": "Knob Direction",
+      "sub": "Tree, KNN, Ridge, SVM"
+    },
+    {
+      "label": "Drill 4",
+      "value": "Python Assertions",
+      "sub": "Automated verification suite"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Exact Question Patterns Appear Most Often on Overfitting & Underfitting Exams?",
+      "body": "1) Given `(Train Acc, Val Acc, Leaves)` or a learning curve -> diagnose `Bias vs Variance` and name 2 exact targeted fixes; 2) Parameter-direction questions (`what happens raising KNN k / Ridge alpha / Logistic C / CART min_samples_leaf?`); 3) Compute `Bias² + Variance + Noise` numerical sums; 4) Spot overfitting/underfitting bugs inside raw Python snippets!"
+    },
+    {
+      "heading": "Why Do Students Drop Easy Marks on Knob-Direction Questions?",
+      "body": "Because **`C`** (`Logistic/SVC`: bigger = more complex), **`alpha`/`lambda`** (`Ridge/Lasso/ccp`: bigger = simpler), and **`k`** (`KNN`: bigger = simpler!) pull in opposite directions! Drilled side-by-side tables permanently lock all four directions cleanly."
+    },
+    {
+      "heading": "How Should You Approach Every Quantitative Problem Step-by-Step?",
+      "body": "1) Check metric polarity (`Accuracy` vs `Error/RMSE`); 2) Compare against Baseline (`Dummy` / Bayes floor); 3) Read `(Train - Val)` gap (`wide = Variance; narrow & low = Bias; narrow & high = Good!`); 4) Pick strictly remedies targeting that diagnosis (`never throw random forests at high bias unless checking GBDT, never gather more identical rows for high bias!`)."
+    },
+    {
+      "heading": "When Can You Run Live Practice Verification Inside Browser Python?",
+      "body": "Open `practice_problems_lab.py` right below—it verifies Bias²/Variance sums, leaf limits, Efron optimism gap calculations, and automated diagnostic triage rules with explicit assertions!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🧭",
+      "title": "Four-Knob Cockpit Compass",
+      "text": "Know without blinking: **Overfitting (`Cut Capacity`)** = `+alpha, -C, -max_depth, +min_leaf, +KNN_k, +Dropout`; **Underfitting (`Boost Capacity`)** = exact opposite on every knob!"
+    },
+    {
+      "icon": "🧮",
+      "title": "Sanity-Check Algebra First",
+      "text": "Remember: `Total MSE = Bias² + Var + σ²` (square Bias first!), `Max Leaves <= min(2^D, floor(N / min_leaf))`, `RER = (Err0 - Err1) / Err0`."
+    },
+    {
+      "icon": "✅",
+      "title": "Self-Grading Assert Drills",
+      "text": "Run `practice_problems_lab.py` cleanly—every solved problem exercises real formulas checked via Python assertions!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Parameter / Scenario",
+      "Direction Fixing OVERFITTING",
+      "Direction Fixing UNDERFITTING",
+      "Common Trap"
+    ],
+    "rows": [
+      [
+        "CART `max_depth`",
+        "**Decrease** (`None -> 3..5`)",
+        "**Increase** (`1 -> 4..6`)",
+        "Default is `None` (`infinite!`)"
+      ],
+      [
+        "CART `min_samples_leaf`",
+        "**Increase** (`1 -> 15..25`)",
+        "**Decrease** (`100 -> 5..10`)",
+        "Wait: `> 0.5*N` locks 1-leaf stump!"
+      ],
+      [
+        "Ridge/Lasso `alpha`",
+        "**Increase** (`0.01 -> 5.0`)",
+        "**Decrease** (`100 -> 0.1`)",
+        "MUST place `StandardScaler()` beforehand!"
+      ],
+      [
+        "Logistic / SVC `C`",
+        "**Decrease** (`100 -> 0.1`)",
+        "**Increase** (`0.01 -> 10`)",
+        "`C = 1 / lambda` runs OPPOSITE to `alpha`!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Error-to-Accuracy Polarity Check",
+      "definition": "Verifying whether metric climbs higher-is-better (`Accuracy/R2/AUC`) or lower-is-better (`RMSE/MSE/LogLoss`).",
+      "relevance": "Prevents backwards interpretation on U-shaped vs Inverted-U plots."
+    },
+    {
+      "term": "Additive Risk Sum (`Bias² + Var + σ²`)",
+      "definition": "Remembering to **SQUARE** raw Bias (`(0.5)^2 = 0.25`) before summing Variance & Irreducible variance `σ²`!",
+      "relevance": "Frequent numerical calculation trap on quantitative exams."
+    },
+    {
+      "term": "Double-Check `EPV` Threshold",
+      "definition": "Roughly `10+` training samples/events per active degree of freedom `df` (`N >= 10 * p`) keeps unregularized linear variance mild.",
+      "relevance": "Quick mental check flagging high-dimensional overfit risks."
+    },
+    {
+      "term": "Negative-Control Randomization Check",
+      "definition": "Re-running pipeline with scrambled labels `y`: genuine pipelines collapse to chance, proving zero leakage.",
+      "relevance": "Distinguishes true high generalization from hidden leak bugs cleanly."
+    }
+  ],
+  "studioMode": "treeDepth",
+  "formulas": [
+    {
+      "name": "Expected Test MSE Numerical Sum (`Square Bias!`)",
+      "equation": "If Bias = 0.4, Variance = 0.09, Noise_std sigma = 0.3  =>  MSE = 0.4^2 + 0.09 + 0.3^2 = 0.16 + 0.09 + 0.09 = 0.34",
+      "notes": "Notice BOTH `Bias` AND `sigma` must be squared if given un-squared; `Variance` is ALREADY squared!"
+    },
+    {
+      "name": "CART Leaf Ceiling Check",
+      "equation": "Max_Leaves = min( 2^max_depth,  floor(N_train / min_samples_leaf) )",
+      "notes": "Compute exact cap instantly during hyperparameter audits."
+    },
+    {
+      "name": "KNN Complexity Knob",
+      "equation": "Fix Overfit: k ↑ (1 -> 15)   |   Fix Underfit: k ↓ (55 -> 7)",
+      "notes": "Smaller `k` increases complexity (`~N/k` df); larger `k` smooths noise."
+    },
+    {
+      "name": "Triage Matrix Code Logic",
+      "equation": "(Tr - Val > 10%) -> Overfit | (Val < Goal & |Tr-Val| < 4%) -> Underfit | (Val >= Goal & Gap small) -> Balanced!",
+      "notes": "Coded & verified live in `practice_problems_lab.py`!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Practice Drill 1 (`Unit Calculation Trap`)",
+      "title": "Squared Bias + Noise Calculation (`Bias=0.6, Var=0.12, sigma=0.4`)",
+      "detail": "Forgetting to square `0.6` (`0.6 -> 0.36`) and `0.4` (`0.4 -> 0.16`) drops answer wrongly! Exact expected MSE = `0.36 + 0.12 + 0.16 = 0.64`."
+    },
+    {
+      "location": "Practice Drill 2 (`Inverse C vs alpha Pair`)",
+      "title": "Tuning Both Logistic (`C`) and Ridge (`alpha`) Away From Overfitting",
+      "detail": "Fixing overfitting requires **lowering `C`** (`C: 100 -> 0.1`) AND **raising `alpha`** (`alpha: 0.01 -> 5.0`)."
+    },
+    {
+      "location": "Practice Drill 3 (`Broken Learning Curve Audit`)",
+      "title": "Identifying High Bias Ceiling Even With `N=100,000` Samples",
+      "detail": "Spot immediately why spending Rs 3 Lakh acquiring `500,000` more rows will yield `+0.0%` improvement when Train & Val already converged flat at `64%`!"
+    },
+    {
+      "location": "Practice Drill 4 (`CART Leaf Cap Problem`)",
+      "title": "Why `min_samples_leaf=80` Collapsed `N_train=140` Fold Into 1 Node",
+      "detail": "No split can reserve `>= 80` rows in BOTH left & right leaves cleanly (`80 + 80 = 160 > 140`!)."
+    }
+  ],
+  "pitfalls": [
+    "Forgetting to square `Bias` OR `sigma` (`std`) before summing `Bias² + Variance + sigma²` (`Wait: Variance is already squared, std sigma is not!`).",
+    "Assuming higher `C` strengthens regularization (`higher C WEAKENS regularization in Logistic/SVC!`).",
+    "Buying more rows for a flat converged learning curve (`only cures High Variance, never High Bias!`).",
+    "Confusing U-shaped *Error* curves with Inverted-U *Accuracy* curves when diagnosing test peaks."
+  ],
+  "bestPractices": [
+    "Double-check whether problem text reports **Bias vs Bias²** and **Variance vs Std (`sigma`)** before summing MSE.",
+    "Always verify `2 * min_samples_leaf <= N_train_fold` (`else tree collapses strictly to 1 root leaf!`).",
+    "Match diagnosis strictly to remedy: Variance -> constrain/bag/more data; Bias -> expand shape/ease penalties/engineer interactions.",
+    "Run `practice_problems_lab.py` end-to-end and test changing parameters yourself to build lasting intuition."
+  ],
+  "hintPrompt": "Inside the Depth Inspector below AND inside `practice_problems_lab.py`, verify all 5 automated assertions covering numerical `Bias² + Var + σ²`, `min(2^D, N/min_leaf)`, `C vs alpha` directions, and Overfit/Underfit curve classification!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Problem Math Check: An estimator has `Bias = 0.50`, `Variance = 0.15`, and true Gaussian observation noise standard deviation `sigma = 0.40`. What is its **Total Expected Test MSE**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "**`0.56`** (`0.50^2 + 0.15 + 0.40^2 = 0.25 + 0.15 + 0.16 = 0.56`)"
+        },
+        {
+          "label": "B",
+          "text": "`1.05` (`0.50 + 0.15 + 0.40` un-squared)"
+        },
+        {
+          "label": "C",
+          "text": "`0.81` (`0.50^2 + 0.15^2 + 0.40^2`)"
+        },
+        {
+          "label": "D",
+          "text": "`0.40` (`only sigma`)"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Square Bias (`0.25`) and noise std `sigma` (`0.16`); Variance (`0.15`) is already squared -> sum = `0.56`!"
+    },
+    {
+      "id": 2,
+      "scenario": "Problem Code Audit: On `N_train = 100` rows, a student sets `DecisionTreeClassifier(max_depth=6, min_samples_leaf=55)`. How many leaves (`get_n_leaves()`) will the fitted tree contain?",
+      "options": [
+        {
+          "label": "A",
+          "text": "**`1` leaf** (`total underfit stump! No split of 100 rows can ever hold >=55 in BOTH children: 55+55=110 > 100!`)"
+        },
+        {
+          "label": "B",
+          "text": "`64` leaves (`2^6`)"
+        },
+        {
+          "label": "C",
+          "text": "`55` leaves"
+        },
+        {
+          "label": "D",
+          "text": "`2` leaves (`55` left and `45` right)"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Since `2 * 55 = 110 > 100`, every split violates `min_samples_leaf=55`, halting growth right at the root node!"
+    }
+  ],
+  "labFileName": "practice_problems_lab.py",
+  "teacherNote": "Once you can run every calculation here cleanly in your head (`Bias² + Var + σ²`, `2^D vs N/min_leaf`, `C vs alpha`, and `LearnCurve High-Bias vs High-Variance`), no exam question or ML debugging interview on Overfitting & Underfitting can ever trip you up!"
 };
 
-export default Topic14;
+export default function Topic14() {
+  return (
+    <OverfitTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

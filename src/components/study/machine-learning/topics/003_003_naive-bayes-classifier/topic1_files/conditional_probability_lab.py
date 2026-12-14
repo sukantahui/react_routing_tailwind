@@ -2,76 +2,52 @@
 =============================================================================
 TOPIC 1: CONDITIONAL PROBABILITY
 Module: Naive Bayes Classifier (Slug: 003_003_naive-bayes-classifier)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Conditional probability.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
+Executable Pure-Python Laboratory: Contingency Matrix, Joint, Marginal & Lift
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+from typing import Dict, Tuple
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Conditional probability in Naive Bayes Classifier.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Conditional probability",
-            "module": "Naive Bayes Classifier",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def analyze_contingency(records: list[Tuple[str, str]], event_a: str, event_b: str) -> Dict[str, float]:
+    n = len(records)
+    both = sum(1 for a, b in records if a == event_a and b == event_b)
+    count_a = sum(1 for a, _ in records if a == event_a)
+    count_b = sum(1 for _, b in records if b == event_b)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("CONDITIONAL PROBABILITY")
-    print("Module: Naive Bayes Classifier")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+    p_joint = both / n
+    p_a = count_a / n
+    p_b = count_b / n
+    p_a_given_b = both / count_b if count_b else 0.0
+    p_b_given_a = both / count_a if count_a else 0.0
+    lift = p_a_given_b / p_a if p_a else 0.0
+
+    return {
+        "N": n,
+        "count_both": both,
+        "count_A": count_a,
+        "count_B": count_b,
+        "P(A∩B)": p_joint,
+        "P(A)": p_a,
+        "P(B)": p_b,
+        "P(A|B)": p_a_given_b,
+        "P(B|A)": p_b_given_a,
+        "Lift(A|B)": lift,
+    }
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    cohort = (
+        [("Pass", "Revised")] * 42
+        + [("Pass", "Skipped")] * 8
+        + [("Fail", "Revised")] * 10
+        + [("Fail", "Skipped")] * 40
+    )
+    res = analyze_contingency(cohort, "Pass", "Revised")
+    print("=" * 72)
+    print("TOPIC 1 LAB: CONDITIONAL PROBABILITY & CONTINGENCY TABLE (N=100)")
+    print("=" * 72)
+    for k, v in res.items():
+        print(f"  {k:<15}: {v:.4f}" if isinstance(v, float) else f"  {k:<15}: {v}")
+    print("\nNotice asymmetry: P(Pass|Revised) != P(Revised|Pass)!")
+    print("=" * 72)

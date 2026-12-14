@@ -1,77 +1,40 @@
-"""
-=============================================================================
-TOPIC 3: GOOD GENERALIZATION
-Module: Overfitting and Underfitting (Slug: 005_002_overfitting-and-underfitting)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Good generalization.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 3 Lab: Approaching the Theoretical Bayes Optimal Limit Without Crossing Into Overfit Noise
+rng = np.random.default_rng(303)
+N = 600
+x = rng.uniform(-1.5, 1.5, size=N)
+# Probabilistic ground truth (irreducible randomness exists!)
+p_true = 1.0 / (1.0 + np.exp(-(2.4 * x - 1.3 * (x ** 2) + 0.5)))
+y = (rng.random(N) < p_true).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Oracle Bayes Classifier error rate (impossible for ANY model on x alone to beat long-term!)
+bayes_preds = (p_true >= 0.5).astype(int)
+bayes_acc = float(np.mean(bayes_preds == y)) * 100
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Good generalization in Overfitting and Underfitting.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+tr_i, te_i = np.arange(350), np.arange(350, 600)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Good generalization",
-            "module": "Overfitting and Underfitting",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("GOOD GENERALIZATION")
-    print("Module: Overfitting and Underfitting")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def poly_logreg(deg, lam=0.05, steps=450, lr=0.25):
+    def make_phi(v):
+        return np.column_stack([np.ones(len(v))] + [v ** p for p in range(1, deg + 1)])
+    Phi_tr, Phi_te = make_phi(x[tr_i]), make_phi(x[te_i])
+    w = np.zeros(Phi_tr.shape[1])
+    for _ in range(steps):
+        p = 1.0 / (1.0 + np.exp(-np.clip(Phi_tr @ w, -20, 20)))
+        g = (Phi_tr.T @ (p - y[tr_i])) / len(tr_i)
+        g[1:] += lam * w[1:]
+        w -= lr * g
+    p_te = 1.0 / (1.0 + np.exp(-np.clip(Phi_te @ w, -20, 20)))
+    tr_acc = float(np.mean(((Phi_tr @ w) >= 0) == y[tr_i])) * 100
+    te_acc = float(np.mean((p_te >= 0.5) == y[te_i])) * 100
+    brier  = float(np.mean((p_te - y[te_i]) ** 2))
+    return tr_acc, te_acc, brier
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print(f"TOPIC 3 LAB: PURSUING GOOD GENERALIZATION NEAR BAYES ORACLE CEILING ({bayes_acc:.1f}%)")
+    print("=" * 84)
+    for name, deg, lam in [("Rigid Linear (Underfit)", 1, 0.01), ("Quadratic Balanced (Sweet Spot)", 2, 0.05), ("Wild Deg 8 Unreg (Overfit)", 8, 0.0)]:
+        tr_a, te_a, br = poly_logreg(deg, lam)
+        print(f"{name:32s} | Train: {tr_a:5.1f}% | Test: {te_a:5.1f}% | Test Brier Loss: {br:.4f}")
+    print("=" * 84)

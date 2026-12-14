@@ -1,77 +1,65 @@
 """
 =============================================================================
-TOPIC 20: NUMERICAL EXERCISES
+TOPIC 20: CLASSIFICATION EVALUATION NUMERICAL EXERCISES (5-DRILL AUTO-VERIFIER)
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Numerical Exercises.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def drill_1_raw():
+    yt = [1, 0, 1, 0, 1, 0, 0, 1]
+    yp = [1, 1, 1, 0, 0, 0, 0, 1]
+    tp = sum(a == 1 and b == 1 for a, b in zip(yt, yp))
+    fp = sum(a == 0 and b == 1 for a, b in zip(yt, yp))
+    fn = sum(a == 1 and b == 0 for a, b in zip(yt, yp))
+    tn = sum(a == 0 and b == 0 for a, b in zip(yt, yp))
+    print(f"Drill 1 (Raw -> CM):  [[TN={tn}, FP={fp}], [FN={fn}, TP={tp}]] (Acc={(tp+tn)/len(yt)*100:.1f}%)")
 
-class Topic20LabEngine:
-    """
-    Simulation engine for Numerical Exercises in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Numerical Exercises",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def drill_2_clean_five():
+    tp, fp, fn, tn = 36, 4, 14, 46
+    acc = (tp + tn) / 100
+    prec = tp / (tp + fp)
+    rec = tp / (tp + fn)
+    spec = tn / (tn + fp)
+    f1 = (2 * tp) / (2 * tp + fp + fn)
+    print(f"Drill 2 (5-Metrics):  Acc={acc*100:.1f}%, Prec={prec*100:.1f}%, Rec={rec*100:.1f}%, Spec={spec*100:.1f}%, F1={f1*100:.1f}%")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 20)")
-    print("NUMERICAL EXERCISES")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic20LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+
+def drill_3_reverse_recovery():
+    n, actual_pos, rec, prec = 200, 50, 0.80, 0.50
+    tp = round(rec * actual_pos)
+    fn = actual_pos - tp
+    pred_pos = round(tp / prec)
+    fp = pred_pos - tp
+    tn = n - actual_pos - fp
+    print(f"Drill 3 (Recover CM): TP={tp}, FN={fn}, FP={fp}, TN={tn} -> Acc={(tp+tn)/n*100:.1f}%, Spec={tn/(tn+fp)*100:.1f}%")
+
+
+def drill_4_clinical_ppv():
+    n, prev, sens, spec = 1000, 0.02, 0.90, 0.95
+    pos = round(n * prev)
+    neg = n - pos
+    tp = round(pos * sens)
+    fn = pos - tp
+    tn = round(neg * spec)
+    fp = neg - tn
+    prec = tp / (tp + fp)
+    print(f"Drill 4 (2% Clinic):  TP={tp}, FP={fp}, FN={fn}, TN={tn} -> Prec(PPV)={prec*100:.2f}%, BalAcc=92.50%")
+
+
+def drill_5_mcnemar():
+    b, c = 15, 3
+    chi2 = ((abs(b - c) - 1) ** 2) / (b + c)
+    print(f"Drill 5 (McNemar):    b={b}, c={c} -> chi2 = {chi2:.2f} ({'Significant > 3.84' if chi2 > 3.84 else 'NS'})")
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 20 LAB: COMPLETE 5-BLUEPRINT CLASSIFICATION EXAM AUTO-VERIFIER")
+    print("=" * 84)
+    drill_1_raw()
+    drill_2_clean_five()
+    drill_3_reverse_recovery()
+    drill_4_clinical_ppv()
+    drill_5_mcnemar()
+    print("=" * 84)

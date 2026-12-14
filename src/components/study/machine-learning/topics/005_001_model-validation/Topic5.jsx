@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ValidationTopicShell from "../../validation/ValidationTopicShell";
 import labCode from "./topic5_files/k_fold_cross_validation_lab.py?raw";
 import noteText from "./topic5_files/topic5_note.txt?raw";
-import questions from "./topic5_files/topic5_questions.js";
+import { questions } from "./topic5_files/topic5_questions.js";
 
-const Topic5 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Model Validation • Topic 5
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            K-fold cross-validation
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore K-fold cross-validation within the comprehensive framework of Model Validation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: K-fold cross-validation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Model Validation, k-fold cross-validation establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive K-fold cross-validation Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented k-fold cross-validation models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed k-fold cross-validation pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied k-fold cross-validation algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered k-fold cross-validation classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for K-fold cross-validation
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for K-fold cross-validation
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="k_fold_cross_validation_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="K-fold cross-validation — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="K-fold cross-validation"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 5 Note"
-          downloadFileName="topic5_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering K-fold cross-validation in Model Validation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 5,
+  "title": "K-fold cross-validation",
+  "badgeCategory": "Algorithmic Mechanics • Partitioning, Choosing K, Stratified & Variants",
+  "heroSummary": "K-Fold Cross-Validation splits the training pool into K approximately equal contiguous/shuffled folds (`commonly K=5 or K=10`), runs K independent train-on-(K-1)-validate-on-1 iterations, and averages fold metrics—with critical specialized flavors (`StratifiedKFold`, `GroupKFold`, `RepeatedKFold`, `LOOCV`) matching distinct dataset hazards.",
+  "kpis": [
+    {
+      "label": "Standard Choice",
+      "value": "K = 5 or K = 10",
+      "sub": "Classic bias-variance spot"
+    },
+    {
+      "label": "Train Share / Fold",
+      "value": "(K - 1) / K",
+      "sub": "80% at K=5; 90% at K=10"
+    },
+    {
+      "label": "Imbalance Guard",
+      "value": "StratifiedKFold",
+      "sub": "Locks class share per fold"
+    },
+    {
+      "label": "Entity Guard",
+      "value": "GroupKFold",
+      "sub": "No patient/user split leaks"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is the Step-by-Step K-Fold CV Algorithm?",
+      "body": "1) Shuffle indices cleanly (`unless time-ordered`). 2) Partition rows into K roughly equal subsets F_1..F_K (`size ~ N/K`). 3) For k = 1..K: assemble Train = U_{j!=k} F_j and Val = F_k -> fit preprocessing + model strictly on Train -> record score S_k on F_k. 4) Report Mean(S) ± Std(S)."
+    },
+    {
+      "heading": "Why Are K = 5 and K = 10 Universal Industry Standards?",
+      "body": "With K=2, each model sees only 50% of data (High Bias pessimism!). With K=N (`LOOCV`), each fit sees 99.9% of data yet costs N runs AND builds nearly identical models with high variance. K=5 (80% train/fold) and K=10 (90% train/fold) cleanly balance compute, low bias, and low variance!"
+    },
+    {
+      "heading": "How Do Stratified, Group, and Repeated K-Fold Differ?",
+      "body": "StratifiedKFold locks class counts identically across folds (mandatory for classification). GroupKFold ensures shared entities (`PatientID`, `SessionID`) stay together in ONE fold. RepeatedKFold runs multiple shuffled K-Fold passes to calm noisy small samples."
+    },
+    {
+      "heading": "When Should You Prefer K=5 Over K=10 (or Vice Versa)?",
+      "body": "Pick K=5 for faster grid tuning, large tabular/boosting pipelines (`5x compute`), or moderate rare-class fractions (`needs enough minority samples per fold!`); pick K=10 when datasets are modest (`N=150–1,000`) and squeezing maximum 90%-train fidelity per fold helps."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🍕",
+      "title": "Five Equal Pizza Slices",
+      "text": "Slice the training pool cleanly into 5 equal wedges: bake with 4 slices, taste-test 1 remaining wedge—repeat 5 times so every slice proves equally fresh!"
+    },
+    {
+      "icon": "🏥",
+      "title": "Family Grouping Guard (`GroupKFold`)",
+      "text": "If identical twin siblings sit inside Folds 1 and 2, guessing sibling height cheats—keep an entire family/patient inside ONE fold!"
+    },
+    {
+      "icon": "🎚️",
+      "title": "Bias-Variance Dial on K",
+      "text": "Small K=2 starves training size (underestimates real full-data score); huge K=N creates slow overlapping fits (higher variance across test drops); K=5..10 hits sweet middle!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Value of K / Variant",
+      "Train Fraction / Fold",
+      "Compute Cost",
+      "Key Statistical Profile"
+    ],
+    "rows": [
+      [
+        "K = 2",
+        "50% train / 50% val",
+        "2x fits (Fastest)",
+        "Pessimistic bias (half dataset missing per fit)"
+      ],
+      [
+        "K = 5 (Recommended Default)",
+        "80% train / 20% val",
+        "5x fits",
+        "Clean compute/variance balance; strong minority count per fold"
+      ],
+      [
+        "K = 10",
+        "90% train / 10% val",
+        "10x fits",
+        "Low pessimistic bias; slightly more overlap across folds"
+      ],
+      [
+        "LOOCV (`K = N`)",
+        "`(N-1)/N` train",
+        "N fits (Slowest)",
+        "Nearly unbiased mean yet surprisingly high variance across correlated runs"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "StratifiedKFold",
+      "definition": "Variants partitioning each fold strictly proportionally to target class counts.",
+      "relevance": "Eliminates lucky/zero-minority folds automatically on imbalanced classification."
+    },
+    {
+      "term": "GroupKFold / StratifiedGroupKFold",
+      "definition": "Ensures non-overlapping group keys (`user_id`, `patient_id`) never appear across both Train and Val splits.",
+      "relevance": "Stops patient/entity memorization leakage dead in its tracks."
+    },
+    {
+      "term": "LOOCV (Leave-One-Out CV)",
+      "definition": "Special case `K = N` holding out single individual row per iteration.",
+      "relevance": "Useful mostly on ultra-tiny `N < 35` analytical tasks or shortcut Ridge hat-matrix math."
+    },
+    {
+      "term": "Pessimistic Training Bias in Small K",
+      "definition": "Trained fold models using only 50% (`K=2`) of rows score lower than a full 100% dataset model.",
+      "relevance": "Reason `K >= 5` (`80%+ train`) stays heavily favored."
+    }
+  ],
+  "studioMode": "kfold",
+  "formulas": [
+    {
+      "name": "Samples Per Validation Fold",
+      "equation": "|Fold_k| = floor(N / K)  (or ceil(N / K) for first (N mod K) folds)",
+      "notes": "Handles non-divisible `N` seamlessly without dropping trailing rows."
+    },
+    {
+      "name": "LOOCV Fast Closed-Form Ridge Shortcut",
+      "equation": "LOO_MSE = (1 / N) * Sum_{i=1..N} ( (y_i - y_hat_i) / (1 - H_ii) )^2",
+      "notes": "Hat-matrix diagonal `H_ii` computes exact LOOCV in ONE linear matrix pass!"
+    },
+    {
+      "name": "Stratified Minority Floor Condition",
+      "equation": "K <= count(minority_class)   (otherwise at least 1 fold gets 0 positives!)",
+      "notes": "If only 4 frauds exist in training pool, `K=10` guarantees 6 folds contain zero frauds!"
+    },
+    {
+      "name": "Fold Correlation Effect on Variance",
+      "equation": "Train_Overlap(K=5) = 75% (3/4 of 80%) vs Train_Overlap(K=10) = 88.9% (8/9)",
+      "notes": "Higher K increases similarity among fold training sets."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "AIIMS-Style Radiology Pipeline",
+      "title": "Patient Leakage Caught Switching KFold -> GroupKFold",
+      "detail": "Each patient had 6 MRI slices (`N=600` slices / `100` patients); plain 5-Fold scored `97%` by recognizing patient skull geometry! `GroupKFold(groups=patient_id)` revealed true unseen `79%`."
+    },
+    {
+      "location": "Kolkata Fraud Detection Sprint",
+      "title": "Adjusting K From 10 Down to 5 Due to Rare Fraud Counts",
+      "detail": "Training slice contained only 7 fraud incidents; `StratifiedKFold(10)` threw warnings about empty positive folds, while `K=5` cleanly placed 1–2 positives inside every fold."
+    },
+    {
+      "location": "Steel Plant Chemical Assay (`N=32`)",
+      "title": "LOOCV Evaluated Linear Alloy Strength Predictor",
+      "detail": "With merely 32 expensive lab melts, `LeaveOneOut()` maximized 31-sample training size per fold (`N-1`) without forcing a 25-row bias penalty."
+    },
+    {
+      "location": "Tabular Hyperparameter Search",
+      "title": "K=5 Speedup Saved 2 Hours per Tuning Run",
+      "detail": "Dropping from K=10 (`1000 fits`) to K=5 (`500 fits`) cut tuning runtime strictly in half with virtually identical winning hyperparameters."
+    }
+  ],
+  "pitfalls": [
+    "Passing plain `KFold(shuffle=False)` onto an unshuffled class-sorted dataset (`0,0,...1,1`).",
+    "Choosing `K = 10` when minority class holds only `6` total positive samples.",
+    "Using plain `StratifiedKFold` on multi-visit longitudinal users (`leaks identical customer profiles across Train & Val`).",
+    "Assuming `K = N` (`LOOCV`) always produces lowest variance—overlapping training sets can actually raise variance!"
+  ],
+  "bestPractices": [
+    "Default safely to **`StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`** for classification.",
+    "Default to **`KFold(n_splits=5, shuffle=True, random_state=42)`** for independent tabular regression.",
+    "Always inspect ID columns (`UserID`, `PatientID`, `StoreID`) to enforce **`GroupKFold`** when rows repeat per entity.",
+    "Inspect `RepeatedStratifiedKFold(n_splits=5, n_repeats=3)` on small `< 500` row unstable classification datasets."
+  ],
+  "hintPrompt": "Click between `3-Fold CV`, `5-Fold CV`, and `10-Fold CV` in the rotator simulator below—compare how Fold Train Share climbs from 67% -> 80% -> 90% and step through individual folds!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "A hospital collects 4 X-ray images per patient across 80 patients (`320 total rows`) to predict pneumonia. Which CV splitter avoids leaking patient identity cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`StratifiedGroupKFold(n_splits=5)` using `groups=patient_id`"
+        },
+        {
+          "label": "B",
+          "text": "`KFold(n_splits=5, shuffle=True)` ignoring `patient_id`"
+        },
+        {
+          "label": "C",
+          "text": "`LeaveOneOut()` over individual images"
+        },
+        {
+          "label": "D",
+          "text": "`TimeSeriesSplit(n_splits=5)` sorted by patient weight"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Group-aware splitting keeps all 4 images of any patient strictly inside either Train or Validation, never across both."
+    },
+    {
+      "id": 2,
+      "scenario": "With `K = 5` on `1,000` training samples, how many samples sit inside each fold's training set vs validation set per iteration?",
+      "options": [
+        {
+          "label": "A",
+          "text": "800 samples in Train / 200 samples in Validation"
+        },
+        {
+          "label": "B",
+          "text": "200 samples in Train / 800 samples in Validation"
+        },
+        {
+          "label": "C",
+          "text": "500 samples in Train / 500 samples in Validation"
+        },
+        {
+          "label": "D",
+          "text": "999 samples in Train / 1 sample in Validation"
+        }
+      ],
+      "correct": "A",
+      "explanation": "4 of 5 folds train (`80% = 800`) and 1 of 5 folds validates (`20% = 200`)."
+    }
+  ],
+  "labFileName": "k_fold_cross_validation_lab.py",
+  "teacherNote": "Choosing K=5 or K=10 is the engineering sweet spot—just NEVER ignore the data structure rule: IID Classification -> StratifiedKFold; Repeated Entities -> GroupKFold; Ordered Time -> TimeSeriesSplit!"
 };
 
-export default Topic5;
+export default function Topic5() {
+  return (
+    <ValidationTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

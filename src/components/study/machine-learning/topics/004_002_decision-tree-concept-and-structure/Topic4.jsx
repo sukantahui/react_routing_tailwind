@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtTopicShell from "../../decision-tree/DtTopicShell";
 import labCode from "./topic4_files/branch_lab.py?raw";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import questions from "./topic4_files/topic4_questions.js";
 
-const Topic4 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Concept and Structure • Topic 4
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Branch
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Branch within the comprehensive framework of Decision Tree Concept and Structure. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Branch
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Concept and Structure, branch establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Branch Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented branch models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed branch pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied branch algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered branch classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Branch
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Branch
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="branch_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Branch — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Branch"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 4 Note"
-          downloadFileName="topic4_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Branch in Decision Tree Concept and Structure is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 4,
+  "title": "Branch",
+  "badgeCategory": "Tree Anatomy 3 • Directional Decision Edges",
+  "heroSummary": "A Branch (`Edge`) connects a parent decision node downward to a child node—carrying an exact, mutually exclusive condition outcome (`True / False` in binary CART or discrete categories in ID3) that filters data flow cleanly.",
+  "kpis": [
+    {
+      "label": "Graph Role",
+      "value": "Directed Edge (→)",
+      "sub": "Parent down to child only"
+    },
+    {
+      "label": "Edge Semantics",
+      "value": "Boolean / Category Tag",
+      "sub": "e.g. `<= 74.5` vs `> 74.5`"
+    },
+    {
+      "label": "Partition Law",
+      "value": "Mutually Exhaustive",
+      "sub": "No dropped or cloned samples"
+    },
+    {
+      "label": "Cartesian Count",
+      "value": "2 Edges / Split",
+      "sub": "True (Left) vs False (Right)"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is a Branch in a Decision Tree?",
+      "body": "Think of a labeled directional arrow joining parent node `u` down to child `v`. It represents ONE specific outcome of `u`'s test predicate (`Attendance >= 75% -> True` vs `False`)."
+    },
+    {
+      "heading": "Why Must Outgoing Branches From Any Node Partition Data Completely?",
+      "body": "If a threshold left a hole (`< 74%` left and `> 76%` right), an incoming record at `75%` would get stranded with ZERO prediction! Complement rules (`<= t` and `> t`) cover every real number seamlessly."
+    },
+    {
+      "heading": "How Do Binary Branches (CART) Differ From Multi-Way Branches (ID3/C4.5)?",
+      "body": "CART (`sklearn`) splits EVERY feature cleanly into strictly 2 branches (`<= t` vs `> t`), whereas ID3 splits categorical `City` into `K` parallel branches (`Kolkata`, `Howrah`, `Barrackpore`, ...)."
+    },
+    {
+      "heading": "When Is a Branch Removed ('Pruned')?",
+      "body": "Post-pruning collapses an entire downstream sub-branch whenever extra edges add variance (`overfitting`) without genuine validation error improvement."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚂",
+      "title": "Railway Track Switch at Naihati Junction",
+      "text": "Each switch throws incoming train strictly onto Left Track OR Right Track—one train never splits across two tracks simultaneously!"
+    },
+    {
+      "icon": "🔀",
+      "title": "IF / ELSE Code Block",
+      "text": "Binary branches literally correspond to `if cond: ... else: ...` in Python source code."
+    },
+    {
+      "icon": "🚿",
+      "title": "Conservation of Flow",
+      "text": "Water entering a Y-pipe splits cleanly: `Flow(Left) + Flow(Right) == Flow(Parent)` unconditionally!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Branch Aspect",
+      "Binary Branching (CART / sklearn)",
+      "Multi-Way Branching (ID3 / C4.5)"
+    ],
+    "rows": [
+      [
+        "Branches per Split",
+        "Strictly `2` (`True` vs `False`)",
+        "`m` branches matching `m` unique values"
+      ],
+      [
+        "Continuous Features",
+        "Threshold cut `x <= t` vs `x > t`",
+        "Needs discretization / binary thresholds first"
+      ],
+      [
+        "Risk on High-Cardinality IDs",
+        "Moderate (binary subset cuts)",
+        "SEVERE (`100-way explosion` & tiny empty branches!)"
+      ],
+      [
+        "Code Rule Mapping",
+        "Clean nested `if / else` binary tree",
+        "`switch / case` multi-way jump"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Mutual Exclusivity & Exhaustiveness",
+      "definition": "Guarantee that every input triggers EXACTLY one outgoing branch (`zero gaps, zero duplicates`).",
+      "relevance": "Mathematical law behind clean disjoint leaves."
+    },
+    {
+      "term": "Sub-Tree / Branch Pruning",
+      "definition": "Snipping off an entire downward branch back up into its parent node as one Leaf.",
+      "relevance": "Reduces variance and tree depth cleanly."
+    },
+    {
+      "term": "Path Length (`Depth`)",
+      "definition": "Number of branches traversed walking top-down from Root to a given Leaf.",
+      "relevance": "Directly equals number of `AND` clauses in that path's rule!"
+    },
+    {
+      "term": "Edge Conservation Law",
+      "definition": "`n_parent == n_left + n_right` (`total samples strictly conserved along every split`).",
+      "relevance": "Fast bug check on tree algorithms."
+    }
+  ],
+  "studioMode": "anatomy",
+  "formulas": [
+    {
+      "name": "Flow Conservation Across Edges",
+      "equation": "n(Parent) = Σ_{b ∈ Branches(Parent)} n(Child_b)",
+      "notes": "Sum of sample counts across outgoing sibling branches equals parent count."
+    },
+    {
+      "name": "Exact Complement Threshold",
+      "equation": "Left Branch: x_j ≤ t    |    Right Branch: x_j > t",
+      "notes": "Covers entire (-∞, +∞) real axis without edge ambiguity."
+    },
+    {
+      "name": "Total Edge Count Identity",
+      "equation": "Total Branches (Edges) in ANY Tree = Total Nodes − 1",
+      "notes": "Classic graph theory tree theorem (`V - 1 = E`)!"
+    },
+    {
+      "name": "Binary Depth vs Max Branches",
+      "equation": "Edges along root-to-leaf path = Depth(Leaf)",
+      "notes": "Each branch adds 1 feature-threshold filter."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Insurance Underwriting",
+      "title": "Zero-Gap Age Bracketing Bug Caught",
+      "detail": "Manual business logic wrote `Age < 25` vs `Age > 25` (`skipping Age == 25!`); automated CART branches (`<= 25.0` vs `> 25.0`) closed the edge gap."
+    },
+    {
+      "location": "Barrackpore Delivery Routing",
+      "title": "Avoiding 40-Way Pincode Explosion With Binary CART",
+      "detail": "Multi-way branching over 40 pincodes created starved `1-order` branches; binary splitting kept leaf sample counts reliable."
+    },
+    {
+      "location": "Naihati Telecom Churn",
+      "title": "Pruning Dead Tiny Branch (`n = 3`)",
+      "detail": "A noisy branch off `Balance > ₹999` holding only 3 training users got pruned away cleanly, lifting validation AUC."
+    },
+    {
+      "location": "Software Engineering Graph Test",
+      "title": "Using `E = V - 1` Assertion in Tree Serializer",
+      "detail": "Verified exported JSON decision tree integrity automatically (`Total Nodes - 1 == Edge Count`)."
+    }
+  ],
+  "pitfalls": [
+    "Writing overlapping or gapped thresholds manually (`x < 50` and `x > 50` misses `x == 50`!).",
+    "Confusing a **Branch** (the edge/arrow condition) with a **Leaf** (the terminal node at the end of a branch!).",
+    "Using multi-way ID3 splitting blindly on dense float columns (`creates 1 branch per unique decimal = instant crash/memorization!`).",
+    "Forgetting that `n_left + n_right` MUST ALWAYS equal `n_parent` (`zero dropped points`)."
+  ],
+  "bestPractices": [
+    "Inspect edge counts `n_left` vs `n_right` carefully—highly skewed `999 vs 1` branches indicate outlier splitting!",
+    "Use clean complementary operators (`<=` paired strictly with `>`) everywhere.",
+    "Prefer binary CART splits over unconstrained multi-way branching for continuous & mixed attributes.",
+    "Verify `Total Edges == Total Nodes - 1` when auditing custom tree builders."
+  ],
+  "hintPrompt": "Click `Inspect: Branches (Edges)` in the simulator above. Watch how `n_root (40) = n_left (29) + n_right (11)` holds cleanly at every split!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "A Decision Tree has `15` total nodes (`1` Root + `6` Internal + `8` Leaves). How many Branches (`directed edges`) connect them?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`14` Branches (`Total Nodes - 1 = 15 - 1 = 14`, since every non-root node has exact 1 parent edge!)"
+        },
+        {
+          "label": "B",
+          "text": "`15` Branches"
+        },
+        {
+          "label": "C",
+          "text": "`16` Branches"
+        },
+        {
+          "label": "D",
+          "text": "`8` Branches"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Every tree with V vertices has identically V - 1 edges."
+    },
+    {
+      "id": 2,
+      "scenario": "If a manual rule writes Left Branch `Score < 50` and Right Branch `Score > 50`, what happens to a student scoring exactly `50`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Gap bug! `50` matches neither branch cleanly—always pair `<` with `>=` (or `<=` with `>`)!"
+        },
+        {
+          "label": "B",
+          "text": "Cloned into both Left and Right leaves"
+        },
+        {
+          "label": "C",
+          "text": "Always routed Left automatically"
+        },
+        {
+          "label": "D",
+          "text": "Sets depth to zero"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Complementary partitioning eliminates boundary blind spots."
+    }
+  ],
+  "labFileName": "branch_lab.py",
+  "teacherNote": "Focus carefully on Branch (Tree Anatomy 3 • Directional Decision Edges). Notice how Decision Trees keep native INR and percentage units readable without StandardScaler, always conserve sample counts across branches, and require regularizing depth or pruning ccp_alpha to stop memorizing noise. Step through the attached Python lab line by line before advancing."
 };
+
+const Topic4 = () => (
+  <DtTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic4;

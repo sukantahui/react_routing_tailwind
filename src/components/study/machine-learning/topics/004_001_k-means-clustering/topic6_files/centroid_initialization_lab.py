@@ -1,77 +1,33 @@
 """
 =============================================================================
-TOPIC 6: CENTROID INITIALIZATION
+TOPIC 6: CENTROID INITIALIZATION (FORGY TRAP VS K-MEANS++ D^2 SAMPLING)
 Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Centroid initialization.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
 import random
-from typing import List, Tuple, Dict, Any
 
-class Topic6LabEngine:
-    """
-    Simulation engine for Centroid initialization in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Centroid initialization",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def kmeans_pp_next_weights(points, chosen_seeds):
+    d2_list = []
+    for p in points:
+        nearest_d2 = min((p[0] - s[0]) ** 2 + (p[1] - s[1]) ** 2 for s in chosen_seeds)
+        d2_list.append(nearest_d2)
+    tot = sum(d2_list)
+    probs = [v / tot if tot > 0 else 0.0 for v in d2_list]
+    return d2_list, probs
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 6)")
-    print("CENTROID INITIALIZATION")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic6LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    # Cluster 1 near (0,0), Cluster 2 near (10,0), plus 1 distant outlier at (20,0)
+    pts = [(0, 0), (0.5, 0.2), (10, 0), (10.2, 0.3), (9.8, -0.2), (10.1, 0.1), (20, 0)]
+    chosen = [(0, 0)]
+    d2, probs = kmeans_pp_next_weights(pts, chosen)
+    print("=" * 82)
+    print("TOPIC 6 LAB: K-MEANS++ D^2 SELECTION PROBABILITIES AFTER SEED #1 = (0,0)")
+    print("=" * 82)
+    for p, dist2, pr in zip(pts, d2, probs):
+        print(f"  Point {str(p):<12} | Nearest D^2 = {dist2:6.2f} | Selection Prob = {pr*100:5.1f}%")
+    print(f"\nCombined probability of picking INSIDE true Cluster 2 (~10,0) = {sum(probs[2:6])*100:.1f}%!")
+    print("=" * 82)
+

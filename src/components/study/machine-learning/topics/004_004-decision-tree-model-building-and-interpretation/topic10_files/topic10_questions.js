@@ -1,280 +1,227 @@
-/**
- * Topic 10: Worked Example 2: Loan approval model
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
+    "id": "dtp-t10-q1",
+    "question": "Why did Worked Example 2 add `Loan_to_Annual_Income` (`LTI`) instead of relying solely on raw `MonthlyIncome` and `LoanAmt`?",
+    "shortAnswer": "Converts a tilted diagonal debt capacity cliff (`Loan <= 1.35 * AnnualIncome`) into ONE sharp orthogonal threshold!",
+    "explanation": "Prevents shallow trees missing dangerous over-leveraged applications.",
+    "hint": "Diagonal ratio shortcut.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
+    "id": "dtp-t10-q2",
+    "question": "How does raising approval cutoff `tau` from `0.50` up to `0.70` affect **Safe-Approval Precision**?",
+    "shortAnswer": "Strictly filters out marginal `50–69%` borderline pockets, raising Safe Precision among funded loans!",
+    "explanation": "Cost-sensitive banking policy.",
+    "hint": "Higher certainty threshold.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
+    "id": "dtp-t10-q3",
+    "question": "Did changing `tau = 0.50 -> 0.70` require re-running `.fit()` on `X_train`?",
+    "shortAnswer": "ZERO retraining! Applies cleanly straight onto existing `predict_proba` outputs.",
+    "explanation": "Post-fit policy threshold tuning.",
+    "hint": "No refit needed.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
+    "id": "dtp-t10-q4",
+    "question": "Why preserve native Rupee currency (`MonthlyIncome_INR`) unscaled inside credit trees?",
+    "shortAnswer": "Compliance notices print plain thresholds (`<= ₹30,000`) immediately auditable without inverting Z-scores!",
+    "explanation": "Glass-box readability.",
+    "hint": "Direct INR thresholds.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
+    "id": "dtp-t10-q5",
+    "question": "Why encode `EmploymentType` (`Salaried / Business`) with One-Hot (`without drop='first'`) instead of integers?",
+    "shortAnswer": "Avoids artificial numeric ordering across nominal employment sectors while keeping branch labels intuitive (`Emp_Salaried > 0.5`).",
+    "explanation": "Readable explicit flags.",
+    "hint": "No fake ordering.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
+    "id": "dtp-t10-q6",
+    "question": "Define **Safe-Approval Precision** inside credit portfolios cleanly.",
+    "shortAnswer": "`Repaid_Among_Approved / Total_Approved` (`= 1 - Default_Rate_of_Approved_Portfolio`).",
+    "explanation": "Directly measures realized portfolio quality.",
+    "hint": "Accuracy of Approve votes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
+    "id": "dtp-t10-q7",
+    "question": "What happens if we check ONLY raw `Accuracy` when `85%` of historical applicants repaid?",
+    "shortAnswer": "Blindly approving all risky loans still hits high accuracy while losing massive loan principal!",
+    "explanation": "Focus on Precision(Approve), Recall(Default), & Expected Value.",
+    "hint": "Look beyond accuracy.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
+    "id": "dtp-t10-q8",
+    "question": "How does a bank legally generate an **Adverse Action Notice** from a declined tree prediction?",
+    "shortAnswer": "Print the traversed Root-to-Leaf edge checks explaining exact unmet thresholds cleanly (`CIBIL <= 695 AND LTI > 1.35`).",
+    "explanation": "Direct local audit log.",
+    "hint": "Active failed edges.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q9",
+    "question": "If an applicant has `No CIBIL History (-1 sentinel)` cleanly converted to `[Has_History=0, CIBIL=median]`, what benefit arises?",
+    "shortAnswer": "Model isolates new-to-credit applicants directly onto dedicated evaluation paths (`Collateral + Income`) instead of defaulting them blindly!",
+    "explanation": "Clean sentinel separation.",
+    "hint": "Separate `-1` cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q10",
+    "question": "Why enforce `min_samples_leaf >= 6` (or `>= 50` on large 50k banks) during credit fitting?",
+    "shortAnswer": "Guarantees leaf default/repay odds reflect genuine statistical groups rather than `1-applicant` coincidences.",
+    "explanation": "Smooth reliable leaf risk odds.",
+    "hint": "Minimum leaf support.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q11",
+    "question": "Notice in `Topic 10` Python lab (`High-Leverage Check [CIBIL=750, Inc=75k, Loan=20L -> LTI=2.22]`): why was this prime-CIBIL earner flagged?",
+    "shortAnswer": "`LTI = 2.22 > ~1.35` triggered immediate decline branch despite `CIBIL=750`!",
+    "explanation": "Proves ratio split stops dangerous over-leveraged prime borrowers!",
+    "hint": "Leverage cap caught prime trap.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q12",
+    "question": "What regulatory compliance problem occurs if `Pincode` leaks into the credit tree?",
+    "shortAnswer": "May reconstruct geographic/socioeconomic redlining bias unlawfully (`Disparate Impact`—always scrub & audit protected proxies!).",
+    "explanation": "Fair lending compliance.",
+    "hint": "Audit & strip geographic proxies.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q13",
+    "question": "Can `class_weight` achieve something similar to raising `tau` during `.fit()`?",
+    "shortAnswer": "Yes—weighting Default (`0`) errors `3x` heavier shifts CART split cutoffs proactively toward higher Safe Precision even before post-tuning `tau`!",
+    "explanation": "Split-time vs inference-time cost alignment.",
+    "hint": "Heavier default weights alter splits too.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q14",
+    "question": "Compare a Depth-4 Loan Tree (`~8 leaves`) vs Logistic Regression for credit scoring.",
+    "shortAnswer": "Tree captures non-linear Secured Rescue (`CIBIL < 695 + Collateral`) natively without manual crosses; Logistic produces smoother continuous scorecards (`WOE/scorecards`).",
+    "explanation": "Complementary strengths.",
+    "hint": "Tree shines on rule pockets.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q15",
+    "question": "What happens if an applicant requests a loan during macro recession when actual defaults rise `2x` inside fixed leaves?",
+    "shortAnswer": "**Concept / Calibration Drift**—retrain/re-calibrate `predict_proba` and tighten `tau` upward based on live delinquency feedback!",
+    "explanation": "Continuous credit monitoring.",
+    "hint": "Monitor live realized default rates.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q16",
+    "question": "Does multiplying all INR fields (`Income` and `Loan`) by `100` (`Paise`) alter `LTI` or tree approvals?",
+    "shortAnswer": "`100 / 100` cancels inside `LTI` completely AND CART splits scale cleanly `100x` -> **0% change**!",
+    "explanation": "Complete unit invariance.",
+    "hint": "Currency scale cancels cleanly.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q17",
+    "question": "Why print `n` (`samples`) inside every leaf when approving credit rulebooks?",
+    "shortAnswer": "Credit committees reject rules grounded in fewer than `N_min` historical observations cleanly.",
+    "explanation": "Governance accountability.",
+    "hint": "Support count transparency.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q18",
+    "question": "If a single applicant has missing `MonthlyIncome` (`NaN`), what fails if raw Python evaluates `NaN <= 30000`?",
+    "shortAnswer": "Silently returns `False` (`implying > 30000 high income!!`)—NEVER score raw `NaN`s without imputation!",
+    "explanation": "Critical safety guard against silent pass-through.",
+    "hint": "Impute before inference.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q19",
+    "question": "How many features are strictly necessary to check for a borrower who fails `CIBIL <= 695` and `Collateral <= 0.5` early?",
+    "shortAnswer": "Just those 2 checks (`no extra bureau fee pulls needed downstream!`).",
+    "explanation": "Short-circuit cost savings in underwriting funnels.",
+    "hint": "Save bureau API pulls early.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q20",
+    "question": "Can you swap `DecisionTree` for `RandomForest` inside a bank underwriting API while keeping Reason Codes?",
+    "shortAnswer": "Yes—pair `RandomForest` (`or XGBoost`) cleanly with **SHAP (`TreeExplainer`)** ranking top 3 local negative drivers per declined applicant!",
+    "explanation": "Standard modern fintech solution.",
+    "hint": "XGBoost + SHAP reason codes.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q21",
+    "question": "Check `Approval Precision` vs `Approval Volume`: as `tau` rises from `0.50 -> 0.70 -> 0.90`, what tradeoff occurs?",
+    "shortAnswer": "Safe Precision rises cleanly while **Total Approved Volume (`Recall of Safe`) shrinks** (`fewer risky approvals yet rejects some creditworthy borrowers cleanly!`).",
+    "explanation": "Exact Precision-Recall tradeoff curve!",
+    "hint": "Stricter safety shrinks volume.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q22",
+    "question": "Why track **Profit-Weighted Expected Return** alongside ROC-AUC?",
+    "shortAnswer": "Captures actual rupee P&L rather than abstract symmetric classification errors.",
+    "explanation": "Aligns ML metrics directly to balance sheet.",
+    "hint": "Optimize expected ₹ profit.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q23",
+    "question": "Verify what happens if `RequestedLoan = ₹1,00,000` vs `₹5,00,000` has exact same `CIBIL, Income`:",
+    "shortAnswer": "`LTI` shifts `5x`, moving applicant accurately across leverage cutoffs cleanly!",
+    "explanation": "Responsive credit sizing.",
+    "hint": "Tests loan amount sensitivity.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q24",
+    "question": "Why check permutation importance on credit trees before quarterly sign-off?",
+    "shortAnswer": "Confirms creditworthiness drivers (`CIBIL, LTI, Collateral`) genuinely carry positive test drops ahead of incidental flags.",
+    "explanation": "Model risk validation standard.",
+    "hint": "Validate drivers out-of-sample.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 2: Loan approval model: What is a critical conceptual principle of Worked Example 2: Loan approval model (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 2: Loan approval model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 2: Loan approval model (Decision Tree Model Building and Interpretation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 2: Loan approval model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 2: Loan approval model (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t10-q25",
+    "question": "Summary of Worked Example 2?",
+    "shortAnswer": "Combine native INR + One-Hot categories + `LTI` leverage ratio, constrain leaves, tune `tau` cleanly for capital safety, and output clear Adverse Reasons!",
+    "explanation": "Full fintech underwriting blueprint.",
+    "hint": "LTI ratio + tau + Adverse logs.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 2 Loan Approval Model"
   }
 ];
-
-export default questions;

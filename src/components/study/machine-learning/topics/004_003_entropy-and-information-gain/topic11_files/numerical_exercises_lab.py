@@ -1,77 +1,35 @@
-"""
-=============================================================================
-TOPIC 11: NUMERICAL EXERCISES
-Module: Entropy and Information Gain (Slug: 004_003_entropy-and-information-gain)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Numerical Exercises.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
-
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic11LabEngine:
-    """
-    Simulation engine for Numerical Exercises in Entropy and Information Gain.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Numerical Exercises",
-            "module": "Entropy and Information Gain",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 11)")
-    print("NUMERICAL EXERCISES")
-    print("Module: Entropy and Information Gain")
-    print("=" * 80)
-    
-    lab = Topic11LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def entropy(counts):
+    c = np.asarray(counts, dtype=float)
+    p = c[c > 0] / c.sum()
+    return float(-np.sum(p * np.log2(p)))
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 11 LAB: NUMERICAL EXERCISES ON ENTROPY, INFO GAIN & GAIN RATIO")
+    print("=" * 84)
+
+    # Drill 1: Exact Dyadic 4-Class [8, 4, 2, 2]
+    h_dyadic = entropy([8, 4, 2, 2])
+    print(f"Drill 1 (Dyadic [8,4,2,2])  => H = {h_dyadic:.4f} bits (max 2.0000)")
+
+    # Drill 2: Weighted IG [10+, 6-] -> Left [8+, 2-], Right [2+, 4-]
+    hp = entropy([10, 6])
+    hl, hr = entropy([8, 2]), entropy([2, 4])
+    wh = (10/16)*hl + (6/16)*hr
+    ig = hp - wh
+    print(f"\nDrill 2 (Split [10,6])      => H_par={hp:.4f} | H_L={hl:.4f}, H_R={hr:.4f}")
+    print(f"                               Weighted H = {wh:.4f} => Exact IG = +{ig:.4f} bits")
+
+    # Drill 3: SplitInfo & Gain Ratio for [10, 6] branch sizes
+    si = entropy([10, 6])
+    gr = ig / si
+    print(f"\nDrill 3 (Gain Ratio)        => SplitInfo([10, 6]) = {si:.4f} => GainRatio = {gr:.4f}")
+
+    # Drill 4: Self-Info & Nats->Bits conversion
+    i_rare = -np.log2(1 / 64)
+    h_nats = float(-np.sum(np.array([5/8, 3/8]) * np.log([5/8, 3/8])))
+    print(f"\nDrill 4 (I & Base Convert)  => I(1/64)={i_rare:.1f} bits | {h_nats:.4f} nats / ln(2) = {h_nats/np.log(2):.4f} bits")
+    print("=" * 84)
+

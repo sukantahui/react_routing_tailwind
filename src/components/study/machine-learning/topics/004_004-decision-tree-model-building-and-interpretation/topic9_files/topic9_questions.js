@@ -1,280 +1,227 @@
-/**
- * Topic 9: Worked Example 1: Complete student prediction model
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
+    "id": "dtp-t9-q1",
+    "question": "Why build the Student Prediction Model on `Attendance%, MockScore%, LabsDone` instead of including `FinalPracticalScore`?",
+    "shortAnswer": "`FinalPracticalScore` occurs at semester end (`Target Leakage!`)—predictors MUST exist mid-semester before exams happen.",
+    "explanation": "Realistic deployment timeline check.",
+    "hint": "Use strictly pre-exam inputs.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
+    "id": "dtp-t9-q2",
+    "question": "What did testing `NoisePinCode` inside Worked Ex 1 demonstrate empirically?",
+    "shortAnswer": "Proved regularized `d=3, leaf=5` + **Permutation Importance on `X_test`** exposes zero-utility junk columns (`~0.00` drop) cleanly!",
+    "explanation": "Built-in canary sanity verification.",
+    "hint": "Noise scores ~0 on Test.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
+    "id": "dtp-t9-q3",
+    "question": "Why prefer Stratified 75/25 split over plain random unstratified shuffle on `N = 120`?",
+    "shortAnswer": "Guarantees exact identical `PASS/FAIL` proportions inside both `n=90` Train and `n=30` Test splits.",
+    "explanation": "Avoids unlucky test skew on small cohorts.",
+    "hint": "Lock class proportions.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
+    "id": "dtp-t9-q4",
+    "question": "In Worked Ex 1, why check **Recall on `FAIL` (`Class 0`)** carefully beside overall Accuracy?",
+    "shortAnswer": "Missing an at-risk learner (`False Negative`) skips vital remedial mentoring; high `FAIL` Recall ensures struggling students get timely outreach!",
+    "explanation": "Domain error asymmetry.",
+    "hint": "Catch failing students.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
+    "id": "dtp-t9-q5",
+    "question": "Verify leaf population health inside `d=3, min_samples_leaf=5`: why is `n >= 5` safer than `n = 1`?",
+    "shortAnswer": "Every exported rule & `P_pass` ratio draws from at least 5 real students instead of single outlier luck.",
+    "explanation": "Smoother probability estimates.",
+    "hint": "Solid statistical backing.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
+    "id": "dtp-t9-q6",
+    "question": "Compare `d=10, leaf=1` (`unconstrained`) vs `d=3, leaf=5` on the 6% label noise in Worked Ex 1:",
+    "shortAnswer": "`d=10` climbs toward `100%` train memorizing noise (`hurting Test`), while `d=3, leaf=5` keeps Train and Test aligned closely (`~87–90%`).",
+    "explanation": "Textbook overfitting cure.",
+    "hint": "Generalization gap shrinks cleanly.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
+    "id": "dtp-t9-q7",
+    "question": "If a classmate normalized `Attendance%` (`0..100`) and `LabsDone` (`2..10`) via `StandardScaler` first, how would model accuracy change?",
+    "shortAnswer": "Zero accuracy change—yet exported rule thresholds (`<= -0.34` instead of `<= 74.5%`) lose instant mentor readability!",
+    "explanation": "Keep readable native units.",
+    "hint": "Accuracy tied, clarity lost.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
+    "id": "dtp-t9-q8",
+    "question": "Once `NoisePinCode` confirms `~0.00` Permutation drop, what clean next step finishes production prep?",
+    "shortAnswer": "Remove `NoisePinCode` cleanly from input features and refit final `d=3, leaf=5` model (`simpler deployment schema, zero risk`).",
+    "explanation": "Lean feature footprint.",
+    "hint": "Drop confirmed dead columns.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q9",
+    "question": "How should mentors use `P_pass` (`e.g. 0.62` vs `0.95`) emitted by the student leaves?",
+    "shortAnswer": "Tier interventions cleanly: `< 0.50` urgent parent clinic, `0.50–0.75` borderline revision drills, `>= 0.90` self-paced capstones!",
+    "explanation": "Multi-tier actionability via leaf odds.",
+    "hint": "Probability tiers drive outreach.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q10",
+    "question": "What happens if an unseen transfer student enters `[Att=88%, Mock=76%, Labs=9]`?",
+    "shortAnswer": "Traverses `Att > threshold` -> `Mock > threshold` cleanly to high-confidence `PASS` leaf!",
+    "explanation": "Direct rule traversal.",
+    "hint": "All 3 metrics strong.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q11",
+    "question": "If a new cohort arrives next semester with `25%` higher average attendance overall (`harder test`), should mentors monitor drift?",
+    "shortAnswer": "Yes—monitor realized semester PASS rates per leaf (`Calibration Drift`) and re-fit/tune annually!",
+    "explanation": "Post-deploy monitoring hygiene.",
+    "hint": "Track cohort distribution shifts.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q12",
+    "question": "Why keep `random_state=42` pinned across stratified split AND Permutation repeats?",
+    "shortAnswer": "Ensures repeatable classroom benchmarks so instructors and learners observe identical diagnostic outputs.",
+    "explanation": "Deterministic experimentation.",
+    "hint": "Pin seeds.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q13",
+    "question": "Look at `LabsDone >= 7` conditional rule inside Worked Ex 1: what pedagogical story did the tree uncover cleanly?",
+    "shortAnswer": "Even students whose theory `MockScore` dips can pass solidly if consistent practical lab submissions (`>= 7`) stay strong!",
+    "explanation": "Actionable insight for teachers.",
+    "hint": "Practical recovery insight.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q14",
+    "question": "Could `LogisticRegression` capture `(Att >= 74 AND Mock >= 49) OR (Att >= 74 AND Labs >= 7)` without manual interaction terms?",
+    "shortAnswer": "Struggles around non-linear corner cutoffs (`Att >= 74` step gate); trees carve rectangular thresholds naturally!",
+    "explanation": "Tree corner strength.",
+    "hint": "Natural AND/OR thresholds.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q15",
+    "question": "What happens to `Confusion Matrix` if cutoff shifts from `0.50` up to `0.65` on `P_pass` (`stricter FAIL warning`)?",
+    "shortAnswer": "Flags borderline `55–64%` students as Needs Support—raising **FAIL Recall** at minor cost of slightly more extra check-ins!",
+    "explanation": "Threshold sensitivity tuning.",
+    "hint": "Raise pass cutoff -> catch more risks.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q16",
+    "question": "Why display `n` count inside every terminal leaf when exporting rules (`-> LEAF PASS (n=38, P=0.95)`)?",
+    "shortAnswer": "Shows support denominator transparently so `[n=38]` commands higher policy trust than `[n=5]`!",
+    "explanation": "Evidence transparency.",
+    "hint": "Show denominator `n`.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q17",
+    "question": "What would happen if someone trained WITHOUT shuffling a pre-sorted DataFrame (`sorted PASS first, FAIL last`) and sliced `[:90]` vs `[90:]` (`forgetting stratify/shuffle!`)?",
+    "shortAnswer": "**Disastrous**: `X_train` gets 100% PASS (`Root Leaf only!`) and `X_test` gets 100% FAIL (`0% test accuracy!!`). Always shuffle & stratify!",
+    "explanation": "Classic sequential slicing blunder.",
+    "hint": "Never slice unshuffled sorted rows!",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q18",
+    "question": "When checking Permutation Importance (`Topic 9`), why take average across `15` shuffles instead of `1`?",
+    "shortAnswer": "Single random permutation across `n = 30` test rows can wiggle `±0.03` by luck; 15 repeats yield smooth mean importance!",
+    "explanation": "Stabilizes finite-sample test estimation.",
+    "hint": "Multiple shuffle repeats.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q19",
+    "question": "Can this exact Python model predict an entire incoming classroom CSV batch simultaneously?",
+    "shortAnswer": "Yes—`pred(dt_reg, X_batch)` vectorizes thousands of predictions in milliseconds.",
+    "explanation": "Batch scoring readiness.",
+    "hint": "Fast loop/vectorized traversal.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q20",
+    "question": "Why check both **Train-Test Gap (`< 5%`)** AND **absolute Test Accuracy**?",
+    "shortAnswer": "A useless stump with `55% Train, 55% Test` has `0%` gap yet terrible bias—need BOTH high unseen accuracy AND tight gap!",
+    "explanation": "Avoids misleading zero-gap bias trap.",
+    "hint": "Zero gap isn't enough if accuracy low.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q21",
+    "question": "What error indicates forgotten NaN cleaning on real CSV attendance sheets?",
+    "shortAnswer": "Missing `Attendance` `NaN` evaluates `NaN <= 74.5` -> always `False` silently in raw Python (`sending missing rows right without warning!!`)—ALWAYS check `np.isnan` or impute first!",
+    "explanation": "Silent NumPy/Python `NaN <= t == False` trap!!",
+    "hint": "`NaN <= anything` returns False silently!",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q22",
+    "question": "HUGE CATCH! Repeat why `NaN <= threshold` returning silent `False` in raw NumPy/Python loops is dangerous!",
+    "shortAnswer": "Unlike raising `ValueError`, Python evaluates `float('nan') <= 74.5` cleanly to `False`, silently routing missing values down Right branch as if they passed high attendance!! Explicitly `SimpleImputer` beforehand!",
+    "explanation": "Silent bug prevention!",
+    "hint": "Never trust raw NaN comparisons.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q23",
+    "question": "If class balance shifts from `50/50` to `90% PASS / 10% FAIL`, which tuning change helps keep `FAIL` isolated?",
+    "shortAnswer": "Set `class_weight='balanced'` paired with `min_samples_leaf >= 5` and tune threshold `tau` on PR-AUC / F1!",
+    "explanation": "Imbalance protection.",
+    "hint": "Weight minority + leaf floor.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q24",
+    "question": "How many edges does our tuned `d=3` Student tree traverse at maximum for any student?",
+    "shortAnswer": "At most `3` lightweight comparisons (`microseconds`).",
+    "explanation": "Fast rule evaluation.",
+    "hint": "Bounded by depth `3`.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 1: Complete student prediction model: What is a critical conceptual principle of Worked Example 1: Complete student prediction model (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Complete student prediction model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Complete student prediction model (Decision Tree Model Building and Interpretation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Complete student prediction model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Complete student prediction model (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t9-q25",
+    "question": "Summary of Worked Example 1?",
+    "shortAnswer": "Stratify -> Compare constrained vs deep against unseen test -> Verify rules & Recall -> Audit `X_test` Permutation to drop noise columns!",
+    "explanation": "End-to-end classroom engineering.",
+    "hint": "Complete lifecycle in action.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Prediction Model"
   }
 ];
-
-export default questions;

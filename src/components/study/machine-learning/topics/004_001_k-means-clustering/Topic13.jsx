@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic13_files/worked_example_1_customer_segmentation_lab.py?raw";
 import noteText from "./topic13_files/topic13_note.txt?raw";
 import questions from "./topic13_files/topic13_questions.js";
 
-const Topic13 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 13
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 1: Customer segmentation
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 1: Customer segmentation within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 1: Customer segmentation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, worked example 1: customer segmentation establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 1: Customer segmentation Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 1: customer segmentation models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 1: customer segmentation pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 1: customer segmentation algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 1: customer segmentation classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 1: Customer segmentation
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 1: Customer segmentation
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_1_customer_segmentation_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 1: Customer segmentation — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 1: Customer segmentation"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 13 Note"
-          downloadFileName="topic13_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 1: Customer segmentation in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 13,
+  "title": "Worked Example 1: Customer segmentation",
+  "badgeCategory": "Worked Case Study 1 • RFM & Spend Segmentation (₹)",
+  "heroSummary": "End-to-end production segmentation of Barrackpore & Kolkata retail shoppers across Monthly Spend (₹) and Visit Frequency—cleaning skew, scaling axes fairly, picking K=3 via Elbow + Silhouette, and decoding Rupee business personas.",
+  "kpis": [
+    {
+      "label": "Features Used",
+      "value": "AnnualSpend (₹), Visits",
+      "sub": "Classic 2D RFM slice"
+    },
+    {
+      "label": "Scaling Mandate",
+      "value": "StandardScaler()",
+      "sub": "Mandatory before Euclidean"
+    },
+    {
+      "label": "Optimal K Found",
+      "value": "K = 3 Personas",
+      "sub": "Budget, VIP, Big-Ticket"
+    },
+    {
+      "label": "Post-Step",
+      "value": "inverse_transform()",
+      "sub": "Convert z-scores back to ₹"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Problem Does Customer Segmentation Solve?",
+      "body": "Instead of blasting identical ₹200 festival SMS coupons to every buyer across Barrackpore, K-Means reveals distinct purchasing personas purely from behavioral transaction data."
+    },
+    {
+      "heading": "Why Must Annual Spend (₹) and Store Visits Be Scaled First?",
+      "body": "Annual Spend spans `₹1,500–₹25,000` (range `23,500`) whereas Store Visits span `1–12` (range `11`). Unscaled Euclidean distance would turn K-Means into a blind 1D Spend slicer!"
+    },
+    {
+      "heading": "How Do We Execute Full Production Customer Clustering?",
+      "body": "Check log-skew if heavy-tailed -> `StandardScaler().fit_transform(X)` -> sweep `K=2..6` checking Elbow + Silhouette -> refit `KMeans(n_clusters=3, n_init=20)` -> `scaler.inverse_transform(km.cluster_centers_)` to read authentic ₹ centers."
+    },
+    {
+      "heading": "When Should Personas Be Re-Clustered?",
+      "body": "Re-fit periodically (quarterly or post-Puja festival sale) because dormant customers migrate segments when habits shift."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🛍️",
+      "title": "Three Aisles at Shyamnagar Bazaar",
+      "text": "Cluster 0 buys daily ₹1.8k essentials; Cluster 1 loyal VIPs spend ₹14.5k across 11 visits/mo; Cluster 2 drops ₹22k once or twice a month on appliances!"
+    },
+    {
+      "icon": "📏",
+      "title": "Unifying Measuring Tapes",
+      "text": "Z-scoring brings Rupee currency and Visit count onto equal `SD = 1.0` rulers before measuring distance."
+    },
+    {
+      "icon": "🏷️",
+      "title": "Unboxing Raw Numeric Labels",
+      "text": "Renaming anonymous `'Cluster 1'` -> `'High-Frequency Loyal VIP'` turns math centroids into marketing playbooks."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Segment ID (Post-Profiling)",
+      "Avg Monthly Spend (₹)",
+      "Monthly Visits",
+      "Marketing Action"
+    ],
+    "rows": [
+      [
+        "Budget Occasional",
+        "~₹1,800",
+        "~2.0 visits/mo",
+        "Combo bundle discounts to lift basket value"
+      ],
+      [
+        "VIP Frequent",
+        "~₹14,500",
+        "~11.0 visits/mo",
+        "Zero-fee loyalty perks & early festive preview"
+      ],
+      [
+        "Big-Ticket Rare",
+        "~₹22,000",
+        "~1.5 visits/mo",
+        "Extended warranty offers & seasonal retention ping"
+      ],
+      [
+        "Noise / Outlier Check",
+        "Extreme > 3 SD",
+        "Single bulk corp buy",
+        "Assign dedicated B2B key account manager"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "RFM Matrix",
+      "definition": "Recency (days since order), Frequency (visit count), Monetary (₹ spend) feature table.",
+      "relevance": "Gold-standard retail clustering input."
+    },
+    {
+      "term": "Z-Score Centroid Back-Transform",
+      "definition": "Running `scaler.inverse_transform(km.cluster_centers_)` to recover interpretable ₹ and count averages.",
+      "relevance": "Never report standardized `z = +1.34` to store managers!"
+    },
+    {
+      "term": "Skewness Compression (`log1p`)",
+      "definition": "Taking `np.log1p(spend)` before `StandardScaler` when few whale spenders compress normal shoppers.",
+      "relevance": "Prevents 2 billionaire buyers consuming an entire cluster!"
+    },
+    {
+      "term": "Segment Drift",
+      "definition": "Shift in cluster populations over quarters.",
+      "relevance": "Triggers scheduled model refits."
+    }
+  ],
+  "studioMode": "worked",
+  "formulas": [
+    {
+      "name": "Pipeline Transform Order",
+      "equation": "X_scaled = (X − μ_train) / σ_train   ⇒   labels = KMeans(3).fit_predict(X_scaled)",
+      "notes": "Save fitted scaler & KMeans together in a scikit-learn `Pipeline`."
+    },
+    {
+      "name": "Centroid Recovery in Rupees",
+      "equation": "μ_orig,k = μ_scaled,k · σ_train + μ_train",
+      "notes": "Matches `scaler.inverse_transform(km.cluster_centers_)` identically."
+    },
+    {
+      "name": "Per-Cluster Population Share",
+      "equation": "Share_k = Count(C_k) / N × 100%",
+      "notes": "Check no degenerate 1-customer singleton cluster exists."
+    },
+    {
+      "name": "RFM Distance Intuition",
+      "equation": "d(i, μ_k)² = (z_Spend,i − z_μS)² + (z_Visits,i − z_μV)²",
+      "notes": "Equal weighting unless business weights are intentionally supplied."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Electronics Outlet",
+      "title": "Separating VIP Frequent Buyers From Rare Big-Ticket Buyers",
+      "detail": "SortedSpend missed why ₹22k one-off AC buyers needed warranty reminders while ₹14.5k/11-visit regulars wanted points cards."
+    },
+    {
+      "location": "Chandan Pukur Grocery Chain",
+      "title": "Log-Transforming Skewed Wholesale Receipts",
+      "detail": "`np.log1p` kept ₹2,50,000 wedding caterer orders from collapsing 300 household shoppers into one crowded group."
+    },
+    {
+      "location": "Salt Lake SaaS App",
+      "title": "Feature-Weighted Usage vs Subscription Tier",
+      "detail": "Discovered dormant heavy-seat accounts at high churn risk."
+    },
+    {
+      "location": "Kolkata Apparel Boutique",
+      "title": "Puja Pre-Launch Campaign Targeting",
+      "detail": "Cut SMS campaign spend by 42% by messaging only high-propensity VIP Frequent shoppers."
+    }
+  ],
+  "pitfalls": [
+    "Clustering unscaled `[MonthlySpend_INR, Visits]` directly so Visits completely vanish.",
+    "Passing `CustomerID` (`1001, 1002, ...`) into `KMeans.fit()` as a numeric feature!",
+    "Reporting `z = +1.42` centroid coordinates instead of inverse-transforming back to `₹14,500`.",
+    "Blindly choosing `K=3` without verifying WCSS Elbow & Silhouette scores."
+  ],
+  "bestPractices": [
+    "Drop non-behavioral IDs (`CustomerID`, `Phone`) before matrix assembly.",
+    "Check histograms for heavy right-tail skew (`log1p` + `StandardScaler`).",
+    "Wrap preprocessing + `KMeans` inside `sklearn.pipeline.Pipeline` for unseen new shoppers.",
+    "Always build a `groupby('Segment').agg(['mean','median','count'])` persona summary table."
+  ],
+  "hintPrompt": "Notice in `Worked Ex 1` why VIP Frequent (`₹14.5k, 11/mo`) and Big-Ticket Rare (`₹22k, 1.5/mo`) only separate properly once `Visits` gets standardized alongside `Spend`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Why MUST you strip `Customer_ID` (`5001..5500`) out of `X` before clustering shopper data?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because Euclidean distance would falsely group consecutive signup IDs together as 'similar buyers'!"
+        },
+        {
+          "label": "B",
+          "text": "KMeans rejects integer columns"
+        },
+        {
+          "label": "C",
+          "text": "StandardScaler fails on numbers above 100"
+        },
+        {
+          "label": "D",
+          "text": "Silhouette score becomes undefined"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Identifiers are arbitrary keys, not behavioral features."
+    },
+    {
+      "id": 2,
+      "scenario": "How do you translate standardized K-Means cluster centers back into genuine Indian Rupees (₹) and visit counts?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Call `scaler.inverse_transform(km.cluster_centers_)` (or compute `.groupby('cluster').mean()` on the raw DataFrame)"
+        },
+        {
+          "label": "B",
+          "text": "Multiply `inertia_` by `K`"
+        },
+        {
+          "label": "C",
+          "text": "Set `random_state=0`"
+        },
+        {
+          "label": "D",
+          "text": "Apply PCA inverse twice"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Both `inverse_transform` and original-scale groupby restore exact domain units cleanly!"
+    }
+  ],
+  "labFileName": "worked_example_1_customer_segmentation_lab.py",
+  "teacherNote": "Focus carefully on the core intuition of Worked Example 1: Customer segmentation (Worked Case Study 1 • RFM & Spend Segmentation (₹)). Whenever applying Euclidean distance in real Barrackpore/Kolkata tabular work, inspect feature scales first, verify monotonic WCSS drops across iterations, and run the attached Python lab line by line before moving on."
 };
+
+const Topic13 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic13;

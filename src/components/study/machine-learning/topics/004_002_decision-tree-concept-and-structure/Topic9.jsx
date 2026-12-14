@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtTopicShell from "../../decision-tree/DtTopicShell";
 import labCode from "./topic9_files/stopping_criteria_lab.py?raw";
 import noteText from "./topic9_files/topic9_note.txt?raw";
 import questions from "./topic9_files/topic9_questions.js";
 
-const Topic9 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Concept and Structure • Topic 9
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Stopping criteria
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Stopping criteria within the comprehensive framework of Decision Tree Concept and Structure. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Stopping criteria
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Concept and Structure, stopping criteria establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Stopping criteria Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented stopping criteria models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed stopping criteria pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied stopping criteria algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered stopping criteria classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Stopping criteria
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Stopping criteria
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="stopping_criteria_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Stopping criteria — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Stopping criteria"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 9 Note"
-          downloadFileName="topic9_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Stopping criteria in Decision Tree Concept and Structure is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 9,
+  "title": "Stopping criteria",
+  "badgeCategory": "Pre-Pruning Controls • Halting Growth Before Noise Splits",
+  "heroSummary": "Stopping Criteria (`Pre-Pruning`) halt recursive splitting BEFORE the tree memorizes noise—using structural purity, depth ceilings (`max_depth`), sample thresholds (`min_samples_split`, `min_samples_leaf`), leaf caps, and `min_impurity_decrease`.",
+  "kpis": [
+    {
+      "label": "Natural Stops",
+      "value": "Pure / Zero Gain",
+      "sub": "Impurity = 0 or no cuts"
+    },
+    {
+      "label": "Depth Guard",
+      "value": "max_depth",
+      "sub": "Caps root-to-leaf steps"
+    },
+    {
+      "label": "Density Guards",
+      "value": "min_samples_split/leaf",
+      "sub": "Protects sample denominator"
+    },
+    {
+      "label": "Gain Floor",
+      "value": "min_impurity_decrease",
+      "sub": "Rejects trivial noise cuts"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Are Stopping Criteria (`Early Stopping / Pre-Pruning`)?",
+      "body": "Rules checked BEFORE executing any new split inside `build_tree()`: if ANY condition fails (`too deep`, `too few records`, `already pure`, `tiny gain`), splitting stops and the node immediately turns into a Leaf!"
+    },
+    {
+      "heading": "Why Can't We Simply Wait Until Every Leaf Is Pure (`Gini = 0`)?",
+      "body": "Real tabular data always carries contradictory human noise! Splitting endlessly until zero training error isolates single noisy exceptions (`n = 1` leaves), spiking unseen test error!"
+    },
+    {
+      "heading": "How Do `min_samples_split` and `min_samples_leaf` Work Together?",
+      "body": "`min_samples_split` guards the PARENT (`parent needs >= 10 to even try splitting`); `min_samples_leaf` guards BOTH CHILDREN (`neither child can shrink below 5 after split!`)."
+    },
+    {
+      "heading": "When Is Post-Pruning Better Than Aggressive Pre-Pruning?",
+      "body": "Whenever early horizon interactions (`XOR`-style depth-2 combos) fail weak Depth-1 gain thresholds! Growing deep then calling Cost-Complexity Pruning (`ccp_alpha`) handles horizons cleanly."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚦",
+      "title": "Speed Limits & Minimum Lane Rules",
+      "text": "`max_depth` acts like height clearance under a bridge; `min_samples_leaf` prevents tiny 1-scooter dirt shortcuts from cracking main highways!"
+    },
+    {
+      "icon": "✂️",
+      "title": "Trimming As You Grow vs Trimming Later",
+      "text": "Pre-pruning stops a sapling from growing useless twigs mid-season (`fast training!`); post-pruning (`ccp_alpha`) prunes excess branches after seeing full canopy."
+    },
+    {
+      "icon": "🔬",
+      "title": "Statistical Power Floor",
+      "text": "You wouldn't publish a city survey based on `1` person! Setting `min_samples_leaf = 10` stops tiny anecdotal leaves from posing as rules."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Parameter (`sklearn`)",
+      "Default",
+      "What It Prevents",
+      "Side-Effect If Set Too Strict"
+    ],
+    "rows": [
+      [
+        "`max_depth`",
+        "`None` (unbounded!)",
+        "Deep narrow memorizing chains",
+        "`max_depth=1` underfits complex boundaries badly"
+      ],
+      [
+        "`min_samples_split`",
+        "`2` (splits down to pairs!)",
+        "Splitting tiny noisy parent subgroups",
+        "Prevents legitimate fine sub-clusters near tails"
+      ],
+      [
+        "`min_samples_leaf`",
+        "`1` (singletons allowed!)",
+        "`n=1` extreme outlier fragments & jagged probabilities",
+        "Blocks small rare positive minority leaves"
+      ],
+      [
+        "`min_impurity_decrease`",
+        "`0.0` (accepts tiny splits)",
+        "Marginal splits adding complexity without clear gain",
+        "Horizon effect misses weak Level-1 stepping stones!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Pre-Pruning (Early Stopping)",
+      "definition": "Halt conditions checked **during** tree construction before creating new child branches.",
+      "relevance": "Fast training + direct memory cap."
+    },
+    {
+      "term": "Unconstrained `max_depth=None` Default Trap",
+      "definition": "Scikit-learn defaults (`max_depth=None, min_samples_split=2, min_samples_leaf=1`) grow trees until ALL leaves are pure!",
+      "relevance": "Almost ALWAYS overfits out-of-the-box without tuning!"
+    },
+    {
+      "term": "`max_leaf_nodes`",
+      "definition": "Caps total terminal Leaves globally via best-first expansion regardless of asymmetric branch depths.",
+      "relevance": "Smooth alternative knob to fixed depth!"
+    },
+    {
+      "term": "Horizon Effect Trap",
+      "definition": "Stopping cleanly at `min_impurity_decrease` on Depth 1 misses a high-gain combo sitting right underneath at Depth 2.",
+      "relevance": "Justifies testing post-pruning (`ccp_alpha`)!"
+    }
+  ],
+  "studioMode": "overfit",
+  "formulas": [
+    {
+      "name": "Parent Split Guard",
+      "equation": "Allow split  iff  N_node ≥ min_samples_split   AND   I(node) > 0",
+      "notes": "Stops small subsets early."
+    },
+    {
+      "name": "Child Balance Guard",
+      "equation": "Valid cutoff t  iff  N_Left(t) ≥ min_samples_leaf   AND   N_Right(t) ≥ min_samples_leaf",
+      "notes": "Prevents `[999, 1]` outlier peeling cleanly!"
+    },
+    {
+      "name": "Sklearn Scaled Impurity Threshold",
+      "equation": "(N_t / N_total) · [ I_t − (N_L/N_t)·I_L − (N_R/N_t)·I_R ] ≥ min_impurity_decrease",
+      "notes": "Notice global `N_t / N_total` weight penalizes deep tiny nodes automatically!"
+    },
+    {
+      "name": "Leaf-vs-Split Asymmetric Rule",
+      "equation": "N_parent ≥ 2 · min_samples_leaf   (necessary to split at all!)",
+      "notes": "If `min_samples_leaf=10`, any node with `< 20` samples CANNOT possibly split cleanly!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Tuition Center",
+      "title": "Default Sklearn Hit 100% Train, Collapsed to 66% Val",
+      "detail": "Without setting stopping caps on 120 noisy student logs, `max_depth=None` grew 29 leaves! Capping `min_samples_leaf=8` lifted Val accuracy to 87%!"
+    },
+    {
+      "location": "Kolkata FinTech Loan Desk",
+      "title": "Stopping `[999 Approved, 1 Defaulter]` Peeling",
+      "detail": "`min_samples_split=5` failed to stop peeling 1 outlier off 1,000 rows (`1000 >= 5` passed!); setting `min_samples_leaf=25` blocked single-outlier splits completely!"
+    },
+    {
+      "location": "Shyamnagar E-Commerce Churn",
+      "title": "`max_leaf_nodes=12` Clean Asymmetric Fit",
+      "detail": "Let one complex VIP sub-branch go Depth 5 while terminating simple low-visit leaves cleanly at Depth 1 within a 12-rule SLA!"
+    },
+    {
+      "location": "Horizon Effect Test",
+      "title": "Why `min_impurity_decrease=0.05` Killed XOR Prematurely",
+      "detail": "Blocked Root split cleanly because `Gain(XOR_root) == 0.00`—while `ccp_alpha` post-pruning preserved the full 2-step solution!"
+    }
+  ],
+  "pitfalls": [
+    "Leaving `DecisionTreeClassifier()` at sklearn's unregularized defaults (`max_depth=None, min_samples_leaf=1`) on noisy datasets!",
+    "Thinking `min_samples_split = 20` blocks forming a `1-sample` child (`NO! A parent of 100 rows can still peel [99, 1] -> use min_samples_leaf to protect children!`).",
+    "Forgetting `min_impurity_decrease` multiplies by `(N_node / N_total)` inside sklearn, causing unexpected early halts if set too high like `0.1`!",
+    "Tuning stopping criteria directly on `X_test` repeatedly (`leaks validation into model selection`—use `GridSearchCV` on train folds!)."
+  ],
+  "bestPractices": [
+    "Always constrain default trees (`start with max_depth=3..6` AND `min_samples_leaf=5..20`) before inspecting baselines.",
+    "Prefer `min_samples_leaf` over `min_samples_split` whenever peeling outlier points (`[99, 1]`) is the main risk.",
+    "Compare Pre-Pruning (`max_depth, min_samples_leaf`) against Cost-Complexity Post-Pruning (`ccp_alpha`) via cross-validation.",
+    "Inspect actual `dt.get_depth()` and `dt.get_n_leaves()` after fitting to verify stopping gates triggered meaningfully."
+  ],
+  "hintPrompt": "Watch carefully: if `min_samples_leaf = 10` and a node has `18` students (`12 PASS, 6 FAIL`), can ANY split possibly succeed? No (`10 + 10 = 20 > 18`), so it stops instantly!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "A parent node holds `100` applicants. You set `min_samples_split = 20` and `min_samples_leaf = 1`. Can the tree split off `1` extreme outlier (`[99, 1]`)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "YES (`100 >= 20` passes split gate AND `1 >= 1` passes leaf gate!)—you needed `min_samples_leaf >= 10` to block that `[99, 1]` peel!"
+        },
+        {
+          "label": "B",
+          "text": "No—`min_samples_split=20` forces leaves >= 20"
+        },
+        {
+          "label": "C",
+          "text": "Scikit-learn crashes on skewed splits"
+        },
+        {
+          "label": "D",
+          "text": "Only at Root Depth 0"
+        }
+      ],
+      "correct": "A",
+      "explanation": "`min_samples_split` checks parent count; `min_samples_leaf` checks EACH resulting child count!"
+    },
+    {
+      "id": 2,
+      "scenario": "Why are sklearn defaults (`max_depth=None, min_samples_split=2, min_samples_leaf=1`) prone to overfitting on noisy datasets?",
+      "options": [
+        {
+          "label": "A",
+          "text": "They let recursive splitting continue down to `1-sample` completely pure memorized leaves!"
+        },
+        {
+          "label": "B",
+          "text": "They freeze trees cleanly at Depth 1"
+        },
+        {
+          "label": "C",
+          "text": "They ignore `y_train` completely"
+        },
+        {
+          "label": "D",
+          "text": "They turn Gini into Cosine distance"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Unbounded depth captures every noisy exception in tiny leaves."
+    }
+  ],
+  "labFileName": "stopping_criteria_lab.py",
+  "teacherNote": "Focus carefully on Stopping criteria (Pre-Pruning Controls • Halting Growth Before Noise Splits). Notice how Decision Trees keep native INR and percentage units readable without StandardScaler, always conserve sample counts across branches, and require regularizing depth or pruning ccp_alpha to stop memorizing noise. Step through the attached Python lab line by line before advancing."
 };
+
+const Topic9 = () => (
+  <DtTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic9;

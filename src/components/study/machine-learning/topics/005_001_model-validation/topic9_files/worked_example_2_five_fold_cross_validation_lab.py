@@ -1,77 +1,60 @@
-"""
-=============================================================================
-TOPIC 9: WORKED EXAMPLE 2: FIVE-FOLD CROSS-VALIDATION
-Module: Model Validation (Slug: 005_001_model-validation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 2: Five-fold cross-validation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 9 Lab: Complete End-to-End 5-Fold Stratified CV + Per-Fold Scaler + Locked Test
+rng = np.random.default_rng(99)
+N = 350
+# 3 genuine predictive features + 12 pure distractor noise features!
+X = rng.normal(0, 1, size=(N, 15))
+y = ((1.9 * X[:, 0] - 1.5 * X[:, 1] + 1.2 * X[:, 2] + rng.normal(0, 1.0, N)) > 0).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# 1) Outer Locked Split: 80% Train_Pool (280), 20% Sealed Test (70)
+pos, neg = np.where(y == 1)[0], np.where(y == 0)[0]
+rng.shuffle(pos); rng.shuffle(neg)
+p_cut, n_cut = int(0.80 * len(pos)), int(0.80 * len(neg))
+pool_i = np.concatenate([pos[:p_cut], neg[:n_cut]])
+test_i = np.concatenate([pos[p_cut:], neg[n_cut:]])
 
-class Topic9LabEngine:
-    """
-    Simulation engine for Worked Example 2: Five-fold cross-validation in Model Validation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def make_stratified_5folds(idx_pool, y_all, seed=42):
+    r = np.random.default_rng(seed)
+    c0 = idx_pool[y_all[idx_pool] == 0]; r.shuffle(c0)
+    c1 = idx_pool[y_all[idx_pool] == 1]; r.shuffle(c1)
+    s0, s1 = np.array_split(c0, 5), np.array_split(c1, 5)
+    return [np.concatenate([s0[k], s1[k]]) for k in range(5)]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 2: Five-fold cross-validation",
-            "module": "Model Validation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 9)")
-    print("WORKED EXAMPLE 2: FIVE-FOLD CROSS-VALIDATION")
-    print("Module: Model Validation")
-    print("=" * 80)
-    
-    lab = Topic9LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def train_and_eval_fold(X_tr, y_tr, X_ev, y_ev, lam, steps=350, lr=0.25):
+    # Fold-isolated Z-scaling cleanly!
+    mu, sd = X_tr.mean(axis=0), X_tr.std(axis=0) + 1e-8
+    Z_tr = np.column_stack([np.ones(len(X_tr)), (X_tr - mu) / sd])
+    Z_ev = np.column_stack([np.ones(len(X_ev)), (X_ev - mu) / sd])
+    w = np.zeros(Z_tr.shape[1])
+    for _ in range(steps):
+        p = 1.0 / (1.0 + np.exp(-np.clip(Z_tr @ w, -20, 20)))
+        g = (Z_tr.T @ (p - y_tr)) / len(y_tr)
+        g[1:] += lam * w[1:]
+        w -= lr * g
+    pred = ((Z_ev @ w) >= 0.0).astype(int)
+    return float(np.mean(pred == y_ev)) * 100
 
 if __name__ == "__main__":
-    run_laboratory()
+    folds = make_stratified_5folds(pool_i, y, seed=42)
+    print("=" * 84)
+    print(f"TOPIC 9 WORKED EX 2: 5-FOLD STRATIFIED CV TUNING (Pool={len(pool_i)}, Locked Test={len(test_i)})")
+    print("=" * 84)
+    best_lam, best_cv = None, -1.0
+    for lam in [0.0, 0.01, 0.1, 0.5, 2.0, 10.0]:
+        fold_accs = []
+        for k in range(5):
+            va_k = folds[k]
+            tr_k = np.concatenate([folds[j] for j in range(5) if j != k])
+            fold_accs.append(train_and_eval_fold(X[tr_k], y[tr_k], X[va_k], y[va_k], lam=lam))
+        m_cv, s_cv = float(np.mean(fold_accs)), float(np.std(fold_accs))
+        print(f"L2 lam = {lam:5.2f} | Fold Accs: {[round(v,1) for v in fold_accs]} | CV = {m_cv:5.2f}% +/- {s_cv:4.2f}%")
+        if m_cv > best_cv:
+            best_cv, best_lam = m_cv, lam
+
+    # Final single-shot Refit on all 280 Pool rows -> Score Sealed Test ONCE!
+    sealed_test_acc = train_and_eval_fold(X[pool_i], y[pool_i], X[test_i], y[test_i], lam=best_lam)
+    print("-" * 84)
+    print(f"Selected Penalty Strictly via 5-Fold CV: lam = {best_lam} (CV = {best_cv:.2f}%)")
+    print(f"FINAL REFIT ON ALL {len(pool_i)} -> SEALED X_TEST ACCURACY: {sealed_test_acc:.2f}%")
+    print("=" * 84)

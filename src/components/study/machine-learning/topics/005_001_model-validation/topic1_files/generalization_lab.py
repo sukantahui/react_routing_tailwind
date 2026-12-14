@@ -1,77 +1,33 @@
-"""
-=============================================================================
-TOPIC 1: GENERALIZATION
-Module: Model Validation (Slug: 005_001_model-validation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Generalization.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 1 Lab: Visualizing Generalization Across Polynomial Complexity Degrees 1..9
+rng = np.random.default_rng(7)
+true_fn = lambda x: np.sin(1.4 * np.pi * x) + 0.35 * x
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+x_tr = np.sort(rng.uniform(-1, 1, size=24))
+y_tr = true_fn(x_tr) + rng.normal(0, 0.25, size=24)
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Generalization in Model Validation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+x_te = np.linspace(-0.98, 0.98, 120)
+y_te = true_fn(x_te) + rng.normal(0, 0.25, size=120)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Generalization",
-            "module": "Model Validation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def poly_design(x, deg):
+    return np.column_stack([x ** p for p in range(deg + 1)])
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("GENERALIZATION")
-    print("Module: Model Validation")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def fit_and_eval(deg):
+    A_tr = poly_design(x_tr, deg)
+    A_te = poly_design(x_te, deg)
+    # Least squares solution cleanly via numpy.linalg.lstsq
+    w, *_ = np.linalg.lstsq(A_tr, y_tr, rcond=None)
+    tr_rmse = np.sqrt(np.mean((y_tr - A_tr @ w) ** 2))
+    te_rmse = np.sqrt(np.mean((y_te - A_te @ w) ** 2))
+    return tr_rmse, te_rmse
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 82)
+    print("TOPIC 1 LAB: POLYNOMIAL GENERALIZATION PROFILE (BIAS -> SWEET SPOT -> VARIANCE)")
+    print("=" * 82)
+    for d in [1, 2, 3, 4, 6, 9]:
+        tr_e, te_e = fit_and_eval(d)
+        state = "HIGH BIAS (Underfit)" if d == 1 else ("HIGH VARIANCE (Overfit)" if te_e > 0.45 else "GOOD GENERALIZATION")
+        print(f"Degree {d:2d} | Train RMSE: {tr_e:6.3f} | Unseen Test RMSE: {te_e:6.3f} | Regime: {state}")
+    print("=" * 82)

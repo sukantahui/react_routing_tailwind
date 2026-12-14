@@ -1,77 +1,38 @@
-"""
-=============================================================================
-TOPIC 2: ROOT NODE
-Module: Decision Tree Concept and Structure (Slug: 004_002_decision-tree-concept-and-structure)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Root node.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Exhaustive Root Node Selection on 10 Barrackpore Student Records
+# Columns: [Attendance%, MockScore%] | y: 1=PASS, 0=FAIL
+X = np.array([
+    [52, 48], [60, 55], [68, 70], [71, 60],  # Below 75% att -> ALL FAIL
+    [78, 42], [80, 44],                      # High att, low mock -> FAIL
+    [76, 65], [82, 72], [88, 86], [92, 90]   # High att & mock -> PASS
+], dtype=float)
+y = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1])
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def gini_impurity(labels):
+    if len(labels) == 0:
+        return 0.0
+    p1 = np.mean(labels == 1)
+    return 1.0 - p1**2 - (1.0 - p1)**2
 
-class Topic2LabEngine:
-    """
-    Simulation engine for Root node in Decision Tree Concept and Structure.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+parent_g = gini_impurity(y)
+best = (-1.0, None, None)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Root node",
-            "module": "Decision Tree Concept and Structure",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+print(f"Parent Root Gini (N={len(y)}, 4 PASS / 6 FAIL) = {parent_g:.4f}\n")
+for j, fname in enumerate(["Attendance", "MockScore"]):
+    vals = np.sort(np.unique(X[:, j]))
+    best_feat_gain = -1.0
+    best_feat_t = None
+    for idx in range(len(vals) - 1):
+        t = 0.5 * (vals[idx] + vals[idx + 1])
+        mask = X[:, j] <= t
+        w_g = (mask.sum() * gini_impurity(y[mask]) + (~mask).sum() * gini_impurity(y[~mask])) / len(y)
+        gain = parent_g - w_g
+        if gain > best_feat_gain:
+            best_feat_gain, best_feat_t = gain, t
+        if gain > best[0]:
+            best = (gain, fname, t)
+    print(f"Best Root Split candidate for {fname:10s}: <= {best_feat_t:5.1f}  | Gini Gain = +{best_feat_gain:.4f}")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 2)")
-    print("ROOT NODE")
-    print("Module: Decision Tree Concept and Structure")
-    print("=" * 80)
-    
-    lab = Topic2LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+print(f"\n>>> WINNER ELECTED ROOT NODE: [{best[1]} <= {best[2]:.1f}] (Gain = +{best[0]:.4f}) <<<")
 
-if __name__ == "__main__":
-    run_laboratory()

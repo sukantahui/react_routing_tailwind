@@ -1,77 +1,63 @@
-"""
-=============================================================================
-TOPIC 13: WORKED EXAMPLE 1: STUDENT PASS/FAIL DECISION TREE
-Module: Decision Tree Concept and Structure (Slug: 004_002_decision-tree-concept-and-structure)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: Student pass/fail decision tree.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Worked Example 1: Student Pass/Fail Tree Built From Scratch Using Exact Gini Gain
+# Features: [Attendance%, MockScore%, LabsDone] -> Label: 1=PASS, 0=FAIL
+X_tr = np.array([
+    [52, 60, 5], [60, 72, 6], [68, 42, 4], [71, 55, 7],   # Att < 75 -> FAIL (4)
+    [83, 47, 3],                                           # Att>=75, Mock<50, Labs<6 -> FAIL (1)
+    [79, 44, 7], [82, 46, 8],                              # Att>=75, Mock<50, Labs>=6 -> PASS (2)
+    [76, 65, 6], [84, 72, 7], [88, 86, 9], [92, 91, 10], [80, 58, 5] # Att>=75, Mock>=50 -> PASS (5)
+], dtype=float)
+y_tr = np.array([0,0,0,0, 0, 1,1, 1,1,1,1,1])
+feats = ["Attendance", "MockScore", "LabsDone"]
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def gini(y):
+    if len(y) == 0: return 0.0
+    p = np.mean(y == 1)
+    return 1.0 - p**2 - (1 - p)**2
 
-class Topic13LabEngine:
-    """
-    Simulation engine for Worked Example 1: Student pass/fail decision tree in Decision Tree Concept and Structure.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def build(X, y, depth=0, max_d=3):
+    if len(np.unique(y)) == 1 or depth >= max_d:
+        p1 = float(np.mean(y == 1))
+        return {"leaf": "PASS" if p1 >= 0.5 else "FAIL", "counts": [int((y==0).sum()), int((y==1).sum())]}
+    pg = gini(y)
+    best = (0.0, None)
+    for j in range(X.shape[1]):
+        u = np.sort(np.unique(X[:, j]))
+        for i in range(len(u) - 1):
+            t = 0.5 * (u[i] + u[i+1])
+            m = X[:, j] <= t
+            wg = (m.sum()*gini(y[m]) + (~m).sum()*gini(y[~m])) / len(y)
+            if (pg - wg) > best[0]:
+                best = (pg - wg, (j, t, m))
+    j, t, m = best[1]
+    return {"feat": feats[j], "j": j, "t": t, "gain": best[0],
+            "left": build(X[m], y[m], depth+1, max_d),
+            "right": build(X[~m], y[~m], depth+1, max_d)}
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: Student pass/fail decision tree",
-            "module": "Decision Tree Concept and Structure",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def print_tree(node, pad=""):
+    if "leaf" in node:
+        print(f"{pad}-> LEAF: {node['leaf']} (FAIL/PASS counts={node['counts']})")
+        return
+    print(f"{pad}[{node['feat']} <= {node['t']:.1f}] (Gain=+{node['gain']:.4f})")
+    print(f"{pad}  |-- TRUE :")
+    print_tree(node["left"], pad + "  |   ")
+    print(f"{pad}  |-- FALSE:")
+    print_tree(node["right"], pad + "      ")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 13)")
-    print("WORKED EXAMPLE 1: STUDENT PASS/FAIL DECISION TREE")
-    print("Module: Decision Tree Concept and Structure")
-    print("=" * 80)
-    
-    lab = Topic13LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def trace_pred(node, row):
+    if "leaf" in node: return node["leaf"]
+    return trace_pred(node["left"] if row[node["j"]] <= node["t"] else node["right"], row)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 80)
+    print("TOPIC 13 LAB: WORKED EXAMPLE 1 - STUDENT PASS/FAIL DECISION TREE")
+    print("=" * 80)
+    dt = build(X_tr, y_tr, max_d=3)
+    print_tree(dt)
+    unseen = [("Sachin", [86, 74, 8]), ("Abhronila", [81, 45, 7]), ("Rohan", [65, 82, 9])]
+    print("\nUnseen Student Predictions:")
+    for nm, vec in unseen:
+        print(f"  {nm:10s} {vec} => {trace_pred(dt, vec)}")
+    print("=" * 80)
+

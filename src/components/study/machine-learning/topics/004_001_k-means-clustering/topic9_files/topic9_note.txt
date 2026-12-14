@@ -1,48 +1,16 @@
-=============================================================================
-CODER & ACCOTAX ACADEMIC STUDY NOTES
-Course: Introduction to Machine Learning (Subject Code: BCAC701B)
-Module: K-Means Clustering
-Topic 9: Iteration and convergence
-Author: Sukanta Hui | Barrackpore, West Bengal, India
-=============================================================================
-
-1. THEORETICAL FOUNDATION & CONCEPTS
------------------------------------------------------------------------------
+CODER & ACCOTAX - MACHINE LEARNING STUDY NOTE (TOPIC 9)
 Topic: Iteration and convergence
-Module Scope: K-Means Clustering
+Module: K-Means Clustering (BCAC701B)
 
-Core Conceptual Formulation:
-- Detailed examination of Iteration and convergence within the K-Means Clustering framework.
-- Mathematical formulation, algorithmic mechanics, and optimization equations.
-- In-depth understanding of loss surfaces, bias-variance trade-offs, and empirical convergence.
+1. WHY K-MEANS ALWAYS CONVERGES
+   - WCSS never increases during Assignment OR Update.
+   - Finite partition count (< K^N) forbids infinite cycling.
 
------------------------------------------------------------------------------
-2. MATHEMATICAL FORMULATION & ALGORITHMS
------------------------------------------------------------------------------
-- Input Feature Matrix: X in R^(N x d)
-- Optimization Function: min_w (1/N) * sum_{i=1}^N Loss(h(x_i), y_i) + lambda * Omega(w)
-- Continuous evaluation of empirical error gradients and hyperparameter tuning.
+2. PRACTICAL CONVERGENCE TRIGGERS
+   - Assignments stop switching (exact convergence), OR
+   - Centroid movement < tol (1e-4 default), OR max_iter reached.
 
------------------------------------------------------------------------------
-3. REAL-WORLD REGIONAL INDUSTRIAL CASE STUDIES
------------------------------------------------------------------------------
-Case 1: Academic Learning Analytics at Barrackpore Institute (Mamata & Mahima)
-Case 2: Commercial Real Estate & Financial Valuation in Kolkata & Salt Lake (Debangshu)
-Case 3: Retail Customer Intelligence & Segmentation in Ichapur (Susmita)
-Case 4: Clinical Diagnostic Perception at Jadavpur Medical Research Hub (Abhronila)
+3. LOCAL VS GLOBAL MINIMUM
+   Fast convergence does NOT guarantee global optimum—always inspect multiple
+   restarts (n_init >= 10) with init='k-means++' and select lowest final WCSS!
 
------------------------------------------------------------------------------
-4. COMMON PITFALLS & INDUSTRY BEST PRACTICES
------------------------------------------------------------------------------
-- Common Pitfall: Premature overfitting on training data without validation cross-checks.
-- Common Pitfall: Failing to scale input features prior to gradient descent optimization.
-- Best Practice: Always establish a simple baseline benchmark before training complex models.
-- Best Practice: Rigorously audit test splits to prevent subtle data leakage.
-
------------------------------------------------------------------------------
-5. INSTRUCTOR CHECKLIST & REVISION NOTES (SUKANTA HUI)
------------------------------------------------------------------------------
-[ ] Master the foundational definitions, formulas, and terminology of Iteration and convergence.
-[ ] Understand the step-by-step algorithmic pipeline and optimization updates.
-[ ] Relate theoretical principles to regional industrial case studies and applications.
-=============================================================================

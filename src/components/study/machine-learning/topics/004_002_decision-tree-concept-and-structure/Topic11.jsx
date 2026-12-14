@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtTopicShell from "../../decision-tree/DtTopicShell";
 import labCode from "./topic11_files/overfitting_in_decision_trees_lab.py?raw";
 import noteText from "./topic11_files/topic11_note.txt?raw";
 import questions from "./topic11_files/topic11_questions.js";
 
-const Topic11 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Concept and Structure • Topic 11
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Overfitting in decision trees
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Overfitting in decision trees within the comprehensive framework of Decision Tree Concept and Structure. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Overfitting in decision trees
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Concept and Structure, overfitting in decision trees establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Overfitting in decision trees Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented overfitting in decision trees models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed overfitting in decision trees pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied overfitting in decision trees algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered overfitting in decision trees classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Overfitting in decision trees
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Overfitting in decision trees
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="overfitting_in_decision_trees_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Overfitting in decision trees — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Overfitting in decision trees"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 11 Note"
-          downloadFileName="topic11_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Overfitting in decision trees in Decision Tree Concept and Structure is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 11,
+  "title": "Overfitting in decision trees",
+  "badgeCategory": "Critical Failure Mode • High Variance & Noise Memorization",
+  "heroSummary": "Unconstrained Decision Trees are notorious memorization machines: because every binary split shrinks training error down toward zero, left unchecked they carve jagged `n=1` island pockets around random label noise—scoring 100% on training data while crashing on unseen samples.",
+  "kpis": [
+    {
+      "label": "Error Signature",
+      "value": "Train ~100%, Test Low",
+      "sub": "Massive generalization gap"
+    },
+    {
+      "label": "Visual Geometry",
+      "value": "Skinny Island Strips",
+      "sub": "1-point outlier boxes!"
+    },
+    {
+      "label": "Sensitivity",
+      "value": "High Variance Instability",
+      "sub": "Tree flips on small edits"
+    },
+    {
+      "label": "Primary Remedies",
+      "value": "Prune + Ensembles",
+      "sub": "Depth/leaf limits & Random Forest"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Overfitting in a Decision Tree?",
+      "body": "When the tree keeps splitting deep down beyond true structural patterns (`Attendance >= 75%`), creating brittle micro-rules like `IF Score == 41.32 AND BirthDate == 14 THEN PASS` purely to memorize random noise inside the training sample!"
+    },
+    {
+      "heading": "Why Are Decision Trees So Vulnerable to Overfitting?",
+      "body": "Because trees are **non-parametric** with unbounded capacity (`max_depth=None` in sklearn)! Unlike linear regression's `2` weights, a tree can allocate `N` custom boxes—one private room per noisy student!"
+    },
+    {
+      "heading": "How Do You Spot Overfitting Immediately During Model Audits?",
+      "body": "(1) Wide Train vs Validation gap (`99.5% train vs 68% val`), (2) `dt.get_n_leaves()` approaching high fraction of `N_train`, (3) Tiny `[1, 0]` singleton leaves everywhere, and (4) Tree structure radically changing across CV folds!"
+    },
+    {
+      "heading": "When Does Noise Memorization Turn Fatal in Business?",
+      "body": "Whenever unseen live customers don't match memorized accidental coincidences (`BirthDay`, random zip fluctuations), causing erratic wild rejections or false loan approvals."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "📝",
+      "title": "Cramming Exact Page Numbers Instead of Concepts",
+      "text": "A student memorizing `'Q4 answer on Page 19 is B'` scores 100% on yesterday's paper (`Train = 100%`) and crashes completely when Board Exam swaps question numbers (`Val = 64%`)!"
+    },
+    {
+      "icon": "🏝️",
+      "title": "Skinny Dotted Paint Islands on a Clean Map",
+      "text": "Instead of drawing one smooth border dividing City vs River, deep trees carve skinny needle rectangles around every single floating leaf!"
+    },
+    {
+      "icon": "🌪️",
+      "title": "House of Cards Instability",
+      "text": "Swap just 5 rows out of 500 and an unpruned tree morphs into a completely different flowchart—proof it chased noise rather than stable law."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Diagnostic Sign",
+      "Healthy Generalized Tree",
+      "Overfit Memorizer Tree"
+    ],
+    "rows": [
+      [
+        "Train vs Val Accuracy",
+        "`Train 89% | Val 87%` (`~2% gap`)",
+        "`Train 99.8% | Val 68%` (`> 20% gap!`)"
+      ],
+      [
+        "Average Leaf Population (`n_L`)",
+        "Healthy (`n_L = 15..50+` records)",
+        "Micro-shards (`n_L = 1 or 2` everywhere!)"
+      ],
+      [
+        "Fold Stability (`5-Fold CV`)",
+        "Root & Level 1 repeat steadily across folds",
+        "Root/branches flip erratically across folds"
+      ],
+      [
+        "Rule Readability",
+        "Clean `2–4` actionable conditions",
+        "Bizarre `12-clause` coincidences (`BirthSec > 31`)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Generalization Gap",
+      "definition": "`Train Metric − Test Metric` measuring exact degree of overfitting memorization.",
+      "relevance": "Immediate diagnostic signal."
+    },
+    {
+      "term": "High Variance Instability",
+      "definition": "Extreme sensitivity of learned tree structure to tiny training dataset perturbations.",
+      "relevance": "Primary reason Random Forests bag 100+ bootstrapped trees!"
+    },
+    {
+      "term": "Pure-Noise Islands",
+      "definition": "Narrow razor-thin rectangular boxes isolated strictly around single label-flipped outliers.",
+      "relevance": "Never represent repeatable general laws."
+    },
+    {
+      "term": "In-Sample Optimism Bias",
+      "definition": "False confidence generated by celebrating `100%` score on `X_train` before testing unseen rows.",
+      "relevance": "Noob mistake #1 on Decision Trees!"
+    }
+  ],
+  "studioMode": "overfit",
+  "formulas": [
+    {
+      "name": "Expected Test Error Decomposition",
+      "equation": "MSE_test(x) = Bias² + Variance + σ²_noise",
+      "notes": "Deep trees crush Bias to ~0 while Variance explodes sky-high!"
+    },
+    {
+      "name": "Variance Reduction via Bagging (`K` Trees)",
+      "equation": "Var( (1/B) Σ T_b ) = ρ·σ² + (1 − ρ)/B · σ²",
+      "notes": "Averaging B trees shrinks uncorrelated `(1-ρ)` noise cleanly without pruning!"
+    },
+    {
+      "name": "Leaf-to-Sample Ratio Red Flag",
+      "equation": "Warning  iff  get_n_leaves() / N_train > 0.25   (on noisy tabular classification)",
+      "notes": "Too many hyper-specific fragments per sample!"
+    },
+    {
+      "name": "Minimum Sample Power Bound",
+      "equation": "Avg_Samples_Per_Leaf = N_train / get_n_leaves()",
+      "notes": "Aim comfortably `>= 10–30` rather than `~1–2`!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Tuition Center",
+      "title": "Random `BirthMonth` Noise Column Hijacked Depth 4",
+      "detail": "When irrelevant integer `StudentPinEnding (0..9)` entered training, unpruned CART split all 9% label noise across Pin endings—hitting 100% Train / 69% Val!"
+    },
+    {
+      "location": "Kolkata FinTech Credit Audit",
+      "title": "Stability Test Caught High-Variance Overfitting",
+      "detail": "Dropping 5% random rows changed 60% of Depth-8 loan leaves—dropping `max_depth=4` & `min_samples_leaf=20` stabilized rules across all 5 CV folds!"
+    },
+    {
+      "location": "Shyamnagar Retail Promotion",
+      "title": "Fixing Overconfident `100%` Fake Probabilities",
+      "detail": "`predict_proba` returned `1.00` or `0.00` wildly across singleton leaves; pruning smoothed realistic `[0.82, 0.18]` trust calibration cleanly."
+    },
+    {
+      "location": "Howrah Housing Regressor",
+      "title": "Sawtooth Outliers Crashed House Valuation",
+      "detail": "One noisy distressed sale (`₹8 Lakh`) spiked a skinny 1-house canyon inside a ₹70L neighborhood—raising `min_samples_leaf=8` erased the canyon cleanly."
+    }
+  ],
+  "pitfalls": [
+    "Celebrating `accuracy_score(y_train, dt.predict(X_train)) == 1.0`—any unconstrained tree can hit `1.0` on clean features even with 100% RANDOM labels `y`!!",
+    "Feeding non-predictive high-cardinality noise (`SignupSecond`, `InvoiceUUID`) without constraints.",
+    "Evaluating a Decision Tree WITHOUT a held-out Validation/Test set.",
+    "Using unpruned deep single trees instead of either pruning (`ccp_alpha`) OR averaging cleanly inside a Random Forest."
+  ],
+  "bestPractices": [
+    "Test your model sanity check: shuffle `y_train` randomly! A deep unregularized tree still hits ~100% train accuracy on pure nonsense—proving train score means ZERO!",
+    "Enforce structural limits (`max_depth`, `min_samples_leaf`) OR tune post-pruning `ccp_alpha` on K-Fold CV.",
+    "Audit `N_train / dt.get_n_leaves()`—if average leaf size drops below ~10 on noisy real data, prune!",
+    "Measure structural stability across bootstrap resamples, or upgrade to Random Forest when stability/accuracy outranks single diagram export."
+  ],
+  "hintPrompt": "Run `overfitting_in_decision_trees_lab.py`! Watch it deliberately train an unpruned tree on COMPLETELY RANDOM coin-flip labels `y`—and watch Train Accuracy still hit `100.0%` while Test Accuracy sits at `50%` coin-flip garbage!!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You fit `DecisionTreeClassifier()` (`default params`) on `500` rows with **completely random** `0/1` noise labels `y`. What typically happens to Training Accuracy vs Test Accuracy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Training Accuracy still climbs up near **`100%`** (`memorizing pure random coin flips!`), while Test Accuracy sits right at **`~50%`**!"
+        },
+        {
+          "label": "B",
+          "text": "Training Accuracy refuses to rise above 50%"
+        },
+        {
+          "label": "C",
+          "text": "Scikit-learn raises `PureNoiseError`"
+        },
+        {
+          "label": "D",
+          "text": "Test Accuracy hits 100% too"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Classic proof of why unconstrained trees overfit arbitrarily—memorizing pure noise requires zero real signal!"
+    },
+    {
+      "id": 2,
+      "scenario": "How do Random Forests directly attack a deep single Decision Tree's overfitting without sacrificing non-linear flexibility?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Train many de-correlated deep trees on bootstrap samples + random feature subsets, then **average** votes to cancel out individual tree variance!"
+        },
+        {
+          "label": "B",
+          "text": "Apply StandardScaler twice"
+        },
+        {
+          "label": "C",
+          "text": "Use K-Means clusters inside Root"
+        },
+        {
+          "label": "D",
+          "text": "Force `max_depth = 0`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Variance averaging cuts individual outlier island noise dramatically."
+    }
+  ],
+  "labFileName": "overfitting_in_decision_trees_lab.py",
+  "teacherNote": "Focus carefully on Overfitting in decision trees (Critical Failure Mode • High Variance & Noise Memorization). Notice how Decision Trees keep native INR and percentage units readable without StandardScaler, always conserve sample counts across branches, and require regularizing depth or pruning ccp_alpha to stop memorizing noise. Step through the attached Python lab line by line before advancing."
 };
+
+const Topic11 = () => (
+  <DtTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic11;

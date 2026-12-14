@@ -1,77 +1,46 @@
-"""
-=============================================================================
-TOPIC 6: ADVANTAGES OF CROSS-VALIDATION
-Module: Model Validation (Slug: 005_001_model-validation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Advantages of cross-validation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 6 Lab: Demonstrating CV Advantages (Stability Comparison + Full OOF Auditing)
+rng = np.random.default_rng(2026)
+N = 200
+X = rng.normal(0, 1, size=(N, 5))
+# Nonlinear true pattern + noise
+y = ((1.8 * X[:, 0] - 1.2 * X[:, 1] + 0.8 * (X[:, 2] ** 2) + rng.normal(0, 0.9, N)) > 0.6).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic6LabEngine:
-    """
-    Simulation engine for Advantages of cross-validation in Model Validation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Advantages of cross-validation",
-            "module": "Model Validation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 6)")
-    print("ADVANTAGES OF CROSS-VALIDATION")
-    print("Module: Model Validation")
-    print("=" * 80)
-    
-    lab = Topic6LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def fit_predict_score(X_tr, y_tr, X_va, deg=1):
+    def build(A):
+        cols = [np.ones(len(A)), A]
+        if deg >= 2:
+            cols.append(A ** 2)
+        return np.column_stack(cols)
+    Phi_tr, Phi_va = build(X_tr), build(X_va)
+    w, *_ = np.linalg.lstsq(Phi_tr, y_tr, rcond=None)
+    return ((Phi_va @ w) >= 0.5).astype(int)
 
 if __name__ == "__main__":
-    run_laboratory()
+    perm = rng.permutation(N)
+    folds = np.array_split(perm, 5)
+
+    # Fair paired comparison across identical 5 folds + collect 100% OOF predictions!
+    scores_d1, scores_d2 = [], []
+    oof_d2 = np.zeros(N, dtype=int)
+
+    for k in range(5):
+        va_i = folds[k]
+        tr_i = np.concatenate([folds[j] for j in range(5) if j != k])
+        p1 = fit_predict_score(X[tr_i], y[tr_i], X[va_i], deg=1)
+        p2 = fit_predict_score(X[tr_i], y[tr_i], X[va_i], deg=2)
+        oof_d2[va_i] = p2
+        scores_d1.append(float(np.mean(p1 == y[va_i])) * 100)
+        scores_d2.append(float(np.mean(p2 == y[va_i])) * 100)
+
+    print("=" * 84)
+    print("TOPIC 6 LAB: PAIRED FOLD MODEL COMPARISON & 100% OUT-OF-FOLD DIAGNOSTIC")
+    print("=" * 84)
+    for k in range(5):
+        print(f"Fold {k+1}: Linear = {scores_d1[k]:5.1f}%  |  Quadratic = {scores_d2[k]:5.1f}%  |  Diff = {scores_d2[k]-scores_d1[k]:+5.1f}%")
+    print("-" * 84)
+    print(f"Linear CV   : {np.mean(scores_d1):.2f}% +/- {np.std(scores_d1):.2f}%")
+    print(f"Quadratic CV: {np.mean(scores_d2):.2f}% +/- {np.std(scores_d2):.2f}% (Beat Linear on {sum(b>a for a,b in zip(scores_d1, scores_d2))}/5 folds!)")
+    print(f"Full 200-Row OOF Errors Ready to Audit: {int((oof_d2 != y).sum())} out-of-fold mistakes identified cleanly.")
+    print("=" * 84)

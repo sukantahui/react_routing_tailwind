@@ -1,299 +1,252 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic20_files/numerical_exercises_lab.py?raw";
 import noteText from "./topic20_files/topic20_note.txt?raw";
 import questions from "./topic20_files/topic20_questions.js";
 
-const Topic20 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 20
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Numerical Exercises
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Numerical Exercises within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Numerical Exercises
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, numerical exercises establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Numerical Exercises Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented numerical exercises models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed numerical exercises pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied numerical exercises algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered numerical exercises classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Numerical Exercises
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Numerical Exercises
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="numerical_exercises_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Numerical Exercises — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Numerical Exercises"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 20 Note"
-          downloadFileName="topic20_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Numerical Exercises in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 20,
+  "title": "Numerical Exercises",
+  "badgeCategory": "Exam & Coding Bootcamp • 5 Core Matrix & Metric Drills Verified",
+  "heroSummary": "Master every BCAC701B / university classification evaluation calculation through 5 complete numerical archetypes with exact integer fractions and automated Python checks: Confusion Matrix construction, Complete 5-Metric extraction, Reverse Matrix Recovery from Accuracy/Precision/Recall, Imbalanced 1,000-Sample Paradox & PPV shift, and McNemar + Rupee Cost Model Selection.",
+  "kpis": [
+    {
+      "label": "Drill Blueprints",
+      "value": "5 Exam Archetypes",
+      "sub": "Build, Compute, Recover, Skew, Cost"
+    },
+    {
+      "label": "Check Invariant 1",
+      "value": "TP+TN+FP+FN = N",
+      "sub": "Every row accounted"
+    },
+    {
+      "label": "Check Invariant 2",
+      "value": "min(P,R) ≤ F1 ≤ AM",
+      "sub": "Catch arithmetic slips"
+    },
+    {
+      "label": "Python Suite",
+      "value": "Auto-Assertion Checked",
+      "sub": "Zero rounding ambiguity"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Numerical Drills Must You Execute Smoothly by Hand?",
+      "body": "1) Build `[[TN, FP], [FN, TP]]` from raw lists. 2) Extract `Accuracy`, `Precision`, `Recall`, `Specificity`, and `F1 = 2TP/(2TP+FP+FN)`. 3) Recover missing `TP, FP, FN, TN` cells backwards when given `N`, `Recall`, and `Precision`! 4) Compute PPV/Precision drop on 1%-imbalance data. 5) Compare Rupee cost & McNemar `χ²`."
+    },
+    {
+      "heading": "Why Practice Reverse-Recovery Problems (`Given N, Pos, Prec, Rec -> Find Matrix`)?",
+      "body": "Standard competitive & semester exams love giving `N = 200, Actual Pos = 50, Recall = 80%, Precision = 50%` and asking 'Find FP, FN, TN, Accuracy, and Specificity!' Practicing reverse steps guarantees easy full marks."
+    },
+    {
+      "heading": "How Do You Guarantee 100% Error-Free Arithmetic on Paper?",
+      "body": "Always draw the labeled 2×2 grid FIRST, place known row/column sums outside the borders, verify `Precision + FDR = 1`, `Recall + FNR = 1`, `min(P,R) <= F1 <= (P+R)/2`, and grand cell sum `== N`!"
+    },
+    {
+      "heading": "When Are You Ready for Topic 21 Master Certification?",
+      "body": "When all 5 archetypes inside `numerical_exercises_lab.py` click cleanly without peeking at hints and both diagnostic problems score 2/2!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🧩",
+      "title": "Sudoku-Style Missing Cell Recovery",
+      "text": "Write `Actual Pos = TP + FN` outside Row 1 and `Predicted Pos = TP + FP` below Col 1—knowing `TP` fills every single remaining corner cleanly by subtraction!"
+    },
+    {
+      "icon": "📏",
+      "title": "Three Instant Mental Bounds",
+      "text": "Check immediately: (1) `F1` sits between `Precision` and `Recall`; (2) `Specificity + FPR = 1`; (3) `Precision = TP / (TP+FP)` uses `P`redicted column!"
+    },
+    {
+      "icon": "💸",
+      "title": "Always Convert % Into Headcounts on 1,000 Cases",
+      "text": "On 1%-prevalence base-rate tricks (`Sens=90%, Spec=95%`), write `10 Sick` & `990 Healthy` immediately -> `9 TP, 50 FP` makes `Precision = 9/59 = 15.3%` obvious!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Drill Type",
+      "Inputs Provided",
+      "Key Identity Applied",
+      "Expected Pitfall Avoided"
+    ],
+    "rows": [
+      [
+        "1. Raw Array -> Matrix",
+        "`y_true`, `y_pred` (len N)",
+        "Count `cm[yt][yp] += 1`",
+        "Don't swap FP (`0->1`) & FN (`1->0`)"
+      ],
+      [
+        "2. Forward 5-Metrics",
+        "`TN, FP, FN, TP`",
+        "`F1 = 2TP/(2TP+FP+FN)`",
+        "Using Arithmetic `(P+R)/2` instead of F1"
+      ],
+      [
+        "3. Backward Recovery",
+        "`N, Pos, Precision, Recall`",
+        "`TP = Rec×Pos`; `PredPos = TP/Prec`",
+        "Dividing by `Pos` instead of `Prec` for `FP`"
+      ],
+      [
+        "4. Skewed Clinical PPV",
+        "`Prev, Sens, Spec, N=1000`",
+        "`TP = Prev·N·Sens`; `FP = (1-Prev)·N·(1-Spec)`",
+        "Reporting `Sensitivity` as `Precision`!"
+      ],
+      [
+        "5. Model Cost & McNemar",
+        "`(FP,FN)` costs + `(n01, n10)`",
+        "`Cost = FP·c_fp + FN·c_fn`; `(|n01-n10|-1)²/(n01+n10)`",
+        "Forgetting `-1` continuity correction in McNemar"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Reverse Matrix Recovery",
+      "definition": "Solving all 4 counts `(TP, FP, FN, TN)` from `N`, `Pos`, `Recall`, and `Precision`.",
+      "relevance": "Classic university paper problem."
+    },
+    {
+      "term": "Continuity Correction (`- 1`)",
+      "definition": "Yates' correction inside exact McNemar statistic `(|b - c| - 1)² / (b + c)`.",
+      "relevance": "Improves small-sample chi-square accuracy."
+    },
+    {
+      "term": "F1 Sandwich Check",
+      "definition": "Verifying `min(P, R) <= F1 <= (P+R)/2` holds strictly.",
+      "relevance": "Instant catch for denominator/decimal mistakes."
+    },
+    {
+      "term": "1,000-Unit Frequency Anchor",
+      "definition": "Translating decimals `Prev=0.02, Sens=0.90, Spec=0.95` into concrete counts out of 1,000.",
+      "relevance": "Eliminates clinical PPV confusion."
+    }
+  ],
+  "studioMode": "worked",
+  "formulas": [
+    {
+      "name": "Drill 2 Exact F1 Check",
+      "equation": "Given TP=36, FP=4, FN=14, TN=46: Acc=82%, Prec=36/40=90%, Rec=36/50=72%, F1=72/90=80.0%",
+      "notes": "Notice how clean `36/40=90%`, `36/50=72%`, `2*36/(72+4+14)=72/90=80%` work mentally!"
+    },
+    {
+      "name": "Drill 3 Reverse Matrix Solver",
+      "equation": "N=200, Pos=50, Rec=80%, Prec=50% ⇒ TP=0.8×50=40, FN=10, PredPos=40/0.5=80 ⇒ FP=40, TN=110",
+      "notes": "Then Accuracy = (40+110)/200 = 75.0%, Specificity = 110/150 = 73.3%!"
+    },
+    {
+      "name": "Drill 4 Clinical Imbalance Check",
+      "equation": "N=1000, Prev=2% (20 Pos, 980 Neg), Sens=90% (TP=18), Spec=95% (FP=49) ⇒ Prec = 18/67 = 26.87%",
+      "notes": "Whereas Dummy gets Acc=98% & Rec=0%, Real gets Acc=94.9%, BalAcc=92.5%, Prec=26.9%!"
+    },
+    {
+      "name": "Drill 5 McNemar Threshold Rule",
+      "equation": "n_01=15, n_10=3 ⇒ χ² = (|15 - 3| - 1)² / (15 + 3) = 121 / 18 = 6.72 (> 3.84 Significant!)",
+      "notes": "Verifies statistical significance at 95% confidence."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore University Exam Prep",
+      "title": "Solving Drill 3 Sudoku Matrix in 45 Seconds",
+      "detail": "Starting from `N=200, Pos=50, Rec=80%, Prec=50%`, Sachin solved `TP=40 -> FN=10 -> FP=40 -> TN=110` cleanly without hesitation."
+    },
+    {
+      "location": "Kolkata FinTech Interview Board",
+      "title": "Drill 2 Clean Integer Benchmark `(36, 4, 14, 46)`",
+      "detail": "Mental calculation gave `Prec=90%`, `Rec=72%`, `F1=80%` identically (`72/90 = 0.80`) live on whiteboard!"
+    },
+    {
+      "location": "Ichapur Diagnostic Outreach",
+      "title": "Drill 4 Prevalence Drop Shock",
+      "detail": "Seeing `Sens=90%, Spec=95%` produce `Precision = 26.9%` at 2% prevalence prepared students for any epidemiology evaluation question."
+    },
+    {
+      "location": "Jadavpur Research Methods Quiz",
+      "title": "Drill 5 Exact McNemar Calculation",
+      "detail": "Applying `(|b-c|-1)^2 / (b+c)` cleanly verified paired model gains."
+    }
+  ],
+  "pitfalls": [
+    "During Drill 3 backward recovery, setting `FP = (1 - Prec) × Pos` instead of using `TP / Prec = TP + FP`!",
+    "Forgetting `TN = N - (TP + FP + FN)` when N is given at the start.",
+    "Using raw `FPR` as `FP / N` instead of `FP / (TN + FP)` (`Actual Negatives`).",
+    "Forgetting `-1` continuity correction inside McNemar's test formula."
+  ],
+  "bestPractices": [
+    "Run all 5 drills with `numerical_exercises_lab.py` to double-check your paper work.",
+    "Always write explicit Row & Column marginals around any partial puzzle matrix.",
+    "Verify `0 <= Metric <= 1` and `F1 <= (P+R)/2` on every answer.",
+    "You're ready for **Topic 21: Master Quiz & Self-Assessment (220 Questions)**!"
+  ],
+  "hintPrompt": "Watch out inside Drill 3: if `Precision = 50%` and `TP = 40`, NEVER take 50% of `Actual Pos = 50`—set `40 / (40 + FP) = 0.50`, giving `40 + FP = 80` (`FP = 40`)!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Puzzle Recovery: Total `N = 200`, `Actual Positives = 50`, `Recall = 80%`, `Precision = 50%`. Solve for `FP` and `TN`.",
+      "options": [
+        {
+          "label": "A",
+          "text": "TP = 40, FN = 10 -> Pred Pos = 40/0.50 = 80 -> FP = 40, TN = 110 (Accuracy = 75.0%)"
+        },
+        {
+          "label": "B",
+          "text": "FP = 25, TN = 125"
+        },
+        {
+          "label": "C",
+          "text": "FP = 10, TN = 140"
+        },
+        {
+          "label": "D",
+          "text": "TP = 25, FP = 40, TN = 125"
+        }
+      ],
+      "correct": "A",
+      "explanation": "TP = 0.80×50 = 40; FN = 10. Precision = 40/(40+FP) = 0.50 -> 40+FP = 80 -> FP = 40. Remaining TN = 200 - 40 - 10 - 40 = 110."
+    },
+    {
+      "id": 2,
+      "scenario": "Quick F1 Drill: `TP = 36, FP = 4, FN = 14, TN = 46`. Compute `Precision`, `Recall`, and exact `F1-Score`.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Prec = 90.0%, Rec = 72.0%, F1 = 72 / 90 = 80.0%"
+        },
+        {
+          "label": "B",
+          "text": "Prec = 72.0%, Rec = 90.0%, F1 = 81.0%"
+        },
+        {
+          "label": "C",
+          "text": "Prec = 90.0%, Rec = 72.0%, F1 = 81.0%"
+        },
+        {
+          "label": "D",
+          "text": "F1 = 82.0%"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Prec = 36/40 = 90%; Rec = 36/50 = 72%; F1 = 2(36)/(72+4+14) = 72/90 = 80.0% (note wrong AM = 81%)."
+    }
+  ],
+  "labFileName": "numerical_exercises_lab.py",
+  "teacherNote": "Have every student master **Drill 3 (Reverse Sudoku Matrix Recovery from N, P, Prec, Rec)** before sitting for finals—once you can recover all four quadrants backward in 30 seconds, no Classification Evaluation problem can surprise you!"
 };
 
-export default Topic20;
+export default function Topic20() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

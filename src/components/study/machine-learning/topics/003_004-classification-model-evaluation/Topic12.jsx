@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic12_files/class_imbalance_basic_idea_lab.py?raw";
 import noteText from "./topic12_files/topic12_note.txt?raw";
 import questions from "./topic12_files/topic12_questions.js";
 
-const Topic12 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 12
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Class imbalance (basic idea)
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Class imbalance (basic idea) within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Class imbalance (basic idea)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, class imbalance (basic idea) establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Class imbalance (basic idea) Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented class imbalance (basic idea) models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed class imbalance (basic idea) pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied class imbalance (basic idea) algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered class imbalance (basic idea) classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Class imbalance (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Class imbalance (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="class_imbalance_basic_idea_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Class imbalance (basic idea) — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Class imbalance (basic idea)"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 12 Note"
-          downloadFileName="topic12_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Class imbalance (basic idea) in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 12,
+  "title": "Class imbalance (basic idea)",
+  "badgeCategory": "Skewed Datasets • Accuracy Mirage, PR-AUC, Class Weights & Safe SMOTE",
+  "heroSummary": "Class Imbalance arises whenever one target class vastly outnumbers the other (95:5 or 99.9:0.1), common in UPI fraud, rare diseases, and hardware failures. Without Stratified CV, minority-aligned metrics (F1, PR-AUC, Balanced Accuracy), and leakage-free resampling (`class_weight` or Pipeline-wrapped SMOTE), standard learners collapse toward predicting majority zero blindly.",
+  "kpis": [
+    {
+      "label": "Skew Benchmark",
+      "value": "99:1 / 999:1 Ratios",
+      "sub": "Real fraud/medical reality"
+    },
+    {
+      "label": "Broken Metric",
+      "value": "Raw Accuracy Fails",
+      "sub": "Dummy matches 99%"
+    },
+    {
+      "label": "Preferred Curves",
+      "value": "PR-AUC & F1 / MCC",
+      "sub": "Expose false positive noise"
+    },
+    {
+      "label": "Leak Shield",
+      "value": "Resample Inside Fold ONLY",
+      "sub": "Never SMOTE before split!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Class Imbalance?",
+      "body": "A dataset has Class Imbalance when target label frequencies skew strongly—for example `9,900` legitimate UPI swipes (`0`) vs only `100` fraud cases (`1`), giving a 99:1 imbalance ratio."
+    },
+    {
+      "heading": "Why Do Default Classifiers & Naive Metrics Break on Skewed Data?",
+      "body": "First, optimizing bare 0-1 Loss pushes classifiers to ignore sparse `1` islands inside deep majority zones (`τ=0.5` predicts mostly `0`). Second, bare Accuracy prints `99%` while catching zero frauds. Third, `ROC-AUC` can look overly optimistic (`0.94`) even when huge `FP` counts destroy Precision (`15%`)!"
+    },
+    {
+      "heading": "How Do We Handle Imbalanced Classification Cleanly Without Leakage?",
+      "body": "1) Use **Stratified** `train_test_split` & `StratifiedKFold`. 2) Evaluate with **PR-AUC (`average_precision_score`)**, **F1 / F2**, and **Balanced Accuracy**. 3) Try **`class_weight='balanced'`** and **Threshold Tuning (`τ*`)** FIRST. 4) If using **SMOTE** oversampling, run strictly inside each training fold (`imblearn.pipeline`), NEVER on test/full dataset!"
+    },
+    {
+      "heading": "When Should You Leave Natural Ratios Alone vs Resample?",
+      "body": "Keep test/validation splits untouched at REAL natural imbalance always! Only reweight (`class_weight`) or resample training folds when minority classes fail to separate—and always recalibrate output probabilities afterward if calibrated risks are needed."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🌾",
+      "title": "Never Copy Test Rice Into Training Pots! (SMOTE Leak)",
+      "text": "Running `SMOTE` BEFORE splitting creates synthetic twins spanning Train AND Test—like memorizing exact exam questions ahead of time (`fake 99% test F1 -> 60% live`)!"
+    },
+    {
+      "icon": "🔍",
+      "title": "ROC-AUC vs PR-AUC Lens on 1%-Rare Events",
+      "text": "ROC divides FPs by 99,000 negatives (shrinking them visually). PR-AUC compares FPs directly against the 1,000 positives—putting rare alarms under an unforgiving microscope!"
+    },
+    {
+      "icon": "⚖️",
+      "title": "Class Weight = Megaphone for Rare Students",
+      "text": "Instead of cloning rare rows synthetically, `class_weight='balanced'` gives every minority error 19× louder gradient voice during training."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Imbalance Technique",
+      "Where Applied",
+      "Probability Calibration Impact",
+      "Risk / Best Use"
+    ],
+    "rows": [
+      [
+        "`class_weight='balanced'`",
+        "Training loss penalty only",
+        "Shifts probabilities upward -> recalibrate if needed",
+        "Fast, zero synthetic noise, ideal first choice!"
+      ],
+      [
+        "Threshold Tuning (`τ*`)",
+        "Post-training on `.predict_proba()`",
+        "Keeps original honest model calibration intact!",
+        "Zero retraining needed; aligns directly with Cost matrix"
+      ],
+      [
+        "Random Undersampling",
+        "Drops excess majority rows in train fold",
+        "Distorts priors sharply",
+        "Speeds huge N datasets; discards data if small"
+      ],
+      [
+        "SMOTE Oversampling",
+        "Synthetic k-NN minority points in train fold",
+        "Shifts priors toward 50/50",
+        "Must sit inside `imblearn.pipeline` CV ONLY!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Stratified Split (`stratify=y`)",
+      "definition": "Ensures Train, Val, and Test sets preserve identical target percentages.",
+      "relevance": "Prevents zero-positive validation folds on rare data."
+    },
+    {
+      "term": "SMOTE (Synthetic Minority Oversampling)",
+      "definition": "Synthesizes new minority examples along k-nearest minority neighbor line segments inside `X_train`.",
+      "relevance": "Fatal target leakage if called before `train_test_split`!"
+    },
+    {
+      "term": "PR-AUC (`average_precision_score`)",
+      "definition": "Area under Precision-Recall curve where random guessing baseline equals positive prevalence `P(1)`.",
+      "relevance": "Gold-standard ranking metric under heavy imbalance."
+    },
+    {
+      "term": "Random-Baseline PR vs ROC",
+      "definition": "Random ROC-AUC stays `0.50` always; random PR-AUC equals `prevalence` (e.g. `0.02` on 2% rare events).",
+      "relevance": "Thus `PR-AUC = 0.45` on 2% fraud is an extraordinary 22.5× lift!"
+    }
+  ],
+  "studioMode": "metrics",
+  "formulas": [
+    {
+      "name": "Sklearn Balanced Class Weights",
+      "equation": "w_k = N / (K · N_k)",
+      "notes": "In 95/5 binary (`N=100, N_1=5, K=2`): `w_1 = 100/(2×5) = 10.0`, `w_0 = 100/190 ≈ 0.526`."
+    },
+    {
+      "name": "Random-Baseline Precision-Recall Floor",
+      "equation": "Random PR-AUC = N_pos / N_total = Prevalence",
+      "notes": "Unlike fixed `0.50` ROC baseline, always compare `PR-AUC` against `Prevalence`!"
+    },
+    {
+      "name": "Imbalance Ratio (IR)",
+      "equation": "IR = N_majority / N_minority",
+      "notes": "Mild (<4:1), Moderate (4:1–20:1), Severe (>20:1, e.g. 99:1 fraud)."
+    },
+    {
+      "name": "Cost Weight vs Threshold Tuning Equivalence",
+      "equation": "Upsampling minority by factor `r` shifts optimal `0.50` logit by `+ln(r)` cleanly!",
+      "notes": "Why changing threshold `τ` achieves nearly identical trade-off without distorting training sets."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata FinTech Student Capstone Bug",
+      "title": "Fake 99.4% F1 Exposed as SMOTE Leakage",
+      "detail": "A student applied `SMOTE().fit_transform(X, y)` BEFORE `train_test_split()`. Evaluating on uncontaminated held-out transactions crashed F1 from `99.4%` to `64%`! Moving SMOTE inside CV restored truth."
+    },
+    {
+      "location": "Barrackpore Clinic Screening Portal",
+      "title": "Comparing `PR-AUC = 0.42` vs `ROC-AUC = 0.91`",
+      "detail": "With 2% prevalence, `0.42` PR-AUC represented 21× lift over `0.02` random baseline—far more informative than checking `0.91` ROC-AUC alone."
+    },
+    {
+      "location": "Shyamnagar Loan Default Desk",
+      "title": "Threshold Tuning Preserving Calibrated Risk",
+      "detail": "Instead of distorting predicted default probabilities with SMOTE, Abhronila kept `LogisticRegression` calibrated (`15%` risk stays `15%`!) and flagged `p >= 0.22`."
+    },
+    {
+      "location": "Jadavpur Network Intrusion Dataset",
+      "title": "Stratified 5-Fold Preventing Empty Fold 3",
+      "detail": "Without `StratifiedKFold`, one split missed rare attack class completely; stratifying stabilized CV metrics cleanly."
+    }
+  ],
+  "pitfalls": [
+    "Calling `SMOTE` or oversampling BEFORE splitting train and test—causing catastrophic synthetic twin data leakage!",
+    "Oversampling or balancing the **TEST SET** too—NEVER modify test distribution; test set MUST reflect real production skew!",
+    "Evaluating skewed fraud via `ROC-AUC = 0.92` assuming Precision is high without checking PR-AUC or `FP` headcount.",
+    "Passing unstratified `train_test_split(X, y)` on rare 1% targets."
+  ],
+  "bestPractices": [
+    "Always leave `X_test, y_test` untouched at real natural class imbalance (`stratify=y`).",
+    "Start with **`class_weight='balanced'`** and **threshold tuning `τ*`** on calibrated probabilities BEFORE reaching for synthetic SMOTE.",
+    "If using `SMOTE`, enforce `from imblearn.pipeline import make_pipeline` inside `cross_val_score` so test folds remain zero-synthetic!",
+    "Evaluate imbalanced models strictly with **Confusion Matrix + PR-AUC + F1 / F2 + Balanced Accuracy**."
+  ],
+  "hintPrompt": "Why must you NEVER run `SMOTE` on the Test set—even if you ran it on Training folds cleanly?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "A student runs `X_res, y_res = SMOTE().fit_resample(X, y)` first, then calls `train_test_split(X_res, y_res)`, achieving `99.2%` test F1. What fatal mistake invalidated the test score?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Synthetic minority interpolations mixed train and test neighborhoods together, leaking near-identical test twins into training!"
+        },
+        {
+          "label": "B",
+          "text": "SMOTE dropped accuracy below majority baseline"
+        },
+        {
+          "label": "C",
+          "text": "train_test_split requires float targets"
+        },
+        {
+          "label": "D",
+          "text": "SMOTE should only run on `X_test`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Resampling MUST happen strictly INSIDE each training fold via `imblearn.pipeline`, keeping `X_test` untouched!"
+    },
+    {
+      "id": 2,
+      "scenario": "On a `2%`-positive fraud dataset, `PR-AUC` reads `0.40` while `ROC-AUC` reads `0.90`. How does `PR-AUC = 0.40` compare against random guessing?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Random guessing gets PR-AUC = 0.02 (prevalence!), so 0.40 represents a strong 20× precision-recall lift!"
+        },
+        {
+          "label": "B",
+          "text": "Worse than random guessing (0.50)"
+        },
+        {
+          "label": "C",
+          "text": "Both random baselines equal 0.50"
+        },
+        {
+          "label": "D",
+          "text": "Model is broken"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Random PR-AUC baseline equals positive class fraction (`0.02`), NOT `0.50`!"
+    }
+  ],
+  "labFileName": "class_imbalance_basic_idea_lab.py",
+  "teacherNote": "Drill this golden rule into every student's head: **NEVER call `SMOTE()` before `train_test_split()`**, and **NEVER touch `X_test`!** Resample only training folds inside `imblearn.pipeline`!"
 };
 
-export default Topic12;
+export default function Topic12() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

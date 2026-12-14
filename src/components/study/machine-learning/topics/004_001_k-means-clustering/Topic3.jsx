@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic3_files/k_means_algorithm_lab.py?raw";
 import noteText from "./topic3_files/topic3_note.txt?raw";
 import questions from "./topic3_files/topic3_questions.js";
 
-const Topic3 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 3
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            K-Means algorithm
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore K-Means algorithm within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: K-Means algorithm
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, k-means algorithm establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive K-Means algorithm Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented k-means algorithm models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed k-means algorithm pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied k-means algorithm algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered k-means algorithm classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for K-Means algorithm
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for K-Means algorithm
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="k_means_algorithm_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="K-Means algorithm — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="K-Means algorithm"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 3 Note"
-          downloadFileName="topic3_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering K-Means algorithm in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 3,
+  "title": "K-Means algorithm",
+  "badgeCategory": "Core Algorithm • Lloyd's Iterative Assign–Update Loop",
+  "heroSummary": "Lloyd's K-Means algorithm partitions unlabeled data into K cohesive clusters by alternating two crisp geometric steps from initial seeds—(1) Assign every point to its closest centroid, then (2) Move every centroid to its cluster's arithmetic mean—monotonically driving Inertia down until assignments stabilize.",
+  "kpis": [
+    {
+      "label": "Step Sequence",
+      "value": "Init → [Assign ↔ Update]",
+      "sub": "Coordinate-descent EM loop"
+    },
+    {
+      "label": "Time Complexity",
+      "value": "O(I · K · N · d)",
+      "sub": "Ultra-fast linear in N!"
+    },
+    {
+      "label": "Guarantee",
+      "value": "Always Converges Finely",
+      "sub": "WCSS never goes UP"
+    },
+    {
+      "label": "Caution",
+      "value": "Converges to Local Min",
+      "sub": "Needs n_init restarts / ++"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is the K-Means (Lloyd's) Algorithm?",
+      "body": "K-Means is an iterative centroid-based partitioning algorithm: pick `K`, place K initial centroids (`μ_1..μ_K`), repeat alternating Assignment (nearest centroid) and Update (recompute cluster mean) until centroids stop moving or max iterations hit."
+    },
+    {
+      "heading": "Why Is K-Means So Popular Across Data Science Pipelines?",
+      "body": "Exhaustively checking all `K^N` possible partitions of N points is NP-Hard (`impossible even for N=50`). Lloyd's greedy alternating heuristic runs in linear `O(I · K · N · d)` time, scaling easily to hundreds of thousands of rows in milliseconds!"
+    },
+    {
+      "heading": "How Does WCSS Prove Guaranteed Finite Convergence?",
+      "body": "1) The Assignment step strictly lowers or preserves WCSS (`fixing centroids, choosing nearest point minimizes distance²`). 2) The Update step strictly lowers or preserves WCSS (`fixing assignments, the arithmetic mean uniquely minimizes sum of squared errors`). Since finite partitions exist (`<= K^N`), the loop MUST terminate!"
+    },
+    {
+      "heading": "When Does Standard K-Means Perform Best vs Struggle?",
+      "body": "K-Means excels on roughly equal-sized spherical numeric blobs (`StandardScaler` applied) with moderate K (`2..50`). It struggles on crescent shapes, nested rings, wildly differing cluster densities/sizes, and severe outliers unless transformed."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚒",
+      "title": "Placing K Fire Stations Across Barrackpore",
+      "text": "1) Drop K temporary fire trucks on the map. 2) Every house calls the CLOSEST truck (Assign). 3) Move each truck to the average geographic center of its assigned houses (Update). Repeat until trucks settle!"
+    },
+    {
+      "icon": "🪜",
+      "title": "Always Walking Downhill on a Finite Staircase",
+      "text": "Because Assign NEVER increases WCSS and Update NEVER increases WCSS, K-Means steps strictly downward over finite partitions—zero infinite loops possible!"
+    },
+    {
+      "icon": "🏔️",
+      "title": "Local Valley vs Global Lowest Valley",
+      "text": "Walking downhill guarantees reaching *a* valley floor—not always the deepest mountain canyon globally! That is why `n_init=10` starts multiple hikes cleanly!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Algorithm Property",
+      "Lloyd's Standard K-Means",
+      "MiniBatchKMeans",
+      "Hierarchical Clustering"
+    ],
+    "rows": [
+      [
+        "Time Complexity",
+        "O(I · K · N · d)",
+        "O(I · K · b · d) batch b << N",
+        "O(N² log N) or O(N³)"
+      ],
+      [
+        "Memory Footprint",
+        "O(N·d + K·d)",
+        "Tiny mini-batches only",
+        "O(N²) pairwise matrix!"
+      ],
+      [
+        "Scales to 1,000,000 Rows?",
+        "Smoothly (few seconds)",
+        "Blazing (<0.5 sec)",
+        "Crashes RAM (`10^12` pairs!)"
+      ],
+      [
+        "Needs `K` Upfront?",
+        "Yes (`n_clusters=K`)",
+        "Yes (`n_clusters=K`)",
+        "Optional—cut dendrogram later"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Lloyd's Algorithm",
+      "definition": "Classic iterative batch Assign–Update algorithm universally called 'K-Means'.",
+      "relevance": "Default `'lloyd'` algorithm in `sklearn.cluster.KMeans`."
+    },
+    {
+      "term": "Coordinate Descent / Hard EM",
+      "definition": "Optimizing cluster assignments `z_i` while holding centroids `μ` fixed, then optimizing `μ` holding `z_i` fixed.",
+      "relevance": "Guarantees monotonic objective decrease."
+    },
+    {
+      "term": "NP-Hard Global Problem",
+      "definition": "Finding exact globally minimal WCSS across all `K^N` partitions in general `d>=2` space.",
+      "relevance": "Justifies fast heuristic restarts (`K-Means++` + `n_init`)."
+    },
+    {
+      "term": "Inertia (`inertia_`)",
+      "definition": "Total final Within-Cluster Sum of Squares stored after fitting in sklearn.",
+      "relevance": "Used both across restarts (`pick lowest inertia_`) and Elbow plots."
+    }
+  ],
+  "studioMode": "stepper",
+  "formulas": [
+    {
+      "name": "Complete K-Means Objective J",
+      "equation": "min_{C, μ}  J(C, μ) = Σ_{k=1..K} Σ_{x_i ∈ C_k} || x_i − μ_k ||²",
+      "notes": "Total intra-cluster squared Euclidean error across all K groups."
+    },
+    {
+      "name": "Step A — Exact Assignment Update",
+      "equation": "c(i) ← argmin_{k ∈ 1..K} || x_i − μ_k ||²",
+      "notes": "Holding centroids μ fixed, picks minimum distance² per sample."
+    },
+    {
+      "name": "Step B — Exact Centroid Update",
+      "equation": "μ_k ← (1 / |C_k|) Σ_{x_i ∈ C_k} x_i",
+      "notes": "Holding assignments c(i) fixed, sets μ_k to arithmetic cluster mean."
+    },
+    {
+      "name": "Linear Scalability Big-O",
+      "equation": "Runtime ≈ O( Iterations × K × N × d )",
+      "notes": "Unlike O(N²) Hierarchical matrices, K-Means scales strictly linearly with dataset size N!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata E-Commerce Logistics",
+      "title": "Placing 4 Dark-Store Hubs Across Customer Pincodes",
+      "detail": "Scaling to 85,000 deliveries cleanly in `0.3s` via K-Means `O(I·K·N·d)` minimized squared travel distances directly."
+    },
+    {
+      "location": "Barrackpore Coaching Assessment",
+      "title": "Watching `inertia_` Drop Every Half-Step",
+      "detail": "Logging `inertia` right after `Assign` and right after `Update` proves both steps never push WCSS upward."
+    },
+    {
+      "location": "Jadavpur Satellite Image Compression",
+      "title": "Using `MiniBatchKMeans` on 2,000,000 Pixels",
+      "detail": "Switching to batch size `b=1024` reduced quantization runtime 12× while matching batch inertia within `0.8%`."
+    },
+    {
+      "location": "Ichapur Multi-Restart Stabilization",
+      "title": "Running `n_init=10` to Avoid Unlucky Local Traps",
+      "detail": "Out of 10 random restarts, 8 reached optimal WCSS=18.4 while 2 trapped at WCSS=44.2—automatically returning the `18.4` winner!"
+    }
+  ],
+  "pitfalls": [
+    "Thinking K-Means updates centroids AFTER every single point (sequential online update vs batch Lloyd update where ALL points assign first!).",
+    "Assuming K-Means guarantees finding the **global** minimum WCSS—it guarantees **local** convergence only!",
+    "Setting `K > N` (throws `ValueError: n_samples < n_clusters`).",
+    "Leaving strings/NaNs or unscaled mixed units inside `X`."
+  ],
+  "bestPractices": [
+    "Always pass `init='k-means++'`, `n_init='auto'` (or `10`), and explicit `random_state=42` in `sklearn.cluster.KMeans`.",
+    "Standardize columns with `StandardScaler` first.",
+    "Inspect convergence iterations (`model.n_iter_`)—typical clean datasets converge in 5–25 loops!",
+    "Explore each sub-step deeply across Topics 4–12 (Centroids, Choosing K, Init, Assign, Update, Convergence, WCSS, Elbow, Interpretation)."
+  ],
+  "hintPrompt": "Notice the critical distinction: K-Means guarantees finite **convergence** in minimal steps (`WCSS` drops every turn), so why do we STILL need `K-Means++` and multiple restarts (`n_init=10`)?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Order the exact 4 stages of Lloyd's batch K-Means clustering correctly:",
+      "options": [
+        {
+          "label": "A",
+          "text": "1) Choose K & place initial centroids -> 2) Assign every point to nearest centroid -> 3) Recompute cluster means -> 4) Repeat 2–3 until convergence"
+        },
+        {
+          "label": "B",
+          "text": "1) Compute means first -> 2) Drop outliers -> 3) Run Gradient Descent -> 4) Assign labels"
+        },
+        {
+          "label": "C",
+          "text": "1) Sort all points -> 2) Assign one point and move centroid immediately before next point"
+        },
+        {
+          "label": "D",
+          "text": "1) Run PCA -> 2) Build Dendrogram -> 3) Take accuracy"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Standard K-Means runs batch assignment across all N points before batch updating all K means."
+    },
+    {
+      "id": 2,
+      "scenario": "Which big-O time profile explains why `K-Means` handles `N = 500,000` points cleanly where `Agglomerative Hierarchical` clustering runs out of memory?",
+      "options": [
+        {
+          "label": "A",
+          "text": "K-Means scales linearly in N (`O(I · K · N · d)`), whereas Agglomerative builds `O(N²)` pairwise distance tables!"
+        },
+        {
+          "label": "B",
+          "text": "K-Means runs in `O(1)` time"
+        },
+        {
+          "label": "C",
+          "text": "K-Means skips distance computation"
+        },
+        {
+          "label": "D",
+          "text": "Hierarchical needs target y"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Linear `O(N)` scaling avoids `500,000²` distance matrices cleanly."
+    }
+  ],
+  "labFileName": "k_means_algorithm_lab.py",
+  "teacherNote": "Have Swadeep compare the Fire-Station analogy on the board: Step 1 Assign (`Wait—houses pick closest station!`), Step 2 Update (`Truck moves to average house coordinates!`). Never move trucks mid-house-count in standard Lloyd's!"
 };
+
+const Topic3 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic3;

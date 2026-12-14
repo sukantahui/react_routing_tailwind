@@ -1,77 +1,54 @@
-"""
-=============================================================================
-TOPIC 15: WORKED EXAMPLE 3: PRODUCT GROUPING
-Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 3: Product grouping.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+def fit_sku_kmeans(X, k=3, n_init=20, seed=42):
+    rng = np.random.default_rng(seed)
+    best_i, best_l, best_c = np.inf, None, None
+    for _ in range(n_init):
+        c = [X[int(rng.integers(len(X)))].copy()]
+        for _ in range(1, k):
+            d2 = np.min([np.sum((X - ci)**2, axis=1) for ci in c], axis=0)
+            c.append(X[int(rng.choice(len(X), p=d2 / d2.sum()))].copy())
+        c, l = np.array(c), None
+        for _ in range(100):
+            nl = np.argmin(np.sum((X[:, None, :] - c[None, :, :])**2, axis=2), axis=1)
+            if l is not None and np.array_equal(nl, l):
+                break
+            l = nl
+            for j in range(k):
+                if np.any(l == j): c[j] = X[l == j].mean(axis=0)
+        inert = float(np.sum((X - c[l])**2))
+        if inert < best_i: best_i, best_l, best_c = inert, l, c
+    return best_l, best_c
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def silhouette_np(X, labels):
+    D = np.sqrt(np.sum((X[:, None, :] - X[None, :, :])**2, axis=2))
+    s = []
+    for i in range(len(X)):
+        same = labels == labels[i]
+        a = D[i, same].sum() / (same.sum() - 1) if same.sum() > 1 else 0.0
+        b = min(D[i, labels == c].mean() for c in np.unique(labels) if c != labels[i])
+        s.append((b - a) / max(a, b) if max(a, b) > 0 else 0.0)
+    return float(np.mean(s))
 
-class Topic15LabEngine:
-    """
-    Simulation engine for Worked Example 3: Product grouping in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# [UnitPrice_INR, MonthlyUnitsSold, MarginPct]
+skus = [
+    ("USB-C Cable",      250, 420, 46), ("Mouse Pad",        180, 380, 48), ("Screen Guard",    150, 460, 52),
+    ("Mech Keyboard",   3200,  70, 26), ("Laptop Bag",      1800,  95, 29), ("Webcam HD",      2900,  60, 24),
+    ("Gaming Laptop",  62000,   3, 10), ("4K Monitor",     36000,   5, 13), ("Laser Printer",  24000,   6, 15),
+]
+names = [s[0] for s in skus]
+X = np.array([[s[1], s[2], s[3]] for s in skus], dtype=float)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 3: Product grouping",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+mu, sd = X.mean(axis=0), X.std(axis=0)
+X_s = (X - mu) / sd
+labels, centers_s = fit_sku_kmeans(X_s, k=3)
+centers = centers_s * sd + mu
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 15)")
-    print("WORKED EXAMPLE 3: PRODUCT GROUPING")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic15LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+print(f"3D SKU Silhouette (K=3): {silhouette_np(X_s, labels):.3f}\n")
+order = np.argsort(centers[:, 0])
+tier_names = ["Fast Budget Accessories", "Steady Mid-Range Core", "High-Ticket Flagships"]
+tier_map = {cid: tier_names[idx] for idx, cid in enumerate(order)}
 
-if __name__ == "__main__":
-    run_laboratory()
+for i, nm in enumerate(names):
+    print(f"{nm:16s} -> {tier_map[labels[i]]:24s} (Rs {X[i,0]:,.0f}, {X[i,1]:.0f}/mo, {X[i,2]:.0f}% margin)")
+

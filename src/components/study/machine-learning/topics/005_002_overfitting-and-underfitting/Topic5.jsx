@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import OverfitTopicShell from "../../overfit-underfit/OverfitTopicShell";
 import labCode from "./topic5_files/bias_and_variance_basic_idea_lab.py?raw";
 import noteText from "./topic5_files/topic5_note.txt?raw";
-import questions from "./topic5_files/topic5_questions.js";
+import { questions } from "./topic5_files/topic5_questions.js";
 
-const Topic5 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Overfitting and Underfitting • Topic 5
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Bias and variance (basic idea)
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Bias and variance (basic idea) within the comprehensive framework of Overfitting and Underfitting. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Bias and variance (basic idea)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Overfitting and Underfitting, bias and variance (basic idea) establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Bias and variance (basic idea) Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented bias and variance (basic idea) models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed bias and variance (basic idea) pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied bias and variance (basic idea) algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered bias and variance (basic idea) classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Bias and variance (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Bias and variance (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="bias_and_variance_basic_idea_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Bias and variance (basic idea) — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Bias and variance (basic idea)"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 5 Note"
-          downloadFileName="topic5_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Bias and variance (basic idea) in Overfitting and Underfitting is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 5,
+  "title": "Bias and variance (basic idea)",
+  "badgeCategory": "Theoretical Pillar • Expected Error = Bias² + Variance + Noise",
+  "heroSummary": "Every supervised estimator's unseen prediction error decomposes neatly into three pieces: Bias² (how far the *average* model misses true reality due to rigid assumptions), Variance (how wildly the model wobbles across different random training samples), and Irreducible Noise σ².",
+  "kpis": [
+    {
+      "label": "Total Risk Formula",
+      "value": "Bias² + Var + σ²",
+      "sub": "Exact MSE decomposition"
+    },
+    {
+      "label": "High Bias",
+      "value": "Rigid & Off-Target",
+      "sub": "Consistently misses curve"
+    },
+    {
+      "label": "High Variance",
+      "value": "Twitchy & Scattered",
+      "sub": "Changes wildly per seed"
+    },
+    {
+      "label": "Irreducible σ²",
+      "value": "Natural Sensor Noise",
+      "sub": "No ML algorithm clears it"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Do Bias and Variance Mean Intuitively Across Repeated Datasets?",
+      "body": "Imagine drawing 50 independent random training samples D_1..D_50 from reality and training 50 clones f_1..f_50. **Bias** is how far their *ensemble average* prediction sits from true target `y_true(x)`. **Variance** measures how widely individual predictions f_1(x)..f_50(x) scatter around that average!"
+    },
+    {
+      "heading": "Why Is There a Fundamental Tradeoff Between Bias and Variance?",
+      "body": "Simple rigid hypotheses (`straight lines`, `high alpha`, `depth=1`) change very little across different datasets (`Low Variance`) yet systematically miss curves (`High Bias`). Flexible hypotheses (`Deg 9`, `deep trees`) track curves cleanly on average (`Low Bias`) yet bounce violently chasing each dataset's noise (`High Variance`)."
+    },
+    {
+      "heading": "How Do Ensembles Break the Strict Single-Model Tradeoff?",
+      "body": "**Bagging / Random Forests** train many low-bias deep trees across bootstrap resamples and AVERAGE them—preserving Low Bias while cutting Variance proportionally! **Boosting** starts from low-variance weak stumps (`high bias`) and adds targeted correction steps cutting Bias progressively."
+    },
+    {
+      "heading": "When Must Engineers Measure Bias vs Variance Directly?",
+      "body": "Every single time an error metric stalls short of your SLA—telling you immediately whether to **simplify/regularize (`cut Variance`)** OR **unlock richness/features (`cut Bias`)**!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🎯",
+      "title": "Four Target-Board Dart Patterns",
+      "text": "Low Bias + Low Var = dead-center tight cluster! High Bias + Low Var = tight group stamped off-center top-right! Low Bias + High Var = darts sprayed widely around bullseye!"
+    },
+    {
+      "icon": "🛶",
+      "title": "Cargo Ship vs Speedboat",
+      "text": "Cargo ship barely turns on short waves (`Low Variance, misses rapid bends = High Bias`); nimble jet-ski turns sharply yet gets tossed by every splash (`Low Bias, High Variance`)."
+    },
+    {
+      "icon": "🤝",
+      "title": "Wisdom of 100 Independent Voters (`Bagging`)",
+      "text": "Asking 100 slightly noisy experts and averaging their numeric guesses cancels personal quirks (`cuts Variance`) without dulling signal (`keeps Bias low`)!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Dimension",
+      "Bias (`Underfit Driver`)",
+      "Variance (`Overfit Driver`)",
+      "Irreducible Noise (`σ²`)"
+    ],
+    "rows": [
+      [
+        "Core Question",
+        "Does the *average* model hit true function `f(x)`?",
+        "Do different training draws shift predictions wildly?",
+        "How noisy is reality itself at fixed features `x`?"
+      ],
+      [
+        "Effect of Complexity (+)",
+        "Decreases cleanly (`flexible`)",
+        "Increases rapidly (`chases jitter`)",
+        "Unchanged completely (`constant floor`)"
+      ],
+      [
+        "Effect of More Clean Data (+N)",
+        "Unchanged (`same wrong shape`)",
+        "Decreases cleanly (`1/N` smoothing)",
+        "Unchanged completely (`constant floor`)"
+      ],
+      [
+        "Ensemble Cure",
+        "**Boosting** (`Gradient Boosting`)",
+        "**Bagging** (`Random Forest`)",
+        "Only better sensors / new features can lower!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Squared Bias (`[E[f_hat(x)] - f(x)]^2`)",
+      "definition": "Squared discrepancy between expected model prediction over random training sets and the noiseless truth `f(x)`.",
+      "relevance": "Measures structural inadequacy (how rigid/blind assumptions hurt fit)."
+    },
+    {
+      "term": "Estimator Variance (`E[(f_hat(x) - E[f_hat(x)])^2]`)",
+      "definition": "Expected squared fluctuation of predictions across distinct random training samples of fixed size `N`.",
+      "relevance": "Measures hypersensitivity to noise & sample membership."
+    },
+    {
+      "term": "Bagging vs Boosting Split",
+      "definition": "Bagging averages independent high-capacity clones (`attacks Variance`); Boosting fits sequential small trees to residuals (`attacks Bias`).",
+      "relevance": "Explains the two foundational pillars of tabular ensemble learning!"
+    },
+    {
+      "term": "Irreducible Variance (`sigma^2`)",
+      "definition": "Random variation inherent in observed `y = f(x) + eps` due to latent unobserved factors.",
+      "relevance": "Prevents pointless tuning once test error matches Bayes floor."
+    }
+  ],
+  "studioMode": "biasvar",
+  "formulas": [
+    {
+      "name": "Exact Squared-Error Decomposition",
+      "equation": "E_D[ (y - f_hat(x))^2 ] = ( E[f_hat(x)] - f(x) )^2 + E[ (f_hat(x) - E[f_hat(x)])^2 ] + sigma^2",
+      "notes": "Algebraic identity expanding `(y - f + f - E[f_hat] + E[f_hat] - f_hat)^2` cleanly!"
+    },
+    {
+      "name": "Shrinkage-Induced Bias vs Variance",
+      "equation": "Mean_Estimator = (1 / K) * Sum f_hat_k  =>  Var(Mean) = (rho * sigma^2) + ((1 - rho)/K) * sigma^2",
+      "notes": "Lowering correlation `rho` between bagged trees (`max_features='sqrt'`) slashes ensemble variance!"
+    },
+    {
+      "name": "1-NN Expected Risk Formula",
+      "equation": "E[Error_1NN] <= 2 * Error_Bayes   (even as N -> infinity!)",
+      "notes": "Classic asymptotic Cover-Hart bound illustrating permanent Variance surcharge in `k=1`!"
+    },
+    {
+      "name": "Complexity Sweep Identity",
+      "equation": "As Complexity ↑ :   Bias² ↓   AND   Variance ↑   (until Balance Valley)",
+      "notes": "Always verify BOTH directions around minimum test MSE!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Meteorological Forecast",
+      "title": "50-Bootstrap Polynomial Simulation Exposed Deg 1 Bias vs Deg 7 Variance",
+      "detail": "Across 50 fresh weather sample draws, Degree 1 clustered tightly yet missed afternoon storm curves (`Bias^2 = 0.42, Var = 0.02`); Degree 7 averaged dead-on truth (`Bias^2 = 0.01`) yet scattered `Var = 0.58`!"
+    },
+    {
+      "location": "Bengaluru Fintech Credit Ensembles",
+      "title": "Why Random Forest `n_estimators=200` Beat Single Depth-12 Tree",
+      "detail": "Averaging 200 decorrelated deep trees dropped Variance by 72% while retaining deep interaction richness (`Bias^2` tiny!)."
+    },
+    {
+      "location": "Gradient Boosting Early Stop Fix",
+      "title": "Controlling Bias Reduction Without Variance Drift",
+      "detail": "First 80 small trees drove Bias down nicely (`AUC 0.72 -> 0.89`); halting via Validation Early Stopping at tree #140 avoided late Variance rebound."
+    },
+    {
+      "location": "Sensor Floor Calibration Study",
+      "title": "Proving Residual `±0.5°C` Was Irreducible Sensor Noise",
+      "detail": "Replicate identical thermometer calibrations bounced `±0.5°C`; team stopped tuning past `RMSE=0.51°C`, saving weeks of fruitless overfitting!"
+    }
+  ],
+  "pitfalls": [
+    "Thinking 'Bias' in Bias-Variance math refers exclusively to social/fairness bias (`distinct statistical meaning!`).",
+    "Trying to reduce High Bias using Random Forest (`Bagging`) instead of richer depth/features or Boosting.",
+    "Thinking Variance measures spread of the dataset `Var(y)` instead of spread of the **model's predictions `f_hat(x)` across training subsets**!",
+    "Forgetting `Bias` is squared (`Bias^2`) inside MSE error sums—never add un-squared negative Bias directly to Variance!"
+  ],
+  "bestPractices": [
+    "Run bootstrap/subsampling empirical experiments (`topic 5 lab!`) to directly *measure* `Bias²` vs `Variance` cleanly on synthetic or complex baselines.",
+    "Attack High Variance using Regularization (`L2/alpha`), Bagging (`RandomForest`), Dropout, and larger `N`.",
+    "Attack High Bias using Feature Engineering, Nonlinear bases/trees (`Boosting`), lower regularization, and full convergence.",
+    "Keep `max_features='sqrt'` in Random Forests to decorrelate trees cleanly (`lowering rho` in variance equation!)."
+  ],
+  "hintPrompt": "Inside the interactive Bullseye Target Studio below, toggle all 4 quadrants (`Low Bias+Low Var`, `High Bias`, `High Variance`, `Worst`) and watch exact Bias², Variance, and Total Error bars update cleanly!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You fit 30 independent unpruned Decision Trees (`depth=None`) on 30 random 80% subsamples of training data, and examine their predictions for one test applicant: `[0.95, 0.10, 0.88, 0.15, 0.92, ...]`. Which error dominates?",
+      "options": [
+        {
+          "label": "A",
+          "text": "**High Variance**—individual predictions fluctuate wildly across slight training subset shifts (`ideal cure: Random Forest bagging or depth pruning!`)."
+        },
+        {
+          "label": "B",
+          "text": "**High Bias**—every tree emits identical stiff constant `0.40`."
+        },
+        {
+          "label": "C",
+          "text": "**Zero Irreducible Error** across the applicant pool."
+        },
+        {
+          "label": "D",
+          "text": "**Underfitting Stump** limiting complexity."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Wild sensitivity of predictions to training sample membership directly defines High Variance."
+    },
+    {
+      "id": 2,
+      "scenario": "Which ensemble strategy primarily reduces **Bias** vs primarily reducing **Variance**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "**Gradient Boosting** sequentially fits weak stumps primarily attacking **Bias**; **Bagging / Random Forest** averages deep trees primarily attacking **Variance**."
+        },
+        {
+          "label": "B",
+          "text": "Bagging attacks Bias while Boosting solely lowers Irreducible Noise `sigma^2`."
+        },
+        {
+          "label": "C",
+          "text": "Both strictly increase Bias and Variance simultaneously."
+        },
+        {
+          "label": "D",
+          "text": "Neither affects Bias or Variance."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Sequential additive residual fitting reduces structural bias cleanly; parallel bootstrap averaging reduces estimator variance."
+    }
+  ],
+  "labFileName": "bias_and_variance_basic_idea_lab.py",
+  "teacherNote": "The target board (`Bias² = aim offset`, `Variance = scatter width`) is the clearest mental picture in all of Machine Learning! Whenever a model underperforms, draw the bullseye first and identify whether your shots are off-center (`Bias`) or wildly sprayed (`Variance`)."
 };
 
-export default Topic5;
+export default function Topic5() {
+  return (
+    <OverfitTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

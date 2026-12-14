@@ -135,6 +135,7 @@ export default function StudyTopicView({
 function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topicModules, topicBasePath }) {
   const index = Number.parseInt(topicIndex, 10) || 0;
   const activeTopicRef = useRef(null);
+  const isBengaliEnabled = !(roadmapData?.disableBengali || (roadmapData?.folder || subjectKey || "").toLowerCase() === "icse-java-x");
 
   if (!roadmapData) {
     return (
@@ -558,13 +559,16 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
     (Array.isArray(moduleData?.allowedRoles) && moduleData.allowedRoles.length > 0) ||
     (Array.isArray(segmentData?.allowedRoles) && segmentData.allowedRoles.length > 0);
 
+  const isIt802Track = (roadmapData?.folder || "").toLowerCase() === "information-technology-802";
   const isRestrictedTopic =
     isAdminOnly ||
     (moduleData?.visibility || "").toLowerCase() === "admin-teacher" ||
     (segmentData?.visibility || "").toLowerCase() === "admin-teacher" ||
-    (moduleData?.slug || "").startsWith("006_") ||
-    (segmentData?.segmentId || "").startsWith("segment-6") ||
-    (segmentData?.segmentId || "").includes("006") ||
+    (isIt802Track && (
+      (moduleData?.slug || "").startsWith("006_") ||
+      (segmentData?.segmentId || "").startsWith("segment-6") ||
+      (segmentData?.segmentId || "").includes("006")
+    )) ||
     hasExplicitRoles;
 
   const isAuthorized = !isRestrictedTopic || (
@@ -772,14 +776,16 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
               </button>
 
               {/* Bengali Topic Explanation button */}
-              <button
-                onClick={() => setShowBengaliModal(true)}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-emerald-950/40 border-emerald-800/80 text-emerald-300 hover:bg-emerald-900/60 hover:text-white hover:border-emerald-600 shadow-sm cursor-pointer"
-                title="সহজ বাংলায় এই টপিকের পুঙ্খানুপুঙ্খ ব্যাখ্যা শুনুন ও পড়ুন (Explain in Bengali)"
-              >
-                <span className="text-xs">🇧🇩</span>
-                <span className="hidden xl:inline font-sans">বাংলায় বুঝুন</span>
-              </button>
+              {isBengaliEnabled && (
+                <button
+                  onClick={() => setShowBengaliModal(true)}
+                  className="px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1 bg-emerald-950/40 border-emerald-800/80 text-emerald-300 hover:bg-emerald-900/60 hover:text-white hover:border-emerald-600 shadow-sm cursor-pointer"
+                  title="সহজ বাংলায় এই টপিকের পুঙ্খানুপুঙ্খ ব্যাখ্যা শুনুন ও পড়ুন (Explain in Bengali)"
+                >
+                  <span className="text-xs">🇧🇩</span>
+                  <span className="hidden xl:inline font-sans">বাংলায় বুঝুন</span>
+                </button>
+              )}
 
               {/* Vocabulary & Word Meaning Dictionary button */}
               <button
@@ -1086,31 +1092,33 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
             <div className="w-full space-y-4">
 
               {/* Bengali Explanation Quick Action Card */}
-              <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900/90 rounded-2xl border border-emerald-500/30 shadow-lg">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl shadow-inner shrink-0">
-                    🇧🇩
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-white text-sm">Bilingual Concept Guide (বাংলায় সহজ পাঠ)</span>
-                      <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-sans">
-                        Bengali Explainer
-                      </span>
+              {isBengaliEnabled && (
+                <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900/90 rounded-2xl border border-emerald-500/30 shadow-lg">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl shadow-inner shrink-0">
+                      🇧🇩
                     </div>
-                    <p className="text-xs text-slate-300 mt-0.5 font-sans">
-                      টপিকটির Core Concepts সাধারণ বাংলায় বুঝতে এবং প্রয়োজনীয় English Technical Terms বাস্তব উদাহরণ সহ জানতে এখানে ক্লিক করুন।
-                    </p>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-white text-sm">Bilingual Concept Guide (বাংলায় সহজ পাঠ)</span>
+                        <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-sans">
+                          Bengali Explainer
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-300 mt-0.5 font-sans">
+                        টপিকটির Core Concepts সাধারণ বাংলায় বুঝতে এবং প্রয়োজনীয় English Technical Terms বাস্তব উদাহরণ সহ জানতে এখানে ক্লিক করুন।
+                      </p>
+                    </div>
                   </div>
+                  <button
+                    onClick={() => setShowBengaliModal(true)}
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-emerald-950/50 cursor-pointer active:scale-95 shrink-0"
+                  >
+                    <BookOpen size={16} />
+                    <span>বাংলায় বুঝুন (Explain in Bengali)</span>
+                  </button>
                 </div>
-                <button
-                  onClick={() => setShowBengaliModal(true)}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-lg shadow-emerald-950/50 cursor-pointer active:scale-95 shrink-0"
-                >
-                  <BookOpen size={16} />
-                  <span>বাংলায় বুঝুন (Explain in Bengali)</span>
-                </button>
-              </div>
+              )}
 
               {/* Dynamic Topic Content Page */}
               <div className={`w-full ${fontSize === 'large' ? 'text-lg sm:text-xl' : 'text-base'}`}>
@@ -1626,7 +1634,7 @@ function TopicViewInner({ moduleSlug, topicIndex, roadmapData, subjectKey, topic
       {/* BENGALI TOPIC EXPLANATION MODAL */}
       {/* ========================================================================= */}
       <Suspense fallback={null}>
-        {showBengaliModal && (
+        {isBengaliEnabled && showBengaliModal && (
           <TopicBengaliExplanationModal
             isOpen={showBengaliModal}
             onClose={() => setShowBengaliModal(false)}

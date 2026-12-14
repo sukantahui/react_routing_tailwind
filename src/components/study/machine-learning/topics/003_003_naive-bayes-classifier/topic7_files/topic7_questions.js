@@ -1,279 +1,234 @@
 /**
  * Topic 7: Text classification overview
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Graded Assessment Questions (Basic to Advanced)
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #1)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q1",
+    "question": "Why does MultinomialNB excel on 30,000-column Bag-of-Words matrices where KNN fails?",
+    "shortAnswer": "Sparse high-dimensional Euclidean distances collapse in 30k dims, whereas MultinomialNB learns clean linear log-word probabilities in O(N·d).",
+    "explanation": "Resists Curse of Dimensionality via smooth additive counts.",
+    "hint": "KNN distance concentrates; NB accumulates log-counts!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Sparse text: NB fast & accurate; KNN slow & degraded"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #2)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q2",
+    "question": "What is the difference between Word Count and Document Count in MultinomialNB?",
+    "shortAnswer": "Priors use Document Count (N_C / N); Word Likelihoods use Total Word Occurrences across class C (N_words_C + α·V).",
+    "explanation": "Most frequent beginner formula bug on exams!",
+    "hint": "Priors count docs; likelihoods count words!",
+    "level": "Intermediate",
+    "codeExample": "denom = total_words_in_c + alpha * vocab_size"
+  },
+  {
+    "id": "nb-t7-q3",
+    "question": "Explain Bag-of-Words limitation with the two sentences 'Dog bites man' vs 'Man bites dog'.",
+    "shortAnswer": "Both yield exact same unigram word counts so BoW cannot distinguish word order/syntax alone.",
+    "explanation": "Bigram or sequence models recover partial order.",
+    "hint": "Unigram BoW is permutation invariant!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "CountVectorizer(ngram_range=(1, 2))"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #3)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q4",
+    "question": "How does `TfidfVectorizer` differ from `CountVectorizer`?",
+    "shortAnswer": "TF-IDF down-weights words occurring in nearly all documents (high DF) and amplifies rare topic-specific words.",
+    "explanation": "Reduces noise from generic words like 'email', 'hello', 'please'.",
+    "hint": "TF × IDF scales down common words.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "TfidfVectorizer(sublinear_tf=True)"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #4)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q5",
+    "question": "Why is `sublinear_tf=True` helpful for very long essays in `TfidfVectorizer`?",
+    "shortAnswer": "Replaces raw term frequency tf with `1 + ln(tf)`, preventing a word repeated 50 times from dominating 50× over one repeated 2 times.",
+    "explanation": "Dampens bursty word repetition cleanly.",
+    "hint": "Log-scaled term frequency!",
+    "level": "Advanced",
+    "codeExample": "TfidfVectorizer(sublinear_tf=True)"
+  },
+  {
+    "id": "nb-t7-q6",
+    "question": "What does `min_df=3` accomplish in text pipelines?",
+    "shortAnswer": "Ignores tokens appearing in fewer than 3 documents—filtering one-off typos, random IDs, and extreme noise.",
+    "explanation": "Keeps vocabulary compact without losing signal.",
+    "hint": "Prunes ultra-rare noise.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "CountVectorizer(min_df=3, max_df=0.90)"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #5)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q7",
+    "question": "What does `max_df=0.90` prune automatically?",
+    "shortAnswer": "Corpus-specific stop words appearing in >90% of all documents (e.g., `'company_footer'`).",
+    "explanation": "Learns corpus boilerplate adaptively instead of hardcoding word lists.",
+    "hint": "Domain-adaptive stop-word filter.",
+    "level": "Intermediate",
+    "codeExample": "CountVectorizer(max_df=0.90)"
+  },
+  {
+    "id": "nb-t7-q8",
+    "question": "Why should you inspect `'not'` inside stop-word dictionaries before calling `stop_words='english'`?",
+    "shortAnswer": "Scikit-learn's English stop-word list deletes `'not'`, `'no'`, `'nor'`, breaking negative sentiment phrases.",
+    "explanation": "Can flip `'not bad'` completely to `'bad'`!",
+    "hint": "Negation sensitivity!",
+    "level": "Intermediate",
+    "codeExample": "# Avoid stripping negations on sentiment datasets"
+  },
+  {
+    "id": "nb-t7-q9",
+    "question": "Compare `MultinomialNB` vs `BernoulliNB` for 5-word tweets vs 800-word news articles.",
+    "shortAnswer": "Short tweets/SMS benefit from BernoulliNB (presence + absence penalty); long articles suit MultinomialNB (frequency counts).",
+    "explanation": "Length amplifies repetition signal in articles.",
+    "hint": "Short vs long text heuristic.",
+    "level": "Intermediate",
+    "codeExample": "# Short SMS -> BernoulliNB; Articles -> MultinomialNB"
+  },
+  {
+    "id": "nb-t7-q10",
+    "question": "What is `ComplementNB` in `sklearn.naive_bayes`?",
+    "shortAnswer": "Variant trained on complement-class token statistics + weight normalization—historically outperforming MultinomialNB on imbalanced text!",
+    "explanation": "Introduced by Rennie et al. (2003).",
+    "hint": "Fixes skewed class lengths!",
+    "level": "Advanced",
+    "codeExample": "from sklearn.naive_bayes import ComplementNB"
+  },
+  {
+    "id": "nb-t7-q11",
+    "question": "How do out-of-vocabulary (OOV) words behave during prediction on unseen test emails?",
+    "shortAnswer": "Dropped during vectorization (`transform()`) because no feature column exists for them—zero crash.",
+    "explanation": "Matches training dictionary strictly.",
+    "hint": "Vocab is locked at `.fit()` time!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Unseen typos simply skipped during transform()"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #6)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q12",
+    "question": "How do you extract most informative Spam/Pos words from a trained sklearn text pipeline?",
+    "shortAnswer": "Compute `clf.feature_log_prob_[1] - clf.feature_log_prob_[0]` paired with `vec.get_feature_names_out()`.",
+    "explanation": "Produces crystal-clear human audit tables.",
+    "hint": "Log-odds ranking across vocabulary!",
+    "level": "Intermediate",
+    "codeExample": "top_idx = np.argsort(clf.feature_log_prob_[1] - clf.feature_log_prob_[0])"
+  },
+  {
+    "id": "nb-t7-q13",
+    "question": "Does lowercasing (`lowercase=True`) risk merging two distinct tokens occasionally?",
+    "shortAnswer": "Yes, e.g., `'IT'` (Information Technology) merges with `'it'` pronoun—though lowercasing usually reduces sparsity on small datasets.",
+    "explanation": "Domain trade-off worth testing via CV.",
+    "hint": "Acronyms vs vocabulary compression.",
+    "level": "Intermediate",
+    "codeExample": "CountVectorizer(lowercase=True)"
+  },
+  {
+    "id": "nb-t7-q14",
+    "question": "What does Stemming/Lemmatization (`running`, `runs` -> `run`) do for small text corpora?",
+    "shortAnswer": "Pools inflected variants into one shared base token, shrinking vocab V and improving statistical estimates per word.",
+    "explanation": "Reduces rare-word zero counts.",
+    "hint": "Helps when N is small!",
+    "level": "Intermediate",
+    "codeExample": "# runs + running -> run"
+  },
+  {
+    "id": "nb-t7-q15",
+    "question": "If a single keyword `'lottery'` occurs twice in one test email, how many times does `MultinomialNB` add `log P('lottery'|Spam)`?",
+    "shortAnswer": "Twice (`2 * log P('lottery' | Spam)`), reflecting count exponentiation.",
+    "explanation": "Document count vector scales log-probabilities linearly.",
+    "hint": "Frequency multiplies log likelihood!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "score += tf * log_prob[word]"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #7)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q16",
+    "question": "What happens if an email contains multilingual Bengali-English script or emojis?",
+    "shortAnswer": "Character/UTF-8 aware tokenizers or `analyzer='char_wb', ngram_range=(3, 5)` capture subwords and multilingual cues effortlessly!",
+    "explanation": "Char n-grams resist typos and Hinglish spelling variations (`bhalo`/`valo`).",
+    "hint": "Try `analyzer='char_wb'` for noisy social text!",
+    "level": "Advanced",
+    "codeExample": "TfidfVectorizer(analyzer='char_wb', ngram_range=(3, 5))"
+  },
+  {
+    "id": "nb-t7-q17",
+    "question": "Why should HTML boilerplate tags like `<tr>`, `<br>` be stripped before `CountVectorizer`?",
+    "shortAnswer": "Email client formatting templates might correlate accidentally with Spam folders (target leakage), fooling the classifier.",
+    "explanation": "Always clean structural markup first.",
+    "hint": "Strip markup to learn genuine semantics.",
+    "level": "Intermediate",
+    "codeExample": "re.sub(r'<[^>]+>', ' ', html)"
+  },
+  {
+    "id": "nb-t7-q18",
+    "question": "Compare text classification complexity of Naive Bayes vs Fine-Tuned Transformer (BERT).",
+    "shortAnswer": "NB trains in milliseconds on CPU with 500 samples; BERT captures deep word order/context needing GPU and heavier latency.",
+    "explanation": "Production cascades often run NB first as fast filter!",
+    "hint": "Speed/small-data vs deep context.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Fast CPU NB filter -> heavy neural model only on borderline cases"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #8)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q19",
+    "question": "What does `TfidfVectorizer(token_pattern=r'(?u)\\b\\w+\\b')` drop by default that spam detectors might want?",
+    "shortAnswer": "1-character tokens and punctuation like `'₹'`, `'$'`, `'!'` unless pattern includes them!",
+    "explanation": "Currency signs and exclamation marks carry huge spam cues!",
+    "hint": "Check `token_pattern` carefully on spam!",
+    "level": "Advanced",
+    "codeExample": "CountVectorizer(token_pattern=r'(?u)\\b\\w+\\b|[₹$!%]')"
+  },
+  {
+    "id": "nb-t7-q20",
+    "question": "When can `MultinomialNB` classify multi-label vs multi-class text?",
+    "shortAnswer": "Out-of-the-box NB handles mutually exclusive multi-class (1 topic per doc); wrap in `OneVsRestClassifier(MultinomialNB())` for multi-label tags.",
+    "explanation": "Allows one article to carry both 'Sports' and 'Finance' tags.",
+    "hint": "OneVsRest wrapper unlocks multi-label!",
+    "level": "Intermediate",
+    "codeExample": "OneVsRestClassifier(MultinomialNB())"
+  },
+  {
+    "id": "nb-t7-q21",
+    "question": "Compute smoothed P('exam'|Ham) if 'exam' appears 4 times out of 36 total Ham words, V=14, α=1.",
+    "shortAnswer": "(4 + 1) / (36 + 14) = 5 / 50 = 0.10.",
+    "explanation": "Total Ham word tokens 36 + V(14) = 50.",
+    "hint": "Simple ratio!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "5 / 50 == 0.10"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #9)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
+    "id": "nb-t7-q22",
+    "question": "Why is `Precision-Recall` inspection better than Accuracy on toxic-comment text moderation?",
+    "shortAnswer": "97% of comments are benign; Precision tracks false censorship while Recall tracks missed abuse.",
+    "explanation": "Balances moderation safety vs user frustration.",
+    "hint": "Class skew!",
+    "level": "Intermediate",
+    "codeExample": "classification_report(y_test, y_pred)"
+  },
+  {
+    "id": "nb-t7-q23",
+    "question": "What is document length normalization bias in naive multinomial models?",
+    "shortAnswer": "Longer training class documents inflate total token denominator, while skewed class text lengths warp raw counts unless normalized.",
+    "explanation": "L2 normalization / ComplementNB corrects document-length variance.",
+    "hint": "Normalize TF-IDF unit length!",
+    "level": "Advanced",
+    "codeExample": "TfidfVectorizer(norm='l2')"
+  },
+  {
+    "id": "nb-t7-q24",
+    "question": "Can Naive Bayes predict document language (Bengali vs Hindi vs English vs Spanish) with >99% accuracy?",
+    "shortAnswer": "Yes — character n-grams `(2, 4)` paired with `MultinomialNB` form one of NLP's fastest language identifiers.",
+    "explanation": "Character frequencies follow unmistakable language signatures.",
+    "hint": "Char n-grams + NB!",
+    "level": "Intermediate",
+    "codeExample": "Pipeline([('vec', TfidfVectorizer(analyzer='char', ngram_range=(2,4))), ('nb', MultinomialNB())])"
+  },
+  {
+    "id": "nb-t7-q25",
+    "question": "How does Topic 7 set up Topic 8 (Spam Classification)?",
+    "shortAnswer": "Spam filtering applies this exact Bag-of-Words + Laplace + Log-Likelihood pipeline against adversarial promotional triggers like 'free', 'win', 'claim'.",
+    "explanation": "Direct end-to-end NLP application.",
+    "hint": "Spam filtering is binary text classification!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 10,
-    "question": "Question 10 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #10)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 11,
-    "question": "Question 11 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #11)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 12,
-    "question": "Question 12 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #12)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 13,
-    "question": "Question 13 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #13)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 14,
-    "question": "Question 14 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #14)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 15,
-    "question": "Question 15 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #15)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 16,
-    "question": "Question 16 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #16)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 17,
-    "question": "Question 17 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #17)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 18,
-    "question": "Question 18 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #18)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 19,
-    "question": "Question 19 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #19)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 20,
-    "question": "Question 20 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #20)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 21,
-    "question": "Question 21 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #21)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 22,
-    "question": "Question 22 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #22)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 23,
-    "question": "Question 23 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #23)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 24,
-    "question": "Question 24 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #24)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 25,
-    "question": "Question 25 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #25)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #26)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #27)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #28)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #29)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Text classification overview: What is a critical conceptual principle of Text classification overview (Concept #30)?",
-    "shortAnswer": "Essential principle of Text classification overview covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Text classification overview (Naive Bayes Classifier), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Text classification overview operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Text classification overview (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Binary Text NB: Class ∈ {Spam, Ham}"
   }
 ];
 

@@ -1,280 +1,227 @@
-/**
- * Topic 3: Validation dataset
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #1)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
+    "id": "mv-t3-q1",
+    "question": "Define the exact role of a Validation Dataset ('Dev set') cleanly.",
+    "shortAnswer": "Independent partition used solely to compare algorithms, guide hyperparameter tuning, and control early stopping without touching final Test rows.",
+    "explanation": "Acts as tuning feedback buffer.",
+    "hint": "Steers model choices safely.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #2)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
+    "id": "mv-t3-q2",
+    "question": "Why is a pure 2-way (`Train / Test`) split unsafe once hyperparameter search begins?",
+    "shortAnswer": "Iteratively picking parameters maximizing `X_test` turns `X_test` into training guidance, destroying its objectivity!",
+    "explanation": "Multiple-testing leakage compromises Test reliability.",
+    "hint": "Selection bias leaks Test.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #3)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
+    "id": "mv-t3-q3",
+    "question": "Which classic split proportions apply to moderate `N=5,000` datasets vs massive `N=2,000,000` logs?",
+    "shortAnswer": "Moderate: `60% / 20% / 20%` (or `80% CV / 20% Test`); Massive: `98% / 1% / 1%` (`20k Val, 20k Test`).",
+    "explanation": "Absolute Val/Test size matters above arbitrary fixed % at huge N.",
+    "hint": "60/20/20 vs 98/1/1.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #4)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
+    "id": "mv-t3-q4",
+    "question": "In two sequential `train_test_split` calls where step 1 took `test_size=0.20`, what second `test_size` makes Train=60% and Val=20%?",
+    "shortAnswer": "`test_size = 0.25` (`0.25 * 0.80 = 0.20`).",
+    "explanation": "Simple fractional algebra mistake many beginners hit.",
+    "hint": "Quarter of 80% equals 20%.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #5)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
+    "id": "mv-t3-q5",
+    "question": "Why must Validation data NEVER come from SMOTE-synthesized rows?",
+    "shortAnswer": "Synthetic interpolated rows fail to match real-world minority geometry and create shared duplicates with Train—invalidating validation!",
+    "explanation": "Apply resampling strictly INSIDE Train folds after splitting.",
+    "hint": "Keep Val/Test purely genuine.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #6)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
+    "id": "mv-t3-q6",
+    "question": "What triggers Validation 'Winner's Curse' during huge grid searches (`1,000+` runs)?",
+    "shortAnswer": "Picking the single top score out of 1,000 draws latches onto positive random luck specific to that Validation sample.",
+    "explanation": "Verified immediately upon scoring once on sealed X_test.",
+    "hint": "Multiple comparisons inflate peaks.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #7)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
+    "id": "mv-t3-q7",
+    "question": "Where does Probability Calibration (`CalibratedClassifierCV` / Platt scaling) fit when 3 splits exist?",
+    "shortAnswer": "On the **Validation** dataset (`or out-of-fold CV predictions`), NOT on overconfident Training outputs.",
+    "explanation": "Avoids overfitting sigmoid probabilities to training errors.",
+    "hint": "Calibrate on Val, not Train.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #8)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
+    "id": "mv-t3-q8",
+    "question": "Where does threshold tuning (`e.g. changing 0.50 cutoff to 0.22 for medical recall`) happen?",
+    "shortAnswer": "On the **Validation** split (`or CV OOF`), then fixed at `0.22` before evaluating sealed Test!",
+    "explanation": "Threshold itself acts as a hyperparameter.",
+    "hint": "Pick cutoff on Val.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #9)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q9",
+    "question": "Why MUST the Validation and Test splits share matching real-world domain distribution?",
+    "shortAnswer": "Tuning depth/features on unrealistic clean Validation picks a bad deployment model for messy production Test data.",
+    "explanation": "Aligned distributions ensure transferable ranking.",
+    "hint": "Align Val with Test reality.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #10)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q10",
+    "question": "When building a neural network with Early Stopping (`patience=5`), which split triggers stopping?",
+    "shortAnswer": "**Validation loss**, NEVER Training loss and NEVER sealed Test loss.",
+    "explanation": "Prevents memorization without peaking at Test.",
+    "hint": "Monitor Val loss.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #11)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q11",
+    "question": "After selecting winning hyperparameters via Validation, is it legal to refit on `Train + Val` before deployment?",
+    "shortAnswer": "YES—after logging final untouched Test performance cleanly first, merging Train + Val boosts final sample count for free.",
+    "explanation": "Keep exact frozen preprocessing/hyperparameters.",
+    "hint": "Refit once evaluation closes.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #12)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q12",
+    "question": "Why avoid Validation sets smaller than `~100–150` rows for single holdout hyperparameter selection?",
+    "shortAnswer": "A single flipped prediction shifts accuracy by `~1%`, making tuning noisy and erratic; use K-Fold CV on the 80% non-test pool instead.",
+    "explanation": "CV stabilizes small-sample ranking cleanly.",
+    "hint": "Small Val fluctuates heavily.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #13)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q13",
+    "question": "What happens if an ID column isn't dropped BEFORE checking similarity between Train and Validation?",
+    "shortAnswer": "Customer history leaks across Validation if the same recurring account ID sits in both partitions!",
+    "explanation": "Group split by User/Account ID when repeating rows exist.",
+    "hint": "Prevent overlapping user leakage.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #14)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q14",
+    "question": "For chronological sales (`Jan–Dec`), which months belong in Train, Val, and Test?",
+    "shortAnswer": "Chronological contiguous blocks (`e.g. Jan–Aug Train -> Sep–Oct Val -> Nov–Dec Test`).",
+    "explanation": "Prevents future autumn leakage into summer fitting.",
+    "hint": "Past Train -> Near Future Val -> Latest Test.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #15)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q15",
+    "question": "Can Early Stopping leak subtly into Validation if `patience` is tweaked repeatedly?",
+    "shortAnswer": "Minimally—and that's precisely why holding a strictly clean `Test` set proves zero final optimism!",
+    "explanation": "Clean safety net behind Val monitoring.",
+    "hint": "Test catches Val over-tuning.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #16)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q16",
+    "question": "How many times should you adjust model architecture after viewing `X_test` accuracy?",
+    "shortAnswer": "Ideally **zero**—if critical issues surface on Test requiring major rework, archive that Test set and acquire a fresh Test slice!",
+    "explanation": "Maintains scientific integrity.",
+    "hint": "One final check only.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #17)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q17",
+    "question": "Why check class ratio `y.mean()` across Train, Val, and Test immediately after splitting?",
+    "shortAnswer": "Verifies stratification held evenly across all three splits before burning hours fitting models.",
+    "explanation": "Takes 1 line of code and prevents skewed surprises.",
+    "hint": "Sanity-check target balances.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #18)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q18",
+    "question": "When tuning `Feature Selection` (`e.g. picking top 10 of 80 columns`), on which set must ranking run?",
+    "shortAnswer": "Strictly inside **Train** (or per CV training fold), evaluated cleanly on **Validation**—NEVER select top correlations over `X_all`!",
+    "explanation": "Pre-selecting columns on full data is one of the most common ML errors!",
+    "hint": "Rank features inside Train only.",
+    "level": "Intermediate",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #19)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q19",
+    "question": "Compare 'Dev Set' terminology vs 'Validation Set' terminology.",
+    "shortAnswer": "Practically synonymous in modern ML engineering (`Andrew Ng / PyTorch often say Train / Dev / Test`).",
+    "explanation": "Both refer to tuning/model-selection partition.",
+    "hint": "Dev == Validation.",
+    "level": "Advanced",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #20)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q20",
+    "question": "Does PyTorch / Keras `validation_split=0.2` shuffle chronologically or take the tail automatically?",
+    "shortAnswer": "In Keras `model.fit(..., validation_split=0.2)`, it slices the **last 20% BEFORE shuffling**, trapping sorted datasets in non-representative tail splits unless pre-shuffled cleanly!",
+    "explanation": "Dangerous silent gotcha with sorted CSVs!",
+    "hint": "Always pre-shuffle non-temporal data.",
+    "level": "Advanced",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #21)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q21",
+    "question": "What if Validation AUC = 0.89 and final untouched Test AUC = 0.885?",
+    "shortAnswer": "Textbook clean validation! Tight `0.005` gap proves tuning genuinely generalized without overfitting Val.",
+    "explanation": "Ready for release packaging.",
+    "hint": "Tight Val-Test parity = success.",
+    "level": "Advanced",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #22)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q22",
+    "question": "What if Validation AUC = 0.94 after 200 tuning tries, yet Test AUC crashes to 0.78?",
+    "shortAnswer": "Massive `0.16` gap reveals severe Validation overfitting ('Winner's Curse' on small/noisy Val) -> switch to Repeated/Stratified K-Fold CV!",
+    "explanation": "Exposes fragile single-Val tuning immediately.",
+    "hint": "Switch from 1-Val to K-Fold CV.",
+    "level": "Advanced",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #23)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q23",
+    "question": "Why store exact split indices (`or hash of PatientID`) rather than calling non-deterministic unseeded splits mid-project?",
+    "shortAnswer": "Re-running splits with different random seeds mid-tuning accidentally leaks previous Test rows into new Train pools!",
+    "explanation": "Freezing split membership protects strict longitudinal separation.",
+    "hint": "Freeze split IDs cleanly.",
+    "level": "Advanced",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #24)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q24",
+    "question": "Can unsupervised clustering (`K-Means`) still benefit from a Validation split?",
+    "shortAnswer": "Yes—checking held-out cluster inertia stability / silhouette or downstream validation stability verifies clusters aren't overfitting noise quirks.",
+    "explanation": "Guards against unstable random clusters.",
+    "hint": "Stability checks apply too.",
+    "level": "Advanced",
+    "codeExample": "# Validation Dataset"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #25)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #26)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #27)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #28)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #29)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Validation dataset: What is a critical conceptual principle of Validation dataset (Concept #30)?",
-    "shortAnswer": "Essential principle of Validation dataset covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Validation dataset (Model Validation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Validation dataset operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Validation dataset (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t3-q25",
+    "question": "Core 3-Split Summary?",
+    "shortAnswer": "Train teaches, Validation chooses, Test judges—never blend the judge with the coach!",
+    "explanation": "Fundamental partition hygiene.",
+    "hint": "Teach / Choose / Judge.",
+    "level": "Advanced",
+    "codeExample": "# Validation Dataset"
   }
 ];
-
-export default questions;

@@ -1,48 +1,17 @@
-=============================================================================
-CODER & ACCOTAX ACADEMIC STUDY NOTES
-Course: Introduction to Machine Learning (Subject Code: BCAC701B)
-Module: Naive Bayes Classifier
-Topic 9: Worked Example 1: Simple categorical Naive Bayes
-Author: Sukanta Hui | Barrackpore, West Bengal, India
-=============================================================================
-
-1. THEORETICAL FOUNDATION & CONCEPTS
------------------------------------------------------------------------------
+CODER & ACCOTAX - MACHINE LEARNING STUDY NOTE (TOPIC 9)
 Topic: Worked Example 1: Simple categorical Naive Bayes
-Module Scope: Naive Bayes Classifier
+Module: Naive Bayes Classifier (BCAC701B)
 
-Core Conceptual Formulation:
-- Detailed examination of Worked Example 1: Simple categorical Naive Bayes within the Naive Bayes Classifier framework.
-- Mathematical formulation, algorithmic mechanics, and optimization equations.
-- In-depth understanding of loss surfaces, bias-variance trade-offs, and empirical convergence.
+1. PROBLEM: 14-Day Weather Play Classification (9 Yes, 5 No)
+   Test Query: X = (Outlook=Sunny, Temp=Cool, Humidity=High, Wind=Strong)
 
------------------------------------------------------------------------------
-2. MATHEMATICAL FORMULATION & ALGORITHMS
------------------------------------------------------------------------------
-- Input Feature Matrix: X in R^(N x d)
-- Optimization Function: min_w (1/N) * sum_{i=1}^N Loss(h(x_i), y_i) + lambda * Omega(w)
-- Continuous evaluation of empirical error gradients and hyperparameter tuning.
+2. HAND CALCULATION STEPS
+   Priors: P(Yes) = 9/14 = 0.6429,   P(No) = 5/14 = 0.3571
+   Likelihoods (Yes, denom 9): Sunny=2/9, Cool=3/9, High=3/9, Strong=3/9
+     -> U(Yes) = (9/14)*(2/9)*(3/9)*(3/9)*(3/9) = 1/189 = 0.005291
+   Likelihoods (No, denom 5):  Sunny=3/5, Cool=1/5, High=4/5, Strong=3/5
+     -> U(No)  = (5/14)*(3/5)*(1/5)*(4/5)*(3/5) = 36/1750 = 0.020571
 
------------------------------------------------------------------------------
-3. REAL-WORLD REGIONAL INDUSTRIAL CASE STUDIES
------------------------------------------------------------------------------
-Case 1: Academic Learning Analytics at Barrackpore Institute (Mamata & Mahima)
-Case 2: Commercial Real Estate & Financial Valuation in Kolkata & Salt Lake (Debangshu)
-Case 3: Retail Customer Intelligence & Segmentation in Ichapur (Susmita)
-Case 4: Clinical Diagnostic Perception at Jadavpur Medical Research Hub (Abhronila)
-
------------------------------------------------------------------------------
-4. COMMON PITFALLS & INDUSTRY BEST PRACTICES
------------------------------------------------------------------------------
-- Common Pitfall: Premature overfitting on training data without validation cross-checks.
-- Common Pitfall: Failing to scale input features prior to gradient descent optimization.
-- Best Practice: Always establish a simple baseline benchmark before training complex models.
-- Best Practice: Rigorously audit test splits to prevent subtle data leakage.
-
------------------------------------------------------------------------------
-5. INSTRUCTOR CHECKLIST & REVISION NOTES (SUKANTA HUI)
------------------------------------------------------------------------------
-[ ] Master the foundational definitions, formulas, and terminology of Worked Example 1: Simple categorical Naive Bayes.
-[ ] Understand the step-by-step algorithmic pipeline and optimization updates.
-[ ] Relate theoretical principles to regional industrial case studies and applications.
-=============================================================================
+3. NORMALIZE
+   Total P(X) = 0.005291 + 0.020571 = 0.025862
+   P(Yes | X) = 20.46%   |   P(No | X) = 79.54%  ==> Predict Play = NO.

@@ -1,279 +1,228 @@
-/**
- * Topic 13: Worked Example 1: Customer segmentation
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
+    "id": "km-t13-q1",
+    "question": "Why is RFM a classic input for K-Means customer segmentation?",
+    "shortAnswer": "Recency, Frequency, and Monetary capture when, how often, and how much (₹) a buyer spends.",
+    "explanation": "Three clean numeric signals reveal clear shopper cohorts.",
+    "hint": "Timing + count + cash.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
+    "id": "km-t13-q2",
+    "question": "What happens if MonthlySpend (₹20,000) is unscaled beside Visits (10)?",
+    "shortAnswer": "Spend squared dominates Euclidean distance by ~4,000,000:1, hiding Visits.",
+    "explanation": "VIP Frequent and Big-Ticket Rare blur into spend bands only.",
+    "hint": "Scale rules distance.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
+    "id": "km-t13-q3",
+    "question": "Why drop CustomerID before calling KMeans.fit()?",
+    "shortAnswer": "IDs carry zero behavioral similarity and distort distances.",
+    "explanation": "Sequential IDs falsely cluster consecutive signups.",
+    "hint": "Strip primary keys.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
+    "id": "km-t13-q4",
+    "question": "How do we convert z-scored centroids back into ₹ figures?",
+    "shortAnswer": "`scaler.inverse_transform(km.cluster_centers_)`.",
+    "explanation": "Restores original ₹ spend and visit averages cleanly.",
+    "hint": "Undo normalization for humans.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
+    "id": "km-t13-q5",
+    "question": "Alternative way to get original cluster averages in Pandas?",
+    "shortAnswer": "Assign `df['cluster'] = km.labels_` then run `df.groupby('cluster').mean()`.",
+    "explanation": "Direct raw average without inverse math errors.",
+    "hint": "Attach labels back to raw df.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
+    "id": "km-t13-q6",
+    "question": "Why take `np.log1p(Spend)` before `StandardScaler` on real retail data?",
+    "shortAnswer": "Retail spending is heavily right-skewed; logs compress whale outliers smoothly.",
+    "explanation": "Prevents 2 bulk spenders monopolizing a cluster.",
+    "hint": "Compress skew.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
+    "id": "km-t13-q7",
+    "question": "How do VIP Frequent buyers differ from Big-Ticket Rare buyers?",
+    "shortAnswer": "VIP visits often (~11/mo) vs Rare drops high ₹ on few trips (~1.5/mo).",
+    "explanation": "Both spend well, requiring distinct loyalty vs warranty outreach.",
+    "hint": "High frequency vs high ticket.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
+    "id": "km-t13-q8",
+    "question": "What if you want new incoming signups assigned immediately?",
+    "shortAnswer": "Wrap `[StandardScaler(), KMeans()]` in a `Pipeline` and call `.predict(new_scaled)`.",
+    "explanation": "Reuses stored training mean and SD consistently.",
+    "hint": "Never refit scaler on single new test point!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q9",
+    "question": "Why sort `order = np.argsort(centers[:, 0])` before naming clusters?",
+    "shortAnswer": "Raw cluster IDs `0,1,2` swap randomly across seeds.",
+    "explanation": "Sorting by Spend keeps labels deterministic for automated reports.",
+    "hint": "Deterministic rank mapping.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q10",
+    "question": "Can categorical gender or city go directly into Euclidean K-Means?",
+    "shortAnswer": "Not cleanly; use K-Prototypes or Gower/MCA first if many categories dominate.",
+    "explanation": "One-hot binaries introduce asymmetric scaling.",
+    "hint": "Watch discrete encodings.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q11",
+    "question": "What indicates an anomalous B2B wholesale buyer in customer clustering?",
+    "shortAnswer": "A tiny singleton cluster or point > 3 SDs from every centroid.",
+    "explanation": "Needs manual review outside automated SMS promos.",
+    "hint": "Extreme distance flag.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q12",
+    "question": "Which metric confirms K=3 beats K=2 & K=4 in our Customer Segmentation lab?",
+    "shortAnswer": "Jointly sharp Elbow drop at K=3 AND peak Silhouette score near ~0.78+.",
+    "explanation": "Strong internal agreement validates persona separation.",
+    "hint": "Elbow + Silhouette lock.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q13",
+    "question": "Why use `n_init=20` in retail batch clustering?",
+    "shortAnswer": "Increases probability of escaping local-minimum centroid traps.",
+    "explanation": "Minimal extra cost on thousands of shopper records.",
+    "hint": "Guard against bad seeds.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q14",
+    "question": "Does high Monetary Spend ALWAYS imply loyal retention?",
+    "shortAnswer": "No—Big-Ticket Rare (`1.5 visits/mo`) could churn right after one appliance purchase!",
+    "explanation": "Combining Frequency with Monetary catches the nuance.",
+    "hint": "Look at multi-feature signature.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q15",
+    "question": "Why save `scaler` and `kmeans` artifacts via `joblib` together?",
+    "shortAnswer": "Mismatched scaler params corrupt future inference distances.",
+    "explanation": "Pipeline keeps transforms coupled cleanly.",
+    "hint": "One serialized object.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q16",
+    "question": "How do business teams decide K if metrics tie between K=3 and K=4?",
+    "shortAnswer": "Pick the K matching actionable campaign budget tiers.",
+    "explanation": "3 campaigns vs 4 campaigns = operational constraint.",
+    "hint": "Domain utility breaks ties.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q17",
+    "question": "What if cluster sizes turn out 96%, 2%, 2%?",
+    "shortAnswer": "Likely outlier compression; inspect log transform or outlier removal.",
+    "explanation": "Balanced multi-percent clusters usually reflect genuine segments.",
+    "hint": "Watch extreme skew.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q18",
+    "question": "Should zero-spend dormant accounts stay inside active K-Means?",
+    "shortAnswer": "Usually filter rule-based dead accounts (`0 visits in 365 days`) beforehand.",
+    "explanation": "No need for ML to rediscover literal zeroes.",
+    "hint": "Rule-filter obvious tiers.",
+    "level": "Intermediate",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q19",
+    "question": "Why re-score customers monthly instead of running once forever?",
+    "shortAnswer": "Buyer behavior shifts seasonally (Puja/festive vs off-season).",
+    "explanation": "Tracks cluster migration cleanly.",
+    "hint": "Cohort evolution.",
+    "level": "Advanced",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q20",
+    "question": "What is cluster migration analysis?",
+    "shortAnswer": "Tracking percentage of 'Budget' buyers promoted into 'VIP Frequent' after promo.",
+    "explanation": "Measures marketing ROI directly via transition matrices.",
+    "hint": "Track cluster moves over time.",
+    "level": "Advanced",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q21",
+    "question": "How can weighted features encode business priority in customer clustering?",
+    "shortAnswer": "Multiply standardized Spend by `sqrt(weight)` if Spend matters twice as much as Visits.",
+    "explanation": "Distance squared scales directly by weight.",
+    "hint": "Explicit feature weighting.",
+    "level": "Advanced",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q22",
+    "question": "If a single customer has missing Visit count, what happens to `KMeans.fit`?",
+    "shortAnswer": "`ValueError` on `NaN`—impute median/mode or drop missing rows first.",
+    "explanation": "Euclidean arithmetic cannot sum `NaN`.",
+    "hint": "Clean NaNs pre-scaler.",
+    "level": "Advanced",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q23",
+    "question": "Why visualize segmented clusters in 2D scatter plots with star centroids?",
+    "shortAnswer": "Confirms convex cluster boundaries and reveals any borderline customers.",
+    "explanation": "Makes personas intuitive to stakeholders.",
+    "hint": "Plot points + cluster stars.",
+    "level": "Advanced",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q24",
+    "question": "Can customer clustering run over 50 behavioral features?",
+    "shortAnswer": "Yes, though apply PCA (`95% variance`) first if high-dimensional sparsity hurts Euclidean norms.",
+    "explanation": "Counters curse of dimensionality.",
+    "hint": "Reduce sparse dimensions first.",
+    "level": "Advanced",
+    "codeExample": "# Customer Segmentation"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 1: Customer segmentation: What is a critical conceptual principle of Worked Example 1: Customer segmentation (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Customer segmentation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Customer segmentation (K-Means Clustering), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Customer segmentation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Customer segmentation (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "km-t13-q25",
+    "question": "Core summary of Worked Example 1?",
+    "shortAnswer": "Clean -> Log/Scale -> Sweep K -> Fit Best Seed -> Inverse-Transform -> Name Actionable Personas.",
+    "explanation": "Complete industrial clustering workflow.",
+    "hint": "Full pipeline loop.",
+    "level": "Advanced",
+    "codeExample": "# Customer Segmentation"
   }
 ];
 

@@ -1,77 +1,37 @@
-"""
-=============================================================================
-TOPIC 2: TRAINING PERFORMANCE VS TESTING PERFORMANCE
-Module: Model Validation (Slug: 005_001_model-validation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Training performance vs testing performance.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 2 Lab: Side-by-Side Training vs Testing Performance Telemetry Across Regularization
+rng = np.random.default_rng(101)
+N = 200
+X_raw = rng.normal(0, 1, size=(N, 12))  # 2 real signal features + 10 pure noise distractors!
+y = (2.2 * X_raw[:, 0] - 1.7 * X_raw[:, 1] + 0.9 * (X_raw[:, 0] ** 2) + rng.normal(0, 1.3, N) > 0).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X_tr, y_tr = X_raw[:120], y[:120]
+X_te, y_te = X_raw[120:], y[120:]
 
-class Topic2LabEngine:
-    """
-    Simulation engine for Training performance vs testing performance in Model Validation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def fit_logreg_l2(X, y, lam, steps=350, lr=0.25):
+    Xb = np.column_stack([np.ones(len(X)), X])
+    w = np.zeros(Xb.shape[1])
+    for _ in range(steps):
+        p = 1.0 / (1.0 + np.exp(-np.clip(Xb @ w, -20, 20)))
+        grad = (Xb.T @ (p - y)) / len(y)
+        grad[1:] += lam * w[1:]
+        w -= lr * grad
+    return w
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Training performance vs testing performance",
-            "module": "Model Validation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 2)")
-    print("TRAINING PERFORMANCE VS TESTING PERFORMANCE")
-    print("Module: Model Validation")
-    print("=" * 80)
-    
-    lab = Topic2LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def acc(w, X, y):
+    Xb = np.column_stack([np.ones(len(X)), X])
+    pred = ((Xb @ w) >= 0.0).astype(int)
+    return float(np.mean(pred == y))
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 2 LAB: TRAIN vs TEST PERFORMANCE ACROSS L2 PENALTY (10 NOISE FEATURES!)")
+    print("=" * 84)
+    for lam in [0.0, 0.005, 0.05, 0.3, 4.0]:
+        w = fit_logreg_l2(X_tr, y_tr, lam=lam)
+        tr = acc(w, X_tr, y_tr) * 100
+        te = acc(w, X_te, y_te) * 100
+        diag = "OVERFIT" if (tr - te) > 8 else ("UNDERFIT" if tr < 75 else "SWEET SPOT")
+        print(f"L2 lam = {lam:5.3f} | Train Acc: {tr:5.1f}% | Test Acc: {te:5.1f}% | Gap: {tr-te:+5.1f}% -> {diag}")
+    print("=" * 84)

@@ -1,299 +1,251 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtTopicShell from "../../decision-tree/DtTopicShell";
 import labCode from "./topic5_files/leaf_node_lab.py?raw";
 import noteText from "./topic5_files/topic5_note.txt?raw";
 import questions from "./topic5_files/topic5_questions.js";
 
-const Topic5 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Concept and Structure • Topic 5
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Leaf node
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Leaf node within the comprehensive framework of Decision Tree Concept and Structure. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Leaf node
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Concept and Structure, leaf node establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Leaf node Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented leaf node models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed leaf node pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied leaf node algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered leaf node classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Leaf node
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Leaf node
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="leaf_node_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Leaf node — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Leaf node"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 5 Note"
-          downloadFileName="topic5_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Leaf node in Decision Tree Concept and Structure is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 5,
+  "title": "Leaf node",
+  "badgeCategory": "Tree Anatomy 4 • Terminal Verdict Buckets",
+  "heroSummary": "A Leaf Node (`Terminal Node`) is the final destination at the end of a root-to-leaf path—performing zero further splits and directly emitting the model's prediction (`Class Vote` / `Probability` / `Numeric Mean`).",
+  "kpis": [
+    {
+      "label": "Outgoing Branches",
+      "value": "ZERO (Terminal)",
+      "sub": "Stops dividing permanently"
+    },
+    {
+      "label": "Output (Class)",
+      "value": "Majority Class + P(c)",
+      "sub": "Mode & empirical confidence"
+    },
+    {
+      "label": "Output (Regr.)",
+      "value": "Leaf Mean ŷ",
+      "sub": "Piecewise flat prediction"
+    },
+    {
+      "label": "Ideal Health",
+      "value": "Pure Yet Populated",
+      "sub": "Beware `n=1` outlier leaves!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is a Leaf Node?",
+      "body": "The terminal node (`children == None`) at the bottom of a branch path. Every incoming training or test example eventually rests inside ONE unique Leaf that assigns its final verdict."
+    },
+    {
+      "heading": "Why Aren't All Leaf Nodes 100% Pure in Well-Tuned Trees?",
+      "body": "Real-world datasets hold irreducible overlap & label noise! Trying to force EVERY Leaf down to `[10 PASS, 0 FAIL]` creates deep brittle `n=1` leaves (`severe overfitting`), whereas `[18 PASS, 1 FAIL]` (`95%` confident) generalizes wonderfully!"
+    },
+    {
+      "heading": "How Does a Leaf Compute Classification Probability (`predict_proba`)?",
+      "body": "Simply divides class count inside that leaf by leaf population `n_L`: a leaf with `[16 PASS, 4 FAIL]` outputs `P(PASS) = 0.80, P(FAIL) = 0.20` and predicts `PASS`!"
+    },
+    {
+      "heading": "When Should a Leaf Node Hold `min_samples_leaf >= 5`?",
+      "body": "Always enforce sensible minimum leaf population (`min_samples_leaf=5..20`) on noisy tabular data so probability estimates stay statistically stable rather than memorizing individual rows."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🏷️",
+      "title": "Final Shipping Bin at a Sorting Center",
+      "text": "Parcels ride chutes down branches until landing inside one final labeled destination bin (`Kolkata North`, `Howrah`)—zero switches beyond the bin!"
+    },
+    {
+      "icon": "📊",
+      "title": "Micro-Poll Inside One Bucket",
+      "text": "Even if a leaf holds `[9 Yes, 1 No]`, it predicts `Yes` with `90%` empirical confidence—no false `100%` arrogance!"
+    },
+    {
+      "icon": "🧱",
+      "title": "Constant-Height Tile in Regression",
+      "text": "In regression trees, every leaf behaves like a flat roof tile predicting its exact mean `₹` price across that rectangle."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Leaf State",
+      "Example Class Counts",
+      "Majority Prediction",
+      "Empirical Prob",
+      "Diagnostic Assessment"
+    ],
+    "rows": [
+      [
+        "Healthy Pure Leaf",
+        "`[18 PASS, 0 FAIL]`",
+        "`PASS`",
+        "`1.00`",
+        "Ideal crisp separation if `n` stays healthy!"
+      ],
+      [
+        "Healthy Impure (Regularized)",
+        "`[18 PASS, 2 FAIL]`",
+        "`PASS`",
+        "`0.90`",
+        "Excellent noisy-world generalization (`min_samples_leaf` stopped noise split)!"
+      ],
+      [
+        "Ambiguous Mixed Leaf",
+        "`[11 PASS, 10 FAIL]`",
+        "`PASS`",
+        "`0.52`",
+        "Features exhausted or stopped early by shallow `max_depth`"
+      ],
+      [
+        "Overfit Memorized Leaf",
+        "`[0 PASS, 1 FAIL]`",
+        "`FAIL`",
+        "`1.00` (fragile!)",
+        "Dangerous 1-sample leaf memorizing noise! Prune!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Terminal Verdict (`argmax` / `mean`)",
+      "definition": "Final class or scalar regression value cached cleanly inside each Leaf.",
+      "relevance": "Zero computation needed at leaf hit!"
+    },
+    {
+      "term": "`min_samples_leaf`",
+      "definition": "Hyperparameter banning any split that leaves fewer than `M` observations inside a child leaf.",
+      "relevance": "Top single parameter smoothing noisy probability spikes!"
+    },
+    {
+      "term": "Pure Leaf (`Impurity = 0`)",
+      "definition": "Leaf holding training observations from strictly one single class (`[11 FAIL, 0 PASS]`).",
+      "relevance": "Goal of splits, balanced against leaf size."
+    },
+    {
+      "term": "Leaf Density / Population (`n_L`)",
+      "definition": "Exact count of training records routed into Leaf `L`.",
+      "relevance": "Confidence reliability indicator."
+    }
+  ],
+  "studioMode": "anatomy",
+  "formulas": [
+    {
+      "name": "Leaf Class Probability Vector",
+      "equation": "P(y = c | Leaf L) = N_{L, c} / N_L",
+      "notes": "Sum across all classes equals 1.0."
+    },
+    {
+      "name": "Leaf Entropy / Gini Impurity",
+      "equation": "Gini(L) = 1 − Σ_c P(c | L)²",
+      "notes": "Pure leaf `[18, 0]` gives `1 - 1^2 = 0.000`."
+    },
+    {
+      "name": "Regression Leaf MSE Loss",
+      "equation": "MSE(L) = (1 / N_L) Σ_{i ∈ L} (y_i − ȳ_L)²",
+      "notes": "Predicts constant scalar average `ȳ_L` cleanly."
+    },
+    {
+      "name": "Laplace-Smoothed Leaf Probability (Small N Guard)",
+      "equation": "P_smooth(c | L) = (N_{L, c} + 1) / (N_L + K_classes)",
+      "notes": "Avoids misleading 100.0% certainty on tiny `n_L = 1` leaves!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Coding Academy",
+      "title": "Why Stopping at `[18 PASS, 1 FAIL]` Beat Splitting Further",
+      "detail": "Chasing that 1 odd outlier (`student fell sick on exam day`) required 2 extra noisy splits on BirthMonth—stopping left clean `95%` trust!"
+    },
+    {
+      "location": "Kolkata FinTech Loan Risk",
+      "title": "Calibrating Decision Cutoffs From Impure Leaves",
+      "detail": "A leaf holding `[30 Repaid, 10 Defaulted]` (`25% default probability`) triggered automatic loan Rejection under conservative `20%` risk policy—even though `Majority` was Repaid!"
+    },
+    {
+      "location": "Howrah Housing Valuation",
+      "title": "Flat Staircase Warning on Extreme Penthouse",
+      "detail": "Max observed leaf mean was `₹1.4 Crore`; unseen `₹5 Crore` palace still fell cleanly into that top `₹1.4 Cr` leaf!"
+    },
+    {
+      "location": "Shyamnagar E-Commerce Churn",
+      "title": "Using `min_samples_leaf=25` for Stable Confidence",
+      "detail": "Raising `min_samples_leaf` eliminated wild `0% / 100%` probability swings in weekly churn dashboards."
+    }
+  ],
+  "pitfalls": [
+    "Assuming a Leaf MUST output `100%` pure single class to be valid (`well-pruned trees often stop gracefully at 85%–95% purity!`).",
+    "Allowing `n_L = 1` leaves in production classification models (`extreme variance & terrible probability calibration!`).",
+    "Forgetting that `predict()` always uses `0.50` majority vote in binary leaves, even when business cost favors `0.25` via `predict_proba()`!",
+    "Counting a Leaf Node toward `max_depth` splits—Leaves don't split further."
+  ],
+  "bestPractices": [
+    "Always inspect leaf sample counts (`value = [n_0, n_1]`) alongside majority labels.",
+    "Set `min_samples_leaf >= 5` (or 1–2% of dataset size) as a baseline regularizer on tabular tasks.",
+    "Use `predict_proba(X)` when false positives vs false negatives carry asymmetric rupee/safety costs.",
+    "Convert Leaves cleanly into explicit numbered Business Personas or Rule Tables."
+  ],
+  "hintPrompt": "Check the Leaf holding `[18 PASS, 1 FAIL]` in our Topic 0 simulator! Why does `predict_proba` emit `94.7%` confidence rather than `100%`?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "A terminal Leaf holds `[35 Safe Loans, 15 Default Loans]`. What does `.predict()` vs `.predict_proba()[:, 1]` output for this leaf?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`.predict()` outputs `Safe (0)` by majority (`35 > 15`), while `predict_proba(Default)` returns `0.30` (`15 / 50`)!"
+        },
+        {
+          "label": "B",
+          "text": "Outputs `Default (1)` and `0.70`"
+        },
+        {
+          "label": "C",
+          "text": "Refuses to predict until split further"
+        },
+        {
+          "label": "D",
+          "text": "Outputs `0.50 / 0.50` tie"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Default hard threshold cuts at 50%, while exact empirical class counts populate `predict_proba`!"
+    },
+    {
+      "id": 2,
+      "scenario": "If an unpruned tree builds 300 Leaves where `120` leaves hold only `n = 1` training row (`[1, 0]`), what diagnosis applies immediately?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Severe Overfitting (`memorized noise in isolated singletons`—raise `min_samples_leaf` or prune!)"
+        },
+        {
+          "label": "B",
+          "text": "Severe Underfitting—increase depth further"
+        },
+        {
+          "label": "C",
+          "text": "Optimal probability calibration"
+        },
+        {
+          "label": "D",
+          "text": "Missing root node"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Micro-leaves of size 1 represent pure variance memorization."
+    }
+  ],
+  "labFileName": "leaf_node_lab.py",
+  "teacherNote": "Focus carefully on Leaf node (Tree Anatomy 4 • Terminal Verdict Buckets). Notice how Decision Trees keep native INR and percentage units readable without StandardScaler, always conserve sample counts across branches, and require regularizing depth or pruning ccp_alpha to stop memorizing noise. Step through the attached Python lab line by line before advancing."
 };
+
+const Topic5 = () => (
+  <DtTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic5;

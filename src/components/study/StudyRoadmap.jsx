@@ -48,41 +48,41 @@ import TeacherProfileCard, { defaultTeacher } from "./common/TeacherProfileCard"
 
 const TopicBengaliExplanationModal = lazy(() => import("../../common/TopicBengaliExplanationModal"));
 
-// Subtle, refined segment themes (calm & professional)
+// Subtle, refined segment themes (calm & soothing)
 const SEGMENT_THEMES = [
   {
     name: "sky",
-    badge: "bg-slate-900 text-sky-300 border-slate-750",
+    badge: "bg-slate-900/70 text-sky-300 border-slate-700/50",
     accent: "text-sky-400",
-    border: "border-slate-800 hover:border-slate-700",
+    border: "border-slate-800/50 hover:border-slate-700/60",
     dot: "bg-sky-400"
   },
   {
     name: "teal",
-    badge: "bg-slate-900 text-teal-300 border-slate-750",
+    badge: "bg-slate-900/70 text-teal-300 border-slate-700/50",
     accent: "text-teal-400",
-    border: "border-slate-800 hover:border-slate-700",
+    border: "border-slate-800/50 hover:border-slate-700/60",
     dot: "bg-teal-400"
   },
   {
     name: "amber",
-    badge: "bg-slate-900 text-amber-300 border-slate-750",
+    badge: "bg-slate-900/70 text-amber-300 border-slate-700/50",
     accent: "text-amber-400",
-    border: "border-slate-800 hover:border-slate-700",
+    border: "border-slate-800/50 hover:border-slate-700/60",
     dot: "bg-amber-400"
   },
   {
     name: "indigo",
-    badge: "bg-slate-900 text-indigo-300 border-slate-750",
+    badge: "bg-slate-900/70 text-indigo-300 border-slate-700/50",
     accent: "text-indigo-400",
-    border: "border-slate-800 hover:border-slate-700",
+    border: "border-slate-800/50 hover:border-slate-700/60",
     dot: "bg-indigo-400"
   },
   {
     name: "rose",
-    badge: "bg-slate-900 text-rose-300 border-slate-750",
+    badge: "bg-slate-900/70 text-rose-300 border-slate-700/50",
     accent: "text-rose-400",
-    border: "border-slate-800 hover:border-slate-700",
+    border: "border-slate-800/50 hover:border-slate-700/60",
     dot: "bg-rose-400"
   }
 ];
@@ -126,6 +126,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
   const [lastVisited, setLastVisited] = useState(null);
   const [authVersion, setAuthVersion] = useState(0);
   const [bengaliModalData, setBengaliModalData] = useState(null); // { topicIndex, topicTitle, moduleTitle, moduleSlug, subjectKey }
+  const isBengaliEnabled = !(roadmapData?.disableBengali || (roadmapData?.folder || subjectKey || "").toLowerCase() === "icse-java-x");
 
   // Authentication & Role Check Helpers
   const isLoggedIn = useCallback(() => {
@@ -177,6 +178,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
       vis === "admin-only" ||
       vis === "admin_only";
 
+    const isIt802Track = (roadmapData?.folder || "").toLowerCase() === "information-technology-802";
     const isAdminTeacherRequired =
       isAdminOnly ||
       vis === "admin-teacher" ||
@@ -185,11 +187,14 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
       vis === "teacher_admin" ||
       vis === "admin,teacher" ||
       (Array.isArray(allowedRoles) && allowedRoles.length > 0) ||
-      segId.startsWith("segment-6") ||
-      segId.includes("006") ||
+      (isIt802Track && (
+        segId.startsWith("segment-6") ||
+        segId.includes("006") ||
+        (segment.modules || []).some(m => (m.slug || "").startsWith("006_"))
+      )) ||
       (segment.modules || []).some(m => {
         const mv = (m.visibility || "").toLowerCase();
-        return (m.slug || "").startsWith("006_") || mv === "admin-teacher" || mv === "admin";
+        return mv === "admin-teacher" || mv === "admin";
       });
 
     if (isAdminTeacherRequired) {
@@ -223,6 +228,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
       vis === "admin-only" ||
       vis === "admin_only";
 
+    const isIt802Track = (roadmapData?.folder || "").toLowerCase() === "information-technology-802";
     const isAdminTeacherRequired =
       isAdminOnly ||
       vis === "admin-teacher" ||
@@ -231,7 +237,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
       vis === "teacher_admin" ||
       vis === "admin,teacher" ||
       (Array.isArray(module.allowedRoles) && module.allowedRoles.length > 0) ||
-      slug.startsWith("006_") ||
+      (isIt802Track && slug.startsWith("006_")) ||
       (parentSegment && !isSegmentAuthorized(parentSegment));
 
     if (isAdminTeacherRequired) {
@@ -923,7 +929,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                               </div>
                               <p className="text-xs text-slate-300 leading-relaxed">{co.description}</p>
                             </div>
-                            <div className="mt-3 pt-2 border-t border-slate-850 text-[11px] text-slate-400">
+                            <div className="mt-3 pt-2 border-t border-slate-800/50 text-[11px] text-slate-400">
                               Mapped Modules: <span className="text-slate-300 font-mono">{co.mappedModules?.join(", ")}</span>
                             </div>
                           </div>
@@ -1074,7 +1080,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
         {/* ========================================================== */}
         {/* Progress Analytics Dashboard & Quick Resume Bar */}
         {/* ========================================================== */}
-        <section className="mb-8 p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-md">
+        <section className="mb-8 p-5 sm:p-6 rounded-2xl bg-slate-900/55 border border-slate-800/50 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             
             {/* Left: Overall Progress Metric */}
@@ -1088,12 +1094,12 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
               </div>
               
               {/* Progress Bar */}
-              <div className="h-2.5 w-full bg-slate-800 rounded-full overflow-hidden mb-2.5">
+              <div className="h-2.5 w-full bg-slate-800/70 rounded-full overflow-hidden mb-2.5">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${stats.percent}%` }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
-                  className="h-full rounded-full bg-gradient-to-r from-sky-600 to-indigo-600"
+                  className="h-full rounded-full bg-gradient-to-r from-sky-500/90 to-indigo-500/90"
                 />
               </div>
 
@@ -1105,17 +1111,17 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
 
             {/* Middle: Quick Metrics Ticker */}
             <div className="lg:col-span-5 grid grid-cols-3 gap-2.5">
-              <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 text-center">
+              <div className="p-3 rounded-xl bg-slate-950/45 border border-slate-800/45 text-center">
                 <div className="text-base sm:text-lg font-bold text-slate-200">{stats.total}</div>
                 <div className="text-[11px] text-slate-400">Total Modules</div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 text-center">
+              <div className="p-3 rounded-xl bg-slate-950/45 border border-slate-800/45 text-center">
                 <div className="text-base sm:text-lg font-bold text-slate-200">{roadmapData.segments?.length || 5}</div>
                 <div className="text-[11px] text-slate-400">Segments</div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 text-center">
+              <div className="p-3 rounded-xl bg-slate-950/45 border border-slate-800/45 text-center">
                 <div className="text-base sm:text-lg font-bold text-slate-200">{stats.totalTopics}+</div>
                 <div className="text-[11px] text-slate-400">Topics</div>
               </div>
@@ -1126,7 +1132,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
               {lastVisited ? (
                 <Link
                   to={`/${roadmapData.folder}/module/${lastVisited.slug}`}
-                  className="group flex items-center justify-between p-3 rounded-xl bg-slate-850 border border-slate-700/80 hover:border-slate-600 hover:bg-slate-800 transition"
+                  className="group flex items-center justify-between p-3 rounded-xl bg-slate-800/55 border border-slate-700/45 hover:border-slate-600/60 hover:bg-slate-800/80 transition"
                 >
                   <div className="truncate pr-2">
                     <div className="text-[10px] uppercase tracking-wider text-sky-400 font-semibold flex items-center gap-1">
@@ -1139,7 +1145,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
               ) : nextIncompleteModule ? (
                 <Link
                   to={`/${roadmapData.folder}/module/${nextIncompleteModule.slug}`}
-                  className="group flex items-center justify-between p-3 rounded-xl bg-slate-850 border border-slate-700/80 hover:border-slate-600 hover:bg-slate-800 transition"
+                  className="group flex items-center justify-between p-3 rounded-xl bg-slate-800/55 border border-slate-700/45 hover:border-slate-600/60 hover:bg-slate-800/80 transition"
                 >
                   <div className="truncate pr-2">
                     <div className="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1">
@@ -1184,7 +1190,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                 placeholder="Search modules and topics..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-9 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-slate-600 transition"
+                className="w-full pl-9 pr-9 py-2 rounded-xl bg-slate-900/60 border border-slate-800/55 text-slate-200 placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-slate-600/70 transition"
               />
               {search && (
                 <button
@@ -1202,7 +1208,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                 Showing <strong className="text-slate-200">{totalFilteredCount}</strong> of {stats.total}
               </span>
 
-              <div className="flex items-center p-0.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div className="flex items-center p-0.5 rounded-lg bg-slate-900/60 border border-slate-800/55">
                 <button
                   onClick={() => setViewMode("grid")}
                   title="Grid View"
@@ -1263,7 +1269,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setSearch("")}
-                    className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs font-medium transition cursor-pointer border border-slate-700"
+                    className="px-2.5 py-1 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-slate-300 text-xs font-medium transition cursor-pointer border border-slate-700/50"
                   >
                     Clear Search
                   </button>
@@ -1301,30 +1307,32 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                           </div>
                         </div>
 
-                        <div className="mt-2.5 pt-2 border-t border-slate-850 flex items-center justify-between text-[11px] text-slate-400">
+                        <div className="mt-2.5 pt-2 border-t border-slate-800/45 flex items-center justify-between text-[11px] text-slate-400">
                           <span className="truncate max-w-[150px] sm:max-w-[200px] text-slate-500 text-[10px] font-sans">
                             Module: {item.moduleTitle}
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                setBengaliModalData({
-                                  topicIndex: item.topicIndex,
-                                  topicTitle: item.topicTitle,
-                                  moduleTitle: item.moduleTitle,
-                                  moduleSlug: item.moduleSlug,
-                                  subjectKey: roadmapData?.folder
-                                });
-                              }}
-                              className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 hover:text-white border border-emerald-800/80 transition flex items-center gap-1 cursor-pointer"
-                              title={`সহজ বাংলায় বুঝুন: ${item.topicTitle}`}
-                            >
-                              <BookOpen size={10} />
-                              <span>বাংলা</span>
-                            </button>
+                            {isBengaliEnabled && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  setBengaliModalData({
+                                    topicIndex: item.topicIndex,
+                                    topicTitle: item.topicTitle,
+                                    moduleTitle: item.moduleTitle,
+                                    moduleSlug: item.moduleSlug,
+                                    subjectKey: roadmapData?.folder
+                                  });
+                                }}
+                                className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 hover:text-white border border-emerald-800/80 transition flex items-center gap-1 cursor-pointer"
+                                title={`সহজ বাংলায় বুঝুন: ${item.topicTitle}`}
+                              >
+                                <BookOpen size={10} />
+                                <span>বাংলা</span>
+                              </button>
+                            )}
                             <span className="font-bold text-cyan-400 group-hover:text-cyan-300 flex items-center gap-1 text-[11px] font-mono">
                               Open <ArrowRight size={11} className="group-hover:translate-x-0.5 transition-transform" />
                             </span>
@@ -1355,7 +1363,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
               className={`px-3 py-1 rounded-lg text-xs font-medium transition ${
                 selectedSegment === "all"
                   ? "bg-slate-200 text-slate-950 font-semibold"
-                  : "bg-slate-900 border border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                  : "bg-slate-900/60 border border-slate-800/50 text-slate-400 hover:border-slate-700/60 hover:text-slate-200"
               }`}
             >
               All Segments ({(search.trim() || difficultyFilter !== "all" || statusFilter !== "all") ? totalFilteredCount : (visibleSegments?.length || 0)})
@@ -1381,10 +1389,10 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                   }}
                   className={`px-3 py-1 rounded-lg text-xs font-medium transition flex items-center gap-1.5 ${
                     isSelected
-                      ? "bg-slate-800 border border-slate-600 text-slate-100 font-semibold"
+                      ? "bg-slate-800/80 border border-slate-600/60 text-slate-100 font-semibold"
                       : isFilteringActive && matchCount === 0
-                      ? "bg-slate-950/40 border border-slate-900 text-slate-600 opacity-50"
-                      : "bg-slate-900 border border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                      ? "bg-slate-950/35 border border-slate-800/35 text-slate-600 opacity-50"
+                      : "bg-slate-900/55 border border-slate-800/50 text-slate-400 hover:border-slate-700/60 hover:text-slate-200"
                   }`}
                 >
                   <span className={`inline-block w-1.5 h-1.5 rounded-full ${theme.dot}`} />
@@ -1401,7 +1409,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
             <span className="text-xs font-medium text-slate-400 mr-1">Filter:</span>
 
             {/* Difficulty pills */}
-            <div className="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+            <div className="flex items-center gap-1 bg-slate-900/60 p-0.5 rounded-lg border border-slate-800/50">
               {["all", "easy", "medium", "advanced"].map((lvl) => (
                 <button
                   key={lvl}
@@ -1418,7 +1426,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
             </div>
 
             {/* Status pills */}
-            <div className="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+            <div className="flex items-center gap-1 bg-slate-900/60 p-0.5 rounded-lg border border-slate-800/50">
               <button
                 onClick={() => setStatusFilter("all")}
                 className={`px-2 py-0.5 rounded-md text-[11px] transition ${
@@ -1490,7 +1498,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
         {/* Auth Status Notification Banner */}
         {/* ========================================================== */}
         {!isLoggedIn() ? (
-          <div className="mb-8 p-3 rounded-xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-400 text-xs">
+          <div className="mb-8 p-3 rounded-xl bg-slate-900/55 border border-slate-800/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-400 text-xs">
             <div className="flex items-center gap-2 text-center sm:text-left">
               <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span>
@@ -1499,13 +1507,13 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
             </div>
             <Link
               to="/login"
-              className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 font-medium text-xs transition shrink-0"
+              className="px-3 py-1 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-slate-200 border border-slate-700/50 font-medium text-xs transition shrink-0"
             >
               Sign In
             </Link>
           </div>
         ) : (
-          <div className="mb-8 p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-slate-400 text-xs">
+          <div className="mb-8 p-3 rounded-xl bg-slate-900/55 border border-slate-800/50 flex items-center justify-between gap-2 text-slate-400 text-xs">
             <div className="flex items-center gap-2">
               <Unlock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span>Full Access Active · All {roadmapData.trackTitle || "course"} modules, interactive tests, and exercises available.</span>
@@ -1534,7 +1542,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                 <button
                   type="button"
                   onClick={expandAllSegments}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 border border-slate-800 transition flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-lg bg-slate-900/70 hover:bg-slate-800/80 text-slate-400 hover:text-slate-200 border border-slate-800/60 transition flex items-center gap-1"
                   title="Expand all segments"
                 >
                   <ChevronDown size={13} />
@@ -1544,7 +1552,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                 <button
                   type="button"
                   onClick={() => activeSegmentId && expandOnlySegment(activeSegmentId)}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-sky-300 border border-slate-800 transition flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-lg bg-slate-900/70 hover:bg-slate-800/80 text-slate-400 hover:text-sky-300 border border-slate-800/60 transition flex items-center gap-1"
                   title="Minimize others and keep only the active segment open"
                 >
                   <Sparkles size={12} className="text-sky-400" />
@@ -1554,7 +1562,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                 <button
                   type="button"
                   onClick={collapseAllSegments}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-850 text-slate-400 hover:text-slate-200 border border-slate-800 transition flex items-center gap-1"
+                  className="px-2.5 py-1 rounded-lg bg-slate-900/70 hover:bg-slate-800/80 text-slate-400 hover:text-slate-200 border border-slate-800/60 transition flex items-center gap-1"
                   title="Minimize all segments"
                 >
                   <ChevronUp size={13} />
@@ -1577,14 +1585,14 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                 <section
                   key={segment.segmentId}
                   id={`segment-${segment.segmentId}`}
-                  className={`rounded-2xl border transition-all duration-200 backdrop-blur-sm shadow-sm ${
+                  className={`rounded-2xl border transition-all duration-200 backdrop-blur-sm ${
                     isExpanded
                       ? isCurrent
-                        ? "border-sky-500/40 bg-slate-900/80 shadow-sky-950/20 p-5 sm:p-6 md:p-7"
-                        : "border-slate-800 bg-slate-900/70 p-5 sm:p-6 md:p-7"
+                        ? "border-sky-500/20 bg-slate-900/60 shadow-lg shadow-slate-950/30 p-5 sm:p-6 md:p-7"
+                        : "border-slate-800/55 bg-slate-900/50 p-5 sm:p-6 md:p-7"
                       : isCurrent
-                      ? "border-sky-800/40 bg-sky-950/15 hover:bg-sky-950/25 hover:border-sky-700/50 p-4 sm:p-5 md:py-4 md:px-6"
-                      : "border-slate-850/80 bg-slate-950/45 hover:bg-slate-900/40 hover:border-slate-750/70 p-4 sm:p-5 md:py-4 md:px-6"
+                      ? "border-sky-500/20 bg-slate-900/40 hover:bg-slate-900/60 hover:border-sky-500/30 p-4 sm:p-5 md:py-4 md:px-6"
+                      : "border-slate-800/45 bg-slate-900/30 hover:bg-slate-900/50 hover:border-slate-700/55 p-4 sm:p-5 md:py-4 md:px-6"
                   }`}
                 >
                   {/* Segment Header (Clickable Accordion) */}
@@ -1598,8 +1606,8 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                       <div className="flex flex-wrap items-center gap-2 mb-1.5">
                         <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
                           isExpanded
-                            ? "bg-slate-900 text-slate-300 border-slate-800"
-                            : "bg-slate-950/80 text-slate-400 border-slate-850"
+                            ? "bg-slate-900/70 text-slate-300 border-slate-700/50"
+                            : "bg-slate-950/50 text-slate-400 border-slate-800/50"
                         }`}>
                           {segment.level || "Core Segment"}
                         </span>
@@ -1652,8 +1660,8 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                     <div className="flex items-center gap-2.5 self-start md:self-auto shrink-0">
                       <div className={`flex items-center gap-2.5 rounded-xl border ${
                         isExpanded
-                          ? "bg-slate-950/80 px-3.5 py-2 border-slate-800"
-                          : "bg-slate-950/50 px-3 py-1.5 border-slate-850"
+                          ? "bg-slate-950/50 px-3.5 py-2 border-slate-800/50"
+                          : "bg-slate-950/35 px-3 py-1.5 border-slate-800/40"
                       }`}>
                         <div className="text-right">
                           <div className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Progress</div>
@@ -1663,8 +1671,8 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                         </div>
                         <div className={`rounded-full border flex items-center justify-center font-semibold text-slate-300 ${
                           isExpanded
-                            ? "w-8 h-8 bg-slate-900 border-slate-700 text-xs"
-                            : "w-7 h-7 bg-slate-900/80 border-slate-800 text-[11px]"
+                            ? "w-8 h-8 bg-slate-900/80 border-slate-700/60 text-xs"
+                            : "w-7 h-7 bg-slate-900/60 border-slate-800/60 text-[11px]"
                         }`}>
                           {segmentPercent}%
                         </div>
@@ -1678,8 +1686,8 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                         }}
                         className={`rounded-xl border text-xs font-medium transition flex items-center gap-1.5 ${
                           isExpanded
-                            ? "p-2 bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-750"
-                            : "py-1.5 px-2.5 bg-slate-900/80 text-sky-400 border-slate-800 hover:bg-slate-850 hover:border-slate-700"
+                            ? "p-2 bg-slate-800/70 text-slate-200 border-slate-700/50 hover:bg-slate-800"
+                            : "py-1.5 px-2.5 bg-slate-900/60 text-sky-400 border-slate-800/60 hover:bg-slate-800/70 hover:border-slate-700/60"
                         }`}
                         title={isExpanded ? "Minimize this segment" : "Expand this segment"}
                       >
@@ -1702,7 +1710,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                   {!isExpanded && (
                     <div
                       onClick={() => toggleSegment(segment.segmentId)}
-                      className="mt-2.5 py-1.5 px-3 rounded-xl bg-slate-950/40 hover:bg-slate-950/80 border border-slate-850/60 hover:border-slate-750 text-xs text-slate-400 hover:text-slate-200 flex items-center justify-between cursor-pointer transition select-none"
+                      className="mt-2.5 py-1.5 px-3 rounded-xl bg-slate-950/30 hover:bg-slate-950/55 border border-slate-800/40 hover:border-slate-700/50 text-xs text-slate-400 hover:text-slate-200 flex items-center justify-between cursor-pointer transition select-none"
                     >
                       <span className="flex items-center gap-2">
                         <span className={`w-1.5 h-1.5 rounded-full ${theme.dot}`} />
@@ -1744,7 +1752,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
                                   onCopyLink={() => copyDirectLink(module.slug, module.title)}
                                   onRecordVisit={() => recordVisit(module, segment.segmentId, segment.title)}
                                   roadmapFolder={roadmapData.folder}
-                                  onOpenBengaliModal={(modalData) => setBengaliModalData(modalData)}
+                                  onOpenBengaliModal={isBengaliEnabled ? (modalData) => setBengaliModalData(modalData) : null}
                                 />
                               ))}
                             </div>
@@ -1837,7 +1845,7 @@ export default function StudyRoadmap({ roadmapData, subjectKey }) {
         {/* BENGALI TOPIC EXPLANATION MODAL */}
         {/* ========================================================================= */}
         <Suspense fallback={null}>
-          {bengaliModalData && (
+          {isBengaliEnabled && bengaliModalData && (
             <TopicBengaliExplanationModal
               isOpen={!!bengaliModalData}
               onClose={() => setBengaliModalData(null)}
@@ -1904,10 +1912,10 @@ function ModuleCard({
     <div
       className={`rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between ${
         isCompleted
-          ? "border border-slate-800 bg-slate-900/40"
+          ? "border border-slate-800/40 bg-slate-900/35"
           : isLocked
-          ? "border border-slate-800 bg-slate-900/30"
-          : "border border-slate-800 bg-slate-900/70 hover:bg-slate-900 hover:border-slate-700"
+          ? "border border-slate-800/35 bg-slate-900/25"
+          : "border border-slate-800/50 bg-slate-900/55 hover:bg-slate-900/80 hover:border-slate-700/60"
       }`}
     >
       <div>
@@ -1990,7 +1998,7 @@ function ModuleCard({
                 return (
                   <div
                     key={i}
-                    className="inline-flex items-center rounded-lg border border-slate-850 bg-slate-950 hover:border-slate-700 transition-all max-w-full overflow-hidden shadow-xs group/item"
+                    className="inline-flex items-center rounded-lg border border-slate-800/50 bg-slate-950/55 hover:border-slate-700/60 transition-all max-w-full overflow-hidden shadow-xs group/item"
                   >
                     <Link
                       to={`/${roadmapFolder}/topic/${module.slug}/${i}`}
@@ -2012,12 +2020,12 @@ function ModuleCard({
                     </Link>
 
                     {/* Bengali Explanation Quick Button */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        if (onOpenBengaliModal) {
+                    {onOpenBengaliModal && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
                           onOpenBengaliModal({
                             topicIndex: i,
                             topicTitle: topic,
@@ -2025,14 +2033,14 @@ function ModuleCard({
                             moduleSlug: module.slug,
                             subjectKey: roadmapFolder
                           });
-                        }
-                      }}
-                      title={`সহজ বাংলায় বুঝুন: ${topic}`}
-                      className="px-1.5 py-1 text-[9px] font-semibold bg-emerald-950/70 hover:bg-emerald-900 text-emerald-400 hover:text-emerald-200 border-l border-emerald-900/60 transition-colors flex items-center gap-0.5 cursor-pointer shrink-0"
-                    >
-                      <BookOpen size={9} />
-                      <span className="font-sans">বাংলা</span>
-                    </button>
+                        }}
+                        title={`সহজ বাংলায় বুঝুন: ${topic}`}
+                        className="px-1.5 py-1 text-[9px] font-semibold bg-emerald-950/70 hover:bg-emerald-900 text-emerald-400 hover:text-emerald-200 border-l border-emerald-900/60 transition-colors flex items-center gap-0.5 cursor-pointer shrink-0"
+                      >
+                        <BookOpen size={9} />
+                        <span className="font-sans">বাংলা</span>
+                      </button>
+                    )}
                   </div>
                 );
               })}
@@ -2065,12 +2073,12 @@ function ModuleCard({
         {/* Meta badges row */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-[11px]">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="px-2 py-0.5 rounded-md bg-slate-950 text-slate-400 border border-slate-800 flex items-center gap-1 text-[10px]">
+            <span className="px-2 py-0.5 rounded-md bg-slate-950/60 text-slate-400 border border-slate-800/45 flex items-center gap-1 text-[10px]">
               <span className={`w-1.5 h-1.5 rounded-full ${getDifficultyDot(module.difficulty)}`} />
               {module.difficulty || "Standard"}
             </span>
 
-            <span className="px-2 py-0.5 rounded-md bg-slate-950 text-slate-400 border border-slate-800 flex items-center gap-1 text-[10px]">
+            <span className="px-2 py-0.5 rounded-md bg-slate-950/60 text-slate-400 border border-slate-800/45 flex items-center gap-1 text-[10px]">
               <Clock size={10} className="text-slate-400" />
               {module.estimatedHours} hrs
             </span>
@@ -2088,7 +2096,7 @@ function ModuleCard({
           {isLocked ? (
             <Link
               to="/login"
-              className="flex-1 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700 text-xs font-medium text-center transition flex items-center justify-center gap-1.5"
+              className="flex-1 py-1.5 px-3 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-slate-300 border border-slate-700/50 text-xs font-medium text-center transition flex items-center justify-center gap-1.5"
             >
               <Lock size={12} /> Unlock Module
             </Link>
@@ -2098,8 +2106,8 @@ function ModuleCard({
               onClick={onRecordVisit}
               className={`group flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 ${
                 isCompleted
-                  ? "bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700 hover:text-white"
-                  : "bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 shadow-sm"
+                  ? "bg-slate-800/60 hover:bg-slate-800 text-slate-300 border border-slate-700/45 hover:text-white"
+                  : "bg-slate-800/70 hover:bg-slate-700/80 text-slate-200 hover:text-white border border-slate-700/45 shadow-sm"
               }`}
             >
               <span>Explore Module</span>
@@ -2112,8 +2120,8 @@ function ModuleCard({
             title={isCompleted ? "Mark incomplete" : "Mark completed"}
             className={`p-1.5 rounded-lg border text-xs transition flex items-center justify-center shrink-0 ${
               isCompleted
-                ? "border-slate-700 bg-slate-800 text-emerald-400 hover:bg-slate-750"
-                : "border-slate-800 bg-slate-950 text-slate-500 hover:border-slate-700 hover:text-slate-300"
+                ? "border-slate-700/50 bg-slate-800/70 text-emerald-400 hover:bg-slate-800"
+                : "border-slate-800/55 bg-slate-950/60 text-slate-500 hover:border-slate-700/60 hover:text-slate-300"
             }`}
           >
             {isCompleted ? <CheckCircle2 size={15} /> : <Circle size={15} />}

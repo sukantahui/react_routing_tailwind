@@ -1,299 +1,240 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic9_files/iteration_and_convergence_lab.py?raw";
 import noteText from "./topic9_files/topic9_note.txt?raw";
 import questions from "./topic9_files/topic9_questions.js";
 
-const Topic9 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 9
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Iteration and convergence
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Iteration and convergence within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Iteration and convergence
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, iteration and convergence establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Iteration and convergence Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented iteration and convergence models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed iteration and convergence pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied iteration and convergence algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered iteration and convergence classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Iteration and convergence
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Iteration and convergence
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="iteration_and_convergence_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Iteration and convergence — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Iteration and convergence"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 9 Note"
-          downloadFileName="topic9_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Iteration and convergence in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 9,
+  "title": "Iteration and convergence",
+  "badgeCategory": "Dynamics • Monotonic WCSS Descent, Local Optima & Stopping Criteria",
+  "heroSummary": "K-Means converges remarkably quickly—often settling within 5 to 25 iterations because both the Assignment step and Update step drive WCSS strictly downhill across finitely many partitions, stopping cleanly once cluster assignments stabilize or centroid shift falls below `tol`.",
+  "kpis": [
+    {
+      "label": "Typical Iterations",
+      "value": "5 – 25 Loops",
+      "sub": "Rarely hits max_iter=300"
+    },
+    {
+      "label": "Descent Proof",
+      "value": "WCSS_{t+1} ≤ WCSS_t",
+      "sub": "Strictly non-increasing"
+    },
+    {
+      "label": "Optimum Reached",
+      "value": "Local Stationary Min",
+      "sub": "Depends on initial seeds"
+    },
+    {
+      "label": "Stop Triggers",
+      "value": "ΔLabels==0 OR Δμ<tol",
+      "sub": "Or safety cap max_iter"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Happens Across Iterations Until Convergence?",
+      "body": "Starting from initial centroids (`Iter 0`), each full iteration executes Assign -> Update, progressively untangling mixed borders, sliding centroids into natural high-density peaks, and shrinking WCSS rapidly at first (`-60%`, `-20%`, `-2%`, `0%`) until assignments stop flipping."
+    },
+    {
+      "heading": "Why Is K-Means Guaranteed to Terminate Rather Than Cycling Forever?",
+      "body": "With `N` finite points and `K` clusters, only finitely many distinct partitions exist (`< K^N`). Whenever a step changes assignments or updates means, total WCSS drops strictly (`WCSS_new < WCSS_old`), making revisiting any earlier partition mathematically impossible—so K-Means MUST terminate!"
+    },
+    {
+      "heading": "How Do Sklearn's Stopping Rules Work (`tol` vs `max_iter`)?",
+      "body": "Sklearn terminates cleanly when EITHER the Frobenius squared movement of centroids falls below `tol` (`default 1e-4`, variance-scaled) OR total loops reach `max_iter` (`default 300`). Inspect `model.n_iter_` afterward!"
+    },
+    {
+      "heading": "When Can K-Means Still Get Stuck Despite Converging Fast?",
+      "body": "Fast convergence (`n_iter_ = 4`) does NOT prove global perfection! Poor seeds frequently converge super fast into a **sub-optimal local minimum** (`WCSS = 48` instead of `18`), which `init='k-means++'` + `n_init=10` resolves cleanly!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🏔️",
+      "title": "Rolling Marble Settling Inside Closest Basin",
+      "text": "Drop a marble on bumpy hills (`random seed`): it rolls smoothly downhill (`WCSS drops every step!`) and stops fast (`converges!`), landing at the bottom of *a* basin—though maybe not the deepest valley globally without `n_init=10` drops!"
+    },
+    {
+      "icon": "🛑",
+      "title": "Three Red Lights Stopping the Loop",
+      "text": "Stop immediately when: (1) zero points switched teams, (2) centroid drift `< tol` (`microscopic`), OR (3) `max_iter` safety cap reached!"
+    },
+    {
+      "icon": "📉",
+      "title": "Steep Drop Early, Flat Plateau at End",
+      "text": "80–90% of WCSS improvement happens inside Iterations 1–3; final iterations tidy up 1 or 2 boundary border points."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Stopping Event",
+      "Exact Trigger Condition",
+      "What Happened Physically",
+      "Good or Warning?"
+    ],
+    "rows": [
+      [
+        "Zero Assignment Flips",
+        "`labels_new == labels_old`",
+        "Centroids sit at exact Voronoi fixed points",
+        "Clean Exact Equilibrium!"
+      ],
+      [
+        "Below Tolerance (`tol`)",
+        "`Σ ||μ_new − μ_old||² < tol`",
+        "Microscopic sub-1e-4 jitter remains",
+        "Clean Practical Convergence!"
+      ],
+      [
+        "Hit `max_iter` Cap (`300`)",
+        "`n_iter_ == max_iter`",
+        "Oscillating or ultra-flat noisy overlap",
+        "Check scaling / K / raise `max_iter`!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Monotonic Descent",
+      "definition": "`WCSS(t+1) <= WCSS(t)` at every single step without exception.",
+      "relevance": "Guarantees finite termination and lets you spot buggy code instantly if WCSS rises!"
+    },
+    {
+      "term": "Local Minimum Trap",
+      "definition": "Equilibrium partition where no single assign/update step helps locally, yet better global partitions exist.",
+      "relevance": "Solved cleanly via `K-Means++` + `n_init=10`."
+    },
+    {
+      "term": "Tolerance (`tol=1e-4`)",
+      "definition": "Relative convergence threshold halting iterations when centroid shifts become negligible.",
+      "relevance": "Speeds large continuous datasets cleanly."
+    },
+    {
+      "term": "`n_iter_` Diagnostic",
+      "definition": "Post-fit integer attribute counting how many loops ran before stopping.",
+      "relevance": "Instant convergence audit."
+    }
+  ],
+  "studioMode": "stepper",
+  "formulas": [
+    {
+      "name": "Exact Energy Chain",
+      "equation": "J_0  ≥  J_{1, assign}  ≥  J_{1, update}  ≥  ...  ≥  J_{final}",
+      "notes": "If WCSS EVER increases between any two stages in custom code, there is a bug!"
+    },
+    {
+      "name": "Upper Bound Partition Count",
+      "equation": "Possible Hard Partitions ≤ K^N / K!   (Finite!)",
+      "notes": "Combined with strict decrease whenever assignment changes, proves zero infinite cycles!"
+    },
+    {
+      "name": "Sklearn Scaled Tolerance Floor",
+      "equation": "Effective Tol = tol × mean( var(X, axis=0) )",
+      "notes": "Automatically adjusts stopping sensitivity relative to feature dataset variance."
+    },
+    {
+      "name": "Multi-Restart Selection Law",
+      "equation": "Final Model = argmin_{r=1..n_init}  Inertia(Run_r)",
+      "notes": "Runs independent local descents and retains lowest-energy solution."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore 3-Cluster Demo",
+      "title": "Good Init Converges in 2 Loops (`WCSS=18.4`) vs Bad Init Stuck at `45.2`",
+      "detail": "Seeing both runs print `'Converged!'` with totally different final WCSS proved visually that fast convergence alone guarantees local, not global, optimality!"
+    },
+    {
+      "location": "Kolkata 50,000-Row Telemetry",
+      "title": "92% of Inertia Drop Inside First 4 Iterations",
+      "detail": "WCSS fell `[182k -> 61k -> 44k -> 41.2k -> 40.9k -> converged]` in just 5 passes (`<0.15s` runtime!)."
+    },
+    {
+      "location": "Jadavpur Debugging Case",
+      "title": "`n_iter_ == 300` Warning From Tiny Tolerance & Unscaled Overlap",
+      "detail": "Scaling features properly dropped `n_iter_` immediately from `300` down to `11`!"
+    },
+    {
+      "location": "Ichapur Multi-Seed Audit (`n_init=10`)",
+      "title": "Reproducible Best Inertia Selection",
+      "detail": "Testing 10 independent restarts logged `[18.4, 18.4, 41.0, 18.4, ...]` and automatically returned `18.4`."
+    }
+  ],
+  "pitfalls": [
+    "Assuming `'K-Means converged!'` guarantees finding the globally best clustering possible.",
+    "Setting `max_iter=1` or `2` artificially, cutting off K-Means mid-descent before centroids reach natural centers.",
+    "Thinking K-Means oscillates endlessly unless `tol > 0` (batch K-Means actually hits zero flips cleanly on finite sets unless deterministic tie-breaks vary!).",
+    "Ignoring `n_iter_ == max_iter` warnings after training."
+  ],
+  "bestPractices": [
+    "Always inspect `km.n_iter_` (`verify n_iter_ < km.max_iter`) after fitting.",
+    "Monitor monotonic WCSS progression during custom lab scripts (`assert new_wcss <= old_wcss + 1e-9`).",
+    "Pair `init='k-means++'` with `n_init >= 10` so multi-start local minima checks protect final quality.",
+    "Standardize inputs cleanly so ill-conditioned elongated axes don't drag out slow zigzag iterations."
+  ],
+  "hintPrompt": "In Python debugging, why is `assert new_wcss <= prev_wcss + 1e-9` the single best 1-line unit test to prove your from-scratch K-Means implementation has zero bugs?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Why is K-Means guaranteed to terminate in finite steps mathematically instead of oscillating forever?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only finitely many partitions exist, and each non-trivial Assign/Update step strictly lowers WCSS—preventing any cycle back to an old state!"
+        },
+        {
+          "label": "B",
+          "text": "Because learning rate `η` always decays to zero"
+        },
+        {
+          "label": "C",
+          "text": "Because K-Means uses `Gradient Descent` with convex global loss"
+        },
+        {
+          "label": "D",
+          "text": "Because `max_iter=300` cuts it cleanly"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Strict descent over a finite state space cannot form closed loops."
+    },
+    {
+      "id": 2,
+      "scenario": "You run `KMeans(K=3, n_init=1, init='random')` and converge smoothly in 4 iterations (`WCSS=74`). Then with seed 9, it converges in 5 iterations (`WCSS=19`). Why did BOTH stop cleanly at different energies?",
+      "options": [
+        {
+          "label": "A",
+          "text": "K-Means guarantees local, NOT global, convergence—seed 1 settled inside a poor local minimum trap (`74`)!"
+        },
+        {
+          "label": "B",
+          "text": "WCSS increased during Run 1"
+        },
+        {
+          "label": "C",
+          "text": "Data points moved"
+        },
+        {
+          "label": "D",
+          "text": "Seed 9 changed K automatically"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Always keep `n_init >= 10` and `k-means++` to select the lowest-inertia valley."
+    }
+  ],
+  "labFileName": "iteration_and_convergence_lab.py",
+  "teacherNote": "Highlight this crisp contrast between **Logistic Regression** and **K-Means**: LogReg optimizes a **convex** bowl (`1 global bottom regardless of initial weights w`), whereas K-Means optimizes a **non-convex** landscape (`multiple local valleys -> always use k-means++ & n_init>=10`)!"
 };
+
+const Topic9 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic9;

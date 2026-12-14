@@ -1,77 +1,55 @@
-"""
-=============================================================================
-TOPIC 8: WORKED EXAMPLE 1: SIMPLE TRAIN-VALIDATION-TEST WORKFLOW
-Module: Model Validation (Slug: 005_001_model-validation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: Simple train-validation-test workflow.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 8 Lab: Complete End-to-End 60/20/20 Train-Validation-Test Workflow (Zero sklearn needed!)
+rng = np.random.default_rng(42)
+N = 500
+glucose = rng.normal(128, 32, size=N)
+bmi     = rng.normal(28, 5.5, size=N)
+age     = rng.normal(44, 13, size=N)
+logit = 0.045 * (glucose - 130) + 0.14 * (bmi - 28) + 0.04 * (age - 44) + rng.normal(0, 0.85, N)
+y = (logit > 0).astype(int)
+X = np.column_stack([glucose, bmi, age])
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Phase 1: Stratified Split (20% Sealed Test -> then 25% of 80% = 20% Val, 60% Train)
+pos, neg = np.where(y == 1)[0], np.where(y == 0)[0]
+rng.shuffle(pos); rng.shuffle(neg)
+def cut3(arr):
+    n_te, n_va = int(0.20 * len(arr)), int(0.20 * len(arr))
+    return arr[n_te+n_va:], arr[n_te:n_te+n_va], arr[:n_te]
+p_tr, p_va, p_te = cut3(pos)
+n_tr, n_va, n_te = cut3(neg)
+tr_i = np.concatenate([p_tr, n_tr]); va_i = np.concatenate([p_va, n_va]); te_i = np.concatenate([p_te, n_te])
+assert len(set(tr_i) & set(va_i)) == 0 and len(set(va_i) & set(te_i)) == 0
 
-class Topic8LabEngine:
-    """
-    Simulation engine for Worked Example 1: Simple train-validation-test workflow in Model Validation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: Simple train-validation-test workflow",
-            "module": "Model Validation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("WORKED EXAMPLE 1: SIMPLE TRAIN-VALIDATION-TEST WORKFLOW")
-    print("Module: Model Validation")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def knn_probs(X_ref, y_ref, X_q, k):
+    mu, sd = X_ref.mean(axis=0), X_ref.std(axis=0) + 1e-8
+    Z_ref = (X_ref - mu) / sd
+    Z_q   = (X_q   - mu) / sd
+    d = np.sqrt(((Z_q[:, None, :] - Z_ref[None, :, :]) ** 2).sum(axis=2))
+    nn = np.argsort(d, axis=1)[:, :k]
+    return np.mean(y_ref[nn], axis=1)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print(f"TOPIC 8 WORKED EX 1: 60/20/20 WORKFLOW (Train={len(tr_i)}, Val={len(va_i)}, Locked Test={len(te_i)})")
+    print("=" * 84)
+    best_k, best_val = None, -1.0
+    for k in [1, 3, 7, 15, 29]:
+        tr_acc = np.mean((knn_probs(X[tr_i], y[tr_i], X[tr_i], k) >= 0.5) == y[tr_i]) * 100
+        va_acc = np.mean((knn_probs(X[tr_i], y[tr_i], X[va_i], k) >= 0.5) == y[va_i]) * 100
+        print(f"Tune k={k:2d} | Train Acc: {tr_acc:5.1f}% | Val Acc: {va_acc:5.1f}% (X_test LOCKED!)")
+        if va_acc > best_val:
+            best_val, best_k = va_acc, k
+
+    # Phase 4: Refit winning pipeline on Train + Val and score LOCKED Test ONCE!
+    trva_i = np.concatenate([tr_i, va_i])
+    te_probs = knn_probs(X[trva_i], y[trva_i], X[te_i], k=best_k)
+    te_preds = (te_probs >= 0.5).astype(int)
+    te_acc = np.mean(te_preds == y[te_i]) * 100
+    tp = int(((te_preds == 1) & (y[te_i] == 1)).sum())
+    fp = int(((te_preds == 1) & (y[te_i] == 0)).sum())
+    fn = int(((te_preds == 0) & (y[te_i] == 1)).sum())
+    print("-" * 84)
+    print(f"Selected Winner strictly on Val: k={best_k} (Val Acc={best_val:.1f}%)")
+    print(f"FINAL SEALED TEST AUDIT (1x Only, Refit Train+Val={len(trva_i)}): Test Acc={te_acc:.1f}% | TP={tp}, FP={fp}, FN={fn}")
+    print("=" * 84)

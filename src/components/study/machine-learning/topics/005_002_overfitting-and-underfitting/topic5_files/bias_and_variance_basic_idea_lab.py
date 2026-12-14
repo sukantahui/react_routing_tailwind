@@ -1,77 +1,33 @@
-"""
-=============================================================================
-TOPIC 5: BIAS AND VARIANCE (BASIC IDEA)
-Module: Overfitting and Underfitting (Slug: 005_002_overfitting-and-underfitting)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Bias and variance (basic idea).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 5 Lab: Empirically Measuring Bias^2 vs Variance Across 60 Random Training Draws!
+rng = np.random.default_rng(505)
+true_f = lambda x: np.sin(1.2 * np.pi * x)  # Nonlinear smooth truth!
+x_eval = np.linspace(-0.85, 0.85, 60)
+y_true = true_f(x_eval)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic5LabEngine:
-    """
-    Simulation engine for Bias and variance (basic idea) in Overfitting and Underfitting.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Bias and variance (basic idea)",
-            "module": "Overfitting and Underfitting",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("BIAS AND VARIANCE (BASIC IDEA)")
-    print("Module: Overfitting and Underfitting")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def eval_poly_bv(deg, n_trials=60, n_train=22, sigma=0.28):
+    preds = np.zeros((n_trials, len(x_eval)))
+    for t in range(n_trials):
+        xt = rng.uniform(-1.0, 1.0, size=n_train)
+        yt = true_f(xt) + rng.normal(0, sigma, size=n_train)
+        At = np.column_stack([xt ** p for p in range(deg + 1)])
+        Ae = np.column_stack([x_eval ** p for p in range(deg + 1)])
+        w, *_ = np.linalg.lstsq(At, yt, rcond=None)
+        preds[t] = Ae @ w
+    mean_pred = preds.mean(axis=0)
+    bias_sq = float(np.mean((mean_pred - y_true) ** 2))
+    variance = float(np.mean(np.var(preds, axis=0)))
+    noise_sq = sigma ** 2
+    total_mse = bias_sq + variance + noise_sq
+    return bias_sq, variance, noise_sq, total_mse
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 5 LAB: EMPIRICAL BIAS^2 + VARIANCE + NOISE DECOMPOSITION (60 DATASETS EACH)")
+    print("=" * 84)
+    for deg in [1, 2, 3, 5, 7, 9]:
+        b2, var, n2, tot = eval_poly_bv(deg)
+        tag = "HIGH BIAS!" if deg == 1 else ("OPTIMAL SWEET SPOT!" if tot < 0.14 else ("HIGH VARIANCE!" if var > 0.12 else "BALANCED"))
+        print(f"Degree {deg:2d} | Bias^2: {b2:.4f} | Variance: {var:.4f} | Noise: {n2:.4f} | Total MSE: {tot:.4f} -> {tag}")
+    print("=" * 84)

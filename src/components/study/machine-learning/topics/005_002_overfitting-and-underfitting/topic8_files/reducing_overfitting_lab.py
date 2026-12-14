@@ -1,77 +1,45 @@
-"""
-=============================================================================
-TOPIC 8: REDUCING OVERFITTING
-Module: Overfitting and Underfitting (Slug: 005_002_overfitting-and-underfitting)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Reducing overfitting.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 8 Lab: Head-to-Head Comparison of 3 Overfitting Reduction Strategies on High-Noise Data!
+rng = np.random.default_rng(808)
+N, D = 200, 35  # 3 true active signals + 32 distractor noise features!
+X = rng.normal(0, 1, size=(N, D))
+y = 3.0 * X[:, 0] - 2.2 * X[:, 1] + 1.5 * X[:, 2] + rng.normal(0, 1.2, size=N)
+X_tr, y_tr = X[:90], y[:90]    # Small 90-row pool vs 35 columns (high overfit risk!)
+X_te, y_te = X[90:], y[90:]
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def fit_ridge(Xtr, ytr, lam):
+    A = np.column_stack([np.ones(len(Xtr)), Xtr])
+    R = np.eye(A.shape[1]) * lam; R[0, 0] = 0.0
+    return np.linalg.solve(A.T @ A + R, A.T @ ytr)
 
-class Topic8LabEngine:
-    """
-    Simulation engine for Reducing overfitting in Overfitting and Underfitting.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Reducing overfitting",
-            "module": "Overfitting and Underfitting",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 8)")
-    print("REDUCING OVERFITTING")
-    print("Module: Overfitting and Underfitting")
-    print("=" * 80)
-    
-    lab = Topic8LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def rmse(w, Xm, yv):
+    return float(np.sqrt(np.mean((yv - np.column_stack([np.ones(len(Xm)), Xm]) @ w) ** 2)))
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 8 LAB: COMPARING 3 OVERFIT DEFENSES (N_train=90, 3 Signal + 32 Noise Cols)")
+    print("=" * 84)
+    w_ols = fit_ridge(X_tr, y_tr, lam=0.0)
+    print(f"0) Unregularized OLS (lam=0)      | Train RMSE: {rmse(w_ols, X_tr, y_tr):.3f} | Test RMSE: {rmse(w_ols, X_te, y_te):.3f} | ||w||={np.linalg.norm(w_ols[1:]):.2f} (OVERFIT!)")
+
+    # Defense 1: L2 Ridge Shrinkage
+    w_l2 = fit_ridge(X_tr, y_tr, lam=18.0)
+    print(f"1) L2 Ridge Penalty (lam=18)      | Train RMSE: {rmse(w_l2, X_tr, y_tr):.3f} | Test RMSE: {rmse(w_l2, X_te, y_te):.3f} | ||w||={np.linalg.norm(w_l2[1:]):.2f}")
+
+    # Defense 2: Bagged Subspace / Bootstrap Averaging (50 noisy OLS models averaged!)
+    preds_bag_te = np.zeros(len(X_te))
+    preds_bag_tr = np.zeros(len(X_tr))
+    for _ in range(50):
+        b_i = rng.integers(0, len(X_tr), size=len(X_tr))
+        wb = fit_ridge(X_tr[b_i], y_tr[b_i], lam=8.0)
+        preds_bag_tr += np.column_stack([np.ones(len(X_tr)), X_tr]) @ wb / 50.0
+        preds_bag_te += np.column_stack([np.ones(len(X_te)), X_te]) @ wb / 50.0
+    print(f"2) 50x Bootstrap Bagging Ensemble | Train RMSE: {np.sqrt(np.mean((y_tr-preds_bag_tr)**2)):.3f} | Test RMSE: {np.sqrt(np.mean((y_te-preds_bag_te)**2)):.3f}")
+
+    # Defense 3: Drop Noise Columns via Permutation-like Screening (Train CV-safe top 3 cols!)
+    corrs = np.abs([np.corrcoef(X_tr[:, j], y_tr)[0, 1] for j in range(D)])
+    keep = np.argsort(corrs)[-3:]  # Top 3 chosen STRICTLY on X_tr!
+    w_clean = fit_ridge(X_tr[:, keep], y_tr, lam=0.5)
+    print(f"3) Noise Pruning (Top3 train-only)| Train RMSE: {rmse(w_clean, X_tr[:, keep], y_tr):.3f} | Test RMSE: {rmse(w_clean, X_te[:, keep], y_te):.3f} -> CLEANEST!")
+    print("=" * 84)

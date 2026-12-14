@@ -1,77 +1,35 @@
 """
 =============================================================================
-TOPIC 11: ELBOW METHOD (BASIC IDEA)
+TOPIC 11: ELBOW METHOD (WCSS DROP, DISCRETE CURVATURE BEND & SILHOUETTE PAIR)
 Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Elbow method (basic idea).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def analyze_elbow_table(wcss_by_k: dict[int, float]):
+    ks = sorted(wcss_by_k.keys())
+    print(f"  {'K':<3} | {'WCSS':>8} | {'VarExpl%':>8} | {'Drop d1(K)':>11} | {'Bend d2(K)':>11}")
+    print("  " + "-" * 54)
+    w1 = wcss_by_k[1]
+    best_bend_k, best_bend_val = None, -1.0
+    for i, k in enumerate(ks):
+        w = wcss_by_k[k]
+        expl = (1.0 - w / w1) * 100.0
+        d1 = (wcss_by_k[k - 1] - w) if k - 1 in wcss_by_k else None
+        d_next = (w - wcss_by_k[k + 1]) if k + 1 in wcss_by_k else None
+        bend = (d1 - d_next) if (d1 is not None and d_next is not None) else None
+        if bend is not None and bend > best_bend_val:
+            best_bend_val = bend
+            best_bend_k = k
+        d1_str = f"-{d1:7.1f}" if d1 is not None else "    ---"
+        b_str = f"{bend:+8.1f}" if bend is not None else "     ---"
+        print(f"  {k:<3} | {w:8.1f} | {expl:7.1f}% | {d1_str:>11} | {b_str:>11}")
+    print(f"\nDetected Strongest Curvature Elbow Corner: K* = {best_bend_k} (Bend = +{best_bend_val:.1f})!")
 
-class Topic11LabEngine:
-    """
-    Simulation engine for Elbow method (basic idea) in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Elbow method (basic idea)",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 11)")
-    print("ELBOW METHOD (BASIC IDEA)")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic11LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 80)
+    print("TOPIC 11 LAB: ELBOW CURVATURE DETECTION VIA MARGINAL DROP & 2ND DIFFERENCE")
+    print("=" * 80)
+    analyze_elbow_table({1: 268.4, 2: 112.6, 3: 18.4, 4: 14.1, 5: 10.8, 6: 8.2})
+    print("=" * 80)
+

@@ -1,77 +1,29 @@
-"""
-=============================================================================
-TOPIC 1: OVERFITTING
-Module: Overfitting and Underfitting (Slug: 005_002_overfitting-and-underfitting)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Overfitting.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 1 Lab: Demonstrating Overfitting on Pure Random Noise & Outlier Sensitivity
+rng = np.random.default_rng(31)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Signal + 2 injected outlier measurement mistakes in training set!
+x_tr = np.linspace(-1.0, 1.0, 18)
+y_tr = 1.2 * x_tr - 0.5 * (x_tr ** 2) + rng.normal(0, 0.14, len(x_tr))
+y_tr[4]  += 2.4   # Outliers simulating human data-entry error!
+y_tr[13] -= 2.1
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Overfitting in Overfitting and Underfitting.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+x_te = np.linspace(-0.98, 0.98, 200)
+y_te_clean = 1.2 * x_te - 0.5 * (x_te ** 2)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Overfitting",
-            "module": "Overfitting and Underfitting",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("OVERFITTING")
-    print("Module: Overfitting and Underfitting")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def fit_poly(x_a, y_a, x_b, deg):
+    Aa = np.column_stack([x_a ** p for p in range(deg + 1)])
+    Ab = np.column_stack([x_b ** p for p in range(deg + 1)])
+    w, *_ = np.linalg.lstsq(Aa, y_a, rcond=None)
+    return float(np.sqrt(np.mean((y_a - Aa @ w) ** 2))), float(np.sqrt(np.mean((y_te_clean - Ab @ w) ** 2))), float(np.max(np.abs(w)))
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 1 LAB: OVERFITTING CHASES THE 2 DATA-ENTRY OUTLIERS WHILE DESTROYING TEST RMSE")
+    print("=" * 84)
+    for d in [2, 5, 11, 16]:
+        tr_r, te_r, max_w = fit_poly(x_tr, y_tr, x_te, d)
+        flag = "CLEAN SIGNAL (Ignores Outliers!)" if d == 2 else ("OVERFITTING OUTLIERS!" if te_r > 0.6 else "STARTING TO BEND")
+        print(f"Degree {d:2d} | Train RMSE (includes outliers!): {tr_r:.3f} | True Test RMSE: {te_r:6.3f} | Max |w|: {max_w:9.1f} -> {flag}")
+    print("=" * 84)

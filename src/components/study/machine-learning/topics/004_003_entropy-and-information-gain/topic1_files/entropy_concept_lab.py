@@ -1,77 +1,27 @@
-"""
-=============================================================================
-TOPIC 1: ENTROPY CONCEPT
-Module: Entropy and Information Gain (Slug: 004_003_entropy-and-information-gain)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Entropy concept.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
-
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic1LabEngine:
-    """
-    Simulation engine for Entropy concept in Entropy and Information Gain.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Entropy concept",
-            "module": "Entropy and Information Gain",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("ENTROPY CONCEPT")
-    print("Module: Entropy and Information Gain")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Visualizing Entropy as Disorder (0 -> log2 C bits) & Optimal Binary Coding Questions
+def shannon_entropy(counts):
+    counts = np.asarray(counts, dtype=float)
+    p = counts / counts.sum()
+    p = p[p > 0]
+    return float(-np.sum(p * np.log2(p)))
 
 if __name__ == "__main__":
-    run_laboratory()
+    scenarios = [
+        ("100% Pure Jar [20 Blue, 0 Red]",      [20, 0]),
+        ("Skewed 90/10 Batch [18 Pass, 2 Fail]", [18, 2]),
+        ("3-to-1 Ratio [15 Pass, 5 Fail]",       [15, 5]),
+        ("Fair Coin 50/50 [10 Pass, 10 Fail]",   [10, 10]),
+        ("Balanced 3-Class SKUs [10, 10, 10]",   [10, 10, 10]),
+        ("Balanced 4-Class Suits [5, 5, 5, 5]",  [5, 5, 5, 5]),
+        ("Fair 8-Sided Die [1]*8",               [1]*8),
+    ]
+    print("=" * 80)
+    print("TOPIC 1 LAB: SHANNON ENTROPY AS DISORDER & EXPECTED YES/NO BITS")
+    print("=" * 80)
+    for name, vec in scenarios:
+        h = shannon_entropy(vec)
+        print(f"{name:40s} => H = {h:.4f} bits (max cap log2({len(vec)}) = {np.log2(len(vec)):.4f})")
+    print("=" * 80)
+

@@ -1,77 +1,31 @@
 """
 =============================================================================
-TOPIC 12: CLASS IMBALANCE (BASIC IDEA)
+TOPIC 12: CLASS IMBALANCE (STRATIFIED SPLIT, CLASS WEIGHT & SMOTE LEAK TRAP)
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Class imbalance (basic idea).
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def compute_balanced_weights(n_neg: int, n_pos: int):
+    n = n_neg + n_pos
+    w_neg = n / (2.0 * n_neg)
+    w_pos = n / (2.0 * n_pos)
+    return w_neg, w_pos
 
-class Topic12LabEngine:
-    """
-    Simulation engine for Class imbalance (basic idea) in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Class imbalance (basic idea)",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def pr_baseline_vs_roc(prevalence: float, model_pr_auc: float):
+    lift = model_pr_auc / prevalence
+    print(f"  Prevalence={prevalence*100:4.1f}% | Random ROC=0.500 | Random PR-AUC={prevalence:.3f} | Model PR-AUC={model_pr_auc:.3f} ({lift:.1f}x Lift!)")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 12)")
-    print("CLASS IMBALANCE (BASIC IDEA)")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic12LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 88)
+    print("TOPIC 12 LAB: IMBALANCE WEIGHTS, RANDOM PR BASELINE & ZERO-LEAK RULES")
+    print("=" * 88)
+    for neg, pos in [(500, 500), (900, 100), (980, 20), (995, 5)]:
+        wn, wp = compute_balanced_weights(neg, pos)
+        print(f"  Neg={neg}, Pos={pos} (IR={neg/pos:5.1f}:1) -> class_weight={{0:{wn:.3f}, 1:{wp:.2f}}} (Ratio={wp/wn:.1f}x)")
+
+    print("\nPR-AUC Lift Over Random Baseline (Prevalence):")
+    pr_baseline_vs_roc(0.50, 0.85)
+    pr_baseline_vs_roc(0.02, 0.40)
+    print("=" * 88)

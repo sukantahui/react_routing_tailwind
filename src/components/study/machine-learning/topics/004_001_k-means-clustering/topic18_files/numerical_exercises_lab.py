@@ -1,77 +1,31 @@
-"""
-=============================================================================
-TOPIC 18: NUMERICAL EXERCISES
-Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Numerical Exercises.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Drill 1: Point Assignment P(2,3) vs mu1(1,1) and mu2(5,4)
+P = np.array([2.0, 3.0])
+mu1, mu2 = np.array([1.0, 1.0]), np.array([5.0, 4.0])
+d2_1, d2_2 = np.sum((P - mu1)**2), np.sum((P - mu2)**2)
+l1_1, l1_2 = np.sum(np.abs(P - mu1)), np.sum(np.abs(P - mu2))
+print(f"Drill 1 -> Eucl d^2: mu1={d2_1:.1f}, mu2={d2_2:.1f} (Winner: mu1)")
+print(f"        -> Manh L1 : mu1={l1_1:.1f}, mu2={l1_2:.1f} (Winner: mu1)")
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Drill 2: Centroid Update for 4 diamond points
+pts_d = np.array([[2,4], [4,2], [6,4], [4,6]], dtype=float)
+print(f"Drill 2 -> Centroid mean = {pts_d.mean(axis=0).tolist()}")
 
-class Topic18LabEngine:
-    """
-    Simulation engine for Numerical Exercises in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Drill 3: Exact TSS = WCSS + BCSS audit
+C1 = np.array([[1,1], [1,3]], dtype=float)
+C2 = np.array([[5,1], [5,3]], dtype=float)
+X_all = np.vstack([C1, C2])
+mu_all = X_all.mean(axis=0)
+c1_m, c2_m = C1.mean(axis=0), C2.mean(axis=0)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Numerical Exercises",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+wcss = np.sum((C1 - c1_m)**2) + np.sum((C2 - c2_m)**2)
+bcss = len(C1)*np.sum((c1_m - mu_all)**2) + len(C2)*np.sum((c2_m - mu_all)**2)
+tss  = np.sum((X_all - mu_all)**2)
+print(f"Drill 3 -> WCSS={wcss:.1f} + BCSS={bcss:.1f} = {wcss+bcss:.1f} == TSS={tss:.1f}")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 18)")
-    print("NUMERICAL EXERCISES")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic18LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# Drill 4: Exact Silhouette formula verification
+a_i, b_i = 1.5, 6.0
+s_i = (b_i - a_i) / max(a_i, b_i)
+print(f"Drill 4 -> Silhouette s(i) = ({b_i} - {a_i}) / max({a_i}, {b_i}) = {s_i:.3f}")
 
-if __name__ == "__main__":
-    run_laboratory()

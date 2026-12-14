@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import OverfitTopicShell from "../../overfit-underfit/OverfitTopicShell";
 import labCode from "./topic6_files/causes_of_overfitting_lab.py?raw";
 import noteText from "./topic6_files/topic6_note.txt?raw";
-import questions from "./topic6_files/topic6_questions.js";
+import { questions } from "./topic6_files/topic6_questions.js";
 
-const Topic6 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Overfitting and Underfitting • Topic 6
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Causes of overfitting
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Causes of overfitting within the comprehensive framework of Overfitting and Underfitting. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Causes of overfitting
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Overfitting and Underfitting, causes of overfitting establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Causes of overfitting Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented causes of overfitting models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed causes of overfitting pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied causes of overfitting algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered causes of overfitting classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Causes of overfitting
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Causes of overfitting
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="causes_of_overfitting_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Causes of overfitting — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Causes of overfitting"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 6 Note"
-          downloadFileName="topic6_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Causes of overfitting in Overfitting and Underfitting is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 6,
+  "title": "Causes of overfitting",
+  "badgeCategory": "Root Cause Forensics • Why Models Memorize Training Noise",
+  "heroSummary": "Overfitting rarely has a single cause—it arises when excessive model flexibility meets finite noisy data: unconstrained tree depths, small sample sizes `N`, bloated noise/ID columns (`high p/N`), label noise/outliers, collinear features, over-training iterations, and unguarded leakage!",
+  "kpis": [
+    {
+      "label": "Cause 1",
+      "value": "Excess Capacity",
+      "sub": "max_depth=None, huge Deg"
+    },
+    {
+      "label": "Cause 2",
+      "value": "Small N / High p",
+      "sub": "Wide feature bloat (`p~N`)"
+    },
+    {
+      "label": "Cause 3",
+      "value": "Noise & IDs",
+      "sub": "Dirty labels & unique keys"
+    },
+    {
+      "label": "Cause 4",
+      "value": "Over-Training",
+      "sub": "No Early Stopping / penalty"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Are the 6 Primary Root Causes Behind Model Overfitting?",
+      "body": "1) Unbounded hypothesis flexibility (`max_depth=None, k=1, Deg=10`); 2) Too few training samples `N` relative to parameter count `p`; 3) Irrelevant / unique-identifier noise columns (`CustomerID`, random IDs); 4) Noisy corrupted target labels / extreme outliers; 5) Unpenalized multicollinearity; 6) Too many boosting/neural iterations without early stopping!"
+    },
+    {
+      "heading": "Why Does High Dimensionality (`Too Many Columns Relative to N`) Cause Overfitting Even in Simple Linear Models?",
+      "body": "Whenever predictor count `p` approaches or exceeds training row count `N`, ANY linear hyperplane gains enough dimensions to pass cleanly through every noisy training target identically (`0` training residual yet wild chaos on new vectors!)."
+    },
+    {
+      "heading": "How Do Label Corruptions & Unique Keys Magnify Overfitting Exponentially?",
+      "body": "Decision Trees eagerly allocate private 1-row branches around unique `InvoiceNo` or `Timestamp` strings, AND bend boundaries desperately trying to match flipped human typo labels (`label noise`)."
+    },
+    {
+      "heading": "When Do Multiple Causes Compound Simultaneously?",
+      "body": "A small `150`-row hospital CSV with `80` uncleaned lab features, `10%` noisy mislabels, `PatientID` left in `X`, and default `DecisionTreeClassifier()` hits `100%` Train / `54%` Test immediately!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🗝️",
+      "title": "Memorizing Student Names Instead of Exam Concepts (`Unique Keys`)",
+      "text": "If `RollNumber` stays inside training data, a greedy tree simply learns `'IF RollNumber == 104 THEN Pass'`—memorizing students effortlessly without learning Mathematics!"
+    },
+    {
+      "icon": "🕸️",
+      "title": "Excess Nets Catch Driftwood Alongside Fish",
+      "text": "Setting `p = 200` columns across just `N = 100` rows gives spurious accidental correlations across random driftwood columns!"
+    },
+    {
+      "icon": "🎛️",
+      "title": "Zero Brakes on Gradient Loops",
+      "text": "Running `GradientBoosting` for 2,000 trees or Neural Nets for 500 epochs without validation stopping pushes weights smoothly from true structure right into random outlier fitting."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Root Cause of Overfit",
+      "Mechanism Driving Memorization",
+      "Signature Clue Found in Inspection"
+    ],
+    "rows": [
+      [
+        "Excess Structural Capacity",
+        "`2^D` micro-leaves / high poly powers trace individual noise dots",
+        "Deep `get_depth()` / tiny `N_train / get_n_leaves()`"
+      ],
+      [
+        "Small Sample Volume (`Low N`)",
+        "Insufficient sample density to cancel stochastic outliers cleanly",
+        "Wide fold `± Std`; large gaps on `learning_curve`"
+      ],
+      [
+        "Curse of Dimensionality (`High p / N`)",
+        "Dozens of dead/random features spawn accidental spurious correlations",
+        "`coef_` nonzero on meaningless noise/date columns; high Permutation drops at Train only"
+      ],
+      [
+        "Label Noise & Surrogate IDs",
+        "Mislabeled points & unique IDs isolate singleton regions cleanly",
+        "Drop in CV when 10% label noise added; ID column tops biased MDI"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Curse of Dimensionality (`p >> N`)",
+      "definition": "In sparse high-dimensional feature spaces, training points sit far apart cleanly separated by trivial random hyperplanes.",
+      "relevance": "Requires aggressive regularization (`L1/L2`) or dimensionality screening inside Pipeline."
+    },
+    {
+      "term": "Label Noise Memorization",
+      "definition": "Flexible estimators twisting decision boundaries to isolate mislabeled/ambiguous minority examples.",
+      "relevance": "Major culprit in medical/financial tabular overfitting."
+    },
+    {
+      "term": "Over-Parameterized Unpenalized Optimization",
+      "definition": "Unconstrained optimizers pushing margin weights (`||w|| -> inf`) cleanly trying to separate overlapping noisy points.",
+      "relevance": "Cured via L2 penalty `C` / `alpha` and Early Stopping."
+    },
+    {
+      "term": "Surrogate Identifier Leakage",
+      "definition": "Admin keys (`RowID, TransactionUUID, AdmissionMinute`) memorizing row identities instead of general rules.",
+      "relevance": "Must be explicitly dropped before feature construction."
+    }
+  ],
+  "studioMode": "biasvar",
+  "formulas": [
+    {
+      "name": "Overfitting Risk Index (`Linear Rule-of-Thumb`)",
+      "equation": "Risk ~ p / N_train   (Danger high whenever N_train < 10 * p without penalty!)",
+      "notes": "Harrell's Events-Per-Variable (`EPV >= 10`) guideline in clinical logistic modeling!"
+    },
+    {
+      "name": "Zero-Residual Interpolation Threshold",
+      "equation": "If p >= N_train  =>  Exact linear fit X w = y produces Train_Error = 0.0 ALWAYS!",
+      "notes": "Even on completely random noise targets!"
+    },
+    {
+      "name": "Expected Noise Leaf Fraction",
+      "equation": "Under max_depth=None, min_samples_leaf=1  =>  E[n_leaves] scales linearly with noise fraction * N",
+      "notes": "Every noisy flip spawns extra purifying twigs around it."
+    },
+    {
+      "name": "Multicollinearity Variance Inflation",
+      "equation": "Var(w_hat) = sigma^2 * (X^T X)^(-1)   ->   explodes when det(X^T X) -> 0!",
+      "notes": "Highly correlated duplicate predictors explode OLS variance exponentially!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Telecom Churn Team",
+      "title": "Leaving `Subscriber_Account_Number` Inside `X`",
+      "detail": "Tree assigned 40 splits strictly on numeric account ranges (`AccountNo <= 402190`), scoring `96%` Train vs `62%` unseen batch—dropping ID solved half the overfit instantaneously!"
+    },
+    {
+      "location": "Pune Bio-Assay (`N = 65 Patients, p = 300 Genes`)",
+      "title": "`p > N` Linear Overfit Resolved With ElasticNet",
+      "detail": "Plain OLS fitted 65 patients to 0.00 error with completely scrambled test predictions; introducing L1+L2 ElasticNet recovered clean gene markers (`Test AUC 0.84`)."
+    },
+    {
+      "location": "Bengaluru Price Model",
+      "title": "Duplicate Collinear Area (`SqFt` AND `SqMeters`) Blew Up OLS Variance",
+      "detail": "Two near-identical columns caused weights `+18,000` and `-19,600` (`rounding jitter exploded predictions!`)"
+    },
+    {
+      "location": "Chennai Manual Tagging Audit",
+      "title": "12% Crowdsourced Mislabels Destroyed Unpruned CART",
+      "detail": "Cleanly pruning noisy leaves via `min_samples_leaf=15` ignored the 12% random label mistakes smoothly (`lifting Test Acc +14%`)."
+    }
+  ],
+  "pitfalls": [
+    "Blaming the algorithm (`Trees always fail!`) when real cause was `PatientID` + `60 noisy date features` left uncleaned in `X`!",
+    "Ignoring `Multicollinearity` (`SqFt` & `SqMeters` & `Rooms_Approx_SqFt`) in unpenalized linear/logistic models.",
+    "Training `GradientBoosting` for `1,500` iterations without `validation_fraction` early stopping.",
+    "Using tiny `N = 80` datasets with zero cross-validation and unconstrained non-linear flexibility."
+  ],
+  "bestPractices": [
+    "Audit every schema upfront: **Drop IDs, Timestamps, Free-form keys, and Redundant collinear clones**.",
+    "Follow `N_train >= 10 * effective_df` (`or regularize heavily via L1/L2 when p is wide!`).",
+    "Always inspect **Permutation Importance on `X_val`** (`not biased Train MDI`) to catch & prune noise features.",
+    "Run clean outlier/label-noise checks (`or switch to robust Huber / constrained min_samples_leaf`) cleanly."
+  ],
+  "hintPrompt": "Inside the Target Studio below, select `Low Bias + High Variance (Overfit)`: observe how extreme complexity without restraints sprays predictions wildly across training draws (`Variance = 58 units` vs `Bias² = 6`)!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You fit unregularized OLS Linear Regression (`fit_intercept=True`) on `N = 45` training houses described by `50` correlated attributes. What happens to `Train R2` vs `Test R2`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`p (51) >= N (45)` forms an underdetermined interpolation system -> **`Train R2 = 1.00`** while **`Test R2` craters wildly negative (`severe p > N overfitting!`)**."
+        },
+        {
+          "label": "B",
+          "text": "`Train R2` stalls at `0.40` (`underfitting`)."
+        },
+        {
+          "label": "C",
+          "text": "`Test R2` automatically matches `1.00` identically."
+        },
+        {
+          "label": "D",
+          "text": "NumPy skips all 50 features automatically."
+        }
+      ],
+      "correct": "A",
+      "explanation": "When parameter count equals or exceeds `N_train`, linear solvers fit arbitrary noise perfectly (`zero residual, explosive variance`)."
+    },
+    {
+      "id": 2,
+      "scenario": "Notice why **Collinear Predictors** (`e.g. MonthlyIncome_INR` alongside `AnnualIncome_INR = 12 * Monthly + minor bonus`) cause high-variance overfitting in unpenalized linear models:",
+      "options": [
+        {
+          "label": "A",
+          "text": "`det(X^T X) ≈ 0` drives `(X^T X)^(-1)` huge—letting tiny noise perturbations explode weights oppositely (`+5000` and `-4999`)!"
+        },
+        {
+          "label": "B",
+          "text": "Because `12 * x` exceeds 64-bit integer limits."
+        },
+        {
+          "label": "C",
+          "text": "Because Decision Trees crash cleanly on correlated predictors."
+        },
+        {
+          "label": "D",
+          "text": "Because variance drops automatically to zero when features duplicate."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Near-singular `X^T X` amplifies sample estimation variance dramatically without Ridge shrinkage or column deduplication."
+    }
+  ],
+  "labFileName": "causes_of_overfitting_lab.py",
+  "teacherNote": "Before immediately swapping algorithms, inspect *why* your model overfit: 9 out of 10 times it's an obvious structural culprit—leftover ID keys, `p` bloated relative to `N`, unclipped outliers, collinear clones, or missing `min_samples_leaf` / `L2` restraints!"
 };
 
-export default Topic6;
+export default function Topic6() {
+  return (
+    <OverfitTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

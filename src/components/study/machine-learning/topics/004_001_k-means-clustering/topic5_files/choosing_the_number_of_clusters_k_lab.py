@@ -1,77 +1,41 @@
 """
 =============================================================================
-TOPIC 5: CHOOSING THE NUMBER OF CLUSTERS K
+TOPIC 5: CHOOSING NUMBER OF CLUSTERS K (WCSS DROP, SILHOUETTE & CH INDEX)
 Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Choosing the number of clusters K.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic5LabEngine:
-    """
-    Simulation engine for Choosing the number of clusters K in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Choosing the number of clusters K",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def silhouette_mean_1d_demo(points: list[tuple[float, float]], labels: list[int]) -> float:
+    k_set = set(labels)
+    if len(k_set) < 2:
+        return 0.0
+    scores = []
+    for i, (pi, li) in enumerate(zip(points, labels)):
+        same = [math.hypot(pi[0] - pj[0], pi[1] - pj[1]) for j, (pj, lj) in enumerate(zip(points, labels)) if j != i and lj == li]
+        a_i = sum(same) / len(same) if same else 0.0
+        other_means = []
+        for ck in k_set:
+            if ck != li:
+                dists = [math.hypot(pi[0] - pj[0], pi[1] - pj[1]) for pj, lj in zip(points, labels) if lj == ck]
+                other_means.append(sum(dists) / len(dists))
+        b_i = min(other_means)
+        scores.append((b_i - a_i) / max(a_i, b_i) if max(a_i, b_i) > 0 else 0.0)
+    return sum(scores) / len(scores)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("CHOOSING THE NUMBER OF CLUSTERS K")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    # Three tight 2D blobs
+    data = [(1.0, 1.0), (1.3, 1.2), (1.1, 1.4), (5.0, 8.0), (5.2, 8.3), (4.8, 7.9), (9.0, 1.5), (9.2, 1.8), (8.8, 1.3)]
+    print("=" * 80)
+    print("TOPIC 5 LAB: SILHOUETTE AUDIT ACROSS K=2, K=3 (OPTIMAL) & K=4 (OVER-SPLIT)")
+    print("=" * 80)
+    lbl_k2 = [0, 0, 0, 1, 1, 1, 0, 0, 0]
+    lbl_k3 = [0, 0, 0, 1, 1, 1, 2, 2, 2]
+    lbl_k4 = [0, 0, 3, 1, 1, 1, 2, 2, 2]
+    for k, lbls in [(2, lbl_k2), (3, lbl_k3), (4, lbl_k4)]:
+        print(f"  K = {k} -> Mean Silhouette Score = {silhouette_mean_1d_demo(data, lbls):.4f}")
+    print("=" * 80)
+

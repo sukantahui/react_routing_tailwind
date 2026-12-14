@@ -1,77 +1,29 @@
-"""
-=============================================================================
-TOPIC 0: MODEL COMPLEXITY
-Module: Overfitting and Underfitting (Slug: 005_002_overfitting-and-underfitting)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Model complexity.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 0 Lab: Sweeping Polynomial Model Complexity (Degrees 1..9) on True Cubic + Noise
+rng = np.random.default_rng(14)
+N_tr, N_te = 28, 150
+x_tr = np.sort(rng.uniform(-1.0, 1.0, N_tr))
+x_te = np.linspace(-0.98, 0.98, N_te)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+true_curve = lambda x: 0.9 * (x ** 3) - 0.6 * x + 0.15
+y_tr = true_curve(x_tr) + rng.normal(0, 0.18, N_tr)
+y_te = true_curve(x_te) + rng.normal(0, 0.18, N_te)
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Model complexity in Overfitting and Underfitting.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Model complexity",
-            "module": "Overfitting and Underfitting",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("MODEL COMPLEXITY")
-    print("Module: Overfitting and Underfitting")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def poly_eval(deg):
+    A_tr = np.column_stack([x_tr ** p for p in range(deg + 1)])
+    A_te = np.column_stack([x_te ** p for p in range(deg + 1)])
+    w, *_ = np.linalg.lstsq(A_tr, y_tr, rcond=None)
+    tr_mse = float(np.mean((y_tr - A_tr @ w) ** 2))
+    te_mse = float(np.mean((y_te - A_te @ w) ** 2))
+    return len(w), tr_mse, te_mse, float(np.linalg.norm(w))
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 0 LAB: MODEL COMPLEXITY PROFILE ACROSS POLYNOMIAL DEGREE (TRUE = CUBIC DEG 3)")
+    print("=" * 84)
+    for d in [1, 2, 3, 5, 7, 9]:
+        params, tr_e, te_e, wnorm = poly_eval(d)
+        tag = "UNDERFIT" if d < 3 else ("SWEET SPOT!" if d == 3 else ("OVERFIT!" if te_e > 0.08 else "MILD OVERFIT"))
+        print(f"Deg {d:2d} (Params={params:2d}) | Train MSE: {tr_e:.4f} | Test MSE: {te_e:.4f} | ||w||={wnorm:7.2f} -> {tag}")
+    print("=" * 84)

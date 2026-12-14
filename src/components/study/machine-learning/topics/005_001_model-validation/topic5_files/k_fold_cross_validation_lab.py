@@ -1,77 +1,44 @@
-"""
-=============================================================================
-TOPIC 5: K-FOLD CROSS-VALIDATION
-Module: Model Validation (Slug: 005_001_model-validation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for K-fold cross-validation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 5 Lab: Stratified vs Plain K-Fold + Compare K=2, 5, 10 Behavior
+rng = np.random.default_rng(55)
+# Skewed 12% minority dataset (N=150, 18 positives, 132 negatives) sorted badly on purpose!
+N = 150
+X_pos = rng.normal(1.2, 0.9, size=(18, 3))
+X_neg = rng.normal(0.0, 0.9, size=(132, 3))
+X = np.vstack([X_neg, X_pos])
+y = np.concatenate([np.zeros(132, dtype=int), np.ones(18, dtype=int)])
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def make_stratified_folds(y_arr, k=5, seed=42):
+    r = np.random.default_rng(seed)
+    c0 = np.where(y_arr == 0)[0]; r.shuffle(c0)
+    c1 = np.where(y_arr == 1)[0]; r.shuffle(c1)
+    s0, s1 = np.array_split(c0, k), np.array_split(c1, k)
+    return [np.concatenate([s0[i], s1[i]]) for i in range(k)]
 
-class Topic5LabEngine:
-    """
-    Simulation engine for K-fold cross-validation in Model Validation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "K-fold cross-validation",
-            "module": "Model Validation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("K-FOLD CROSS-VALIDATION")
-    print("Module: Model Validation")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def eval_folds(folds, X_arr, y_arr):
+    accs, pos_counts = [], []
+    for i in range(len(folds)):
+        va_i = folds[i]
+        tr_i = np.concatenate([folds[j] for j in range(len(folds)) if j != i])
+        Xb_tr = np.column_stack([np.ones(len(tr_i)), X_arr[tr_i]])
+        w, *_ = np.linalg.lstsq(Xb_tr, y_arr[tr_i], rcond=None)
+        Xb_va = np.column_stack([np.ones(len(va_i)), X_arr[va_i]])
+        preds = ((Xb_va @ w) >= 0.5).astype(int)
+        accs.append(float(np.mean(preds == y_arr[va_i])) * 100)
+        pos_counts.append(int(y_arr[va_i].sum()))
+    return accs, pos_counts
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 5 LAB: UNSHUFFLED PLAIN KFOLD FAILURE vs STRATIFIED K=2, 5, 10")
+    print("=" * 84)
+    plain_unshuffled = np.array_split(np.arange(N), 5)
+    p_acc, p_pos = eval_folds(plain_unshuffled, X, y)
+    print(f"Plain Unshuffled 5-Fold | Positives/Fold: {p_pos} | Fold Accs: {[round(x,1) for x in p_acc]}")
+
+    for k in [2, 5, 10]:
+        s_folds = make_stratified_folds(y, k=k, seed=42)
+        s_acc, s_pos = eval_folds(s_folds, X, y)
+        print(f"Stratified K={k:2d}         | Positives/Fold: {s_pos[:5]}{'...' if k>5 else ''} | Mean: {np.mean(s_acc):.2f}% +/- {np.std(s_acc):.2f}%")
+    print("=" * 84)

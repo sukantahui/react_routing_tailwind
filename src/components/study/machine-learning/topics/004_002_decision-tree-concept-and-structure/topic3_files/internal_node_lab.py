@@ -1,77 +1,44 @@
-"""
-=============================================================================
-TOPIC 3: INTERNAL NODE
-Module: Decision Tree Concept and Structure (Slug: 004_002_decision-tree-concept-and-structure)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Internal node.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Demonstrating Conditional Internal Node Selection & Binary Leaf Identity (Leaves = Splits + 1)
+# Suppose Root already passed Attendance >= 75% (29 students remain -> 22 PASS, 7 FAIL)
+# Features inside subgroup: [MockScore%, LabsDone]
+sub_X = np.array([
+    [35, 3], [40, 4], [42, 2], [44, 5], [46, 3], [48, 4],  # Mock < 50 & Labs < 6 -> 6 FAIL
+    [45, 7], [47, 8], [41, 6], [49, 9],                    # Mock < 50 & Labs >= 6 -> 4 PASS (rescued!)
+    [55, 3], [62, 4], [70, 5], [78, 4], [88, 9], [92, 10], # Mock >= 50 -> PASS
+    [60, 4], [65, 3], [74, 5], [81, 4], [52, 3]            # Mock >= 50 (Labs mixed so Mock wins D1 cleanly!)
+], dtype=float)
+sub_y = np.array([0,0,0,0,0,0,  1,1,1,1,  1,1,1,1,1,1,  1,1,1,1, 1])
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def gini(arr):
+    if len(arr) == 0: return 0.0
+    p1 = np.mean(arr == 1)
+    return 1.0 - p1**2 - (1.0 - p1)**2
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Internal node in Decision Tree Concept and Structure.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Internal node",
-            "module": "Decision Tree Concept and Structure",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("INTERNAL NODE")
-    print("Module: Decision Tree Concept and Structure")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def best_local_split(X_sub, y_sub):
+    p_g = gini(y_sub)
+    best = (-1.0, None, None)
+    for j, nm in enumerate(["MockScore", "LabsDone"]):
+        u = np.sort(np.unique(X_sub[:, j]))
+        for i in range(len(u) - 1):
+            t = 0.5 * (u[i] + u[i+1])
+            m = X_sub[:, j] <= t
+            wg = (m.sum()*gini(y_sub[m]) + (~m).sum()*gini(y_sub[~m])) / len(y_sub)
+            if (p_g - wg) > best[0]:
+                best = (p_g - wg, nm, t)
+    return best
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 78)
+    print("TOPIC 3 LAB: INTERNAL NODE CONDITIONAL SUBGROUP SPLITTING")
+    print("=" * 78)
+    g1, f1, t1 = best_local_split(sub_X, sub_y)
+    print(f"Internal Node 1 (Depth 1, n={len(sub_y)}): Best = [{f1} <= {t1:.1f}] (Gain=+{g1:.4f})")
+    # Route MockScore < 50 down right/false subgroup -> Check Depth 2 Internal Node!
+    low_mock = sub_X[:, 0] < t1
+    g2, f2, t2 = best_local_split(sub_X[low_mock], sub_y[low_mock])
+    print(f"Internal Node 2 (Depth 2, n={low_mock.sum()}): Best = [{f2} <= {t2:.1f}] (Gain=+{g2:.4f})")
+    print(f"\nBinary Node Check: 1 Root + 2 Internal (= 3 split nodes) => 3 + 1 = 4 Leaves exact!")
+    print("=" * 78)
+

@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic11_files/sensitivity_and_specificity_basic_idea_lab.py?raw";
 import noteText from "./topic11_files/topic11_note.txt?raw";
 import questions from "./topic11_files/topic11_questions.js";
 
-const Topic11 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 11
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Sensitivity and specificity (basic idea)
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Sensitivity and specificity (basic idea) within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Sensitivity and specificity (basic idea)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, sensitivity and specificity (basic idea) establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Sensitivity and specificity (basic idea) Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented sensitivity and specificity (basic idea) models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed sensitivity and specificity (basic idea) pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied sensitivity and specificity (basic idea) algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered sensitivity and specificity (basic idea) classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Sensitivity and specificity (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Sensitivity and specificity (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="sensitivity_and_specificity_basic_idea_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Sensitivity and specificity (basic idea) — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Sensitivity and specificity (basic idea)"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 11 Note"
-          downloadFileName="topic11_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Sensitivity and specificity (basic idea) in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 11,
+  "title": "Sensitivity and specificity (basic idea)",
+  "badgeCategory": "Biostatistics Pair • Row-Wise Detection vs Healthy Clearance & ROC Curves",
+  "heroSummary": "Sensitivity (`TP / (TP + FN)`) and Specificity (`TN / (TN + FP)`) evaluate a classifier along the two horizontal ground-truth rows—measuring how reliably it detects Positive cases AND clears Negative controls without false alarms, forming the exact coordinate axes of ROC Curves.",
+  "kpis": [
+    {
+      "label": "Sensitivity (TPR)",
+      "value": "TP / (TP + FN)",
+      "sub": "Identical to Recall!"
+    },
+    {
+      "label": "Specificity (TNR)",
+      "value": "TN / (TN + FP)",
+      "sub": "1 − False Positive Rate"
+    },
+    {
+      "label": "ROC Axes Link",
+      "value": "Y = Sens, X = 1−Spec",
+      "sub": "Threshold trade-off curve"
+    },
+    {
+      "label": "Youden's J Cutoff",
+      "value": "max(Sens + Spec − 1)",
+      "sub": "Balanced threshold rule"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Are Sensitivity and Specificity?",
+      "body": "Sensitivity (True Positive Rate = Recall) looks exclusively inside Actual Positives (`TP / (TP+FN)`)—asking 'if sick, what chance does the test flag positive?'. Specificity (True Negative Rate) looks exclusively inside Actual Negatives (`TN / (TN+FP)`)—asking 'if healthy, what chance does it clear negative?'."
+    },
+    {
+      "heading": "Why Do Doctors Prefer Sensitivity & Specificity While Search Teams Prefer Precision & Recall?",
+      "body": "Sensitivity and Specificity are **intrinsic test properties independent of disease prevalence**, allowing a test validated in a 50/50 Kolkata hospital cohort to carry the same Sensitivity/Specificity into a 1%-prevalence Barrackpore camp (unlike Precision/PPV, which drops with prevalence!)."
+    },
+    {
+      "heading": "How Do Sensitivity and Specificity Trace the ROC Curve?",
+      "body": "Sweeping cutoff threshold `τ` traces `(FPR = 1 − Specificity)` on the horizontal X-axis against `(TPR = Sensitivity)` on the vertical Y-axis. Optimal cutoffs often maximize **Youden's J statistic (`Sensitivity + Specificity − 1`)** or target safety floors!"
+    },
+    {
+      "heading": "When Must Both Sensitivity and Specificity Be Reported Together?",
+      "body": "In medical diagnostics, biometric security (False Reject vs False Accept), industrial NDT testing, and any problem comparing threshold sensitivity across populations with differing base rates."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚪",
+      "title": "Two Separate Rooms Audit",
+      "text": "Send 100 truly sick patients into Room A -> % flagged Positive = **Sensitivity**. Send 100 truly healthy controls into Room B -> % cleared Safe = **Specificity**!"
+    },
+    {
+      "icon": "🐕",
+      "title": "Sensitive Smoke Alarm vs Specific Sniffer",
+      "text": "A hyper-sensitive alarm screams at steam too (High Sensitivity, Low Specificity). A well-calibrated detector screams ONLY on smoke while sleeping quietly during cooking!"
+    },
+    {
+      "icon": "📈",
+      "title": "Spotting Fake 100% Sensitivity via Specificity = 0%",
+      "text": "Just as Recall needs Precision, Sensitivity MUST always pair with Specificity—otherwise flagging everyone Positive prints `Sens=100%` alongside `Spec=0%`!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Metric",
+      "Row / Scope",
+      "Formula",
+      "Synonym in ML"
+    ],
+    "rows": [
+      [
+        "Sensitivity",
+        "Actual = 1 Row",
+        "TP / (TP + FN)",
+        "Recall / True Positive Rate (TPR)"
+      ],
+      [
+        "Specificity",
+        "Actual = 0 Row",
+        "TN / (TN + FP)",
+        "True Negative Rate (TNR) / Class-0 Recall"
+      ],
+      [
+        "Fall-Out (FPR)",
+        "Actual = 0 Row",
+        "FP / (TN + FP) = 1 − Spec",
+        "ROC Curve X-Axis"
+      ],
+      [
+        "Youden's J",
+        "Combined Gap",
+        "Sensitivity + Specificity − 1",
+        "2 × Balanced Accuracy − 1"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "SnNOut Rule (Clinical)",
+      "definition": "'Sensitive Negative rules Out': high Sensitivity -> negative result yields tiny FN miss chance (high NPV).",
+      "relevance": "Classic rule-out diagnostic intuition."
+    },
+    {
+      "term": "SpPIn Rule (Clinical)",
+      "definition": "'Specific Positive rules In': high Specificity -> positive result implies tiny FP noise (confirmatory).",
+      "relevance": "Used in Stage-2 specialist confirmations."
+    },
+    {
+      "term": "Youden's J Index",
+      "definition": "`Sensitivity + Specificity − 1 ∈ [−1, +1]` measuring vertical height above ROC diagonal chance line.",
+      "relevance": "Selects single balanced threshold τ cleanly."
+    },
+    {
+      "term": "Likelihood Ratio LR+",
+      "definition": "`Sensitivity / (1 − Specificity)` — Bayes multiplier when test flags Positive.",
+      "relevance": "Connects Topic 11 directly back to Bayes Theorem (Topic 0)!"
+    }
+  ],
+  "studioMode": "sensitivity",
+  "formulas": [
+    {
+      "name": "Sensitivity & Specificity",
+      "equation": "Sensitivity = TP / (TP + FN)   |   Specificity = TN / (TN + FP)",
+      "notes": "Sum of horizontal proportions inside their respective Actual class rows."
+    },
+    {
+      "name": "Balanced Accuracy Connection",
+      "equation": "Balanced Accuracy = (Sensitivity + Specificity) / 2",
+      "notes": "Unweighted midpoint of the pair!"
+    },
+    {
+      "name": "ROC Coordinate Mapping",
+      "equation": "X = 1 − Specificity = FPR   |   Y = Sensitivity = TPR",
+      "notes": "Ideal perfection corner `(0, 1)` gives Specificity = 1.0 and Sensitivity = 1.0."
+    },
+    {
+      "name": "Youden's Optimal Threshold",
+      "equation": "J(τ) = Sensitivity(τ) + Specificity(τ) − 1   ⇒   τ* = argmax_τ J(τ)",
+      "notes": "Zero J means random coin-flip diagonal."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Medical Screening Camp",
+      "title": "Two-Stage Rapid (`SnNOut`) -> ELISA (`SpPIn`)",
+      "detail": "Stage 1 uses 97%-Sensitive screening (`Sensitivity=97%, Spec=82%`) so nobody sick slips away; positives take 99%-Specific ELISA (`Spec=99%`) confirming diagnosis cleanly!"
+    },
+    {
+      "location": "Kolkata Biometric Gate (Aadhaar/Office)",
+      "title": "FRR (`1 - Sens`) vs FAR (`1 - Spec`)",
+      "detail": "Biometric engineers rename `1 − Sensitivity` as False Reject Rate (locking out true staff) and `1 − Specificity` as False Accept Rate (letting strangers unlock gates!)."
+    },
+    {
+      "location": "Jadavpur ECG Anomaly Classifier",
+      "title": "Reading Sensitivity & Specificity in `classification_report`",
+      "detail": "Without custom functions, reading row `'1'` recall gives `Sensitivity` and row `'0'` recall gives `Specificity` immediately!"
+    },
+    {
+      "location": "Ichapur Clinic Youden Sweep",
+      "title": "Selecting τ* = 0.34 Maximizing `Sens + Spec − 1`",
+      "detail": "Balanced cutoff pushed J from 0.58 (`τ=0.50`) up to 0.76 (`τ=0.34`)."
+    }
+  ],
+  "pitfalls": [
+    "Thinking Specificity equals Precision (`Specificity = TN/(TN+FP)` checks healthy patients; `Precision = TP/(TP+FP)` checks flagged alarms!).",
+    "Calling high Sensitivity + high Specificity a guarantee of high Precision on ultra-rare 0.1% diseases (recall Base-Rate Fallacy!).",
+    "Forgetting ROC X-axis plots `1 − Specificity` (FPR), NOT `Specificity` itself (so Specificity = 1 sits on the LEFT edge X = 0!).",
+    "Quoting only Sensitivity without mentioning Specificity (predict-all-Pos trap)."
+  ],
+  "bestPractices": [
+    "Always pair **Sensitivity** and **Specificity** together on medical/biometric evaluations.",
+    "Read both directly from `classification_report` (`row 1 recall` = Sensitivity, `row 0 recall` = Specificity).",
+    "Check both ROC `(Sens vs 1-Spec)` AND **PPV / Precision** whenever deploying across different prevalence clinics.",
+    "Use Youden's `J = Sens + Spec - 1` (or clinical cost weighting) rather than defaulting blindly to `τ = 0.50`."
+  ],
+  "hintPrompt": "Spot the sneaky ROC X-axis label: if a model hits **Specificity = 95%**, what number sits on the horizontal X-axis of its ROC curve (`0.95` or `0.05`)?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Diagnostic matrix (`Actual=0` has `90 TN, 10 FP`; `Actual=1` has `45 TP, 5 FN`). State `Sensitivity` and `Specificity`.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Sensitivity = 45/50 = 90.0%, Specificity = 90/100 = 90.0% (and FPR = 10.0%)"
+        },
+        {
+          "label": "B",
+          "text": "Sensitivity = 45/55 = 81.8%, Specificity = 90/95 = 94.7%"
+        },
+        {
+          "label": "C",
+          "text": "Specificity = 10/100 = 10.0%"
+        },
+        {
+          "label": "D",
+          "text": "Sensitivity = 5/50 = 10.0%"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Sensitivity = TP/(TP+FN) = 45/50 = 90%; Specificity = TN/(TN+FP) = 90/100 = 90%."
+    },
+    {
+      "id": 2,
+      "scenario": "Why do ROC Curves plot `1 − Specificity` on X rather than `Specificity` directly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Putting FPR (`1 − Spec`) on X puts perfection (`0` errors, `100%` detection) cleanly in the top-left corner `(0, 1)` starting from origin `(0, 0)`!"
+        },
+        {
+          "label": "B",
+          "text": "Specificity cannot be calculated cleanly"
+        },
+        {
+          "label": "C",
+          "text": "To make AUC always exceed 1.0"
+        },
+        {
+          "label": "D",
+          "text": "Because Precision equals 1 - Specificity"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Both axes climb from `(0, 0)` at `τ=1` up to `(1, 1)` at `τ=0`, with ideal `FPR=0, TPR=1` at `(0, 1)`."
+    }
+  ],
+  "labFileName": "sensitivity_and_specificity_basic_idea_lab.py",
+  "teacherNote": "Show Mahima how effortlessly `Specificity = recall_score(y_true, y_pred, pos_label=0)` works in Python—never waste time writing custom loops inside `GridSearchCV`!"
 };
 
-export default Topic11;
+export default function Topic11() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

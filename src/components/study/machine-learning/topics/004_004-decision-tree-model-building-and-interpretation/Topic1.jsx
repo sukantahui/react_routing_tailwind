@@ -1,299 +1,240 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtPracticeTopicShell from "../../dt-practice/DtPracticeTopicShell";
 import labCode from "./topic1_files/preparing_training_data_lab.py?raw";
 import noteText from "./topic1_files/topic1_note.txt?raw";
-import questions from "./topic1_files/topic1_questions.js";
+import { questions } from "./topic1_files/topic1_questions.js";
 
-const Topic1 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Model Building and Interpretation • Topic 1
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Preparing training data
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Preparing training data within the comprehensive framework of Decision Tree Model Building and Interpretation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Preparing training data
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Model Building and Interpretation, preparing training data establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Preparing training data Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented preparing training data models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed preparing training data pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied preparing training data algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered preparing training data classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Preparing training data
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Preparing training data
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="preparing_training_data_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Preparing training data — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Preparing training data"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 1 Note"
-          downloadFileName="topic1_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Preparing training data in Decision Tree Model Building and Interpretation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 1,
+  "title": "Preparing training data",
+  "badgeCategory": "Data Engineering • Missing Values, Categoricals & Leakage Guards",
+  "heroSummary": "Decision Trees spare us Z-score scaling, yet clean Data Preparation remains decisive: stripping IDs & future leaks, safely encoding nominal categories (`One-Hot`) vs ordered ranks (`Ordinal`), handling sentinel `-1` codes & `NaN`s, and preserving strict train-only statistics.",
+  "kpis": [
+    {
+      "label": "Feature Scaling",
+      "value": "Skip StandardScaler",
+      "sub": "Preserve human ₹ / Age units"
+    },
+    {
+      "label": "Nominal Text",
+      "value": "OneHotEncoder",
+      "sub": "Never fake 0 < 1 < 2 rank!"
+    },
+    {
+      "label": "Missing Values",
+      "value": "SimpleImputer(Train)",
+      "sub": "Or native sklearn >=1.3"
+    },
+    {
+      "label": "Cardinal Sins",
+      "value": "Zero IDs / Future Leaks",
+      "sub": "Drop RollNo & post-targets"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Needs Cleaning Specifically Before Fitting Decision Trees?",
+      "body": "Four essentials: (1) Strip non-predictive IDs (`RollNo, Phone`), (2) Eliminate future target leakage (`FinalScore` predicting `Pass`), (3) Convert string categories safely (`OneHotEncoder` for unordered cities/jobs; `OrdinalEncoder` strictly for ordered `Low < Med < High`), and (4) Fix sentinel values (`CIBIL = -1` / `Age = 999`) + missing `NaN`s!"
+    },
+    {
+      "heading": "Why Is Blind `LabelEncoder` / Arbitrary `{0, 1, 2}` Integer Coding Harmful on Unordered Strings in CART?",
+      "body": "Coding `City: {Barrackpore: 0, Howrah: 1, Kolkata: 2}` forces binary CART `City <= 0.5` or `City <= 1.5`, making it IMPOSSIBLE to group `{Barrackpore, Kolkata}` (`0` & `2`) together against `Howrah` (`1`) in 1 split! `OneHotEncoder` empowers isolating ANY subset cleanly!"
+    },
+    {
+      "heading": "How Should Sentinel Missing Placeholders (`-1`, `-999`, `9999`) Be Handled?",
+      "body": "Putting `-1` (`No Credit History`) inside numeric `CIBIL (300..900)` mixes fresh youth straight into sub-prime defaulters (`<= 692`)! Replace sentinels with `np.nan`, add an explicit binary `Missing_Flag = 1`, and impute cleanly!"
+    },
+    {
+      "heading": "When SHOULD You Actually Transform Continuous Features for Trees?",
+      "body": "NOT via scaling—instead via **domain ratios & differences** (`EMI / MonthlyIncome`, `SpendPerVisit = Spend / Visits`) which convert diagonal linear interactions into single orthogonal splits!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚦",
+      "title": "Fake Alphabetical Numbers (`0 < 1 < 2` Trap)",
+      "text": "Numbering `[Apple=0, Mango=1, Banana=2]` tricks numeric thresholds into slicing `'before Mango'`—useless alphabetical geometry unless One-Hot separated!"
+    },
+    {
+      "icon": "🚩",
+      "title": "Missingness Flag (`Has_History`) Saves `-1` Collisions",
+      "text": "Replacing `CIBIL = -1` with `[Has_CIBIL = 0, CIBIL = train_median]` cleanly isolates new-to-credit youth at Depth 0/1 without corrupting numeric scores!"
+    },
+    {
+      "icon": "📐",
+      "title": "Ratio Engineering Builds Shortcuts Across Stairs",
+      "text": "Giving `DTI = EMI / Income` directly saves CART 5 zig-zag staircase splits trying to trace `EMI <= 0.4 * Income` diagonally!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Column Type",
+      "Wrong Prep Approach",
+      "Correct CART Prep Approach"
+    ],
+    "rows": [
+      [
+        "Nominal Strings (`City`)",
+        "Map blindly `{0, 1, 2}` via `Ordinal/LabelEncoder`",
+        "`OneHotEncoder(handle_unknown='ignore')` (unless true natural order!)"
+      ],
+      [
+        "True Ordinal (`Low, Med, High`)",
+        "Forget rank order -> inflate dimensionality",
+        "`OrdinalEncoder(categories=[['Low','Med','High']])` preserves crisp order cleanly!"
+      ],
+      [
+        "Numeric INR / Age",
+        "Blindly apply `StandardScaler()` losing readable labels",
+        "Keep native INR/Years! (`Engineer domain ratios like EMI/Income instead`)"
+      ],
+      [
+        "Sentinels (`-1` for missing)",
+        "Leave `-1` untouched inside `CreditScore`",
+        "Convert `-1 -> np.nan` + `MissingIndicator` + `SimpleImputer` on train!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Ordinal vs Nominal Trap",
+      "definition": "Ordering naturally rank-free labels (`Kolkata=2 > Howrah=1 > Bkp=0`) creates artificial numeric adjacency inside CART `<= t` cuts.",
+      "relevance": "One-hot unlocks arbitrary subset splits in sklearn."
+    },
+    {
+      "term": "Missingness Indicator (`MissingIndicator`)",
+      "definition": "Explicit `0/1` binary column recording whether a value was missing BEFORE imputing median.",
+      "relevance": "Crucial whenever missingness ITSELF carries strong signal (`e.g. skipped optional income check!`)."
+    },
+    {
+      "term": "Sentinel Poisoning",
+      "definition": "Legacy database codes like `999` or `-1` pretending to be genuine numbers while actually encoding `'N/A'`.",
+      "relevance": "Always audit `.describe()` min/max & histograms before fitting!"
+    },
+    {
+      "term": "High-Cardinality Sparsity",
+      "definition": "One-hot encoding `2,000` raw PinCodes explodes `2,000` ultra-sparse flags; group rare tails into `'Other'` or target-encode carefully via CV.",
+      "relevance": "Prevents wide slow sparse overfitting."
+    }
+  ],
+  "studioMode": "pipeline",
+  "formulas": [
+    {
+      "name": "Safe Sentinel + Impute Decomposition",
+      "equation": "Raw x = -1  ⇒  [ Is_Missing = 1,  x_clean = median_train ]",
+      "notes": "Lets CART split Missingness cleanly first, while numeric thresholds stay pure!"
+    },
+    {
+      "name": "Oblique Ratio Compression",
+      "equation": "Feature_ratio = Loan_EMI / MonthlyIncome_INR   (replaces diagonal staircase!)",
+      "notes": "Dramatically reduces shallow tree bias on ratio laws."
+    },
+    {
+      "name": "Ordinal Encoding Preservation",
+      "equation": "{'Basic': 0, 'Standard': 1, 'Premium': 2}  ⇒  allows single split Grade <= 0.5 vs <= 1.5",
+      "notes": "Saves splits cleanly when strict natural ordering genuinely holds."
+    },
+    {
+      "name": "Cardinality Grouping Rule",
+      "equation": "Keep Top-K categories + map count < threshold -> 'Rare_Other'",
+      "notes": "Caps One-Hot blowup cleanly."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Cooperative Bank",
+      "title": "Curing `-1` Sentinel Destruction on Fresh Graduates",
+      "detail": "`CIBIL = -1` silently pushed 180 debt-free college toppers straight into high-default `< 650` rejections! Adding `Has_Credit_History` flag + median fill fixed recall immediately."
+    },
+    {
+      "location": "Kolkata Apparel Multi-Branch",
+      "title": "Why True Ordinal `{S, M, L, XL}` Beat One-Hot cleanly",
+      "detail": "Preserving true ordered sizes `{0,1,2,3}` allowed `Size <= 1.5` (`S/M` vs `L/XL`) in just 1 split instead of 4 redundant flags."
+    },
+    {
+      "location": "Shyamnagar Retail Fraud Desk",
+      "title": "Missingness Itself Was Strongest Predictor!",
+      "detail": "`Missing_Phone_Verified == 1` won Depth 1 (`92%` fraud correlation!)—pure median imputation WITHOUT a missing flag would have buried that signal silently!"
+    },
+    {
+      "location": "Diagonal Profit Feature Win",
+      "title": "Adding `GrossProfit = Price - Cost` Cut Depth From 7 to 2",
+      "detail": "Allowed shallow Depth-2 Margin rule instead of jagged 2D Price-vs-Cost stairs."
+    }
+  ],
+  "pitfalls": [
+    "Using `LabelEncoder()` on nominal feature columns `X` (`LabelEncoder` is meant ONLY for 1D targets `y`; use `OneHotEncoder` or `OrdinalEncoder` on `X`!).",
+    "Running `SimpleImputer` without `add_indicator=True` when missingness itself signals risk (`e.g. blank Tax ID`).",
+    "Forgetting `handle_unknown='ignore'` inside `OneHotEncoder` cleanly.",
+    "Dropping duplicate/correlated features lazily without realizing `50/50` split ties scramble importance reports."
+  ],
+  "bestPractices": [
+    "Always inspect `df.describe()` & `df.isna().sum()` first to spot hidden `-1 / 999` sentinels and missing rates.",
+    "Keep continuous INR/Years unscaled; reserve `OrdinalEncoder` strictly for truly ordered concepts (`Small < Med < Large`).",
+    "Enable `SimpleImputer(strategy='median', add_indicator=True)` when `NaN` carries domain meaning!",
+    "Engineer clean ratios (`Spend / Visits`, `EMI / Income`) to fix diagonal staircase boundaries in shallow trees."
+  ],
+  "hintPrompt": "Check why `Preparing Training Data` for Decision Trees cares way more about **Encoding + Sentinels + Ratios** than `StandardScaler`—remember trees stay blind to numeric multipliers while collapsing catastrophically on wrong `-1` sentinels!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Database extracts store `'No Credit History'` numerically inside `CIBIL` as **`-1`** (`alongside valid scores 300..900`). What fails if fed straight into `DecisionTreeClassifier`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`-1` sits artificially below bad default scores (`300..550`), lumping debt-free youths inside worst sub-prime rejection branches (`convert -1 to NaN + MissingIndicator!`)!"
+        },
+        {
+          "label": "B",
+          "text": "`DecisionTreeClassifier` rejects negative numbers automatically"
+        },
+        {
+          "label": "C",
+          "text": "`StandardScaler` fixes `-1` automatically"
+        },
+        {
+          "label": "D",
+          "text": "CART puts `-1` into its own pure Root leaf cleanly regardless"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Sentinel integers distort ordered threshold comparisons; separate missingness cleanly as its own flag!"
+    },
+    {
+      "id": 2,
+      "scenario": "You have unordered `PaymentMode ∈ {'UPI', 'Card', 'Cash'}`. Coding them `{0, 1, 2}` vs One-Hot `[3 cols]` hurts CART how?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Integer `{0, 1, 2}` prevents isolating `Card (1)` vs `{UPI (0), Cash (2)}` cleanly in ONE binary cut (`requires 2 cuts around 0.5 & 1.5!`); One-Hot isolates ANY mode in 1 cut!"
+        },
+        {
+          "label": "B",
+          "text": "Integer `{0, 1, 2}` crashes `sklearn` syntax"
+        },
+        {
+          "label": "C",
+          "text": "One-Hot lowers training speed 100x"
+        },
+        {
+          "label": "D",
+          "text": "Trees require `StandardScaler` on integers"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Nominal sets shouldn't invent fake intermediate numeric betweenness."
+    }
+  ],
+  "labFileName": "preparing_training_data_lab.py"
 };
 
-export default Topic1;
+export default function Topic1() {
+  return (
+    <DtPracticeTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

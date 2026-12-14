@@ -1,77 +1,43 @@
 """
 =============================================================================
-TOPIC 10: WITHIN-CLUSTER VARIATION
+TOPIC 10: WITHIN-CLUSTER VARIATION (WCSS / INERTIA, BCSS & EXPLAINED %)
 Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Within-cluster variation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
 import math
-import random
-from typing import List, Tuple, Dict, Any
 
-class Topic10LabEngine:
-    """
-    Simulation engine for Within-cluster variation in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Within-cluster variation",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def wcss_audit(clusters: list[list[tuple[float, float]]]):
+    all_pts = [p for c in clusters for p in c]
+    n = len(all_pts)
+    gx = sum(x for x, _ in all_pts) / n
+    gy = sum(y for _, y in all_pts) / n
+    tss = sum((x - gx) ** 2 + (y - gy) ** 2 for x, y in all_pts)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 10)")
-    print("WITHIN-CLUSTER VARIATION")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic10LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+    wcss, bcss = 0.0, 0.0
+    print("Per-Cluster Variation Breakdown:")
+    for idx, c in enumerate(clusters):
+        m = len(c)
+        cx = sum(x for x, _ in c) / m
+        cy = sum(y for _, y in c) / m
+        sse_k = sum((x - cx) ** 2 + (y - cy) ** 2 for x, y in c)
+        wcss += sse_k
+        bcss += m * ((cx - gx) ** 2 + (cy - gy) ** 2)
+        rms_k = math.sqrt(sse_k / m)
+        print(f"  Cluster {idx} (n={m}): Centroid=({cx:.2f}, {cy:.2f}) | SSE_k={sse_k:6.2f} | RMS Radius={rms_k:.2f}")
+
+    explained = (bcss / tss) * 100
+    print(f"\nTotal TSS={tss:.2f} | WCSS={wcss:.2f} | BCSS={bcss:.2f} | Variance Explained={explained:.1f}% | Global RMS={math.sqrt(wcss/n):.2f}")
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    c0 = [(1.0, 1.5), (1.5, 2.0), (2.0, 1.0), (1.2, 1.8)]
+    c1 = [(5.0, 7.5), (5.5, 8.0), (6.0, 7.0), (5.2, 8.2)]
+    c2 = [(8.5, 2.0), (9.0, 2.5), (8.2, 1.5), (8.8, 2.2)]
+    print("=" * 84)
+    print("TOPIC 10 LAB: WITHIN-CLUSTER VARIATION (SSE_k, INERTIA, BCSS & VARIANCE %)")
+    print("=" * 84)
+    wcss_audit([c0, c1, c2])
+    print("=" * 84)
+

@@ -1,299 +1,256 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import NbTopicShell from "../../nb/NbTopicShell";
 import labCode from "./topic0_files/bayes_theorem_lab.py?raw";
 import noteText from "./topic0_files/topic0_note.txt?raw";
 import questions from "./topic0_files/topic0_questions.js";
 
-const Topic0 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Naive Bayes Classifier • Topic 0
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Bayes theorem
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Bayes theorem within the comprehensive framework of Naive Bayes Classifier. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Bayes theorem
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Naive Bayes Classifier, bayes theorem establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Bayes theorem Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented bayes theorem models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed bayes theorem pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied bayes theorem algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered bayes theorem classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Bayes theorem
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Bayes theorem
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="bayes_theorem_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Bayes theorem — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Bayes theorem"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 0 Note"
-          downloadFileName="topic0_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Bayes theorem in Naive Bayes Classifier is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 0,
+  "title": "Bayes theorem",
+  "badgeCategory": "Foundations • Inverse Probability & Belief Updating",
+  "heroSummary": "Bayes' Theorem is the probabilistic backbone of Naive Bayes classification: it reverses conditional direction from 'how likely is this symptom/word given class C?' to 'what is the probability of class C given the observed evidence E?'.",
+  "kpis": [
+    {
+      "label": "Core Equation",
+      "value": "P(H|E) = P(E|H)P(H)/P(E)",
+      "sub": "Thomas Bayes (1763)"
+    },
+    {
+      "label": "Belief Update",
+      "value": "Prior → Posterior",
+      "sub": "Data updates base expectation"
+    },
+    {
+      "label": "Classification Role",
+      "value": "Generative Inversion",
+      "sub": "Flips P(X|Y) into P(Y|X)"
+    },
+    {
+      "label": "Key Trap Avoided",
+      "value": "Base-Rate Fallacy",
+      "sub": "Never ignore rare priors"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Bayes' Theorem?",
+      "body": "Bayes' Theorem expresses the conditional probability of hypothesis H given evidence E using four quantities: Prior P(H), Likelihood P(E|H), Complement Prior P(¬H), and False-Alarm Rate P(E|¬H) combined inside Marginal Evidence P(E)."
+    },
+    {
+      "heading": "Why Do Classifiers Need Bayes' Theorem?",
+      "body": "Measuring P(word='lottery' | Spam) directly from archived spam emails is effortless, whereas P(Spam | unseen email) is what a mailbox filter actually needs. Bayes' theorem bridges that gap rigorously without guesswork."
+    },
+    {
+      "heading": "How Does Bayesian Updating Work?",
+      "body": "Start with initial domain belief P(H). Multiply by the likelihood P(E|H) measuring how well hypothesis H explains observed data E. Finally normalize across all competing hypotheses so posteriors sum cleanly to 1.000."
+    },
+    {
+      "heading": "When Is Exact Bayes Applied?",
+      "body": "Apply exact Bayes on single-evidence medical screening, fraud alert verification, forensic odds updating, and as the core rule driving every Naive Bayes classifier across multi-feature datasets."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🩺",
+      "title": "Hospital Rapid Test in Barrackpore",
+      "text": "A positive rapid test alone doesn't mean 95% probability of illness if the infection itself is rare (1%). Bayes balances test accuracy against population base rate."
+    },
+    {
+      "icon": "🔍",
+      "title": "Detective Shifting Suspect Odds",
+      "text": "Before seeing fingerprints, every suspect starts with a prior likelihood. Matching shoe size doubles one suspect's score relative to innocent suspects."
+    },
+    {
+      "icon": "⚖️",
+      "title": "Competing Scales of Evidence",
+      "text": "Posterior equals how much total area belongs to H∩E divided by ALL ways evidence E could have occurred (true hits + false alarms)."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Term",
+      "Mathematical Symbol",
+      "Meaning in Practice",
+      "Range"
+    ],
+    "rows": [
+      [
+        "Prior",
+        "P(H)",
+        "Initial belief before observing new evidence E",
+        "[0, 1]"
+      ],
+      [
+        "Likelihood",
+        "P(E | H)",
+        "Probability of seeing E assuming hypothesis H is true",
+        "[0, 1]"
+      ],
+      [
+        "Marginal Evidence",
+        "P(E)",
+        "Total probability of E across all classes: Σ P(E|C_k)P(C_k)",
+        "(0, 1]"
+      ],
+      [
+        "Posterior",
+        "P(H | E)",
+        "Updated probability of H after observing E",
+        "[0, 1]"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Prior Probability P(H)",
+      "definition": "Baseline prevalence or initial belief before observing any feature values.",
+      "relevance": "Anchors classification when evidence is noisy or scarce."
+    },
+    {
+      "term": "Likelihood P(E|H)",
+      "definition": "Conditional probability of observing evidence E under hypothesis H (not a probability distribution over H).",
+      "relevance": "Quantifies how diagnostic a feature or test result is."
+    },
+    {
+      "term": "Evidence / Normalizer P(E)",
+      "definition": "Total probability of observing E across every possible mutually exclusive hypothesis.",
+      "relevance": "Guarantees posteriors across classes sum strictly to 1."
+    },
+    {
+      "term": "Posterior P(H|E)",
+      "definition": "Final calibrated probability of hypothesis H conditioned on observed data E.",
+      "relevance": "Directly drives classification decisions and threshold tuning."
+    },
+    {
+      "term": "Law of Total Probability",
+      "definition": "Decomposition P(E) = P(E|H)P(H) + P(E|¬H)P(¬H).",
+      "relevance": "Computes exact denominator of Bayes' Theorem."
+    },
+    {
+      "term": "Base-Rate Fallacy",
+      "definition": "Mistaking high sensitivity P(+|Disease) for high posterior P(Disease|+) while ignoring rare prevalence P(Disease).",
+      "relevance": "Explains why rare-event classifiers trigger many false alarms."
+    }
+  ],
+  "studioMode": "bayes",
+  "formulas": [
+    {
+      "name": "Bayes' Theorem (Two-Class Form)",
+      "equation": "P(H | E) = [ P(E | H) · P(H) ] / [ P(E | H)P(H) + P(E | ¬H)P(¬H) ]",
+      "notes": "Denominator applies the Law of Total Probability so true hits divide by true hits plus false alarms."
+    },
+    {
+      "name": "Multi-Class Bayes Rule (K Classes)",
+      "equation": "P(C_k | x) = P(x | C_k) P(C_k) / Σ_{j=1..K} P(x | C_j) P(C_j)",
+      "notes": "During argmax class selection, the shared denominator P(x) cancels across all classes C_k."
+    },
+    {
+      "name": "Bayes Odds Form (Posterior Odds = Prior Odds × LR)",
+      "equation": "P(H|E)/P(¬H|E) = [ P(H)/P(¬H) ] × [ P(E|H)/P(E|¬H) ]",
+      "notes": "Shows cleanly how each piece of evidence multiplies odds by the Likelihood Ratio LR."
+    },
+    {
+      "name": "MAP Decision Rule",
+      "equation": "ŷ = argmax_k  P(x | C_k) · P(C_k)",
+      "notes": "Maximum A Posteriori rule chooses the class maximizing numerator alone when exact probabilities aren't required."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Diagnostic Centre",
+      "title": "Dengue NS1 Screening Base-Rate Correction",
+      "detail": "In off-season winter (1% prevalence), a 95% sensitive / 5% false-positive kit yields only P(Dengue|+) ≈ 16.1% rather than 95%. Sukanta Hui demonstrates how repeating confirmatory tests raises posterior above 78%."
+    },
+    {
+      "location": "Kolkata FinTech UPI Desk",
+      "title": "Midnight Transaction Fraud Alerting",
+      "detail": "When 0.2% of UPI payments are fraudulent, an anomalous ₹45,000 late-night swipe triggers Bayesian odds updating before blocking Abhronila's card."
+    },
+    {
+      "location": "Chandan Pukur Library Portal",
+      "title": "Automated Tag Suggestion for Study Notes",
+      "detail": "Using prior subject ratios alongside keyword likelihoods lets small student portals classify PDFs between Python, SQL, and ML instantly."
+    },
+    {
+      "location": "Jadavpur University Exam Cell",
+      "title": "Optical Mark Sheet Anomaly Flagging",
+      "detail": "Prior failure rate combined with ink smudge likelihood predicts scanner misreads vs genuine blank responses."
+    }
+  ],
+  "pitfalls": [
+    "Equating P(A|B) with P(B|A) — sensitivity (95% positive given sick) is NOT probability of sickness given positive!",
+    "Forgetting the denominator P(E) and reporting unnormalized numerators above 1.0 as calibrated probabilities.",
+    "Dropping rare class priors by forcing 50/50 assumptions on 1%-prevalence fraud or cancer screens.",
+    "Dividing by P(E) = 0 when impossible or mutually inconsistent conditions yield zero support."
+  ],
+  "bestPractices": [
+    "Always write out the four-number contingency budget (TP, FN, FP, TN on 1,000 cases) before computing P(H|E).",
+    "Verify Σ_k P(C_k | E) = 1.000 after normalizing any multi-class posterior output.",
+    "Keep competing priors realistic to deployment traffic rather than artificially balanced lab datasets.",
+    "Switch from raw products to log-odds addition whenever chaining multiple evidence tests sequentially."
+  ],
+  "hintPrompt": "Why does a test that is 99% accurate on both sick and healthy patients still produce mostly false alarms when screening a 1-in-10,000 rare condition?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "In Ichapur, 2% of emails are phishing (P(H)=0.02). A detector flags 90% of phishing emails (P(E|H)=0.90) and 5% of legitimate emails (P(E|¬H)=0.05). What is P(Phishing | Flagged)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "About 26.9% (0.018 / (0.018 + 0.049))"
+        },
+        {
+          "label": "B",
+          "text": "90.0% because sensitivity is 0.90"
+        },
+        {
+          "label": "C",
+          "text": "95.0% because false alarm rate is 5%"
+        },
+        {
+          "label": "D",
+          "text": "2.0% regardless of the flag"
+        }
+      ],
+      "correct": "A",
+      "explanation": "TP = 0.02 × 0.90 = 0.018; FP = 0.98 × 0.05 = 0.049; Posterior = 0.018 / 0.067 ≈ 26.87%."
+    },
+    {
+      "id": 2,
+      "scenario": "When finding only the winning predicted class ŷ = argmax_k P(C_k | x), can we omit dividing by marginal probability P(x)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Yes, P(x) is identical and positive across every candidate class C_k"
+        },
+        {
+          "label": "B",
+          "text": "No, P(x) depends on which class C_k is tested"
+        },
+        {
+          "label": "C",
+          "text": "Only when P(x) > 1"
+        },
+        {
+          "label": "D",
+          "text": "No, argmax changes direction after division"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Dividing positive numbers by the same positive scalar P(x) never alters their relative ranking."
+    }
+  ],
+  "labFileName": "bayes_theorem_lab.py",
+  "teacherNote": "Remind students in Barrackpore that reversing P(E|H) into P(H|E) is NOT symmetry—always sketch the 1,000-person frequency box before substituting formulas!"
 };
 
-export default Topic0;
+export default function Topic0() {
+  return (
+    <NbTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

@@ -20,7 +20,11 @@ const TypingTest = lazy(() => import('../components/TypingTest'));
 const AudioExtractor = lazy(() => import('../components/AudioExtractor'));
 const TypingLearn = lazy(() => import('../components/typing-app/TypingLearn'));
 const SortingVisualizer = lazy(() => import('../components/SortingVisualizer'));
+const PancakeSortVisualizer = lazy(() => import('../components/PancakeSortVisualizer'));
+const TowerOfHanoiVisualizer = lazy(() => import('../components/TowerOfHanoiVisualizer'));
+const GraphAlgorithmVisualizer = lazy(() => import('../components/GraphAlgorithmVisualizer'));
 const BigOCalculator = lazy(() => import('../components/BigOCalculator'));
+const TimeComplexityCalculator = lazy(() => import('../components/TimeComplexityCalculator'));
 const JsonFormatter = lazy(() => import('../components/JsonFormatter'));
 const ImageCompressor = lazy(() => import('../components/ImageCompressor'));
 const ScreenRecorder = lazy(() => import('../components/ScreenRecorder'));
@@ -151,7 +155,11 @@ const ROUTES = {
   TYPING_LEARN: '/tools/typing-learn',
   AUDIO_EXTRACT: '/tools/audioextract',
   SORTING_VISUALIZER: '/tools/sorting-visualizer',
+  PANCAKE_SORT_VISUALIZER: '/tools/pancake-sort',
+  TOWER_OF_HANOI: '/tools/tower-of-hanoi',
+  GRAPH_ALGORITHM_VISUALIZER: '/tools/graph-algorithm-visualizer',
   BIG_O_CALCULATOR: '/tools/big-o-calculator',
+  TIME_COMPLEXITY_CALCULATOR: '/tools/time-complexity-calculator',
   JSON_FORMATTER: '/tools/json-formatter',
   IMAGE_COMPRESSOR: '/tools/image-compressor',
   SCREEN_RECORDER: '/tools/screen-recorder',
@@ -702,7 +710,15 @@ export default function AppRoutes() {
         <Route path={ROUTES.TYPING_LEARN} element={<TypingLearn />} />
         <Route path={ROUTES.AUDIO_EXTRACT} element={<AudioExtractor />} />
         <Route path={ROUTES.SORTING_VISUALIZER} element={<SortingVisualizer />} />
+        <Route path={ROUTES.PANCAKE_SORT_VISUALIZER} element={<PancakeSortVisualizer />} />
+        <Route path="/tools/pancake-sorting" element={<PancakeSortVisualizer />} />
+        <Route path={ROUTES.TOWER_OF_HANOI} element={<TowerOfHanoiVisualizer />} />
+        <Route path="/tools/hanoi" element={<TowerOfHanoiVisualizer />} />
+        <Route path={ROUTES.GRAPH_ALGORITHM_VISUALIZER} element={<GraphAlgorithmVisualizer />} />
+        <Route path="/tools/graph-algorithms" element={<GraphAlgorithmVisualizer />} />
         <Route path={ROUTES.BIG_O_CALCULATOR} element={<BigOCalculator />} />
+        <Route path={ROUTES.TIME_COMPLEXITY_CALCULATOR} element={<TimeComplexityCalculator />} />
+        <Route path="/tools/complexity-calculator" element={<TimeComplexityCalculator />} />
         <Route path={ROUTES.JSON_FORMATTER} element={<JsonFormatter />} />
         <Route path={ROUTES.IMAGE_COMPRESSOR} element={<ImageCompressor />} />
         <Route path="/tools/image-compress" element={<ImageCompressor />} />

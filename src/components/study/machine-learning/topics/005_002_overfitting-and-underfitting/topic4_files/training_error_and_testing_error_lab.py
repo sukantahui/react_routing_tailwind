@@ -1,77 +1,25 @@
-"""
-=============================================================================
-TOPIC 4: TRAINING ERROR AND TESTING ERROR
-Module: Overfitting and Underfitting (Slug: 005_002_overfitting-and-underfitting)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Training error and testing error.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 4 Lab: Demonstrating Learning Curve (Error vs Sample Size N) + Optimism Formula
+rng = np.random.default_rng(404)
+N_pool = 800
+p = 15  # Fixed 15-feature linear model with true noise sigma = 1.0
+true_w = np.array([2.0, -1.5, 1.0] + [0.0] * 12)  # Only 3 features active, 12 noise cols!
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X_all = rng.normal(0, 1, size=(N_pool, p))
+y_all = X_all @ true_w + rng.normal(0, 1.0, N_pool)
 
-class Topic4LabEngine:
-    """
-    Simulation engine for Training error and testing error in Overfitting and Underfitting.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Training error and testing error",
-            "module": "Overfitting and Underfitting",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("TRAINING ERROR AND TESTING ERROR")
-    print("Module: Overfitting and Underfitting")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+X_te, y_te = X_all[600:], y_all[600:]  # Sealed 200 test points
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 4 LAB: LEARNING CURVE — WATCH TRAIN MSE RISE & TEST MSE FALL AS N GROWS!")
+    print("=" * 84)
+    for n_tr in [20, 40, 80, 160, 320, 600]:
+        X_sub, y_sub = X_all[:n_tr], y_all[:n_tr]
+        w_hat, *_ = np.linalg.lstsq(X_sub, y_sub, rcond=None)
+        tr_mse = float(np.mean((y_sub - X_sub @ w_hat) ** 2))
+        te_mse = float(np.mean((y_te  - X_te  @ w_hat) ** 2))
+        efron_est = 2.0 * (p / n_tr) * 1.0  # Expected optimism 2*(df/N)*sigma^2
+        print(f"N_train = {n_tr:3d} | Train MSE: {tr_mse:6.3f} | Test MSE: {te_mse:6.3f} | Obs Gap: {te_mse-tr_mse:+6.3f} (Theory ~{efron_est:5.3f})")
+    print("=" * 84)

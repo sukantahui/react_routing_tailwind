@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic4_files/true_negative_lab.py?raw";
 import noteText from "./topic4_files/topic4_note.txt?raw";
 import questions from "./topic4_files/topic4_questions.js";
 
-const Topic4 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 4
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            True Negative
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore True Negative within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: True Negative
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, true negative establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive True Negative Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented true negative models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed true negative pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied true negative algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered true negative classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for True Negative
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for True Negative
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="true_negative_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="True Negative — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="True Negative"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 4 Note"
-          downloadFileName="topic4_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering True Negative in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 4,
+  "title": "True Negative",
+  "badgeCategory": "Matrix Quadrant 2 • Correct Rejection & Specificity Anchor",
+  "heroSummary": "A True Negative (TN) occurs when the ground-truth condition is absent (`Actual = 0`) AND the model correctly predicts Negative (`Predicted = 0`). While TN protects users from unnecessary alarms and powers Specificity, huge TN counts in imbalanced data often inflate Accuracy deceptively.",
+  "kpis": [
+    {
+      "label": "Condition",
+      "value": "Actual=0 & Pred=0",
+      "sub": "Correct negative clearance"
+    },
+    {
+      "label": "Sklearn Position",
+      "value": "cm[0, 0]",
+      "sub": "Top-left `[0,1]` matrix"
+    },
+    {
+      "label": "Metric Driven",
+      "value": "Specificity = TN/(TN+FP)",
+      "sub": "True Negative Rate (TNR)"
+    },
+    {
+      "label": "Caution Note",
+      "value": "Precision/F1 Ignore TN",
+      "sub": "Imbalance shield"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is a True Negative (TN)?",
+      "body": "TN counts every observation lacking the target event (`Actual = 0`) that the classifier cleanly leaves unflagged (`Predicted = 0`)—such as healthy patients cleared at screening, legitimate UPI payments approved seamlessly, or normal emails arriving in Inbox."
+    },
+    {
+      "heading": "Why Do Precision, Recall & F1 Intentionally Ignore TN?",
+      "body": "When 99.5% of internet traffic is benign Ham or safe UPI clicks, millions of easy True Negatives swamp Accuracy! Precision, Recall, and F1 intentionally exclude TN so massive negative background volume cannot mask failure to detect rare Positives!"
+    },
+    {
+      "heading": "How Does TN Power Specificity & NPV?",
+      "body": "Specificity (`TN / (TN + FP)`) evaluates what fraction of truly negative records avoid false alarms. Negative Predictive Value (`NPV = TN / (TN + FN)`) evaluates trust when a test clears a patient as 'Healthy'."
+    },
+    {
+      "heading": "When Is True Negative Accuracy Mission-Critical?",
+      "body": "In medical discharge clearance (`NPV` must approach 99.9% so sick people aren't sent home), airport baggage clearance, and customer UX where blocking legitimate ₹10,000 UPI buyers (`FP`) drives customers away!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🏡",
+      "title": "Peaceful Night, Quiet Burglar Alarm",
+      "text": "Zero intruders entered the Chandan Pukur home AND the security system stayed peacefully silent—a smooth True Negative!"
+    },
+    {
+      "icon": "🌊",
+      "title": "Ocean Volume Hiding Missing Needles",
+      "text": "Having 99,000 True Negatives out of 100,000 harmless clicks looks flashy in Accuracy (99%), yet tells you NOTHING about whether the 1,000 needles were found—which is why F1 omits TN!"
+    },
+    {
+      "icon": "🛫",
+      "title": "Green Fast-Track Gate Clearance",
+      "text": "High Specificity (`TN/(TN+FP)`) keeps normal honest shoppers gliding smoothly through UPI checkout with zero awkward OTP freezes."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Metric",
+      "Uses TN?",
+      "Formula",
+      "Behavior Under 99% Negative Skew"
+    ],
+    "rows": [
+      [
+        "Accuracy",
+        "YES (Numerator & Denom)",
+        "(TP + TN) / N",
+        "Inflated artificially toward 99%!"
+      ],
+      [
+        "Specificity (TNR)",
+        "YES (Numerator & Denom)",
+        "TN / (TN + FP)",
+        "Measures false-alarm control on negatives cleanly"
+      ],
+      [
+        "NPV",
+        "YES (Numerator & Denom)",
+        "TN / (TN + FN)",
+        "Tracks safety of negative clearances"
+      ],
+      [
+        "Precision / Recall / F1",
+        "NO (Completely omitted!)",
+        "All built strictly from TP, FP, FN",
+        "Immune to TN ocean flooding!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "True Negative Rate (Specificity)",
+      "definition": "`TN / (TN + FP)` — fraction of actual negative instances cleared accurately.",
+      "relevance": "Equals `1 − False Positive Rate`."
+    },
+    {
+      "term": "Negative Predictive Value (NPV)",
+      "definition": "`TN / (TN + FN)` — probability that a `Predicted = 0` clearance is truly safe.",
+      "relevance": "Critical clinical safety check before sending screened patients home."
+    },
+    {
+      "term": "TN Inflation Bias",
+      "definition": "Distortion caused when vast TN background volume drives Accuracy upward regardless of positive performance.",
+      "relevance": "Motivated wide adoption of F1 and PR-AUC over Accuracy."
+    },
+    {
+      "term": "Conservative Rejection",
+      "definition": "Model tendency to predict Negative frequently (raising TN & FN simultaneously).",
+      "relevance": "Occurs when decision threshold τ sits high."
+    }
+  ],
+  "studioMode": "confusion",
+  "formulas": [
+    {
+      "name": "Counting Formula",
+      "equation": "TN = Σ_{i=1..N} I(y_true[i] == 0  AND  y_pred[i] == 0)",
+      "notes": "In Python/NumPy: `np.sum((y_true == 0) & (y_pred == 0))`."
+    },
+    {
+      "name": "Specificity (True Negative Rate)",
+      "equation": "TNR = TN / (TN + FP) = 1 − FPR",
+      "notes": "Complement of False Positive Rate along Actual=0 row."
+    },
+    {
+      "name": "Negative Predictive Value (NPV)",
+      "equation": "NPV = TN / (TN + FN)",
+      "notes": "Companion ratio to Precision (PPV) for the Negative column."
+    },
+    {
+      "name": "Negative Conservation Law",
+      "equation": "TN + FP = Actual_Negatives (Constant across all models on fixed test set)",
+      "notes": "Reducing 1 False Positive converts directly into +1 True Negative!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata E-Commerce Checkout",
+      "title": "Customer Friction From Dropping Specificity",
+      "detail": "Tightening fraud rules cut TN from 9,850 to 9,100 (`FP` surged from 150 to 900!), locking 750 legitimate buyers out of festival checkouts—proving TN convenience matters too."
+    },
+    {
+      "location": "Barrackpore Blood Bank Screening",
+      "title": "High NPV Before Transfusion",
+      "detail": "Doctors verify NPV > 99.95% (`TN / (TN + FN)`) so cleared donor bags carry minimal FN infectious risk."
+    },
+    {
+      "location": "Ichapur Spam Inbox Reliability",
+      "title": "Why F1 Ignores 10,000 Ham Emails",
+      "detail": "Because TN stays completely outside F1, shifting a user's quiet inbox archive from 1,000 Ham to 50,000 Ham barely affects spam F1!"
+    },
+    {
+      "location": "Jadavpur Multi-Class One-vs-Rest Audit",
+      "title": "Calculating TN Per Digit Class",
+      "detail": "For Digit `'7'`, TN counts all non-7 digits correctly predicted as any non-7 digit (`TN = 890/900`)."
+    }
+  ],
+  "pitfalls": [
+    "Thinking high TN automatically means a great classifier (a broken constant-zero model maximizes TN = 100% of negatives!).",
+    "Trying to compute F1-score using TN (`F1` does NOT depend on TN at all!).",
+    "Assuming NPV matches Specificity—NPV divides by Predicted Negatives `(TN+FN)`, Specificity divides by Actual Negatives `(TN+FP)`.",
+    "Forgetting that on balanced datasets (`50/50`), TN IS vital because `Specificity` prevents false-alarm chaos."
+  ],
+  "bestPractices": [
+    "Audit TN via **Specificity (`TN/(TN+FP)`)** rather than letting raw TN bloat Accuracy.",
+    "Always pair `Sensitivity` alongside `Specificity` in medical/diagnostic evaluations.",
+    "Check `NPV` whenever negative predictions send patients home without further treatment.",
+    "Confirm `TN + FP == sum(y_true == 0)` on every matrix table."
+  ],
+  "hintPrompt": "Why can Precision, Recall, AND F1-Score stay 100% UNCHANGED even if you add 10,000 new True Negative (`TN`) records to a test dataset?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You duplicate 5,000 legitimate Ham emails cleanly classified as Ham (`TN += 5000`, zero added `FP`). Which metric changes while `Precision`, `Recall`, and `F1` remain strictly identical?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Accuracy and Specificity rise toward 100%, while Precision, Recall, and F1 ignore TN completely and stay unchanged!"
+        },
+        {
+          "label": "B",
+          "text": "Recall collapses toward 0"
+        },
+        {
+          "label": "C",
+          "text": "Precision doubles"
+        },
+        {
+          "label": "D",
+          "text": "F1 rises toward 1.0"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Precision, Recall, and F1 use strictly TP, FP, and FN—completely unaffected by extra True Negatives!"
+    },
+    {
+      "id": 2,
+      "scenario": "Among 200 healthy controls (`Actual = 0`), a test clears 184 as Healthy (`TN=184`) and raises 16 false alarms (`FP=16`). What is Specificity?",
+      "options": [
+        {
+          "label": "A",
+          "text": "184 / 200 = 92.0% (and FPR = 8.0%)"
+        },
+        {
+          "label": "B",
+          "text": "16 / 200 = 8.0%"
+        },
+        {
+          "label": "C",
+          "text": "184 / 16"
+        },
+        {
+          "label": "D",
+          "text": "Cannot know without TP"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Specificity = TN / (TN + FP) = 184 / 200 = 0.92 (92.0%)."
+    }
+  ],
+  "labFileName": "true_negative_lab.py",
+  "teacherNote": "Show Swadeep this brilliant `classification_report()` trick: Row `0`'s `recall` IS `Specificity`, and Row `0`'s `precision` IS `NPV`—zero extra code needed in live exams!"
 };
 
-export default Topic4;
+export default function Topic4() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

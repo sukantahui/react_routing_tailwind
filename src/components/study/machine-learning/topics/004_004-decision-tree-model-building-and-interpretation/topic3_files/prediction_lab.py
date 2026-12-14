@@ -1,77 +1,46 @@
-"""
-=============================================================================
-TOPIC 3: PREDICTION
-Module: Decision Tree Model Building and Interpretation (Slug: 004_004-decision-tree-model-building-and-interpretation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Prediction.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 3 Lab: Tree Inference Engine (predict, predict_proba, Custom Threshold tau & Decision Path!)
+tree = {
+    "id": 0, "feat": "CIBIL", "j": 0, "t": 695.0,
+    "l": {
+        "id": 1, "feat": "Collateral", "j": 2, "t": 0.5,
+        "l": {"id": 2, "leaf": 0, "counts": [18, 2]},   # High default risk: P(Approve)=0.10
+        "r": {"id": 3, "leaf": 1, "counts": [4, 14]},   # Secured Rescue: P(Approve)=0.778
+    },
+    "r": {
+        "id": 4, "feat": "Income_INR", "j": 1, "t": 34000.0,
+        "l": {"id": 5, "leaf": 0, "counts": [11, 4]},   # Low Income risk: P(Approve)=0.267
+        "r": {"id": 6, "leaf": 1, "counts": [2, 28]},   # Prime safe: P(Approve)=0.933
+    }
+}
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic3LabEngine:
-    """
-    Simulation engine for Prediction in Decision Tree Model Building and Interpretation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Prediction",
-            "module": "Decision Tree Model Building and Interpretation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("PREDICTION")
-    print("Module: Decision Tree Model Building and Interpretation")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def infer_one(node, row):
+    path = []
+    cur = node
+    while "leaf" not in cur:
+        go_left = row[cur["j"]] <= cur["t"]
+        op = "<=" if go_left else ">"
+        path.append(f"Node#{cur['id']}({cur['feat']} {op} {cur['t']:,.1f})")
+        cur = cur["l"] if go_left else cur["r"]
+    n0, n1 = cur["counts"]
+    p1 = n1 / (n0 + n1)
+    return cur["id"], p1, path
 
 if __name__ == "__main__":
-    run_laboratory()
+    # Inspect inference on 3 unseen applicants across default tau=0.50 vs conservative bank tau=0.80!
+    apps = [
+        ("Arjun (Prime High)",   [760, 62000, 0]),
+        ("Tuhina (Secured FD)",  [650, 40000, 1]),
+        ("Rohan (Prime LowInc)", [730, 26000, 0]),
+    ]
+    print("=" * 88)
+    print("TOPIC 3 LAB: PREDICT(), PREDICT_PROBA(), APPLY() & COST-ADJUSTED CUTOFF tau")
+    print("=" * 88)
+    for name, vec in apps:
+        leaf_id, p_app, trace = infer_one(tree, vec)
+        pred_50 = "APPROVE" if p_app >= 0.50 else "DECLINE"
+        pred_80 = "APPROVE" if p_app >= 0.80 else "DECLINE"
+        print(f"{name:22s} | Leaf={leaf_id} | P(Repay)={p_app:.3f} | tau=0.50:{pred_50:7s} | tau=0.80:{pred_80:7s}")
+        print(f"   Path: {' -> '.join(trace)}")
+    print("=" * 88)

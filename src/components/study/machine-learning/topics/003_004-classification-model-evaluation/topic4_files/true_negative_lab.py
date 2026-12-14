@@ -1,77 +1,25 @@
 """
 =============================================================================
-TOPIC 4: TRUE NEGATIVE
+TOPIC 4: TRUE NEGATIVE (TN), SPECIFICITY, NPV & PRECISION/RECALL INVARIANCE
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for True Negative.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def audit_tn_impact(label: str, tp: int, fp: int, fn: int, tn: int):
+    acc = (tp + tn) / (tp + fp + fn + tn)
+    spec = tn / (tn + fp) if (tn + fp) else 0.0
+    npv = tn / (tn + fn) if (tn + fn) else 0.0
+    prec = tp / (tp + fp)
+    rec = tp / (tp + fn)
+    f1 = 2 * prec * rec / (prec + rec)
+    print(f"  {label:<28} | Acc={acc*100:5.1f}% | Spec={spec*100:5.1f}% | NPV={npv*100:5.1f}% | F1={f1*100:5.1f}% (Prec={prec:.2f}, Rec={rec:.2f})")
 
-class Topic4LabEngine:
-    """
-    Simulation engine for True Negative in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "True Negative",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 4)")
-    print("TRUE NEGATIVE")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic4LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 88)
+    print("TOPIC 4 LAB: EFFECT OF ADDING 5,000 TRUE NEGATIVES (TN INFLATION PROOF)")
+    print("=" * 88)
+    audit_tn_impact("Balanced Test (N=100)",   tp=40, fp=10, fn=10, tn=40)
+    audit_tn_impact("Imbalanced Test (N=5100)", tp=40, fp=10, fn=10, tn=5040)
+    print("\nNotice Accuracy jumped 80.0% -> 99.6% purely from TN volume while F1 stayed 80.0%!")
+    print("=" * 88)

@@ -1,0 +1,141 @@
+// Tailored interactive graph presets demonstrating rules, edge cases & pitfalls
+
+export const GRAPH_PRESETS = {
+  unweighted_network: {
+    id: "unweighted_network",
+    name: "6-Node Network (BFS / DFS / Bipartite)",
+    isDirected: false,
+    description: "Clean undirected connected graph — ideal for Traversal & Bipartite checks.",
+    nodes: [
+      { id: "A", label: "A", x: 110, y: 120 },
+      { id: "B", label: "B", x: 260, y: 65 },
+      { id: "C", label: "C", x: 260, y: 245 },
+      { id: "D", label: "D", x: 430, y: 65 },
+      { id: "E", label: "E", x: 430, y: 245 },
+      { id: "F", label: "F", x: 580, y: 155 },
+    ],
+    edges: [
+      { id: "e1", from: "A", to: "B", weight: 1 },
+      { id: "e2", from: "A", to: "C", weight: 1 },
+      { id: "e3", from: "B", to: "D", weight: 1 },
+      { id: "e4", from: "C", to: "E", weight: 1 },
+      { id: "e5", from: "D", to: "F", weight: 1 },
+      { id: "e6", from: "E", to: "F", weight: 1 },
+    ],
+  },
+
+  weighted_roads: {
+    id: "weighted_roads",
+    name: "Weighted Highway Grid (Dijkstra / Kruskal / Prim)",
+    isDirected: false,
+    description: "Undirected weighted graph with non-negative distances (perfect for Shortest Path & MST).",
+    nodes: [
+      { id: "S", label: "S", x: 95, y: 165 },
+      { id: "A", label: "A", x: 235, y: 75 },
+      { id: "B", label: "B", x: 235, y: 255 },
+      { id: "C", label: "C", x: 420, y: 75 },
+      { id: "D", label: "D", x: 420, y: 255 },
+      { id: "T", label: "T", x: 575, y: 165 },
+    ],
+    edges: [
+      { id: "e1", from: "S", to: "A", weight: 4 },
+      { id: "e2", from: "S", to: "B", weight: 2 },
+      { id: "e3", from: "A", to: "B", weight: 1 },
+      { id: "e4", from: "A", to: "C", weight: 5 },
+      { id: "e5", from: "B", to: "C", weight: 8 },
+      { id: "e6", from: "B", to: "D", weight: 10 },
+      { id: "e7", from: "C", to: "D", weight: 2 },
+      { id: "e8", from: "C", to: "T", weight: 6 },
+      { id: "e9", from: "D", to: "T", weight: 3 },
+    ],
+  },
+
+  negative_bellman: {
+    id: "negative_bellman",
+    name: "Negative Edge Graph (Bellman-Ford vs Dijkstra)",
+    isDirected: true,
+    description: "Directed graph containing negative edge C -> B (-4). Shows why Bellman-Ford beats Dijkstra!",
+    nodes: [
+      { id: "S", label: "S", x: 95, y: 160 },
+      { id: "A", label: "A", x: 260, y: 75 },
+      { id: "B", label: "B", x: 260, y: 250 },
+      { id: "C", label: "C", x: 440, y: 75 },
+      { id: "D", label: "D", x: 440, y: 250 },
+    ],
+    edges: [
+      { id: "e1", from: "S", to: "A", weight: 6 },
+      { id: "e2", from: "S", to: "B", weight: 7 },
+      { id: "e3", from: "A", to: "C", weight: 5 },
+      { id: "e4", from: "A", to: "B", weight: 8 },
+      { id: "e5", from: "A", to: "D", weight: -4 },
+      { id: "e6", from: "C", to: "A", weight: -2 },
+      { id: "e7", from: "B", to: "C", weight: -3 },
+      { id: "e8", from: "B", to: "D", weight: 9 },
+      { id: "e9", from: "D", to: "S", weight: 2 },
+    ],
+  },
+
+  negative_cycle_trap: {
+    id: "negative_cycle_trap",
+    name: "Negative-Weight Cycle Trap",
+    isDirected: true,
+    description: "Loop A -> B -> C -> A has weight 2 + 1 - 6 = -3. Bellman-Ford catches it on Pass V!",
+    nodes: [
+      { id: "S", label: "S", x: 105, y: 165 },
+      { id: "A", label: "A", x: 270, y: 85 },
+      { id: "B", label: "B", x: 470, y: 85 },
+      { id: "C", label: "C", x: 370, y: 250 },
+    ],
+    edges: [
+      { id: "e1", from: "S", to: "A", weight: 4 },
+      { id: "e2", from: "A", to: "B", weight: 2 },
+      { id: "e3", from: "B", to: "C", weight: 1 },
+      { id: "e4", from: "C", to: "A", weight: -6 },
+    ],
+  },
+
+  course_dag: {
+    id: "course_dag",
+    name: "Course Prerequisites DAG (Topological Sort)",
+    isDirected: true,
+    description: "Acyclic directed dependency chain (A -> C -> E -> F) ideal for Kahn's In-Degree Sort.",
+    nodes: [
+      { id: "A", label: "A", x: 110, y: 95 },
+      { id: "B", label: "B", x: 110, y: 235 },
+      { id: "C", label: "C", x: 285, y: 95 },
+      { id: "D", label: "D", x: 285, y: 235 },
+      { id: "E", label: "E", x: 465, y: 95 },
+      { id: "F", label: "F", x: 565, y: 205 },
+    ],
+    edges: [
+      { id: "e1", from: "A", to: "C", weight: 1 },
+      { id: "e2", from: "A", to: "D", weight: 1 },
+      { id: "e3", from: "B", to: "D", weight: 1 },
+      { id: "e4", from: "C", to: "E", weight: 1 },
+      { id: "e5", from: "D", to: "E", weight: 1 },
+      { id: "e6", from: "D", to: "F", weight: 1 },
+      { id: "e7", from: "E", to: "F", weight: 1 },
+    ],
+  },
+
+  odd_cycle_non_bipartite: {
+    id: "odd_cycle_non_bipartite",
+    name: "Odd-Cycle Pentagon (Bipartite Conflict)",
+    isDirected: false,
+    description: "5-vertex odd cycle (A-B-C-D-E-A). Proves 2-Coloring catches odd cycles!",
+    nodes: [
+      { id: "A", label: "A", x: 340, y: 55 },
+      { id: "B", label: "B", x: 495, y: 145 },
+      { id: "C", label: "C", x: 435, y: 270 },
+      { id: "D", label: "D", x: 245, y: 270 },
+      { id: "E", label: "E", x: 185, y: 145 },
+    ],
+    edges: [
+      { id: "e1", from: "A", to: "B", weight: 1 },
+      { id: "e2", from: "B", to: "C", weight: 1 },
+      { id: "e3", from: "C", to: "D", weight: 1 },
+      { id: "e4", from: "D", to: "E", weight: 1 },
+      { id: "e5", from: "E", to: "A", weight: 1 },
+    ],
+  },
+};

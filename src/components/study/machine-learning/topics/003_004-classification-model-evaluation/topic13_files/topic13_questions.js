@@ -1,279 +1,234 @@
 /**
  * Topic 13: Comparing classification models
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Graded Assessment Questions (Basic to Advanced)
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #1)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
+    "id": "eval-t13-q1",
+    "question": "Why must competing classifiers evaluate on the EXACT same `StratifiedKFold` splits?",
+    "shortAnswer": "Removes split-luck variance so metric differences reflect genuine model quality rather than easy vs hard fold draws.",
+    "explanation": "Core paired benchmarking principle.",
+    "hint": "Same train/val slices for every model!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #2)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
+    "id": "eval-t13-q2",
+    "question": "State Big-O query inference speed for Logistic Regression vs KNN vs Naive Bayes.",
+    "shortAnswer": "LogReg: `O(d)`, Naive Bayes: `O(K·d)`, KNN: `O(N·d)` scanning stored points!",
+    "explanation": "Parametric O(d) models scale vastly better to large N.",
+    "hint": "KNN scales linearly with N at predict time!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #3)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
+    "id": "eval-t13-q3",
+    "question": "When can `KNN` cleanly outperform linear `Logistic Regression`?",
+    "shortAnswer": "When decision boundaries curve into concentric rings, U-shapes, or disconnected local pockets (and features are cleanly scaled!).",
+    "explanation": "Non-parametric local voting traces arbitrary curves.",
+    "hint": "Curved non-linear shapes!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #4)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
+    "id": "eval-t13-q4",
+    "question": "When does `Logistic Regression` beat `KNN` cleanly?",
+    "shortAnswer": "High-dimensional spaces (`d > 50`), huge datasets (`N > 100k`), sub-millisecond SLA latency, or regulated audits needing interpretable feature odds.",
+    "explanation": "Immune to Curse of Dimensionality.",
+    "hint": "High-d, huge N, fast speed!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #5)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
+    "id": "eval-t13-q5",
+    "question": "Compute McNemar `χ²` when Model B wins 14 disagreed points and Model A wins 2 (`total = 16`).",
+    "shortAnswer": "`(|14 − 2| − 1)² / 16 = 11² / 16 = 121 / 16 = 7.56 > 3.84` (Statistically significant!).",
+    "explanation": "Confirms B genuinely improves over A.",
+    "hint": "(12-1)^2 / 16.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #6)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
+    "id": "eval-t13-q6",
+    "question": "What triggers overfitting when tuning hyperparameters across 10 models on ONE test set repeatedly?",
+    "shortAnswer": "Test set overfitting—selecting whichever random seed lucked out on `X_test`. Use Nested CV or separate Validation set!",
+    "explanation": "Keep `X_test` touched strictly ONCE at end.",
+    "hint": "Never tune hyperparameters directly on `X_test`!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #7)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
+    "id": "eval-t13-q7",
+    "question": "Why should `accuracy ± std` decide ties in favor of simpler models?",
+    "shortAnswer": "When Model B beats A by +0.6% inside ±3.0% CV noise, deploying complex infrastructure adds zero reliable gain.",
+    "explanation": "Parsimony / One-Standard-Error rule.",
+    "hint": "Look at error bars, not raw point estimates!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #8)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
+    "id": "eval-t13-q8",
+    "question": "Compare Probability Calibration across LogReg, KNN, and Naive Bayes.",
+    "shortAnswer": "Logistic Regression minimizes Log-Loss directly yielding best out-of-the-box calibrated probabilities; NB tends overconfident (`0/1`), and `K=5` KNN jumps in coarse `0.20` steps!",
+    "explanation": "Critical when setting exact risk thresholds.",
+    "hint": "LogReg optimizes Log-Loss directly!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #9)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q9",
+    "question": "Why is scaling KNN before comparing against LogReg mandatory?",
+    "shortAnswer": "Unscaled salary (`₹50,000`) vs years (`3`) collapses KNN blindly onto salary alone while LogReg compensates somewhat through weights.",
+    "explanation": "Gives every algorithm its fair optimal setup.",
+    "hint": "Always scale distance models!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #10)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q10",
+    "question": "When evaluating Cost Matrix ROI (`Cost = FP×500 + FN×5000`), should you compare models at fixed `τ = 0.50`?",
+    "shortAnswer": "No! Tune each model to ITS optimal cutoff `τ*` (or use Bayes cost threshold `0.091`) on validation before fair comparison!",
+    "explanation": "Untuned thresholds punish uncalibrated models unfairly.",
+    "hint": "Compare models at their best respective thresholds!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #11)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q11",
+    "question": "Which curve compares threshold-free binary discrimination across multiple models cleanly?",
+    "shortAnswer": "**ROC-AUC** (balanced costs) and **PR-AUC** (skewed rare positives)—plotting multiple model curves on one canvas!",
+    "explanation": "Visual dominance means one curve hugs outer boundary everywhere.",
+    "hint": "Overlay ROC / PR curves!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #12)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q12",
+    "question": "If Curve B sits STRICTLY above Curve A at EVERY point on an ROC plot, what can you declare?",
+    "shortAnswer": "Model B strictly dominates Model A across ALL possible cost thresholds!",
+    "explanation": "Zero operating threshold favors A.",
+    "hint": "Strict ROC dominance!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #13)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q13",
+    "question": "What if ROC Curve A wins top-left (`low FPR`) while Curve B wins top-right (`high Recall`)?",
+    "shortAnswer": "Curves cross! Choose A for strict low-FP precision needs (Spam), or B for high-Recall screening (Medical).",
+    "explanation": "Check operating region, not just single AUC number!",
+    "hint": "Crossing curves depend on domain operating region!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #14)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q14",
+    "question": "In Python sklearn, which helper computes identical scores across multiple metrics inside one CV call?",
+    "shortAnswer": "`cross_validate(pipe, X, y, cv=skf, scoring=['accuracy', 'f1', 'roc_auc'])`.",
+    "explanation": "Also reports fit_time & score_time automatically!",
+    "hint": "`cross_validate` multi-metric dictionary!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #15)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q15",
+    "question": "Verify what `fit_time` vs `score_time` columns inside `cross_validate` reveal between KNN and LogReg.",
+    "shortAnswer": "KNN has near-zero `fit_time` and high `score_time`; LogReg has moderate `fit_time` and tiny `score_time`!",
+    "explanation": "Exposes lazy vs eager engineering profiles empirically.",
+    "hint": "Lazy vs Eager timing inversion!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #16)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q16",
+    "question": "Can `K = 1` KNN beat Logistic Regression on Training Accuracy while losing badly on Test CV?",
+    "shortAnswer": "Yes! `K = 1` scores `100.0%` Training Accuracy trivially (`d=0` self-match) yet often drops badly out-of-sample on noisy overlaps.",
+    "explanation": "Compare strictly on CV Test folds!",
+    "hint": "Self-lookup fakes 100% train score!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #17)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q17",
+    "question": "How does ensemble **Soft Voting** combine LogReg + KNN + NB constructively?",
+    "shortAnswer": "Averages predicted probabilities (`(p_LR + p_KNN + p_NB) / 3`), blending linear calibration with local clusters cleanly!",
+    "explanation": "Diverse model families reduce error variance.",
+    "hint": "Diverse ensemble > individual models!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #18)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q18",
+    "question": "Which model takes almost zero hyperparameter work for quick baseline sanity checks on text?",
+    "shortAnswer": "`MultinomialNB(alpha=1.0)` inside a `TfidfVectorizer` pipeline.",
+    "explanation": "Trains in milliseconds cleanly.",
+    "hint": "Instant NLP baseline!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #19)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q19",
+    "question": "Why should feature interpretability count inside regulated banking/healthcare comparisons?",
+    "shortAnswer": "Indian banking compliance & clinicians ask 'Why was loan denied?'—LogReg feature log-odds provide crisp reasons, whereas bare KNN offers only nearest neighbors.",
+    "explanation": "Explainability matters alongside raw F1.",
+    "hint": "Weights vs neighbor examples.",
+    "level": "Advanced",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #20)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q20",
+    "question": "Notice: Model A gets `92%` Accuracy via `10ms` CPU; Deep Net gets `92.3%` via `200ms` GPU. Decide!",
+    "shortAnswer": "Deploy Model A unless that `+0.3%` saves vastly more Rupee cost than GPU latency/infra expenses!",
+    "explanation": "Pragmatic ML engineering judgment.",
+    "hint": "Check ROI vs engineering complexity!",
+    "level": "Advanced",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #21)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q21",
+    "question": "If two models tie identically in `Accuracy (85%)`, which secondary breakdown breaks ties meaningfully?",
+    "shortAnswer": "Inspect `F1`, `Log-Loss` (probability sharpness), `Cost Matrix (₹)`, and `Recall` on high-risk targets.",
+    "explanation": "Never guess blind between accuracy ties.",
+    "hint": "Log-Loss & Confusion Cost break ties!",
+    "level": "Advanced",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #22)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q22",
+    "question": "Why does **Nested Cross-Validation** avoid optimistic hyperparameter selection bias?",
+    "shortAnswer": "Inner CV searches optimal `K`/`C`; outer CV holds clean unseen test folds giving honest unbiased performance comparison across model families.",
+    "explanation": "Zero selection bias.",
+    "hint": "Inner tunes; Outer evaluates!",
+    "level": "Advanced",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #23)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q23",
+    "question": "Check: What happens when comparing `Macro-F1` vs `Micro-F1` across Model A and B?",
+    "shortAnswer": "Model A may win `Micro-F1` (strong on huge classes) while Model B wins `Macro-F1` (strong on rare classes)—pick aligned with business goals!",
+    "explanation": "Rare-class vs high-volume trade-off.",
+    "hint": "Macro protects rare tags!",
+    "level": "Advanced",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #24)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q24",
+    "question": "Why does `train_test_split` alone fail when `N = 60` rows?",
+    "shortAnswer": "12 test rows produce huge +/-8% jump steps per row; 5-fold Stratified CV or Repeated CV uses all 60 observations cleanly out-of-sample!",
+    "explanation": "Vital on small student/medical labs.",
+    "hint": "Use RepeatedStratifiedKFold on tiny N!",
+    "level": "Advanced",
+    "codeExample": "# Topic 13"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #25)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #26)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #27)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #28)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #29)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Comparing classification models: What is a critical conceptual principle of Comparing classification models (Concept #30)?",
-    "shortAnswer": "Essential principle of Comparing classification models covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Comparing classification models (Classification Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Comparing classification models operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Comparing classification models (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t13-q25",
+    "question": "How does Topic 13 prepare students directly for Topics 14–20?",
+    "shortAnswer": "Topics 14–19 walk step-by-step through hand Worked Examples 1–6 (constructing matrices, computing Acc/Prec/Rec/F1, and comparing LogReg vs KNN head-to-head!), followed by Topic 20 Exam Numerical Drills.",
+    "explanation": "Hands-on numerical mastery of every comparison formula.",
+    "hint": "Worked Examples 1–6 apply everything hands-on!",
+    "level": "Advanced",
+    "codeExample": "# Topic 13"
   }
 ];
 

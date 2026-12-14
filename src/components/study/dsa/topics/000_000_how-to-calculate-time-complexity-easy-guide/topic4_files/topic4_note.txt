@@ -1,0 +1,26 @@
+HOW TO CALCULATE TIME COMPLEXITY IN 30 SECONDS (REVISION CHEAT SHEET)
+======================================================================
+
+1. THE 3 GOLDEN RULES
+---------------------
+  Step 1: Count simple statements (assignment, math, comparison, return) as 1 step.
+  Step 2: Sequential blocks ADD (n + n = 2n). Nested blocks MULTIPLY (n * n = n^2).
+  Step 3: Drop plain multipliers (5n -> O(n)) and keep ONLY the fastest-growing term.
+
+2. QUICK LOOP RECOGNITION CLUES
+-------------------------------
+  - No loop, no recursion                   -> O(1)      [Constant]
+  - i++, i--, i += c                        -> O(n)      [Linear]
+  - i *= 2 or i /= 2                        -> O(log n)  [Logarithmic]
+  - i * i <= n                              -> O(sqrt n) [Sublinear]
+  - Nested i < n and j < n  (OR j <= i)     -> O(n^2)    [Quadratic]
+  - Outer n * Inner halving j /= 2          -> O(n log n)[Linearithmic]
+  - Two independent arrays A[n], B[m]       -> O(n + m) seq / O(n * m) nested
+  - if-else branch                          -> max(Branch A, Branch B)
+
+3. QUICK RECURSION RECOGNITION CLUES
+------------------------------------
+  - 1 recursive call with (n - 1)           -> O(n)      (e.g., Factorial)
+  - 1 recursive call with (n / 2)           -> O(log n)  (e.g., Binary Search)
+  - 2 calls (n / 2) + O(n) merge            -> O(n log n)(e.g., Merge Sort)
+  - 2 calls with (n - 1)                    -> O(2^n)    (e.g., Naive Fibonacci, Hanoi)

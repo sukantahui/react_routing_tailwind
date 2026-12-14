@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic6_files/false_negative_lab.py?raw";
 import noteText from "./topic6_files/topic6_note.txt?raw";
 import questions from "./topic6_files/topic6_questions.js";
 
-const Topic6 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 6
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            False Negative
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore False Negative within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: False Negative
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, false negative establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive False Negative Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented false negative models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed false negative pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied false negative algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered false negative classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for False Negative
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for False Negative
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="false_negative_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="False Negative — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="False Negative"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 6 Note"
-          downloadFileName="topic6_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering False Negative in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 6,
+  "title": "False Negative",
+  "badgeCategory": "Type II Error • Missed Detection & Clinical/Fraud Danger",
+  "heroSummary": "A False Negative (FN)—a Type II Error or Missed Detection—happens when reality is Positive (`Actual = 1`) yet the model wrongly clears it as Negative (`Predicted = 0`). False Negatives directly crush Recall (`TP/(TP+FN)`) and represent silent failure in cancer screening, fraud prevention, and structural defect sensors.",
+  "kpis": [
+    {
+      "label": "Condition",
+      "value": "Actual=1 & Pred=0",
+      "sub": "Missed target (Type II)"
+    },
+    {
+      "label": "Sklearn Position",
+      "value": "cm[1, 0]",
+      "sub": "Bottom-left `[0,1]` matrix"
+    },
+    {
+      "label": "Directly Punishes",
+      "value": "Recall = TP/(TP+FN)",
+      "sub": "FN rises -> Recall drops"
+    },
+    {
+      "label": "Miss Rate",
+      "value": "FNR = FN / (TP + FN)",
+      "sub": "1 − Recall (Sensitivity)"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is a False Negative (FN)?",
+      "body": "FN occurs whenever a real positive event exists (`Actual = 1`), yet the classifier fails to detect it and outputs Negative (`Predicted = 0`)—like a malignant tumor scanned 'Healthy', a ₹75,000 card theft cleared as valid, or a crack passing assembly inspection."
+    },
+    {
+      "heading": "Why Are False Negatives Often Called 'Silent Catastrophes'?",
+      "body": "False Positives announce themselves visibly (annoyed callers or alert queues), whereas False Negatives slip silently through the system unseen until severe damage—medical crisis, unpaid fraud chargebacks, or student exam failure—surfaces weeks later!"
+    },
+    {
+      "heading": "How Do We Minimize False Negatives?",
+      "body": "Lower threshold `τ` (e.g. `0.50 -> 0.25`), increase minority class weight (`class_weight='balanced'`), tune hyperparameters maximizing `Recall` or `F2`, and add discriminative positive indicators during feature engineering."
+    },
+    {
+      "heading": "When Is Zero/Low FN the #1 Priority Over Precision?",
+      "body": "Whenever missing a single true event carries critical safety, medical, or high-value financial harm: oncology screening, ICU sepsis alerts, railway bridge crack detection, malware triage, and student at-risk early warning."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🕵️",
+      "title": "Thief Walks Right Past Silent Guard",
+      "text": "A genuine thief leaves through the gate while the detector displays green (`Actual=Thief, Pred=Safe`)—zero noisy sirens, total silent loss!"
+    },
+    {
+      "icon": "🩺",
+      "title": "False Reassurance Medical Report",
+      "text": "Sending an infected dengue patient home with an `'All Clear'` report stops them from getting urgent platelet checks."
+    },
+    {
+      "icon": "📉",
+      "title": "The Stealth Cost Inside Dummy 99% Models",
+      "text": "Predicting `'Safe'` 100% of the time has `FP = 0`, huge Accuracy, and looks quiet—yet hides 100% `FN` disaster!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Application",
+      "Concrete False Negative",
+      "Real Harm",
+      "Remedy"
+    ],
+    "rows": [
+      [
+        "Medical Cancer/Dengue Screen",
+        "Sick patient cleared Healthy",
+        "Delayed life-saving care",
+        "Lower threshold τ; optimize Recall/F2"
+      ],
+      [
+        "Bank Card Theft",
+        "₹90,000 stolen transaction approved",
+        "Direct financial write-off",
+        "Lower τ for high-₹ swipes; class_weight"
+      ],
+      [
+        "Aviation Turbine Sensor",
+        "Fractured blade passed safe",
+        "Severe safety accident",
+        "Fail-safe threshold + double check"
+      ],
+      [
+        "Student Dropout Alert",
+        "At-risk student missed by tracker",
+        "Zero timely coaching support",
+        "Monitor Recall of risk alerts strictly"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Type II Error (β Error)",
+      "definition": "Statistical term for False Negative (`FN`).",
+      "relevance": "Complement of statistical Power (`1 - β = Recall`)."
+    },
+    {
+      "term": "False Negative Rate (FNR)",
+      "definition": "`FN / (TP + FN) = 1 − Recall` — fraction of true positives missed.",
+      "relevance": "Also known as the Miss Rate."
+    },
+    {
+      "term": "Fail-Safe / Sensitivity Bias",
+      "definition": "System engineering preference accepting minor extra alarms rather than risking silent FNs.",
+      "relevance": "Common across clinical & industrial safety."
+    },
+    {
+      "term": "`class_weight='balanced'`",
+      "definition": "Sklearn weight penalty multiplying loss of rare positive errors upward to slash FN counts.",
+      "relevance": "Instant Logistic/Tree fix for imbalanced FN overload!"
+    }
+  ],
+  "studioMode": "confusion",
+  "formulas": [
+    {
+      "name": "Counting Formula",
+      "equation": "FN = Σ_{i=1..N} I(y_true[i] == 1  AND  y_pred[i] == 0)",
+      "notes": "In Python/NumPy: `np.sum((y_true == 1) & (y_pred == 0))`."
+    },
+    {
+      "name": "False Negative Rate (Miss Rate)",
+      "equation": "FNR = FN / (TP + FN) = 1 − Recall (Sensitivity)",
+      "notes": "Fraction of actual positives missed."
+    },
+    {
+      "name": "Negative Predictive Risk",
+      "equation": "False Omission Rate (FOR) = FN / (TN + FN) = 1 − NPV",
+      "notes": "Probability that a cleared Negative case was actually a missed Positive!"
+    },
+    {
+      "name": "F2 Score (Penalizes FN Heavily)",
+      "equation": "F_2 = (5 · Precision · Recall) / (4 · Precision + Recall)",
+      "notes": "Weights Recall (cutting FN) twice as strongly as Precision!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Jadavpur Hospital Emergency",
+      "title": "Why FNR Matters More Than Accuracy",
+      "detail": "Model A got 94% Accuracy (`FN=8` critical sepsis misses); tuning cutoff τ=0.22 dropped accuracy slightly to 88% yet cut silent `FN` misses from 8 down to 1!"
+    },
+    {
+      "location": "Barrackpore Coding Early-Warning System",
+      "title": "Catching Struggling Freshers Before Finals",
+      "detail": "Tuhina tuned Logistic Regression with `class_weight='balanced'`, dropping missed struggling-student FNs from 14 to 3 so extra mock workshops saved them."
+    },
+    {
+      "location": "Kolkata Metro Escalator Safety",
+      "title": "Vibration Fault Misses Cut via Lower τ",
+      "detail": "Maintenance cost of one unscheduled check (`FP = ₹1,200`) vs one snapped belt (`FN = ₹2,50,000`) sets cutoff τ near `0.05` cleanly."
+    },
+    {
+      "location": "Shyamnagar Credit Risk Audit",
+      "title": "Auditing False Omission Rate (FOR)",
+      "detail": "Measuring `FN/(TN+FN)` showed 6% of `'Approved'` loans were actually bad risks—triggering stricter credit thresholds."
+    }
+  ],
+  "pitfalls": [
+    "Ignoring FNs simply because they generate zero immediate support complaints (the 'silent error' blind spot!).",
+    "Assuming lowering `τ = 0.1` fixes everything—without better features, lowering τ too far causes explosive FP alert fatigue.",
+    "Evaluating `class_weight='balanced'` on training data without re-calibrating probabilities if exact risk percentages are needed.",
+    "Confusing `(y_true == 0) & (y_pred == 1)` (FP) with `(y_true == 1) & (y_pred == 0)` (FN)."
+  ],
+  "bestPractices": [
+    "Report **Miss Rate (`FNR = 1 - Recall`)** directly beside Recall on clinical/fraud reports (`'Model misses 12% of sick patients'`).",
+    "Audit worst False Negatives (`min(probs[y_true==1])`) to find which missing features blinded your model.",
+    "Use `F2` score or recall-constrained optimization (`Recall >= 95%` target) whenever FN cost dominates.",
+    "Apply `class_weight='balanced'` or threshold tuning cleanly on validation splits."
+  ],
+  "hintPrompt": "Why are False Negatives often harder for operations teams to notice quickly in live production compared to False Positives?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Out of 50 actually malignant patients (`Actual = 1`), a model flags 42 and sends 8 home with `'Healthy'` clearances. State `FN`, `Recall`, and `Miss Rate (FNR)`.",
+      "options": [
+        {
+          "label": "A",
+          "text": "FN = 8, Recall = 42/50 = 84.0%, Miss Rate (FNR) = 8/50 = 16.0%"
+        },
+        {
+          "label": "B",
+          "text": "FN = 42, Recall = 16%, FNR = 84%"
+        },
+        {
+          "label": "C",
+          "text": "FP = 8, Recall = 84%"
+        },
+        {
+          "label": "D",
+          "text": "Cannot determine Recall without TN"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Recall = TP/(TP+FN) = 42/50 = 84%, leaving FNR = 1 - 0.84 = 16% missed."
+    },
+    {
+      "id": 2,
+      "scenario": "Which sklearn parameter or post-processing knob reduces False Negatives cleanly when training on imbalanced medical data?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Pass `class_weight='balanced'` during training and/or lower classification threshold `τ` below 0.50"
+        },
+        {
+          "label": "B",
+          "text": "Raise threshold `τ` from 0.50 up to 0.90"
+        },
+        {
+          "label": "C",
+          "text": "Evaluate only Accuracy"
+        },
+        {
+          "label": "D",
+          "text": "Duplicate negative samples 10×"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Upweighting minority mistakes and lowering τ both push borderline positives into Predicted = 1."
+    }
+  ],
+  "labFileName": "false_negative_lab.py",
+  "teacherNote": "Have Abhronila remember why OR-gating two doctors or models cuts False Negatives (`10% -> 1%`), while AND-gating cuts False Positives—that single engineering insight wins senior interviews!"
 };
 
-export default Topic6;
+export default function Topic6() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtTopicShell from "../../decision-tree/DtTopicShell";
 import labCode from "./topic10_files/tree_depth_lab.py?raw";
 import noteText from "./topic10_files/topic10_note.txt?raw";
 import questions from "./topic10_files/topic10_questions.js";
 
-const Topic10 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Concept and Structure • Topic 10
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Tree depth
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Tree depth within the comprehensive framework of Decision Tree Concept and Structure. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Tree depth
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Concept and Structure, tree depth establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Tree depth Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented tree depth models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed tree depth pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied tree depth algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered tree depth classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Tree depth
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Tree depth
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="tree_depth_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Tree depth — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Tree depth"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 10 Note"
-          downloadFileName="topic10_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Tree depth in Decision Tree Concept and Structure is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 10,
+  "title": "Tree depth",
+  "badgeCategory": "Complexity Dial • Path Edges, Exponential Leaves & Bias-Variance",
+  "heroSummary": "Tree Depth (`Height`) counts the maximum edges traversed from Root (`Depth 0`) down to the deepest Leaf—acting as the primary complexity dial sliding smoothly from Underfitting (`max_depth=1`) through the Generalization Sweet Spot (`3–5`) into Overfitting (`15+`).",
+  "kpis": [
+    {
+      "label": "Definition",
+      "value": "Max Root→Leaf Edges",
+      "sub": "Root alone = Depth 0"
+    },
+    {
+      "label": "Max Leaves Capacity",
+      "value": "Up to 2^D Leaves",
+      "sub": "Exponential rule growth!"
+    },
+    {
+      "label": "Inference Speed",
+      "value": "O(D) Comparisons",
+      "sub": "Microseconds per row"
+    },
+    {
+      "label": "Sweet Spot Heuristic",
+      "value": "Often D = 3 .. 6",
+      "sub": "Verify via validation curve!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Exact Tree Depth (`dt.get_depth()`)?",
+      "body": "The longest path length measured in **branch edges** starting from Root (`Depth 0`) down to the farthest Leaf Node. Note: Root + 2 direct leaves has **Depth = 1** (`1 edge long`), NOT 2!"
+    },
+    {
+      "heading": "Why Does Increasing Depth Increase Interaction Order AND Exponential Leaf Capacity?",
+      "body": "Depth `D` allows up to `D`-way feature interactions (`AND` of `D` columns) AND creates up to `2^D` disjoint hyper-rectangles (`D=10 -> 1,024` boxes, `D=20 -> >1,000,000` boxes!)."
+    },
+    {
+      "heading": "How Does Depth Govern Bias vs Variance Cleanly?",
+      "body": "Shallow depth (`D=1..2`) carries **High Bias / Low Variance** (`misses curved pockets`); Deep depth (`D=12+`) flips to **Low Bias / High Variance** (`carves tiny noisy boxes around train outliers`)."
+    },
+    {
+      "heading": "When Can a Tree Have `max_depth=10` Yet Shallow Actual `get_depth()=4`?",
+      "body": "Whenever natural purity (`0` impurity) or `min_samples_leaf` stops every branch by Depth 4—`max_depth` is an **upper ceiling**, never a forced minimum!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🔍",
+      "title": "Microscope Zoom Dial (`1x` vs `1000x`)",
+      "text": "`depth=1` blurs wide landscapes (Underfit); `depth=3–4` snaps clean crisp buildings in focus (Sweet Spot); `depth=15` zooms onto single dusty pixels (`Overfit`!)."
+    },
+    {
+      "icon": "🪆",
+      "title": "Powers of Two Doubling (`2^D`)",
+      "text": "Just 10 sequential yes/no splits shatter space into `1,024` rooms—far exceeding many small business cohorts!"
+    },
+    {
+      "icon": "🧭",
+      "title": "Highest Interaction Depth",
+      "text": "Depth `3` can reason `'Age AND Income AND Debt'`, whereas Depth `1` sees only ONE isolated feature ever."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Tree Depth `D`",
+      "Max Binary Leaves (`2^D`)",
+      "Rule Complexity",
+      "Bias / Variance Behavior"
+    ],
+    "rows": [
+      [
+        "`D = 0` (Sole Root)",
+        "`1` Leaf",
+        "0 conditions (`trivial majority`)",
+        "Extreme Bias (ignores X completely!)"
+      ],
+      [
+        "`D = 1` (Decision Stump)",
+        "`2` Leaves",
+        "1 condition only (`1D cut`)",
+        "High Bias, ultra-low Variance (`Boosting weak learner`)"
+      ],
+      [
+        "`D = 3..5` (Sweet Spot)",
+        "`8 .. 32` Leaves",
+        "3–5 `AND` human-readable clauses",
+        "Optimal balance on most clean tabular cohorts"
+      ],
+      [
+        "`D = 15..20+` (Unpruned)",
+        "`32,768 .. 1M+`",
+        "Unreadable `15-clause` fragments",
+        "Zero Train Bias, catastrophic Test Variance!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Decision Stump (`Depth = 1`)",
+      "definition": "Simplest 1-split tree (`1` Root -> `2` Leaves) testing just 1 single feature cutoff.",
+      "relevance": "Workhorse base estimator inside AdaBoost & Gradient Boosting!"
+    },
+    {
+      "term": "Exponential Leaf Explosion (`2^D`)",
+      "definition": "Every extra depth layer doubles worst-case leaf capacity.",
+      "relevance": "Explains sudden overfitting transitions between Depth 4 and Depth 8."
+    },
+    {
+      "term": "Interaction Order",
+      "definition": "Maximum distinct attributes combined inside a single rule (`= Depth`).",
+      "relevance": "Depth 1 = additive univariate; Depth 2+ = feature interactions."
+    },
+    {
+      "term": "Depth Ceiling (`max_depth`) vs Effective Depth",
+      "definition": "`max_depth` limits maximum permitted edges; actual `get_depth()` may stop shallower if purity arrives earlier.",
+      "relevance": "Ceiling vs realized tree depth."
+    }
+  ],
+  "studioMode": "overfit",
+  "formulas": [
+    {
+      "name": "Maximum Leaves at Exact Depth D",
+      "equation": "L_max(D) = 2^D   |   Max Total Nodes = 2^(D+1) − 1",
+      "notes": "Example: Depth 3 -> at most `8` Leaves and `15` total nodes."
+    },
+    {
+      "name": "Minimum Possible Balanced Depth for L Leaves",
+      "equation": "D_min(L) = ceil( log₂(L) )",
+      "notes": "Skewed chains need up to `L - 1` depth while balanced need only `log₂(L)`!"
+    },
+    {
+      "name": "Inference Step Complexity",
+      "equation": "Comparisons per test prediction ≤ D",
+      "notes": "Even a 1-million-row training set predicts in `<= 20` integer comparisons if Depth <= 20!"
+    },
+    {
+      "name": "Depth Validation Curve Gap",
+      "equation": "Overfit_Gap(D) = Train_Acc(D) − Val_Acc(D)",
+      "notes": "Expanding gap past Sweet Spot D* warns Complexity exceeded real signal."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Coding Academy",
+      "title": "Sweeping `max_depth = 1..6` on Student Mock Scores",
+      "detail": "At `d=1` (`72% val`), `Labs` stayed invisible; at `d=3` (`89% val`), all 3 actionable segments crystallized cleanly; at `d=6`, Train hit `100%` while Val crashed to `68%`!"
+    },
+    {
+      "location": "Kolkata FinTech Credit Team",
+      "title": "Capping `max_depth=4` For Credit Card Policy Speed",
+      "detail": "Strict maximum `4` customer checks gave sub-millisecond approvals AND kept printed compliance handbooks under 16 clear rules."
+    },
+    {
+      "location": "AdaBoost Face/Spam Classifier",
+      "title": "Why Boosting Prefers Stumps (`max_depth=1`) or Shallow (`2..3`)",
+      "detail": "Chaining 200 Depth-1/2 shallow corrections iteratively builds curved smooth boundaries without single-tree overfitting!"
+    },
+    {
+      "location": "Salt Lake Kaggle Benchmark",
+      "title": "Skewed Depth-12 Holding Only 19 Leaves",
+      "detail": "Inspecting `get_n_leaves()` revealed chained tie-breaks skewed down 1 edge—switching to `max_leaf_nodes` stabilized CV immediately."
+    }
+  ],
+  "pitfalls": [
+    "Counting Root Level as `'Depth 1'` instead of standard ML convention **`Depth 0`** (`1` split = `Depth 1` -> `dt.get_depth() == 1`!).",
+    "Assuming `max_depth=10` guarantees the tree has 1,024 leaves (`skewed pure leaves end early, leaving far fewer leaves!`).",
+    "Picking `max_depth` solely by maximizing `Training Accuracy` (`always picks max depth -> worst overfit!`).",
+    "Thinking increasing `max_depth` linearly increases capacity (`wrong—leaf boxes grow EXPONENTIALLY 2^D!`)."
+  ],
+  "bestPractices": [
+    "Plot Train vs Validation accuracy across `max_depth = 1..10` using our Interactive Studio curve before choosing depth!",
+    "Always inspect BOTH `dt.get_depth()` AND `dt.get_n_leaves()` cleanly.",
+    "Prefer `depth 2–5` when human clarity is required, or small `1–3` depths when building Gradient Boosted ensembles.",
+    "Check Random Forest depth limits gently (`Random Forests work well much deeper than single trees thanks to bagging variance reduction!`)."
+  ],
+  "hintPrompt": "Test `d = 1 -> d = 3 -> d = 6` in the `Depth & Pruning Studio` above! Watch how the yellow dashed line leaves the Train & Val curves together at `d=3`, then splits sharply apart by `d=6`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "What is the exact maximum number of terminal Leaf nodes a binary Decision Tree can contain if `max_depth = 5`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`32` Leaves (`2^5 = 32`), and up to `63` total nodes!"
+        },
+        {
+          "label": "B",
+          "text": "`10` Leaves (`2 * 5`)"
+        },
+        {
+          "label": "C",
+          "text": "`25` Leaves (`5^2`)"
+        },
+        {
+          "label": "D",
+          "text": "`5` Leaves"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Every binary level multiplies maximum leaf capacity by `2` (`2^5 = 32`)."
+    },
+    {
+      "id": 2,
+      "scenario": "You fit a tree with `max_depth = 1` (`1` Root + `2` Leaves). What does `dt.get_depth()` return AND what is this tiny structure called?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`1`, famously called a **Decision Stump** (core weak learner inside AdaBoost!)"
+        },
+        {
+          "label": "B",
+          "text": "`2`, called a Leaflet"
+        },
+        {
+          "label": "C",
+          "text": "`0`, called Null Tree"
+        },
+        {
+          "label": "D",
+          "text": "`3`, called Balanced Triad"
+        }
+      ],
+      "correct": "A",
+      "explanation": "One edge from Depth-0 Root to Leaves gives exact edge-length Depth `1`."
+    }
+  ],
+  "labFileName": "tree_depth_lab.py",
+  "teacherNote": "Focus carefully on Tree depth (Complexity Dial • Path Edges, Exponential Leaves & Bias-Variance). Notice how Decision Trees keep native INR and percentage units readable without StandardScaler, always conserve sample counts across branches, and require regularizing depth or pruning ccp_alpha to stop memorizing noise. Step through the attached Python lab line by line before advancing."
 };
+
+const Topic10 = () => (
+  <DtTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic10;

@@ -1,77 +1,31 @@
 """
 =============================================================================
-TOPIC 14: WORKED EXAMPLE 1: CONSTRUCTING A CONFUSION MATRIX
+TOPIC 14: WORKED EXAMPLE 1 - CONSTRUCTING CONFUSION MATRICES STEP-BY-STEP
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: Constructing a confusion matrix.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+y_true_12 = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+y_pred_12 = [1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0]
 
-class Topic14LabEngine:
-    """
-    Simulation engine for Worked Example 1: Constructing a confusion matrix in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: Constructing a confusion matrix",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def trace_matrix_construction(yt, yp):
+    cm = [[0, 0], [0, 0]]
+    print("Step-by-step Pair Assignment (Sklearn layout rows=Actual [0,1], cols=Pred [0,1]):")
+    names = {(0, 0): "TN", (0, 1): "FP", (1, 0): "FN", (1, 1): "TP"}
+    for i, (a, p) in enumerate(zip(yt, yp), 1):
+        cm[a][p] += 1
+        print(f"  Sample #{i:2d}: Actual={a}, Pred={p} -> {names[(a, p)]}")
+    print("\nFinal Matrix:")
+    print(f"  Actual 0: [ TN={cm[0][0]}, FP={cm[0][1]} ]  (Row Sum = {sum(cm[0])})")
+    print(f"  Actual 1: [ FN={cm[1][0]}, TP={cm[1][1]} ]  (Row Sum = {sum(cm[1])})")
+    assert sum(cm[0]) + sum(cm[1]) == len(yt)
+    print(f"  Grand Checksum = {sum(cm[0]) + sum(cm[1])} == N ({len(yt)}) VERIFIED!")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 14)")
-    print("WORKED EXAMPLE 1: CONSTRUCTING A CONFUSION MATRIX")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic14LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 80)
+    print("TOPIC 14 LAB: CONSTRUCTING A 2x2 CONFUSION MATRIX FROM RAW ARRAYS")
+    print("=" * 80)
+    trace_matrix_construction(y_true_12, y_pred_12)
+    print("=" * 80)

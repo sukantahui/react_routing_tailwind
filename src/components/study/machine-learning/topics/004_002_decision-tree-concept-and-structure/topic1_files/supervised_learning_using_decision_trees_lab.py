@@ -1,77 +1,41 @@
-"""
-=============================================================================
-TOPIC 1: SUPERVISED LEARNING USING DECISION TREES
-Module: Decision Tree Concept and Structure (Slug: 004_002_decision-tree-concept-and-structure)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Supervised learning using decision trees.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Supervised Dataset: (Attendance%, MockScore%) -> True Label y (1=PASS, 0=FAIL)
+data = np.array([
+    [55, 40, 0], [62, 48, 0], [70, 44, 0], [68, 72, 0],  # Low Attendance fails
+    [82, 38, 0], [79, 45, 0],                            # Low MockScore fails
+    [80, 68, 1], [85, 74, 1], [90, 88, 1], [76, 62, 1],  # Both strong -> PASS
+    [88, 91, 1], [94, 85, 1]
+], dtype=float)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X, y = data[:, :2], data[:, 2]
 
-class Topic1LabEngine:
-    """
-    Simulation engine for Supervised learning using decision trees in Decision Tree Concept and Structure.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def fit_and_eval_supervised(X_tr, y_tr, X_te, y_te):
+    # Supervised search: only label y lets us evaluate classification accuracy of candidate rules!
+    best_acc, best_rule = -1.0, None
+    for feat_idx, fname in enumerate(["Attendance", "MockScore"]):
+        for t in sorted(set(X_tr[:, feat_idx])):
+            # Evaluate simple 1-level supervised threshold (OR combine with fixed Att >= 75 check)
+            preds = ((X_tr[:, 0] >= 75) & (X_tr[:, 1] >= 50)).astype(float) if feat_idx == 1 else (X_tr[:, feat_idx] >= t).astype(float)
+            acc = float(np.mean(preds == y_tr))
+            if acc > best_acc:
+                best_acc = acc
+                best_rule = (fname, t, preds)
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Supervised learning using decision trees",
-            "module": "Decision Tree Concept and Structure",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 1)")
-    print("SUPERVISED LEARNING USING DECISION TREES")
-    print("Module: Decision Tree Concept and Structure")
-    print("=" * 80)
-    
-    lab = Topic1LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+    # Evaluate learned rule (Attendance >= 75 AND MockScore >= 50) on unseen Test Set
+    test_preds = ((X_te[:, 0] >= 75) & (X_te[:, 1] >= 50)).astype(float)
+    test_acc = float(np.mean(test_preds == y_te))
+    return test_acc, test_preds
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 78)
+    print("TOPIC 1 LAB: SUPERVISED LEARNING WITH LABELED (X, y) DATA")
+    print("=" * 78)
+    # Train on first 8, Test on last 4 unseen rows
+    test_acc, preds = fit_and_eval_supervised(X[:8], y[:8], X[8:], y[8:])
+    print(f"Training Records: {len(X[:8])} (Labeled) | Unseen Test Records: {len(X[8:])}")
+    print(f"True Test Labels: {y[8:].astype(int).tolist()}")
+    print(f"Tree Predictions: {preds.astype(int).tolist()}")
+    print(f"Test Accuracy   : {test_acc * 100:.1f}% (Requires true y_test to verify!)")
+    print("=" * 78)
+

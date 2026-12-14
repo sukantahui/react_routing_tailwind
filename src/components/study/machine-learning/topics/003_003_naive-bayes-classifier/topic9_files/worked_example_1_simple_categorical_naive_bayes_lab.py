@@ -1,77 +1,70 @@
 """
 =============================================================================
-TOPIC 9: WORKED EXAMPLE 1: SIMPLE CATEGORICAL NAIVE BAYES
+TOPIC 9: WORKED EXAMPLE 1 - SIMPLE CATEGORICAL NAIVE BAYES (14-DAY WEATHER)
 Module: Naive Bayes Classifier (Slug: 003_003_naive-bayes-classifier)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 1: Simple categorical Naive Bayes.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
+Executable Pure-Python Laboratory: Exact Fractions, Normalization & Overcast Fix
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+from collections import Counter, defaultdict
 
-class Topic9LabEngine:
-    """
-    Simulation engine for Worked Example 1: Simple categorical Naive Bayes in Naive Bayes Classifier.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+WEATHER_14 = [
+    ("Sunny",    "Hot",  "High",   "Weak",   "No"),
+    ("Sunny",    "Hot",  "High",   "Strong", "No"),
+    ("Overcast", "Hot",  "High",   "Weak",   "Yes"),
+    ("Rain",     "Mild", "High",   "Weak",   "Yes"),
+    ("Rain",     "Cool", "Normal", "Weak",   "Yes"),
+    ("Rain",     "Cool", "Normal", "Strong", "No"),
+    ("Overcast", "Cool", "Normal", "Strong", "Yes"),
+    ("Sunny",    "Mild", "High",   "Weak",   "No"),
+    ("Sunny",    "Cool", "Normal", "Weak",   "Yes"),
+    ("Rain",     "Mild", "Normal", "Weak",   "Yes"),
+    ("Sunny",    "Mild", "Normal", "Strong", "Yes"),
+    ("Overcast", "Mild", "High",   "Strong", "Yes"),
+    ("Overcast", "Hot",  "Normal", "Weak",   "Yes"),
+    ("Rain",     "Mild", "High",   "Strong", "No"),
+]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 1: Simple categorical Naive Bayes",
-            "module": "Naive Bayes Classifier",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+FEATURES = ["Outlook", "Temp", "Humidity", "Wind"]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 9)")
-    print("WORKED EXAMPLE 1: SIMPLE CATEGORICAL NAIVE BAYES")
-    print("Module: Naive Bayes Classifier")
-    print("=" * 80)
-    
-    lab = Topic9LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+
+def solve_categorical_nb(query, alpha=0.0):
+    n = len(WEATHER_14)
+    cls_counts = Counter(row[4] for row in WEATHER_14)
+    attr_domains = [set(row[i] for row in WEATHER_14) for i in range(4)]
+
+    scores = {}
+    for cls in ["Yes", "No"]:
+        prior = cls_counts[cls] / n
+        prob = prior
+        details = [f"P({cls})={cls_counts[cls]}/{n}"]
+        for i in range(4):
+            match = sum(1 for row in WEATHER_14 if row[4] == cls and row[i] == query[i])
+            k_i = len(attr_domains[i])
+            cond_p = (match + alpha) / (cls_counts[cls] + alpha * k_i)
+            prob *= cond_p
+            details.append(f"P({query[i]}|{cls})={cond_p:.4f}")
+        scores[cls] = prob
+        print(f"  Class {cls:<3} | " + " * ".join(details) + f" => U={prob:.6f}")
+
+    tot = scores["Yes"] + scores["No"]
+    p_yes = scores["Yes"] / tot
+    p_no = scores["No"] / tot
+    print(f"  Normalized => P(Yes|X) = {p_yes*100:.2f}%, P(No|X) = {p_no*100:.2f}% | Verdict: {'Yes' if p_yes >= p_no else 'No'}\n")
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 76)
+    print("TOPIC 9 LAB: CLASSIC 14-DAY WEATHER PLAY CRICKET WORKED EXAMPLE")
+    print("=" * 76)
+    q1 = ("Sunny", "Cool", "High", "Strong")
+    print(f"Query 1 (Exam Standard, alpha=0): {q1}")
+    solve_categorical_nb(q1, alpha=0.0)
+
+    q2 = ("Overcast", "Cool", "High", "Strong")
+    print(f"Query 2 Zero-Trap Check WITHOUT smoothing (alpha=0): {q2}")
+    solve_categorical_nb(q2, alpha=0.0)
+
+    print(f"Query 2 FIXED WITH Categorical Laplace Smoothing (alpha=1.0): {q2}")
+    solve_categorical_nb(q2, alpha=1.0)
+    print("=" * 76)

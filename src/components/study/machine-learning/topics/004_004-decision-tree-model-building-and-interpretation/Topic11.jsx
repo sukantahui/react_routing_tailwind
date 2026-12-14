@@ -1,299 +1,250 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtPracticeTopicShell from "../../dt-practice/DtPracticeTopicShell";
 import labCode from "./topic11_files/worked_example_3_comparing_shallow_and_deep_trees_lab.py?raw";
 import noteText from "./topic11_files/topic11_note.txt?raw";
-import questions from "./topic11_files/topic11_questions.js";
+import { questions } from "./topic11_files/topic11_questions.js";
 
-const Topic11 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Model Building and Interpretation • Topic 11
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 3: Comparing shallow and deep trees
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 3: Comparing shallow and deep trees within the comprehensive framework of Decision Tree Model Building and Interpretation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 3: Comparing shallow and deep trees
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Model Building and Interpretation, worked example 3: comparing shallow and deep trees establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 3: Comparing shallow and deep trees Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 3: comparing shallow and deep trees models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 3: comparing shallow and deep trees pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 3: comparing shallow and deep trees algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 3: comparing shallow and deep trees classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 3: Comparing shallow and deep trees
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 3: Comparing shallow and deep trees
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_3_comparing_shallow_and_deep_trees_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 3: Comparing shallow and deep trees — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 3: Comparing shallow and deep trees"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 11 Note"
-          downloadFileName="topic11_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 3: Comparing shallow and deep trees in Decision Tree Model Building and Interpretation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 11,
+  "title": "Worked Example 3: Comparing shallow and deep trees",
+  "badgeCategory": "Empirical Audit • Side-by-Side Shallow (d=2/3) vs Deep (d=12) Forensic Lab",
+  "heroSummary": "Head-to-head forensic audit comparing a **Shallow Stump (`d=1`)**, **Constrained Tree (`d=3, min_leaf=8`)**, and **Unconstrained Deep Tree (`d=12, min_leaf=1`)** across identical 5-Fold Cross Validation splits—measuring Accuracy, Leaf Density, Fold Stability (`StdDev`), and Overfit Gap directly!",
+  "kpis": [
+    {
+      "label": "Shallow (d=1)",
+      "value": "Low Var, High Bias",
+      "sub": "2 leaves; ~2% stable gap"
+    },
+    {
+      "label": "Sweet Spot (d=3)",
+      "value": "High Val, Low Gap",
+      "sub": "~6-8 leaves; top CV peak!"
+    },
+    {
+      "label": "Deep (d=12, leaf=1)",
+      "value": "Huge Overfit Gap",
+      "sub": "~50+ micro leaves; high std!"
+    },
+    {
+      "label": "Stability Metric",
+      "value": "5-Fold CV StdDev",
+      "sub": "Quantifies variance directly!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "Why Run Head-to-Head Depth Audits Across Multiple Folds Instead of 1 Split?",
+      "body": "One single split might flatter a lucky deep tree; **5-Fold Cross-Validation** runs 5 separate train/val slices simultaneously, reporting **`Mean ± StdDev`**, exposing whether `d=12` bounces wildly across folds while `d=3` stays rock solid!"
+    },
+    {
+      "heading": "What Diagnostic Numbers Flip Between `d=3` and `d=12`?",
+      "body": "Moving `d=3 -> d=12` pushes Train Accuracy `89% -> 100%`, multiplies Leaves `6x–10x`, shrinks avg samples/leaf from `25 -> 2`, balloons CV variance (`StdDev` widens cleanly), and drags unseen Test Accuracy down!"
+    },
+    {
+      "heading": "How Do We Summarize Shallow vs Deep Comparisons Visually for Teams?",
+      "body": "Present one crisp 5-column scoreboard table: **`Model Tier | Avg Leaves | Train Acc | 5-Fold Val Mean ± Std | Overfit Gap`**—making the optimal winner undeniable at one glance!"
+    },
+    {
+      "heading": "When Could a Shallow `d=2` Lose to `d=5` Legitimately?",
+      "body": "On genuinely rich clean multi-rule datasets (`e.g. 5+ orthogonal rules with low 1% noise` and `N >= 5,000` samples!)—CV tables always let empirical evidence decide cleanly rather than rigid guesswork."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "⚖️",
+      "title": "Track & Field Consistency (`Mean ± StdDev`)",
+      "text": "Sprinter running steady `[88%, 89%, 87%, 88%, 89%]` beats erratic `[95%, 64%, 88%, 62%, 75%]` every championship (`Variance kills reliability!`)."
+    },
+    {
+      "icon": "🔬",
+      "title": "Forensic Autopsy of Tiny Leaves",
+      "text": "Counting how many `< 3-row` micro-leaves sit inside `d=12` proves mathematically where the 100% Training Score came from: pure outlier boxes!"
+    },
+    {
+      "icon": "✂️",
+      "title": "100% Train Score = Loud Warning Siren",
+      "text": "In any real-world noisy domain (`medical, finance, student cohorts`), seeing `Train = 100.0%` on a single tree almost ALWAYS signals deep overfitting!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Architecture Tier",
+      "Typical Leaves",
+      "Train Acc",
+      "Val Mean ± Std",
+      "Diagnosis"
+    ],
+    "rows": [
+      [
+        "Stump (`d=1`)",
+        "`2` leaves",
+        "`74%`",
+        "`72% ± 2.1%`",
+        "Underfit (`missing feature interactions`)"
+      ],
+      [
+        "**Constrained (`d=3, min_leaf=8`)**",
+        "`6–8` leaves",
+        "`89%`",
+        "**`88% ± 1.8%`**",
+        "**Champion!** Optimal Bias-Variance balance"
+      ],
+      [
+        "Moderate (`d=5, min_leaf=3`)",
+        "`~16` leaves",
+        "`94%`",
+        "`84% ± 3.2%`",
+        "Mild variance creeping in"
+      ],
+      [
+        "Deep (`d=12, min_leaf=1`)",
+        "`40–70` leaves",
+        "`100%`",
+        "`73% ± 5.9%`",
+        "Overfit memorizer (`high variance & erratic folds!`)"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "5-Fold CV Mean ± Std",
+      "definition": "Average accuracy across 5 validation folds alongside standard deviation measuring model instability.",
+      "relevance": "Direct empirical Variance probe!"
+    },
+    {
+      "term": "Singleton Leaf Fraction (`% n <= 2`)",
+      "definition": "Percentage of terminal leaves holding 2 or fewer training samples.",
+      "relevance": "Quantifies exact outlier memorization severity inside deep trees."
+    },
+    {
+      "term": "Zero-Gap Bias vs Zero-Bias Overfit",
+      "definition": "`d=1` has tiny gap because BOTH scores are bad (`bias`); `d=12` has zero train bias (`100%`) yet huge variance gap!",
+      "relevance": "Distinguish both failure ends clearly."
+    },
+    {
+      "term": "Complexity-Accuracy Pareto Front",
+      "definition": "Models achieving top validation score per leaf budget (`never pick complex model when simpler matches or beats it!`).",
+      "relevance": "Clean model governance rule."
+    }
+  ],
+  "studioMode": "depthCompare",
+  "formulas": [
+    {
+      "name": "Cross-Validated Variance Spread",
+      "equation": "SD_CV = sqrt( (1/K) Σ_{k=1..K} (Val_k − Val_mean)² )",
+      "notes": "Deep trees inflate SD_CV sharply compared to shallow regularizers!"
+    },
+    {
+      "name": "Singleton Leaf Contamination Ratio",
+      "equation": "Fragile_Share = Count(Leaves with n_L ≤ 2) / Total_Leaves",
+      "notes": "Deep unpruned trees often reach 50%+ fragile singleton leaves!"
+    },
+    {
+      "name": "Effective Samples Per Leaf",
+      "equation": "ESS_leaf = N_train / Total_Leaves",
+      "notes": "Healthy >= 15–20 on modest ~200–500 tabular sets; < 5 warns bloat!"
+    },
+    {
+      "name": "Model Selection Score (`Parsimony Penalty`)",
+      "equation": "Choose argmax_m CV_Mean(m)   within  <= 1·SE preferring min Leaves!",
+      "notes": "Principled scientific selection criterion."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Coding Workshop",
+      "title": "Live 5-Fold Autopsy Shocked Students Celebrating `100%`!",
+      "detail": "Seeing `d=12` average `72% ± 5.8%` with `58%` singleton micro-leaves vs `d=3`'s rock-steady `88% ± 1.9%` cured 100%-train chasing forever!"
+    },
+    {
+      "location": "Kolkata FinTech Production Review",
+      "title": "Why Risk Committee Rejected a `0.3%` Deeper Variant",
+      "detail": "`d=6` (`28 leaves, gap 8.5%`) barely beat `d=3` (`7 leaves, gap 1.5%`)—bank rejected `d=6` over excessive fold variance!"
+    },
+    {
+      "location": "Clean Synthetic Rule Check (`Zero Noise`)",
+      "title": "When Deep Tree Matched Shallow (`Same Complexity Ceiling`)",
+      "detail": "When `0%` label noise ran cleanly, purity terminated BOTH `d=3` and `d=12` naturally at identical Depth 3—proving real-world noise drives the gap!"
+    },
+    {
+      "location": "Outlier Stress Injection Test",
+      "title": "Flipping Just 5 Training Labels Shattered `d=12` Validation",
+      "detail": "While `d=3, leaf=8` shrugged off 5 corrupted points effortlessly, `d=12` spawned 5 brand-new spiky leaves!"
+    }
+  ],
+  "pitfalls": [
+    "Comparing shallow vs deep models on just ONE lucky random `train_test_split` (`5-Fold CV` eliminates lucky split variance!).",
+    "Ignoring `StdDev` across folds—higher mean with triple variance fails unpredictably on new cohorts!",
+    "Reporting only Accuracy when comparing `d=1` vs `d=3` on imbalanced labels (`inspect F1 / AUC too`).",
+    "Checking `Leaves` without checking `Singleton Fraction` (`small leaves hide inside medium leaf totals`)."
+  ],
+  "bestPractices": [
+    "Always benchmark at least 3 tiers (`Shallow d=1..2`, `Balanced d=3..4 + leaf cap`, `Unconstrained Deep`) cleanly side-by-side.",
+    "Compute **5-Fold CV Mean ± Std**, **Total Leaves**, **Fragile Leaves (`n<=2`)**, and **Train-Val Gap** together.",
+    "Pick the simplest architecture sitting cleanly at top CV performance (`Parsimony`).",
+    "Run `worked_example_3_comparing_shallow_and_deep_trees_lab.py` to generate that exact 5-Fold forensic table in seconds!"
+  ],
+  "hintPrompt": "Check `worked_example_3_comparing_shallow_and_deep_trees_lab.py`! It evaluates 3 architectures (`Stump d=1`, `Regularized d=3 + min_leaf=8`, and `Deep Unpruned d=12, leaf=1`) across exact 5-Fold Cross Validation—comparing `Train`, `CV Val ± Std`, `Avg Leaves`, AND `Fragile <=2-row Leaves`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Across 5-Fold CV, Model A (`d=3, leaf=8`) gets `87.5% ± 1.6%` (`6 leaves, Train 89%`), while Model B (`d=12, leaf=1`) gets `74.0% ± 5.8%` (`54 leaves, Train 100%`). What explains Model B's massive **`±5.8%` StdDev**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "**High Variance**: `54` tiny memorized micro-leaves chase fold-specific outliers wildly, producing erratic swings across held-out folds!"
+        },
+        {
+          "label": "B",
+          "text": "Model B suffers from extreme Underfitting Bias"
+        },
+        {
+          "label": "C",
+          "text": "Model B used `StandardScaler`"
+        },
+        {
+          "label": "D",
+          "text": "Model A dropped too many useful leaves"
+        }
+      ],
+      "correct": "A",
+      "explanation": "High CV standard deviation quantifies deep-tree instability directly."
+    },
+    {
+      "id": 2,
+      "scenario": "Suppose a dataset has **`0.0%` label noise** (`exact noise-free deterministic XOR`) and we compare `d=3` vs `max_depth=12`. What happens cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both converge naturally around pure Depth 2/3 leaves (`identical ~100% CV score`) because real-world noise isn't present to push `d=12` deeper!"
+        },
+        {
+          "label": "B",
+          "text": "`d=12` still grows 10 levels chasing zero error"
+        },
+        {
+          "label": "C",
+          "text": "`d=3` crashes cleanly"
+        },
+        {
+          "label": "D",
+          "text": "`max_depth=12` turns into K-Means"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Natural purity stops growth at `0` impurity—showing noise is what lures deep trees into memorizing spikes."
+    }
+  ],
+  "labFileName": "worked_example_3_comparing_shallow_and_deep_trees_lab.py"
 };
 
-export default Topic11;
+export default function Topic11() {
+  return (
+    <DtPracticeTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

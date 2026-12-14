@@ -1,279 +1,234 @@
 /**
  * Topic 14: Worked Example 1: Constructing a confusion matrix
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Graded Assessment Questions (Basic to Advanced)
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
+    "id": "eval-t14-q1",
+    "question": "State the 3-step manual workflow to build a Confusion Matrix from lists `y_true` and `y_pred`.",
+    "shortAnswer": "1) Draw labeled grid (`Actual` rows, `Pred` cols); 2) Tally every `(y_true[i], y_pred[i])` pair; 3) Verify Row/Col/Grand totals match exact N.",
+    "explanation": "Prevents skipped or transposed items.",
+    "hint": "Grid -> Tally -> Checksum!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
+    "id": "eval-t14-q2",
+    "question": "In Worked Example 1 (`N = 12`), verify the counts of `TP, TN, FP, FN`.",
+    "shortAnswer": "`TP = 5, FN = 1, FP = 1, TN = 5` (`[[5, 1], [1, 5]]`).",
+    "explanation": "Student #5 was FN `(1,0)` and Student #7 was FP `(0,1)`.",
+    "hint": "5+1+1+5 = 12.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
+    "id": "eval-t14-q3",
+    "question": "What happens if your raw arrays have `len(y_true) != len(y_pred)`?",
+    "shortAnswer": "Comparison is invalid—check slicing or dropped indices before matrix tallying.",
+    "explanation": "1-to-1 sample alignment mandatory.",
+    "hint": "Equal lengths required!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
+    "id": "eval-t14-q4",
+    "question": "Compute `[[TN, FP], [FN, TP]]` for `yt=[0,0,1,1,1], yp=[0,1,1,0,1]`.",
+    "shortAnswer": "`TN=1, FP=1, FN=1, TP=2` -> `[[1, 1], [1, 2]]`.",
+    "explanation": "Row0=2, Row1=3, Sum=5.",
+    "hint": "Check index-by-index!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
+    "id": "eval-t14-q5",
+    "question": "When building a 3×3 matrix `[Fail, Pass, Merit]`, how many off-diagonal error bins exist?",
+    "shortAnswer": "`9 − 3 = 6` distinct misclassification cells.",
+    "explanation": "K² − K = 3(2) = 6.",
+    "hint": "K² minus K diagonal.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
+    "id": "eval-t14-q6",
+    "question": "Why check Row sums equal Actual counts AND Column sums equal Predicted counts?",
+    "shortAnswer": "Guarantees neither rows nor columns transposed accidentally.",
+    "explanation": "Two-way cross-check.",
+    "hint": "Row = Actual; Col = Predicted.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
+    "id": "eval-t14-q7",
+    "question": "What Python helper builds arbitrary K×K confusion matrices cleanly without external imports?",
+    "shortAnswer": "`cm[label_to_idx[yt]][label_to_idx[yp]] += 1` inside a loop over `zip(y_true, y_pred)`.",
+    "explanation": "Pure O(N) list indexing.",
+    "hint": "Index map dictionary + nested list!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
+    "id": "eval-t14-q8",
+    "question": "If `labels=['Cat', 'Dog', 'Fox']` appears in `confusion_matrix` WITHOUT `labels=` argument, how does sklearn order axes?",
+    "shortAnswer": "Sorted lexicographically alphabetically (`['Cat', 'Dog', 'Fox']`)—be careful when strings don't sort intuitively (`'High', 'Low', 'Med'`)!",
+    "explanation": "'High', 'Low', 'Medium' sorts alphabetically backwards!",
+    "hint": "Alphabetical default ordering!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q9",
+    "question": "Notice that `'High', 'Low', 'Medium'` sorts alphabetically into `'High' (0), 'Low' (1), 'Medium' (2)`. How do you keep natural ordinal order?",
+    "shortAnswer": "Pass `labels=['Low', 'Medium', 'High']` explicitly into `confusion_matrix(..., labels=...)`!",
+    "explanation": "Essential cleanup for ordinal multi-class matrices.",
+    "hint": "Pass `labels=[...]` explicitly!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q10",
+    "question": "In Worked Example 1, what single change converts `Student #5 (1,0)` into `TP`?",
+    "shortAnswer": "Lowering threshold slightly so Student #5 predicts `1` shifts Row 1 from `[1, 5]` to `[0, 6]`!",
+    "explanation": "Total Row 1 stays 6 cleanly.",
+    "hint": "FN becomes TP!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q11",
+    "question": "How many correct predictions lie on the diagonal of Worked Example 1 (`[[5,1],[1,5]]`)?",
+    "shortAnswer": "`5 + 5 = 10` correct out of `12` (`83.33%` Accuracy).",
+    "explanation": "Off-diagonals `1 + 1 = 2` errors.",
+    "hint": "Sum main diagonal!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q12",
+    "question": "What if all 12 test predictions were `0` on `[1,1,1,1,1,1,0,0,0,0,0,0]`?",
+    "shortAnswer": "`[[6, 0], [6, 0]]`: Column 1 (Predicted 1) stays `[0, 0]` (`Precision=0/0, Recall=0%`)!",
+    "explanation": "Empty column signals constant negative dummy.",
+    "hint": "Column 1 sums to zero!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q13",
+    "question": "Why is `ConfusionMatrixDisplay` in sklearn preferred over printing raw unlabelled NumPy arrays in notebooks?",
+    "shortAnswer": "Draws color heatmap WITH clear class names on both True & Predicted axes automatically.",
+    "explanation": "Eliminates manual reading slips.",
+    "hint": "Visual labels prevent axis flips!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q14",
+    "question": "Suppose a 4×4 matrix has trace `36` and grand total `45`. Find overall Accuracy.",
+    "shortAnswer": "`36 / 45 = 4 / 5 = 80.0%`.",
+    "explanation": "Trace / Grand total.",
+    "hint": "36 / 45 = 0.80.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q15",
+    "question": "If Row `'Spam'` (`Actual`) contains `[Ham=2, Promo=3, Spam=15]`, compute `'Spam'` Recall immediately.",
+    "shortAnswer": "`15 / (2 + 3 + 15) = 15 / 20 = 75.0%`.",
+    "explanation": "Row diagonal divided by Row sum.",
+    "hint": "15 / 20!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q16",
+    "question": "If Column `'Spam'` (`Pred`) contains `[Ham=1, Promo=4, Spam=15]`, compute `'Spam'` Precision immediately.",
+    "shortAnswer": "`15 / (1 + 4 + 15) = 15 / 20 = 75.0%`.",
+    "explanation": "Col diagonal divided by Col sum.",
+    "hint": "15 / 20!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q17",
+    "question": "Verify what `normalize='pred'` vs `normalize='true'` does in sklearn `confusion_matrix()`.",
+    "shortAnswer": "`'true'` divides every row by its sum (diagonal = Recall!); `'pred'` divides every column by its sum (diagonal = Precision!).",
+    "explanation": "Handy built-in option!",
+    "hint": "true->Row(Recall); pred->Col(Precision)!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q18",
+    "question": "What does `normalize='all'` divide every cell by?",
+    "shortAnswer": "Divides every cell by grand total `N` so matrix cells represent joint probabilities summing to `1.000`.",
+    "explanation": "Diagonal sums cleanly to Accuracy.",
+    "hint": "Cell / N.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q19",
+    "question": "When checking multi-label data (`1` movie can be BOTH `Action` and `Comedy`), why does standard `confusion_matrix` fail?",
+    "shortAnswer": "Standard `confusion_matrix` assumes single label per sample; use `multilabel_confusion_matrix(y_true, y_pred)` to emit one `2×2` grid per tag!",
+    "explanation": "Per-tag binary matrices.",
+    "hint": "`multilabel_confusion_matrix`!",
+    "level": "Advanced",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q20",
+    "question": "If `TP=8, FN=2, FP=3, TN=7`, write both Sklearn layout and Pos-First layout cleanly.",
+    "shortAnswer": "Sklearn `[0,1]`: `[[7, 3], [2, 8]]`; Pos-First `[1,0]`: `[[8, 2], [3, 7]]`.",
+    "explanation": "Both convey identical data once rows/cols are labeled clearly.",
+    "hint": "Label axes explicitly!",
+    "level": "Advanced",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q21",
+    "question": "Verify `row0_sum + row1_sum` vs `col0_sum + col1_sum` in `[[7,3],[2,8]]`.",
+    "shortAnswer": "Rows: `10 + 10 = 20`; Cols: `(7+2) + (3+8) = 9 + 11 = 20`.",
+    "explanation": "Both grand sums equal 20.",
+    "hint": "Grand sum invariant!",
+    "level": "Advanced",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q22",
+    "question": "Why should raw string arrays never carry trailing spaces before building a Confusion Matrix?",
+    "shortAnswer": "`'Spam'` vs `'Spam '` makes a 2×2 matrix blow up into 3×3 unexpectedly!",
+    "explanation": "Strip whitespace upfront.",
+    "hint": "Clean strings first!",
+    "level": "Advanced",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q23",
+    "question": "Suppose `y_pred` came as floats `[0.82, 0.41, 0.67]`. What step MUST happen BEFORE `confusion_matrix(y_true, ...)`?",
+    "shortAnswer": "Convert probabilities to discrete classes using threshold `τ`: `(probs >= 0.5).astype(int)`!",
+    "explanation": "Passing continuous floats throws `'Classification metrics can't handle a mix of binary and continuous targets'`!",
+    "hint": "Threshold floats to 0/1 first!",
+    "level": "Advanced",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q24",
+    "question": "What sklearn error triggers if you pass `.predict_proba()` into `confusion_matrix()` directly?",
+    "shortAnswer": "`ValueError: Classification metrics can't handle a mix of binary and continuous targets`.",
+    "explanation": "Remember: Confusion Matrix needs hard discrete labels; ROC/PR need continuous scores!",
+    "hint": "Hard predictions for CM; probabilities for AUC!",
+    "level": "Advanced",
+    "codeExample": "# Topic 14"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 1: Constructing a confusion matrix: What is a critical conceptual principle of Worked Example 1: Constructing a confusion matrix (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Constructing a confusion matrix covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Constructing a confusion matrix (Classification Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Constructing a confusion matrix operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Constructing a confusion matrix (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t14-q25",
+    "question": "Connect Topic 14 straight into Topics 15–18.",
+    "shortAnswer": "Now that we know how to construct a verified Confusion Matrix cleanly from raw forecasts, Topics 15–18 compute Accuracy, Precision, Recall, and F1 step by step from `[TN, FP, FN, TP]`!",
+    "explanation": "Matrix first -> ratios next.",
+    "hint": "Next: Accuracy, Precision, Recall, F1 worked math!",
+    "level": "Advanced",
+    "codeExample": "# Topic 14"
   }
 ];
 

@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic3_files/true_positive_lab.py?raw";
 import noteText from "./topic3_files/topic3_note.txt?raw";
 import questions from "./topic3_files/topic3_questions.js";
 
-const Topic3 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 3
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            True Positive
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore True Positive within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: True Positive
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, true positive establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive True Positive Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented true positive models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed true positive pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied true positive algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered true positive classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for True Positive
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for True Positive
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="true_positive_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="True Positive — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="True Positive"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 3 Note"
-          downloadFileName="topic3_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering True Positive in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 3,
+  "title": "True Positive",
+  "badgeCategory": "Matrix Quadrant 1 • Correct Positive Detection (Hit)",
+  "heroSummary": "A True Positive (TP) occurs when reality is Positive (`Actual = 1`) AND the model correctly predicts Positive (`Predicted = 1`). Maximizing True Positives is the central goal of fraud shields, disease screeners, and spam catchers—forming the shared numerator of Precision, Recall, and F1.",
+  "kpis": [
+    {
+      "label": "Condition",
+      "value": "Actual=1 & Pred=1",
+      "sub": "Correct positive alarm"
+    },
+    {
+      "label": "Sklearn Position",
+      "value": "cm[1, 1]",
+      "sub": "Bottom-right `[0,1]` matrix"
+    },
+    {
+      "label": "Numerator Role",
+      "value": "Shared by Prec/Rec/F1",
+      "sub": "Core numerator across all 3"
+    },
+    {
+      "label": "Upper Bound",
+      "value": "TP ≤ Actual Positives",
+      "sub": "Bounded by P = TP + FN"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is a True Positive (TP)?",
+      "body": "TP counts every sample where the target condition truly existed (`y_true = 1`) AND the classifier successfully raised the positive flag (`y_pred = 1`)—for instance, a phishing email caught cleanly in Spam or a defective PCB rejected at inspection."
+    },
+    {
+      "heading": "Why Is TP the Numerator of Precision, Recall & F1?",
+      "body": "Precision asks 'Out of my flags, how many were TP?', Recall asks 'Out of real cases, how many were TP?', and F1 blends both. If `TP = 0`, Precision, Recall, and F1 ALL immediately collapse to `0.000` regardless of how huge TN is!"
+    },
+    {
+      "heading": "How Can You Raise True Positives & Notice the Catch?",
+      "body": "You can boost TP either genuinely (better features, richer algorithm) OR artificially by simply lowering threshold `τ`. However, lowering `τ` alone almost always lets `FP` (False Positives) climb alongside `TP`—requiring Precision-Recall balancing!"
+    },
+    {
+      "heading": "When Is TP Maximized Value Worth Slight Extra Noise?",
+      "body": "Whenever missing a true event triggers severe loss or safety risk (cancer screening, bridge crack alerts, ₹1,00,000 card fraud), business ROI favors catching high TP even alongside tolerable extra manual checks."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚒",
+      "title": "Real Smoke, Real Fire Alarm",
+      "text": "A fire truly broke out in the kitchen AND the detector rang promptly—that is a True Positive saving the building!"
+    },
+    {
+      "icon": "🎣",
+      "title": "Fish Caught Inside the Net",
+      "text": "Think of TP as target fish captured in your net (`Precision` checks purity vs trash; `Recall` checks share of total pond fish caught)."
+    },
+    {
+      "icon": "🔑",
+      "title": "Zero TP Collapses Precision, Recall & F1 Together",
+      "text": "Having 995 True Negatives cannot hide `TP = 0`: every single positive metric multiplies/divides through `TP`!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Domain Example",
+      "Actual = 1",
+      "Predicted = 1",
+      "Real-World Benefit of TP"
+    ],
+    "rows": [
+      [
+        "Dengue Diagnosis",
+        "Patient infected",
+        "Lab flagged Positive",
+        "Early treatment initiated promptly"
+      ],
+      [
+        "UPI Fraud Engine",
+        "Fraudster swipe",
+        "Transaction blocked",
+        "Stops ₹50,000 theft immediately"
+      ],
+      [
+        "Spam Filter",
+        "Promotional scam",
+        "Sent to Junk",
+        "Keeps user's inbox clean"
+      ],
+      [
+        "Placement Model",
+        "High-ready student",
+        "Shortlisted for interview",
+        "Candidate earns top job offer cleanly"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Hit / True Detection",
+      "definition": "Classic signal-detection synonym for True Positive (TP).",
+      "relevance": "Matched ground-truth alert."
+    },
+    {
+      "term": "TP Numerator Invariant",
+      "definition": "`TP` sits alone in numerator of `Precision`, `Recall`, and `Sensitivity`.",
+      "relevance": "Guarantees `TP = 0 => F1 = 0`."
+    },
+    {
+      "term": "True Positive Rate (TPR)",
+      "definition": "`TP / (TP + FN)` — synonym for Recall and Sensitivity.",
+      "relevance": "Vertical axis of the classic ROC Curve!"
+    },
+    {
+      "term": "Upper Ceiling `P`",
+      "definition": "`TP <= TP + FN`; you cannot achieve more True Positives than true positives existing in data.",
+      "relevance": "Catches arithmetic overflows instantly."
+    }
+  ],
+  "studioMode": "confusion",
+  "formulas": [
+    {
+      "name": "Counting Formula",
+      "equation": "TP = Σ_{i=1..N} I(y_true[i] == 1  AND  y_pred[i] == 1)",
+      "notes": "In Python/NumPy: `np.sum((y_true == 1) & (y_pred == 1))`."
+    },
+    {
+      "name": "True Positive Rate (Recall)",
+      "equation": "TPR = TP / Actual_Positives = TP / (TP + FN)",
+      "notes": "Plotted on the Y-axis of ROC Curves."
+    },
+    {
+      "name": "Positive Predictive Value (Precision)",
+      "equation": "PPV = TP / Predicted_Positives = TP / (TP + FP)",
+      "notes": "Conditional probability `P(Actual=1 | Pred=1)`."
+    },
+    {
+      "name": "Conservation Law",
+      "equation": "TP + FN = Actual_Positives (Constant across all models on same test set)",
+      "notes": "Every gain of +1 TP automatically reduces FN by -1!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Fraud Operations Center",
+      "title": "Calculating Value Saved Per True Positive",
+      "detail": "At ₹18,500 average attempted UPI theft per case, catching 42 True Positives/week directly protects ₹7,77,000 in customer balances."
+    },
+    {
+      "location": "Barrackpore Diagnostic Clinic",
+      "title": "Tracing TP vs FN Conservation",
+      "detail": "Among 50 verified positive dengue slides, upgrading the classifier lifted TP from 38 to 47—simultaneously dropping missed FN cases from 12 down to 3!"
+    },
+    {
+      "location": "Shyamnagar Factory Quality Line",
+      "title": "High-TP Automated Defect Rejection",
+      "detail": "Camera CNN flags hairline cracks on 98/100 real faulty bottles (`TP=98`), blocking warranty failures before shipping."
+    },
+    {
+      "location": "Jadavpur EdTech Churn Retention",
+      "title": "Targeted Intervention From TP Signals",
+      "detail": "Flagging 30 truly at-risk students (`TP=30`) lets faculty mentor them early before exam dropouts happen."
+    }
+  ],
+  "pitfalls": [
+    "Celebrating high TP count alone without checking how many False Positives (`FP`) tagged along (predicting everyone Positive gets max TP!).",
+    "Allowing `TP > Actual_Positives` due to swapped axis/cell reading errors.",
+    "Confusing True Positive COUNT (`TP = 42` integers) with True Positive RATE (`TPR = 0.84` ratio).",
+    "Forgetting that `TP` depends directly on which class was chosen as `pos_label=1`."
+  ],
+  "bestPractices": [
+    "Always pair TP counts against BOTH `FP` (false alarms added) and `FN` (positives missed).",
+    "Confirm `0 <= TP <= sum(y_true == 1)` as an instant invariant check.",
+    "Log exact Rupee savings (`TP × avg_fraud_value`) when presenting business ROI to stakeholders.",
+    "Audit borderline TP probabilities near threshold `0.50` to understand decision margins."
+  ],
+  "hintPrompt": "Why can't ANY classifier ever raise `TP` without automatically reducing `FN` by the exact same number on a fixed test set?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Among 60 Actual fraud swipes (`y_true=1`), a detector catches `48` correctly while missing `12`. How many True Positives (`TP`) did it score, and what happens to `FN` if an improvement catches `5` more?",
+      "options": [
+        {
+          "label": "A",
+          "text": "TP = 48 initially; catching 5 more raises TP to 53 and drops FN from 12 down to 7"
+        },
+        {
+          "label": "B",
+          "text": "TP = 48 initially; FN remains 12"
+        },
+        {
+          "label": "C",
+          "text": "TP = 60"
+        },
+        {
+          "label": "D",
+          "text": "TP = 12"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Since `TP + FN = 60` stays conserved, gaining +5 TP subtracts 5 from FN directly."
+    },
+    {
+      "id": 2,
+      "scenario": "If a classifier achieves `TP = 0` alongside `TN = 990` and `FN = 10`, what are its Precision, Recall, and F1-Score?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Recall = 0.0, Precision = 0.0 (or undefined if FP=0), F1 = 0.0 despite 99% accuracy"
+        },
+        {
+          "label": "B",
+          "text": "F1 = 0.99"
+        },
+        {
+          "label": "C",
+          "text": "Recall = 1.0"
+        },
+        {
+          "label": "D",
+          "text": "Precision = 0.99"
+        }
+      ],
+      "correct": "A",
+      "explanation": "TP sits in the numerator of Precision, Recall, and F1—zero TP zeroes positive performance completely."
+    }
+  ],
+  "labFileName": "true_positive_lab.py",
+  "teacherNote": "Have Sachin verify `TP + FN = Total Positives` on every handwritten Confusion Matrix—if that sum drifts by even 1 from `y_true == 1` count, stop and re-check!"
 };
 
-export default Topic3;
+export default function Topic3() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

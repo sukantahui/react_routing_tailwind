@@ -1,77 +1,52 @@
-"""
-=============================================================================
-TOPIC 9: REDUCING UNDERFITTING
-Module: Overfitting and Underfitting (Slug: 005_002_overfitting-and-underfitting)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Reducing underfitting.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 9 Lab: Systematically Curing Underfitting (Domain Ratio + Easing Penalty + Nonlinear Basis)
+rng = np.random.default_rng(909)
+N = 300
+weight = rng.uniform(45, 110, size=N)
+height = rng.uniform(1.50, 1.95, size=N)
+# Realistic multiplicative domain rule: Obese Risk if BMI = W / H^2 >= 27.5
+true_bmi = weight / (height ** 2)
+y = ((true_bmi + rng.normal(0, 0.7, N)) >= 27.5).astype(int)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+tr_i, te_i = np.arange(200), np.arange(200, 300)
 
-class Topic9LabEngine:
-    """
-    Simulation engine for Reducing underfitting in Overfitting and Underfitting.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def stump_best_acc(x_1d, y_all, tr, te):
+    u = np.sort(np.unique(x_1d[tr]))
+    best_t, best_tr = None, -1.0
+    for i in range(len(u) - 1):
+        t = 0.5 * (u[i] + u[i+1])
+        for sign in [1, -1]:
+            p = (x_1d[tr] >= t).astype(int) if sign == 1 else (x_1d[tr] < t).astype(int)
+            acc = float(np.mean(p == y_all[tr]))
+            if acc > best_tr: best_tr, best_t = acc, (t, sign)
+    t, sign = best_t
+    p_te = (x_1d[te] >= t).astype(int) if sign == 1 else (x_1d[te] < t).astype(int)
+    return best_tr * 100, float(np.mean(p_te == y_all[te])) * 100
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Reducing underfitting",
-            "module": "Overfitting and Underfitting",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 9)")
-    print("REDUCING UNDERFITTING")
-    print("Module: Overfitting and Underfitting")
-    print("=" * 80)
-    
-    lab = Topic9LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def fit_logreg_scaled(X_mat, lam=0.01, steps=500):
+    Xtr, Xte = X_mat[tr_i], X_mat[te_i]
+    mu, sd = Xtr.mean(axis=0), Xtr.std(axis=0) + 1e-8
+    Ztr = np.column_stack([np.ones(len(Xtr)), (Xtr - mu) / sd])
+    Zte = np.column_stack([np.ones(len(Xte)), (Xte - mu) / sd])
+    w = np.zeros(Ztr.shape[1])
+    for _ in range(steps):
+        p = 1.0 / (1.0 + np.exp(-np.clip(Ztr @ w, -20, 20)))
+        g = (Ztr.T @ (p - y[tr_i])) / len(tr_i)
+        g[1:] += lam * w[1:]
+        w -= 0.25 * g
+    return float(np.mean(((Ztr @ w) >= 0) == y[tr_i])) * 100, float(np.mean(((Zte @ w) >= 0) == y[te_i])) * 100
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 9 LAB: CURING UNDERFITTING — STUMP vs ENGINEERED DOMAIN RATIO & EASED PENALTY")
+    print("=" * 84)
+    s_tr, s_te = stump_best_acc(weight, y, tr_i, te_i)
+    r_tr, r_te = fit_logreg_scaled(np.column_stack([weight, height]), lam=50.0) # Crushed by penalty!
+    e_tr, e_te = fit_logreg_scaled(np.column_stack([weight, height, true_bmi]), lam=0.05) # Ratio + clean lam!
+    b_tr, b_te = stump_best_acc(true_bmi, y, tr_i, te_i)
+    print(f"1) Single Weight Stump (Weak Signal!)        | Train: {s_tr:5.1f}% | Test: {s_te:5.1f}% -> HIGH BIAS!")
+    print(f"2) Raw Features + Crushing lam=50.0          | Train: {r_tr:5.1f}% | Test: {r_te:5.1f}% -> OVER-PENALIZED!")
+    print(f"3) Engineered BMI Stump (Domain Ratio Only!) | Train: {b_tr:5.1f}% | Test: {b_te:5.1f}% -> CURED IN 1 CUT!")
+    print(f"4) Full Features + BMI + Tuned lam=0.05      | Train: {e_tr:5.1f}% | Test: {e_te:5.1f}% -> SOLVED!")
+    print("=" * 84)

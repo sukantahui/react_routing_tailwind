@@ -1,77 +1,57 @@
-"""
-=============================================================================
-TOPIC 7: COMPARING TREE DEPTH
-Module: Decision Tree Model Building and Interpretation (Slug: 004_004-decision-tree-model-building-and-interpretation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Comparing tree depth.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 7 Lab: Systematic Tree Depth Sweep (Train vs Val Accuracy, Leaf Counts & Gap Audit!)
+rng = np.random.default_rng(2026)
+def make_nonlinear_data(n):
+    X = rng.uniform(0, 100, size=(n, 3))
+    # Rule requires 2 interactions + 3rd column noise!
+    y = (((X[:, 0] >= 55) & (X[:, 1] >= 45)) | ((X[:, 0] < 35) & (X[:, 1] >= 75))).astype(int)
+    noise = rng.random(n) < 0.08
+    y[noise] = 1 - y[noise]
+    return X, y
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X_tr, y_tr = make_nonlinear_data(180)
+X_va, y_va = make_nonlinear_data(350)
 
-class Topic7LabEngine:
-    """
-    Simulation engine for Comparing tree depth in Decision Tree Model Building and Interpretation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+def gini(y):
+    if len(y) == 0: return 0.0
+    p = np.mean(y == 1)
+    return 1.0 - p**2 - (1 - p)**2
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Comparing tree depth",
-            "module": "Decision Tree Model Building and Interpretation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def build(X, y, d, max_d, leaf_counter):
+    if len(np.unique(y)) == 1 or len(y) < 2 or d >= max_d:
+        leaf_counter[0] += 1
+        return {"leaf": int(np.mean(y) >= 0.5)}
+    pg, best = gini(y), (0.0, None)
+    for j in range(X.shape[1]):
+        u = np.sort(np.unique(X[:, j]))
+        for i in range(len(u) - 1):
+            t = 0.5 * (u[i] + u[i+1])
+            m = X[:, j] <= t
+            wg = (m.sum()*gini(y[m]) + (~m).sum()*gini(y[~m])) / len(y)
+            if (pg - wg) > best[0]: best = (pg - wg, (j, t, m))
+    if best[1] is None:
+        leaf_counter[0] += 1
+        return {"leaf": int(np.mean(y) >= 0.5)}
+    j, t, m = best[1]
+    return {"j": j, "t": t, "l": build(X[m], y[m], d+1, max_d, leaf_counter), "r": build(X[~m], y[~m], d+1, max_d, leaf_counter)}
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 7)")
-    print("COMPARING TREE DEPTH")
-    print("Module: Decision Tree Model Building and Interpretation")
-    print("=" * 80)
-    
-    lab = Topic7LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def eval_acc(node, X, y):
+    preds = []
+    for r in X:
+        c = node
+        while "leaf" not in c: c = c["l"] if r[c["j"]] <= c["t"] else c["r"]
+        preds.append(c["leaf"])
+    return float(np.mean(np.array(preds) == y))
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 88)
+    print("TOPIC 7 LAB: SYSTEMATIC TREE DEPTH COMPARISON (N_train=180, 8% Noise)")
+    print("=" * 88)
+    for d in [1, 2, 3, 4, 6, 10]:
+        lc = [0]
+        dt = build(X_tr, y_tr, 0, d, lc)
+        tr_a, va_a = eval_acc(dt, X_tr, y_tr), eval_acc(dt, X_va, y_va)
+        gap = (tr_a - va_a) * 100
+        print(f"max_depth={d:2d} | Leaves={lc[0]:3d} (Avg n={180/lc[0]:5.1f}) | Train={tr_a*100:5.1f}% | Val={va_a*100:5.1f}% | Gap={gap:+5.1f}%")
+    print("=" * 88)

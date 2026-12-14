@@ -1,280 +1,227 @@
-/**
- * Topic 11: Tree depth and overfitting
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #1)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
+    "id": "ou-t11-q1",
+    "question": "Why does increasing CART `max_depth` from `3` to `10` elevate overfitting risk dramatically?",
+    "shortAnswer": "Maximum terminal leaf boxes explode exponentially from `2^3 = 8` up to `2^10 = 1,024`, carving tiny isolated micro-boxes around noisy sample outliers.",
+    "explanation": "Exponential growth in leaf parameters outstrips moderate sample sizes.",
+    "hint": "`2^D` exponential leaves.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #2)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
+    "id": "ou-t11-q2",
+    "question": "What is scikit-learn's dangerous default value for `max_depth` and `min_samples_leaf` in `DecisionTreeClassifier()`?",
+    "shortAnswer": "`max_depth=None` and `min_samples_leaf=1`—which keeps splitting until leaves become 100% pure or unsplitable (`heavy default overfitting!`).",
+    "explanation": "Always explicitly pass `max_depth` & `min_samples_leaf` bounds.",
+    "hint": "Default = unbounded depth.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #3)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
+    "id": "ou-t11-q3",
+    "question": "Calculate exact upper bounds on terminal leaves for `DecisionTreeClassifier(max_depth=5, min_samples_leaf=10)` on `N_train=250` rows.",
+    "shortAnswer": "`min(2^5, floor(250 / 10)) = min(32, 25) = 25` maximum possible leaves.",
+    "explanation": "Two independent safety ceilings cooperate cleanly.",
+    "hint": "Minimum of `2^D` and `N / min_leaf`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #4)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
+    "id": "ou-t11-q4",
+    "question": "In `Topic 11 Lab` (`11% label flip noise`, true rule `(x1 >= 48) AND (x2 >= 42)`), why did `max_depth=1` fail noticeably compared to `depth=2` or `3`?",
+    "shortAnswer": "One split can test strictly `x1` OR `x2` (`max 2 regions`)—whereas the `AND` conjunction rectangle mathematically requires at least `depth=2`!",
+    "explanation": "Stump structural bias vs minimum depth needed for `AND` interactions.",
+    "hint": "Stump checks 1 variable only.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #5)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
+    "id": "ou-t11-q5",
+    "question": "At `max_depth=None` in `Topic 11 Lab`, what average sample support `rows / leaf` signals extreme overfitting immediately?",
+    "shortAnswer": "Dropping below `5 rows / leaf` (`often 1.5–4 rows/leaf`) while Train hits `100%` and Test craters below `depth=3`!",
+    "explanation": "Tiny leaf support quantifies overfit fragmentation directly.",
+    "hint": "Check `N_train / n_leaves`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #6)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
+    "id": "ou-t11-q6",
+    "question": "How does leaf sample count `N_leaf` directly impact `dt.predict_proba()` reliability?",
+    "shortAnswer": "Small 2-row leaves emit wild step estimates (`0.0, 0.5, 1.0` with huge binomial error `~35%`), while thick 30-row leaves produce smooth trustworthy risk scores!",
+    "explanation": "Enforcing `min_samples_leaf >= 15` dramatically improves Brier/Log-Loss.",
+    "hint": "Thick leaves stabilize probability.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #7)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
+    "id": "ou-t11-q7",
+    "question": "Compare capping **`max_depth=4`** vs capping **`max_leaf_nodes=12`** inside Decision Trees:",
+    "shortAnswer": "`max_depth=4` caps uniformly at depth 4 (`0..16` leaves), whereas `max_leaf_nodes=12` expands best-first (`investing split budget selectively deeper only in high-gain branches!`).",
+    "explanation": "Best-first leaf budgets handle asymmetric trees cleanly.",
+    "hint": "`max_leaf_nodes` allocates asymmetrically.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #8)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
+    "id": "ou-t11-q8",
+    "question": "Can a tree with `dt.get_depth() == 7` STILL underfit in rare configurations?",
+    "shortAnswer": "Yes—if an unbalanced chain splits 1 tiny 5% slice 7 levels deep while leaving the main 95% bulk unsplit (`check actual leaf balance & min_impurity_decrease!`), OR if missing linear diagonal combinations require `8+` cuts.",
+    "explanation": "Inspect depth AND `n_leaves()` AND CV accuracy together.",
+    "hint": "Check tree shape + CV.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #9)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q9",
+    "question": "Why does `Random Forest` prefer `max_depth` deeper (`10..None`) than a standalone single CART tree (`3..5`)?",
+    "shortAnswer": "Bagging reduces high depth variance by averaging hundreds of independent trees, turning low-bias deep splits into an asset rather than liability!",
+    "explanation": "Ensembles convert high-depth overfitting into rich low-error fits.",
+    "hint": "Averaging kills deep variance.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #10)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q10",
+    "question": "Compare Gradient Boosting trees (`max_depth=3..5`) vs Random Forest trees (`max_depth=10..None`): why are boosted trees kept SHALLOW?",
+    "shortAnswer": "Boosting **adds** trees sequentially onto errors (`already drives Bias down!`)—deep boosted trees memorize residuals within a few iterations!",
+    "explanation": "Shallow weak learners prevent rapid boosting overfitting.",
+    "hint": "Boosting sums errors cleanly from stumps.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #11)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q11",
+    "question": "What visual sign on `plot_tree` proves `max_depth` was set too deep?",
+    "shortAnswer": "Dozens of cramped tiny terminal boxes reading `samples = 1, value = [0, 1]` or `samples = 2, gini = 0.0` hanging off bottom branches.",
+    "explanation": "Instant visual verification on plotted diagrams.",
+    "hint": "Boxes with `samples = 1`.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #12)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q12",
+    "question": "If `depth=3` gives `CV = 87.2% ± 1.5%` and `depth=6` gives `CV = 87.5% ± 3.8%`, which depth should be shipped?",
+    "shortAnswer": "**`depth=3`**—virtually identical CV (`0.3%` within fold SE), 2.5x lower fold variance, and dramatically crisper readable rules!",
+    "explanation": "1-Standard-Error / Occam principle in action.",
+    "hint": "Tighter std + simpler rules wins.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #13)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q13",
+    "question": "How does `ccp_alpha` complement `max_depth=6` safely?",
+    "shortAnswer": "Lets CART inspect patterns down to depth 6 where genuine (`say rare anomaly branch`), then trims away noisy bottom branches wherever weighted gain fails `ccp_alpha`!",
+    "explanation": "Two-stage pre + post complexity safety net.",
+    "hint": "Coarse ceiling + selective trim.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #14)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q14",
+    "question": "Wait: how fast does inference (`predict()`) speed change between `depth=4` vs `depth=20`?",
+    "shortAnswer": "Single-sample traversal executes at most `depth` `if-else` checks (`4` vs `20` scalar comparisons—both nanoseconds in Cython!), though deep models consume much larger RAM/cache footprints on giant forests.",
+    "explanation": "Deep trees mainly hurt generalization & forest memory.",
+    "hint": "Memory + generalization cost dominates.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #15)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q15",
+    "question": "Why doesn't `StandardScaler` stop a `max_depth=None` tree from creating 1-row leaves?",
+    "shortAnswer": "Thresholds scale identically (`a * x <= a * t`), constructing the exact identical `depth` and `n_leaves`!",
+    "explanation": "Trees are strictly affine-invariant per feature.",
+    "hint": "Scaling never limits tree depth.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #16)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q16",
+    "question": "What happens to **Feature Importance (`MDI`)** on noisy irrelevant columns (`e.g. RandomNoiseCol`) as `max_depth` increases from `3 -> 15`?",
+    "shortAnswer": "Deep unpruned splits waste dozens of bottom branches chopping continuous noise values (`stealing massive fake MDI credit!`), distorting rankings completely!",
+    "explanation": "Check Permutation Importance on held-out `X_val` + cap depth.",
+    "hint": "Deep splits inflate noise MDI.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #17)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q17",
+    "question": "Does adding `random_state` reduce tree depth overfitting?",
+    "shortAnswer": "No—`random_state` only makes identical depth/leaf ties reproducible across runs.",
+    "explanation": "Only structural complexity parameters curb overfitting.",
+    "hint": "Reproducible != regularized.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #18)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q18",
+    "question": "If `N_train` jumps from `200` up to `50,000` on the SAME rich domain (`with min_samples_leaf=50`), how can optimal `max_depth` shift?",
+    "shortAnswer": "Optimal depth cleanly shifts deeper (`e.g. 3 -> 7`), because `50,000` samples can now statistically support `100+` leaves with `~400` rows per leaf safely!",
+    "explanation": "Safe depth scales logarithmically with sample volume.",
+    "hint": "Bigger N supports deeper safe splits.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #19)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q19",
+    "question": "Why evaluate `depth = 1..12` strictly against **K-Fold CV** (`not single 20% test`)?",
+    "shortAnswer": "Boundary depths like `depth=3 vs 4` trade closely; 5-Fold CV smooths noisy validation peaks cleanly so you pick real generalization depth.",
+    "explanation": "Reduces noisy depth selection mistakes.",
+    "hint": "Smooth depth curve via CV.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #20)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q20",
+    "question": "What happens if `class_weight='balanced'` is added alongside `max_depth=None` on a `98/2` skewed set?",
+    "shortAnswer": "Unpruned leaves still memorize noisy rare minority outliers heavily unless `min_samples_leaf` or `max_depth` constrains leaf size!",
+    "explanation": "Never skip depth/leaf bounds when upweighting classes.",
+    "hint": "Always pair weighting with pruning.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #21)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q21",
+    "question": "Spot the depth overfitting trap cleanly: `Depth 2 (Train 84%, CV 83%)`, `Depth 4 (Train 91%, CV 89%)`, `Depth 9 (Train 100%, CV 76%)`.",
+    "shortAnswer": "**`Depth 9`** overfit severely (`24%` gap); **`Depth 4`** sits right at sweet spot!",
+    "explanation": "Max CV (`89%`) with minimal `2%` gap.",
+    "hint": "Pick peak CV (`Depth 4`).",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #22)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q22",
+    "question": "In `Topic 11 Lab`, why did `Depth 3` (`~88%`) never pass `89%–90%` even cleanly tuned?",
+    "shortAnswer": "Because **11% random label noise** caps theoretical Bayes optimal limit at `89.0%`!",
+    "explanation": "Cannot beat true random label flip floor without overfitting.",
+    "hint": "11% flips cap clean ceiling at 89%.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #23)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q23",
+    "question": "Which method exports exact depth & leaf counts on fitted scikit-learn trees cleanly?",
+    "shortAnswer": "`dt.get_depth()` and `dt.get_n_leaves()` (`plus dt.tree_.node_count for internal+leaf nodes`).",
+    "explanation": "Direct post-fit complexity audit getters.",
+    "hint": "`get_depth()` & `get_n_leaves()`.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #24)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q24",
+    "question": "Can `max_features < d` (`random feature subsampling at each split`) help curb depth overfitting slightly inside trees?",
+    "shortAnswer": "Mildly inside ensembles (`Random Forest`)—though on a single standalone tree, missing key features at root creates higher variance/bias unless bagged across 100 trees!",
+    "explanation": "Keep `max_features=None` on single trees and use `max_depth / min_samples_leaf / ccp_alpha`.",
+    "hint": "Use `max_features` primarily in ensembles.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth & Overfitting"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #25)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #26)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #27)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #28)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #29)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Tree depth and overfitting: What is a critical conceptual principle of Tree depth and overfitting (Concept #30)?",
-    "shortAnswer": "Essential principle of Tree depth and overfitting covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth and overfitting (Overfitting and Underfitting), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth and overfitting operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth and overfitting (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "ou-t11-q25",
+    "question": "Golden rule on Tree Depth & Overfitting?",
+    "shortAnswer": "Never accept `max_depth=None`: tune `(max_depth, min_samples_leaf, ccp_alpha)` on CV until leaf density (`>= 10–25 rows/leaf`) and generalization parity lock cleanly!",
+    "explanation": "Prevent exponential leaf fragmentation.",
+    "hint": "Bound depth + leaf size + CV.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth & Overfitting"
   }
 ];
-
-export default questions;

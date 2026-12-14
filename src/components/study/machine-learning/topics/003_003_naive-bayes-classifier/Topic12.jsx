@@ -1,299 +1,252 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import NbTopicShell from "../../nb/NbTopicShell";
 import labCode from "./topic12_files/numerical_exercises_lab.py?raw";
 import noteText from "./topic12_files/topic12_note.txt?raw";
 import questions from "./topic12_files/topic12_questions.js";
 
-const Topic12 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Naive Bayes Classifier • Topic 12
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Numerical Exercises
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Numerical Exercises within the comprehensive framework of Naive Bayes Classifier. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Numerical Exercises
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Naive Bayes Classifier, numerical exercises establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Numerical Exercises Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented numerical exercises models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed numerical exercises pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied numerical exercises algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered numerical exercises classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Numerical Exercises
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Numerical Exercises
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="numerical_exercises_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Numerical Exercises — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Numerical Exercises"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 12 Note"
-          downloadFileName="topic12_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Numerical Exercises in Naive Bayes Classifier is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 12,
+  "title": "Numerical Exercises",
+  "badgeCategory": "Exam & Coding Bootcamp • Exact Formula Drills & Self-Check Invariants",
+  "heroSummary": "Master all BCAC701B / university examination numericals on Naive Bayes through 5 complete exam archetypes with exact hand derivations and Python auto-verifiers: Binary Bayes Base-Rate Updating, Multi-Column Categorical Tables, Laplace Word Smoothing, Gaussian PDF Evaluations, and Log-Sum-Exp Posteriors.",
+  "kpis": [
+    {
+      "label": "Drill Archetypes",
+      "value": "5 Exam Blueprints",
+      "sub": "Bayes, Cat, Text, Gauss, Log"
+    },
+    {
+      "label": "Posterior Check",
+      "value": "Σ P(C_k|X) = 1.000",
+      "sub": "Mandatory normalization step"
+    },
+    {
+      "label": "Column Checksum",
+      "value": "Σ P(x_i=v|C) = 1.0",
+      "sub": "Catch count mistakes fast"
+    },
+    {
+      "label": "Log Guard",
+      "value": "Underflow Proof",
+      "sub": "Never trust raw 0.0 products"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Numerical Archetypes Appear on Naive Bayes Exams?",
+      "body": "1) Binary Bayes Inversion (sensitivity, false-positive rate, base prevalence). 2) Categorical Multi-Column Inference (Play Cricket / Buy Computer with optional zero smoothing). 3) Multinomial Text Classification (Word counts, global `|V|`, Laplace `α=1`). 4) Gaussian Naive Bayes (compute `μ_k, σ²_k`, bell PDF, multiply & normalize). 5) Log-Posterior & Log-Sum-Exp normalization."
+    },
+    {
+      "heading": "Why Rely on Invariant Sanity Checks Under Exam Pressure?",
+      "body": "Checking three rapid invariants—(a) Priors sum to 1, (b) Conditional distributions inside each class sum to 1, and (c) Normalized posteriors stay between 0 and 1 and sum to 1—eliminates 90% of careless arithmetic slips!"
+    },
+    {
+      "heading": "How Should Written Exam Solutions Be Structured?",
+      "body": "Step 1: State exact class priors explicitly. Step 2: Tabulate per-class likelihood counts clearly (showing smoothing numerator & denominator `N_c + K_i` or `N_w_c + V`). Step 3: Compute unnormalized scores keeping 4–5 decimals. Step 4: Normalize by dividing by total evidence `U_1 + U_2` and box the winning class!"
+    },
+    {
+      "heading": "When Are You Ready for Topic 13 Master Quiz Certification?",
+      "body": "When all 5 archetypes verify cleanly against `numerical_exercises_lab.py` without looking up denominators and both Diagnostic Checks below score 2/2!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🧾",
+      "title": "Bank Ledger Checksums",
+      "text": "Never multiply a single likelihood row before summing all values of that attribute inside Class C to confirm it totals 1.000!"
+    },
+    {
+      "icon": "⚖️",
+      "title": "Watch the Three Denominators Carefully",
+      "text": "Prior divides by `N_docs`. Categorical divides by `count(C) + K_i`. Text Multinomial divides by `TotalWords(C) + |V|`. Keep the three denominators visually separated!"
+    },
+    {
+      "icon": "🧮",
+      "title": "Keep Fractions Unrounded Until Step 3",
+      "text": "Cancelling `(9/14) × (2/9)` into `1/7` avoids 20% rounding errors before multiplying!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Exam Drill Type",
+      "Exact Denominator",
+      "Classic Mistake",
+      "Instant Sanity Check"
+    ],
+    "rows": [
+      [
+        "1. Exact Bayes Disease/Fraud",
+        "P(E|H)P(H) + P(E|¬H)P(¬H)",
+        "Reporting Sensitivity P(+|D) directly",
+        "Rare Prior (<5%) rarely exceeds 50% after 1 noisy test"
+      ],
+      [
+        "2. Categorical Table (α=1)",
+        "N_c + K_i (col categories)",
+        "Using N_total=14 instead of N_c",
+        "Sum attribute probabilities within Class = 1.000"
+      ],
+      [
+        "3. Text Bag-of-Words (α=1)",
+        "TotalWords_c + |V| (global vocab)",
+        "Using Doc Count instead of Word Count",
+        "Sum all |V| word probs in Class = 1.000"
+      ],
+      [
+        "4. GaussianNB Continuous",
+        "σ²_k = Σ(x−μ_k)² / N_k",
+        "Computing global μ/σ² across classes",
+        "Closer to Class Mean -> higher density (if σ equal)"
+      ],
+      [
+        "5. Log-Sum-Exp Probabilities",
+        "Σ_j exp(L_j − max(L))",
+        "Comparing `-15 > -12` backwards!",
+        "Higher (less negative) log score always wins!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Three-Denominator Discipline",
+      "definition": "Keeping Prior (`N`), Categorical (`N_c + K_i`), and Multinomial Text (`N_words_c + |V|`) denominators distinct.",
+      "relevance": "Eliminates #1 exam point deduction."
+    },
+    {
+      "term": "Cancellation Shortcut",
+      "definition": "Keeping priors & likelihoods in symbolic fraction form (`(9/14)×(2/9)`) until final reduction.",
+      "relevance": "Boosts mental accuracy without heavy decimals."
+    },
+    {
+      "term": "Signed Log Comparison",
+      "definition": "Evaluating negative natural logs (`-4.2 > -6.8`) accurately.",
+      "relevance": "Less negative log score represents higher probability!"
+    },
+    {
+      "term": "Normalization Audit",
+      "definition": "Dividing raw `U_k` by `Σ U_j` so final answer reads cleanly as calibrated percentages summing to 100%.",
+      "relevance": "Mandatory final step on quantitative rubrics."
+    }
+  ],
+  "studioMode": "worked",
+  "formulas": [
+    {
+      "name": "Drill 1: 1,000-Sample Bayes Check",
+      "equation": "TP = 1000·P(H)·P(+|H) ,  FP = 1000·(1−P(H))·P(+|¬H) ,  P(H|+) = TP / (TP + FP)",
+      "notes": "Fastest error-proof mental check for binary Bayes problems."
+    },
+    {
+      "name": "Drill 2 & 3: Smoothing Denominators Side-by-Side",
+      "equation": "Categorical: (c + α)/(N_c + α·K_i)   |   Multinomial Text: (c + α)/(N_words_c + α·|V|)",
+      "notes": "Verify `K_i` (column levels) vs `|V|` (entire vocabulary)."
+    },
+    {
+      "name": "Drill 4: Gaussian Peak Ratio (Equal Variances)",
+      "equation": "f(x|μ_1,σ²) / f(x|μ_0,σ²) = exp( [−(x−μ_1)² + (x−μ_0)²] / (2σ²) )",
+      "notes": "`1/√(2πσ²)` cancels cleanly whenever variances match!"
+    },
+    {
+      "name": "Drill 5: Binary Probability From Log Difference ΔL",
+      "equation": "ΔL = L_1 − L_0  ⇒  P(C_1 | X) = 1 / (1 + e^{−ΔL})",
+      "notes": "If ΔL = +2.197 ≈ ln(9), P(C_1|X) = 9/10 = 90.0% immediately!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Mock Test 1",
+      "title": "Buy Computer = Yes/No Categorical Derivation",
+      "detail": "Age, Income, Student, Credit columns solved in 4 lines using exact fraction cancellation."
+    },
+    {
+      "location": "Kolkata University Past Paper Drill",
+      "title": "Spam Corpus Zero-Trap With α=1 Smoothing",
+      "detail": "Prevents zero collapse on unseen keywords while matching scikit-learn `MultinomialNB(alpha=1.0)` down to 6 decimal places."
+    },
+    {
+      "location": "Jadavpur Lab Numerical Audit",
+      "title": "Height/Weight Gender GaussianNB Drill",
+      "detail": "Classic Gender classification (`Height=6ft, Weight=130lbs`) demonstrates Gaussian PDF calculation clearly."
+    },
+    {
+      "location": "Naihati Calibration Check",
+      "title": "Converting Deep Negative Log Scores (`-104.2` vs `-106.5`)",
+      "detail": "Practicing Log-Sum-Exp recovers exact 90.9% vs 9.1% without calculator overflow."
+    }
+  ],
+  "pitfalls": [
+    "Reversing negative inequalities (`thinking -18 is larger than -12`).",
+    "Forgetting `α·|V|` on BOTH classes—using `N_c + |V|` on Class 1 and unsmoothed `N_c` on Class 0!",
+    "Reporting `1/√(2π)` wrong or plugging `σ` instead of `σ²` inside Gaussian formulas.",
+    "Omitting normalization and leaving raw `0.0053` vs `0.0206` unnormalized."
+  ],
+  "bestPractices": [
+    "Re-verify every hand calculation using the 5 automated self-checking routines in `numerical_exercises_lab.py`.",
+    "Draw neat lined likelihood tables before plugging numbers into products.",
+    "Always box final percentage posteriors AND winning class label clearly.",
+    "Verify `0 <= P(C_k | X) <= 1` and `Σ P(C_k | X) = 1.000` on every answer."
+  ],
+  "hintPrompt": "Notice the handy rule of thumb for Log-Sum-Exp: if Winner's log-score beats Runner-Up by `+ln(9) ≈ +2.20`, its posterior share is automatically `9 / 10 = 90.0%`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You computed log-posteriors `L(Yes) = -42.0` and `L(No) = -44.2` (`ΔL = +2.2`). Approximately what is `P(Yes | X)`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1 / (1 + e^-2.2) ≈ 90.0% (Yes wins!)"
+        },
+        {
+          "label": "B",
+          "text": "No wins because 44.2 > 42.0"
+        },
+        {
+          "label": "C",
+          "text": "50.0% because both logs are negative"
+        },
+        {
+          "label": "D",
+          "text": "42 / (42 + 44.2) = 48.7%"
+        }
+      ],
+      "correct": "A",
+      "explanation": "-42.0 > -44.2 by +2.2 nats; e^2.2 ≈ 9.025, giving 9.025 / 10.025 ≈ 90.0% for Yes!"
+    },
+    {
+      "id": 2,
+      "scenario": "Which denominator pair is correct when applying Laplace smoothing (`α = 1`)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Categorical feature i: `count(C) + K_i`; Multinomial Text word: `total_words(C) + |V|`"
+        },
+        {
+          "label": "B",
+          "text": "Both always divide by total dataset rows N"
+        },
+        {
+          "label": "C",
+          "text": "Text divides by document count `count(C) + |V|` while Categorical divides by N"
+        },
+        {
+          "label": "D",
+          "text": "Neither needs α inside the denominator"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Keeping Categorical `count(C)+K_i` vs Text `total_words(C)+|V|` distinct preserves exact distribution sums!"
+    }
+  ],
+  "labFileName": "numerical_exercises_lab.py",
+  "teacherNote": "Write the Three Denominators (`N_docs` vs `N_c + K_i` vs `N_words_c + |V|`) across the top of your rough sheet before solving any Naive Bayes exam numerical!"
 };
 
-export default Topic12;
+export default function Topic12() {
+  return (
+    <NbTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

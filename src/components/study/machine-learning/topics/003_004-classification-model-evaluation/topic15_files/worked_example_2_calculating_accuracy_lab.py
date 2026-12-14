@@ -1,77 +1,29 @@
 """
 =============================================================================
-TOPIC 15: WORKED EXAMPLE 2: CALCULATING ACCURACY
+TOPIC 15: WORKED EXAMPLE 2 - CALCULATING ACCURACY, ERROR RATE & BALANCED ACC
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 2: Calculating accuracy.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def solve_accuracy(title: str, tn: int, fp: int, fn: int, tp: int):
+    n = tn + fp + fn + tp
+    acc = (tp + tn) / n
+    err = (fp + fn) / n
+    tpr = tp / (tp + fn)
+    tnr = tn / (tn + fp)
+    bal_acc = 0.5 * (tpr + tnr)
+    maj_floor = max(tp + fn, tn + fp) / n
+    print(f"{title}:")
+    print(f"  Matrix: TN={tn}, FP={fp}, FN={fn}, TP={tp} (N={n})")
+    print(f"  Accuracy = ({tp}+{tn})/{n} = {acc*100:.2f}% | Error Rate = {err*100:.2f}% | Maj Baseline = {maj_floor*100:.1f}%")
+    print(f"  Balanced Acc = 0.5*({tpr:.4f} + {tnr:.4f}) = {bal_acc*100:.2f}%\n")
 
-class Topic15LabEngine:
-    """
-    Simulation engine for Worked Example 2: Calculating accuracy in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 2: Calculating accuracy",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 15)")
-    print("WORKED EXAMPLE 2: CALCULATING ACCURACY")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic15LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 80)
+    print("TOPIC 15 LAB: WORKED ACCURACY DERIVATIONS & IMBALANCE VERIFICATION")
+    print("=" * 80)
+    solve_accuracy("Case A: Standard Student Cohort", tn=45, fp=10, fn=5, tp=40)
+    solve_accuracy("Case C1: Dummy Fraud (2% Pos)",   tn=980, fp=0, fn=20, tp=0)
+    solve_accuracy("Case C2: Fraud Shield (2% Pos)",  tn=950, fp=30, fn=2, tp=18)
+    print("=" * 80)

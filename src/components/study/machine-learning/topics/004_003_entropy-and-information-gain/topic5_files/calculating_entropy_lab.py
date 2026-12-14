@@ -1,77 +1,35 @@
-"""
-=============================================================================
-TOPIC 5: CALCULATING ENTROPY
-Module: Entropy and Information Gain (Slug: 004_003_entropy-and-information-gain)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
+from math import gcd
+from functools import reduce
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Calculating entropy.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
-
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic5LabEngine:
-    """
-    Simulation engine for Calculating entropy in Entropy and Information Gain.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Calculating entropy",
-            "module": "Entropy and Information Gain",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("CALCULATING ENTROPY")
-    print("Module: Entropy and Information Gain")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def calc_entropy_detailed(name, counts):
+    c = np.asarray(counts, dtype=int)
+    g = int(reduce(gcd, c.tolist())) if np.any(c > 0) else 1
+    reduced = (c // g).tolist()
+    n = int(c.sum())
+    terms = []
+    h_tot = 0.0
+    for cnt in c:
+        if cnt == 0:
+            terms.append("0 -> 0.0000")
+        else:
+            p = cnt / n
+            val = -p * np.log2(p)
+            h_tot += val
+            terms.append(f"{cnt}/{n}({p:.4f})->+{val:.4f}")
+    print(f"{name:22s} | Ratio={reduced} | H={h_tot:.4f} bits | Terms: {', '.join(terms)}")
+    return float(h_tot)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 88)
+    print("TOPIC 5 LAB: STEP-BY-STEP NODE ENTROPY CALCULATOR (WITH GCD REDUCTION)")
+    print("=" * 88)
+    calc_entropy_detailed("PlayTennis Root",   [9, 5])
+    calc_entropy_detailed("Sunny / Rain",      [2, 3])
+    calc_entropy_detailed("Overcast Pure",     [4, 0])
+    calc_entropy_detailed("Humidity High",     [3, 4])
+    calc_entropy_detailed("Humidity Normal",   [6, 1])
+    calc_entropy_detailed("Windy Weak [6,2]",  [6, 2])
+    calc_entropy_detailed("Batch [120, 40]",   [120, 40])
+    print("=" * 88)
+

@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import OverfitTopicShell from "../../overfit-underfit/OverfitTopicShell";
 import labCode from "./topic2_files/underfitting_lab.py?raw";
 import noteText from "./topic2_files/topic2_note.txt?raw";
-import questions from "./topic2_files/topic2_questions.js";
+import { questions } from "./topic2_files/topic2_questions.js";
 
-const Topic2 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Overfitting and Underfitting • Topic 2
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Underfitting
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Underfitting within the comprehensive framework of Overfitting and Underfitting. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Underfitting
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Overfitting and Underfitting, underfitting establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Underfitting Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented underfitting models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed underfitting pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied underfitting algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered underfitting classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Underfitting
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Underfitting
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="underfitting_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Underfitting — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Underfitting"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 2 Note"
-          downloadFileName="topic2_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Underfitting in Overfitting and Underfitting is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 2,
+  "title": "Underfitting",
+  "badgeCategory": "High Bias Failure • Rigid Model Misses True Signal",
+  "heroSummary": "Underfitting strikes when a model lacks sufficient expressive capacity (or carries excessive regularization / poor features) to capture even the dominant underlying relationship inside training data—exhibiting poor accuracy equally on BOTH Training and Testing partitions.",
+  "kpis": [
+    {
+      "label": "Symptom",
+      "value": "Train ~ Test (Low)",
+      "sub": "62% Train & 61% Test"
+    },
+    {
+      "label": "Error Profile",
+      "value": "High Bias",
+      "sub": "Systematically wrong shape"
+    },
+    {
+      "label": "Trap Mistake",
+      "value": "More Rows Won't Fix!",
+      "sub": "Both already converged low"
+    },
+    {
+      "label": "Fix Direction",
+      "value": "Boost Capacity / Signal",
+      "sub": "Depth, nonlinearity, lower penalty"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Does Underfitting Look Like Empirically?",
+      "body": "Unlike overfitting (which gleams on `X_train` and fails on `X_test`), an underfitted model performs poorly **everywhere**—failing to score cleanly even on the exact training rows it just studied (`Train Acc = 64%, Test Acc = 63%`)!"
+    },
+    {
+      "heading": "Why Is Underfitting Sometimes Confused With Inherent Problem Difficulty?",
+      "body": "When Train & Test sit identically at `65%`, beginners often guess 'Data is too noisy, nothing works!'—yet checking a Decision Tree (`depth 4`) or Polynomial Degree `2–3` suddenly shoots BOTH Train & Test cleanly up to `91%`!"
+    },
+    {
+      "heading": "How Do We Diagnose Underfitting vs Irreducible Noise?",
+      "body": "Compare against a more flexible benchmark (`Random Forest / GBDT / MLP` or engineered interactions). If a richer model easily breaks the `65%` ceiling on CV while keeping a small Train-Val gap, your initial model was unequivocally **underfitting**!"
+    },
+    {
+      "heading": "When Do Disciplined Engineers Intentionally Trigger Mild Underfitting?",
+      "body": "Over-regularizing (`alpha = 100.0`, `max_depth = 1`, dropping critical columns during hasty feature pruning, or halting gradient training at epoch 2) directly induces High-Bias underfitting."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "📐",
+      "title": "Measuring a Winding River With One Straight Ruler",
+      "text": "A rigid single wooden plank (`Linear Regression`) lays stiffly across river bends (`True Signal`)—missing left banks, center currents, AND right banks consistently on BOTH maps (`Train` & `Test`)!"
+    },
+    {
+      "icon": "🐢",
+      "title": "Governor Speed Limiter Locked at 20 km/h",
+      "text": "Cranking Ridge `alpha = 5000` or locking `max_depth = 1` prevents the car from even accelerating up normal highway hills—zero overfitting risk, terrible arrival time!"
+    },
+    {
+      "icon": "🕶️",
+      "title": "Blurry Eyeglasses (`High Bias`)",
+      "text": "Training more hours wearing blurry lenses won't clear street signs—you must switch to sharper optics (`nonlinear features / depth`) first!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Diagnostic Sign",
+      "Underfitting (`High Bias`)",
+      "Overfitting (`High Variance`)",
+      "Remedy Verification"
+    ],
+    "rows": [
+      [
+        "Training Error",
+        "**High** (Bad fit even in-sample!)",
+        "Very Low / Near 0",
+        "Check `score(X_train, y_train)` vs domain goal"
+      ],
+      [
+        "Testing Error",
+        "**Equally High** (Small Train-Test Gap)",
+        "High (Large Train-Test Gap)",
+        "Check `return_train_score=True`"
+      ],
+      [
+        "Response to 5x More Identical Rows",
+        "**Zero Help** (Stays flat at same low ceiling)",
+        "Improves Test slowly upward (`narrows gap`)",
+        "Verify using `learning_curve`"
+      ],
+      [
+        "Action on Regularization (`lambda`)",
+        "**REDUCE** `lambda` (`less penalty`)",
+        "**INCREASE** `lambda` (`more penalty`)",
+        "Sweep `lambda` downward cleanly"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Structural High Bias",
+      "definition": "Systematic prediction error occurring because assumed hypothesis family (line, depth-1 stump) cannot approximate true functional form.",
+      "relevance": "Core cause behind underfitting."
+    },
+    {
+      "term": "Over-Regularization",
+      "definition": "Setting penalties (`alpha`, `ccp_alpha`, `min_samples_leaf`, `dropout`) so aggressive that valid predictive patterns vanish.",
+      "relevance": "Very common self-inflicted underfitting bug!"
+    },
+    {
+      "term": "Feature Starvation",
+      "definition": "Missing nonlinear ratios, interactions, domain features, or important input attributes needed to separate classes.",
+      "relevance": "Requires domain feature engineering, not just bigger deep nets."
+    },
+    {
+      "term": "Under-Training / Premature Stop",
+      "definition": "Halting iterative SGD/Adam/Boosting optimization far before reaching loss convergence (`e.g. max_iter=5`).",
+      "relevance": "Always check `ConvergenceWarning` and loss curves!"
+    }
+  ],
+  "studioMode": "complexity",
+  "formulas": [
+    {
+      "name": "Underfitting Metric Signature",
+      "equation": "Train_Score ≈ CV_Val_Score << Target_SLA   (Gap ~ 0%–2%)",
+      "notes": "Low parity exposes insufficient model power or missing input features."
+    },
+    {
+      "name": "Excess Shrinkage Bias Limit",
+      "equation": "lim_{lam -> inf} w_Ridge = 0   =>   y_hat = mean(y_train)   (Constant Stump!)",
+      "notes": "Extreme regularization collapses all slopes to zero, ignoring every feature `X`."
+    },
+    {
+      "name": "Learning Curve Bias Ceiling",
+      "equation": "lim_{N -> inf} Error_train(N) = lim_{N -> inf} Error_val(N) = Bias^2 + sigma^2 >> sigma^2",
+      "notes": "Proves mathematically why gathering more rows fails to cure High Bias."
+    },
+    {
+      "name": "Decision Stump Bottleneck",
+      "equation": "Depth = 1  ->  Max 2 Terminal Regions  (Strict 1-Feature Partition)",
+      "notes": "Impossible to model multi-factor (`AND / XOR`) business logic cleanly."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Ride-Surge Pricing",
+      "title": "Linear `Deg 1` Underfit Rush-Hour Dual Peaks",
+      "detail": "Morning (`9 AM`) and Evening (`6 PM`) spikes form double peaks; Linear regression across Hour-of-Day averaged a flat line (`R2 = 0.08`) until cyclical/tree features jumped `R2` to `0.86`!"
+    },
+    {
+      "location": "Durgapur Student Dropout Flagging",
+      "title": "Over-Pruned `min_samples_leaf=150` Collapsed Cohort",
+      "detail": "With `280` total training students, setting `min_samples_leaf=150` made EVERY split invalid (`cannot leave 150 in both children!`), turning tree into constant root majority!"
+    },
+    {
+      "location": "Bengaluru Logistic Regression Convergence Trap",
+      "title": "`max_iter=10` & Unscaled Inputs Induced False High Bias",
+      "detail": "Without `StandardScaler`, Gradient Descent barely moved along steep unscaled INR vs Age contours in 10 steps (`leaving Train=58%, Test=57%`!). Scaling + `max_iter=1000` shot accuracy to 89%!"
+    },
+    {
+      "location": "E-Commerce Fraud Screening",
+      "title": "Missing `Amount / Avg_30d` Ratio Starved Depth-2 Tree",
+      "detail": "Raw transaction amount looked identical between CEOs and thieves; adding `Txn_to_Avg_Ratio` unlocked clean high-precision separation immediately."
+    }
+  ],
+  "pitfalls": [
+    "Assuming 'Small Train-Test gap (`64% vs 63%`) means my model is great & converged!' (`ignores absolute accuracy floor!`).",
+    "Paying to collect 5x more training samples when a `learning_curve` already flatlines at `64%`.",
+    "Blindly setting `min_samples_leaf = 0.6` (`impossible split > 50%!`) forcing scikit-learn to return a 1-node root stump!",
+    "Ignoring `sklearn ConvergenceWarning: lbfgs failed to converge` (`leaving optimizer half-trained = artificial underfit!`)."
+  ],
+  "bestPractices": [
+    "Always benchmark flexible capacity (`e.g. GBDT / Poly Deg 3 / unpruned quick probe`) briefly to establish what signal ceiling actually exists inside `X`!",
+    "Fix convergence/scaling warnings (`StandardScaler` + adequate `max_iter` / `learning_rate`) BEFORE concluding a linear model fails.",
+    "Lower excessive regularization penalties (`reduce Ridge alpha, increase C, raise max_depth`).",
+    "Engineer meaningful nonlinear interactions & ratios (`x1 * x2`, `x1 / x2`, cyclical hours, target domain flags)."
+  ],
+  "hintPrompt": "Inside the SVG studio below, select `Deg 1 (Linear Line)`: observe how rigid straight geometry cuts straight across the wave—both Train (`74%`) and Test (`73%`) miss heavily (`High Bias`)!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "A student runs `DecisionTreeClassifier(max_depth=5, min_samples_leaf=120)` on `200` training rows (`Stratified 5-Fold`), obtaining constant `55.0%` Train & `55.0%` Val (`predicting majority class everywhere`). Why?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because NO split of `200` rows can put `>= 120` rows into BOTH left and right leaves (`120 + 120 = 240 > 200`), forcing an underfit single-root constant stump!"
+        },
+        {
+          "label": "B",
+          "text": "Because `max_depth=5` is far too deep for 200 rows (`overfitting!`)."
+        },
+        {
+          "label": "C",
+          "text": "Because `Stratified` folds need `StandardScaler`."
+        },
+        {
+          "label": "D",
+          "text": "Because `DecisionTreeClassifier` refuses even numbers like `200`."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Every legal binary split requires `2 * min_samples_leaf` samples at minimum; over-aggressive leaf constraints trigger total underfitting."
+    },
+    {
+      "id": 2,
+      "scenario": "Your Ridge classifier (`alpha=500`) sits at `Train F1 = 0.61`, `CV Val F1 = 0.60`. Meanwhile a quick `alpha=0.1` check hits `Train F1 = 0.90, Val F1 = 0.88`. What was causing the `0.60` score?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Severe **Underfitting from Over-Regularization (`alpha=500`)** crushing feature weights nearly to zero!"
+        },
+        {
+          "label": "B",
+          "text": "Severe Overfitting requiring `alpha=5000`."
+        },
+        {
+          "label": "C",
+          "text": "Target data leakage inside `alpha=0.1`."
+        },
+        {
+          "label": "D",
+          "text": "Too few samples in Test split."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Lowering excessive regularization released the weights cleanly onto real signal, lifting BOTH Train & Validation accuracy together."
+    }
+  ],
+  "labFileName": "underfitting_lab.py",
+  "teacherNote": "When BOTH Training and Testing scores sit embarrassingly low together, put the pruning shears away! You have **Underfitting (High Bias)**—don't try fixing it by cutting depth further or buying duplicate rows!"
 };
 
-export default Topic2;
+export default function Topic2() {
+  return (
+    <OverfitTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

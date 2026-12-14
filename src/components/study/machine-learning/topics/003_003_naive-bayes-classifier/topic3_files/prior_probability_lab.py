@@ -1,77 +1,36 @@
 """
 =============================================================================
-TOPIC 3: PRIOR PROBABILITY
+TOPIC 3: PRIOR PROBABILITY & LABEL SHIFT ADAPTATION
 Module: Naive Bayes Classifier (Slug: 003_003_naive-bayes-classifier)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Prior probability.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
+Executable Pure-Python Laboratory: Empirical vs Uniform vs Domain Priors
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+from collections import Counter
 
-class Topic3LabEngine:
-    """
-    Simulation engine for Prior probability in Naive Bayes Classifier.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Prior probability",
-            "module": "Naive Bayes Classifier",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def predict_with_custom_prior(p_x_given_spam: float, p_x_given_ham: float, prior_spam: float) -> float:
+    prior_ham = 1.0 - prior_spam
+    num_spam = prior_spam * p_x_given_spam
+    num_ham = prior_ham * p_x_given_ham
+    return num_spam / (num_spam + num_ham)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("PRIOR PROBABILITY")
-    print("Module: Naive Bayes Classifier")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    y_train = ["Ham"] * 70 + ["Spam"] * 30
+    counts = Counter(y_train)
+    n = len(y_train)
+    priors = {c: cnt / n for c, cnt in counts.items()}
+
+    print("=" * 72)
+    print("TOPIC 3 LAB: PRIOR PROBABILITY & DEPLOYMENT SHIFT")
+    print("=" * 72)
+    print(f"Empirical Training Priors (N={n}): {priors}\n")
+
+    # Borderline email: P(x|Spam)=0.12 vs P(x|Ham)=0.06 (2x likelihood ratio)
+    print("Sensitivity of Posterior P(Spam|x) to Regional Prior Shift (LR=2.0):")
+    for label, p_s in [("Low-Spam Uni (5%)", 0.05), ("Training Rate (30%)", 0.30), ("Balanced Lab (50%)", 0.50), ("Heavy Bot Attack (80%)", 0.80)]:
+        post = predict_with_custom_prior(0.12, 0.06, p_s)
+        verdict = "SPAM" if post >= 0.5 else "HAM"
+        print(f"  {label:<24} -> P(Spam|x) = {post*100:5.2f}%  [{verdict}]")
+    print("=" * 72)

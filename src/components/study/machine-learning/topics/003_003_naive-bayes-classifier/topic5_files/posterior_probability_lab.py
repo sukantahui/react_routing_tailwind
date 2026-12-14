@@ -1,77 +1,43 @@
 """
 =============================================================================
-TOPIC 5: POSTERIOR PROBABILITY
+TOPIC 5: POSTERIOR PROBABILITY & LOG-SUM-EXP NORMALIZATION
 Module: Naive Bayes Classifier (Slug: 003_003_naive-bayes-classifier)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Posterior probability.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
+Executable Pure-Python Laboratory: Underflow Failure vs Safe Log-Sum-Exp
 =============================================================================
 """
 
 import math
-import random
-from typing import List, Tuple, Dict, Any
+from typing import Dict, List
 
-class Topic5LabEngine:
-    """
-    Simulation engine for Posterior probability in Naive Bayes Classifier.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Posterior probability",
-            "module": "Naive Bayes Classifier",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def log_sum_exp_probs(log_scores: Dict[str, float]) -> Dict[str, float]:
+    max_log = max(log_scores.values())
+    shifted = {k: math.exp(v - max_log) for k, v in log_scores.items()}
+    total = sum(shifted.values())
+    return {k: val / total for k, val in shifted.items()}
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("POSTERIOR PROBABILITY")
-    print("Module: Naive Bayes Classifier")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+
+def demonstrate_underflow(chain_length: int = 200) -> None:
+    # Raw probability chain of 200 tokens
+    raw_c1 = 0.5 * (0.01 ** chain_length)
+    raw_c0 = 0.5 * (0.005 ** chain_length)
+
+    log_c1 = math.log(0.5) + chain_length * math.log(0.01)
+    log_c0 = math.log(0.5) + chain_length * math.log(0.005)
+    safe_probs = log_sum_exp_probs({"Class 1": log_c1, "Class 0": log_c0})
+
+    print(f"Document Length = {chain_length} tokens:")
+    print(f"  Raw Multiplication -> C1={raw_c1}, C0={raw_c0}  (BOTH UNDERFLOWED TO ZERO!)")
+    print(f"  Log Scores         -> C1={log_c1:.2f}, C0={log_c0:.2f}")
+    print(f"  Log-Sum-Exp Probs  -> C1={safe_probs['Class 1']:.6f}, C0={safe_probs['Class 0']:.6f}")
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 72)
+    print("TOPIC 5 LAB: POSTERIOR CALIBRATION & LOG-SUM-EXP VS UNDERFLOW")
+    print("=" * 72)
+    demonstrate_underflow(200)
+    print("\nQuick Exam Check (U_yes=0.015, U_no=0.005):")
+    lse = log_sum_exp_probs({"Yes": math.log(0.015), "No": math.log(0.005)})
+    print(f"  Normalized Posteriors -> Yes={lse['Yes']*100:.1f}%, No={lse['No']*100:.1f}%")
+    print("=" * 72)

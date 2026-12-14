@@ -1,279 +1,234 @@
 /**
  * Topic 3: True Positive
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Graded Assessment Questions (Basic to Advanced)
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on True Positive: What is a critical conceptual principle of True Positive (Concept #1)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
+    "id": "eval-t3-q1",
+    "question": "State the exact condition defining a True Positive (TP).",
+    "shortAnswer": "Both ground-truth Actual label and Predicted label equal Positive (`y_true == 1` and `y_pred == 1`).",
+    "explanation": "Correct positive detection.",
+    "hint": "Actual=1 & Pred=1!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 2,
-    "question": "Question 2 on True Positive: What is a critical conceptual principle of True Positive (Concept #2)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
+    "id": "eval-t3-q2",
+    "question": "Give a concrete medical example and an e-commerce example of TP.",
+    "shortAnswer": "Medical: sick patient diagnosed positive. E-commerce: genuine fraud attempt successfully blocked.",
+    "explanation": "Target anomaly accurately detected.",
+    "hint": "Target present AND caught!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 3,
-    "question": "Question 3 on True Positive: What is a critical conceptual principle of True Positive (Concept #3)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
+    "id": "eval-t3-q3",
+    "question": "In sklearn `confusion_matrix` `[[TN, FP], [FN, TP]]`, which array index holds TP?",
+    "shortAnswer": "`cm[1, 1]` (bottom-right entry when sorted `[0, 1]`).",
+    "explanation": "Row 1 (Actual 1), Col 1 (Pred 1).",
+    "hint": "Bottom-right `[1,1]`!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 4,
-    "question": "Question 4 on True Positive: What is a critical conceptual principle of True Positive (Concept #4)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
+    "id": "eval-t3-q4",
+    "question": "What happens to Precision, Recall, and F1 whenever `TP = 0`?",
+    "shortAnswer": "All three become `0.0` (Precision undefined `0/0` if `FP=0`).",
+    "explanation": "Zero true hits yields zero positive detection utility.",
+    "hint": "TP sits in every numerator!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 5,
-    "question": "Question 5 on True Positive: What is a critical conceptual principle of True Positive (Concept #5)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
+    "id": "eval-t3-q5",
+    "question": "How does `TP` relate mathematically to `FN` on any fixed test set?",
+    "shortAnswer": "`TP + FN = Total Actual Positives`, so +1 TP always implies −1 FN.",
+    "explanation": "Conservation across fixed ground truth.",
+    "hint": "Sum equals Actual Positive count!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 6,
-    "question": "Question 6 on True Positive: What is a critical conceptual principle of True Positive (Concept #6)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
+    "id": "eval-t3-q6",
+    "question": "Distinguish TP (Count) from TPR (Rate).",
+    "shortAnswer": "TP is raw integer hit count (`48`); TPR is normalized fraction `TP / (TP + FN)` (`0.80`).",
+    "explanation": "Rate stays comparable across different test set sizes.",
+    "hint": "Integer count vs proportion!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 7,
-    "question": "Question 7 on True Positive: What is a critical conceptual principle of True Positive (Concept #7)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
+    "id": "eval-t3-q7",
+    "question": "Why isn't maximizing `TP` alone (`predict all 1`) a smart strategy?",
+    "shortAnswer": "Predicting all `1` guarantees max TP (`Recall = 100%`) while flooding system with False Positives (`FP = All Negatives`).",
+    "explanation": "Must balance TP against FP cost.",
+    "hint": "Alarming everyone catches everything AND breaks everything!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 8,
-    "question": "Question 8 on True Positive: What is a critical conceptual principle of True Positive (Concept #8)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
+    "id": "eval-t3-q8",
+    "question": "If a fraud dataset has 35 Actual frauds and 965 valid swipes, what is the theoretical maximum `TP`?",
+    "shortAnswer": "`35` (you cannot detect more frauds than actually exist!).",
+    "explanation": "`TP <= P = 35` strictly.",
+    "hint": "Upper bounded by Actual Positives!",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 9,
-    "question": "Question 9 on True Positive: What is a critical conceptual principle of True Positive (Concept #9)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q9",
+    "question": "How do you count `TP` in pure Python given lists `yt` and `yp`?",
+    "shortAnswer": "`sum(a == 1 and b == 1 for a, b in zip(yt, yp))`.",
+    "explanation": "One-line generator comprehension.",
+    "hint": "Check both equal 1!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 10,
-    "question": "Question 10 on True Positive: What is a critical conceptual principle of True Positive (Concept #10)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for True Positive (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q10",
+    "question": "In `NumPy`, write a fast vectorized expression for `TP`.",
+    "shortAnswer": "`int(np.sum((y_true == 1) & (y_pred == 1)))`.",
+    "explanation": "Bitwise `&` on boolean masks.",
+    "hint": "Notice `&` instead of `and` in NumPy!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 11,
-    "question": "Question 11 on True Positive: What is a critical conceptual principle of True Positive (Concept #11)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q11",
+    "question": "Why does TP appear in the Y-axis of ROC curves?",
+    "shortAnswer": "ROC Y-axis plots `True Positive Rate = TP / (TP + FN)` across thresholds.",
+    "explanation": "Measures positive gain as FPR rises along X.",
+    "hint": "ROC Y = TPR (Recall)!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 12,
-    "question": "Question 12 on True Positive: What is a critical conceptual principle of True Positive (Concept #12)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q12",
+    "question": "Suppose raising threshold τ from 0.4 to 0.7 cuts `TP` from 40 to 32. Where did those 8 instances go?",
+    "shortAnswer": "They moved from `TP` into `FN` (Actual=1, now Predicted=0)!",
+    "explanation": "Conservation along Actual=1 row.",
+    "hint": "TP -> FN shift!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 13,
-    "question": "Question 13 on True Positive: What is a critical conceptual principle of True Positive (Concept #13)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q13",
+    "question": "If `Accuracy = 90%`, `TN = 85`, `FP = 5`, `N = 100`, find `TP` and `FN`.",
+    "shortAnswer": "`TP + TN = 90 => TP = 5`; remaining `FN = 100 - 85 - 5 - 5 = 5`.",
+    "explanation": "Simple 4-quadrant arithmetic.",
+    "hint": "Diagonal = Acc × N!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 14,
-    "question": "Question 14 on True Positive: What is a critical conceptual principle of True Positive (Concept #14)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q14",
+    "question": "In multi-class confusion matrices (e.g. Cat/Dog/Fox), what is `TP` for Class `'Dog'`?",
+    "shortAnswer": "The single diagonal cell `CM['Dog', 'Dog']` (everything else is FN/FP/TN relative to `'Dog'`).",
+    "explanation": "One-vs-Rest diagonal value.",
+    "hint": "Diagonal cell of target class!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 15,
-    "question": "Question 15 on True Positive: What is a critical conceptual principle of True Positive (Concept #15)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q15",
+    "question": "Wait — in that Cat/Dog/Fox matrix, how does One-vs-Rest define `'Dog'` True Positive vs True Negative?",
+    "shortAnswer": "`TP_Dog = CM[Dog, Dog]`; `TN_Dog` equals sum of ALL cells excluding Dog's row AND Dog's column!",
+    "explanation": "Standard OvR decomposition.",
+    "hint": "Exclude Dog row & col for TN_Dog!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 16,
-    "question": "Question 16 on True Positive: What is a critical conceptual principle of True Positive (Concept #16)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q16",
+    "question": "Does doubling the number of true negative (`0`) records in a test set change `TP`?",
+    "shortAnswer": "No — assuming predictions on existing positives stay intact, `TP` depends solely on Actual=`1` samples.",
+    "explanation": "TPR (`Recall`) stays imbalance-invariant while Precision drops if FP climbs!",
+    "hint": "Notice Recall stays invariant to added negatives!",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 17,
-    "question": "Question 17 on True Positive: What is a critical conceptual principle of True Positive (Concept #17)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q17",
+    "question": "Which metric pairs TP directly with FP?",
+    "shortAnswer": "Precision (`TP / (TP + FP)`).",
+    "explanation": "Measures alarm trustworthiness.",
+    "hint": "Precision denominator = TP + FP.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 18,
-    "question": "Question 18 on True Positive: What is a critical conceptual principle of True Positive (Concept #18)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q18",
+    "question": "Which metric pairs TP directly with FN?",
+    "shortAnswer": "Recall / Sensitivity (`TP / (TP + FN)`).",
+    "explanation": "Measures detection completeness.",
+    "hint": "Recall denominator = TP + FN.",
+    "level": "Intermediate",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 19,
-    "question": "Question 19 on True Positive: What is a critical conceptual principle of True Positive (Concept #19)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q19",
+    "question": "Can `TP` ever be negative?",
+    "shortAnswer": "Never — confusion counts are always non-negative integers `>= 0`.",
+    "explanation": "Lower bound is 0.",
+    "hint": "Counts >= 0.",
+    "level": "Advanced",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 20,
-    "question": "Question 20 on True Positive: What is a critical conceptual principle of True Positive (Concept #20)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q20",
+    "question": "Why does `Macro Precision` penalize low TP on a tiny rare class heavily?",
+    "shortAnswer": "A single rare class with `TP = 0` contributes `0.0` equally alongside large majority classes in unweighted Macro averaging.",
+    "explanation": "Exposes rare-class collapse clearly.",
+    "hint": "Unweighted average across classes.",
+    "level": "Advanced",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 21,
-    "question": "Question 21 on True Positive: What is a critical conceptual principle of True Positive (Concept #21)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q21",
+    "question": "What is `Micro Recall` summed across all K mutually exclusive classes?",
+    "shortAnswer": "Sum of all diagonal TPs divided by N—which mathematically equals plain Accuracy!",
+    "explanation": "Famous multi-class equivalence: Micro-Precision = Micro-Recall = Micro-F1 = Accuracy.",
+    "hint": "Single-label multi-class Micro-F1 == Accuracy!",
+    "level": "Advanced",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 22,
-    "question": "Question 22 on True Positive: What is a critical conceptual principle of True Positive (Concept #22)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for True Positive (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q22",
+    "question": "Why might a Barrackpore placement predictor prefer high TP even with slightly lower Precision?",
+    "shortAnswer": "Missing a strong student from interview prep (`FN`) loses a career opportunity, whereas inviting an extra borderline student (`FP`) simply costs practice review.",
+    "explanation": "Cost-driven TP prioritization.",
+    "hint": "Opportunity cost of FN!",
+    "level": "Advanced",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 23,
-    "question": "Question 23 on True Positive: What is a critical conceptual principle of True Positive (Concept #23)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for True Positive (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q23",
+    "question": "When checking ROC Curves, what point represents `(TPR = 1.0, FPR = 0.0)`?",
+    "shortAnswer": "Top-left ideal corner: 100% True Positives caught with ZERO False Positives.",
+    "explanation": "Benchmark ideal perfection point.",
+    "hint": "Top-left (0, 1)!",
+    "level": "Advanced",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 24,
-    "question": "Question 24 on True Positive: What is a critical conceptual principle of True Positive (Concept #24)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for True Positive (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q24",
+    "question": "If `Recall = 0.80` and `FN = 15`, calculate `TP`.",
+    "shortAnswer": "`TP / (TP + 15) = 0.80 => TP = 0.80·TP + 12 => 0.20·TP = 12 => TP = 60`.",
+    "explanation": "Algebraic check: 60 / 75 = 0.80!",
+    "hint": "Since FN is 20% (=15), total P = 75 -> TP = 60!",
+    "level": "Advanced",
+    "codeExample": "# Topic 3"
   },
   {
-    "id": 25,
-    "question": "Question 25 on True Positive: What is a critical conceptual principle of True Positive (Concept #25)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for True Positive (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on True Positive: What is a critical conceptual principle of True Positive (Concept #26)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for True Positive (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on True Positive: What is a critical conceptual principle of True Positive (Concept #27)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for True Positive (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on True Positive: What is a critical conceptual principle of True Positive (Concept #28)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for True Positive (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on True Positive: What is a critical conceptual principle of True Positive (Concept #29)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for True Positive (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on True Positive: What is a critical conceptual principle of True Positive (Concept #30)?",
-    "shortAnswer": "Essential principle of True Positive covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of True Positive (Classification Model Evaluation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how True Positive operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for True Positive (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "eval-t3-q25",
+    "question": "Contrast Topic 3 (TP) cleanly with Topic 4 (True Negative).",
+    "shortAnswer": "TP validates positive detections (`1 -> 1`); TN validates safe background rejections (`0 -> 0`). Both form the correct Accuracy diagonal.",
+    "explanation": "Together TP + TN measure total correct decisions.",
+    "hint": "Two halves of the correct diagonal!",
+    "level": "Advanced",
+    "codeExample": "# Topic 3"
   }
 ];
 

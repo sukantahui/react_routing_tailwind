@@ -1,77 +1,56 @@
 """
 =============================================================================
-TOPIC 10: WORKED EXAMPLE 2: EMAIL SPAM CLASSIFICATION
+TOPIC 10: WORKED EXAMPLE 2 - EMAIL SPAM BAG-OF-WORDS DERIVATION
 Module: Naive Bayes Classifier (Slug: 003_003_naive-bayes-classifier)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 2: Email spam classification.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
+Executable Pure-Python Laboratory: Exact Verification of All Hand Fractions
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+from collections import Counter
 
-class Topic10LabEngine:
-    """
-    Simulation engine for Worked Example 2: Email spam classification in Naive Bayes Classifier.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+CORPUS = [
+    ("win free prize", "Spam"),             # 3 words
+    ("free claim prize urgent", "Spam"),    # 4 words => Spam total = 7 words
+    ("meeting notes barrackpore", "Ham"),   # 3 words
+    ("urgent notes meeting", "Ham"),        # 3 words
+    ("claim notes barrackpore", "Ham")      # 3 words => Ham total = 9 words
+]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 2: Email spam classification",
-            "module": "Naive Bayes Classifier",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 10)")
-    print("WORKED EXAMPLE 2: EMAIL SPAM CLASSIFICATION")
-    print("Module: Naive Bayes Classifier")
-    print("=" * 80)
-    
-    lab = Topic10LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def worked_spam_solve(query: str, alpha: float = 1.0):
+    words_spam = [w for text, y in CORPUS if y == "Spam" for w in text.split()]
+    words_ham = [w for text, y in CORPUS if y == "Ham" for w in text.split()]
+    vocab = sorted(set(words_spam) | set(words_ham))
+    v_size = len(vocab)
+
+    c_spam = Counter(words_spam)
+    c_ham = Counter(words_ham)
+    n_spam_w, n_ham_w = len(words_spam), len(words_ham)
+    p_spam_prior, p_ham_prior = 2 / 5, 3 / 5
+
+    # Checksum proof that smoothed probabilities sum strictly to 1.000
+    assert abs(sum((c_spam[w] + alpha) / (n_spam_w + alpha * v_size) for w in vocab) - 1.0) < 1e-9
+    assert abs(sum((c_ham[w] + alpha) / (n_ham_w + alpha * v_size) for w in vocab) - 1.0) < 1e-9
+
+    tokens = [w for w in query.lower().split() if w in vocab]
+    score_spam = p_spam_prior
+    score_ham = p_ham_prior
+
+    for w in tokens:
+        score_spam *= (c_spam[w] + alpha) / (n_spam_w + alpha * v_size)
+        score_ham *= (c_ham[w] + alpha) / (n_ham_w + alpha * v_size)
+
+    total = score_spam + score_ham
+    print(f"Query: '{query}' (Recognized vocab tokens: {tokens})")
+    print(f"  U(Spam) = {score_spam:.6f}, U(Ham) = {score_ham:.6f}")
+    print(f"  Posteriors -> Spam: {(score_spam/total)*100:.2f}%, Ham: {(score_ham/total)*100:.2f}%\n")
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 76)
+    print("TOPIC 10 LAB: HAND-SOLVED 5-EMAIL MULTINOMIAL SPAM VERIFICATION")
+    print("=" * 76)
+    worked_spam_solve("win free ticket")
+    worked_spam_solve("free free prize")
+    worked_spam_solve("urgent claim meeting barrackpore")
+    print("=" * 76)

@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import OverfitTopicShell from "../../overfit-underfit/OverfitTopicShell";
 import labCode from "./topic0_files/model_complexity_lab.py?raw";
 import noteText from "./topic0_files/topic0_note.txt?raw";
-import questions from "./topic0_files/topic0_questions.js";
+import { questions } from "./topic0_files/topic0_questions.js";
 
-const Topic0 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Overfitting and Underfitting • Topic 0
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Model complexity
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Model complexity within the comprehensive framework of Overfitting and Underfitting. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Model complexity
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Overfitting and Underfitting, model complexity establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Model complexity Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented model complexity models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed model complexity pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied model complexity algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered model complexity classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Model complexity
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Model complexity
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="model_complexity_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Model complexity — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Model complexity"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 0 Note"
-          downloadFileName="topic0_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Model complexity in Overfitting and Underfitting is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 0,
+  "title": "Model complexity",
+  "badgeCategory": "Hypothesis Flexibility • Degrees of Freedom & Capacity Control",
+  "heroSummary": "Model Complexity measures the representational flexibility (effective capacity / degrees of freedom) of a Machine Learning hypothesis space—controlled by polynomial degree, tree depth, neighbor count 1/k, feature count, and regularization strength lambda.",
+  "kpis": [
+    {
+      "label": "Linear Line",
+      "value": "Low Capacity",
+      "sub": "1 slope + 1 intercept"
+    },
+    {
+      "label": "Poly / Tree",
+      "value": "Scales Fast",
+      "sub": "Up to 2^D leaves"
+    },
+    {
+      "label": "KNN Rule",
+      "value": "1 / k",
+      "sub": "Small k = high complexity!"
+    },
+    {
+      "label": "Validation Rule",
+      "value": "Match True Signal",
+      "sub": "Neither stiff nor wiggly"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is Model Complexity in Machine Learning?",
+      "body": "Model complexity quantifies the richness of functions an estimator can express—from rigid 2-parameter lines (`low complexity`) to degree-12 curves, unconstrained trees (`max_depth=None`), or `k=1` Nearest Neighbors (`extreme non-parametric complexity`)."
+    },
+    {
+      "heading": "Why Does Choosing Wrong Complexity Hurt Predictive Accuracy?",
+      "body": "Too little complexity renders the model blind to real curved or interaction rules (`Underfitting`); excess complexity grants enough free parameters to bend violently around random training noise (`Overfitting`)."
+    },
+    {
+      "heading": "How Do Knobs Across Algorithms Shift Model Complexity?",
+      "body": "Tree complexity climbs with `max_depth` and `max_leaf_nodes` and drops with `min_samples_leaf` / `ccp_alpha`. Linear complexity grows with polynomial degree / feature count and shrinks with `Ridge alpha` (`or inverse C` in Logistic/SVM). KNN complexity INCREASES as `k` shrinks toward `1`!"
+    },
+    {
+      "heading": "When Should Model Complexity Expand as Dataset Size Grows?",
+      "body": "More diverse labeled training samples constrain complex patterns tightly without overfitting—meaning deep networks or deeper trees (`depth 6..8`) only earn their keep once `N` scales cleanly upward (`thousands vs dozens`)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🪢",
+      "title": "Rigid Steel Bar vs Elastic Wire",
+      "text": "A straight steel bar (`Deg 1`) refuses to bend even when the road curves (`High Bias`); a loose thin wire (`Deg 9`) twists around every tiny pebble (`High Variance`)."
+    },
+    {
+      "icon": "🎹",
+      "title": "Degrees of Freedom Dial",
+      "text": "Adding parameters increases knobs to match data—too few knobs play one flat chord, too many knobs mimic random static background noise."
+    },
+    {
+      "icon": "🔁",
+      "title": "Inverted KNN Complexity (`1/k`)",
+      "text": "Watch out on exams: in Decision Trees bigger `max_depth` = HIGHER complexity, whereas in KNN smaller `k=1` = HIGHEST complexity and `k=N` = lowest constant line!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Algorithm Family",
+      "Low-Complexity Knobs",
+      "High-Complexity Knobs",
+      "Complexity Trap"
+    ],
+    "rows": [
+      [
+        "Polynomial Regression",
+        "`degree=1`, high Ridge `alpha`",
+        "`degree=9+`, zero regularization",
+        "Wild Runge oscillations between sparse endpoints"
+      ],
+      [
+        "Decision Trees (`CART`)",
+        "`max_depth=1..2`, high `min_samples_leaf`",
+        "`max_depth=None`, `min_samples_leaf=1`",
+        "Micro-leaves isolating 1 noisy row"
+      ],
+      [
+        "K-Nearest Neighbors",
+        "Large `k` (`e.g. k=51`)",
+        "Tiny `k` (`k=1` or `k=3`)",
+        "Inverse direction: tiny `k` has highest flexibility!"
+      ],
+      [
+        "RBF SVM",
+        "Small `C`, small `gamma`",
+        "Huge `C`, huge `gamma`",
+        "Tight islands hugging individual points"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Hypothesis Space (H)",
+      "definition": "Total set of candidate functions from which `.fit()` may select.",
+      "relevance": "Setting hyperparameters restricts or widens H."
+    },
+    {
+      "term": "Degrees of Freedom (`df`)",
+      "definition": "Effective number of independent parameters free to respond to noisy observations (`shrunk smoothly by Ridge penalty`).",
+      "relevance": "Explains why penalized regression has lower effective complexity than unpenalized OLS."
+    },
+    {
+      "term": "Effective Complexity vs Parameter Count",
+      "definition": "Raw weights alone don't capture complexity cleanly—strongly regularized 1,000-weight Ridge models behave much smoother than unregularized 15-weight polynomials.",
+      "relevance": "Regularization controls *effective* complexity."
+    },
+    {
+      "term": "VC Dimension",
+      "definition": "Theoretical measure of largest point set a classifier family can shatter arbitrarily.",
+      "relevance": "Bounds worst-case generalization error gap."
+    }
+  ],
+  "studioMode": "complexity",
+  "formulas": [
+    {
+      "name": "Polynomial Free Parameter Count (`1D`)",
+      "equation": "P(degree) = degree + 1   (e.g. Deg 9 = 10 weights)",
+      "notes": "In d multivariate dimensions, combinations grow combinatorially as C(d + deg, deg)!"
+    },
+    {
+      "name": "Effective Degrees of Freedom in Ridge Regression",
+      "equation": "df(lam) = trace( X (X^T X + lam * I)^(-1) X^T ) = Sum_j [ sigma_j^2 / (sigma_j^2 + lam) ]",
+      "notes": "At `lam = 0`, `df = p`; as `lam -> infinity`, effective complexity shrinks smoothly toward 0!"
+    },
+    {
+      "name": "Tree Maximum Capacity Upper Bound",
+      "equation": "Max_Regions(depth D) = 2^D",
+      "notes": "Exponential flexibility doubling per added depth layer."
+    },
+    {
+      "name": "KNN Effective Complexity Heuristic",
+      "equation": "df_knn ≈ N / k   (at k=1 -> N degrees of freedom!)",
+      "notes": "Notice how `k=1` consumes `100%` of N degrees of freedom fitting 1 parameter per training row."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Power Grid Demand",
+      "title": "Mismatching Linear Model to U-Shaped Temperature Curve",
+      "detail": "AC power jumps in hot summer AND heaters raise load slightly in cold winter—Degree 1 linear (`low complexity`) missed the U-shape completely until Degree 2 unlocked."
+    },
+    {
+      "location": "Bengaluru Credit Tree Calibration",
+      "title": "Controlling Exponential Tree Complexity",
+      "detail": "Dropping `max_depth` from unconstrained (`12` levels, `290` leaves) to `depth=4` (`13` leaves) cut Test error gap cleanly by `11%`."
+    },
+    {
+      "location": "KNN Retail Churn Confusion",
+      "title": "Student Inverted Complexity Knob (`k=1 vs k=35`)",
+      "detail": "Raising `k` upward moved KNN LEFTWARD on the complexity curve (`smoother, lower variance`), unlike raising `max_depth` in trees!"
+    },
+    {
+      "location": "Multivariate Feature Explosion",
+      "title": "Degree-3 Polynomial Across 20 Inputs Generated 1,771 Columns",
+      "detail": "`PolynomialFeatures(3)` over 20 attributes overwhelmed 400 training rows until scaled down + Ridge regularized."
+    }
+  ],
+  "pitfalls": [
+    "Assuming bigger numeric hyperparameter always equals higher complexity (`false for KNN k and SVM/LogReg regularization penalties!`).",
+    "Forgetting multivariate polynomial expansion explodes features combinatorially (`C(d+deg, deg)`).",
+    "Confusing training runtime speed with hypothesis complexity (`k=1 KNN trains in 0ms yet has huge effective capacity!`).",
+    "Selecting complexity by picking minimum Training Loss (`always favors maximum complexity!`)."
+  ],
+  "bestPractices": [
+    "Verify hyperparameter direction (`higher max_depth/gamma/C -> higher capacity; higher alpha/lambda/k/min_samples_leaf -> lower capacity`).",
+    "Plot **Validation Curves** sweeping complexity parameters on Train vs CV (`accuracy_score` or `neg_RMSE`).",
+    "Pair richer hypothesis classes (`Deg 4, GBDT`) cleanly with explicit regularization (`alpha, ccp_alpha, min_samples_leaf`).",
+    "Prefer simplest complexity tied within 1 standard error across validation folds (`Occam's Razor`)."
+  ],
+  "hintPrompt": "Click across `Deg 1 -> Deg 3 -> Deg 9` inside the SVG curve studio below—watch how `Deg 1` misses the wave (`Underfit`), `Deg 3` traces the clean signal (`90% Test`), and `Deg 9` loops wildly through noise!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Which hyperparameter change **DECREASES** effective model complexity?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Increasing `k` from `1` to `25` in `KNeighborsClassifier` (or increasing `alpha` in Ridge)"
+        },
+        {
+          "label": "B",
+          "text": "Increasing `max_depth` from `3` to `15` in `DecisionTreeClassifier`"
+        },
+        {
+          "label": "C",
+          "text": "Increasing `C` from `0.01` to `100` in `SVC`"
+        },
+        {
+          "label": "D",
+          "text": "Increasing polynomial degree from `2` to `8`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Larger neighborhood `k` averages broader neighbors (`smoother`); higher Ridge `alpha` shrinks weights toward zero."
+    },
+    {
+      "id": 2,
+      "scenario": "As `max_depth` in CART increases from `1 -> 12`, why can Training Error never rise while Testing Error forms a U-shape?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Extra depth creates strictly nested partitions refining training purity toward 0, whereas unseen noise variance climbs once depth passes true signal!"
+        },
+        {
+          "label": "B",
+          "text": "Because deeper trees drop noisy training samples silently."
+        },
+        {
+          "label": "C",
+          "text": "Because test targets always invert past depth 5."
+        },
+        {
+          "label": "D",
+          "text": "Because training sets automatically scale down to 10 rows."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Nested refinement strictly lowers or ties training impurity while excess splits eventually memorize sample noise."
+    }
+  ],
+  "labFileName": "model_complexity_lab.py",
+  "teacherNote": "Master which way every knob moves complexity! On board & technical interviews, students frequently mix up `KNN k` (`small = complex`) and `Logistic C` (`big = complex`) vs `Ridge alpha` (`big = simple`)."
 };
 
-export default Topic0;
+export default function Topic0() {
+  return (
+    <OverfitTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

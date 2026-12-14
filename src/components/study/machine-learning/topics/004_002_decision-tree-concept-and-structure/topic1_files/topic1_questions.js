@@ -1,279 +1,228 @@
-/**
- * Topic 1: Supervised learning using decision trees
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #1)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t1-q1",
+    "question": "Why is Decision Tree learning strictly supervised?",
+    "shortAnswer": "Splitting nodes depends directly on measuring target label `y` purity or error reduction.",
+    "explanation": "No `y` means no Gini, Entropy, or MSE gain.",
+    "hint": "Need answer key to split.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #2)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t1-q2",
+    "question": "Compare `DecisionTreeClassifier` and `DecisionTreeRegressor` leaf outputs.",
+    "shortAnswer": "Classifier outputs discrete class mode / probability shares; Regressor outputs continuous target average.",
+    "explanation": "Matches categorical vs numeric y.",
+    "hint": "Vote vs Mean.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #3)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t1-q3",
+    "question": "If you pass continuous house prices into `DecisionTreeClassifier`, what goes wrong?",
+    "shortAnswer": "Treats every distinct ₹ price as an unrelated discrete category (`fails cleanly or zero generalization`)!",
+    "explanation": "Use Regressor for continuous values.",
+    "hint": "Discrete classes != continuous scale.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #4)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t1-q4",
+    "question": "What happens if `class_weight='balanced'` is omitted on a dataset with 98% Safe and 2% Fraud?",
+    "shortAnswer": "Leaves easily default to 100% Safe (`high accuracy illusion, 0% fraud recall`).",
+    "explanation": "Minority signals vanish inside weighted impurity.",
+    "hint": "Balance rare positives.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #5)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t1-q5",
+    "question": "Does `DecisionTreeRegressor` ever output a smooth line inside one leaf?",
+    "shortAnswer": "No—predicts a flat piecewise-constant horizontal step per leaf region!",
+    "explanation": "Constant leaf averages.",
+    "hint": "Staircase predictions.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #6)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t1-q6",
+    "question": "How does `predict_proba(X_test)` derive probabilities in an unpruned pure leaf?",
+    "shortAnswer": "Returns `[0.0, 1.0]` (`100% confident`) because only 1 sample class sits in that pure leaf—watch overconfidence!",
+    "explanation": "Pure small leaves underestimate uncertainty.",
+    "hint": "Need larger `min_samples_leaf` for smooth probs.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #7)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t1-q7",
+    "question": "Why do `train_test_split(..., stratify=y)` matter for classification trees?",
+    "shortAnswer": "Keeps exact training vs test class proportions identical (`avoid accidental test set starvation`).",
+    "explanation": "Standard supervised split safeguard.",
+    "hint": "Preserve class ratios.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #8)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t1-q8",
+    "question": "Can Decision Trees learn unsupervised clustering without `y`?",
+    "shortAnswer": "Only indirectly via synthetic density/random-forest proximity tricks; standard CART strictly requires `y`.",
+    "explanation": "Supervised core design.",
+    "hint": "Targets needed.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #9)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q9",
+    "question": "What metric properly replaces Accuracy when evaluating imbalanced supervised trees?",
+    "shortAnswer": "Precision, Recall, F1-Score, PR-AUC, or ROC-AUC cleanly.",
+    "explanation": "Avoids accuracy trap on skewed classes.",
+    "hint": "Positive-class diagnostics.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #10)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q10",
+    "question": "How does RMSE compare with MAE criterion (`criterion='absolute_error'`) in regression trees?",
+    "shortAnswer": "Squared error outputs leaf Mean (sensitive to ₹ outliers); Absolute error outputs leaf Median (robust!).",
+    "explanation": "Mean vs Median minimizes L2 vs L1.",
+    "hint": "Check outlier robustness.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #11)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q11",
+    "question": "Why should feature selection NEVER peek at `y_test` before splitting?",
+    "shortAnswer": "Data leakage corrupts validation metrics upward falsely.",
+    "explanation": "Golden rule of supervised ML.",
+    "hint": "Keep test strictly hidden.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #12)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q12",
+    "question": "Can a Decision Tree perform multi-output classification cleanly (`predicting 2 targets at once`)?",
+    "shortAnswer": "Yes—joint impurity sums across multiple target columns simultaneously!",
+    "explanation": "Supported natively in `sklearn.tree`.",
+    "hint": "Joint leaf vector.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #13)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q13",
+    "question": "Does a Decision Tree ignore irrelevant noise columns cleanly during supervised splits?",
+    "shortAnswer": "Largely yes near top nodes where informative features dominate—though deep unpruned trees eventually split noise!",
+    "explanation": "Greedy top selection filters junk early.",
+    "hint": "Stop early before noise splits.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #14)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q14",
+    "question": "In regression trees, what replaces Gini impurity inside splitting formulas?",
+    "shortAnswer": "Mean Squared Error (within-node target variance).",
+    "explanation": "Shrinks spread around each child leaf mean.",
+    "hint": "Variance reduction.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #15)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q15",
+    "question": "Why compare a tuned Decision Tree against a Dummy Majority Baseline (`DummyClassifier`)?",
+    "shortAnswer": "Verifies the tree genuinely beats trivial always-guess-majority accuracy!",
+    "explanation": "Checks true predictive lift.",
+    "hint": "Baseline sanity check.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #16)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q16",
+    "question": "If `X_train` has `1,000` features and only `50` rows (`p >> n`), what risk increases sharply for supervised trees?",
+    "shortAnswer": "Random noise column accidentally splits `50` training rows cleanly, severe overfitting!",
+    "explanation": "Apply regularization / pruning / feature filtering.",
+    "hint": "Curse of high feature count.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #17)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q17",
+    "question": "How do `sample_weight` arguments work during `.fit(X, y, sample_weight=w)`?",
+    "shortAnswer": "Counts high-weight mistakes/points heavier inside Gini sums & leaf averages.",
+    "explanation": "Used extensively inside AdaBoost!",
+    "hint": "Weighted sample counting.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #18)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q18",
+    "question": "Does `feature_importances_` guarantee causal proof in supervised trees?",
+    "shortAnswer": "No—reflects cumulative impurity reduction used, biased upward toward high-cardinality continuous columns!",
+    "explanation": "Use Permutation Importance on held-out `X_test` instead.",
+    "hint": "Watch cardinality bias.",
+    "level": "Intermediate",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #19)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q19",
+    "question": "Why does `Permutation Importance` on `X_test` beat built-in Gini importance?",
+    "shortAnswer": "Directly tests whether shuffling a column hurts REAL unseen generalization accuracy!",
+    "explanation": "Guards against memorized noise importance.",
+    "hint": "Test-set metric drop.",
+    "level": "Advanced",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #20)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q20",
+    "question": "What is cost-sensitive supervised splitting?",
+    "shortAnswer": "Penalizing False Negatives (`5x`) heavier than False Positives inside threshold evaluation.",
+    "explanation": "Matches real medical/fraud costs cleanly.",
+    "hint": "Asymmetric error cost.",
+    "level": "Advanced",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #21)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q21",
+    "question": "Can trees train cleanly on tabular DataFrames containing both boolean `0/1` and decimal floats?",
+    "shortAnswer": "Yes—booleans split nicely right at `<= 0.5` automatically!",
+    "explanation": "Clean mixed numeric handling.",
+    "hint": "0 vs 1 cutoff at 0.5.",
+    "level": "Advanced",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #22)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q22",
+    "question": "Why inspect Confusion Matrices on deep vs shallow supervised trees?",
+    "shortAnswer": "Reveals whether added depth cuts real false positives/negatives or only memorizes train noise.",
+    "explanation": "Side-by-side error breakdown.",
+    "hint": "Compare validation confusion.",
+    "level": "Advanced",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #23)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q23",
+    "question": "Wait: if you give K-Means cluster labels back as `y` to a DecisionTreeClassifier, what do you get?",
+    "shortAnswer": "An explainable rule surrogate translating opaque clusters into clean human IF-THEN policies!",
+    "explanation": "Clever supervised-unsupervised bridge.",
+    "hint": "Explainable clustering rules.",
+    "level": "Advanced",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #24)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q24",
+    "question": "When would you pick Linear Regression instead of a supervised DecisionTreeRegressor?",
+    "shortAnswer": "When relationship is cleanly linear OR smooth extrapolation outside training feature bounds is essential!",
+    "explanation": "Trees stay piecewise flat past training edges.",
+    "hint": "Extrapolation vs step.",
+    "level": "Advanced",
+    "codeExample": "# Supervised Decision Trees"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #25)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #26)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #27)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #28)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #29)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Supervised learning using decision trees: What is a critical conceptual principle of Supervised learning using decision trees (Concept #30)?",
-    "shortAnswer": "Essential principle of Supervised learning using decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Supervised learning using decision trees (Decision Tree Concept and Structure), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Supervised learning using decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Supervised learning using decision trees (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t1-q25",
+    "question": "Key rule of supervised Decision Tree learning?",
+    "shortAnswer": "Requires clean labeled `(X, y)`, minimizes target impurity/MSE top-down, and validates strictly on unseen `X_test`!",
+    "explanation": "End-to-end supervised discipline.",
+    "hint": "Train with y, judge on unseen.",
+    "level": "Advanced",
+    "codeExample": "# Supervised Decision Trees"
   }
 ];
 

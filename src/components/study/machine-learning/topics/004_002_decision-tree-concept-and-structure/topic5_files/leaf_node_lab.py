@@ -1,77 +1,23 @@
-"""
-=============================================================================
-TOPIC 5: LEAF NODE
-Module: Decision Tree Concept and Structure (Slug: 004_002_decision-tree-concept-and-structure)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Leaf node.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Evaluating Leaf Purity, Majority Class, Empirical Prob & Laplace Smoothing
+leaves = [
+    {"id": "Leaf 1 (Att < 75%)",           "counts": [11, 0]},   # [FAIL=11, PASS=0]
+    {"id": "Leaf 2 (Att>=75 & Mock>=50)",  "counts": [1, 18]},   # [FAIL=1,  PASS=18]
+    {"id": "Leaf 3 (Mock<50 & Labs>=6)",   "counts": [0, 4]},    # [FAIL=0,  PASS=4]
+    {"id": "Leaf 4 (Overfit Tiny Leaf!)",  "counts": [0, 1]},    # [FAIL=0,  PASS=1]
+]
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+print("=" * 84)
+print("TOPIC 5 LAB: LEAF PREDICTIONS, EMPIRICAL PROBABILITIES & LAPLACE SMOOTHING")
+print("=" * 84)
+for lf in leaves:
+    fail_n, pass_n = lf["counts"]
+    n_tot = fail_n + pass_n
+    pred = "PASS" if pass_n >= fail_n else "FAIL"
+    p_pass = pass_n / n_tot
+    p_laplace = (pass_n + 1.0) / (n_tot + 2.0)  # Smooths fragile n=1 leaves!
+    gini_val = 1.0 - (fail_n/n_tot)**2 - (pass_n/n_tot)**2
+    print(f"{lf['id']:32s} | n={n_tot:2d} | {pred} | Emp P(PASS)={p_pass:.3f} | Smooth={p_laplace:.3f} | Gini={gini_val:.3f}")
+print("=" * 84)
 
-class Topic5LabEngine:
-    """
-    Simulation engine for Leaf node in Decision Tree Concept and Structure.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Leaf node",
-            "module": "Decision Tree Concept and Structure",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 5)")
-    print("LEAF NODE")
-    print("Module: Decision Tree Concept and Structure")
-    print("=" * 80)
-    
-    lab = Topic5LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
-
-if __name__ == "__main__":
-    run_laboratory()

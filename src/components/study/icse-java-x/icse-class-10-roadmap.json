@@ -1,17 +1,18 @@
 {
   "trackId": "icse-class-10-java-bluej",
-  "trackTitle": "ICSE Class X Computer Applications - Java with BlueJ",
-  "description": "Strictly as per ICSE Class X Computer Applications syllabus using Java and BlueJ. Structured roadmap aligned with CISCE board scope.",
+  "trackTitle": "ICSE Class X Computer Applications (2027 Syllabus) - Java with BlueJ",
+  "description": "Strictly aligned with the CISCE ICSE Class X Computer Applications (Code 86) 2027 Examination Syllabus using Java and BlueJ: Revision of Class IX, Class as the Basis of all Computation, 1D/2D Arrays, Constructors, User-Defined Methods & Overloading, Library/Wrapper/Character Classes, String Handling, Encapsulation & Scope, Inheritance, and Board Papers.",
   "institute": {
     "name": "Coder & AccoTax",
     "website": "https://www.codernaccotax.co.in",
     "author": "Sukanta Hui",
     "location": "Barrackpore, West Bengal, India",
     "trackType": "ICSE Class X Java Roadmap",
-    "version": "1.0.0",
-    "lastUpdated": "2026-09-01"
+    "version": "1.1.0",
+    "lastUpdated": "2026-12-14"
   },
   "folder": "icse-java-x",
+  "disableBengali": true,
   "subject": "Computer Applications (ICSE Class X)",
   "subjectLogo": {
     "name": "Java",
@@ -44,10 +45,10 @@
   "segments": [
     {
       "segmentId": "revision-class-9",
-      "title": "Segment 1 – Revision of Class IX Concepts",
+      "title": "Segment 1 – Revision of Class IX & Class as the Basis of All Computation",
       "level": "Beginner",
-      "summary": "Review core Class IX fundamentals including data types, variables, conditional statements, loop constructs, class structure, and introductory user defined methods.",
-      "allocatedHours": 10,
+      "summary": "Review core Class IX fundamentals (data types, operators, loops, Scanner) and master CISCE Unit 2: Class as the Basis of all Computation (Objects encapsulating State & Behaviour, Primitive vs Composite types, Object Factory & ElectricBill Section B class design).",
+      "allocatedHours": 18,
       "modules": [
         {
           "moduleId": "class-9-revision",
@@ -114,6 +115,74 @@
           ],
           "badge": "Java Revision Star",
           "previousModule": null,
+          "nextModule": "001_002_class-as-basis-of-computation"
+        },
+        {
+          "moduleId": "class-as-basis-of-computation",
+          "slug": "001_002_class-as-basis-of-computation",
+          "title": "Class as the Basis of All Computation (ICSE Unit 2)",
+          "level": "Beginner-Intermediate",
+          "difficulty": "Easy-Medium",
+          "difficultyIndex": 2,
+          "estimatedHours": 8,
+          "summary": "Master CISCE 2027 Syllabus Unit 2: objects encapsulating state (fields) and behaviour (methods), Primitive vs Composite (Reference) data types, class as an Object Factory using `new`, Instance vs Static members, and classic 15-mark Section B class programs (ElectricBill).",
+          "tags": [
+            "icse-2027-unit-2",
+            "objects-and-classes",
+            "primitive-vs-composite",
+            "object-factory",
+            "instance-vs-static",
+            "electric-bill"
+          ],
+          "topics": [
+            "Object Encapsulating State and Behaviour (Blueprint & Instance)",
+            "Primitive Data Types vs Composite (Reference) Data Types",
+            "Class as a User-Defined Data Type & Object Factory (new Operator)",
+            "Variables & Methods Inside a Class: Instance vs Static Members",
+            "CISCE Section B Class Design Programs (ElectricBill, ShowRoom & VDT)"
+          ],
+          "learningOutcomes": [
+            "Differentiate clearly between Primitive and Composite (Reference) data types in memory size and behaviour",
+            "Design full CISCE 15-mark specification classes with accept(), calculate(), display(), and main()",
+            "Distinguish per-object Instance variables from shared static Class variables cleanly"
+          ],
+          "prerequisites": [
+            "001_001_class-9-revision"
+          ],
+          "miniProjects": [
+            "CISCE ElectricBill & BookFair Class Design Simulator"
+          ],
+          "exercises": {
+            "mcq": 20,
+            "coding": 8,
+            "projects": 1
+          },
+          "assessment": {
+            "type": "Class & Object Computation Board Assessment",
+            "passScore": 75
+          },
+          "useCases": [
+            "Solving ICSE Section B guaranteed class-specification 15-mark programming questions"
+          ],
+          "careerSkills": [
+            "Object-oriented modeling",
+            "CISCE Variable Description Table documentation"
+          ],
+          "commonMistakes": [
+            "Using composite objects before instantiating with new (NullPointerException)",
+            "Applying slab tariffs across total units instead of incremental slabs"
+          ],
+          "references": [
+            "CISCE ICSE Class X Computer Applications 2027 Regulations & Syllabus — Unit 2"
+          ],
+          "teachingTips": [
+            "Demonstrate on Heap diagrams how reference assignments copy object addresses rather than cloning fields."
+          ],
+          "preReading": [
+            "001_001_class-9-revision"
+          ],
+          "badge": "OOP Foundation Architect",
+          "previousModule": "001_001_class-9-revision",
           "nextModule": "002_001_array-1d-numeric"
         }
       ]
@@ -216,7 +285,7 @@
             "Loop constructs and array memory basics"
           ],
           "badge": "1D Array Master",
-          "previousModule": "001_001_class-9-revision",
+          "previousModule": "001_002_class-as-basis-of-computation",
           "nextModule": "002_002_array-1d-string"
         },
         {
@@ -531,7 +600,9 @@
             "Method calling and execution flow",
             "Parameter passing mechanisms (Pass by Value)",
             "Return type and void return",
-            "Scope of variables (Local vs Instance variables)"
+            "Scope of variables (Local vs Instance variables)",
+            "Method Overloading (Compile-Time Polymorphism & Signature Rules)",
+            "Pure vs Impure Methods & Actual/Formal Parameters (Value vs Reference)"
           ],
           "learningOutcomes": [
             "Design modular methods with descriptive names and single responsibilities",
@@ -581,10 +652,10 @@
     },
     {
       "segmentId": "library-classes",
-      "title": "Segment 5 – Java Library Classes & Wrapper Classes",
+      "title": "Segment 5 – Wrapper Class & Library Methods (java.lang)",
       "level": "Intermediate",
-      "summary": "Explore Java wrapper classes (Integer, Double, Character, etc.), autoboxing/unboxing, string conversion methods, and character utility methods.",
-      "allocatedHours": 15,
+      "summary": "Dedicated segment on Java Wrapper Classes (Byte, Short, Integer, Long, Float, Double, Boolean), Autoboxing & Unboxing, string-to-number parsing (parseInt, parseDouble, valueOf, toString), and java.lang.Math methods.",
+      "allocatedHours": 16,
       "modules": [
         {
           "moduleId": "wrapper-class-methods",
@@ -608,7 +679,8 @@
             "parseFloat(String s)",
             "parseDouble(String s)",
             "valueOf()",
-            "toString()"
+            "toString()",
+            "Autoboxing, Unboxing & Complete 8 Wrapper Classes (java.lang)"
           ],
           "learningOutcomes": [
             "Convert String representations of numbers into primitive numeric types",
@@ -651,75 +723,6 @@
           ],
           "badge": "Wrapper Class Wizard",
           "previousModule": "004_002_user-defined-methods",
-          "nextModule": "005_002_character-class-methods"
-        },
-        {
-          "moduleId": "character-class-methods",
-          "slug": "005_002_character-class-methods",
-          "title": "Character Class Methods",
-          "level": "Intermediate",
-          "difficulty": "Easy-Medium",
-          "difficultyIndex": 9,
-          "estimatedHours": 7,
-          "summary": "Learn character validation and transformation using java.lang.Character: isDigit, isLetter, isLetterOrDigit, isLowerCase, isUpperCase, toLowerCase, toUpperCase.",
-          "tags": [
-            "character-class",
-            "isdigit",
-            "isletter",
-            "isuppercase",
-            "tolowercase"
-          ],
-          "topics": [
-            "isDigit(char ch)",
-            "isLetter(char ch)",
-            "isLetterOrDigit(char ch)",
-            "isLowerCase(char ch)",
-            "isUpperCase(char ch)",
-            "toLowerCase(char ch)",
-            "toUpperCase(char ch)",
-            "isWhitespace(char ch)"
-          ],
-          "learningOutcomes": [
-            "Validate individual character types (digit, letter, letter or digit, whitespace)",
-            "Check and modify character casing using java.lang.Character static methods",
-            "Apply character testing in string analysis and text filtering algorithms"
-          ],
-          "prerequisites": [
-            "005_001_wrapper-class-methods"
-          ],
-          "miniProjects": [
-            "Text Password Strength Checker & Character Analyzer"
-          ],
-          "exercises": {
-            "mcq": 20,
-            "coding": 8,
-            "projects": 1
-          },
-          "assessment": {
-            "type": "Character Class Methods Lab Assessment",
-            "passScore": 75
-          },
-          "useCases": [
-            "Password validation, text parsing, and character counting"
-          ],
-          "careerSkills": [
-            "Character manipulation",
-            "Input validation algorithms"
-          ],
-          "commonMistakes": [
-            "Forgetting that Character class methods are static (e.g. calling Character.isDigit(ch) vs ch.isDigit())"
-          ],
-          "references": [
-            "Java API Documentation - java.lang.Character"
-          ],
-          "teachingTips": [
-            "Practice writing loop utilities that count uppercase, lowercase, digits, and special characters in a sentence."
-          ],
-          "preReading": [
-            "005_001_wrapper-class-methods"
-          ],
-          "badge": "Character Master",
-          "previousModule": "005_001_wrapper-class-methods",
           "nextModule": "005_003_math-library-methods"
         },
         {
@@ -728,7 +731,7 @@
           "title": "Mathematical Library Methods (java.lang.Math)",
           "level": "Intermediate",
           "difficulty": "Easy-Medium",
-          "difficultyIndex": 10,
+          "difficultyIndex": 9,
           "estimatedHours": 8,
           "summary": "Master java.lang.Math methods prescribed in the ICSE syllabus: Math.pow(), sqrt(), cbrt(), abs(), round(), floor(), ceil(), rint(), max(), min(), random(), and converting algebraic formulas to Java expressions.",
           "tags": [
@@ -757,7 +760,7 @@
             "Generate random integers within custom ranges using Math.random() and scaling"
           ],
           "prerequisites": [
-            "005_002_character-class-methods"
+            "005_001_wrapper-class-methods"
           ],
           "miniProjects": [
             "Mathematical Formula Evaluator & Dice Game Simulator"
@@ -790,21 +793,93 @@
             "Draw a number line on the board to illustrate how floor always moves left (smaller) and ceil always moves right (larger)."
           ],
           "preReading": [
-            "005_002_character-class-methods"
+            "005_001_wrapper-class-methods"
           ],
           "badge": "Math Library Master",
-          "previousModule": "005_002_character-class-methods",
-          "nextModule": "006_001_strings-basic"
+          "previousModule": "005_001_wrapper-class-methods",
+          "nextModule": "005_002_character-class-methods"
         }
       ]
     },
     {
       "segmentId": "string-handling",
-      "title": "Segment 6 – String Handling in Java",
+      "title": "Segment 6 – Character Class & String Handling in Java",
       "level": "Intermediate",
-      "summary": "In-depth study of String class immutability, String Constant Pool, basic & advanced String methods, character manipulation, word-based programs, and StringBuffer.",
-      "allocatedHours": 25,
+      "summary": "Separate Character Class Methods & ASCII Arithmetic module followed by in-depth String Handling: immutability, String Constant Pool, all 17 prescribed ICSE String methods, word-based programs, and board mastery papers.",
+      "allocatedHours": 32,
       "modules": [
+        {
+          "moduleId": "character-class-methods",
+          "slug": "005_002_character-class-methods",
+          "title": "Character Class Methods (java.lang.Character & ASCII)",
+          "level": "Intermediate",
+          "difficulty": "Easy-Medium",
+          "difficultyIndex": 10,
+          "estimatedHours": 7,
+          "summary": "Learn character validation and transformation using java.lang.Character: isDigit, isLetter, isLetterOrDigit, isLowerCase, isUpperCase, toLowerCase, toUpperCase, isWhitespace, plus ASCII arithmetic.",
+          "tags": [
+            "character-class",
+            "isdigit",
+            "isletter",
+            "isuppercase",
+            "tolowercase",
+            "ascii"
+          ],
+          "topics": [
+            "isDigit(char ch)",
+            "isLetter(char ch)",
+            "isLetterOrDigit(char ch)",
+            "isLowerCase(char ch)",
+            "isUpperCase(char ch)",
+            "toLowerCase(char ch)",
+            "toUpperCase(char ch)",
+            "isWhitespace(char ch)",
+            "Character Classification, ASCII Arithmetic ('A'=65, 'a'=97, '0'=48) & Frequency Counter",
+            "All Character Class Functions & ASCII One-Page Reference (Printable A4)"
+          ],
+          "learningOutcomes": [
+            "Validate individual character types (digit, letter, letter or digit, whitespace)",
+            "Check and modify character casing using java.lang.Character static methods",
+            "Apply character testing and ASCII ranges in string analysis and text filtering algorithms"
+          ],
+          "prerequisites": [
+            "005_003_math-library-methods"
+          ],
+          "miniProjects": [
+            "Text Password Strength Checker & Character Analyzer"
+          ],
+          "exercises": {
+            "mcq": 20,
+            "coding": 8,
+            "projects": 1
+          },
+          "assessment": {
+            "type": "Character Class Methods Lab Assessment",
+            "passScore": 75
+          },
+          "useCases": [
+            "Password validation, text parsing, and character counting"
+          ],
+          "careerSkills": [
+            "Character manipulation",
+            "Input validation algorithms"
+          ],
+          "commonMistakes": [
+            "Forgetting that Character class methods are static (e.g. calling Character.isDigit(ch) vs ch.isDigit())"
+          ],
+          "references": [
+            "Java API Documentation - java.lang.Character"
+          ],
+          "teachingTips": [
+            "Practice writing loop utilities that count uppercase, lowercase, digits, and special characters in a sentence."
+          ],
+          "preReading": [
+            "005_003_math-library-methods"
+          ],
+          "badge": "Character Master",
+          "previousModule": "005_003_math-library-methods",
+          "nextModule": "006_001_strings-basic"
+        },
         {
           "moduleId": "strings",
           "slug": "006_001_strings-basic",
@@ -929,7 +1004,8 @@
             "substring(int beginIndex [, int endIndex])",
             "startsWith(String prefix)",
             "endsWith(String suffix)",
-            "valueOf(primitive data)"
+            "valueOf(primitive data)",
+            "All 17 String Functions One-Page Reference (Printable A4)"
           ],
           "learningOutcomes": [
             "Extract individual characters and find character indices in Strings",
@@ -1155,7 +1231,9 @@
             "Private data members",
             "Getter and setter methods",
             "Data hiding and security",
-            "Real life class examples"
+            "Real life class examples",
+            "Access Specifiers Matrix (private, default, protected, public)",
+            "Scope & Visibility Rules (Class, Instance, Argument & Local Variables)"
           ],
           "learningOutcomes": [
             "Implement encapsulation by declaring private fields and public accessors/mutators",
@@ -1412,10 +1490,10 @@
     },
     {
       "segmentId": "test-paper",
-      "title": "Segment 9 – Test Paper (ICSE Board Solved Papers & 20 Model Sample Papers)",
+      "title": "Segment 9 – Test Paper (Solved Board Papers, 20 Model Papers & 30 Probable Sets 2027)",
       "level": "Board Examination Scope",
-      "summary": "Authentic, solved ICSE Class X Computer Applications board examination papers (2026 – 2022) and 20 comprehensive model sample papers with complete Section A objective questions and Section B programming solutions with Variable Description Tables.",
-      "allocatedHours": 85,
+      "summary": "Authentic, solved ICSE Class X Computer Applications board examination papers (2026 – 2022), 20 comprehensive model sample papers, and 30 Probable 2027 Board Exam Question Sets strictly maintaining full CISCE 100-mark structure (Section A 40 Marks + Section B Any 4 of 6 × 15 Marks with complete BlueJ code & Variable Description Tables).",
+      "allocatedHours": 160,
       "modules": [
         {
           "moduleId": "icse-board-papers",
@@ -1577,6 +1655,99 @@
           ],
           "badge": "ICSE Sample Papers Grandmaster",
           "previousModule": "009_001_icse-test-papers",
+          "nextModule": "009_003_icse-2027-probable-question-sets"
+        },
+        {
+          "moduleId": "icse-2027-probable-sets",
+          "slug": "009_003_icse-2027-probable-question-sets",
+          "title": "ICSE 2027 Board Exam: 30 Probable Question Sets (100 Marks Each)",
+          "level": "Board Examination Scope",
+          "difficulty": "Advanced",
+          "difficultyIndex": 19,
+          "estimatedHours": 75,
+          "summary": "30 curated Probable Question Sets designed for ICSE Class X Board Exam 2027 strictly following the official 2-hour 100-mark CISCE blueprint: Section A Part 1 (20 MCQs × 1 mark), Section A Part 2 (10 output/expression/difference questions × 2 marks), and Section B (6 full programming questions × 15 marks — Class Design, Arrays, Strings/Character, Special Numbers, 2D Matrix, Method Overloading with complete BlueJ code & VDT).",
+          "tags": [
+            "icse-2027-probable",
+            "guess-papers-2027",
+            "100-mark-board-pattern",
+            "section-a-section-b",
+            "bluej-solutions",
+            "vdt"
+          ],
+          "topics": [
+            "ICSE Class X 2027 Probable Question Set 1 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 2 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 3 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 4 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 5 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 6 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 7 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 8 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 9 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 10 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 11 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 12 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 13 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 14 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 15 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 16 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 17 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 18 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 19 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 20 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 21 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 22 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 23 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 24 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 25 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 26 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 27 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 28 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 29 (Full Board Pattern)",
+            "ICSE Class X 2027 Probable Question Set 30 (Full Board Pattern)"
+          ],
+          "learningOutcomes": [
+            "Solve 30 complete 100-mark probable question papers aligned with the 2027 CISCE examination blueprint",
+            "Practice 600 Section A MCQs, 300 output/expression short answers, and 180 full BlueJ Section B programs",
+            "Master all guaranteed Section B patterns: Class design, 1D search/sort, String/Character logic, Special numbers, 2D Matrices, and Method Overloading with VDT"
+          ],
+          "prerequisites": [
+            "009_002_icse-sample-papers"
+          ],
+          "miniProjects": [
+            "30-Set Final ICSE 2027 Timed Mock Examination Suite"
+          ],
+          "exercises": {
+            "mcq": 600,
+            "coding": 180,
+            "projects": 30
+          },
+          "assessment": {
+            "type": "30 Complete 100-Mark Probable 2027 Board Exam Sets",
+            "passScore": 85
+          },
+          "useCases": [
+            "Final predictive board exam rehearsal across all ICSE Class X 2027 topics"
+          ],
+          "careerSkills": [
+            "Timed 2-hour board paper strategy",
+            "Bug-free BlueJ syntax and Variable Description Tables"
+          ],
+          "commonMistakes": [
+            "Choosing Section B questions without reading all 6 options first",
+            "Forgetting Variable Description Tables or slab tariff edge boundaries"
+          ],
+          "references": [
+            "CISCE ICSE Class X Computer Applications 2027 Syllabus & Specimen Format"
+          ],
+          "teachingTips": [
+            "Attempt 1 Probable Set every 2 days using a strict 2-hour timer and grade Section A strictly before inspecting Section B code."
+          ],
+          "preReading": [
+            "All ICSE Class X Segments 1–8"
+          ],
+          "badge": "ICSE 2027 Board Predictor Master",
+          "previousModule": "009_002_icse-sample-papers",
           "nextModule": null
         }
       ]

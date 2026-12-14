@@ -1,77 +1,27 @@
-"""
-=============================================================================
-TOPIC 17: WORKED EXAMPLE 5: K-MEANS WITH K=3
-Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 5: K-Means with K=3.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+labels_pts = ["A", "B", "C", "D", "E", "F"]
+X = np.array([[1,1], [2,2], [4,4], [5,5], [8,2], [9,1]], dtype=float)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Initial seeds: A(1,1), C(4,4), E(8,2)
+centroids = np.array([[1,1], [4,4], [8,2]], dtype=float)
+prev_assign = None
 
-class Topic17LabEngine:
-    """
-    Simulation engine for Worked Example 5: K-Means with K=3 in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+for it in range(1, 10):
+    # Compute full N x K squared Euclidean matrix
+    d2 = np.sum((X[:, None, :] - centroids[None, :, :]) ** 2, axis=2)
+    assign = np.argmin(d2, axis=1)
+    wcss = float(np.sum(np.min(d2, axis=1)))
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 5: K-Means with K=3",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+    print(f"=== Iteration {it} (Centroids: {[tuple(c.tolist()) for c in centroids]}) ===")
+    for i, nm in enumerate(labels_pts):
+        print(f"  {nm}{tuple(X[i].astype(int).tolist())} -> d2={np.round(d2[i], 2).tolist()} -> C{assign[i]+1}")
+    print(f"  WCSS against current centroids = {wcss:.2f}")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 17)")
-    print("WORKED EXAMPLE 5: K-MEANS WITH K=3")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic17LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+    if prev_assign is not None and np.array_equal(assign, prev_assign):
+        print(f"\nCONVERGED at Iteration {it}! Final WCSS = {wcss:.2f}")
+        break
 
-if __name__ == "__main__":
-    run_laboratory()
+    centroids = np.array([X[assign == k].mean(axis=0) for k in range(3)])
+    prev_assign = assign.copy()
+

@@ -1,299 +1,244 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic7_files/assignment_step_lab.py?raw";
 import noteText from "./topic7_files/topic7_note.txt?raw";
 import questions from "./topic7_files/topic7_questions.js";
 
-const Topic7 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 7
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Assignment step
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Assignment step within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Assignment step
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, assignment step establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Assignment step Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented assignment step models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed assignment step pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied assignment step algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered assignment step classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Assignment step
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Assignment step
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="assignment_step_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Assignment step — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Assignment step"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 7 Note"
-          downloadFileName="topic7_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Assignment step in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 7,
+  "title": "Assignment step",
+  "badgeCategory": "Iteration Gear 1 • Voronoi Closest-Centroid Labeling",
+  "heroSummary": "During the Assignment Step (E-step), K-Means freezes all K centroids `μ_1 .. μ_K` temporarily and computes pairwise squared distances from every data point `x_i` to every centroid—assigning `x_i` strictly to its nearest cluster index `argmin_k ||x_i − μ_k||²` and lowering WCSS.",
+  "kpis": [
+    {
+      "label": "Rule",
+      "value": "argmin_k ||x_i − μ_k||²",
+      "sub": "Nearest fixed centroid wins"
+    },
+    {
+      "label": "Cost / Step",
+      "value": "O(N · K · d)",
+      "sub": "Vectorized distance scan"
+    },
+    {
+      "label": "Geometry",
+      "value": "Voronoi Partitions",
+      "sub": "Bisecting flat half-planes"
+    },
+    {
+      "label": "Energy Property",
+      "value": "WCSS_after ≤ WCSS_before",
+      "sub": "Strictly non-increasing"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Happens in the Assignment Step?",
+      "body": "With centroids `(μ_1 .. μ_K)` held completely motionless, every single data observation `x_i (i=1..N)` evaluates distances to all K centers and takes integer cluster label `c(i) = argmin_k ||x_i − μ_k||²`."
+    },
+    {
+      "heading": "Why Must Centroids Stay Frozen Until ALL N Points Are Assigned?",
+      "body": "In batch Lloyd's K-Means, delaying centroid updates until ALL N points choose guarantees deterministic invariance to row ordering (`shuffling X_train rows produces identical steps!`), cleanly cutting WCSS globally."
+    },
+    {
+      "heading": "How Does Geometry Slice Space During Assignment?",
+      "body": "Assigning points to whichever centroid sits closest partitions feature space along exact perpendicular bisector lines between pairs of centroids—creating convex polygonal Voronoi cells."
+    },
+    {
+      "heading": "When Can Assignment Ties or Empty Clusters Happen?",
+      "body": "If a query sits on exact distance parity (`||x − μ_1||² == ||x − μ_2||²`), break ties consistently by smallest index (`k=0`). If a poorly placed centroid attracts zero points (`0 members`), reassign it to the point with highest current squared error!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "📮",
+      "title": "Nearest Post Office Routing (Voronoi Zones)",
+      "text": "Every citizen in Barrackpore checks distance to the 3 active post offices and drops mail strictly at whichever sits shortest—drawing straight border lines mid-way between neighboring post offices!"
+    },
+    {
+      "icon": "🥶",
+      "title": "Freeze Centroids Before Counting Houses!",
+      "text": "Wait until EVERY student picks their nearest mentor room BEFORE moving desks—otherwise moving halfway splits students inconsistently by alphabetical roll order!"
+    },
+    {
+      "icon": "⚡",
+      "title": "Skip the √ Button in Hand Math",
+      "text": "Comparing squared distances `13` vs `18` assigns cleanly to Cluster 1 without touching square roots!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Point x",
+      "d²(x, μ₁=(1,1))",
+      "d²(x, μ₂=(5,7))",
+      "Assigned Cluster",
+      "Contribution to WCSS"
+    ],
+    "rows": [
+      [
+        "P1 (1.5, 2.0)",
+        "0.25 + 1.00 = 1.25",
+        "12.25 + 25.0 = 37.25",
+        "Cluster 1 (1.25 < 37.25)",
+        "+1.25"
+      ],
+      [
+        "P2 (3.0, 4.0)",
+        "4.00 + 9.00 = 13.00",
+        "4.00 + 9.00 = 13.00",
+        "Exact Voronoi Tie -> Cluster 1",
+        "+13.00"
+      ],
+      [
+        "P3 (4.5, 5.0)",
+        "12.25 + 16.0 = 28.25",
+        "0.25 + 4.00 = 4.25",
+        "Cluster 2 (4.25 < 28.25)",
+        "+4.25"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Expectation Step (Hard E-Step)",
+      "definition": "Optimization view fixing centroids `μ` and picking optimal discrete assignment `c(i)`.",
+      "relevance": "Counterpart to M-Step (Centroid Update)."
+    },
+    {
+      "term": "Perpendicular Bisector",
+      "definition": "Hyperplane equidistant from `μ_a` and `μ_b`: points satisfying `||x−μ_a|| = ||x−μ_b||`.",
+      "relevance": "Defines exact linear boundary dividing Cluster a from Cluster b."
+    },
+    {
+      "term": "Row-Order Invariance",
+      "definition": "Same final cluster memberships regardless of training row shuffle inside batch Assignment.",
+      "relevance": "Contrast with sequential/online K-Means."
+    },
+    {
+      "term": "Empty Cluster Rescue",
+      "definition": "Relocating an unchosen centroid onto the farthest worst-fit point (`max d²`) if `|C_k| == 0`.",
+      "relevance": "Prevents `0/0` NaN division inside Update step."
+    }
+  ],
+  "studioMode": "stepper",
+  "formulas": [
+    {
+      "name": "Nearest-Centroid Assignment Law",
+      "equation": "c(i) = argmin_{k ∈ 1..K} Σ_{j=1..d} ( x_{i, j} − μ_{k, j} )²",
+      "notes": "Evaluated cleanly across all `i = 1..N` holding centroids constant."
+    },
+    {
+      "name": "Voronoi Linear Hyperplane Boundary",
+      "equation": "2·(μ_b − μ_a)^T x  =  ||μ_b||² − ||μ_a||²",
+      "notes": "Proves mathematically why K-Means decision boundaries between clusters are strictly flat straight hyperplanes!"
+    },
+    {
+      "name": "Assignment WCSS Monotonic Proof",
+      "equation": "Σ_i ||x_i − μ_{c_new(i)}||²  ≤  Σ_i ||x_i − μ_{c_old(i)}||²",
+      "notes": "Since each point picks the minimum distance², total sum cannot rise!"
+    },
+    {
+      "name": "Matrix Assignment Identity (Fast Code)",
+      "equation": "D²_{i, k} = ||x_i||² + ||μ_k||² − 2 · x_i · μ_k^T   ⇒   labels = argmin_k D²",
+      "notes": "Uses fast dot product avoiding slow Python double loops!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Delivery Dispatch",
+      "title": "Live Voronoi Hub Zoning Across 400 Pin Codes",
+      "detail": "Inspecting perpendicular bisectors cleanly showed riders precisely which road crossings flipped orders from Hub A to Hub B."
+    },
+    {
+      "location": "Kolkata Student Coaching Check",
+      "title": "Spotting Exact Midpoint Tie `(3, 4)` Between `(1, 1)` & `(5, 7)`",
+      "detail": "Notice `(3, 4)` sits right on `(1+5)/2=3, (1+7)/2=4`! Breaking ties deterministically (`lowest index`) preserved exact repeatable runs."
+    },
+    {
+      "location": "Shyamnagar Fast Vectorized Batch",
+      "title": "Expanding `||x||² + ||μ||² − 2 x·μ` Boosted Speed 45×",
+      "detail": "Using matrix norms instead of pure nested Python loops scored 50,000 rows in `8ms`!"
+    },
+    {
+      "location": "Ichapur Empty-Cluster Catch",
+      "title": "Rescuing a Bad Initial Seed From 0 Assignments",
+      "detail": "Verified sklearn's rescue logic moving an unpicked seed directly to the worst outlier sample."
+    }
+  ],
+  "pitfalls": [
+    "Updating centroids immediately after assigning just ONE point (turns batch Lloyd into row-order-dependent sequential updates!).",
+    "Taking square roots repeatedly when `Δx² + Δy²` already sorts cleanly.",
+    "Dropping a point into multiple clusters (`overlapping assignment`) in standard crisp K-Means (`must assign strictly 1 nearest index!`).",
+    "Crashing on `|C_k| == 0` when manually coding Lloyd's loop without an empty-cluster guard."
+  ],
+  "bestPractices": [
+    "Keep centroids frozen cleanly throughout the entire `1..N` Assignment pass.",
+    "Use `d² = Σ(x_j − μ_j)²` directly—compute WCSS inside the very same pass by adding `min(d²)`!",
+    "Break exact ties deterministically by taking the smallest cluster index (`argmin` default).",
+    "Always include an empty-cluster rescue check (`relocate to max d² point`) inside custom implementations."
+  ],
+  "hintPrompt": "Why did `(3.0, 4.0)` get identical distance² = `13.00` to BOTH `μ_1=(1, 1)` AND `μ_2=(5, 7)` in our comparison table?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Centroids are frozen at `μ_1 = (2, 2)` and `μ_2 = (8, 6)`. Assign query point `P(4, 3)` cleanly via squared Euclidean distance.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Assign to Cluster 1 (`d₁² = 2² + 1² = 5` vs `d₂² = 4² + 3² = 25`)"
+        },
+        {
+          "label": "B",
+          "text": "Assign to Cluster 2 (`25 > 5`)"
+        },
+        {
+          "label": "C",
+          "text": "Exact tie"
+        },
+        {
+          "label": "D",
+          "text": "Wait until mean updates first"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Squared distances `5 < 25` assign `P(4,3)` to `μ_1 = (2, 2)` and add `+5.0` to WCSS!"
+    },
+    {
+      "id": 2,
+      "scenario": "Why does `WCSS` NEVER increase immediately after running the Assignment step?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Every single point switches centroid ONLY if its new squared distance `d_new² < d_old²`, strictly lowering or preserving the total sum!"
+        },
+        {
+          "label": "B",
+          "text": "Centroids double during assignment"
+        },
+        {
+          "label": "C",
+          "text": "Outliers get dropped automatically"
+        },
+        {
+          "label": "D",
+          "text": "Square roots shrink distances"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Choosing `min_k` element-by-element cannot raise sum above existing values."
+    }
+  ],
+  "labFileName": "assignment_step_lab.py",
+  "teacherNote": "Have every student draw the perpendicular bisector `x + y = 4` between `(0,0)` and `(4,4)` once—seeing straight Voronoi walls visually explains IMMEDIATELY why K-Means struggles on concentric rings or curved crescents!"
 };
+
+const Topic7 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic7;

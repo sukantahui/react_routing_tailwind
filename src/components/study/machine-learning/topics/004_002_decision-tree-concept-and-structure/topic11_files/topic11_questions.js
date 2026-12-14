@@ -1,279 +1,228 @@
-/**
- * Topic 11: Overfitting in decision trees
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #1)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t11-q1",
+    "question": "Why do unconstrained Decision Trees overfit so aggressively?",
+    "shortAnswer": "Infinite split capacity carves tiny customized pockets around random label noise down to single-point pure leaves.",
+    "explanation": "Non-parametric unbounded flexibility.",
+    "hint": "Memorizes individual outliers.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #2)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t11-q2",
+    "question": "How do you recognize Overfitting cleanly from a Training vs Validation metric pair?",
+    "shortAnswer": "Training score near `98–100%` paired with much lower Validation score (`e.g. 68%`) = large Generalization Gap.",
+    "explanation": "Failed to generalize past training sample.",
+    "hint": "High train, weak val.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #3)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t11-q3",
+    "question": "Explain why a deep single tree suffers from 'High Variance'.",
+    "shortAnswer": "Because greedy top-down choices depend heavily on early splits, perturbing a few noisy rows restructures entire branches wildly!",
+    "explanation": "Unstable predictions across small edits.",
+    "hint": "Small edit -> totally new tree.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #4)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t11-q4",
+    "question": "Why does `Random Noise Column (e.g. RandomDiceRoll)` still get used deep inside unpruned trees?",
+    "shortAnswer": "Inside tiny `n = 6` subgroups, random digits occasionally match remaining noise flags cleanly by pure luck!",
+    "explanation": "Multiple testing luck inside small buckets.",
+    "hint": "Coincidence in tiny subsets.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #5)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t11-q5",
+    "question": "If you pass 100% pure random `0/1` coin-flip labels `y` into default `DecisionTreeClassifier()`, what happens to `dt.score(X_train, y)`?",
+    "shortAnswer": "Reaches **`1.00` (`100%`)** whenever input features don't duplicate—proving Training Accuracy is worthless without Test evaluation!",
+    "explanation": "Zero true signal still hits 1.0 train!",
+    "hint": "Memorizes random keys.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #6)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t11-q6",
+    "question": "What geometric pattern signals Overfitting in a 2D tree boundary plot?",
+    "shortAnswer": "Skinny razor-thin vertical/horizontal strips isolating 1 solitary colored dot inside a sea of opposite color.",
+    "explanation": "Jagged needle islands.",
+    "hint": "Tiny isolated outlier boxes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #7)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t11-q7",
+    "question": "Which hyperparameter stops `n=1` singleton outlier islands most cleanly?",
+    "shortAnswer": "`min_samples_leaf` (e.g. `5..25`).",
+    "explanation": "Guarantees statistical support in every leaf.",
+    "hint": "Minimum leaf size.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #8)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
+    "id": "dt-t11-q8",
+    "question": "How do **Random Forests** preserve zero-bias power while fixing Decision Tree overfitting?",
+    "shortAnswer": "Bag hundreds of deep trees on bootstrapped subsets + random feature splits and **average** predictions, slashing variance cleanly!",
+    "explanation": "Ensemble averaging smooths jagged islands.",
+    "hint": "Crowd cancels variance.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #9)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q9",
+    "question": "What is the relationship between number of leaves `|T|` and overfitting risk for fixed `N`?",
+    "shortAnswer": "As `|T| / N` grows toward `1`, average leaf population shrinks toward `1` and variance spikes rapidly!",
+    "explanation": "Check `N / get_n_leaves()` health ratio.",
+    "hint": "Higher ratio = memorizer.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #10)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q10",
+    "question": "Why do `Regression Trees` look spiky/sawtoothed when overfit?",
+    "shortAnswer": "Each outlier `y` spike creates a narrow constant step shooting straight up or down to hit that outlier accurately.",
+    "explanation": "Lacks smoothness regularization.",
+    "hint": "Narrow step spikes.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #11)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q11",
+    "question": "Can Adding MORE Training Rows (`N: 200 -> 20,000`) alone completely stop an unconstrained tree (`max_depth=None`) from overfitting?",
+    "shortAnswer": "No—without pruning/leaf limits, it just grows EVEN DEEPER (`2,000` leaves!) chasing noise inside the `20,000` rows too!",
+    "explanation": "Always combine clean regularization with larger data.",
+    "hint": "Unbounded depth keeps chasing new noise.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #12)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q12",
+    "question": "When checking K-Fold CV on an overfit tree, why are fold scores wildly inconsistent (`e.g. 82%, 61%, 79%, 65%`)?",
+    "shortAnswer": "Because each fold's random memorized leaf islands collapse unpredictably on held-out folds!",
+    "explanation": "High CV standard deviation exposes instability.",
+    "hint": "Wide CV score spread.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #13)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q13",
+    "question": "Why do irrelevant duplicate features or one-hot exploded `500-column` IDs worsen tree overfitting?",
+    "shortAnswer": "Offer thousands of extra lucky threshold combinations inside small subgroups (`spurious correlation splits`).",
+    "explanation": "Prune dead ID columns beforehand.",
+    "hint": "Curse of irrelevant split options.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #14)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q14",
+    "question": "Wait—can `Early Stopping` (`Pre-Pruning`) OR `Post-Pruning` cure Overfitting?",
+    "shortAnswer": "Both! Pre-pruning halts excessive growth early; Post-pruning (`ccp_alpha`) trims redundant bottom leaves after seeing full interaction.",
+    "explanation": "Both trade slight training error for higher test accuracy.",
+    "hint": "Reduce tree complexity.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #15)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q15",
+    "question": "Compare overfitting behavior of `DecisionTreeClassifier` vs `LogisticRegression` on noisy 10-feature tabular data.",
+    "shortAnswer": "Unregularized `Logistic` sits high-bias (`1 linear hyperplane`); unpruned `Tree` sits hyper-variance (`flexible custom boxes`).",
+    "explanation": "Opposite sides of bias-variance spectrum.",
+    "hint": "Rigid line vs infinitely jagged boxes.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #16)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q16",
+    "question": "Does feature scaling (`StandardScaler`) reduce Decision Tree overfitting?",
+    "shortAnswer": "ZERO effect! Scaling doesn't alter tree depth, impurity gains, or splits whatsoever.",
+    "explanation": "Threshold rank invariance.",
+    "hint": "Scaling does NOT regularize trees!",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #17)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q17",
+    "question": "What is the `'Variance`' component inside `Bias² + Variance` for an unpruned tree?",
+    "shortAnswer": "Expected squared fluctuation of predictions if you re-collected a fresh training sample and re-grew the tree.",
+    "explanation": "Huge when leaves hold single noisy rows.",
+    "hint": "Sensitivity to resample shifts.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #18)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q18",
+    "question": "Why do unpruned trees hurt downstream probability usage (`ROC AUC`, `Log-Loss`) worse than raw Accuracy?",
+    "shortAnswer": "Singleton `[1, 0]` leaves emit extreme `0.00 / 1.00` probabilities causing massive infinite log-loss penalties on ANY wrong test point!",
+    "explanation": "Terrible calibration (`infinite log-loss!`).",
+    "hint": "Unrealistic 100% certainties.",
+    "level": "Intermediate",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #19)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q19",
+    "question": "Quick fix for terrible `Log-Loss` on Decision Tree probabilities?",
+    "shortAnswer": "Raise `min_samples_leaf` (`e.g. 15–30`) and prune via `ccp_alpha` (`or calibrate with CalibratedClassifierCV`).",
+    "explanation": "Restores smooth calibrated fractions `[0.85, 0.15]`.",
+    "hint": "Bigger leaves stabilize odds.",
+    "level": "Advanced",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #20)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q20",
+    "question": "In balanced depth terms, if `N = 100` rows hold `20%` random label noise, how many leaves might memorize those `20` flips?",
+    "shortAnswer": "Roughly `20+` extra sub-splits peeling individual noisy dots out of main regions!",
+    "explanation": "Directly proportional to noisy rows.",
+    "hint": "1 island per flipped point.",
+    "level": "Advanced",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #21)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q21",
+    "question": "How does `feature_importances_` get distorted by deep overfit trees?",
+    "shortAnswer": "High-cardinality continuous noise columns used inside deep noise leaves rack up fake non-zero Gini importance!",
+    "explanation": "Use test-set Permutation Importance instead.",
+    "hint": "Train importance lies cleanly.",
+    "level": "Advanced",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #22)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q22",
+    "question": "Can pruning EVER *improve* unseen Test Accuracy compared to 100% pure Train trees?",
+    "shortAnswer": "Frequently YES—removing pure noisy leaves restores dominant clean region predictions!",
+    "explanation": "Key justification behind Cost-Complexity Pruning.",
+    "hint": "Simpler predicts better unseen.",
+    "level": "Advanced",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #23)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q23",
+    "question": "Does setting `criterion='entropy'` instead of `'gini'` cure Overfitting cleanly?",
+    "shortAnswer": "No—both still hit 100% overfit if depth/leaf constraints stay unconstrained!",
+    "explanation": "Criterion swaps barely change capacity.",
+    "hint": "Need depth/leaf/alpha limits.",
+    "level": "Advanced",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #24)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q24",
+    "question": "How do Gradient Boosted Trees avoid individual-tree overfitting?",
+    "shortAnswer": "Limit EVERY tree to shallow depth (`3–5`) AND shrink step contribution (`learning_rate = 0.05..0.1`).",
+    "explanation": "Slow small incremental improvements.",
+    "hint": "Shallow + shrinkage.",
+    "level": "Advanced",
+    "codeExample": "# Overfitting in Decision Trees"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #25)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #26)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #27)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #28)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #29)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Overfitting in decision trees: What is a critical conceptual principle of Overfitting in decision trees (Concept #30)?",
-    "shortAnswer": "Essential principle of Overfitting in decision trees covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Overfitting in decision trees (Decision Tree Concept and Structure), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Overfitting in decision trees operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Overfitting in decision trees (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t11-q25",
+    "question": "One-line lesson on Decision Tree overfitting?",
+    "shortAnswer": "Because unconstrained splits carve 1-row leaves down to 100% memorized noise, regularize depth/leaves or post-prune blindly!",
+    "explanation": "Never ship unpruned trees straight off defaults.",
+    "hint": "Constrain or prune!",
+    "level": "Advanced",
+    "codeExample": "# Overfitting in Decision Trees"
   }
 ];
 

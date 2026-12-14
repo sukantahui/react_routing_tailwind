@@ -1,279 +1,234 @@
 /**
  * Topic 0: Bayes theorem
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
+ * 25 Graded Assessment Questions (Basic to Advanced)
+ * Author: Sukanta Hui | Coder & AccoTax | Barrackpore, WB
  */
 
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #1)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q1",
+    "question": "Write Bayes' Theorem clearly and label all four probability terms.",
+    "shortAnswer": "P(H|E) = [P(E|H)P(H)] / P(E), containing Posterior, Likelihood, Prior, and Marginal Evidence.",
+    "explanation": "Reverses conditional direction using the Law of Total Probability in P(E).",
+    "hint": "Posterior equals Likelihood times Prior divided by Evidence.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "post = (p_e_given_h * p_h) / p_e"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #2)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q2",
+    "question": "Why does Thomas Bayes' rule flip P(E|H) to P(H|E)?",
+    "shortAnswer": "Training counts give forward likelihood P(symptom|class), while prediction needs reverse posterior P(class|symptom).",
+    "explanation": "Forward counts are straightforward to tabulate per known class.",
+    "hint": "Generative models count per class first.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Count words in Spam first, then invert to classify new email"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #3)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q3",
+    "question": "What is the Base-Rate Fallacy?",
+    "shortAnswer": "Ignoring low prior prevalence P(H) and falsely assuming high sensitivity P(E|H) equals high posterior P(H|E).",
+    "explanation": "False alarms outnumber true hits whenever ¬H vastly outnumbers H.",
+    "hint": "Check P(E|¬H) × P(¬H)!",
+    "level": "Intermediate",
+    "codeExample": "# P(H)=0.01, P(E|H)=0.95, P(E|~H)=0.05 => Post ≈ 16.1%"
+  },
+  {
+    "id": "nb-t0-q4",
+    "question": "How do Bayes' numerator and denominator relate?",
+    "shortAnswer": "Numerator is one class's joint probability P(H∩E); denominator sums P(C_k∩E) over all disjoint classes.",
+    "explanation": "Summing all class numerators automatically recovers P(E).",
+    "hint": "Sum of parts = whole evidence.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "p_e = sum(p_e_given_c[k] * p_c[k] for k in classes)"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #4)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q5",
+    "question": "Is Likelihood P(E|H) required to sum to 1 across classes H_1, H_2, ...?",
+    "shortAnswer": "No — likelihood sums to 1 over all possible evidence E for a fixed H, NOT across hypotheses.",
+    "explanation": "Posterior P(H|E) sums to 1 across hypotheses; likelihood does not.",
+    "hint": "Conditioned variable sits right of the bar!",
+    "level": "Intermediate",
+    "codeExample": "# P(E|Spam) + P(E|Ham) != 1 in general"
+  },
+  {
+    "id": "nb-t0-q6",
+    "question": "State Bayes' Theorem in Odds form.",
+    "shortAnswer": "Posterior Odds = Prior Odds × Likelihood Ratio = [P(H)/P(¬H)] × [P(E|H)/P(E|¬H)].",
+    "explanation": "P(E) cancels automatically in ratios of two hypotheses.",
+    "hint": "Denominator disappears in division.",
+    "level": "Intermediate",
+    "codeExample": "post_odds = (p_h / p_not_h) * (p_e_h / p_e_not_h)"
+  },
+  {
+    "id": "nb-t0-q7",
+    "question": "What happens if Prior P(H) = 0?",
+    "shortAnswer": "Posterior P(H|E) becomes 0 permanently regardless of how strong likelihood P(E|H) is (Cromwell's Rule warning).",
+    "explanation": "Zero multiplied by any likelihood remains strictly zero.",
+    "hint": "Avoid hard zero priors unless truly impossible.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# P(H)=0 => P(E|H)*0 = 0"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #5)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q8",
+    "question": "What does MAP (Maximum A Posteriori) stand for?",
+    "shortAnswer": "Selecting the hypothesis C_k that maximizes posterior probability P(C_k | E), equivalently maximizing P(E|C_k)P(C_k).",
+    "explanation": "Contrast with MLE which maximizes P(E|C_k) alone without a prior.",
+    "hint": "MLE ignores priors; MAP includes priors.",
+    "level": "Intermediate",
+    "codeExample": "y_hat = max(classes, key=lambda c: likelihood[c] * prior[c])"
+  },
+  {
+    "id": "nb-t0-q9",
+    "question": "How does Sequential Bayesian Updating work across two independent tests?",
+    "shortAnswer": "The posterior P(H|E_1) from Test 1 becomes the updated prior for Test 2.",
+    "explanation": "Mathematically identical to conditioning jointly on (E_1, E_2) when conditionally independent.",
+    "hint": "Yesterday's posterior is today's prior.",
+    "level": "Advanced",
+    "codeExample": "prior = posterior_after_test_1"
+  },
+  {
+    "id": "nb-t0-q10",
+    "question": "Calculate P(Spam|Word) if P(Spam)=0.3, P(Word|Spam)=0.6, P(Word|Ham)=0.1.",
+    "shortAnswer": "(0.6×0.3) / (0.6×0.3 + 0.1×0.7) = 0.18 / 0.25 = 0.72 (72%).",
+    "explanation": "TP share = 0.18, FP share = 0.07, sum = 0.25.",
+    "hint": "Use exact Bayes binary ratio.",
+    "level": "Intermediate",
+    "codeExample": "0.18 / (0.18 + 0.07) == 0.72"
+  },
+  {
+    "id": "nb-t0-q11",
+    "question": "Can Bayes' Theorem handle three or more mutually exclusive classes?",
+    "shortAnswer": "Yes — expand denominator via Law of Total Probability over all K classes: Σ_{k=1..K} P(E|C_k)P(C_k).",
+    "explanation": "Multi-class Naive Bayes predicts spam vs social vs promotions identically.",
+    "hint": "Sum across K disjoint classes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "denom = sum(p_x_c[k] * p_c[k] for k in range(K))"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #6)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q12",
+    "question": "What happens if P(E|H) = P(E|¬H)?",
+    "shortAnswer": "Likelihood Ratio equals 1, meaning evidence E is non-informative and Posterior equals Prior exactly.",
+    "explanation": "Uninformative evidence leaves belief unchanged.",
+    "hint": "Ratio = 1 means no shift.",
+    "level": "Intermediate",
+    "codeExample": "# LR=1 => Posterior == Prior"
+  },
+  {
+    "id": "nb-t0-q13",
+    "question": "Why is Bayes' Theorem central to Naive Bayes classification?",
+    "shortAnswer": "Every Naive Bayes classifier evaluates P(C_k) ∏ P(x_i|C_k) directly from Bayes' Rule assuming feature independence.",
+    "explanation": "Turns density estimation into simple multiplication.",
+    "hint": "Naive Bayes adds independence to Bayes' Rule.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# P(C|X) ~ P(C) * prod(P(x_i|C))"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #7)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q14",
+    "question": "How does Likelihood Ratio (LR+) interpret screening strength?",
+    "shortAnswer": "LR+ = P(E|H) / P(E|¬H); values > 1 raise posterior odds, < 1 lower them.",
+    "explanation": "LR+=10 shifts odds tenfold toward H.",
+    "hint": "Higher LR+ means stronger positive evidence.",
+    "level": "Advanced",
+    "codeExample": "lr_plus = sensitivity / fpr"
+  },
+  {
+    "id": "nb-t0-q15",
+    "question": "What role does the Normalizing Constant P(E) play when calibrating probability outputs?",
+    "shortAnswer": "Scales unnormalized class scores into valid probabilities summing to 1.0 for risk thresholds and ROC analysis.",
+    "explanation": "Critical when comparing probabilities or setting rejection thresholds.",
+    "hint": "Needed for `.predict_proba()`, optional for `.predict()`.",
+    "level": "Intermediate",
+    "codeExample": "probs = [s / sum(scores) for s in scores]"
+  },
+  {
+    "id": "nb-t0-q16",
+    "question": "What is Generative vs Discriminative classification in the context of Bayes?",
+    "shortAnswer": "Generative models learn P(X|Y) and P(Y) via Bayes; discriminative models (Logistic Regression) learn P(Y|X) directly.",
+    "explanation": "Naive Bayes is the classic lightweight generative classifier.",
+    "hint": "Generative models model feature distribution per class.",
+    "level": "Intermediate",
+    "codeExample": "# NB: generative P(X|Y)P(Y) | LogReg: discriminative P(Y|X)"
+  },
+  {
+    "id": "nb-t0-q17",
+    "question": "Suppose 1,000 students take a mock screen: 100 are weak (P=0.1). Warning flags 80 weak and 90 strong. Find P(Weak|Flag).",
+    "shortAnswer": "80 / (80 + 90) = 80 / 170 ≈ 47.06%.",
+    "explanation": "Counts on 1,000 samples simplify Bayes into an intuitive ratio.",
+    "hint": "Use frequency tree method!",
+    "level": "Intermediate",
+    "codeExample": "80 / (80 + 90)"
+  },
+  {
+    "id": "nb-t0-q18",
+    "question": "What does P(E) = 0 imply theoretically?",
+    "shortAnswer": "Evidence E is impossible under all classes considered, leaving conditional probability P(H|E) undefined.",
+    "explanation": "In ML, Laplace smoothing prevents zero P(E) for unseen words.",
+    "hint": "Division by zero guard!",
+    "level": "Advanced",
+    "codeExample": "# Avoid 0/0 with Laplace smoothing alpha > 0"
+  },
+  {
+    "id": "nb-t0-q19",
+    "question": "In Bayes' formula, which two terms multiply to produce Joint Probability P(H ∩ E)?",
+    "shortAnswer": "Likelihood P(E|H) multiplied by Prior P(H).",
+    "explanation": "Symmetric definition: P(H ∩ E) = P(E|H)P(H) = P(H|E)P(E).",
+    "hint": "Product Rule of Probability.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "joint = p_e_given_h * p_h"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #8)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q20",
+    "question": "Why must classes H_1..H_K be mutually exclusive and exhaustive in Total Probability?",
+    "shortAnswer": "To prevent double-counting overlap or missing valid probability mass in denominator P(E).",
+    "explanation": "Disjoint partition sums strictly to 1.",
+    "hint": "Partition property!",
+    "level": "Intermediate",
+    "codeExample": "# sum(P(C_k)) == 1.0 and C_i ∩ C_j == empty"
+  },
+  {
+    "id": "nb-t0-q21",
+    "question": "If a uniform prior P(C_k) = 1/K is used, what does MAP reduce to?",
+    "shortAnswer": "Maximum Likelihood Estimation (MLE): argmax_k P(E|C_k).",
+    "explanation": "Constant 1/K factor cancels out cleanly.",
+    "hint": "Equal priors turn MAP into MLE.",
+    "level": "Advanced",
+    "codeExample": "# Uniform priors => argmax P(E|C_k)"
+  },
+  {
+    "id": "nb-t0-q22",
+    "question": "How does strong positive evidence overcome a tiny prior?",
+    "shortAnswer": "Only if the Likelihood Ratio P(E|H)/P(E|¬H) exceeds inverse Prior Odds P(¬H)/P(H).",
+    "explanation": "100× prior disadvantage needs >100× likelihood ratio to cross 50%.",
+    "hint": "Check Posterior Odds > 1 condition!",
+    "level": "Advanced",
+    "codeExample": "# Need LR > (1 - prior) / prior for P(H|E) > 0.5"
+  },
+  {
+    "id": "nb-t0-q23",
+    "question": "Which Scikit-learn parameter adjusts class priors manually?",
+    "shortAnswer": "`class_prior=[...]` on `GaussianNB`, `MultinomialNB`, or `BernoulliNB` (and `fit_prior=False` for uniform priors).",
+    "explanation": "Useful when training sample ratios differ from production rates.",
+    "hint": "Check `fit_prior` and `class_prior`.",
+    "level": "Intermediate",
+    "codeExample": "GaussianNB(priors=[0.9, 0.1])"
+  },
+  {
+    "id": "nb-t0-q24",
+    "question": "State one major benefit of working with frequency counts on 1,000 individuals before equations.",
+    "shortAnswer": "Eliminates confusion between P(E|H) and P(H|E) by turning decimals into concrete headcounts.",
+    "explanation": "Natural frequency framing reduces human base-rate error dramatically.",
+    "hint": "TP and FP integer counts are crystal clear.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# 1000 samples -> 20 sick -> 19 TP, 49 FP"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #9)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
+    "id": "nb-t0-q25",
+    "question": "How does Bayes' Theorem connect Topics 0 through 6 of this module?",
+    "shortAnswer": "Topic 1 builds conditional rules, Topic 2 factorizes likelihood via naive independence, Topics 3–5 study prior/likelihood/posterior, and Topic 6 integrates the full pipeline.",
+    "explanation": "Every downstream step specializes Bayes' Theorem for ML.",
+    "hint": "Read Bayes numerator + independence factorization.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 10,
-    "question": "Question 10 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #10)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 11,
-    "question": "Question 11 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #11)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 12,
-    "question": "Question 12 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #12)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 13,
-    "question": "Question 13 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #13)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 14,
-    "question": "Question 14 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #14)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 15,
-    "question": "Question 15 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #15)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 16,
-    "question": "Question 16 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #16)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 17,
-    "question": "Question 17 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #17)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 18,
-    "question": "Question 18 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #18)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 19,
-    "question": "Question 19 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #19)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 20,
-    "question": "Question 20 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #20)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 21,
-    "question": "Question 21 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #21)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 22,
-    "question": "Question 22 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #22)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 23,
-    "question": "Question 23 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #23)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 24,
-    "question": "Question 24 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #24)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 25,
-    "question": "Question 25 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #25)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #26)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #27)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #28)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #29)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Bayes theorem: What is a critical conceptual principle of Bayes theorem (Concept #30)?",
-    "shortAnswer": "Essential principle of Bayes theorem covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Bayes theorem (Naive Bayes Classifier), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Bayes theorem operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Bayes theorem (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Full roadmap anchors on Bayes Rule!"
   }
 ];
 

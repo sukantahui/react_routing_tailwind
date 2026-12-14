@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic6_files/centroid_initialization_lab.py?raw";
 import noteText from "./topic6_files/topic6_note.txt?raw";
 import questions from "./topic6_files/topic6_questions.js";
 
-const Topic6 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 6
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Centroid initialization
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Centroid initialization within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Centroid initialization
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, centroid initialization establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Centroid initialization Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented centroid initialization models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed centroid initialization pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied centroid initialization algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered centroid initialization classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Centroid initialization
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Centroid initialization
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="centroid_initialization_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Centroid initialization — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Centroid initialization"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 6 Note"
-          downloadFileName="topic6_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Centroid initialization in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 6,
+  "title": "Centroid initialization",
+  "badgeCategory": "Seed Placement • Random Initialization Trap vs K-Means++ (`D²`) Sampling",
+  "heroSummary": "Initial centroid positions strongly dictate both convergence speed AND which local minimum Lloyd's algorithm lands in! Naive random restarts can spawn two competing seeds inside one dense cluster while merging distant groups—solved cleanly by **K-Means++ (`D²` probability weighting)** + `n_init` restarts.",
+  "kpis": [
+    {
+      "label": "Naive Hazard",
+      "value": "Local Minima & Empty",
+      "sub": "2 seeds trap inside 1 blob"
+    },
+    {
+      "label": "Gold Standard",
+      "value": "K-Means++ (`D²` Weight)",
+      "sub": "Proportional to distance²"
+    },
+    {
+      "label": "Safety Net",
+      "value": "n_init = 10 Restarts",
+      "sub": "Picks lowest final inertia"
+    },
+    {
+      "label": "Sklearn Default",
+      "value": "init='k-means++'",
+      "sub": "Arthur & Vassilvitskii 2007"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is the Centroid Initialization Problem?",
+      "body": "Because Lloyd's algorithm guarantees ONLY monotonic convergence to a local minimum, starting two random seeds right next to each other inside one dense cluster while ignoring a faraway cluster permanently locks K-Means into a terrible asymmetric split (`huge WCSS`)."
+    },
+    {
+      "heading": "Why Not Pick Farthest Deterministic Corners Every Time (`Maximin`)?",
+      "body": "Picking strictly deterministic farthest points sounds clever until ONE extreme noisy outlier at `(999, 999)` hijacks Seed #2 immediately! **K-Means++ (`D²` probabilistic weighting)** balances spreading seeds far apart while resisting rare lone outliers statistically."
+    },
+    {
+      "heading": "How Does K-Means++ Execute Seed Selection Step-by-Step?",
+      "body": "1) Pick first centroid `μ_1` uniformly at random from data points. 2) For every remaining point `x_i`, compute squared distance `D(x_i)²` to its *nearest* already-chosen centroid. 3) Sample next centroid randomly with probability **`P(x_i) = D(x_i)² / Σ D(x_j)²`**—strongly favoring uncovered distant dense clusters! 4) Repeat until K seeds are picked."
+    },
+    {
+      "heading": "When Should `n_init` and `random_state` Always Be Checked?",
+      "body": "Keep `n_init` >= 10 (or `'auto'` matching sklearn 1.4+) alongside fixed `random_state=42` so production deployments remain deterministic and avoid unlucky random #1 seeds."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🚒",
+      "title": "Don't Park Two Fire Trucks on the Same Street!",
+      "text": "If North Kolkata already has Truck #1, K-Means++ heavily weighs probability `D²` toward unserved South Kolkata (`Behala / Jadavpur`) when picking Truck #2—spreading coverage naturally!"
+    },
+    {
+      "icon": "🎲",
+      "title": "Random Dart (`Forgy`) vs Weighted Dart (`K-Means++`)",
+      "text": "Random darts occasionally cluster two pins in one balloon leaving another balloon untouched. `D²`-weighting makes landing inside an uncovered big balloon overwhelmingly probable!"
+    },
+    {
+      "icon": "🔁",
+      "title": "Best of 10 Races (`n_init = 10`)",
+      "text": "Running 10 fast K-Means++ starts and keeping strictly the winner with lowest final `inertia_` eliminates bad local valleys completely!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Initialization Strategy",
+      "How Seeds Are Chosen",
+      "Pros",
+      "Cons / Risks"
+    ],
+    "rows": [
+      [
+        "Forgy (Random Sample)",
+        "Pick K random points uniformly from X",
+        "Zero setup compute `O(K)`",
+        "Frequent local traps (`2 seeds in 1 blob`)"
+      ],
+      [
+        "Random Partition",
+        "Assign random IDs `0..K-1`, take means",
+        "Initializes near global center",
+        "All K means clump tightly in center overlap!"
+      ],
+      [
+        "Deterministic Farthest (`Maximin`)",
+        "Always pick exact max `D(x_i)`",
+        "Zero randomness",
+        "Extreme lone outlier becomes Centroid #2!"
+      ],
+      [
+        "K-Means++ (Sklearn Default)",
+        "Sample next seed proportional to `D(x_i)²`",
+        "Spreads seeds cleanly; `O(log K)` provable approx bound!",
+        "Slight `O(K·N·d)` extra init pass"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Forgy Initialization",
+      "definition": "Uniformly choosing K existing dataset rows as starting centroids.",
+      "relevance": "Fast baseline equivalent to `init='random'`."
+    },
+    {
+      "term": "Random Partition",
+      "definition": "Assigning random cluster labels first, causing all K means to collapse near overall center.",
+      "relevance": "Often converges slower than Forgy."
+    },
+    {
+      "term": "`D²` Sampling (`K-Means++`)",
+      "definition": "Sampling next centroid with probability `D_nearest(x)² / Σ D_nearest²`.",
+      "relevance": "Proven expected `O(log K)` optimality approximation guarantee!"
+    },
+    {
+      "term": "`n_init` Restarts",
+      "definition": "Number of independent seed initializations run before returning minimum `inertia_` model.",
+      "relevance": "Safeguards deterministic reproducibility alongside `random_state`."
+    }
+  ],
+  "studioMode": "stepper",
+  "formulas": [
+    {
+      "name": "K-Means++ Sampling Probability",
+      "equation": "P(select x_i as next seed) = D(x_i)² / Σ_{j=1..N} D(x_j)²",
+      "notes": "Where `D(x_i) = min_{c ∈ chosen} || x_i − c ||` is distance to closest existing seed."
+    },
+    {
+      "name": "Provable Approximation Guarantee",
+      "equation": "E[ WCSS(K-Means++) ]  ≤  8 · (ln K + 2) · WCSS_optimal",
+      "notes": "Unlike completely unbounded arbitrary random initialization errors!"
+    },
+    {
+      "name": "Relative Selection Odds Contrast",
+      "equation": "Dense Far Blob (50 pts at d=10): Weight = 50 × 100 = 5,000  vs  1 Outlier at d=20: Weight = 1 × 400 = 400",
+      "notes": "Explains beautifully why 50 dense cluster points beat 1 lone outlier `5000 : 400` in probability!"
+    },
+    {
+      "name": "Init Complexity",
+      "equation": "K-Means++ Setup = O(K · N · d)   (≈ 1 extra iteration cost!)",
+      "notes": "Pays for itself immediately by needing far fewer Lloyd iterations."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore 3-Blob Benchmark",
+      "title": "Random `Bad Init` Trapping `WCSS = 78` vs Optimal `18`",
+      "detail": "Putting two seeds at `(1.5, 2.0)` & `(2.0, 2.6)` split Cluster 1 artificially while forcing Upper-Right & Lower-Right clusters into one merged mess (`4× worse inertia`!)."
+    },
+    {
+      "location": "Kolkata Student Outliers Lab",
+      "title": "Why Probabilistic `D²` Beats Deterministic Farthest",
+      "detail": "With `50` unserved students at `d=10` and `1` typo outlier at `d=25`, total weight `50×100 = 5000` still picked inside the true cluster 89% of runs!"
+    },
+    {
+      "location": "Jadavpur Reproducibility Bug",
+      "title": "Missing `random_state` Flipped Cluster IDs Daily",
+      "detail": "Without fixing `random_state=42`, nightly dashboard batches swapped `'VIP'` from Cluster `0` to `2` every midnight!"
+    },
+    {
+      "location": "Shyamnagar Warm-Start Upgrade",
+      "title": "Passing Monthly Prior Centroids via `init=prev_centers`",
+      "detail": "Passing exact `(K, d)` NumPy array cleanly initialized next month's segments in just 2 fast update steps (`n_init=1`)."
+    }
+  ],
+  "pitfalls": [
+    "Using `init='random', n_init=1` in experiments—nearly 30–40% of runs trap into sub-optimal splits when K >= 4!",
+    "Thinking K-Means++ guarantees ZERO bad runs with `n_init=1` (it is STILL randomized if seed #1 lands poorly -> keep `n_init=10` or `'auto'`!).",
+    "Forgetting `random_state=42`, making lab results irreproducible across notebook runs.",
+    "Passing unscaled columns into K-Means++ (giant-scale feature distance² still dominates `D²` sampling!)."
+  ],
+  "bestPractices": [
+    "Keep default **`init='k-means++'`** paired with `n_init=10` (or `'auto'`) and `random_state=42`.",
+    "Pass explicit `(K, d)` NumPy matrix directly to `init=` when warming up streaming monthly cohorts or verifying exact textbook assignments.",
+    "Inspect `km.inertia_` across multiple seeds to confirm true stability.",
+    "Understand why `50 dense points × d²` outvotes lone noise spikes inside K-Means++!"
+  ],
+  "hintPrompt": "Wait: if `1 lone noisy outlier` sits at distance `20` (`D² = 400`) while `100 genuine points` sit in an unvisited cluster at distance `8` (`D² = 64`), why does `K-Means++` STILL strongly pick from the genuine cluster rather than the outlier?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "You already picked Seed #1 `μ_1 = (0, 0)`. Remaining candidates are Point A at distance `2` and Point B at distance `6`. Under `K-Means++`, what ratio compares B's chance of selection to A's?",
+      "options": [
+        {
+          "label": "A",
+          "text": "9 : 1 (`6² / 2² = 36 / 4 = 9×` more likely than A!)"
+        },
+        {
+          "label": "B",
+          "text": "3 : 1 (`6 / 2`)"
+        },
+        {
+          "label": "C",
+          "text": "Equal 1 : 1 probability"
+        },
+        {
+          "label": "D",
+          "text": "Point B has 100% deterministic certainty"
+        }
+      ],
+      "correct": "A",
+      "explanation": "K-Means++ samples proportionally to **squared** distance `D(x)²`: `36 / 4 = 9×`!"
+    },
+    {
+      "id": 2,
+      "scenario": "How does `Random Partition` initialization behave compared to `K-Means++`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Randomly assigns labels `0..K-1` and averages, clumping ALL K starting centroids near the dataset center overlap!"
+        },
+        {
+          "label": "B",
+          "text": "Spreads seeds probabilistically via `D²`"
+        },
+        {
+          "label": "C",
+          "text": "Eliminates need for Assign step"
+        },
+        {
+          "label": "D",
+          "text": "Sorts points alphabetically"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Averaging random subsamples converges toward global mean `(μ_all)` by Law of Large Numbers!"
+    }
+  ],
+  "labFileName": "centroid_initialization_lab.py",
+  "teacherNote": "Write the `100 : 1` vs `10,000 : 1` `D²` ratio cleanly on the board for Sachin and Mahima—that single calculation shows immediately why **K-Means++** finds uncovered clusters cleanly in step 1!"
 };
+
+const Topic6 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic6;

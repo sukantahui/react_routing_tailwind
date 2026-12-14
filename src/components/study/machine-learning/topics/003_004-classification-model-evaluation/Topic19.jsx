@@ -1,299 +1,272 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic19_files/worked_example_6_comparing_logistic_regression_and_knn_lab.py?raw";
 import noteText from "./topic19_files/topic19_note.txt?raw";
 import questions from "./topic19_files/topic19_questions.js";
 
-const Topic19 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 19
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 6: Comparing Logistic Regression and KNN
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 6: Comparing Logistic Regression and KNN within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 6: Comparing Logistic Regression and KNN
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, worked example 6: comparing logistic regression and knn establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 6: Comparing Logistic Regression and KNN Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 6: comparing logistic regression and knn models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 6: comparing logistic regression and knn pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 6: comparing logistic regression and knn algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 6: comparing logistic regression and knn classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 6: Comparing Logistic Regression and KNN
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 6: Comparing Logistic Regression and KNN
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_6_comparing_logistic_regression_and_knn_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 6: Comparing Logistic Regression and KNN — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 6: Comparing Logistic Regression and KNN"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 19 Note"
-          downloadFileName="topic19_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 6: Comparing Logistic Regression and KNN in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 19,
+  "title": "Worked Example 6: Comparing Logistic Regression and KNN",
+  "badgeCategory": "Worked Comparison • Accuracy Tie Broken by F1, Rupee Cost & Latency",
+  "heroSummary": "Analyze a side-by-side head-to-head benchmark between Logistic Regression (`StandardScaler + LogisticRegression`) and K-Nearest Neighbours (`StandardScaler + KNN(K=5)` plus unscaled `KNN K=1` warning!) on 100 Barrackpore campus-placement students—demonstrating how identical `86.0%` Accuracy diverges cleanly on Precision, Recall, F1, Latency, and Rupee Cost!",
+  "kpis": [
+    {
+      "label": "LogReg (N=100)",
+      "value": "TP=42, FP=6, FN=8, TN=44",
+      "sub": "Acc=86.0% | F1=85.7% | 0.05ms"
+    },
+    {
+      "label": "Scaled KNN (K=5)",
+      "value": "TP=45, FP=9, FN=5, TN=41",
+      "sub": "Acc=86.0% | F1=86.5% | 8.40ms"
+    },
+    {
+      "label": "Unscaled KNN (K=1)",
+      "value": "TP=31, FP=18, FN=19, TN=32",
+      "sub": "Acc=63.0% | Crashed badly!"
+    },
+    {
+      "label": "Tie-Breaker Lens",
+      "value": "Prec vs Rec vs ₹ Cost",
+      "sub": "Domain governs final winner"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Makes Worked Example 6 a Realistic Engineering Case Study?",
+      "body": "On the exact same 100-student held-out placement batch (`50 Placed, 50 Not Placed`), Logistic Regression gets `(TP=42, FP=6, FN=8, TN=44)` and Scaled `KNN(K=5)` gets `(TP=45, FP=9, FN=5, TN=41)`. BOTH achieve identical **`86.0% Accuracy`** (`86/100`), forcing metrics beyond Accuracy to break the tie!"
+    },
+    {
+      "heading": "Why Did Unscaled KNN Collapse From 86% Down to 63%?",
+      "body": "Without `StandardScaler`, large-range numeric attributes (`FamilyIncome ₹` or `AptitudeScore 0–1000`) crushed `StudyHours (0–10)` inside Euclidean distances—dropping KNN Accuracy to `63.0%` (`F1=62.6%`) while scaled `K=5` surged back to `86.5%` F1!"
+    },
+    {
+      "heading": "How Do Precision, Recall, F1 & Business Cost Break the 86% Accuracy Tie?",
+      "body": "1) **Precision**: LogReg wins (`42/48 = 87.5%` vs KNN `45/54 = 83.3%`, fewer FPs). 2) **Recall & F1**: Scaled KNN wins (`45/50 = 90.0%` Recall & `86.5%` F1 vs LogReg `84.0%` Recall & `85.7%` F1). 3) **Cost Test**: If 1 missed placement opportunity (`FN`) costs ₹2,500 vs 1 extra mock call (`FP`) ₹500 -> KNN costs `₹17,000` vs LogReg `₹23,000` (KNN wins ₹6k!). Switch to Spam (`FP ₹3,000 vs FN ₹200`) -> LogReg wins cleanly! 4) **Latency**: LogReg wins 160× (`0.05ms` vs `8.40ms`)!"
+    },
+    {
+      "heading": "When Does Each Classifier Win Production Deployment?",
+      "body": "Choose **Scaled KNN (K=5)** when local non-linear curved clusters yield higher Recall/F1 and dataset N stays modest (`<50k`) without sub-ms SLAs. Choose **Logistic Regression** when high-speed `O(d)` latency, calibrated probabilities, explicit log-odds weights, or ultra-low False Positives dominate!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "⚖️",
+      "title": "Same Marathon Time (86%), Different Error Splits!",
+      "text": "Both scored 86/100 yet made opposite mistakes: LogReg kept false alarms down (`FP=6`), whereas KNN caught more deserving students (`TP=45, FN=5`)!"
+    },
+    {
+      "icon": "🏎️",
+      "title": "Formula-1 Parametric Weight vs Memorized Atlas",
+      "text": "Even if KNN wins +0.8% F1 on 100 samples, scanning 1,000,000 rows per API call slows KNN down 160× compared to Logistic Regression's instant `w·x + b` dot product!"
+    },
+    {
+      "icon": "📏",
+      "title": "Unscaled KNN = Playing Without Shoes",
+      "text": "Comparing `LogReg` against unscaled `KNN (63%)` is an unfair strawman—ALWAYS scale KNN via Pipeline before benchmarking!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Evaluation Metric",
+      "Logistic Regression",
+      "Scaled KNN (K=5)",
+      "Unscaled KNN (K=1)",
+      "Winner"
+    ],
+    "rows": [
+      [
+        "Accuracy",
+        "86.0%",
+        "86.0%",
+        "63.0%",
+        "Exact 86.0% Tie!"
+      ],
+      [
+        "Precision (TP/(TP+FP))",
+        "42/48 = 87.5%",
+        "45/54 = 83.3%",
+        "63.3%",
+        "Logistic Regression"
+      ],
+      [
+        "Recall / Sensitivity",
+        "42/50 = 84.0%",
+        "45/50 = 90.0%",
+        "62.0%",
+        "Scaled KNN (K=5)"
+      ],
+      [
+        "Specificity (TNR)",
+        "44/50 = 88.0%",
+        "41/50 = 82.0%",
+        "64.0%",
+        "Logistic Regression"
+      ],
+      [
+        "F1-Score",
+        "85.71%",
+        "86.54%",
+        "62.63%",
+        "Scaled KNN (K=5)"
+      ],
+      [
+        "Placement Cost (₹500 FP, ₹2500 FN)",
+        "₹23,000",
+        "₹17,000",
+        "₹56,500",
+        "Scaled KNN (K=5)"
+      ],
+      [
+        "Query Speed / Interpretability",
+        "0.05ms (Weights w)",
+        "8.40ms (Lazy Scan)",
+        "8.20ms (Overfit)",
+        "Logistic Regression"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Accuracy Tie-Break Protocol",
+      "definition": "Resolving identical raw Accuracy (`86%`) using Precision/Recall/F1, Rupee Cost Matrix, Latency, and Interpretability.",
+      "relevance": "Core real-world model selection practice."
+    },
+    {
+      "term": "Cost Flip Point",
+      "definition": "Ratio `Cost_FP / Cost_FN` above which LogReg (`low FP`) outperforms KNN (`low FN`) cleanly.",
+      "relevance": "Proves neither model is universally best—cost determines winner!"
+    },
+    {
+      "term": "Eager (`O(d)`) vs Lazy (`O(N·d)`) Query Scaling",
+      "definition": "Parametric weight dot product vs scanning stored dataset points per prediction.",
+      "relevance": "Critical production engineering tie-breaker."
+    },
+    {
+      "term": "Pipeline Parity Fairness",
+      "definition": "Ensuring both models receive identical stratified splits and `StandardScaler` inside CV.",
+      "relevance": "Prevents biased comparisons."
+    }
+  ],
+  "studioMode": "compare",
+  "formulas": [
+    {
+      "name": "Logistic Regression Metrics (`42, 6, 8, 44`)",
+      "equation": "Acc = 86/100 = 86.0% | Prec = 42/48 = 87.5% | Rec = 42/50 = 84.0% | F1 = 84/98 = 85.71%",
+      "notes": "Lower FP=6 drives higher Precision & Specificity (`88.0%`)."
+    },
+    {
+      "name": "Scaled KNN Metrics (`45, 9, 5, 41`)",
+      "equation": "Acc = 86/100 = 86.0% | Prec = 45/54 = 83.3% | Rec = 45/50 = 90.0% | F1 = 90/104 = 86.54%",
+      "notes": "Lower FN=5 drives higher Recall & F1 (`86.54%`)."
+    },
+    {
+      "name": "Scenario A Cost (Recall Matters: ₹500 FP, ₹2500 FN)",
+      "equation": "Cost_LR = 6×500 + 8×2500 = ₹23,000   |   Cost_KNN = 9×500 + 5×2500 = ₹17,000",
+      "notes": "KNN saves ₹6,000 per 100 queries!"
+    },
+    {
+      "name": "Scenario B Cost Flip (Precision Matters: ₹3000 FP, ₹200 FN)",
+      "equation": "Cost_LR = 6×3000 + 8×200 = ₹19,600   |   Cost_KNN = 9×3000 + 5×200 = ₹28,000",
+      "notes": "Under Spam/High-FP penalty, LogReg wins by ₹8,400!"
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Placement Cell",
+      "title": "Placement Shortlist Selection (Scenario A)",
+      "detail": "Because missing strong students (`FN`) costs ₹2,500 lost career value while inviting 1 borderline student costs ₹500 mock review, Scaled KNN (`₹17,000` cost, `90%` Recall) won Scenario A!"
+    },
+    {
+      "location": "Kolkata FinTech Card Auto-Block",
+      "title": "Customer Friction Reverses Winner (Scenario B)",
+      "detail": "When blocking an honest shopper (`FP`) costs ₹3,000 revenue loss vs ₹200 SMS alert, Logistic Regression (`FP=6`, `0.05ms` latency, `₹19,600`) beat KNN cleanly!"
+    },
+    {
+      "location": "Jadavpur EdTech Live API Scaling",
+      "title": "Why 100k Concurrent Users Break KNN",
+      "detail": "At `N = 200,000` archived rows, KNN slowed down 300× (`8.4ms -> 150ms`) while Logistic Regression stayed rock-steady at `0.05ms`."
+    },
+    {
+      "location": "Ichapur Lab Preprocessing Check",
+      "title": "Spotting Missing Scaler Inside KNN Benchmark",
+      "detail": "Seeing KNN plunge to `63.0%` (`TP=31, FP=18`) immediately taught students why `StandardScaler` belongs inside every KNN pipeline."
+    }
+  ],
+  "pitfalls": [
+    "Declaring both models 'identical' purely because both printed `86.0% Accuracy`!",
+    "Forgetting `StandardScaler` on KNN before running benchmarks against Logistic Regression.",
+    "Ignoring query latency and memory footprint when KNN beats LogReg by less than `+1%` F1.",
+    "Assuming one winner wins across ALL business cost ratios without testing `(Cost_FP, Cost_FN)` sensitivity."
+  ],
+  "bestPractices": [
+    "Break Accuracy ties systematically via: **1) Precision vs Recall (`F1`), 2) Business Rupee Cost Matrix, 3) CV Variance (`± std`), 4) Query Latency & Interpretability**.",
+    "Check both high-Recall (`FN-heavy`) and high-Precision (`FP-heavy`) cost profiles.",
+    "Tune threshold `τ` on Logistic Regression as well—lowering LogReg `τ` from `0.50 -> 0.42` might catch those extra 3 TPs without losing `0.05ms` speed!",
+    "Move cleanly into Topic 20 numerical practice across all evaluation laws."
+  ],
+  "hintPrompt": "Wait: LogReg kept `0.05ms` fast linear speed AND lost Recall only slightly (`84% vs 90%`) at fixed `τ = 0.50`—what cheap post-training tweak could let LogReg catch `90%` Recall too?!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Both `LogReg` (`TP=42, FP=6, FN=8, TN=44`) and `KNN` (`TP=45, FP=9, FN=5, TN=41`) score `86.0%` Accuracy. If missing 1 positive (`FN`) costs `₹2,500` and 1 false alarm (`FP`) costs `₹500`, which model minimizes cost?",
+      "options": [
+        {
+          "label": "A",
+          "text": "KNN (`9×₹500 + 5×₹2,500 = ₹17,000`) beats LogReg (`₹23,000`) by ₹6,000"
+        },
+        {
+          "label": "B",
+          "text": "LogReg wins at ₹17,000"
+        },
+        {
+          "label": "C",
+          "text": "Exact cost tie because Accuracy ties"
+        },
+        {
+          "label": "D",
+          "text": "KNN costs ₹28,000"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Because `Cost(FN) >> Cost(FP)`, KNN's lower FN count (`5` vs `8`) outweighs its `3` extra FPs (`9` vs `6`)."
+    },
+    {
+      "id": 2,
+      "scenario": "Now flip business costs cleanly: blocking an honest buyer (`FP`) costs `₹3,000` while missing a small fee (`FN`) costs `₹200`. Which model wins now?",
+      "options": [
+        {
+          "label": "A",
+          "text": "LogReg (`6×₹3,000 + 8×₹200 = ₹19,600`) beats KNN (`9×₹3,000 + 5×₹200 = ₹28,000`) AND runs 160× faster!"
+        },
+        {
+          "label": "B",
+          "text": "KNN still wins"
+        },
+        {
+          "label": "C",
+          "text": "Both equal ₹20,000"
+        },
+        {
+          "label": "D",
+          "text": "Must pick unscaled KNN K=1"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Under heavy FP cost, LogReg's higher Precision (`87.5%`, `FP=6`) wins decisively!"
+    }
+  ],
+  "labFileName": "worked_example_6_comparing_logistic_regression_and_knn_lab.py",
+  "teacherNote": "Have Sachin solve the `6·Cost_FP + 8·Cost_FN = 9·Cost_FP + 5·Cost_FN` breakeven check right in class—seeing BOTH models tie at `1:1` (`14 errors each`) while diverging sharply at `5:1` or `1:5` captures the ENTIRE heart of Classification Evaluation!"
 };
 
-export default Topic19;
+export default function Topic19() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

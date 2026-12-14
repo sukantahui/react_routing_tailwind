@@ -1,77 +1,26 @@
 """
 =============================================================================
-TOPIC 10: F1-SCORE
+TOPIC 10: F1-SCORE (HARMONIC MEAN, DIRECT COUNT FORMULA & MACRO VS WEIGHTED)
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for F1-score.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def f1_audit(label: str, tp: int, fp: int, fn: int):
+    prec = tp / (tp + fp) if (tp + fp) else 0.0
+    rec = tp / (tp + fn) if (tp + fn) else 0.0
+    arith = 0.5 * (prec + rec)
+    f1_rates = (2 * prec * rec) / (prec + rec) if (prec + rec) else 0.0
+    f1_counts = (2 * tp) / (2 * tp + fp + fn) if (2 * tp + fp + fn) else 0.0
+    assert abs(f1_rates - f1_counts) < 1e-12
+    print(f"  {label:<24} | Prec={prec*100:5.1f}% Rec={rec*100:5.1f}% | AM={arith*100:5.1f}% vs F1={f1_counts*100:5.1f}%")
 
-class Topic10LabEngine:
-    """
-    Simulation engine for F1-score in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "F1-score",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 10)")
-    print("F1-SCORE")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic10LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 84)
+    print("TOPIC 10 LAB: ARITHMETIC MEAN VS HARMONIC F1 (PROOF F1 <= AM & EXACT COUNT CHECK)")
+    print("=" * 84)
+    f1_audit("Extreme Precision Cheat", tp=1,  fp=0,  fn=49)
+    f1_audit("All-Positive Dummy",      tp=10, fp=90, fn=0)
+    f1_audit("Balanced Good Model",     tp=30, fp=10, fn=20)
+    f1_audit("Symmetric Model (P==R)",  tp=40, fp=10, fn=10)
+    print("=" * 84)

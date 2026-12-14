@@ -1,299 +1,245 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtPracticeTopicShell from "../../dt-practice/DtPracticeTopicShell";
 import labCode from "./topic5_files/interpreting_decision_rules_lab.py?raw";
 import noteText from "./topic5_files/topic5_note.txt?raw";
-import questions from "./topic5_files/topic5_questions.js";
+import { questions } from "./topic5_files/topic5_questions.js";
 
-const Topic5 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Model Building and Interpretation • Topic 5
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Interpreting decision rules
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Interpreting decision rules within the comprehensive framework of Decision Tree Model Building and Interpretation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Interpreting decision rules
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Model Building and Interpretation, interpreting decision rules establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Interpreting decision rules Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented interpreting decision rules models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed interpreting decision rules pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied interpreting decision rules algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered interpreting decision rules classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Interpreting decision rules
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Interpreting decision rules
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="interpreting_decision_rules_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Interpreting decision rules — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Interpreting decision rules"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 5 Note"
-          downloadFileName="topic5_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Interpreting decision rules in Decision Tree Model Building and Interpretation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 5,
+  "title": "Interpreting decision rules",
+  "badgeCategory": "Human Governance • Explaining Model Paths to Stakeholders",
+  "heroSummary": "Interpreting Decision Rules bridges pure math outputs (`export_text`) into actionable executive policies and plain-English client explanations—checking **Rule Coverage (Support)**, **Leaf Precision (Confidence)**, **Lift over Baseline**, and **Simplifying Redundant Interval Bounds**.",
+  "kpis": [
+    {
+      "label": "Support Share",
+      "value": "n_Leaf / N_Total",
+      "sub": "Population covered by rule"
+    },
+    {
+      "label": "Rule Confidence",
+      "value": "Correct / n_Leaf",
+      "sub": "Empirical accuracy in leaf"
+    },
+    {
+      "label": "Rule Lift",
+      "value": "Conf / BaselineRate",
+      "sub": "Signal multiplier vs random"
+    },
+    {
+      "label": "Rule Cleanup",
+      "value": "Merge Nested Bounds",
+      "sub": "x>=20 & x>=50 -> x>=50"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Makes a Decision Rule Truly Useful vs Misleading to Stakeholders?",
+      "body": "Reporting `'Rule 4 gives 100% PASS!'` looks impressive until noticing it came from `[1 PASS, 0 FAIL]` (`Support = 0.5%`!). Meaningful interpretation always evaluates **Rule Support** (`% traffic`), **Rule Confidence** (`exact numerator/denominator`), and **Lift** (`confidence / global positive base rate`)!"
+    },
+    {
+      "heading": "Why Simplify Repeated Feature Bounds Before Publishing Rules?",
+      "body": "Machine-extracted paths often read: `CIBIL >= 650 AND CIBIL >= 710 AND Income >= 35,000`. Merging nested conditions into crisp **`CIBIL >= 710 AND Income >= ₹35,000`** immediately eliminates stakeholder confusion!"
+    },
+    {
+      "heading": "How Do We Explain ONE Specific Rejection (`Local Explainability`)?",
+      "body": "Print ONLY the active Root-to-Leaf predicates evaluated on that applicant (`Customer CIBIL=640 failed >= 695 AND Collateral=No failed == 1`)—never dump all 15 rules of the whole tree onto one person's rejection SMS!"
+    },
+    {
+      "heading": "When Can Interpreted Tree Rules Expose Hidden Data Bias?",
+      "body": "Whenever an interpretable split isolates proxy socio-economic variables cleanly (`e.g. School_Code` or `Pincode_Prefix`), allowing compliance teams to audit fairness BEFORE shipping!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "📰",
+      "title": "Newspaper Headline (`Plain English`) vs Raw Tree Dump (`Code`)",
+      "text": "Don't hand store managers `X[2] <= 0.50 & X[1] > 34250.0`—translate cleanly into `'Unsecured applicants earning over ₹34,250/mo'`!"
+    },
+    {
+      "icon": "📊",
+      "title": "Lift = `'How Much Stronger Than Coin-Flip Average?'`",
+      "text": "If overall pass rate is `50%` and Rule A yields `95% PASS`, Rule A carries **`1.90x Lift`** (`almost double population odds!`)."
+    },
+    {
+      "icon": "🎯",
+      "title": "Local vs Global Explanation",
+      "text": "Global = full rulebook (`how whole bank policy works`); Local = 1 highlighted GPS trail (`why Applicant #42 got declined`)."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Interpretation Metric",
+      "Formula",
+      "Good Benchmark Example",
+      "Warning Flag"
+    ],
+    "rows": [
+      [
+        "**Rule Support**",
+        "`n_Leaf / N_train`",
+        "`15% – 40%` (`solid volume`)",
+        "`< 2%` (`tiny anecdotal edge!` )"
+      ],
+      [
+        "**Rule Confidence**",
+        "`n_class / n_Leaf`",
+        "`85% – 98%` backed by `[38/42]`",
+        "`100%` backed ONLY by `[1/1]`"
+      ],
+      [
+        "**Class Lift**",
+        "`Rule_Conf / Global_Base_Rate`",
+        "`1.6x – 4.0x` lift on target event",
+        "`~1.0x` (`barely beats guessing blind base rate!`)"
+      ],
+      [
+        "**Rule Complexity**",
+        "`Num unique features in path`",
+        "`2–4` readable conditions",
+        "`8+` tangled clauses"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Rule Lift",
+      "definition": "Ratio comparing leaf target rate against overall baseline dataset rate (`Confidence / P(target)`).",
+      "relevance": "Spotlights which rules genuinely concentrate rare events (`e.g. 5% fraud -> 45% leaf = 9.0x Lift!!`)."
+    },
+    {
+      "term": "Global vs Local Interpretability",
+      "definition": "Global explains overall model rulebook across all leaves; Local traces ONE single prediction path cleanly.",
+      "relevance": "Required differently by Executives (Global) vs Consumers (Local)."
+    },
+    {
+      "term": "Interval Bracket Tightening",
+      "definition": "Collapsing redundant bounds (`x <= 100 AND x <= 60 -> x <= 60`) AND merging lower+upper bounds (`30k <= x <= 60k`).",
+      "relevance": "Clean human readable intervals."
+    },
+    {
+      "term": "Falsified Assumption Audit",
+      "definition": "Checking whether learned rules obey domain physics (`e.g. higher salary should NOT lower loan approval!`).",
+      "relevance": "Catches hidden data anomalies or inverted biases cleanly."
+    }
+  ],
+  "studioMode": "pipeline",
+  "formulas": [
+    {
+      "name": "Rule Lift Ratio",
+      "equation": "Lift(Rule_L -> c) = Confidence(Rule_L -> c) / Baseline_Rate(c)",
+      "notes": "Lift > 1.0 confirms positive concentration; Lift ~ 1.0 means noisy split!"
+    },
+    {
+      "name": "Exact Tightened Numeric Bounds",
+      "equation": "Lower(j) = max(t_lower_k),   Upper(j) = min(t_upper_k)   ⇒   j ∈ (Lower, Upper]",
+      "notes": "Always simplify multiple thresholds on the same axis!"
+    },
+    {
+      "name": "One-Hot Decoding Translation",
+      "equation": "City_Kolkata <= 0.5  ⇒  City ≠ Kolkata   |   City_Kolkata > 0.5  ⇒  City == Kolkata",
+      "notes": "Translates One-Hot dummy checks back into clean readable text!"
+    },
+    {
+      "name": "Confidence Interval Awareness (`Wilson / Rule n`)",
+      "equation": "Always display [Success / Total] alongside %, never bare %!",
+      "notes": "90% [90/100] >> 100% [2/2] empirically."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata FinTech Adverse Notice",
+      "title": "Replacing One-Hot Jargon (`<= 0.5`) With Plain English",
+      "detail": "`Job_Salaried <= 0.5 AND Job_Business <= 0.5` translated cleanly into `'Applicant Employment = Contract / Other'` cleanly."
+    },
+    {
+      "location": "Barrackpore Tuition Risk Review",
+      "title": "Rule Lift Highlighted High-Impact Lab Intervention",
+      "detail": "While baseline failure stood at `30%`, students matching `Att >= 75% AND Mock < 50% AND Labs < 6` hit `85% FAIL` (**`2.83x Lift`**), justifying urgent coaching!"
+    },
+    {
+      "location": "Shyamnagar Fraud Audit",
+      "title": "Inverted Monotonicity Rule Caught Corrupted CSV Column!",
+      "detail": "Rule interpretation showed `'Higher Verified Income -> HIGHER Fraud'`; manual check caught two swapped column headers in ETL script!"
+    },
+    {
+      "location": "Interval Merging Cleanup",
+      "title": "Compressing `Age > 21 AND Age > 25 AND Age <= 40` -> `Age ∈ (25, 40]`",
+      "detail": "Cut executive policy document wordiness cleanly in half."
+    }
+  ],
+  "pitfalls": [
+    "Celebrating high Rule Confidence without checking tiny `Support` (`[2/2 = 100%]` overfits badly!).",
+    "Publishing raw `OneHot_Column <= 0.5` directly to business teams instead of translating `'!= Category'`.",
+    "Thinking higher Rule Lift means high overall Accuracy (`note a 9.0x Lift rule only catching 5% of fraud still needs other leaves cleanly!`).",
+    "Forgetting to merge redundant repeated bounds (`Income > 30k AND Income > 50k`)."
+  ],
+  "bestPractices": [
+    "Print structured rule summary cards containing: **Simplified Conditions | Verdict | Support (`n/N %`) | Confidence (`%`) | Lift**.",
+    "Translate `Dummy <= 0.5` cleanly to `'is NOT Category'` (`> 0.5` -> `'is Category'`).",
+    "Sort exported executive policies by `(Lift, Support)` so highest-leverage truths lead page 1.",
+    "Check domain logic sanity: do rule directions match physical intuition?"
+  ],
+  "hintPrompt": "Check `interpreting_decision_rules_lab.py`! Watch it automatically simplify redundant bounds (`Mock <= 65 AND Mock <= 50 -> Mock <= 50`), compute exact **Support**, **Confidence**, and **Lift over Base Rate** cleanly!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "In a dataset where global loan Default Rate is **`10%`**, Leaf Rule 3 captures `50` applicants (`40` Defaults, `10` Repaid). What are its **Confidence** AND **Default Lift**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Confidence = **`80%`** (`40/50`) and Default Lift = **`8.0x`** (`80% / 10%` baseline!)"
+        },
+        {
+          "label": "B",
+          "text": "Confidence = `10%` and Lift = `0.8x`"
+        },
+        {
+          "label": "C",
+          "text": "Confidence = `50%` and Lift = `5.0x`"
+        },
+        {
+          "label": "D",
+          "text": "Confidence = `80%` and Lift = `0.8x`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Rule concentrates Defaults at 8x the overall portfolio default rate cleanly!"
+    },
+    {
+      "id": 2,
+      "scenario": "How should an interpreter translate exported scikit-learn One-Hot rule `City_Kolkata <= 0.5` into clear human English?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`City is NOT Kolkata` (`since 0 <= 0.5 holds whenever Kolkata flag is 0!`) — contrast `> 0.5` meaning `City == Kolkata`!"
+        },
+        {
+          "label": "B",
+          "text": "`City == Kolkata`"
+        },
+        {
+          "label": "C",
+          "text": "`Kolkata Population <= 50%`"
+        },
+        {
+          "label": "D",
+          "text": "Drop condition completely"
+        }
+      ],
+      "correct": "A",
+      "explanation": "One-hot binary flags map `<= 0.5` cleanly to absence (`False`) and `> 0.5` to presence (`True`)."
+    }
+  ],
+  "labFileName": "interpreting_decision_rules_lab.py"
 };
 
-export default Topic5;
+export default function Topic5() {
+  return (
+    <DtPracticeTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

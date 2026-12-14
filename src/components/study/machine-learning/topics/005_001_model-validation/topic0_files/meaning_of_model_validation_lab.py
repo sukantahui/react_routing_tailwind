@@ -1,77 +1,40 @@
-"""
-=============================================================================
-TOPIC 0: MEANING OF MODEL VALIDATION
-Module: Model Validation (Slug: 005_001_model-validation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Meaning of model validation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 0 Lab: Meaning of Model Validation & Leak-Free Out-of-Sample Evaluation
+rng = np.random.default_rng(42)
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+# Synthetic Medical Risk Classification: y depends cleanly on normalized BloodSugar & Age + noise
+N = 240
+sugar = rng.normal(120, 28, size=N)
+age   = rng.normal(45, 14, size=N)
+logit = 0.045 * (sugar - 125) + 0.055 * (age - 45) + rng.normal(0, 0.75, size=N)
+y = (logit > 0).astype(int)
+X = np.column_stack([sugar, age])
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Meaning of model validation in Model Validation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# Clean Stratified 70/30 Split
+pos_idx = np.where(y == 1)[0]
+neg_idx = np.where(y == 0)[0]
+rng.shuffle(pos_idx); rng.shuffle(neg_idx)
+p_cut, n_cut = int(0.7 * len(pos_idx)), int(0.7 * len(neg_idx))
+tr_idx = np.concatenate([pos_idx[:p_cut], neg_idx[:n_cut]])
+te_idx = np.concatenate([pos_idx[p_cut:], neg_idx[n_cut:]])
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Meaning of model validation",
-            "module": "Model Validation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+X_tr, y_tr = X[tr_idx], y[tr_idx]
+X_te, y_te = X[te_idx], y[te_idx]
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("MEANING OF MODEL VALIDATION")
-    print("Module: Model Validation")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def knn_predict(X_ref, y_ref, X_q, k=1):
+    dists = np.sqrt(((X_q[:, None, :] - X_ref[None, :, :]) ** 2).sum(axis=2))
+    nn = np.argsort(dists, axis=1)[:, :k]
+    return (np.mean(y_ref[nn], axis=1) >= 0.5).astype(int)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 80)
+    print("TOPIC 0 LAB: WHY TRAINING SCORE ALONE LIES vs HELD-OUT VALIDATION")
+    print("=" * 80)
+    for k in [1, 7, 25]:
+        tr_acc = np.mean(knn_predict(X_tr, y_tr, X_tr, k=k) == y_tr)
+        te_acc = np.mean(knn_predict(X_tr, y_tr, X_te, k=k) == y_te)
+        gap = (tr_acc - te_acc) * 100
+        tag = "MEMORIZED!" if gap > 12 else ("SWEET SPOT" if te_acc >= 0.75 else "HIGH BIAS")
+        print(f"k = {k:2d} | Train Acc: {tr_acc*100:5.1f}% | Unseen Test Acc: {te_acc*100:5.1f}% | Gap: {gap:+5.1f}%  -> {tag}")
+    print("=" * 80)

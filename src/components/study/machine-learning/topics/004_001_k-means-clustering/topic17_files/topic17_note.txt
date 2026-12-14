@@ -1,48 +1,9 @@
-=============================================================================
-CODER & ACCOTAX ACADEMIC STUDY NOTES
-Course: Introduction to Machine Learning (Subject Code: BCAC701B)
-Module: K-Means Clustering
-Topic 17: Worked Example 5: K-Means with K=3
-Author: Sukanta Hui | Barrackpore, West Bengal, India
-=============================================================================
+TOPIC 17: WORKED EXAMPLE 5 - 2D K-MEANS WITH K=3
+==================================================
+Points: A(1,1), B(2,2), C(4,4), D(5,5), E(8,2), F(9,1)
+Seeds:  m1=A(1,1), m2=C(4,4), m3=E(8,2)
 
-1. THEORETICAL FOUNDATION & CONCEPTS
------------------------------------------------------------------------------
-Topic: Worked Example 5: K-Means with K=3
-Module Scope: K-Means Clustering
-
-Core Conceptual Formulation:
-- Detailed examination of Worked Example 5: K-Means with K=3 within the K-Means Clustering framework.
-- Mathematical formulation, algorithmic mechanics, and optimization equations.
-- In-depth understanding of loss surfaces, bias-variance trade-offs, and empirical convergence.
-
------------------------------------------------------------------------------
-2. MATHEMATICAL FORMULATION & ALGORITHMS
------------------------------------------------------------------------------
-- Input Feature Matrix: X in R^(N x d)
-- Optimization Function: min_w (1/N) * sum_{i=1}^N Loss(h(x_i), y_i) + lambda * Omega(w)
-- Continuous evaluation of empirical error gradients and hyperparameter tuning.
-
------------------------------------------------------------------------------
-3. REAL-WORLD REGIONAL INDUSTRIAL CASE STUDIES
------------------------------------------------------------------------------
-Case 1: Academic Learning Analytics at Barrackpore Institute (Mamata & Mahima)
-Case 2: Commercial Real Estate & Financial Valuation in Kolkata & Salt Lake (Debangshu)
-Case 3: Retail Customer Intelligence & Segmentation in Ichapur (Susmita)
-Case 4: Clinical Diagnostic Perception at Jadavpur Medical Research Hub (Abhronila)
-
------------------------------------------------------------------------------
-4. COMMON PITFALLS & INDUSTRY BEST PRACTICES
------------------------------------------------------------------------------
-- Common Pitfall: Premature overfitting on training data without validation cross-checks.
-- Common Pitfall: Failing to scale input features prior to gradient descent optimization.
-- Best Practice: Always establish a simple baseline benchmark before training complex models.
-- Best Practice: Rigorously audit test splits to prevent subtle data leakage.
-
------------------------------------------------------------------------------
-5. INSTRUCTOR CHECKLIST & REVISION NOTES (SUKANTA HUI)
------------------------------------------------------------------------------
-[ ] Master the foundational definitions, formulas, and terminology of Worked Example 5: K-Means with K=3.
-[ ] Understand the step-by-step algorithmic pipeline and optimization updates.
-[ ] Relate theoretical principles to regional industrial case studies and applications.
-=============================================================================
+Iter 1 Assign: {A,B}->C1, {C,D}->C2, {E,F}->C3
+Iter 1 Update: m1=(1.5,1.5), m2=(4.5,4.5), m3=(8.5,1.5)
+Iter 2 Confirm: Each point has d^2 = 0.5 to its cluster center vs >= 12.5 elsewhere!
+Zero point moves -> CONVERGED cleanly! Total WCSS = 6 * 0.5 = 3.0

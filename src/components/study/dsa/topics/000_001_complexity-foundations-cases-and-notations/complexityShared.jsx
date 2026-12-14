@@ -15,6 +15,17 @@ import EditableCCodeBlock from "../../../../../common/EditableCCodeBlock";
 // ----------------------------------------------------------------------------
 export const SPECIAL_COMPLEXITY_MODULES = [
   {
+    slug: "000_000_how-to-calculate-time-complexity-easy-guide",
+    shortName: "0.0 Easy Calculation Guide",
+    topics: [
+      "Golden 3-Rule Step Counting (O(1) & O(n))",
+      "Loops Cheat Sheet (Single, Nested, Halving, √n)",
+      "If-Else, Break, Two Variables & Two Pointers",
+      "Recursive Code (Factorial, MergeSort, Fib & Hanoi)",
+      "10 Everyday Algorithms Solved + Quick Quiz",
+    ],
+  },
+  {
     slug: "000_001_complexity-foundations-cases-and-notations",
     shortName: "0.1 Foundations & Cases",
     topics: [

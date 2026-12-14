@@ -1,279 +1,228 @@
-/**
- * Topic 13: Worked Example 1: Student pass/fail decision tree
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #1)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
+    "id": "dt-t13-q1",
+    "question": "In Worked Example 1, why did `Attendance` beat `MockScore` right at Root?",
+    "shortAnswer": "Splitting `Attendance <= 73.5` cleanly creates a 100% pure `[0 PASS, 4 FAIL]` branch immediately (`+0.3403` Gini Gain)!",
+    "explanation": "Drops global Gini steeper than any MockScore cut.",
+    "hint": "Cleanest pure exit.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #2)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
+    "id": "dt-t13-q2",
+    "question": "Why does the tree avoid scaling `Attendance` vs `LabsDone`?",
+    "shortAnswer": "Thresholds operate per-feature cleanly, keeping `<= 73.5%` and `<= 5.0 labs` directly readable.",
+    "explanation": "Scale-invariant CART superpower.",
+    "hint": "Keep raw human units.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #3)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
+    "id": "dt-t13-q3",
+    "question": "What prediction & rule path apply to `Abhronila [81% Att, 45% Mock, 7 Labs]`?",
+    "shortAnswer": "`PASS` via Labs Recovery branch (`Att > 73.5 -> Mock <= 52 -> Labs > 5.0`)!",
+    "explanation": "Practical lab consistency lifts her outcome.",
+    "hint": "Rescued at Depth 3.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #4)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
+    "id": "dt-t13-q4",
+    "question": "What prediction hits `Rohan [65% Att, 82% Mock, 9 Labs]`?",
+    "shortAnswer": "`FAIL` directly at Depth 1 (`Attendance <= 73.5` immediately exits short-circuit!).",
+    "explanation": "Shortage stops him regardless of high mock score.",
+    "hint": "Caught at Root check.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #5)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
+    "id": "dt-t13-q5",
+    "question": "How many Total Nodes, Branches, Splits, and Leaves exist in our exact 4-leaf Student Tree?",
+    "shortAnswer": "`3` Split nodes (`1` Root + `2` Internal), `4` Leaves, `7` Total Nodes (`3+4`), and `6` Branches (`7-1`)!",
+    "explanation": "Exact graph math verification.",
+    "hint": "Splits+1 leaves, Nodes-1 edges.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #6)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
+    "id": "dt-t13-q6",
+    "question": "What is the exact Root Gini Impurity of `12` students (`7 PASS, 5 FAIL`)?",
+    "shortAnswer": "`1 - ((7/12)^2 + (5/12)^2) = 0.4861`.",
+    "explanation": "Starting uncertainty baseline.",
+    "hint": "`70 / 144`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #7)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
+    "id": "dt-t13-q7",
+    "question": "Is there any risk on Leaf `[1 FAIL, 0 PASS]` at Depth 3 (`Att>=75, Mock<50, Labs<6`)?",
+    "shortAnswer": "Holding `n=1` warns we need more historical students in that edge profile (`or test min_samples_leaf=2`) before trusting probability `1.00`!",
+    "explanation": "Low sample support caution.",
+    "hint": "Tiny leaf sample size.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #8)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
+    "id": "dt-t13-q8",
+    "question": "Can `MockScore` appear twice in another student dataset?",
+    "shortAnswer": "Yes—e.g. `Mock >= 50` for Pass AND `Mock >= 85` inside Honours tier classification!",
+    "explanation": "Continuous intervals slice naturally.",
+    "hint": "Multi-tier bracketing.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #9)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q9",
+    "question": "Why strip `FinalExamMarks` from training `X` cleanly beforehand?",
+    "shortAnswer": "Direct future target leakage—model would look 100% magic in training and fail completely before exams!",
+    "explanation": "Use ONLY pre-exam signals.",
+    "hint": "Leakage prevention.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #10)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q10",
+    "question": "What happens if an institute only collects `Attendance` (`MockScore` & `Labs` missing)?",
+    "shortAnswer": "Max tree collapses to a 1-split Decision Stump (`Attendance <= 73.5`) underfitting nuanced borderline students!",
+    "explanation": "Extra predictors resolve gray zones.",
+    "hint": "Richer features resolve overlap.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #11)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q11",
+    "question": "Could Logistic Regression replicate `(Att >= 75) AND (Mock >= 50 OR Labs >= 6)` cleanly without manual feature crosses?",
+    "shortAnswer": "No—a single linear hyperplane blurs corner rejections smoothly; the tree builds crisp rectangular logic automatically!",
+    "explanation": "Advantage on crisp rule thresholds.",
+    "hint": "Rectangular corner interactions.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #12)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q12",
+    "question": "How do you report `Rule 2` confidence honestly if `[18 PASS, 1 FAIL]` holds in larger cohort?",
+    "shortAnswer": "`Confidence = 18/19 = 94.7%` (`never hide the 1 failing exception`).",
+    "explanation": "Transparent empirical uncertainty.",
+    "hint": "Report fraction + count.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #13)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q13",
+    "question": "What does `max_depth = 2` do to our exact Student Tree (`cutting Depth 3`)?",
+    "shortAnswer": "Collapses `LabsDone` split away, turning `Att>=75 & Mock<50` into a single `PASS` majority leaf (`[2 PASS, 1 FAIL] = 66.7%`)!",
+    "explanation": "Simplifies rules while sacrificing subtle edge recovery.",
+    "hint": "Removes `LabsDone` rescue split.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #14)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q14",
+    "question": "Notice that! What if `LabsDone` is noisy in next semester's data?",
+    "shortAnswer": "CV testing compares `max_depth=2` vs `max_depth=3` objectively to decide whether Depth 3 genuinely helps unseen cohorts!",
+    "explanation": "Data validates depth choice.",
+    "hint": "Test on held-out cohort.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #15)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q15",
+    "question": "If a new feature `DailySleepHours` has zero relationship with Pass/Fail, will Depth 3 use it?",
+    "shortAnswer": "Only if small subgroups accidentally leave noise pockets and depth remains unconstrained—stop cleanly via purity or pruning!",
+    "explanation": "Stop early on pure nodes.",
+    "hint": "Pure nodes ignore extra noise columns.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #16)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q16",
+    "question": "How many branches need to be checked when predicting a low-attendance student (`60%`)?",
+    "shortAnswer": "Just ONE branch check (`at Root`) before immediate exit!",
+    "explanation": "Fastest possible short-circuit path.",
+    "hint": "Depth 1 leaf.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #17)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q17",
+    "question": "Does multiplying `MockScore` out of `200` instead of `100` change predictions?",
+    "shortAnswer": "Zero change—split threshold merely doubles cleanly (`52.0 -> 104.0`).",
+    "explanation": "Threshold scaling invariance.",
+    "hint": "Doubles cutoff identically.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #18)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q18",
+    "question": "Can this classification tree emit Pass **Probability** (`0.0..1.0`) cleanly?",
+    "shortAnswer": "Yes—via `pass_count / leaf_total` (`with Laplace smoothing if tiny n`)!",
+    "explanation": "Supports early-alert risk tiers (`High / Medium / Safe`).",
+    "hint": "Frequency per leaf.",
+    "level": "Intermediate",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #19)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q19",
+    "question": "How should a school act on students landing inside mixed `[2 PASS, 1 FAIL]` before pruning?",
+    "shortAnswer": "Schedule proactive mentorship—high-upside borderline zone (`67% odds -> fixable quickly!`).",
+    "explanation": "Probabilities trigger human coaching.",
+    "hint": "Borderline target zone.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #20)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q20",
+    "question": "What happens in Python if unseen student misses `LabsDone` (`NaN`)?",
+    "shortAnswer": "Impute median labs or route via sklearn `>=1.3` native missing handler before inference.",
+    "explanation": "Guard missing production fields.",
+    "hint": "Handle NaNs gracefully.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #21)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q21",
+    "question": "Why print `[PASS, FAIL]` counts explicitly alongside leaf text?",
+    "shortAnswer": "Prevents treating `[1, 0]` (`n=1`) with equal certainty as `[50, 0]` (`n=50`)!",
+    "explanation": "Statistical power visibility.",
+    "hint": "Confidence needs denominator.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #22)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q22",
+    "question": "Could `RandomForestClassifier` help if this dataset grew to 5,000 noisy records across 20 subjects?",
+    "shortAnswer": "Yes—reduces variance across correlated mock tests (`Physics, Math, CS`) while preserving non-linear patterns.",
+    "explanation": "Scale up to ensembles on complex cohorts.",
+    "hint": "Bagging beats single variance.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #23)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q23",
+    "question": "How is `Rule 1: Att < 75%` logically joined with `Rule 2: Att >= 75% & Mock >= 50%`?",
+    "shortAnswer": "Disjoint `OR` across Leaves (`every student triggers exactly one`).",
+    "explanation": "Disjunctive union of paths.",
+    "hint": "Disjoint OR.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #24)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q24",
+    "question": "Why check duplicate rows before splitting `student_data`?",
+    "shortAnswer": "Duplicate log exports double-count Gini weights falsely and bias thresholds slightly toward duplicated students.",
+    "explanation": "Clean deduplication precedes ML.",
+    "hint": "Audit data cleanliness.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #25)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #26)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #27)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #28)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #29)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Worked Example 1: Student pass/fail decision tree: What is a critical conceptual principle of Worked Example 1: Student pass/fail decision tree (Concept #30)?",
-    "shortAnswer": "Essential principle of Worked Example 1: Student pass/fail decision tree covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Worked Example 1: Student pass/fail decision tree (Decision Tree Concept and Structure), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Worked Example 1: Student pass/fail decision tree operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Worked Example 1: Student pass/fail decision tree (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t13-q25",
+    "question": "Takeaway from Worked Example 1?",
+    "shortAnswer": "Clean 3-feature Student tree converts mixed Attendance, Mock, and Lab metrics into 4 immediately actionable mentoring rules!",
+    "explanation": "Transparent real-world ML.",
+    "hint": "Explainable education AI.",
+    "level": "Advanced",
+    "codeExample": "# Worked Example 1 Student Pass/Fail Tree"
   }
 ];
 

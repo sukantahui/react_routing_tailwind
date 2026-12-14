@@ -1,279 +1,228 @@
-/**
- * Topic 5: Leaf node
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #1)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
+    "id": "dt-t5-q1",
+    "question": "What makes a node a Leaf Node in any Decision Tree?",
+    "shortAnswer": "Having ZERO outgoing child branches (`terminal node storing final prediction`).",
+    "explanation": "End of traversal.",
+    "hint": "Dead-end verdict.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #2)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
+    "id": "dt-t5-q2",
+    "question": "How does a Classification Leaf compute predicted class?",
+    "shortAnswer": "Selects the majority class (`argmax`) among training rows landing inside that Leaf.",
+    "explanation": "Highest mode count wins.",
+    "hint": "Plurality/Majority vote.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #3)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
+    "id": "dt-t5-q3",
+    "question": "How does a Regression Leaf compute its numeric output?",
+    "shortAnswer": "Takes the arithmetic mean (or median for MAE) of target `y` values inside that Leaf.",
+    "explanation": "Flat constant prediction.",
+    "hint": "Average `y` in leaf.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #4)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
+    "id": "dt-t5-q4",
+    "question": "Suppose Leaf L holds `[18 PASS, 2 FAIL]`. What is `P(PASS)`?",
+    "shortAnswer": "`18 / 20 = 0.90` (`90%`).",
+    "explanation": "Direct empirical frequency.",
+    "hint": "18 divided by 20.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #5)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
+    "id": "dt-t5-q5",
+    "question": "Why aren't all Leaf Nodes forced to `[N, 0]` (`Gini = 0`) in production models?",
+    "shortAnswer": "Forcing 100% pure leaves on noisy data creates tiny overfitting pockets; stopping early preserves higher unseen accuracy!",
+    "explanation": "Trades slight training impurity for massive validation gain.",
+    "hint": "Bias-variance tradeoff.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #6)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
+    "id": "dt-t5-q6",
+    "question": "What happens if an observation falls into a Leaf with `[35 Safe, 15 Default]` during bank screening?",
+    "shortAnswer": "Default cutoff (`0.50`) picks Safe (`35 > 15`), yet probability `0.30` allows stricter threshold alerts!",
+    "explanation": "Separates raw vote from business risk cutoff.",
+    "hint": "Inspect `predict_proba`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #7)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
+    "id": "dt-t5-q7",
+    "question": "What is a major red flag when looking at a tree with hundreds of leaves of size `n = 1`?",
+    "shortAnswer": "Extreme overfitting—each outlier received its own private tiny box!",
+    "explanation": "Tune `min_samples_leaf` upward.",
+    "hint": "Singleton leaves = danger.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #8)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
+    "id": "dt-t5-q8",
+    "question": "How does `min_samples_leaf = 10` safeguard probability estimation?",
+    "shortAnswer": "Guarantees every single leaf probability denominator has at least `10` observed cases instead of `1/1 = 100%` arrogance!",
+    "explanation": "Stabilizes calibration smoothly.",
+    "hint": "Larger denominator.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #9)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q9",
+    "question": "Compare `min_samples_split = 10` vs `min_samples_leaf = 10`.",
+    "shortAnswer": "A node of `11` samples COULD pass `min_samples_split=10` yet fail `min_samples_leaf=10` (`cannot split 11 into two >=10 leaves!`)!",
+    "explanation": "`min_samples_leaf` bounds BOTH resulting child sizes.",
+    "hint": "Parent vs Both Children.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #10)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Leaf node (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q10",
+    "question": "Can a Leaf exist right at Depth 1 beside deeper Depth 3 branches?",
+    "shortAnswer": "Yes! Whenever one branch becomes pure immediately off Root, it terminates cleanly as a Depth-1 Leaf.",
+    "explanation": "Asymmetric depth.",
+    "hint": "Early pure leaf.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #11)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q11",
+    "question": "How does Laplace Smoothing (`(count + 1) / (n + 2)`) adjust a fragile `n=1` leaf `[1 PASS, 0 FAIL]`?",
+    "shortAnswer": "Pulls fake `1.000` overconfidence smoothly down to `(1+1)/(1+2) = 0.667`!",
+    "explanation": "Honest small-sample uncertainty.",
+    "hint": "Smooth fragile counts.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #12)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q12",
+    "question": "In `scikit-learn` `DecisionTreeClassifier`, how do you check how many Leaves are inside fitted model `dt`?",
+    "shortAnswer": "`dt.get_n_leaves()` (or counting `-1` entries in `dt.tree_.children_left`)!",
+    "explanation": "Quick complexity diagnostic.",
+    "hint": "`get_n_leaves()`.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #13)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q13",
+    "question": "Does a Leaf ever re-test a feature before emitting prediction?",
+    "shortAnswer": "Never—all feature conditions already finished above it along incoming edges.",
+    "explanation": "Static lookup at endpoint.",
+    "hint": "Zero checks inside leaf.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #14)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q14",
+    "question": "If a binary tree has `4` Leaves, what is the MAXIMUM depth it could reach (`degenerate skewed chain`)?",
+    "shortAnswer": "Depth `3` (`each split leaves 1 leaf + 1 child until end: L = Splits + 1`).",
+    "explanation": "Worst-case skewed chain vs balanced depth `log2(4) = 2`.",
+    "hint": "Chain height `L - 1`.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #15)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q15",
+    "question": "In a `DecisionTreeRegressor`, what visually looks odd inside any single Leaf region?",
+    "shortAnswer": "Predictions stay completely flat horizontal steps regardless of feature movement inside that leaf box!",
+    "explanation": "Piecewise step surface.",
+    "hint": "Zero slope inside leaf.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #16)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q16",
+    "question": "What happens if an unseen outlier customer falls far beyond ALL training income ranges (`₹5 Crore` vs `₹2 Lakh` max train)?",
+    "shortAnswer": "Lands cleanly inside the top-income Leaf box and outputs that Leaf's static training value without blowing up to infinity!",
+    "explanation": "Flat bounded extrapolation limit.",
+    "hint": "Bounded edge leaf.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #17)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q17",
+    "question": "Can two DIFFERENT Leaf Nodes across the tree predict the exact SAME majority label (`PASS`)?",
+    "shortAnswer": "Yes! Notice Topic 0 SVG has two distinct `PASS` Leaves (`High Att + High Mock` AND `High Att + Low Mock + High Labs`)!",
+    "explanation": "Disjunctive `OR` combination of distinct `AND` rule paths!",
+    "hint": "Multiple ways to succeed.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #18)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q18",
+    "question": "Why does `class_weight` alter Leaf `predict` thresholds?",
+    "shortAnswer": "Leaf counts store **weighted** counts inside weighted splits, shifting which class holds highest weighted majority!",
+    "explanation": "Balances rare class recalls.",
+    "hint": "Weighted leaf votes.",
+    "level": "Intermediate",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #19)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q19",
+    "question": "What happens in an extreme exact 50/50 tie Leaf (`[5 PASS, 5 FAIL]`)?",
+    "shortAnswer": "Predicts lowest sorted class index consistently (`0`), reporting `0.50 / 0.50` probabilities.",
+    "explanation": "Deterministic index tie-breaker.",
+    "hint": "50-50 probability.",
+    "level": "Advanced",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #20)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q20",
+    "question": "Which method outputs which exact numeric LEAF INDEX (`0..nodes-1`) each test sample landed in?",
+    "shortAnswer": "`dt.apply(X_test)`!",
+    "explanation": "Super useful for leaf-embedding feature engineering!",
+    "hint": "`dt.apply()`.",
+    "level": "Advanced",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #21)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q21",
+    "question": "Whoa—how do engineers use `dt.apply()` + Logistic Regression (`GBDT + LR` Facebook pattern)?",
+    "shortAnswer": "One-hot encode leaf IDs returned by `.apply()` as rich non-linear interaction features feeding downstream linear models!",
+    "explanation": "Classic CTR click prediction architecture.",
+    "hint": "Leaves as one-hot features.",
+    "level": "Advanced",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #22)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Leaf node (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q22",
+    "question": "Does pruning turn Internal Nodes back into Leaves?",
+    "shortAnswer": "Yes—cost-complexity pruning collapses weak bottom subtrees right back into single Parent Leaves.",
+    "explanation": "Reduces leaf count cleanly.",
+    "hint": "Prune subtree -> Leaf.",
+    "level": "Advanced",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #23)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Leaf node (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q23",
+    "question": "What is `Gini = 0.0` at a Leaf mathematically proving?",
+    "shortAnswer": "100% of training samples reaching that leaf belong to ONE class only.",
+    "explanation": "Zero class variance inside leaf.",
+    "hint": "Complete homogeneity.",
+    "level": "Advanced",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #24)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Leaf node (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q24",
+    "question": "Why check Leaf count alongside Depth?",
+    "shortAnswer": "A wide balanced tree at `max_depth=10` holds up to `1,024` leaves vs skewed depth-10 holding only `11` leaves!",
+    "explanation": "`max_leaf_nodes` caps capacity more directly than depth!",
+    "hint": "Width vs Height complexity.",
+    "level": "Advanced",
+    "codeExample": "# Leaf Node"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #25)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Leaf node (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #26)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Leaf node (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #27)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Leaf node (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #28)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Leaf node (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #29)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Leaf node (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Leaf node: What is a critical conceptual principle of Leaf node (Concept #30)?",
-    "shortAnswer": "Essential principle of Leaf node covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Leaf node (Decision Tree Concept and Structure), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Leaf node operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Leaf node (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t5-q25",
+    "question": "Core summary of a Leaf Node?",
+    "shortAnswer": "Zero-split terminal endpoint translating path containment into class probability votes or flat regression averages.",
+    "explanation": "Verdict producer of every decision path.",
+    "hint": "Path endpoint = verdict.",
+    "level": "Advanced",
+    "codeExample": "# Leaf Node"
   }
 ];
 

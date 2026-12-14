@@ -1,77 +1,48 @@
 """
 =============================================================================
-TOPIC 3: K-MEANS ALGORITHM
+TOPIC 3: COMPLETE K-MEANS ALGORITHM (LLOYD'S ENGINE FROM SCRATCH)
 Module: K-Means Clustering (Slug: 004_001_k-means-clustering)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for K-Means algorithm.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+from typing import List, Tuple
 
-class Topic3LabEngine:
-    """
-    Simulation engine for K-Means algorithm in K-Means Clustering.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "K-Means algorithm",
-            "module": "K-Means Clustering",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def lloyd_kmeans(points: List[Tuple[float, float]], init_centroids: List[Tuple[float, float]], max_iter: int = 10):
+    centroids = [list(c) for c in init_centroids]
+    k = len(centroids)
+    labels = [-1] * len(points)
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("K-MEANS ALGORITHM")
-    print("Module: K-Means Clustering")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+    for it in range(max_iter):
+        # 1. Assignment Step
+        new_labels = []
+        wcss = 0.0
+        for p in points:
+            dists2 = [(p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 for c in centroids]
+            best_c = dists2.index(min(dists2))
+            new_labels.append(best_c)
+            wcss += dists2[best_c]
+
+        print(f"  Iter {it}: WCSS = {wcss:7.3f} | Centroids = {[(round(c[0],2), round(c[1],2)) for c in centroids]}")
+        if new_labels == labels:
+            print(f"  -> CONVERGED CLEANLY AT ITERATION {it} (Assignments stable)!")
+            break
+        labels = new_labels
+
+        # 2. Centroid Update Step
+        for cid in range(k):
+            members = [p for p, l in zip(points, labels) if l == cid]
+            if members:
+                centroids[cid][0] = sum(m[0] for m in members) / len(members)
+                centroids[cid][1] = sum(m[1] for m in members) / len(members)
+    return labels, centroids
+
 
 if __name__ == "__main__":
-    run_laboratory()
+    data = [(1.0, 1.0), (1.5, 2.0), (3.0, 4.0), (5.0, 7.0), (3.5, 5.0), (4.5, 5.0), (3.5, 4.5)]
+    print("=" * 82)
+    print("TOPIC 3 LAB: COMPLETE LLOYD'S K-MEANS LOOP CONVERGENCE TRACE (K=2)")
+    print("=" * 82)
+    lloyd_kmeans(data, init_centroids=[(1.0, 1.0), (5.0, 7.0)])
+    print("=" * 82)
+

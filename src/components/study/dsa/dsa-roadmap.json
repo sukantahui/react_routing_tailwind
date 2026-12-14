@@ -40,10 +40,66 @@
   "segments": [
     {
       "segmentId": "segment-special-complexity",
-      "title": "Special Segment - Master Complexity Atlas: All Complexity Types with Examples & Explanations",
-      "level": "Complete Reference & Interactive Masterclass",
-      "summary": "A dedicated, exhaustive special segment covering every type of computational complexity in Computer Science: Time vs Space (Total vs Auxiliary & Call Stack), Best/Average/Worst/Amortized cases, all 5 Asymptotic Notations (O, Ω, Θ, o, ω), every growth class from O(1) and O(α(n)) through O(log log n), O(log n), O(√n), O(n), O(n log n), O(n√n), O(n²), O(n³), O(nᵏ), O(2ⁿ), O(n!), and O(nⁿ), plus P, NP, NP-Complete, NP-Hard, Pseudo-Polynomial, and practical optimization patterns.",
+      "title": "Special Segment - Master Complexity Atlas: Easy Calculation Guide & All Complexity Types",
+      "level": "Beginner-Friendly Step Guide to Pro",
+      "summary": "Starts with a beginner-friendly, zero-jargon Step-by-Step Time Complexity Calculation Guide (counting steps line-by-line across statements, loops, branches, recursion & classic algorithms), followed by all asymptotic notations (O, Ω, Θ, o, ω), all 13 growth classes (O(1) to O(nⁿ)), Space vs Auxiliary complexity, Master Theorem, and P vs NP.",
       "modules": [
+        {
+          "moduleId": "dsa-special-complexity-easy-calculation",
+          "slug": "000_000_how-to-calculate-time-complexity-easy-guide",
+          "title": "How to Calculate Time Complexity of Code & Algorithms (Very Easy Step-by-Step Guide)",
+          "level": "Beginner Friendly (Start Here)",
+          "estimatedHours": 3,
+          "tags": [
+            "how-to-calculate-big-o",
+            "step-counting",
+            "loop-complexity",
+            "nested-loops",
+            "recursion-complexity",
+            "beginner-guide"
+          ],
+          "difficulty": "Beginner",
+          "difficultyIndex": 0,
+          "summary": "Crystal-clear, jargon-free beginner's guide showing EXACTLY how to calculate the time complexity of any snippet or algorithm step by step: counting simple statements O(1), single loops O(n), nested/triangle loops O(n²), halving loops O(log n), if-else/multiple variables, recursive call boxes, and 10 classic algorithms solved in 30 seconds.",
+          "learningOutcomes": [
+            "Count exact execution steps line-by-line and simplify using Drop Constants & Keep Dominant Term",
+            "Spot O(1), O(log n), O(√n), O(n), O(n log n), O(n²), and O(2ⁿ) loops immediately from simple clues",
+            "Calculate time complexity cleanly for if-else branches, independent variables (N, M), early breaks, and two-pointer while loops",
+            "Calculate recursive algorithm complexity using intuitive call-box counting (Factorial, Binary Search, Merge Sort, Fibonacci & Tower of Hanoi)"
+          ],
+          "topics": [
+            "The Golden 3-Rule Step-Counting Method: From Everyday Code Lines to Big-O (O(1) vs O(n))",
+            "Loop Complexity Cheat Sheet: Single, Skip-Step, Sequential, Nested, Triangle, Halving & Square-Root Loops",
+            "Branches (if-else), Early Break, Independent Inputs (M & N) & The Two-Pointer Trap",
+            "Calculating Recursion Made Easy: Box-Counting Factorial, Binary Search, Merge Sort & Fibonacci / Hanoi",
+            "10 Classic Algorithms Solved in 30 Seconds + Interactive Flashcards & Mastery Quiz"
+          ],
+          "miniProjects": [
+            "Line-by-Line C Step Counter Simulator (O(1), O(log n), O(n), O(n²))"
+          ],
+          "exercises": {
+            "mcq": 15,
+            "coding": 5,
+            "flashcards": 10
+          },
+          "assessment": {
+            "type": "Beginner Time Complexity Calculation Check",
+            "passScore": 70
+          },
+          "useCases": [
+            "Computing Big-O quickly on whiteboard interviews, GATE/college exams, and coding contests",
+            "Deciding instantly whether your loop or recursion will finish under a 1-second judge limit"
+          ],
+          "careerSkills": [
+            "Mental Big-O estimation on unfamiliar C/C++/Java/Python snippets",
+            "Explaining complexity clearly in interviews using intuitive analogies"
+          ],
+          "commonMistakes": [
+            "Thinking O(2n + 5) is wrong to simplify — Big-O focuses on the growth shape O(n), not clock milliseconds",
+            "Assuming every while inside a for loop must be O(n²) without checking if pointers only advance forward",
+            "Forgetting halving loops (i /= 2) run log₂(n) times instead of n/2 times"
+          ]
+        },
         {
           "moduleId": "dsa-special-complexity-foundations",
           "slug": "000_001_complexity-foundations-cases-and-notations",
@@ -411,9 +467,9 @@
     },
     {
       "segmentId": "segment-2-non-linear",
-      "title": "Segment 2 - Non-Linear Data Structures, Trees & Hashing",
+      "title": "Segment 2 - Non-Linear Data Structures, Trees, Hashing & Complete Graphs",
       "level": "Intermediate to Advanced",
-      "summary": "Explore hierarchical data structures, binary trees, self-balancing search trees (AVL), heaps, priority queues, and hash table collision resolution.",
+      "summary": "Explore hierarchical and networked non-linear data structures: Binary Trees, BST, self-balancing AVL trees, Heaps, Hash Tables, and a complete Graph Mastery module (Representations, Traversals, Shortest Paths, MST & DAGs).",
       "modules": [
         {
           "moduleId": "dsa-trees-bst-avl",
@@ -657,7 +713,77 @@
             "Forgetting to free linked list bucket chains when destroying a hash table (causing massive leaks)",
             "Deleting an entry in Open Addressing by setting slot to NULL, accidentally breaking subsequent search probes",
             "Using poor hash functions (e.g. key % 10) leading to extreme collision clustering"
-          ]
+          ],
+          "nextModule": "002_004_graphs-complete-guide-and-algorithms"
+        },
+        {
+          "moduleId": "dsa-graphs-complete-guide",
+          "slug": "002_004_graphs-complete-guide-and-algorithms",
+          "title": "Complete Graph Theory & Algorithms: Representations, Traversals, Shortest Paths, MST & DAG Mastery",
+          "level": "Beginner to Advanced",
+          "estimatedHours": 8,
+          "tags": [
+            "graphs",
+            "bfs",
+            "dfs",
+            "dijkstra",
+            "bellman-ford",
+            "floyd-warshall",
+            "kruskal",
+            "prim",
+            "topological-sort",
+            "bipartite"
+          ],
+          "difficulty": "Beginner to Advanced",
+          "difficultyIndex": 3,
+          "summary": "Everything you need to master Graphs from zero to expert: mathematical foundations & Handshaking Lemma, C memory layouts (Adjacency Matrix, List & Edge List), BFS/DFS traversals, cycle detection & Bipartite 2-coloring, Kahn's Topological Sort on DAGs, Dijkstra vs Bellman-Ford, Floyd-Warshall APSP, Kruskal & Prim MSTs, and a full exam decision lab.",
+          "learningOutcomes": [
+            "Classify graphs (directed, weighted, complete, bipartite, tree) and apply Handshaking Lemma proofs",
+            "Choose and implement Adjacency Matrix O(V^2), Adjacency List O(V+E), and Edge List O(E) cleanly in C",
+            "Execute and trace BFS level-order shortest-hop trees and DFS discovery/finish timestamps & edge types",
+            "Detect cycles reliably in undirected vs directed graphs and test 2-Coloring Bipartite odd-cycle conflicts",
+            "Schedule DAG dependencies with Kahn's Topological Sort and distinguish Dijkstra (w >= 0) vs Bellman-Ford vs Floyd-Warshall",
+            "Construct Minimum Spanning Trees with Kruskal (Union-Find) and Prim (Cut Min-Heap) and apply an exam decision matrix"
+          ],
+          "topics": [
+            "Graph Foundations, Types & Mathematical Rules: Formal G=(V,E), Degrees & Handshaking Lemma",
+            "Graph Memory Representations in C: Synchronized Adjacency Matrix, Adjacency List & Edge List",
+            "Breadth-First Search (BFS): FIFO Queue, Enqueue-Visit Rule & Unweighted Shortest Path Trees",
+            "Depth-First Search (DFS): LIFO Call Stack, Timestamps & Tree/Back/Forward/Cross Edge Types",
+            "Cycle Detection Rules & Bipartite 2-Coloring: Undirected Parent Rule vs 3-Color DFS vs Odd Cycles",
+            "Directed Acyclic Graphs (DAG) & Topological Sort: Kahn's In-Degree Scheduler & Cycle Blocking Proof",
+            "Single-Source Shortest Paths: Dijkstra Greedy Relaxation (w >= 0) vs Bellman-Ford Negative Edges",
+            "Floyd-Warshall All-Pairs Shortest Paths (APSP): Outer Pivot k Rule & Negative Diagonal Cycles",
+            "Minimum Spanning Trees (MST): Cut Property, Kruskal (Union-Find) vs Prim Single-Edge Cuts",
+            "Graph Exam Lab & Complete Decision Matrix: Worked Paper Proofs, 8-Algorithm Rules Table & Studio"
+          ],
+          "miniProjects": [
+            "Interactive Multi-Algorithm Graph Visualizer & C Network Toolkit"
+          ],
+          "exercises": {
+            "mcq": 80,
+            "coding": 10,
+            "diagnostics": 6
+          },
+          "assessment": {
+            "type": "Complete Graph Theory & Algorithm Mastery Lab",
+            "passScore": 80
+          },
+          "useCases": [
+            "GPS highway routing, OSPF internet packet routing, and airline path minimization",
+            "Package build scheduling (npm/Makefile DAGs), network fiber wiring (MST), and social graph analysis"
+          ],
+          "careerSkills": [
+            "Non-linear network modeling and C dynamic pointer adjacency engineering",
+            "Optimal shortest-path, spanning tree, and dependency scheduling selection"
+          ],
+          "commonMistakes": [
+            "Marking BFS nodes visited on dequeue instead of enqueue, flooding the Queue with duplicates",
+            "Running Dijkstra on negative edge weights or confusing Prim cut weight (w < key[v]) with Dijkstra (dist[u] + w < dist[v])",
+            "Placing Floyd-Warshall pivot k inside i and j loops or running Topological Sort on cyclic/undirected graphs"
+          ],
+          "previousModule": "002_003_hash-tables-and-hashing",
+          "nextModule": "003_001_binary-search-and-search-space-optimization"
         }
       ]
     },

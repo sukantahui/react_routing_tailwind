@@ -1,299 +1,252 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import KmeansTopicShell from "../../kmeans/KmeansTopicShell";
 import labCode from "./topic11_files/elbow_method_basic_idea_lab.py?raw";
 import noteText from "./topic11_files/topic11_note.txt?raw";
 import questions from "./topic11_files/topic11_questions.js";
 
-const Topic11 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • K-Means Clustering • Topic 11
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Elbow method (basic idea)
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Elbow method (basic idea) within the comprehensive framework of K-Means Clustering. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Elbow method (basic idea)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In K-Means Clustering, elbow method (basic idea) establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Elbow method (basic idea) Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented elbow method (basic idea) models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed elbow method (basic idea) pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied elbow method (basic idea) algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered elbow method (basic idea) classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Elbow method (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Elbow method (basic idea)
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="elbow_method_basic_idea_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Elbow method (basic idea) — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Elbow method (basic idea)"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 11 Note"
-          downloadFileName="topic11_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Elbow method (basic idea) in K-Means Clustering is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 11,
+  "title": "Elbow method (basic idea)",
+  "badgeCategory": "Diagnostic Heuristic • Diminishing Returns Knee Detection",
+  "heroSummary": "The Elbow Method sweeps `K = 1, 2, ..., K_max` and plots **WCSS (Inertia)** on the Y-axis against cluster count `K` on the X-axis—looking for the sharp `'elbow'` bend where rapid WCSS drops suddenly flatten into tiny diminishing returns.",
+  "kpis": [
+    {
+      "label": "Plot Axes",
+      "value": "Y = WCSS vs X = K",
+      "sub": "Sweeping K = 1..10"
+    },
+    {
+      "label": "Selection Rule",
+      "value": "Sharp Bend ('Knee')",
+      "sub": "Before drop flattens"
+    },
+    {
+      "label": "Before Elbow",
+      "value": "Massive WCSS Drops",
+      "sub": "Merging distinct groups"
+    },
+    {
+      "label": "After Elbow",
+      "value": "Tiny Flat Marginal Gain",
+      "sub": "Over-splitting real groups"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is the Elbow Method?",
+      "body": "The Elbow Method fits K-Means across successive integer values `K = 1, 2, ..., 10` (with consistent `StandardScaler` + `k-means++`), plots `inertia_` against `K`, and identifies the inflection point resembling a bent human arm—selecting that `K*` at the elbow bend!"
+    },
+    {
+      "heading": "Why Does an Elbow Bend Form Naturally Around True Cluster Count?",
+      "body": "While `K < K_true`, each extra centroid rescues a whole distinct cluster, collapsing inertia steeply (`e.g. -155, -94`). Once `K` matches `K_true`, all real clusters already possess their own centers—so `K_true + 1` merely chops an intact cohesive blob in half for tiny savings (`-4`, `-3`)!"
+    },
+    {
+      "heading": "How Do We Strengthen Ambiguous or Blurry Elbow Curves?",
+      "body": "1) Normalize/compute **Marginal Drop Rate** `Δ(K) = WCSS(K-1) - WCSS(K)` and **Drop Ratio** numerically. 2) Plot **Mean Silhouette Score** right beside the Elbow curve (`Elbow spots knee; Silhouette shows clear max peak!`). 3) Check Gap Statistic / Domain feasibility."
+    },
+    {
+      "heading": "When Is the Elbow Method Unclear Alone?",
+      "body": "On real-world overlapping customer datasets without isolated toy blobs, Elbow plots resemble smooth bowling curves rather than crisp 90-degree corners—always cross-check Silhouette (`K>=2`), Davies-Bouldin (`lower better`), and business segment actionability!"
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "💪",
+      "title": "Shoulder -> Sharp Elbow -> Flat Forearm",
+      "text": "Plunge sharply down the upper arm (`K=1 -> 2 -> 3`), hit the **Elbow joint at `K=3`**, then glide gently along the flat forearm (`K=4 -> 5 -> 6`)!"
+    },
+    {
+      "icon": "💡",
+      "title": "Adding Streetlamps Until Dark Corners Vanish",
+      "text": "Light #1 and #2 eliminate whole dark intersections cleanly; Lamp #4 sits right beside Lamp #3 barely cutting shadow anymore!"
+    },
+    {
+      "icon": "🔎",
+      "title": "Pair Your Elbow Plot With a Silhouette Twin!",
+      "text": "When the elbow angle feels slightly fuzzy (`K=3` vs `K=4`), Silhouette peaks sharply like a lighthouse pointing to the tighter separation!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "K Tested",
+      "WCSS (Inertia)",
+      "Marginal Drop Δ = WCSS(K-1) − WCSS(K)",
+      "Interpretation"
+    ],
+    "rows": [
+      [
+        "K = 1",
+        "268.4",
+        "—",
+        "Unsegmented single global cloud"
+      ],
+      [
+        "K = 2",
+        "112.6",
+        "−155.8 (Huge!)",
+        "Splits coarse halves cleanly"
+      ],
+      [
+        "K = 3 ★",
+        "18.4",
+        "−94.2 (Massive! Still true gain)",
+        "SHARP ELBOW: Captures 93.1% variance cleanly!"
+      ],
+      [
+        "K = 4",
+        "14.1",
+        "−4.3 (Tiny drop! 22× smaller)",
+        "Over-splits intact Cluster -> stop at K=3!"
+      ],
+      [
+        "K = 5",
+        "10.8",
+        "−3.3 (Tiny noise gain)",
+        "Unnecessary fragmentation"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Elbow / Knee Point",
+      "definition": "Optimal `K*` at maximum curvature where steep WCSS gains flatten abruptly into slow linear decline.",
+      "relevance": "Primary visual balance between underfitting and overfitting K."
+    },
+    {
+      "term": "Second-Difference Curvature (`Δ²WCSS`)",
+      "definition": "`[WCSS(K-1) - WCSS(K)] - [WCSS(K) - WCSS(K+1)]` quantifying mathematical bend strength at `K`.",
+      "relevance": "Algorithmic peak check (`Kneedle` heuristic) automating visual Elbow detection!"
+    },
+    {
+      "term": "Over-Segmentation",
+      "definition": "Selecting `K > K_elbow` past the knee—buying minuscule variance drop at heavy interpretability & maintenance cost.",
+      "relevance": "Marketing equivalent of overfitting."
+    },
+    {
+      "term": "Complementary Dual-Audit",
+      "definition": "Inspecting Elbow (`inertia_`) + Peak `silhouette_score` side-by-side.",
+      "relevance": "Eliminates subjective eye-ball uncertainty cleanly."
+    }
+  ],
+  "studioMode": "elbow",
+  "formulas": [
+    {
+      "name": "First-Difference Marginal Drop",
+      "equation": "Δ_1(K) = WCSS(K − 1) − WCSS(K) > 0",
+      "notes": "Look for dramatic collapse between `Δ_1(K*)` (`94.2`) and `Δ_1(K* + 1)` (`4.3`)."
+    },
+    {
+      "name": "Discrete Curvature / Bend Strength",
+      "equation": "Bend(K) = Δ_1(K) − Δ_1(K + 1) = WCSS(K − 1) − 2·WCSS(K) + WCSS(K + 1)",
+      "notes": "Evaluated in our table at K=3: `94.2 − 4.3 = +89.9` (`largest positive corner!`). Wait check K=2: `155.8 - 94.2 = 61.6 < 89.9`!"
+    },
+    {
+      "name": "Normalized Elbow Scale Invariant",
+      "equation": "Plot  WCSS(K) / WCSS(1)  =  1 − % Variance Explained",
+      "notes": "Starting Y-axis at normalized `1.00` makes `K=3` drop (`0.42 -> 0.068 -> 0.052`) crystal clear visually!"
+    },
+    {
+      "name": "Elbow Loop Pattern (Python)",
+      "equation": "inertias = [KMeans(k, n_init=10, random_state=42).fit(X_s).inertia_ for k in range(1, 11)]",
+      "notes": "Always start loop cleanly at `k=1` (even though Silhouette starts at `k=2`)."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata E-Commerce Segmentation",
+      "title": "Second-Difference Curvature Confirmed `K = 3` Over `K = 2`!",
+      "detail": "Wait—notice in our table `K=2` dropped `-155.8` and `K=3` dropped `-94.2`: comparing `Bend(2)=61.6` vs **`Bend(3)=89.9` + Peak Silhouette `0.78`** confirmed `K = 3` unequivocally!"
+    },
+    {
+      "location": "Barrackpore Coaching Cohort",
+      "title": "Truncated Y-Axis Axis Trick Avoided",
+      "detail": "Cropping Y-axis strictly between `10` and `25` exaggerated small drops at `K=5`; starting Y-axis cleanly from `0` revealed true flatness past `K=3`!"
+    },
+    {
+      "location": "Jadavpur Overlapping Sensor Streams",
+      "title": "Blurry Curve Resolved by Silhouette + Business Tiers",
+      "detail": "When WCSS bent softly without sharp edge, Silhouette peaked crisply at `K = 4` (`0.61`) matching 4 factory wear modes cleanly."
+    },
+    {
+      "location": "Ichapur Retail Uniform Trap",
+      "title": "Testing `K=1..6` on Pure Uniform Box Data",
+      "detail": "Smooth convex bend looked slightly elbow-like at `K=2`, reminding analysts to verify Silhouette (`<0.30` poor!) before claiming real segments."
+    }
+  ],
+  "pitfalls": [
+    "Plotting Y-axis cropped without `0` baseline—visually distorting minor `K=5 -> 6` fluctuations into fake elbows!",
+    "Starting Elbow plots at `K = 2` and missing the critical `K = 1 -> 2` jump context.",
+    "Picking `K` purely by eyeing an ambiguous bend without backing it up with Silhouette Score or cluster counts.",
+    "Running `KMeans` with `n_init=1` inside the Elbow loop—random bad seeds make the WCSS curve wiggle upward jaggedly (`non-monotonic glitch!`)!"
+  ],
+  "bestPractices": [
+    "Keep **`init='k-means++', n_init=10, random_state=42`** constant across every `K` inside your Elbow sweep so the curve decreases smoothly!",
+    "Start Y-axis cleanly from `0` (or plot normalized `WCSS(K)/WCSS(1)` from `0%` to `100%`).",
+    "Pair **Elbow Plot** side-by-side with **Mean Silhouette Plot** (`K=2..10`).",
+    "Check discrete curvature `Bend(K) = Δ(K) − Δ(K+1)` alongside domain actionability."
+  ],
+  "hintPrompt": "Why can an Elbow curve plotted in Python accidentally show a weird jagged **UPWARD** bump (`WCSS(4) > WCSS(3)`) if someone sets `n_init=1` and `init='random'`?!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Across `K = 1..5`, standardized inertia values read `[268.4, 112.6, 18.4, 14.1, 10.8]`. Where is the clearest Elbow point `K*`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`K = 3` (marginal drop shrinks dramatically from `-94.2` to just `-4.3` immediately after `K=3`!)"
+        },
+        {
+          "label": "B",
+          "text": "`K = 5` (smallest inertia)"
+        },
+        {
+          "label": "C",
+          "text": "`K = 1` (highest inertia)"
+        },
+        {
+          "label": "D",
+          "text": "`K = 4`"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Maximum curvature `Bend(3) = 94.2 - 4.3 = 89.9` occurs cleanly at `K = 3`!"
+    },
+    {
+      "id": 2,
+      "scenario": "A student sees `WCSS(4) = 52.0 > WCSS(3) = 49.0` while sweeping K! What bug explains an upward WCSS jump as `K` increased?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`n_init=1` allowed `K=4` to fall into an unlucky random local minimum trap worse than `K=3`'s run!"
+        },
+        {
+          "label": "B",
+          "text": "Mathematically global minimum WCSS(4) can exceed WCSS(3)"
+        },
+        {
+          "label": "C",
+          "text": "StandardScaler flipped signs"
+        },
+        {
+          "label": "D",
+          "text": "Silhouette score interfered"
+        }
+      ],
+      "correct": "A",
+      "explanation": "True optimal WCSS NEVER rises as K grows; using `n_init >= 10` with `k-means++` eliminates jagged local-trap spikes!"
+    }
+  ],
+  "labFileName": "elbow_method_basic_idea_lab.py",
+  "teacherNote": "Alert Mahima and Debangshu to the sneaky **Outlier Elbow Trap**: ONE billionaire typo in `Salary` forces `K=2` to isolate that single typo -> making `K=2` look like an artificial giant Elbow while hiding the 3 real segments inside regular customers!"
 };
+
+const Topic11 = () => (
+  <KmeansTopicShell
+    {...TOPIC_DATA}
+    labCode={labCode}
+    noteText={noteText}
+    questions={questions}
+  />
+);
 
 export default Topic11;

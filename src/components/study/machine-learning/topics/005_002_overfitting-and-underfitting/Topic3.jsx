@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import OverfitTopicShell from "../../overfit-underfit/OverfitTopicShell";
 import labCode from "./topic3_files/good_generalization_lab.py?raw";
 import noteText from "./topic3_files/topic3_note.txt?raw";
-import questions from "./topic3_files/topic3_questions.js";
+import { questions } from "./topic3_files/topic3_questions.js";
 
-const Topic3 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Overfitting and Underfitting • Topic 3
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Good generalization
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Good generalization within the comprehensive framework of Overfitting and Underfitting. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Good generalization
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Overfitting and Underfitting, good generalization establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Good generalization Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented good generalization models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed good generalization pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied good generalization algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered good generalization classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Good generalization
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Good generalization
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="good_generalization_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Good generalization — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Good generalization"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 3 Note"
-          downloadFileName="topic3_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Good generalization in Overfitting and Underfitting is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 3,
+  "title": "Good generalization",
+  "badgeCategory": "Balanced Equilibrium • Optimal Complexity & Production Stability",
+  "heroSummary": "Good Generalization sits right at the balanced sweet spot between rigid Underfitting and erratic Overfitting—achieving strong predictive scores across BOTH Training and held-out Test data, narrow fold-to-fold CV variance (± Std), and calibrated confidence across unseen samples.",
+  "kpis": [
+    {
+      "label": "Score Parity",
+      "value": "High & Tight",
+      "sub": "90% Train ~ 89% Test"
+    },
+    {
+      "label": "Error Floor",
+      "value": "Near Bayes Limit",
+      "sub": "Signal learned, noise ignored"
+    },
+    {
+      "label": "CV Stability",
+      "value": "Narrow ± Std",
+      "sub": "Consistent across folds"
+    },
+    {
+      "label": "Deployment State",
+      "value": "Calibrated & Simple",
+      "sub": "Occam-optimal capacity"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Defines Good Generalization in Practice?",
+      "body": "Not merely a small Train-Test gap (remember `60% vs 59%` is terrible!), NOR merely high training precision (`99.9% vs 72%`). Good generalization demands **high unseen Test/CV performance** (`close to problem ceiling`) paired with a **tight generalization gap** and **low variance**."
+    },
+    {
+      "heading": "Why Is 'Zero Error' Almost Never the Goal of Good Generalization?",
+      "body": "Real-world measurements contain irreducible randomness (`sigma^2`) and unmeasured shocks. Aiming for `0%` training error forces the learner to bend past true signal into fitting pure noise, **worsening** real unseen accuracy below Bayes optimal!"
+    },
+    {
+      "heading": "How Do All Good Generalization Habits Interlock?",
+      "body": "1) Match hypothesis class to geometry (`Deg 3 / tuned CART / GBDT`); 2) Protect partitions (`leak-free Pipeline + sealed Test`); 3) Regularize gently until CV peaks cleanly; 4) Apply Occam's Razor inside 1 SE across candidate ties!"
+    },
+    {
+      "heading": "When Do We Certify Good Generalization Ready for Production?",
+      "body": "When 5-Fold Stratified CV shows strong stable `Mean ± Std`, Out-Of-Time / Sealed `X_test` matches CV within sampling bounds, probability calibration (`Log-Loss / Brier`) is verified, and baseline/edge-case tests pass cleanly."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "⚖️",
+      "title": "Goldilocks Tension Between Rigid and Twitchy",
+      "text": "Not too stiff (`Deg 1 misses the wave`), not too twitchy (`Deg 9 chases every raindrop`), just right (`Deg 3 traces true wave crest cleanly`)."
+    },
+    {
+      "icon": "🧭",
+      "title": "All-Weather Hiking Boots",
+      "text": "Good generalization doesn't mean shiny showroom soles on carpet (`Train`); it means steady traction across unexpected gravel, rain, and hill slopes (`Test`)!"
+    },
+    {
+      "icon": "🎼",
+      "title": "Catching the Melody Above Static Hiss",
+      "text": "An audio filter achieving Good Generalization plays the song's exact melody cleanly across speakers without echoing tape static."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Property",
+      "Underfit Model",
+      "Good Generalization (Sweet Spot)",
+      "Overfit Model"
+    ],
+    "rows": [
+      [
+        "Training Accuracy",
+        "Low (`65%`)",
+        "**Strong** (`~89%–92%`)",
+        "Suspiciously Near-Perfect (`99.9%`)"
+      ],
+      [
+        "Unseen Test Accuracy",
+        "Low (`64%`)",
+        "**Peaks Highest** (`~88%–90%`)",
+        "Drops Sharply (`68%–75%`)"
+      ],
+      [
+        "CV Fold `± Std`",
+        "Small (`±1%` consistently low)",
+        "**Small** (`±1.5%` consistently strong!)",
+        "Wide & Unstable (`±6%–10%`)"
+      ],
+      [
+        "Weights / Leaves",
+        "Too tiny (`1–2 leaves`)",
+        "**Compact, bounded, interpretable**",
+        "Exploding norms / `100+` micro-leaves"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Bayes Optimal Classifier",
+      "definition": "Theoretical best predictor given true joint distribution `P(X, y)`; sets absolute minimum achievable error rate (`Bayes noise floor`).",
+      "relevance": "Good generalization targets approaching the Bayes floor without memorization."
+    },
+    {
+      "term": "Sweet-Spot Horizon",
+      "definition": "Exact complexity/regularization zone minimizing total `Bias^2 + Variance` on validation/CV.",
+      "relevance": "Target of every Validation Curve search."
+    },
+    {
+      "term": "Calibrated Probabilities",
+      "definition": "When model predicts `p = 0.80` across 100 unseen test instances, roughly `~80` actually turn out Positive.",
+      "relevance": "Signature of well-generalized probabilistic classifiers vs overconfident `0/1` overfits."
+    },
+    {
+      "term": "Out-Of-Time Stability",
+      "definition": "Consistent metrics preserved when testing on newest chronological quarters after training strictly on prior history.",
+      "relevance": "Proves generalization holds temporally too."
+    }
+  ],
+  "studioMode": "complexity",
+  "formulas": [
+    {
+      "name": "Balanced Sweet-Spot Condition",
+      "equation": "d/d(Capacity) [ Bias(Capacity)^2 + Variance(Capacity) ] = 0",
+      "notes": "Achieved empirically where marginal bias reduction equals marginal variance rise!"
+    },
+    {
+      "name": "Triple Release Gate Rule",
+      "equation": "(Test_Score >> Baseline)  AND  (|Train - Test| < eps)  AND  (Fold_Std small)",
+      "notes": "Requires ALL THREE simultaneously—never ship on gap alone!"
+    },
+    {
+      "name": "Bayes Floor Target",
+      "equation": "Error_test(f_hat)  ->  Error_Bayes = E_x[ min( P(y=1|x), P(y=0|x) ) ]",
+      "notes": "Even a perfect oracle errs whenever overlapping feature populations share classes."
+    },
+    {
+      "name": "Healthy Calibration Check (ECE / Brier)",
+      "equation": "Brier = (1 / N_test) * Sum (p_hat_i - y_i)^2  (minimized cleanly near sweet spot)",
+      "notes": "Severely overfit trees/nets suffer spiked Log-Loss and Brier scores."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Credit Card Approval Engine",
+      "title": "Stopping Right at Bayes Noise Overlap (`88.5%` Ceiling)",
+      "detail": "At identical CIBIL + Income profiles, ~11% random life shocks cause unavoidable overlap; tuning CART to `depth=4, min_samples_leaf=20` matched `88.2%` Test (`Train 89.4%`) cleanly with crisp rules!"
+    },
+    {
+      "location": "Siliguri Tea Grade Predictor",
+      "title": "Ridge `alpha=0.5` Outperformed Both OLS & Constant Mean",
+      "detail": "OLS (`alpha=0`) overfit 14 spectral bands (`Test R2=0.61`), `alpha=100` underfit (`0.42`), while balanced `alpha=0.5` hit `Test R2=0.87` cleanly!"
+    },
+    {
+      "location": "Chennai Medical Screening",
+      "title": "Brier Probability Calibration Verified Sweet Spot",
+      "detail": "Among three tied ~87% Accuracy trees, the `min_samples_leaf=15` model achieved lowest Test Log-Loss (`0.31 vs 0.68`) thanks to calibrated probabilities."
+    },
+    {
+      "location": "Automated GitHub PR ML Gate",
+      "title": "Shipping Strictly Models Passing Triple Gate Check",
+      "detail": "Model passed CI ONLY when `Dummy lift > 20%`, `Train - CV gap <= 4%`, AND `Sealed Test AUC >= 0.88`."
+    }
+  ],
+  "pitfalls": [
+    "Chasing an impossible 100% accuracy target when genuine irreducible class overlap (`Bayes floor ~10%`) exists.",
+    "Equating small Train-Test gap (`62% vs 61%`) with Good Generalization!",
+    "Reporting Accuracy only while overlooking terribly calibrated extreme `predict_proba` outputs.",
+    "Validating strictly on shuffled IID splits without checking newest chronological time slice (`OOT`)."
+  ],
+  "bestPractices": [
+    "Identify realistic upper capability ceiling first (`human domain expert / flexible tuned baseline`).",
+    "Look for broad flat validation peaks (`where nearby neighbors alpha=0.3, 0.5, 1.0 all score stably`) rather than chasing narrow lucky spikes.",
+    "Audit BOTH discrimination (`Accuracy / F1 / ROC-AUC`) AND calibration (`Log-Loss / Brier`) on unseen splits.",
+    "Prefer simpler interpretable models whenever within `1 SE` of top CV score."
+  ],
+  "hintPrompt": "Inside the SVG studio below, select `Deg 3 (True Signal)` (`Train 91% / Test 90%`, Gap `1%`) and compare its smooth wave trace directly against both `Deg 1` and `Deg 9`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Which model report demonstrates **Good Generalization** best on a tough credit problem whose Bayes limit is ~90%?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`Train AUC = 0.895`, `5-Fold CV AUC = 0.884 ± 0.012`, `Locked Test AUC = 0.882`"
+        },
+        {
+          "label": "B",
+          "text": "`Train AUC = 0.999`, `5-Fold CV AUC = 0.710 ± 0.075`, `Locked Test AUC = 0.695`"
+        },
+        {
+          "label": "C",
+          "text": "`Train AUC = 0.580`, `5-Fold CV AUC = 0.575 ± 0.010`, `Locked Test AUC = 0.572`"
+        },
+        {
+          "label": "D",
+          "text": "`Train AUC = 0.999` (`Val & Test omitted to preserve rows`)"
+        }
+      ],
+      "correct": "A",
+      "explanation": "High score approaching the 0.90 domain limit paired with tiny Train-CV-Test gap and narrow ±0.012 fold std confirms robust generalization."
+    },
+    {
+      "id": 2,
+      "scenario": "Why is it impossible even for an infinitely smart ML algorithm to reach `100%` Test Accuracy when identical input feature vectors `x` naturally belong `85%` to Pass and `15%` to Fail due to unmeasured factors?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because the **Bayes Error Floor** (`15% irreducible noise`) sets the mathematical ceiling; trying to separate identical `x` points forces noise memorization!"
+        },
+        {
+          "label": "B",
+          "text": "Because NumPy floating-point arrays only store 85% precision."
+        },
+        {
+          "label": "C",
+          "text": "Because `StandardScaler` forces 15% misclassification."
+        },
+        {
+          "label": "D",
+          "text": "Because Decision Trees stop splitting automatically at `85%`."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Stochastic class overlap cannot be separated without memorizing training indices; predicting `85%` probability cleanly IS optimal."
+    }
+  ],
+  "labFileName": "good_generalization_lab.py",
+  "teacherNote": "Perfection on noisy training data is an illusion—**Good Generalization** means getting as close to the natural Bayes ceiling as true features permit while keeping predictions calm, calibrated, and repeatable on unseen data!"
 };
 
-export default Topic3;
+export default function Topic3() {
+  return (
+    <OverfitTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

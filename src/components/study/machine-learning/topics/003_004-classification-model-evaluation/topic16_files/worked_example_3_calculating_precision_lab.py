@@ -1,77 +1,45 @@
 """
 =============================================================================
-TOPIC 16: WORKED EXAMPLE 3: CALCULATING PRECISION
+TOPIC 16: WORKED EXAMPLE 3 - CALCULATING PRECISION, FDR, NPV & MULTI-CLASS
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Worked Example 3: Calculating precision.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def solve_worked_precision():
+    tn, fp, fn, tp = 45, 10, 5, 40
+    prec = tp / (tp + fp)
+    fdr = fp / (tp + fp)
+    npv = tn / (tn + fn)
+    print("Binary Matrix [[TN=45, FP=10], [FN=5, TP=40]]:")
+    print(f"  Col 1 (Pred Pos = {tp+fp}): Precision = {tp}/{tp+fp} = {prec*100:.1f}% | FDR = {fdr*100:.1f}%")
+    print(f"  Col 0 (Pred Neg = {tn+fn}): NPV       = {tn}/{tn+fn} = {npv*100:.1f}%\n")
 
-class Topic16LabEngine:
-    """
-    Simulation engine for Worked Example 3: Calculating precision in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+    # 3x3 Multi-class [Ham, Promo, Spam] (rows=Actual, cols=Predicted)
+    labels = ["Ham", "Promo", "Spam"]
+    cm3 = [
+        [20, 2, 1],   # Actual Ham = 23
+        [2, 12, 1],   # Actual Promo = 15
+        [2,  2, 18],  # Actual Spam = 22
+    ]
+    n_tot = sum(sum(r) for r in cm3)
+    precs = []
+    weights = []
+    print("3x3 Multi-class Precision Down Columns:")
+    for j, lbl in enumerate(labels):
+        col_sum = sum(cm3[r][j] for r in range(3))
+        row_sum = sum(cm3[j])
+        p_j = cm3[j][j] / col_sum
+        precs.append(p_j)
+        weights.append(row_sum / n_tot)
+        print(f"  {lbl:<6}: Diag={cm3[j][j]:2d} / ColSum={col_sum:2d} -> Precision = {p_j*100:5.2f}% (RowSupport={row_sum})")
+    macro_p = sum(precs) / 3
+    weighted_p = sum(w * p for w, p in zip(weights, precs))
+    print(f"  Macro Precision = {macro_p*100:.2f}% | Weighted Precision = {weighted_p*100:.2f}%")
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Worked Example 3: Calculating precision",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 16)")
-    print("WORKED EXAMPLE 3: CALCULATING PRECISION")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic16LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 80)
+    print("TOPIC 16 LAB: WORKED PRECISION (BINARY, NPV & 3x3 MULTI-CLASS)")
+    print("=" * 80)
+    solve_worked_precision()
+    print("=" * 80)

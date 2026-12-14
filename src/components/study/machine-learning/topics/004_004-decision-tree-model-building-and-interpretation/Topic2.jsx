@@ -1,299 +1,245 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import DtPracticeTopicShell from "../../dt-practice/DtPracticeTopicShell";
 import labCode from "./topic2_files/model_fitting_lab.py?raw";
 import noteText from "./topic2_files/topic2_note.txt?raw";
-import questions from "./topic2_files/topic2_questions.js";
+import { questions } from "./topic2_files/topic2_questions.js";
 
-const Topic2 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Decision Tree Model Building and Interpretation • Topic 2
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Model fitting
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Model fitting within the comprehensive framework of Decision Tree Model Building and Interpretation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Model fitting
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Decision Tree Model Building and Interpretation, model fitting establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Model fitting Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented model fitting models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed model fitting pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied model fitting algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered model fitting classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Model fitting
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Model fitting
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="model_fitting_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Model fitting — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Model fitting"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 2 Note"
-          downloadFileName="topic2_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Model fitting in Decision Tree Model Building and Interpretation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 2,
+  "title": "Model fitting",
+  "badgeCategory": "Training API • Parameters, Fit Mechanics & Post-Fit Attributes",
+  "heroSummary": "Calling `dt.fit(X_train, y_train)` executes top-down CART induction cleanly using your chosen criterion, seed, class weights, and regularization guards—populating inspectable post-fit attributes (`tree_`, `classes_`, `n_features_in_`, `feature_importances_`, `get_depth()`).",
+  "kpis": [
+    {
+      "label": "Core Call",
+      "value": "dt.fit(X_tr, y_tr)",
+      "sub": "Mutates & returns fitted self"
+    },
+    {
+      "label": "Complexity Knobs",
+      "value": "depth, leaf, alpha",
+      "sub": "Pre & Post regularizers"
+    },
+    {
+      "label": "Post-Fit Inspection",
+      "value": "tree_ & classes_",
+      "sub": "Structural diagnostics"
+    },
+    {
+      "label": "Determinism",
+      "value": "random_state=42",
+      "sub": "Locks equal-Gain ties"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Happens Inside `dt.fit(X_train, y_train)`?",
+      "body": "Validates inputs (`shape, finite numeric/NaN handling`) -> counts distinct target labels (`dt.classes_`) -> computes sample weights (`if class_weight='balanced'`) -> constructs recursive CART binary `Tree` stored inside Cython structure `dt.tree_` -> normalizes `feature_importances_`!"
+    },
+    {
+      "heading": "Why Does `random_state` Matter Inside `.fit()` Even Though CART Searches Greedily (`splitter='best'`)?",
+      "body": "Whenever two candidate splits achieve **identical floating-point impurity reduction** (frequent with correlated twins or clean binary splits!), `sklearn` permutes column search order randomly per node (`using random_state`). Pinning `random_state=42` guarantees exact identical models across machines!"
+    },
+    {
+      "heading": "How Do Fitted Attributes Differ (`Underscore _ Convention` in Sklearn)?",
+      "body": "In scikit-learn, hyperparameters passed upfront (`max_depth, criterion, min_samples_leaf`) carry NO trailing underscore; **learned post-fit attributes** (`dt.classes_, dt.tree_, dt.feature_importances_, dt.n_features_in_`) end strictly with a trailing underscore `_`!"
+    },
+    {
+      "heading": "When Should You Tune Fit Parameters Via Cross-Validation Instead of One Guess?",
+      "body": "Always wrap `DecisionTreeClassifier(random_state=42)` inside `GridSearchCV` (`sweeping max_depth, min_samples_leaf, ccp_alpha`) on `X_train` before finalizing fit."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "⚙️",
+      "title": "Instantiation = Blueprint Specs; `.fit()` = Constructing the Building",
+      "text": "`DecisionTreeClassifier(max_depth=3)` merely writes architect constraints on paper; `.fit(X, y)` actually pours the data, runs Gini math, and builds `tree_`!"
+    },
+    {
+      "icon": "🏷️",
+      "title": "Sklearn Trailing Underscore Rule (`_`) = `'Learned From Data'`",
+      "text": "Before calling `.fit()`, `dt.classes_` doesn't exist yet (`AttributeError: NotFittedError`); post-fit trailing underscores hold learned artifacts cleanly!"
+    },
+    {
+      "icon": "🎲",
+      "title": "Breaking TieVotes Cleanly With `random_state`",
+      "text": "Even two Olympic runners crossing a digital finish line in exact `10.000s` tie require a coin-flip tie-breaker—`random_state` locks that flip reliably."
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Component / Hyperparam",
+      "Stage / Type",
+      "Key Role During `.fit()`"
+    ],
+    "rows": [
+      [
+        "`criterion='gini' | 'entropy'`",
+        "Init Hyperparam",
+        "Selects purity formula driving split gains inside `.fit()`"
+      ],
+      [
+        "`max_depth`, `min_samples_leaf`",
+        "Pre-Prune Init",
+        "Halts recursion mid-build before chasing noise"
+      ],
+      [
+        "`ccp_alpha`",
+        "Post-Prune Init",
+        "Builds full tree first inside `.fit()`, then trims weakest links bottom-up!"
+      ],
+      [
+        "`class_weight='balanced'`",
+        "Imbalance Init",
+        "Weights rare positive samples inversely to class frequency during impurity sums"
+      ],
+      [
+        "`classes_`, `tree_`, `feature_importances_`",
+        "Learned (`_` Suffix)",
+        "Populated cleanly exclusively AFTER `.fit()` completes"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Trailing Underscore (`_`) Convention",
+      "definition": "Scikit-learn API contract separating fitted learned parameters (`classes_`, `tree_`) from user configuration.",
+      "relevance": "Checking hasattr(dt, 'tree_') detects whether model is fitted cleanly."
+    },
+    {
+      "term": "`NotFittedError`",
+      "definition": "Exception thrown if `.predict()`, `.score()`, or `.get_depth()` runs before `.fit()`.",
+      "relevance": "Immediate diagnostic clue when pipelines forgot fitting."
+    },
+    {
+      "term": "`splitter='best'` vs `'random'`",
+      "definition": "`best` tests ALL candidate thresholds per node; `random` tries 1 random threshold per feature (`faster, injects variance diversity`).",
+      "relevance": "Use `'best'` for single interpretable trees!"
+    },
+    {
+      "term": "Idempotence of Calling `.fit()` Twice",
+      "definition": "Calling `.fit(X_new, y_new)` again cleanly OVERWRITES prior learned `tree_` (`does NOT warm-start append leaves cleanly`).",
+      "relevance": "Decision Trees are batch-trained from scratch each `.fit()`."
+    }
+  ],
+  "studioMode": "pipeline",
+  "formulas": [
+    {
+      "name": "Balanced Weight Calculation Inside `.fit()`",
+      "equation": "weight_c = N_samples / ( N_classes · Count_c )",
+      "notes": "Example (90 Neg, 10 Pos): Neg gets 100/(2*90)=0.56, Pos gets 100/(2*10)=5.00!"
+    },
+    {
+      "name": "Checking Realized Complexity Post-Fit",
+      "equation": "dt.get_depth() ≤ max_depth   AND   dt.get_n_leaves() ≤ max_leaf_nodes",
+      "notes": "Inspect realized numbers right after calling `.fit()`!"
+    },
+    {
+      "name": "Exact `ccp_alpha` Post-Fit Pass",
+      "equation": ".fit() grows full tree FIRST  ⇒  prunes R(T) + α|T| bottom-up before returning!",
+      "notes": "Handled seamlessly inside single `.fit()` call when `ccp_alpha > 0`."
+    },
+    {
+      "name": "Fitted Node Array Sizes",
+      "equation": "dt.tree_.node_count == dt.get_n_leaves() * 2 − 1   (binary full tree check!)",
+      "notes": "Verifies internal structural storage consistency."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Class Lab",
+      "title": "Two Identical Laptops Produced Slightly Different Roots!",
+      "detail": "Two classmates ran `DecisionTreeClassifier()` WITHOUT `random_state` on tied perfect predictors—pinning `random_state=42` made every student match identically!"
+    },
+    {
+      "location": "Kolkata FinTech Imbalance Fix",
+      "title": "Turning `0%` Recall Into `86%` Recall via One Parameter",
+      "detail": "Passing `class_weight='balanced'` right inside init let rare default borrowers influence Gini thresholds immediately inside `.fit()`."
+    },
+    {
+      "location": "Memory/Shape Mismatch Bug",
+      "title": "Passing 1D `X` (`shape (100,)`) Raised Clear `ValueError`",
+      "detail": "Scikit-learn strictly expects 2D matrix `X (N, d)` paired with 1D vector `y (N,)`—fixed via `.values.reshape(-1, 1)` on single-feature stunts!"
+    },
+    {
+      "location": "Calling `.fit()` Inside Wrong Loop",
+      "title": "Accidental `.fit(X_test, y_test)` Erased Learned Train Tree!",
+      "detail": "Student accidentally re-fitted on test set instead of scoring `dt.predict(X_test)`—always remember `.fit` builds, `.predict` uses!"
+    }
+  ],
+  "pitfalls": [
+    "Calling `.fit(X_test, y_test)` accidentally (`destroys & replaces trained model with test-memorized tree!!`).",
+    "Passing a 1D list/Series `[75, 80, 60]` as `X` (`must pass 2D (N, 1) array`).",
+    "Omitting `random_state` during reproducible tutorials (`causes tied splits to flip unpredictably across runs`).",
+    "Expecting `warm_start=True` incremental growth cleanly (`DecisionTreeClassifier` overwrites from zero on new `.fit()`)."
+  ],
+  "bestPractices": [
+    "Always inspect `dt.get_depth()`, `dt.get_n_leaves()`, and `dt.classes_` directly after `.fit(X_train, y_train)`.",
+    "Wrap `.fit()` inside `GridSearchCV` or `cross_validate` to tune `max_depth`, `min_samples_leaf`, and `ccp_alpha` systematically.",
+    "Verify `X_train` is strictly 2D `(N, d)` (`assert X_train.ndim == 2`) while `y_train` matches length `N`.",
+    "Pin `random_state=42` across splitters & models everywhere."
+  ],
+  "hintPrompt": "Watch what happens in `model_fitting_lab.py` when `class_weight='balanced'` scales minority `DEFAULT` errors up `4.0x` cleanly inside weighted Gini sums during `.fit()`!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "Why MUST you NEVER call `dt.fit(X_test, y_test)` before scoring `dt.score(X_test, y_test)`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`.fit()` completely **erases** the trained tree and builds a brand-new tree memorized on test data (`classic catastrophic leakage` — call `.predict(X_test)` / `.score(X_test, y_test)` only!)"
+        },
+        {
+          "label": "B",
+          "text": "`.fit(X_test)` boosts generalization speed cleanly"
+        },
+        {
+          "label": "C",
+          "text": "Appends extra leaves onto `X_train` model"
+        },
+        {
+          "label": "D",
+          "text": "Scikit-learn ignores 2nd `.fit()` call cleanly"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Every `.fit()` call resets `tree_` cleanly from scratch on its passed dataset."
+    },
+    {
+      "id": 2,
+      "scenario": "In scikit-learn, why does `dt.classes_` carry a trailing underscore `_` while `dt.max_depth` does NOT?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Trailing `_` strictly marks **post-fit attributes learned from training data** (undefined until `.fit()` runs!), whereas `max_depth` is user config!"
+        },
+        {
+          "label": "B",
+          "text": "Underscores mark private deprecated variables to avoid"
+        },
+        {
+          "label": "C",
+          "text": "Only arrays end in underscore"
+        },
+        {
+          "label": "D",
+          "text": "No systematic distinction exists"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Core scikit-learn estimator API naming rule."
+    }
+  ],
+  "labFileName": "model_fitting_lab.py"
 };
 
-export default Topic2;
+export default function Topic2() {
+  return (
+    <DtPracticeTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

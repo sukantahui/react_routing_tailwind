@@ -1,77 +1,27 @@
 """
 =============================================================================
-TOPIC 3: TRUE POSITIVE
+TOPIC 3: TRUE POSITIVE (TP) & CONSERVATION WITH FALSE NEGATIVES
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for True Positive.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+y_true = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
 
-class Topic3LabEngine:
-    """
-    Simulation engine for True Positive in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "True Positive",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+def inspect_tp(name: str, y_pred: list[int], gain_per_tp_inr: int = 18500):
+    tp = sum(1 for a, b in zip(y_true, y_pred) if a == 1 and b == 1)
+    fn = sum(1 for a, b in zip(y_true, y_pred) if a == 1 and b == 0)
+    fp = sum(1 for a, b in zip(y_true, y_pred) if a == 0 and b == 1)
+    assert tp + fn == sum(y_true), "Conservation law broken!"
+    tpr = tp / (tp + fn)
+    print(f"  {name:<26} | TP={tp} + FN={fn} = {tp+fn} (Fixed!) | FP={fp} | TPR={tpr*100:5.1f}% | Saved Rs.{tp*gain_per_tp_inr:,}")
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 3)")
-    print("TRUE POSITIVE")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic3LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 82)
+    print("TOPIC 3 LAB: TRUE POSITIVE (TP) CONSERVATION LAW & FRAUD SAVINGS")
+    print("=" * 82)
+    inspect_tp("Baseline Model",       [1, 1, 0, 0, 1, 0, 0, 0, 0, 0])
+    inspect_tp("Upgraded Model",       [1, 1, 1, 1, 1, 0, 1, 0, 0, 0])
+    inspect_tp("Naive Alarm-All (Bad!)",[1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+    print("=" * 82)

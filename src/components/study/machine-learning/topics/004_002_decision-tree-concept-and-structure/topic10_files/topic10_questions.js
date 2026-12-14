@@ -1,279 +1,228 @@
-/**
- * Topic 10: Tree depth
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #1)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
+    "id": "dt-t10-q1",
+    "question": "How is Decision Tree Depth (`height`) counted formally?",
+    "shortAnswer": "The maximum number of edges (`branches`) along any path from Root (`Depth 0`) down to its farthest Leaf.",
+    "explanation": "Root + 2 direct leaves = Depth `1`.",
+    "hint": "Count edges, NOT nodes.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #2)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
+    "id": "dt-t10-q2",
+    "question": "How many terminal Leaves can a binary tree of exact depth `D = 4` hold at maximum?",
+    "shortAnswer": "`2^4 = 16` Leaves (and `31` total nodes).",
+    "explanation": "Doubles each layer.",
+    "hint": "`2^D`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #3)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
+    "id": "dt-t10-q3",
+    "question": "What is a Decision Tree with `max_depth = 1` famously named?",
+    "shortAnswer": "A **Decision Stump**.",
+    "explanation": "Uses strictly 1 feature threshold, common inside AdaBoost.",
+    "hint": "Short tree stump.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #4)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
+    "id": "dt-t10-q4",
+    "question": "At `max_depth = 1`, why can a tree NEVER capture an `AND` interaction like `(Att >= 75 AND Mock >= 50)`?",
+    "shortAnswer": "Only ONE split exists total (`Root`), allowing single-feature thresholding only!",
+    "explanation": "Need `Depth >= 2` for 2-feature interactions.",
+    "hint": "1 split = 1 column max.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #5)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
+    "id": "dt-t10-q5",
+    "question": "What happens typically as `max_depth` jumps from `3` up to `15` on noisy 1,000-row datasets?",
+    "shortAnswer": "Training accuracy marches smoothly toward `100%` while Validation accuracy drops sharply (`Overfitting divergence!`).",
+    "explanation": "Deep leaves memorize training label noise.",
+    "hint": "Train ↑, Val ↓.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #6)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
+    "id": "dt-t10-q6",
+    "question": "Why does `max_depth` act only as an UPPER ceiling rather than exact depth?",
+    "shortAnswer": "Branches becoming pure (`Gini=0`) or hitting `min_samples_leaf` stop shallower naturally (`dt.get_depth() <= max_depth`).",
+    "explanation": "Asymmetric early termination.",
+    "hint": "Stops earlier if pure.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #7)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
+    "id": "dt-t10-q7",
+    "question": "What is inference time complexity wrt Tree Depth `D`?",
+    "shortAnswer": "`O(D)` feature threshold checks per query (`lightning fast!`).",
+    "explanation": "Completely independent of full training sample count N!",
+    "hint": "Linear in path depth.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #8)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
+    "id": "dt-t10-q8",
+    "question": "Compare Random Forest individual tree depths (`often 10–30`) vs standalone single Decision Tree depths (`often 3–6`).",
+    "shortAnswer": "Bagging + feature subsampling averages away individual deep-tree variance cleanly, letting ensembles thrive deeper!",
+    "explanation": "Single trees must prune tightly; forests don't!",
+    "hint": "Averaging cancels variance.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #9)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q9",
+    "question": "How does **Gradient Boosting** (`XGBoost / GBDT`) usually tune tree depth (`max_depth`)?",
+    "shortAnswer": "Uses shallow trees (`depth 3–6`) sequentially so each tree corrects residuals cleanly without dominating variance!",
+    "explanation": "Shallow boosting vs deep bagging.",
+    "hint": "Additive weak learners.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #10)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Tree depth (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q10",
+    "question": "If a binary tree holds `128` balanced leaves, what is its exact balanced depth?",
+    "shortAnswer": "`log₂(128) = 7`.",
+    "explanation": "Fast logarithmic growth in leaves-to-depth direction.",
+    "hint": "`2^7 = 128`.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #11)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q11",
+    "question": "Wait—what is the MAXIMUM depth a `128-leaf` completely skewed chain tree could reach (`each split leaves 1 leaf + 1 child`)?",
+    "shortAnswer": "`127` (`L - 1`)!",
+    "explanation": "Extreme skewed linear ladder.",
+    "hint": "Worst case `L - 1`.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #12)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q12",
+    "question": "How does feature interaction order relate strictly to Tree Depth `D`?",
+    "shortAnswer": "A tree of depth `D` can express interactions combining up to `D` features simultaneously.",
+    "explanation": "One branch step adds 1 feature condition.",
+    "hint": "`D` clauses max.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #13)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q13",
+    "question": "What visual clue inside a Depth-vs-Accuracy plot identifies Underfitting (`High Bias`)?",
+    "shortAnswer": "BOTH Training AND Validation accuracy sit low right near bottom left (`e.g. D=1`).",
+    "explanation": "Model lacks capacity even to match train signal.",
+    "hint": "Both curves low together.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #14)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q14",
+    "question": "What visual clue identifies the Optimal Sweet Spot Depth `D*`?",
+    "shortAnswer": "Where Validation accuracy peaks BEFORE Training accuracy pulls far ahead (`small gap, max val`).",
+    "explanation": "Check Topic 10 studio `d=3` marker!",
+    "hint": "Peak on validation curve.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #15)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q15",
+    "question": "Does `max_depth = 3` in `DecisionTreeClassifier` count Root Level as 0 or 1?",
+    "shortAnswer": "Root sits at `0`, making `max_depth = 3` permit up to `3` consecutive decision splits (`Leaves at Depth <= 3`)!",
+    "explanation": "Standard edge-counting semantics.",
+    "hint": "3 edges deep max.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #16)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q16",
+    "question": "In our Topic 10 Python lab (`10% noise AND-gate`), why did `max_depth = 2` beat `max_depth = 12` cleanly on Val Acc?",
+    "shortAnswer": "The true rule `(x0 >= 50 AND x1 >= 50)` needs EXACT depth `2`; depths `3..12` strictly chased the `10%` flipped noise!",
+    "explanation": "Matching true problem order stops memorization cleanly.",
+    "hint": "2 cuts match ground truth.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #17)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q17",
+    "question": "Can setting `max_depth` too deep cause Out-of-Memory issues on massive 2M-row datasets?",
+    "shortAnswer": "Yes—exponential `2^D` internal nodes store arrays cleanly; bounding `max_depth` saves huge RAM too!",
+    "explanation": "Caps model memory cleanly.",
+    "hint": "Node array grows with leaves.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #18)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q18",
+    "question": "Does Depth affect single-row CPU inference cost significantly between `d=3` and `d=10`?",
+    "shortAnswer": "Only `3` vs `10` float comparisons (microseconds either way); Memory cache & overfitting matter far more than inference CPU!",
+    "explanation": "Always blazingly fast at prediction.",
+    "hint": "Negligible comparison difference.",
+    "level": "Intermediate",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #19)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q19",
+    "question": "If you double training dataset size (`1,000 -> 2,000` noisy rows) without bounding depth, what happens to unconstrained depth?",
+    "shortAnswer": "Tree grows deeper still trying to carve pure pockets around 2x more noisy rows!",
+    "explanation": "Unbounded depth grows logarithmically/linearly with sample noise.",
+    "hint": "More noisy samples -> deeper memorizer.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #20)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q20",
+    "question": "Which method inspects realized maximum depth of a fitted scikit-learn tree?",
+    "shortAnswer": "`dt.get_depth()`.",
+    "explanation": "Verify actual complexity post-fit.",
+    "hint": "`get_depth()`.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #21)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q21",
+    "question": "Could a Decision Tree ever achieve higher Accuracy at Depth 2 than Depth 6 on clean unseen test data?",
+    "shortAnswer": "YES—frequently on noisy real-world tabular data! Overfit deep trees score much worse out-of-sample.",
+    "explanation": "Core reason we prune!",
+    "hint": "Simpler tree beats noisy memorizer.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #22)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Tree depth (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q22",
+    "question": "Why prefer `max_depth` tuning paired with `K-Fold Cross-Validation` rather than single train/val split?",
+    "shortAnswer": "K-Fold averages variance across K folds so single noisy validation points don't pick erratic depth spikes.",
+    "explanation": "Stable hyperparameter curve.",
+    "hint": "Smooth CV curve.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #23)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q23",
+    "question": "Compare `max_depth=4` vs `max_leaf_nodes=16`: do both cap maximum leaves at 16?",
+    "shortAnswer": "Yes (`2^4 = 16`), though `max_leaf_nodes=16` allows one rich branch to go Depth 6 while leaving simple branches at Depth 1!",
+    "explanation": "More flexible capacity allocation.",
+    "hint": "Balanced cap vs best-first asymmetry.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #24)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q24",
+    "question": "In `DecisionTreeRegressor`, what happens to jagged predicted step curves as Depth grows from 2 to 15?",
+    "shortAnswer": "Regression steps fit every jittery outlier point rigidly (`noisy sawtooth spike lines!`) instead of smoothing the underlying trend.",
+    "explanation": "Classic regression variance failure.",
+    "hint": "Chases every spike.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #25)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #26)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #27)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #28)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #29)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Tree depth: What is a critical conceptual principle of Tree depth (Concept #30)?",
-    "shortAnswer": "Essential principle of Tree depth covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Tree depth (Decision Tree Concept and Structure), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Tree depth operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Tree depth (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t10-q25",
+    "question": "Golden rule for choosing Tree Depth?",
+    "shortAnswer": "Sweep `max_depth` on Cross-Validation, pick the shallowest depth achieving peak validation performance!",
+    "explanation": "Occam's Razor for trees.",
+    "hint": "Minimum depth for max validation.",
+    "level": "Advanced",
+    "codeExample": "# Tree Depth"
   }
 ];
 

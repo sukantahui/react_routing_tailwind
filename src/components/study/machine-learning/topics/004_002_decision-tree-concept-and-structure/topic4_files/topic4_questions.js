@@ -1,279 +1,228 @@
-/**
- * Topic 4: Branch
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Branch: What is a critical conceptual principle of Branch (Concept #1)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
+    "id": "dt-t4-q1",
+    "question": "What is a Branch inside a Decision Tree?",
+    "shortAnswer": "A directional edge connecting a parent node to a child node matching a specific split condition outcome.",
+    "explanation": "Represents `True` / `False` or categorical value arrows.",
+    "hint": "Conditional arrow.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Branch: What is a critical conceptual principle of Branch (Concept #2)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
+    "id": "dt-t4-q2",
+    "question": "How many Branches originate from EVERY Internal Split Node in scikit-learn (`CART`)?",
+    "shortAnswer": "Strictly `2` binary branches (`<= threshold` Left vs `> threshold` Right).",
+    "explanation": "CART is always binary.",
+    "hint": "Left and Right.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Branch: What is a critical conceptual principle of Branch (Concept #3)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
+    "id": "dt-t4-q3",
+    "question": "State the Total Branch / Edge theorem for ANY tree of `V` nodes.",
+    "shortAnswer": "`Total Branches E = V - 1`.",
+    "explanation": "Root has 0 incoming edges; every other node has exactly 1.",
+    "hint": "Nodes minus 1.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Branch: What is a critical conceptual principle of Branch (Concept #4)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
+    "id": "dt-t4-q4",
+    "question": "What happens if an observation evaluates `False` on `<= t`?",
+    "shortAnswer": "It strictly evaluates `True` on `> t` and routes down the Right branch.",
+    "explanation": "Mutually exclusive & exhaustive partitioning.",
+    "hint": "Zero gaps.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Branch: What is a critical conceptual principle of Branch (Concept #5)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
+    "id": "dt-t4-q5",
+    "question": "Why avoid pairing `x < 50` and `x > 50` on manual branches?",
+    "shortAnswer": "Drops `x == 50` into a dead zone! Always pair `<=` with `>` or `<` with `>=`.",
+    "explanation": "Boundary safety.",
+    "hint": "Must cover exact equality.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Branch: What is a critical conceptual principle of Branch (Concept #6)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
+    "id": "dt-t4-q6",
+    "question": "Does Sample Count stay conserved across all outgoing branches of a parent node?",
+    "shortAnswer": "Yes (`n_parent == sum(n_children)` always in standard trees).",
+    "explanation": "Points are routed, never cloned or lost.",
+    "hint": "Partition conservation.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Branch: What is a critical conceptual principle of Branch (Concept #7)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
+    "id": "dt-t4-q7",
+    "question": "Compare binary branching (`CART`) vs multi-way branching (`ID3`) on a feature with 50 cities.",
+    "shortAnswer": "ID3 spawns 50 parallel branches instantly (`data starvation!`), whereas CART groups binary cuts cleanly.",
+    "explanation": "Avoids ultra-thin sample starvation.",
+    "hint": "2 vs 50 branches.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Branch: What is a critical conceptual principle of Branch (Concept #8)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
+    "id": "dt-t4-q8",
+    "question": "What does 'Pruning a Branch' mean visually?",
+    "shortAnswer": "Removing the sub-tree hanging beneath an Internal Node and replacing that node directly with a Leaf.",
+    "explanation": "Trims noisy complexity.",
+    "hint": "Cut off downward sub-branches.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Branch: What is a critical conceptual principle of Branch (Concept #9)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q9",
+    "question": "If a single path from Root to Leaf walks across `4` branches, what is that Leaf's depth?",
+    "shortAnswer": "`Depth = 4`.",
+    "explanation": "Edge count along the path equals depth.",
+    "hint": "Count steps.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Branch: What is a critical conceptual principle of Branch (Concept #10)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Branch (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q10",
+    "question": "Can two branches from DIFFERENT parts of the tree re-join downward at the same child node?",
+    "shortAnswer": "Never in a Tree! Re-joining forms a DAG (`Decision Diagram`), NOT a Decision Tree.",
+    "explanation": "Strict tree constraint: 1 parent per child.",
+    "hint": "Trees never merge back.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Branch: What is a critical conceptual principle of Branch (Concept #11)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q11",
+    "question": "What warns you visually when inspecting branches on `plot_tree` showing `[n_left = 998, n_right = 2]`?",
+    "shortAnswer": "Extreme outlier-chasing branch splitting off 2 isolated points—prune or raise `min_samples_leaf`!",
+    "explanation": "Imbalanced split smell.",
+    "hint": "2-sample tail branch.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Branch: What is a critical conceptual principle of Branch (Concept #12)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q12",
+    "question": "In Python `tree_`, which child branch receives values `x <= threshold`?",
+    "shortAnswer": "`children_left[node_id]` (`True` left by sklearn convention!).",
+    "explanation": "Consistent orientation in visualizations.",
+    "hint": "Left = True (<=).",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Branch: What is a critical conceptual principle of Branch (Concept #13)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q13",
+    "question": "Does a Leaf Node have any outgoing branches?",
+    "shortAnswer": "Zero—a Leaf terminates its branch path completely.",
+    "explanation": "Terminal end of line.",
+    "hint": "0 outgoing arrows.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Branch: What is a critical conceptual principle of Branch (Concept #14)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q14",
+    "question": "Can an `if / elif / else` cascade turn into equivalent binary branches?",
+    "shortAnswer": "Yes—any finite multi-way branch sequence converts cleanly into equivalent nested binary branches.",
+    "explanation": "Universal expressiveness of CART.",
+    "hint": "Binary expresses any finite split.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Branch: What is a critical conceptual principle of Branch (Concept #15)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q15",
+    "question": "What happens on `sklearn >=1.3` when an unseen observation contains `NaN` at a branch node?",
+    "shortAnswer": "Routes automatically down whichever branch (`left` or `right`) minimized training impurity best with NaNs!",
+    "explanation": "Missing-value aware branching.",
+    "hint": "Learned default edge.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Branch: What is a critical conceptual principle of Branch (Concept #16)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q16",
+    "question": "Why does each downward branch reduce remaining feature variance/ambiguity?",
+    "shortAnswer": "Filters data closer toward homogeneous targets (`shrinks uncertainty step by step`).",
+    "explanation": "Divide-and-conquer progression.",
+    "hint": "Smaller purer pockets.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Branch: What is a critical conceptual principle of Branch (Concept #17)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q17",
+    "question": "If you trace a branch path of `3` steps, how many `AND` clauses appear in the leaf's Decision Rule?",
+    "shortAnswer": "Exact `3` `AND` conditions (`1` per traversed branch!).",
+    "explanation": "1-to-1 rule correspondence.",
+    "hint": "1 edge = 1 clause.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Branch: What is a critical conceptual principle of Branch (Concept #18)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q18",
+    "question": "Wait: if you flip ALL `<=` to `>` signs and swap left/right pointers cleanly, does anything break?",
+    "shortAnswer": "Identical predictions—tree symmetry merely flips horizontally.",
+    "explanation": "Orientation invariant.",
+    "hint": "Mirror tree identical.",
+    "level": "Intermediate",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Branch: What is a critical conceptual principle of Branch (Concept #19)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q19",
+    "question": "Why are horizontal/vertical branch splits inefficient for tilted correlations (`Height` vs `Weight`)?",
+    "shortAnswer": "Needs many zig-zag alternating branches on `Height` then `Weight` to step along a diagonal line.",
+    "explanation": "Staircase artifact.",
+    "hint": "Orthogonal axis cuts.",
+    "level": "Advanced",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Branch: What is a critical conceptual principle of Branch (Concept #20)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q20",
+    "question": "What does branch thickness visually symbolize in `dtreeviz` / custom SVGs?",
+    "shortAnswer": "Proportional sample count (`n`) flowing down that edge—thick high-traffic paths vs thin niche tails!",
+    "explanation": "Instant diagnostic readability.",
+    "hint": "Edge weight = traffic.",
+    "level": "Advanced",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Branch: What is a critical conceptual principle of Branch (Concept #21)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q21",
+    "question": "Can a branch condition evaluate an equality test (`Feature == 1`) directly?",
+    "shortAnswer": "On `0/1` encoded flags, `Feature <= 0.5` (`False -> 1`) is mathematically identical to `Feature == 0` vs `== 1`!",
+    "explanation": "Binary cutoff handles booleans cleanly.",
+    "hint": "Threshold 0.5 separates 0/1.",
+    "level": "Advanced",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Branch: What is a critical conceptual principle of Branch (Concept #22)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Branch (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q22",
+    "question": "How many Branches does a single-split Decision Stump contain?",
+    "shortAnswer": "`2` branches (`1 Root -> 2 Leaves`, `V=3 -> E=2`).",
+    "explanation": "Simplest branched tree.",
+    "hint": "Left + Right.",
+    "level": "Advanced",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Branch: What is a critical conceptual principle of Branch (Concept #23)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Branch (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q23",
+    "question": "Does evaluating an unused branch waste inference CPU time on a single observation?",
+    "shortAnswer": "No—inference evaluates strictly ONE branch direction per node visited.",
+    "explanation": "Single-branch routing.",
+    "hint": "Follow 1 edge only.",
+    "level": "Advanced",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Branch: What is a critical conceptual principle of Branch (Concept #24)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Branch (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q24",
+    "question": "Verify quickly: Tree with 21 Nodes has how many Branches?",
+    "shortAnswer": "`20` Branches (`V - 1`).",
+    "explanation": "Applies to binary and multi-way trees identically!",
+    "hint": "Always `V - 1`.",
+    "level": "Advanced",
+    "codeExample": "# Decision Tree Branch"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Branch: What is a critical conceptual principle of Branch (Concept #25)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Branch (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Branch: What is a critical conceptual principle of Branch (Concept #26)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Branch (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Branch: What is a critical conceptual principle of Branch (Concept #27)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Branch (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Branch: What is a critical conceptual principle of Branch (Concept #28)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Branch (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Branch: What is a critical conceptual principle of Branch (Concept #29)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Branch (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Branch: What is a critical conceptual principle of Branch (Concept #30)?",
-    "shortAnswer": "Essential principle of Branch covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Branch (Decision Tree Concept and Structure), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Branch operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Branch (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t4-q25",
+    "question": "Takeaway summary of Decision Tree Branches?",
+    "shortAnswer": "Mutually exclusive directional edges conserving data flow downward until terminal leaves.",
+    "explanation": "Connective tissue of rules.",
+    "hint": "Zero-gap routing edges.",
+    "level": "Advanced",
+    "codeExample": "# Decision Tree Branch"
   }
 ];
 

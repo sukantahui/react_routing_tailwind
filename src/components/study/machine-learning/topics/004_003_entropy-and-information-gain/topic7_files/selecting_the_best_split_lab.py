@@ -1,77 +1,43 @@
-"""
-=============================================================================
-TOPIC 7: SELECTING THE BEST SPLIT
-Module: Entropy and Information Gain (Slug: 004_003_entropy-and-information-gain)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Selecting the best split.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+def entropy(y):
+    if len(y) == 0: return 0.0
+    _, c = np.unique(y, return_counts=True)
+    p = c / len(y)
+    p = p[p > 0]
+    return float(-np.sum(p * np.log2(p)))
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
-
-class Topic7LabEngine:
-    """
-    Simulation engine for Selecting the best split in Entropy and Information Gain.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Selecting the best split",
-            "module": "Entropy and Information Gain",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 7)")
-    print("SELECTING THE BEST SPLIT")
-    print("Module: Entropy and Information Gain")
-    print("=" * 80)
-    
-    lab = Topic7LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+def best_continuous_split(X, y, col_names):
+    h_parent = entropy(y)
+    candidates = []
+    for j, name in enumerate(col_names):
+        vals = np.sort(np.unique(X[:, j]))
+        best_col_ig, best_t = -1.0, None
+        for i in range(len(vals) - 1):
+            t = 0.5 * (vals[i] + vals[i + 1])
+            mask = X[:, j] <= t
+            w_h = (mask.sum() * entropy(y[mask]) + (~mask).sum() * entropy(y[~mask])) / len(y)
+            ig = h_parent - w_h
+            if ig > best_col_ig:
+                best_col_ig, best_t = ig, t
+        candidates.append((best_col_ig, name, best_t))
+        print(f"Column {name:14s} | Best Cutoff t* <= {best_t:6.1f} | Best IG = +{best_col_ig:.4f} bits")
+    winner = max(candidates, key=lambda x: x[0])
+    return winner
 
 if __name__ == "__main__":
-    run_laboratory()
+    # Mixed Scale Numeric Candidates: [Attendance%, MonthlyTuitionFees_INR, StudyHrs]
+    X = np.array([
+        [58, 2500, 1.5], [64, 3000, 2.0], [70, 2000, 3.0], [72, 2800, 1.8],
+        [77, 2200, 4.5], [81, 3500, 5.2], [85, 2400, 6.0], [90, 2900, 7.5]
+    ], dtype=float)
+    y = np.array([0, 0, 0, 0,  1, 1, 1, 1])
+
+    print("=" * 82)
+    print("TOPIC 7 LAB: TWO-STAGE BEST SPLIT ELECTION ACROSS CONTINUOUS FEATURES")
+    print("=" * 82)
+    print(f"Parent Entropy H(S) = {entropy(y):.4f} bits (4 PASS / 4 FAIL)\n")
+    best_ig, feat, thresh = best_continuous_split(X, y, ["Attendance%", "Fees_INR", "StudyHrs/wk"])
+    print(f"\n>>> ELECTED WINNER SPLIT: [{feat} <= {thresh:.2f}] (Gain = +{best_ig:.4f} bits!) <<<")
+    print("=" * 82)
+

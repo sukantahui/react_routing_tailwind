@@ -1,280 +1,227 @@
-/**
- * Topic 0: Building a decision tree model
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #1)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
+    "id": "dtp-t0-q1",
+    "question": "List the 5 core stages of building a production Decision Tree classifier.",
+    "shortAnswer": "Clean/strip keys -> Stratified Train/Test split -> Impute/One-Hot inside Pipeline -> Fit depth/leaf-constrained tree -> Evaluate unseen test + inspect rules.",
+    "explanation": "Structured leak-free ML discipline.",
+    "hint": "Clean -> Split -> Pipeline -> Constrain -> Audit.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #2)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
+    "id": "dtp-t0-q2",
+    "question": "Why skip `StandardScaler` when preparing pipelines strictly for Decision Trees?",
+    "shortAnswer": "CART thresholds are affine rank-invariant, AND unscaled units keep exported tree diagrams directly human-readable in ₹/Age/%!",
+    "explanation": "Zero math loss + huge readability gain.",
+    "hint": "Keep native readable units.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #3)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
+    "id": "dtp-t0-q3",
+    "question": "Why STILL wrap imputation & OneHotEncoder inside `sklearn.pipeline.Pipeline`?",
+    "shortAnswer": "Locks `SimpleImputer` medians & `OneHotEncoder` categories purely to `X_train`, stopping test-set leakage cleanly!",
+    "explanation": "Prevents mismatch bugs at production inference.",
+    "hint": "Consistent train-only statistics.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #4)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
+    "id": "dtp-t0-q4",
+    "question": "What breaks in `DecisionTreeClassifier` if `SimpleImputer` is omitted and `X_test` arrives with 1 `NaN` in older `sklearn < 1.3`?",
+    "shortAnswer": "Throws `ValueError: Input X contains NaN` cleanly crashing scoring APIs unless imputed or version `>=1.3` handles missing directions.",
+    "explanation": "Explicit imputation guarantees backwards compatibility & audit clarity.",
+    "hint": "Always guard `NaN`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #5)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
+    "id": "dtp-t0-q5",
+    "question": "Why pass `handle_unknown='ignore'` to `OneHotEncoder` inside a tree pipeline?",
+    "shortAnswer": "Ensures rare/new categorical strings unseen during training emit clean zero vectors instead of crashing production endpoints.",
+    "explanation": "Safe deployment against evolving categories.",
+    "hint": "Prevent unknown-category crash.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #6)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
+    "id": "dtp-t0-q6",
+    "question": "What makes default `DecisionTreeClassifier()` risky as a production baseline?",
+    "shortAnswer": "Defaults (`max_depth=None, min_samples_leaf=1`) grow pure memorized 1-row leaves overfitting noisy tabular datasets badly!",
+    "explanation": "Constrain complexity right from baseline #1.",
+    "hint": "Defaults grow unconstrained.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #7)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
+    "id": "dtp-t0-q7",
+    "question": "Why set `stratify=y` during `train_test_split`?",
+    "shortAnswer": "Preserves exact class balance ratios across Train & Test slices cleanly (`vital for 5%–15% minority outcomes`).",
+    "explanation": "Prevents skewed evaluation luck.",
+    "hint": "Balanced splits.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #8)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
+    "id": "dtp-t0-q8",
+    "question": "How should `random_state` be handled in tree experiments?",
+    "shortAnswer": "Pin integer `random_state=42` on BOTH `train_test_split` and `DecisionTreeClassifier` for deterministic CI & tie-breaks.",
+    "explanation": "Exact reproducible builds.",
+    "hint": "Pin every random seed.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #9)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q9",
+    "question": "When checking model health post-fit, which two structural getters immediately expose bloat?",
+    "shortAnswer": "`dt.get_depth()` and `dt.get_n_leaves()` (`checking N_train / get_n_leaves()`).",
+    "explanation": "Instant leaf-density audit.",
+    "hint": "Depth & leaf counts.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #10)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q10",
+    "question": "Why is `Feature Scaling` harmless if accidentally left inside a shared Pipeline comparing Logistic Regression vs Decision Tree?",
+    "shortAnswer": "Trees simply produce identical splits on z-scored columns (`only sacrificing intuitive unit text labels unless inverse-transformed!`).",
+    "explanation": "Functional harmlessness vs display loss.",
+    "hint": "Accuracy ties, readability drops.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #11)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q11",
+    "question": "How do we serialize a complete trained Tree Pipeline safely to disk?",
+    "shortAnswer": "Use `joblib.dump(pipe, 'model.joblib')` so encoders + tree travel together as one atomic file!",
+    "explanation": "Never save raw `dt` alone without its encoder.",
+    "hint": "Bundle whole Pipeline.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #12)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q12",
+    "question": "Can `DecisionTreeClassifier` train on text review paragraphs directly without preprocessing?",
+    "shortAnswer": "No—needs numeric transformation first (`TF-IDF` or domain length/keyword flags).",
+    "explanation": "Expects dense/sparse numeric matrices.",
+    "hint": "Vectorize text first.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #13)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q13",
+    "question": "How do `max_depth=4` and `ccp_alpha=0.01` behave together inside one Pipeline?",
+    "shortAnswer": "`max_depth=4` avoids slow deep branching while `ccp_alpha` trims noisy small bottom twigs below Depth 4.",
+    "explanation": "Combined pre + post regularization.",
+    "hint": "Coarse ceiling + fine trim.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #14)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q14",
+    "question": "Why check Baseline `DummyClassifier(strategy='most_frequent')` right beside your built tree?",
+    "shortAnswer": "Confirms the tree learned genuine predictive structure well above trivial constant-majority guessing!",
+    "explanation": "Sanity check on imbalanced targets.",
+    "hint": "Beat trivial majority.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #15)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q15",
+    "question": "Which module contains `DecisionTreeClassifier` and `plot_tree` in scikit-learn?",
+    "shortAnswer": "`sklearn.tree`.",
+    "explanation": "Import cleanly alongside `sklearn.pipeline.Pipeline`.",
+    "hint": "`from sklearn.tree import ...`.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #16)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q16",
+    "question": "Should `CustomerID`, `Timestamp`, or `InvoiceNo` stay inside `X` during model building?",
+    "shortAnswer": "Drop strictly beforehand—unique surrogate identifiers cause false memorization and noise splits.",
+    "explanation": "Strip administrative metadata.",
+    "hint": "Drop keys immediately.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #17)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q17",
+    "question": "What triggers a Data Leakage disaster right during Problem Framing before coding?",
+    "shortAnswer": "Accidentally including features collected AFTER the decision event (`e.g. LateFeeApplied` predicting `Default`!).",
+    "explanation": "Time-travel target leakage.",
+    "hint": "Predictors must precede event.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #18)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q18",
+    "question": "Notice: why do bank risk teams often train BOTH a shallow `DecisionTree (max_depth=3)` AND a `RandomForest` during evaluation?",
+    "shortAnswer": "Shallow tree delivers clear baseline rules & catches leaks; Random Forest benchmarks upper accuracy ceiling (`if gap stays <= 2%, ship crisp interpretable tree!`).",
+    "explanation": "Practical accuracy-vs-simplicity trade check.",
+    "hint": "Accuracy ceiling vs rule clarity.",
+    "level": "Intermediate",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #19)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q19",
+    "question": "What happens if an unseen test batch contains wrong column order when passed directly as raw NumPy array vs Pandas DataFrame?",
+    "shortAnswer": "Passing mismatched positional columns corrupts predictions silently (`feature names mismatch`); use `DataFrame` + named `ColumnTransformer` columns cleanly!",
+    "explanation": "Named column routing protects column shifts.",
+    "hint": "Route by column name.",
+    "level": "Advanced",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #20)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q20",
+    "question": "Why compute Confusion Matrix alongside raw Accuracy right after fitting?",
+    "shortAnswer": "Reveals asymmetric False Positives vs False Negatives (`crucial for loan defaults or disease missed cases`).",
+    "explanation": "Breakdown beats single scalar accuracy.",
+    "hint": "Inspect FP vs FN.",
+    "level": "Advanced",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #21)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q21",
+    "question": "Wait: how fast does `DecisionTreeClassifier.fit()` scale compared to `SVM(kernel='rbf')` on `100,000` tabular rows?",
+    "shortAnswer": "Dramatically faster! `O(d · N log N)` runs in ~0.5–2s vs `O(N^2..N^3)` RBF SVM taking minutes/hours.",
+    "explanation": "Tabular speed advantage.",
+    "hint": "Scales nearly linearly.",
+    "level": "Advanced",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #22)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q22",
+    "question": "Can you inspect `dt.classes_` after `.fit()` to verify exact probability column ordering?",
+    "shortAnswer": "YES—`dt.classes_` tells you explicitly whether column `1` of `predict_proba` represents `'PASS'` or `'FAIL'` (`alphabetical / sorted numeric order!`).",
+    "explanation": "Prevents inverting probabilities!",
+    "hint": "Check `.classes_` index.",
+    "level": "Advanced",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #23)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q23",
+    "question": "When tuning hyperparameters (`max_depth`, `min_samples_leaf`), which function automates leak-free K-Fold selection cleanly?",
+    "shortAnswer": "`GridSearchCV(pipe, param_grid={'clf__max_depth': [2,3,4,5]}, cv=5)`.",
+    "explanation": "Prefixes step name `clf__` inside Pipelines cleanly.",
+    "hint": "`GridSearchCV` + `Pipeline`.",
+    "level": "Advanced",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #24)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q24",
+    "question": "What sign on `Learning Curves` tells you gathering 5x more rows WON'T rescue an underfit `max_depth=1` stump?",
+    "shortAnswer": "Train & Validation errors converge flatly together at a low ceiling (`High Bias plateau`)—must raise tree depth or add richer features instead!",
+    "explanation": "More data helps variance, not bias.",
+    "hint": "Increase capacity for bias.",
+    "level": "Advanced",
+    "codeExample": "# Building Decision Tree Model"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #25)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #26)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #27)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #28)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #29)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Building a decision tree model: What is a critical conceptual principle of Building a decision tree model (Concept #30)?",
-    "shortAnswer": "Essential principle of Building a decision tree model covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Building a decision tree model (Decision Tree Model Building and Interpretation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Building a decision tree model operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Building a decision tree model (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dtp-t0-q25",
+    "question": "Summary of Building a Decision Tree Model?",
+    "shortAnswer": "Drop keys & leaks -> Split stratified -> Pipeline impute & encode -> Fit constrained CART -> Validate unseen metrics & inspect readable rules!",
+    "explanation": "Production-grade tree engineering.",
+    "hint": "Leak-free pipeline loop.",
+    "level": "Advanced",
+    "codeExample": "# Building Decision Tree Model"
   }
 ];
-
-export default questions;

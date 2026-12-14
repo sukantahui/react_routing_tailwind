@@ -1,77 +1,71 @@
-"""
-=============================================================================
-TOPIC 0: BUILDING A DECISION TREE MODEL
-Module: Decision Tree Model Building and Interpretation (Slug: 004_004-decision-tree-model-building-and-interpretation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
+import numpy as np
 
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Building a decision tree model.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
-=============================================================================
-"""
+# Topic 0: Complete Leak-Free Decision Tree Model Building Pipeline in Pure NumPy
+rng = np.random.default_rng(42)
+# Synthetic Credit Records: [CIBIL, Income_INR, Collateral(0/1), MissingIncomeNaNs]
+N = 60
+cibil = rng.integers(580, 820, size=N).astype(float)
+inc   = rng.integers(18000, 95000, size=N).astype(float)
+colat = rng.integers(0, 2, size=N).astype(float)
+# Realistic true rule + mild label noise
+y = (((cibil >= 695) & (inc >= 34000)) | ((cibil < 695) & (colat == 1))).astype(int)
+inc[[4, 19, 41]] = np.nan  # Inject realistic missing incomes!
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+X_raw = np.column_stack([cibil, inc, colat])
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Building a decision tree model in Decision Tree Model Building and Interpretation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
+# 1) Leak-Free Split BEFORE Computing Imputation Medians!
+idx = rng.permutation(N)
+tr_idx, te_idx = idx[:45], idx[45:]
+X_tr, y_tr = X_raw[tr_idx].copy(), y[tr_idx]
+X_te, y_te = X_raw[te_idx].copy(), y[te_idx]
 
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Building a decision tree model",
-            "module": "Decision Tree Model Building and Interpretation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
+# 2) Fit Median Imputer Strictly on X_train!
+tr_medians = np.nanmedian(X_tr, axis=0)
+for j in range(X_tr.shape[1]):
+    X_tr[np.isnan(X_tr[:, j]), j] = tr_medians[j]
+    X_te[np.isnan(X_te[:, j]), j] = tr_medians[j]  # Transform test with TRAIN median!
 
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("BUILDING A DECISION TREE MODEL")
-    print("Module: Decision Tree Model Building and Interpretation")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
+# 3) Fit Constrained CART (max_depth=3, min_samples_leaf=4)
+def gini(lbls):
+    if len(lbls) == 0: return 0.0
+    p = np.mean(lbls == 1)
+    return 1.0 - p**2 - (1 - p)**2
+
+def fit_tree(X, y_cur, d=0, max_d=3, min_leaf=4):
+    if len(np.unique(y_cur)) == 1 or d >= max_d or len(y_cur) < 2 * min_leaf:
+        p1 = float(np.mean(y_cur == 1))
+        return {"leaf": int(p1 >= 0.5), "prob": p1, "n": len(y_cur)}
+    pg, best = gini(y_cur), (0.0, None)
+    for j in range(X.shape[1]):
+        u = np.sort(np.unique(X[:, j]))
+        for i in range(len(u) - 1):
+            t = 0.5 * (u[i] + u[i+1])
+            m = X[:, j] <= t
+            if m.sum() < min_leaf or (~m).sum() < min_leaf:
+                continue
+            wg = (m.sum()*gini(y_cur[m]) + (~m).sum()*gini(y_cur[~m])) / len(y_cur)
+            if (pg - wg) > best[0]: best = (pg - wg, (j, t, m))
+    if best[1] is None:
+        return {"leaf": int(np.mean(y_cur) >= 0.5), "prob": float(np.mean(y_cur == 1)), "n": len(y_cur)}
+    j, t, m = best[1]
+    return {"j": j, "t": t, "l": fit_tree(X[m], y_cur[m], d+1, max_d, min_leaf), "r": fit_tree(X[~m], y_cur[~m], d+1, max_d, min_leaf)}
+
+def predict_batch(node, X):
+    out = []
+    for row in X:
+        cur = node
+        while "leaf" not in cur:
+            cur = cur["l"] if row[cur["j"]] <= cur["t"] else cur["r"]
+        out.append(cur["leaf"])
+    return np.array(out)
 
 if __name__ == "__main__":
-    run_laboratory()
+    model = fit_tree(X_tr, y_tr, max_d=3, min_leaf=4)
+    tr_acc = np.mean(predict_batch(model, X_tr) == y_tr)
+    te_acc = np.mean(predict_batch(model, X_te) == y_te)
+    print("=" * 82)
+    print("TOPIC 0 LAB: COMPLETE DECISION TREE MODEL BUILDING WORKFLOW (LEAK-FREE)")
+    print("=" * 82)
+    print(f"Train Median Imputer Fitted on Train Only: {tr_medians.round(1).tolist()}")
+    print(f"Train Set Accuracy (n={len(y_tr)}): {tr_acc*100:.1f}% | Unseen Test Accuracy (n={len(y_te)}): {te_acc*100:.1f}%")
+    print("=" * 82)

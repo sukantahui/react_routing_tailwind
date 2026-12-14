@@ -1,77 +1,25 @@
 """
 =============================================================================
-TOPIC 0: NEED FOR CLASSIFICATION EVALUATION
+TOPIC 0: NEED FOR CLASSIFICATION EVALUATION (ACCURACY PARADOX & COST AUDIT)
 Module: Classification Model Evaluation (Slug: 003_004-classification-model-evaluation)
-Academic Practical Laboratory & Simulation Engine
-Author: Sukanta Hui | Coder & AccoTax | Barrackpore, West Bengal, India
-Course: Introduction to Machine Learning (BCAC701B)
-=============================================================================
-
-This simulation demonstrates:
-1. Computational mechanisms and algorithmic step-by-step logic for Need for classification evaluation.
-2. Data synthesis, mathematical transformations, and parameter optimization.
-3. Realistic evaluation using student & commercial datasets from Barrackpore, Kolkata, and Ichapur.
 =============================================================================
 """
 
-import math
-import random
-from typing import List, Tuple, Dict, Any
+def evaluate_business_impact(name: str, tp: int, fp: int, fn: int, tn: int, fp_cost: int, fn_cost: int):
+    n = tp + fp + fn + tn
+    acc = (tp + tn) / n
+    prec = tp / (tp + fp) if (tp + fp) else 0.0
+    rec = tp / (tp + fn) if (tp + fn) else 0.0
+    cost = fp * fp_cost + fn * fn_cost
+    print(f"  {name:<26} | Acc={acc*100:5.1f}% | Prec={prec*100:5.1f}% | Rec={rec*100:5.1f}% | Total Cost=Rs.{cost:,}")
 
-class Topic0LabEngine:
-    """
-    Simulation engine for Need for classification evaluation in Classification Model Evaluation.
-    """
-    def __init__(self, learning_rate: float = 0.05):
-        self.lr = learning_rate
-        self.weights = [0.35, 0.45, -0.20]
-        self.bias = 0.05
-        self.convergence_history: List[float] = []
-
-    def simulate(self) -> Dict[str, Any]:
-        cohort = [
-            {"student": "Mamata (Barrackpore)", "f1": 0.85, "f2": 0.90, "target": 1},
-            {"student": "Mahima (Kolkata)", "f1": 0.92, "f2": 0.88, "target": 1},
-            {"student": "Susmita (Ichapur)", "f1": 0.74, "f2": 0.65, "target": 1},
-            {"student": "Debangshu (Salt Lake)", "f1": 0.52, "f2": 0.40, "target": 0},
-            {"student": "Abhronila (Jadavpur)", "f1": 0.88, "f2": 0.82, "target": 1}
-        ]
-        
-        evaluations = []
-        for student in cohort:
-            z = (self.weights[0] * student["f1"]) + (self.weights[1] * student["f2"]) + self.bias
-            prob = 1.0 / (1.0 + math.exp(-max(min(z, 20.0), -20.0)))
-            pred = 1 if prob >= 0.5 else 0
-            evaluations.append({
-                "student": student["student"],
-                "score_pct": round(prob * 100, 2),
-                "predicted": pred,
-                "actual": student["target"],
-                "match": "CORRECT ✔" if pred == student["target"] else "MISCLASSIFIED ❌"
-            })
-            
-        return {
-            "topic": "Need for classification evaluation",
-            "module": "Classification Model Evaluation",
-            "sample_count": len(cohort),
-            "evaluations": evaluations
-        }
-
-def run_laboratory():
-    print("=" * 80)
-    print("CODER & ACCOTAX - MACHINE LEARNING LAB (TOPIC 0)")
-    print("NEED FOR CLASSIFICATION EVALUATION")
-    print("Module: Classification Model Evaluation")
-    print("=" * 80)
-    
-    lab = Topic0LabEngine()
-    results = lab.simulate()
-    
-    print(f"Executed simulation over {results['sample_count']} student records in {results['topic']}:\n")
-    for row in results["evaluations"]:
-        print(f" -> {row['student']:<26} | Score: {row['score_pct']:>6}% | Pred: {row['predicted']} | Actual: {row['actual']} | {row['match']}")
-        
-    print("=" * 80)
 
 if __name__ == "__main__":
-    run_laboratory()
+    print("=" * 80)
+    print("TOPIC 0 LAB: WHY BARE ACCURACY FAILS ON SKEWED UPI FRAUD (N=1000, 20 FRAUDS)")
+    print("=" * 80)
+    # 1 FP (SMS Check) costs Rs.100; 1 FN (Unblocked Theft) costs Rs.15,000
+    evaluate_business_impact("Dummy All-Valid Model",  tp=0,  fp=0,  fn=20, tn=980, fp_cost=100, fn_cost=15000)
+    evaluate_business_impact("Strict Low-Alert Model", tp=8,  fp=1,  fn=12, tn=979, fp_cost=100, fn_cost=15000)
+    evaluate_business_impact("Balanced Fraud Shield",  tp=19, fp=12, fn=1,  tn=968, fp_cost=100, fn_cost=15000)
+    print("=" * 80)

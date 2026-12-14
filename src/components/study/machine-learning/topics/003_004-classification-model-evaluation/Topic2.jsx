@@ -1,299 +1,241 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic2_files/actual_and_predicted_classes_lab.py?raw";
 import noteText from "./topic2_files/topic2_note.txt?raw";
 import questions from "./topic2_files/topic2_questions.js";
 
-const Topic2 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 2
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Actual and predicted classes
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Actual and predicted classes within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Actual and predicted classes
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, actual and predicted classes establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Actual and predicted classes Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented actual and predicted classes models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed actual and predicted classes pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied actual and predicted classes algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered actual and predicted classes classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Actual and predicted classes
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Actual and predicted classes
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="actual_and_predicted_classes_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Actual and predicted classes — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Actual and predicted classes"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 2 Note"
-          downloadFileName="topic2_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Actual and predicted classes in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 2,
+  "title": "Actual and predicted classes",
+  "badgeCategory": "Ground Truth & Inference • Positive Class Convention, Probabilities & Cutoffs",
+  "heroSummary": "Every evaluation metric hinges cleanly on distinguishing Actual ground-truth reality (`y_true`) from a model's predicted decisions (`y_pred`)—including choosing which class represents 'Positive (1)', threshold tuning `τ`, and preserving `y_true` ordering.",
+  "kpis": [
+    {
+      "label": "Actual Class (y)",
+      "value": "Ground Truth Labels",
+      "sub": "Human / verified reality"
+    },
+    {
+      "label": "Predicted Class (ŷ)",
+      "value": "1 if p(x) ≥ τ else 0",
+      "sub": "Thresholded output"
+    },
+    {
+      "label": "Pos Label Role",
+      "value": "Event of Interest (1)",
+      "sub": "Fraud, Disease, Spam, Pass"
+    },
+    {
+      "label": "Threshold Default",
+      "value": "τ = 0.50",
+      "sub": "Often needs cost tuning"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Are Actual and Predicted Classes?",
+      "body": "Actual Class (`y_true`) represents objective verified ground truth (did the patient actually carry dengue? did the student actually pass?), whereas Predicted Class (`y_pred`) is the model's discrete label forecast generated from probabilities `p(x) >= τ` or argmax votes."
+    },
+    {
+      "heading": "Why Does Selecting Which Class Is 'Positive (1)' Matter?",
+      "body": "Precision, Recall, and F1 are NOT symmetric when you swap Positive (`1`) and Negative (`0`)! Calling 'Fraud=1' measures Fraud Precision/Recall; flipping 'Valid=1' computes completely different numbers. By convention, the rare/target event to detect is encoded `1` (`pos_label`)."
+    },
+    {
+      "heading": "How Do Continuous Probabilities Convert Into Predicted Classes?",
+      "body": "Models like Logistic Regression and Naive Bayes output continuous probabilities `p ∈ [0, 1]`. Calling `.predict()` simply applies a default threshold `τ = 0.50`, whereas `.predict_proba()[:, 1] >= τ` allows shifting `y_pred` dynamically without retraining."
+    },
+    {
+      "heading": "When Do Ground-Truth (`y_true`) Labels Themselves Need Auditing?",
+      "body": "Before blaming a model for poor metrics, verify Actual labels are free from annotation noise, delayed outcomes (e.g. a fraud chargeback takes 30 days to be labeled `1`), or string whitespace typos (`'Spam '` vs `'Spam'`)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "⛈️",
+      "title": "Weather Forecast vs Window Reality",
+      "text": "Actual Class is whether rain actually falls over Chandan Pukur tonight; Predicted Class is the morning app forecast icon. The Confusion Matrix matches forecast against sky!"
+    },
+    {
+      "icon": "🚨",
+      "title": "Positive Means Target Alarm—Not 'Emotionally Good'!",
+      "text": "Students get confused calling Cancer or Spam 'Positive'—remember 'Positive (1)' simply means the **Target Event Being Detected** (just like a 'COVID Positive' medical test!)."
+    },
+    {
+      "icon": "🎚️",
+      "title": "One Probability Stream, Many Predicted Outcomes",
+      "text": "Lowering the alarm dial τ from 0.80 down to 0.30 flips borderlines from Predicted `0` to Predicted `1` immediately—without changing a single Actual label!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Dimension",
+      "Actual Class (y_true)",
+      "Predicted Class (y_pred)"
+    ],
+    "rows": [
+      [
+        "Origin",
+        "Verified outcome / audit / lab test",
+        "Model decision boundary (`p >= τ`)"
+      ],
+      [
+        "Fixed Under Model Swap?",
+        "Yes — invariant across Logistic, KNN, NB",
+        "Changes per model and per threshold τ"
+      ],
+      [
+        "Role in `metrics(a, b)`",
+        "FIRST argument (`y_true`)",
+        "SECOND argument (`y_pred`)"
+      ],
+      [
+        "Common Bug",
+        "Delayed chargeback labels / noisy tags",
+        "Blinding accepting default `τ = 0.50` cutoff"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Ground Truth (`y_true`)",
+      "definition": "Objective reference labels verified outside the model being tested.",
+      "relevance": "Always passed as argument #1 to sklearn metric functions."
+    },
+    {
+      "term": "Positive Class (`pos_label=1`)",
+      "definition": "Target event class of primary detection interest (Disease, Fraud, Churn, Spam).",
+      "relevance": "Precision/Recall/F1 depend strictly on which class is designated Positive!"
+    },
+    {
+      "term": "Negative Class (`0`)",
+      "definition": "Baseline non-event background state (Healthy, Valid Transaction, Ham).",
+      "relevance": "Specificity measures detection rate of this baseline class."
+    },
+    {
+      "term": "Label Noise",
+      "definition": "Human mislabeling or delayed outcomes corrupting `y_true` ceiling accuracy.",
+      "relevance": "No classifier can cleanly beat irreducible label noise cleanly."
+    }
+  ],
+  "studioMode": "confusion",
+  "formulas": [
+    {
+      "name": "Hard Threshold Mapping",
+      "equation": "ŷ_i = 1  if  P(y=1 | x_i) ≥ τ   else  0",
+      "notes": "Sweeping τ ∈ (0, 1) traces both ROC and Precision-Recall trade-off curves."
+    },
+    {
+      "name": "Predicted vs Actual Agreement Rate",
+      "equation": "Accuracy = (1/N) Σ_{i=1..N} I(y_i == ŷ_i)",
+      "notes": "Indicator I equals 1 whenever Actual and Predicted classes agree."
+    },
+    {
+      "name": "Positive Label Alignment Check",
+      "equation": "Precision(pos=1) = P(y=1 | ŷ=1)   ≠   Precision(pos=0) = P(y=0 | ŷ=0)",
+      "notes": "Flipping which class is positive produces an entirely distinct score!"
+    },
+    {
+      "name": "Marginal Prediction Drift Check",
+      "equation": "Pred_Rate = (TP + FP) / N   vs   True_Prevalence = (TP + FN) / N",
+      "notes": "Comparing predicted vs actual base rates spots threshold calibration skew instantly."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Kolkata Bank Credit Card Desk",
+      "title": "30-Day Delayed Ground Truth Bias",
+      "detail": "Last week's swipes hadn't filed chargeback disputes yet, falsely tagging real thefts as Actual=`0` until an aging window (`>= 30 days`) cleaned `y_true`."
+    },
+    {
+      "location": "Barrackpore Coding Entrance Exam",
+      "title": "Wait — Positive Class Clarification!",
+      "detail": "Tuhina wondered why `precision_score(y_true, y_pred, pos_label='Pass')` differed from `pos_label='Fail'`; seeing `P(Actual=Pass|Pred=Pass)` vs `P(Actual=Fail|Pred=Fail)` cleared it permanently!"
+    },
+    {
+      "location": "Jadavpur Hospital Triage",
+      "title": "One Model, Three Threshold Cutoffs",
+      "detail": "Keep probabilities intact and emit Green (`p < 0.25`), Amber Review (`0.25–0.70`), and Red Immediate (`p >= 0.70`) predicted workflows."
+    },
+    {
+      "location": "Shyamnagar Ticket Triage",
+      "title": "Catching String Case Sensitivity Bugs",
+      "detail": "`'Urgent'` vs `'urgent'` silently added phantom classes until standardized cleanly via `.str.strip().str.lower()`."
+    }
+  ],
+  "pitfalls": [
+    "Thinking 'Positive Class' means 'good/healthy outcome'—in diagnostics, 'Disease Present' is Positive (`1`)!",
+    "Swapping `precision_score(y_pred, y_true)` instead of `(y_true, y_pred)`—silently returning Recall when asking for Precision!",
+    "Forgetting `pos_label='Spam'` when evaluating string labels (`y_true = ['Ham', 'Spam']`), triggering `ValueError` in sklearn.",
+    "Evaluating probability calibration shifts without keeping raw `predict_proba` separate from thresholded `y_pred`."
+  ],
+  "bestPractices": [
+    "Standardize integer `1` for the target/rare event of interest and `0` for background negative.",
+    "Store raw continuous probability scores `.predict_proba(X_test)[:, 1]` so you can evaluate ANY threshold τ instantly.",
+    "Inspect `pos_label` explicitly when calling `precision_score`, `recall_score`, and `f1_score` on string/multi-class targets.",
+    "Check predicted rate `(TP+FP)/N` alongside true positive rate `(TP+FN)/N` to verify balanced calibration."
+  ],
+  "hintPrompt": "Why does calling `precision_score(y_pred, y_true)` in Python NOT crash and instead silently print your model's RECALL?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "In a cancer detection task (`Healthy` vs `Malignant`), which label should normally be assigned Positive Class (`1`)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "`Malignant` (the clinical condition/anomaly being detected), even though it's medically bad news!"
+        },
+        {
+          "label": "B",
+          "text": "`Healthy` because healthy is positive emotionally"
+        },
+        {
+          "label": "C",
+          "text": "Either choice gives exact same Precision and Recall"
+        },
+        {
+          "label": "D",
+          "text": "Whichever class has larger training sample count"
+        }
+      ],
+      "correct": "A",
+      "explanation": "By universal convention, Positive (`1`) denotes the target anomaly/condition being screened."
+    },
+    {
+      "id": 2,
+      "scenario": "Lowering classification probability cutoff `τ` from `0.50` down to `0.25` causes which direct shift between `y_true` and `y_pred`?",
+      "options": [
+        {
+          "label": "A",
+          "text": "More instances get assigned `Predicted = 1` (TP and FP both stay steady or rise), while `Actual` counts stay identical"
+        },
+        {
+          "label": "B",
+          "text": "Actual positive labels inside `y_true` increase"
+        },
+        {
+          "label": "C",
+          "text": "Predicted Positives shrink"
+        },
+        {
+          "label": "D",
+          "text": "Model retrains automatically"
+        }
+      ],
+      "correct": "A",
+      "explanation": "`y_true` never changes; lowering `τ` strictly moves cases into the `Predicted = 1` column."
+    }
+  ],
+  "labFileName": "actual_and_predicted_classes_lab.py",
+  "teacherNote": "Clear up this confusion on Day 1 for Swadeep and Susmita: 'Positive' in ML evaluation means 'the target event our detector looks for' (Spam, Fraud, Disease)—never confuse it with 'pleasant outcome'!"
 };
 
-export default Topic2;
+export default function Topic2() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

@@ -1,280 +1,227 @@
-/**
- * Topic 0: Meaning of model validation
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
-const questions = [
+export const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #1)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
+    "id": "mv-t0-q1",
+    "question": "Define model validation in one crisp sentence.",
+    "shortAnswer": "Systematic evaluation of a trained model on genuinely unseen out-of-sample data to verify real predictive capability rather than training memorization.",
+    "explanation": "Guards against shipping illusory training fits.",
+    "hint": "Out-of-sample reality check.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #2)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
+    "id": "mv-t0-q2",
+    "question": "Why is 100% training accuracy NOT proof of a strong production model?",
+    "shortAnswer": "Any high-capacity learner (like k=1 KNN or unpruned trees) can memorize noisy training labels and fail badly on new unseen rows.",
+    "explanation": "Zero training error often marks heavy variance.",
+    "hint": "Memorization vs learning.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #3)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
+    "id": "mv-t0-q3",
+    "question": "State the strict role separation among Train, Validation, and Test splits.",
+    "shortAnswer": "Train learns weights/splits; Validation tunes hyperparameters & selects algorithms; Test delivers one unbiased final generalization estimate.",
+    "explanation": "Prevents test-set selection bias.",
+    "hint": "Fit / Tune / Final Exam.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #4)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
+    "id": "mv-t0-q4",
+    "question": "Why should feature scaling (`StandardScaler`) NEVER run on full `X` before `train_test_split`?",
+    "shortAnswer": "Global mean and std incorporate validation/test statistics into training normalization, creating preprocessing data leakage.",
+    "explanation": "Always fit inside training fold cleanly.",
+    "hint": "No future distribution leaks.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #5)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
+    "id": "mv-t0-q5",
+    "question": "What makes a `DummyClassifier` useful during initial model validation?",
+    "shortAnswer": "Confirms your model actually beats trivial majority-class guessing (critical on 95/5 imbalanced targets!).",
+    "explanation": "Establishes an honest minimum baseline floor.",
+    "hint": "Sanity floor check.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #6)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
+    "id": "mv-t0-q6",
+    "question": "How does model validation prevent target temporal leakage?",
+    "shortAnswer": "Rigorous validation checks reveal suspiciously perfect >99% accuracy traced to post-outcome columns, forcing chronological feature cleanup.",
+    "explanation": "Exposes too-good-to-be-true features early.",
+    "hint": "Suspicious perfection warns of leakage.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #7)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
+    "id": "mv-t0-q7",
+    "question": "What happens if you tune hyperparameters 30 times directly against `X_test` accuracy?",
+    "shortAnswer": "`X_test` turns into an overfitted validation set, adding optimistic selection bias that vanishes in production.",
+    "explanation": "Reserve Test solely for final un-tuned scoring.",
+    "hint": "Don't tune on Test.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #8)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
+    "id": "mv-t0-q8",
+    "question": "When is validation performed inside an ML software pipeline?",
+    "shortAnswer": "During development tuning (CV / Val), pre-release CI smoke gating, and post-deployment drift monitoring.",
+    "explanation": "Continuous safeguard across lifecycle.",
+    "hint": "Pre-launch & post-launch.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #9)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q9",
+    "question": "Why pin `random_state` cleanly in splitters during comparative validation?",
+    "shortAnswer": "Ensures Model A and Model B are judged on identical data partitions rather than split lottery luck.",
+    "explanation": "Apples-to-apples reproducible comparison.",
+    "hint": "Fair identical folds.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #10)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q10",
+    "question": "What does `stratify=y` accomplish inside `train_test_split`?",
+    "shortAnswer": "Keeps class proportions (`e.g. 12% positive`) nearly identical across train and test subsets.",
+    "explanation": "Avoids skewed variance from uneven splits.",
+    "hint": "Equal class balance.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #11)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q11",
+    "question": "Differentiate model parameters from hyperparameters during validation.",
+    "shortAnswer": "Parameters (weights, tree splits) fit inside `.fit()` on X_train; hyperparameters (depth, k, alpha) are chosen via validation metrics.",
+    "explanation": "Two optimization loops separated safely.",
+    "hint": "Train fits weights; Val picks knobs.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #12)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q12",
+    "question": "How does sample size affect single holdout validation reliability?",
+    "shortAnswer": "Small validation sets (`< 200` rows) produce noisy +/-5% swings—favoring K-Fold Cross-Validation instead.",
+    "explanation": "Standard error scales like 1/sqrt(n_val).",
+    "hint": "Small splits fluctuate heavily.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #13)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q13",
+    "question": "Why evaluate Confusion Matrix or F1 alongside raw Accuracy during validation?",
+    "shortAnswer": "Accuracy masks total failure on minority classes when labels are heavily skewed (`e.g. 98% negative`).",
+    "explanation": "Captures asymmetric False Positive / False Negative errors.",
+    "hint": "Check precision/recall balance.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #14)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q14",
+    "question": "What does `Validation Error << Training Error` usually signal in a clean experiment?",
+    "shortAnswer": "Either pure tiny random split luck on very small val sets OR subtle data leakage/broken shuffling contaminating validation!",
+    "explanation": "Rare anomalies deserve prompt audit.",
+    "hint": "Inspect for duplicate leakage!",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #15)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q15",
+    "question": "Why keep duplicate rows deduplicated BEFORE splitting Train and Validation?",
+    "shortAnswer": "Exact duplicates split across Train & Val behave like open-book test leaks, falsely boosting validation scores.",
+    "explanation": "Deduplicate identical records upfront.",
+    "hint": "No copy-paste across splits.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #16)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q16",
+    "question": "How does `k=1` Nearest Neighbor dramatically show why validation matters?",
+    "shortAnswer": "Scores 100% on training rows (every point is its own closest neighbor at distance 0) yet struggles badly if training noise exists.",
+    "explanation": "Classic pedagogical proof against train-only evaluation.",
+    "hint": "Distance-0 self-match.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #17)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q17",
+    "question": "Which scikit-learn abstraction chains imputation, scaling, and estimator inside cross-validation safely?",
+    "shortAnswer": "`sklearn.pipeline.Pipeline`.",
+    "explanation": "Guarantees fold-isolated preprocessing transforms cleanly.",
+    "hint": "`Pipeline` prevents fold leaks.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #18)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q18",
+    "question": "Can validation guarantee identical accuracy forever after deployment?",
+    "shortAnswer": "No—external data drift (concept/covariate shift) changes future distributions, requiring ongoing live monitoring.",
+    "explanation": "Static validation proves pre-launch readiness under stationary assumptions.",
+    "hint": "Watch for post-launch drift.",
+    "level": "Intermediate",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #19)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q19",
+    "question": "How should grouped entities (`e.g. 5 scans per patient`) be validated?",
+    "shortAnswer": "Split strictly by Group ID (`GroupKFold`) so all rows belonging to one patient sit either entirely in Train OR entirely in Val.",
+    "explanation": "Prevents identity leakage across splits.",
+    "hint": "Group-aware partitioning.",
+    "level": "Advanced",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #20)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q20",
+    "question": "How should chronological forecasting data be validated instead of random shuffling?",
+    "shortAnswer": "Chronological forward split (`train before cutoff date -> validate strictly after cutoff date`) via `TimeSeriesSplit`.",
+    "explanation": "Blocks predicting past from future leakage.",
+    "hint": "Respect arrow of time.",
+    "level": "Advanced",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #21)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q21",
+    "question": "Why inspect feature distributions across Train vs Test splits visually or statistically?",
+    "shortAnswer": "Verifies split randomness and guards against accidental seasonal skew (`e.g. all Q4 sales in Test`).",
+    "explanation": "Checks covariate consistency.",
+    "hint": "Verify train-test parity.",
+    "level": "Advanced",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #22)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q22",
+    "question": "What is nested cross-validation used for in rigorous model validation?",
+    "shortAnswer": "Outer loop estimates unbiased test performance while inner loop performs hyperparameter grid search cleanly without selection bias.",
+    "explanation": "Gold standard for small datasets needing tuning + test report.",
+    "hint": "Tuning inside evaluation.",
+    "level": "Advanced",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #23)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q23",
+    "question": "Why save exact train/val split indices or seed when publishing benchmark results?",
+    "shortAnswer": "Allows peer teams to reproduce metrics accurately and audit exact misclassified cases.",
+    "explanation": "Scientific reproducibility discipline.",
+    "hint": "Log exact seed & splits.",
+    "level": "Advanced",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #24)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q24",
+    "question": "What single sign in validation tells you MORE training rows WON'T rescue your model?",
+    "shortAnswer": "Both Training and Validation accuracy plateau equally low together (High Bias / Underfitting)—need richer features or higher capacity.",
+    "explanation": "Separates capacity shortage from variance.",
+    "hint": "More rows can't cure underfitting.",
+    "level": "Advanced",
+    "codeExample": "# Meaning of Model Validation"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #25)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #26)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #27)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #28)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #29)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Meaning of model validation: What is a critical conceptual principle of Meaning of model validation (Concept #30)?",
-    "shortAnswer": "Essential principle of Meaning of model validation covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Meaning of model validation (Model Validation), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Meaning of model validation operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Meaning of model validation (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "mv-t0-q25",
+    "question": "Summarize Model Validation in three action verbs.",
+    "shortAnswer": "Partition cleanly -> Tune safely -> Verify honestly.",
+    "explanation": "Core engineering workflow discipline.",
+    "hint": "Split -> Tune -> Audit.",
+    "level": "Advanced",
+    "codeExample": "# Meaning of Model Validation"
   }
 ];
-
-export default questions;

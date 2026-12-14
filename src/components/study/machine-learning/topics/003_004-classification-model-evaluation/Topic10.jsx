@@ -1,299 +1,251 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import ClsEvalTopicShell from "../../cls-eval/ClsEvalTopicShell";
 import labCode from "./topic10_files/f1_score_lab.py?raw";
 import noteText from "./topic10_files/topic10_note.txt?raw";
 import questions from "./topic10_files/topic10_questions.js";
 
-const Topic10 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Classification Model Evaluation • Topic 10
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            F1-score
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore F1-score within the comprehensive framework of Classification Model Evaluation. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: F1-score
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Classification Model Evaluation, f1-score establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive F1-score Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented f1-score models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed f1-score pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied f1-score algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered f1-score classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for F1-score
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for F1-score
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="f1_score_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="F1-score — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="F1-score"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 10 Note"
-          downloadFileName="topic10_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering F1-score in Classification Model Evaluation is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 10,
+  "title": "F1-score",
+  "badgeCategory": "Balanced Score • Harmonic Mean of Precision & Recall",
+  "heroSummary": "The F1-score combines Precision and Recall into a single metric via their Harmonic Mean (`2 · Precision · Recall / (Precision + Recall)`). Unlike ordinary arithmetic averaging, a Harmonic Mean punishes extreme imbalance harshly—forcing a classifier to perform well on BOTH Precision and Recall simultaneously.",
+  "kpis": [
+    {
+      "label": "F1 Formula",
+      "value": "2·P·R / (P + R)",
+      "sub": "Harmonic mean of P & R"
+    },
+    {
+      "label": "Counts Form",
+      "value": "2TP / (2TP + FP + FN)",
+      "sub": "Zero TN involvement!"
+    },
+    {
+      "label": "Dummy Prevention",
+      "value": "(1.0 + 0.02) -> F1 = 3.9%",
+      "sub": "AM was 51% fake high!"
+    },
+    {
+      "label": "General Family",
+      "value": "F_β = (1+β²)PR/(β²P+R)",
+      "sub": "F0.5 (Prec) | F1 | F2 (Rec)"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Is the F1-Score?",
+      "body": "F1-score is the **Harmonic Mean** of Precision and Recall (`2 / (1/P + 1/R) = 2·P·R / (P + R)`), sitting cleanly in `[0, 1]` and equaling `1.0` only when BOTH Precision and Recall reach perfection (`FP = 0` and `FN = 0`)."
+    },
+    {
+      "heading": "Why Use Harmonic Mean Instead of Simple Arithmetic Average `(P + R)/2`?",
+      "body": "Suppose a useless dummy predicts Everyone Positive on 2%-fraud data (`Precision = 0.02`, `Recall = 1.00`). Arithmetic Mean gives a deceiving **`51.0%`**! Harmonic Mean `2(0.02)(1.00)/1.02` plunges down to **`3.9%`**, instantly exposing the cheat!"
+    },
+    {
+      "heading": "How Does F1 Relate Directly to TP, FP & FN Counts (No Intermediate Divisions Needed)?",
+      "body": "Substitute `P = TP/(TP+FP)` and `R = TP/(TP+FN)` algebraically: `F1 = 2·TP / (2·TP + FP + FN)`. That shortcut computes F1 directly from a Confusion Matrix in ONE fraction with zero intermediate rounding error!"
+    },
+    {
+      "heading": "When Should You Pick Macro-F1 vs Weighted-F1 vs F-Beta?",
+      "body": "Use binary `F1` when Precision & Recall matter equally on imbalanced data. Use `Macro-F1` on multi-class tasks where rare minority classes must not be ignored (`weighted-F1` when prioritizing large traffic classes). Switch to `F0.5` or `F2` when FP vs FN costs diverge sharply."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🔗",
+      "title": "Chain Only as Strong as Its Weakest Link",
+      "text": "Arithmetic Mean lets 100% Recall disguise 2% Precision cleanly (51%). Harmonic Mean acts like electrical parallel resistors—pulled down tightly toward `min(Precision, Recall)`!"
+    },
+    {
+      "icon": "🚗",
+      "title": "Why Average Speed Across Equal Distance Uses Harmonic Mean!",
+      "text": "Drive 100 km/h out and crawl back 10 km/h: your average speed over equal distance is Harmonic Mean `18.2 km/h` (NOT `(100+10)/2 = 55 km/h`)! Same reason rates (`TP/Pred` vs `TP/Real` sharing numerator TP) blend harmonically!"
+    },
+    {
+      "icon": "🧮",
+      "title": "Direct Matrix Shortcut `2TP / (2TP + FP + FN)`",
+      "text": "Skip computing rounded decimals for P and R inside timed exams—plug integers straight into `2TP / (2TP + FP + FN)` cleanly!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Precision (P)",
+      "Recall (R)",
+      "Arithmetic Mean (P+R)/2",
+      "Harmonic F1 = 2PR/(P+R)",
+      "Insight"
+    ],
+    "rows": [
+      [
+        "100%",
+        "2% (Extreme shy model)",
+        "51.0% (Deceptive!)",
+        "3.9% (Exposes failure!)",
+        "Punishes collapsed Recall"
+      ],
+      [
+        "2% (Predict all Pos)",
+        "100%",
+        "51.0% (Deceptive!)",
+        "3.9% (Exposes failure!)",
+        "Punishes collapsed Precision"
+      ],
+      [
+        "80%",
+        "80%",
+        "80.0%",
+        "80.0% (Equal when P==R)",
+        "Harmonic == Arithmetic iff P == R"
+      ],
+      [
+        "90%",
+        "60%",
+        "75.0%",
+        "72.0% (<= AM always!)",
+        "Harmonic Mean <= Arithmetic Mean always!"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Harmonic Mean",
+      "definition": "Reciprocal of the average of reciprocals: `2 / (1/a + 1/b)`.",
+      "relevance": "Always `<=` Geometric Mean `<=` Arithmetic Mean (`AM >= GM >= HM`)."
+    },
+    {
+      "term": "Direct Matrix F1 Formula",
+      "definition": "`2·TP / (2·TP + FP + FN)` derived cleanly without dividing Precision/Recall separately.",
+      "relevance": "Fastest error-free hand calculation shortcut."
+    },
+    {
+      "term": "Macro vs Micro vs Weighted F1",
+      "definition": "Macro averages class F1s equally; Micro pools all global TP/FP/FN (`== Accuracy`); Weighted weights each class F1 by true row support.",
+      "relevance": "Required choice via `average=` in multi-class sklearn."
+    },
+    {
+      "term": "F_β Score",
+      "definition": "`(1 + β²)·P·R / (β²·P + R)` generalizing F1 (`β=1`) to Precision-focus (`β=0.5`) or Recall-focus (`β=2`).",
+      "relevance": "Connects F-measure directly to domain cost asymmetry."
+    }
+  ],
+  "studioMode": "metrics",
+  "formulas": [
+    {
+      "name": "Standard F1-Score (Rates Form)",
+      "equation": "F1 = 2 · (Precision · Recall) / (Precision + Recall) = 2 / (1/P + 1/R)",
+      "notes": "Defined as 0.0 cleanly whenever `Precision + Recall == 0`."
+    },
+    {
+      "name": "Direct Confusion-Matrix Shortcut",
+      "equation": "F1 = 2·TP / (2·TP + FP + FN) = TP / [ TP + 0.5·(FP + FN) ]",
+      "notes": "Shows clearly how F1 averages FP and FN errors equally while completely excluding TN!"
+    },
+    {
+      "name": "AM ≥ HM Inequality",
+      "equation": "(P + R) / 2  ≥  2·P·R / (P + R)   (with equality iff P == R)",
+      "notes": "F1 is ALWAYS strictly smaller than Arithmetic Mean whenever Precision and Recall diverge."
+    },
+    {
+      "name": "General F_β Formulation",
+      "equation": "F_β = (1 + β²) · Precision · Recall / (β² · Precision + Recall)",
+      "notes": "`β = 1` -> equal weight; `β = 2` -> Recall 2× weight; `β = 0.5` -> Precision 2× weight."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Barrackpore Tuition Evaluation Contest",
+      "title": "Why Tuhina Switched From Arithmetic Mean to F1",
+      "detail": "Student A submitted a trick predicting everyone Pass (`P=0.50, R=1.00`, AM=75%) while Student B built a real classifier (`P=0.72, R=0.72`, F1=72% vs A's F1=66.7%)—F1 ranked the real classifier #1 fairly!"
+    },
+    {
+      "location": "Kolkata NLP Multi-Class Review Audit",
+      "title": "Macro-F1 Exposes Neglected Rare Tag",
+      "detail": "Dataset had 85% `'Positive'`, 10% `'Neutral'`, 5% `'Refund'`. Weighted-F1 printed `0.87` hiding `0.00` F1 on `'Refund'`; Macro-F1 dropped straight to `0.58` alerting engineers!"
+    },
+    {
+      "location": "Jadavpur Automated Fact Checker",
+      "title": "Comparing Precision-Focused `F0.5` vs `F1`",
+      "detail": "Because false censorship hurt credibility more than missing mild rumors, optimizing `F0.5` tuned threshold τ upward cleanly."
+    },
+    {
+      "location": "Ichapur Fraud Pipeline",
+      "title": "Shortcut Exam Math Check",
+      "detail": "Given `TP=40, FP=10, FN=5`, plugging directly into `2(40)/(80+10+5) = 80/95 = 84.21%` eliminates decimal drift completely."
+    }
+  ],
+  "pitfalls": [
+    "Thinking `F1 = (Precision + Recall) / 2` (Arithmetic Mean!)—almost every beginner forgets Harmonic Mean!",
+    "Dividing by `2·TP + FP + FN` wrongly by writing `2TP / (TP + FP + FN)` (forgetting factor of 2 in denominator!).",
+    "Assuming `F1 = 0.85` tells you whether errors are mostly `FP` or `FN` (`(P=0.95, R=0.77)` and `(P=0.77, R=0.95)` share the exact same F1!).",
+    "Using `average='weighted'` on multi-class imbalanced data expecting minority protection—use `average='macro'` to protect rare classes!"
+  ],
+  "bestPractices": [
+    "Compute hand F1 via exact fraction `2·TP / (2·TP + FP + FN)` first, then double-check against `2PR/(P+R)`.",
+    "Never hide `(Precision, Recall)` behind F1 alone—always show all three (`Prec`, `Rec`, `F1`) side-by-side!",
+    "Use **Macro-F1** in multi-class classification when rare classes matter equally, **Weighted-F1** when prioritizing sample volume.",
+    "Pass `zero_division=0` inside `f1_score(..., zero_division=0)` inside CV / sweeps."
+  ],
+  "hintPrompt": "Spot the beautiful shortcut: why does `2·Precision·Recall / (Precision + Recall)` simplify algebraically to exact integer fraction `2·TP / (2·TP + FP + FN)`?",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "A model achieves `Precision = 1.00` (`100%`) and `Recall = 0.20` (`20%`). Compare its Arithmetic Mean vs Harmonic F1-Score.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Arithmetic Mean = 60.0%; Harmonic F1 = 2(1.0)(0.2)/(1.2) = 33.3% (harshly penalizes weak Recall!)"
+        },
+        {
+          "label": "B",
+          "text": "Both equal 60.0%"
+        },
+        {
+          "label": "C",
+          "text": "F1 = 44.7% (Geometric Mean)"
+        },
+        {
+          "label": "D",
+          "text": "F1 = 100.0%"
+        }
+      ],
+      "correct": "A",
+      "explanation": "Harmonic F1 plunges to `0.4 / 1.2 = 33.3%`, exposing the severe 20% Recall bottleneck."
+    },
+    {
+      "id": 2,
+      "scenario": "Given Confusion Matrix counts `TP = 30, FP = 10, FN = 20, TN = 140`, compute exact `F1-Score` using the count shortcut.",
+      "options": [
+        {
+          "label": "A",
+          "text": "2(30) / (2(30) + 10 + 20) = 60 / 90 = 66.7%"
+        },
+        {
+          "label": "B",
+          "text": "30 / (30 + 10 + 20) = 50.0%"
+        },
+        {
+          "label": "C",
+          "text": "(30 + 140) / 200 = 85.0%"
+        },
+        {
+          "label": "D",
+          "text": "60 / (60 + 140) = 30.0%"
+        }
+      ],
+      "correct": "A",
+      "explanation": "`2·TP / (2·TP + FP + FN) = 60 / 90 = 0.6667 (66.7%)`, verified identically via P=0.75, R=0.60!"
+    }
+  ],
+  "labFileName": "f1_score_lab.py",
+  "teacherNote": "Have Debangshu derive `F1 = 2TP / (2TP + FP + FN)` from `2PR/(P+R)` on the board once—once you see it, you'll never waste minutes rounding decimals before computing F1 on exams!"
 };
 
-export default Topic10;
+export default function Topic10() {
+  return (
+    <ClsEvalTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}

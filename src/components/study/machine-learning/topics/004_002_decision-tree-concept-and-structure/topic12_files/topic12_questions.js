@@ -1,279 +1,228 @@
-/**
- * Topic 12: Basic pruning concept
- * 30 Assessment Questions (Moderate to Expert)
- * Author: Sukanta Hui | Coder & AccoTax | Barrackpore
- */
-
 const questions = [
   {
-    "id": 1,
-    "question": "Question 1 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #1)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #1 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
+    "id": "dt-t12-q1",
+    "question": "What is the fundamental goal of Decision Tree Pruning?",
+    "shortAnswer": "Remove noisy/redundant branches (`trading tiny training impurity for better unseen generalization and simpler rules`).",
+    "explanation": "Reduces overfitting variance cleanly.",
+    "hint": "Simpler + better unseen.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q1)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 2,
-    "question": "Question 2 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #2)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #2 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
+    "id": "dt-t12-q2",
+    "question": "Contrast Pre-Pruning (`Early Stopping`) vs Post-Pruning (`Cost-Complexity`).",
+    "shortAnswer": "Pre-pruning halts growth mid-build via guards; Post-pruning grows a full tree FIRST and trims weak subtrees backward.",
+    "explanation": "Post-pruning avoids Horizon Effect blindness.",
+    "hint": "Stop early vs Grow then trim.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q2)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 3,
-    "question": "Question 3 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #3)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #3 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
+    "id": "dt-t12-q3",
+    "question": "Write the Cost-Complexity Pruning objective minimized for penalty `α >= 0`.",
+    "shortAnswer": "`R_α(T) = R(T) + α · |T|` (`Total weighted leaf impurity/error + alpha * leaf count`).",
+    "explanation": "Balances empirical fit vs complexity.",
+    "hint": "Error + alpha * Leaves.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q3)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 4,
-    "question": "Question 4 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #4)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #4 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
+    "id": "dt-t12-q4",
+    "question": "Compute exact critical `α_eff` if Node `t` has weighted error `0.15` and its `4`-leaf subtree has total weighted error `0.06`.",
+    "shortAnswer": "`(0.15 - 0.06) / (4 - 1) = 0.09 / 3 = 0.030`.",
+    "explanation": "Divides by net added leaves `|T_t| - 1`.",
+    "hint": "Gain divided by `leaves - 1`.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q4)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 5,
-    "question": "Question 5 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #5)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #5 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
+    "id": "dt-t12-q5",
+    "question": "As `ccp_alpha` increases cleanly from `0.0` upward, what happens to total pruned leaves `|T|`?",
+    "shortAnswer": "Monotonically **decreases** cleanly (`larger penalty trims more branches until collapsing to Root`).",
+    "explanation": "Nested subtree pruning sequence.",
+    "hint": "More penalty = smaller tree.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q5)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 6,
-    "question": "Question 6 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #6)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #6 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
+    "id": "dt-t12-q6",
+    "question": "Which subtree gets pruned FIRST as `ccp_alpha` rises slightly above `0`?",
+    "shortAnswer": "The Weakest Link—whichever internal subtree holds the **smallest** `α_eff`!",
+    "explanation": "Lowest impurity reduction per extra leaf.",
+    "hint": "Smallest benefit-per-leaf drops first.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q6)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 7,
-    "question": "Question 7 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #7)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #7 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
+    "id": "dt-t12-q7",
+    "question": "What scikit-learn method computes ALL exact threshold transition alphas automatically?",
+    "shortAnswer": "`dt.cost_complexity_pruning_path(X_train, y_train)` returning `{'ccp_alphas': ..., 'impurities': ...}`!",
+    "explanation": "Eliminates blind grid guessing.",
+    "hint": "Exact finite breakpoints.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q7)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 8,
-    "question": "Question 8 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #8)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #8 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
+    "id": "dt-t12-q8",
+    "question": "Why drop `ccp_alphas[-1]` (the very last maximum alpha) when training practical candidates?",
+    "shortAnswer": "The highest alpha collapses the ENTIRE tree down into a 1-node `Depth 0` Root predicting constant majority!",
+    "explanation": "Trivial degenerate root.",
+    "hint": "Last alpha = 1 leaf.",
     "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q8)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 9,
-    "question": "Question 9 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #9)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #9 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q9)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q9",
+    "question": "Explain Breiman's **1-Standard-Error (`1-SE`) Rule** cleanly for selecting pruned trees.",
+    "shortAnswer": "Pick the simplest/smallest tree whose CV score lies within `1 standard error` below the absolute CV peak.",
+    "explanation": "Favors crisp interpretability when accuracy differences reflect noise.",
+    "hint": "Simplest within 1-SE band.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 10,
-    "question": "Question 10 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #10)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #10 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Basic",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q10)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q10",
+    "question": "What is **Reduced-Error Pruning** cleanly?",
+    "shortAnswer": "Simplest post-pruner checking internal subtrees bottom-up on a held-out pruning validation set and collapsing any node if validation accuracy improves or stays tied.",
+    "explanation": "Fast conceptual method (`requires dedicated prune split`).",
+    "hint": "Prune if Val Acc doesn't drop.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 11,
-    "question": "Question 11 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #11)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #11 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q11)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q11",
+    "question": "Can Pruning EVER convert a Leaf Node into an Internal Node?",
+    "shortAnswer": "Never—pruning strictly collapses Internal Nodes downward into Leaves (`shrinking depth/leaves monotonically`).",
+    "explanation": "One-way complexity reduction.",
+    "hint": "Only shrinks tree.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 12,
-    "question": "Question 12 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #12)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #12 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q12)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q12",
+    "question": "Wait: if `ccp_alpha = 0.0` (sklearn default), how much cost-complexity post-pruning occurs?",
+    "shortAnswer": "**ZERO** post-pruning (`full unconstrained tree unless max_depth/min_samples set!`).",
+    "explanation": "Must pass positive `ccp_alpha > 0` to activate post-pruning.",
+    "hint": "Zero = off.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 13,
-    "question": "Question 13 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #13)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #13 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q13)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q13",
+    "question": "Why scale `R(t)` by `(N_t / N_train)` instead of using unweighted node Gini inside `ccp_alpha`?",
+    "shortAnswer": "Prevents trimming a vital high-traffic upper node (`N_t = 500`) ahead of an insignificant `2-sample` noise leaf (`N_t = 2`)!",
+    "explanation": "Weights nodes fairly by data population.",
+    "hint": "Traffic-weighted importance.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 14,
-    "question": "Question 14 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #14)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #14 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q14)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q14",
+    "question": "Does pruning improve or lower `Training Accuracy`?",
+    "shortAnswer": "Normally Training Accuracy drops slightly (`or stays tied`) while **Unseen Validation/Test Accuracy rises** cleanly!",
+    "explanation": "Trades tiny train memorization for generalization!",
+    "hint": "Train ↓ tiny, Val ↑.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 15,
-    "question": "Question 15 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #15)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #15 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q15)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q15",
+    "question": "In Random Forests, do practitioners aggressively prune individual trees via `ccp_alpha`?",
+    "shortAnswer": "Rarely! Forests usually benefit from unpruned deep diversity (`variance gets averaged across 100–500 trees`), whereas **standalone single trees** REQUIRE pruning!",
+    "explanation": "Single tree vs Ensemble difference.",
+    "hint": "Standalone trees need tight pruning.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 16,
-    "question": "Question 16 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #16)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #16 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q16)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q16",
+    "question": "Can negative `ccp_alpha` be passed cleanly into `sklearn`?",
+    "shortAnswer": "Raises `InvalidParameterError`—complexity tax `alpha` must be `>= 0.0`.",
+    "explanation": "Negative penalty would reward bloating.",
+    "hint": "Must be non-negative.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 17,
-    "question": "Question 17 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #17)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #17 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q17)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q17",
+    "question": "What happens if TWO sibling leaves below an Internal Node both predict the EXACT SAME majority class (`e.g. PASS` vs `PASS`), evaluated under Reduced-Error Validation accuracy?",
+    "shortAnswer": "Reduced-Error Pruning collapses them cleanly (`0` val error difference -> smaller cleaner rule!), whereas Gini `ccp_alpha` waits until `α >= α_eff`!",
+    "explanation": "Distinguishes classification error vs Gini softness!",
+    "hint": "Pure error ties on identical vote.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 18,
-    "question": "Question 18 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #18)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #18 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q18)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q18",
+    "question": "When is **Pre-Pruning** preferred over **Post-Pruning** practically?",
+    "shortAnswer": "Huge 10-million-row datasets where growing an unbounded tree first burns unacceptable RAM and CPU time!",
+    "explanation": "Runtime efficiency constraint.",
+    "hint": "Avoid full tree memory explosion.",
+    "level": "Intermediate",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 19,
-    "question": "Question 19 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #19)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #19 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q19)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q19",
+    "question": "How do `max_depth=6` + `ccp_alpha=0.01` combine productively?",
+    "shortAnswer": "`max_depth=6` prevents deep memory blowup while `ccp_alpha` cleanly removes remaining noisy twigs under Depth 6.",
+    "explanation": "Best of both worlds cleanly.",
+    "hint": "Hybrid regularization.",
+    "level": "Advanced",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 20,
-    "question": "Question 20 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #20)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #20 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q20)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q20",
+    "question": "Look at `dt.cost_complexity_pruning_path`: does `impurities` increase or decrease as `ccp_alphas` increases?",
+    "shortAnswer": "**Increases** monotonically (`fewer leaves -> higher remaining weighted impurity R(T) up to Root impurity`).",
+    "explanation": "Simpler tree = higher training impurity.",
+    "hint": "Tradeoff curve.",
+    "level": "Advanced",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 21,
-    "question": "Question 21 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #21)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #21 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q21)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q21",
+    "question": "Why audit rule tables BEFORE vs AFTER pruning (`e.g. 29 rules -> 6 rules`)?",
+    "shortAnswer": "Confirms domain stakeholders get readable human rules alongside improved generalization!",
+    "explanation": "Dual gain: clarity + accuracy.",
+    "hint": "Check compact final rule count.",
+    "level": "Advanced",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 22,
-    "question": "Question 22 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #22)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #22 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Moderate",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q22)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q22",
+    "question": "Does cost-complexity pruning work identically for `DecisionTreeRegressor` (`minimizing MSE`)?",
+    "shortAnswer": "Yes! Replaces Gini `R(t)` cleanly with weighted node MSE `(N_t / N) * MSE(t)`.",
+    "explanation": "Unified CART framework.",
+    "hint": "Works for both Class & Regr.",
+    "level": "Advanced",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 23,
-    "question": "Question 23 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #23)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #23 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q23)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q23",
+    "question": "How does XGBoost/LightGBM parameter `gamma` (`min_split_loss`) relate conceptually to `ccp_alpha`?",
+    "shortAnswer": "Exact additive boosting analog—requires minimum loss reduction `gamma` per added leaf split (`penalizing T` identically!).",
+    "explanation": "Same regularization philosophy in GBDT.",
+    "hint": "Minimum gain per leaf.",
+    "level": "Advanced",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 24,
-    "question": "Question 24 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #24)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #24 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q24)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q24",
+    "question": "If a validation curve across `ccp_alphas` stays completely flat up to `alpha = 0.012`, should you pick `0.0` or `0.012`?",
+    "shortAnswer": "Pick `0.012` (`simpler pruned tree at identical unseen accuracy wins by Occam's Razor!`).",
+    "explanation": "Fewer noisy rules with zero accuracy loss.",
+    "hint": "Prefer simpler on ties.",
+    "level": "Advanced",
+    "codeExample": "# Basic Pruning Concept"
   },
   {
-    "id": 25,
-    "question": "Question 25 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #25)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #25 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q25)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 26,
-    "question": "Question 26 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #26)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #26 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q26)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 27,
-    "question": "Question 27 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #27)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #27 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q27)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 28,
-    "question": "Question 28 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #28)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #28 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q28)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 29,
-    "question": "Question 29 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #29)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #29 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q29)\nmodel = LinearRegression().fit(X_train, y_train)"
-  },
-  {
-    "id": 30,
-    "question": "Question 30 on Basic pruning concept: What is a critical conceptual principle of Basic pruning concept (Concept #30)?",
-    "shortAnswer": "Essential principle of Basic pruning concept covering mathematical representation, loss minimization, and generalization.",
-    "explanation": "In the study of Basic pruning concept (Decision Tree Concept and Structure), understanding concept #30 ensures accurate model calibration, avoiding overfitting and data leakage while optimizing performance over empirical datasets.",
-    "hint": "Recall how Basic pruning concept operates on feature representations and updates model parameters.",
-    "level": "Expert",
-    "codeExample": "# Conceptual Verification for Basic pruning concept (Q30)\nmodel = LinearRegression().fit(X_train, y_train)"
+    "id": "dt-t12-q25",
+    "question": "One-line takeaway on Basic Pruning?",
+    "shortAnswer": "Trim weak subtrees via Pre-Pruning (`depth/leaf caps`) or Cost-Complexity Post-Pruning (`ccp_alpha`) to crush variance cleanly!",
+    "explanation": "Essential single-tree hygiene.",
+    "hint": "Trim noise, keep signal.",
+    "level": "Advanced",
+    "codeExample": "# Basic Pruning Concept"
   }
 ];
 

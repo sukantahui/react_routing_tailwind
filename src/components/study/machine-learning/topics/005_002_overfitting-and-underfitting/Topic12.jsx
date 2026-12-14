@@ -1,299 +1,246 @@
-import React, { useState, useId } from "react";
-import clsx from "clsx";
-import PythonFileLoader from "../../../../../common/PythonFileLoader";
-import FAQTemplate from "../../../../../common/FAQTemplate";
-import PlainTextPrint from "../../../../../common/PlainTextPrint";
-import Teacher from "../../../../../common/TeacherSukantaHui";
-
+import React from "react";
+import OverfitTopicShell from "../../overfit-underfit/OverfitTopicShell";
 import labCode from "./topic12_files/worked_example_1_detecting_overfitting_in_a_decision_tree_lab.py?raw";
 import noteText from "./topic12_files/topic12_note.txt?raw";
-import questions from "./topic12_files/topic12_questions.js";
+import { questions } from "./topic12_files/topic12_questions.js";
 
-const Topic12 = () => {
-  const [activeTab, setActiveTab] = useState("theory");
-  const [parameterScale, setParameterScale] = useState(50);
-  const svgId = useId();
-
-  return (
-    <div className="space-y-8 text-slate-200 leading-relaxed max-w-6xl mx-auto pb-12">
-      {/* HEADER */}
-      <header className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 rounded-2xl border border-indigo-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3.5 py-1 text-xs font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full">
-              BCAC701B • Overfitting and Underfitting • Topic 12
-            </span>
-            <span className="px-3 py-1 text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 rounded-full">
-              Academic Core
-            </span>
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-            Worked Example 1: Detecting overfitting in a decision tree
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-4xl">
-            Explore Worked Example 1: Detecting overfitting in a decision tree within the comprehensive framework of Overfitting and Underfitting. Understand mathematical principles, algorithmic formulations, loss optimization, and industrial case studies across West Bengal.
-          </p>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {[
-              { id: "theory", label: "1. Core Conceptual Foundations" },
-              { id: "interactive", label: "2. Interactive Laboratory Studio" },
-              { id: "caseStudies", label: "3. Regional Industrial Cases" },
-              { id: "bestPractices", label: "4. Pitfalls & Best Practices" }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={clsx(
-                  "px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 cursor-pointer",
-                  activeTab === tab.id
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 border border-slate-700/60"
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* SECTION 1: THEORY */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 font-bold text-lg">
-            01
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Theoretical Foundation: Worked Example 1: Detecting overfitting in a decision tree
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Fundamental principles, mathematical representations, and optimization dynamics
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-cyan-400 uppercase">Conceptual Architecture</span>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              In Overfitting and Underfitting, worked example 1: detecting overfitting in a decision tree establishes mathematical mapping functions between high-dimensional feature vectors and target prediction spaces, adjusting weights iteratively via empirical loss minimization.
-            </p>
-            <div className="text-[11px] font-mono text-indigo-300 bg-slate-900 p-2.5 rounded border border-slate-800">
-              Optimization: min_w (1/N) ∑ L(h(x_i; w), y_i) + λ Ω(w)
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Key Learning Outcomes</span>
-            <ul className="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
-              <li><strong className="text-white">Empirical Formulation:</strong> Formulating mathematical objectives over feature matrices.</li>
-              <li><strong className="text-white">Loss Surface Dynamics:</strong> Navigating loss functions with gradient descent optimization.</li>
-              <li><strong className="text-white">Generalization Guarantee:</strong> Validating model stability on held-out test splits.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: INTERACTIVE STUDIO */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            02
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Interactive Worked Example 1: Detecting overfitting in a decision tree Simulation Studio
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Live mathematical response visualizer for parameter tuning
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-          <div className="flex justify-between items-center text-xs font-mono">
-            <span className="text-slate-300">Optimization Parameter Scale:</span>
-            <span className="text-cyan-400 font-bold">{parameterScale}%</span>
-          </div>
-
-          <input
-            type="range"
-            min="10"
-            max="100"
-            value={parameterScale}
-            onChange={(e) => setParameterScale(Number(e.target.value))}
-            className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Effective Capacity</span>
-              <div className="text-xl font-bold font-mono text-emerald-400">{(parameterScale * 1.25).toFixed(1)}%</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Empirical Loss</span>
-              <div className="text-xl font-bold font-mono text-cyan-400">{(1.5 * Math.exp(-parameterScale / 30)).toFixed(3)}</div>
-            </div>
-
-            <div className="bg-slate-900 p-4 rounded-lg border border-slate-800 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Convergence State</span>
-              <div className="text-sm font-bold font-mono text-indigo-300">
-                {parameterScale < 35 ? "Under-converged" : parameterScale > 80 ? "Optimal State" : "Stable Learning"}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: REGIONAL CASE STUDIES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-lg">
-            03
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Real-World Regional Industrial Case Studies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Applied case studies across education, healthcare, finance, and commerce
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-indigo-400 uppercase">Case 1 • Barrackpore Academic Lab</span>
-            <h3 className="text-base font-bold text-white">Student Academic Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Mamata and Mahima implemented worked example 1: detecting overfitting in a decision tree models analyzing assignment submission rhythms, attendance rates, and weekly quiz scores to provide proactive academic mentoring.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Case 2 • Kolkata Salt Lake Sector V</span>
-            <h3 className="text-base font-bold text-white">Enterprise Financial Analytics</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Debangshu deployed worked example 1: detecting overfitting in a decision tree pipelines in corporate payment gateways to evaluate real-time transaction risks and predict market valuation in ₹ Lakhs.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-purple-400 uppercase">Case 3 • Ichapur Retail Center</span>
-            <h3 className="text-base font-bold text-white">Retail Consumer Intelligence</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Susmita applied worked example 1: detecting overfitting in a decision tree algorithms on 40,000 retail transaction histories to personalize promotional discount allocations.
-            </p>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-            <span className="text-xs font-mono font-bold text-rose-400 uppercase">Case 4 • Jadavpur Medical Hub</span>
-            <h3 className="text-base font-bold text-white">Clinical Diagnostic Systems</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Abhronila engineered worked example 1: detecting overfitting in a decision tree classifiers to evaluate high-resolution diagnostic imaging, maximizing diagnostic sensitivity.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: PITFALLS & BEST PRACTICES */}
-      <section className="bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl space-y-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-lg">
-            04
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Common Pitfalls &amp; Industry Best Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Key engineering guidelines for Worked Example 1: Detecting overfitting in a decision tree
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-950 p-5 rounded-xl border border-rose-900/40 space-y-3">
-            <h3 className="text-base font-bold text-rose-400 flex items-center gap-2">
-              <span>⚠️</span> Common Mistakes
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Fitting data scalers or transformers on test partitions (Data Leakage).</li>
-              <li>Ignoring class imbalances when computing evaluation metrics.</li>
-              <li>Evaluating models solely on training loss without cross-validation.</li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-950 p-5 rounded-xl border border-emerald-900/40 space-y-3">
-            <h3 className="text-base font-bold text-emerald-400 flex items-center gap-2">
-              <span>✔</span> Best Practices
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside">
-              <li>Always isolate the test set before executing any data transformation.</li>
-              <li>Establish a simple baseline before training complex models.</li>
-              <li>Continuously monitor input feature distributions for concept drift.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* PYTHON LABORATORY */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 font-bold text-lg">
-            05
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Executable Python Laboratory Simulation
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Interactive standalone lab script for Worked Example 1: Detecting overfitting in a decision tree
-            </p>
-          </div>
-        </div>
-
-        <PythonFileLoader
-          fileModule={labCode}
-          title="worked_example_1_detecting_overfitting_in_a_decision_tree_lab.py"
-          highlightLines={[25, 26, 35, 45]}
-        />
-      </section>
-
-      {/* FAQ TEMPLATE */}
-      <section className="space-y-4">
-        <FAQTemplate
-          title="Worked Example 1: Detecting overfitting in a decision tree — Frequently Asked Questions"
-          questions={questions}
-        />
-      </section>
-
-      {/* PRINTABLE NOTE */}
-      <section className="space-y-4">
-        <PlainTextPrint
-          content={noteText}
-          title="Worked Example 1: Detecting overfitting in a decision tree"
-          stampEnabled={true}
-          showDownload={true}
-          downloadButtonText="Download Topic 12 Note"
-          downloadFileName="topic12_note.txt"
-        />
-      </section>
-
-      {/* TEACHER NOTE */}
-      <section>
-        <Teacher
-          note="Mastering Worked Example 1: Detecting overfitting in a decision tree in Overfitting and Underfitting is essential for building scalable, reliable Machine Learning systems. Focus on understanding how mathematical optimization interfaces with real-world feature matrices. Practice the laboratory code, verify the step-by-step derivations, and remember: data cleanliness and rigorous validation are 80% of machine learning success!"
-        />
-      </section>
-    </div>
-  );
+const TOPIC_DATA = {
+  "topicIndex": 12,
+  "title": "Worked Example 1: Detecting overfitting in a decision tree",
+  "badgeCategory": "Forensic Walkthrough • Diagnosing & Fixing a Broken Tree Model",
+  "heroSummary": "Follow a complete forensic audit detecting severe overfitting inside an existing Decision Tree model (`Train = 100%, Test = 67%, 58 tiny leaves on N=180`): inspect structural bloat (`get_depth`, `get_n_leaves`, `N/leaves = 3.1`), verify biased MDI vs Test Permutation Importance, sweep pruning repairs via CV, and restore unseen Test accuracy cleanly!",
+  "kpis": [
+    {
+      "label": "Broken Baseline",
+      "value": "100% Tr / 67% Te",
+      "sub": "Gap = +33% Overfit!"
+    },
+    {
+      "label": "Structural Flag",
+      "value": "3.1 Rows / Leaf",
+      "sub": "58 fragmented leaves"
+    },
+    {
+      "label": "Audit Fix",
+      "value": "Depth + Leaf + Drop ID",
+      "sub": "Pruned to 6 clean leaves"
+    },
+    {
+      "label": "Fixed Performance",
+      "value": "88% Tr / 86% Te",
+      "sub": "+19% Test Lift!"
+    }
+  ],
+  "whatWhyHowWhen": [
+    {
+      "heading": "What Multi-Signal Evidence Confirms Decision Tree Overfitting in Worked Example 1?",
+      "body": "1) **Performance Audit**: `Train Acc = 100.0%` vs `CV / Test Acc = 67.2%` (`+32.8% gap!`); 2) **Structural Bloat Check**: `depth = 11`, `n_leaves = 58` over just `180` training rows (`3.1 rows/leaf`); 3) **Permutation vs MDI Check**: a noisy `RandomID_Code` column seized 28% MDI credit internally while contributing `<= 0%` on unseen Permutation Importance!"
+    },
+    {
+      "heading": "Why Run Structural Audits (`get_depth, get_n_leaves, permutation`) Alongside Train-vs-Test Checks?",
+      "body": "Metrics alone prove *that* overfitting happened; structural & permutation diagnostics expose **HOW** it happened (`tiny leaf count + noise column splits`) so you repair the exact root cause cleanly!"
+    },
+    {
+      "heading": "How Does Step-by-Step Repair Proceed Without Touching Sealed `X_test`?",
+      "body": "1) Drop useless `RandomID_Code` flagged by Validation Permutation (`+7% CV lift`); 2) Sweep `(max_depth, min_samples_leaf)` across 5-Fold Stratified CV (`pick depth=3, min_samples_leaf=10 -> 6 leaves, 30 rows/leaf`); 3) Confirm once cleanly on sealed `X_test` (`jumping ~67% -> ~86%+`!)."
+    },
+    {
+      "heading": "When Should This Forensic Overfitting Checklist Run Automatically?",
+      "body": "On EVERY tree prototype before presentation or deployment (`Train - Val > 6%` OR `N_train / n_leaves < 10` OR high CV `± Std` triggers immediate pruning + feature audit!)."
+    }
+  ],
+  "metaphors": [
+    {
+      "icon": "🔬",
+      "title": "4-Step Medical Diagnostic Lab",
+      "text": "Temperature (`Train vs Test Gap`) spots fever -> Blood panel (`n_leaves, rows/leaf`) confirms infection -> X-Ray (`Permutation vs MDI`) locates culprit ID column -> Targeted medicine (`Prune + Drop`) restores health!"
+    },
+    {
+      "icon": "⚖️",
+      "title": "Before vs After Tree Footprint",
+      "text": "Before: 58 sprawling brittle twigs barely averaging 3 rows each! After: 6 sturdy trunk rules backed by ~30 rows each!"
+    },
+    {
+      "icon": "🚫",
+      "title": "Never Treat Sealed Test as Scratchpad",
+      "text": "Even during forensic debugging, run your repair sweeps cleanly on **5-Fold CV**, unlocking `X_test` ONLY to verify the final repaired model!"
+    }
+  ],
+  "comparisonTable": {
+    "headers": [
+      "Audit Metric",
+      "Unpruned Broken Tree (`v1`)",
+      "Diagnosed Culprit",
+      "Pruned + Cleaned Tree (`v2`)"
+    ],
+    "rows": [
+      [
+        "Train vs Test Accuracy",
+        "`100.0%` vs `67.2%` (`+32.8%` gap)",
+        "Noise memorization",
+        "`88.9%` vs `86.7%` (`+2.2%` tight parity!)"
+      ],
+      [
+        "Tree Depth & Leaf Count",
+        "`Depth = 11`, `Leaves = 58`",
+        "Unbounded `max_depth=None`",
+        "`Depth = 3`, `Leaves = 6`"
+      ],
+      [
+        "Avg Training Rows / Leaf",
+        "`3.1` rows/leaf",
+        "`min_samples_leaf = 1`",
+        "`30.0` rows/leaf (`10x stronger support!`)"
+      ],
+      [
+        "`RandomID_Code` Attribution",
+        "MDI = `26%` (False signal!) / Perm = `-1%`",
+        "High-cardinality distractor left in `X`",
+        "Dropped cleanly -> zero wasted splits"
+      ]
+    ]
+  },
+  "jargonTerms": [
+    {
+      "term": "Leaf-Density Red Flag (`N_train / n_leaves`)",
+      "definition": "Drops under `~5–8` whenever CART shreds training data into near-singleton boxes.",
+      "relevance": "Fastest 1-line structural check detecting CART overfitting immediately."
+    },
+    {
+      "term": "False MDI Attribution Trap",
+      "definition": "Unpruned trees route thousands of noise/ID cuts, letting useless columns rack up 20%–30% biased training Gini importance.",
+      "relevance": "Test Permutation Importance unmasks dead columns reliably."
+    },
+    {
+      "term": "Pre-Repair Baseline Snapshot",
+      "definition": "Recording `v1`'s exact Train/CV/Test + `n_leaves` stats before fixing (`proves quantitative improvement cleanly`).",
+      "relevance": "Essential engineering accountability practice."
+    },
+    {
+      "term": "Post-Repair Certification",
+      "definition": "Single-pass scoring of repaired `v2` against untouched sealed `X_test` (`confirming real generalization recovery`).",
+      "relevance": "Proves repair solved actual production vulnerability."
+    }
+  ],
+  "studioMode": "treeDepth",
+  "formulas": [
+    {
+      "name": "Leaf Support Diagnostic Ratio",
+      "equation": "Support_Ratio = N_train / dt.get_n_leaves()   (v1: 180/58 = 3.1  vs  v2: 180/6 = 30.0)",
+      "notes": "Aim cleanly >= 10–20 samples per terminal rule on tabular datasets."
+    },
+    {
+      "name": "Overfitting Gap Reduction",
+      "equation": "Gap_Reduction = (Train_v1 - Val_v1) - (Train_v2 - Val_v2)",
+      "notes": "Shrinking `+33%` gap cleanly down to `+2%` WHILE raising `Val` from `67% -> 87%` confirms success!"
+    },
+    {
+      "name": "Noise-Split Permutation Audit",
+      "equation": "Perm_Drop_val(col) <= 0  AND  MDI_train(col) > 0.10   =>   REMOVE NOISE COLUMN!",
+      "notes": "Mathematical smoking gun exposing high-cardinality noise overfitting."
+    },
+    {
+      "name": "Brier Calibration Recovery",
+      "equation": "Brier_v1 (singleton 0/1 extremes) >> Brier_v2 (smooth 30-row leaf probs)",
+      "notes": "Repaired trees stop making 100% wrong guarantees."
+    }
+  ],
+  "caseStudies": [
+    {
+      "location": "Student Enrollment Classifier Audit",
+      "title": "Diagnosed `AccountHash` Split Leak Inside Depth-11 Tree",
+      "detail": "Student presented `100%` Train score initially; checking `n_leaves=58` & `Perm_Drop` immediately pinpointed `AccountHash` stealing noisy cuts (`repaired Test: 67% -> 86%+`)."
+    },
+    {
+      "location": "Kolkata Hospital Readmission Fix",
+      "title": "`min_samples_leaf=1 -> 12` Raised Calibration & Recall Together",
+      "detail": "Singleton overfit tails vanished, lifting unseen PR-AUC cleanly across all 5 Stratified folds."
+    },
+    {
+      "location": "Retail Promo Response Audit",
+      "title": "Checking Leaf Counts Caught Overfitting Even When Depth Looked Safe (`depth=5`)",
+      "detail": "`depth=5` still permitted `29` fragile leaves on tiny `N=110` rows (`3.7 rows/leaf`)—adding `min_samples_leaf=10` cut leaves to `8` cleanly."
+    },
+    {
+      "location": "Automated Tree-Health Unit Check",
+      "title": "CI Alert Fired When `rows_per_leaf < 8`",
+      "detail": "Automated check stopped unpruned regression commit before model registry promotion."
+    }
+  ],
+  "pitfalls": [
+    "Repairing strictly by lowering `max_depth=2` WITHOUT removing `RandomID` noise (`ID can still win Depth 1–2 cuts if unlucky!`).",
+    "Calling an overfit repair successful if `Test` dropped `67% -> 60%` (`closing gap by inducing underfitting!`).",
+    "Using `dt.feature_importances_` on the broken overfit tree to delete features (`false MDI credits noisy continuous cols above real binary flags!`).",
+    "Iterating repairs by peeking at `X_test` instead of 5-Fold CV."
+  ],
+  "bestPractices": [
+    "Run ALL THREE diagnostics together: `(Train vs CV Gap)`, `(Depth + Leaves + Rows/Leaf)`, AND `(Val Permutation vs Train MDI)`.",
+    "Always inspect top 2 levels of `export_text(dt)` manually—if a noisy ID sits near depth 0 or 1, drop it upfront!",
+    "Tune `(max_depth, min_samples_leaf, ccp_alpha)` on CV until both accuracy rises AND leaf support `>= 10–25` holds.",
+    "Document Before/After table explicitly before final Test release."
+  ],
+  "hintPrompt": "Toggle `max_depth = None` vs `max_depth = 3` in the Tree Depth Inspector below to mimic Worked Example 1's Before (`62 leaves, 3.2 rows/leaf, 100% Tr / 71.5% Te`) vs After (`7 leaves, 28.6 rows/leaf, 88.5% Tr / 87.0% Te`) forensic recovery!",
+  "diagnosticQuestions": [
+    {
+      "id": 1,
+      "scenario": "In Worked Example 1, a broken CART tree (`N_train=180`) prints: `Train=100%, CV=67%, Leaves=58`, AND `RandomID` ranks #2 in `dt.feature_importances_` while scoring `-0.015` in held-out `permutation_importance`. What TWO actions diagnose and fix it cleanly?",
+      "options": [
+        {
+          "label": "A",
+          "text": "1) Drop `RandomID` immediately (`exposed by negative Permutation drop`); 2) Constrain `max_depth` & `min_samples_leaf` via 5-Fold CV (`raising avg rows/leaf cleanly from 3.1 -> >=10`)!"
+        },
+        {
+          "label": "B",
+          "text": "Keep `RandomID` because #2 MDI proves utility, and raise `max_depth` to `20`."
+        },
+        {
+          "label": "C",
+          "text": "Apply `StandardScaler()` to `RandomID` so `feature_importances_` scales evenly."
+        },
+        {
+          "label": "D",
+          "text": "Drop the target column `y`."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Permutation exposes noisy continuous distractors that fool raw MDI, while leaf/depth caps halt singleton branching."
+    },
+    {
+      "id": 2,
+      "scenario": "Suppose after pruning, `Train` drops `100% -> 89%` while `CV` climbs `67% -> 86%` (`leaves: 58 -> 7`). Why is the slight `11%` drop in *Training* accuracy actually a **massive victory**?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Because the eliminated `11%` on Training consisted strictly of **memorized noise & outlier flaws**, freeing the tree to jump `+19%` on genuinely unseen Validation data!"
+        },
+        {
+          "label": "B",
+          "text": "Actually a failure—`Train` must always remain >= 99%."
+        },
+        {
+          "label": "C",
+          "text": "Because `7` leaves means the model stopped learning early (`underfit`)."
+        },
+        {
+          "label": "D",
+          "text": "Only because `X_train` lost 11% of its rows."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Surrendering fake training accuracy on irreducible label jitter restores high out-of-sample generalization."
+    }
+  ],
+  "labFileName": "worked_example_1_detecting_overfitting_in_a_decision_tree_lab.py",
+  "teacherNote": "Worked Example 1 gives you a repeatable forensic routine: **Measure Gap -> Check Leaves/Row Support -> Unmask Noise via Permutation -> Clean & Constrain on CV -> Verify Sealed Test Once!**"
 };
 
-export default Topic12;
+export default function Topic12() {
+  return (
+    <OverfitTopicShell
+      {...TOPIC_DATA}
+      labCode={labCode}
+      noteText={noteText}
+      questions={questions}
+    />
+  );
+}
